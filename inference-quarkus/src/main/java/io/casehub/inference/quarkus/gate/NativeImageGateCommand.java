@@ -11,7 +11,7 @@ import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import java.nio.file.Path;
 
-@QuarkusMain(name = "native-gate")
+@QuarkusMain
 public class NativeImageGateCommand implements QuarkusApplication {
 
     @Override
