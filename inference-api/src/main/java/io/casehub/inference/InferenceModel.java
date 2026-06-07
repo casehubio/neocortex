@@ -33,6 +33,10 @@ public interface InferenceModel extends AutoCloseable {
         return OptionalInt.empty();
     }
 
+    /**
+     * Releases resources. Idempotent — second and subsequent calls are no-ops.
+     * Must not throw — implementations swallow cleanup errors.
+     */
     @Override
     void close();
 }
