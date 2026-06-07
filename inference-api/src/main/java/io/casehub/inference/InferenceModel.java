@@ -13,6 +13,7 @@ public interface InferenceModel extends AutoCloseable {
     /**
      * Run inference on a single input.
      *
+     * @param input must not be null
      * @throws InferenceException if model is closed or inference fails
      */
     InferenceOutput run(InferenceInput input);

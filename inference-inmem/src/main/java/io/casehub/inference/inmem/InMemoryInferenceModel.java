@@ -59,7 +59,7 @@ public final class InMemoryInferenceModel implements InferenceModel {
     @Override
     public List<InferenceOutput> runBatch(List<InferenceInput> inputs) {
         if (closed) throw new InferenceException("Model is closed");
-        Objects.requireNonNull(inputs, "inputs must not be null");
+        if (inputs == null) throw new IllegalArgumentException("inputs must not be null");
         if (inputs.isEmpty()) return List.of();
         for (int i = 0; i < inputs.size(); i++) {
             if (inputs.get(i) == null) {

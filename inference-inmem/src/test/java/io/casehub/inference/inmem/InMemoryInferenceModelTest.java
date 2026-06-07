@@ -151,7 +151,7 @@ class InMemoryInferenceModelTest {
         void rejectsNullList() {
             var model = InMemoryInferenceModel.returning(1.0f);
             assertThatThrownBy(() -> model.runBatch(null))
-                .isInstanceOf(NullPointerException.class)
+                .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("inputs must not be null");
         }
 

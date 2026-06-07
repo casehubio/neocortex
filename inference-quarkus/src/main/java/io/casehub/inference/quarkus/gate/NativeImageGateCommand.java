@@ -23,8 +23,7 @@ public class NativeImageGateCommand implements QuarkusApplication {
                 modelDir.resolve("model.onnx"),
                 modelDir.resolve("tokenizer.json")))) {
 
-            System.out.println("PASS: DJL Tokenizer JNI loaded and executed");
-            System.out.println("PASS: ONNX Runtime JNI loaded and session created");
+            System.out.println("PASS: ONNX Runtime JNI + DJL Tokenizer JNI loaded");
             System.out.println("Output size: " + model.outputSize());
 
             InferenceOutput output = model.run(InferenceInput.pair(

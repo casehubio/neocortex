@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.Set;
 
@@ -120,6 +121,7 @@ public final class OnnxInferenceModel implements InferenceModel {
     @Override
     public InferenceOutput run(InferenceInput input) {
         if (closed) throw new InferenceException("Model is closed");
+        Objects.requireNonNull(input, "input must not be null");
 
         List<String> texts = input.texts();
         Encoding encoding = texts.size() == 1
