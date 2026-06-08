@@ -499,7 +499,7 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 **Issues:** #7 | **Blocked by:** C6 (SparseEmbedder for sparse search leg)
 
 **What this delivers**  
-`rag-api`, `rag`, and `rag-testing` published. casehub application repos can define named corpora in configuration, ingest documents via `CorpusStore`, and retrieve grounded context via `CaseRetriever`. Hybrid dense+sparse search operates across tenancy-isolated Qdrant collections. The fact space prompt compiler in casehub-engine can inject retrieved context into LLM worker prompts.
+`rag-api`, `rag`, `rag-tika`, and `rag-testing` published. casehub application repos can define named corpora in configuration, ingest documents via `CorpusStore`, and retrieve grounded context via `CaseRetriever`. Hybrid dense+sparse search operates across tenancy-isolated Qdrant collections. `rag-tika` provides optional Apache Tika document parsing → chunked `ChunkInput`. The fact space prompt compiler in casehub-engine can inject retrieved context into LLM worker prompts.
 
 **Accountability gaps closed**  
 - Knowledge-grounded LLM reasoning → CaseRetriever available for engine case steps
