@@ -22,7 +22,7 @@
     <module>inference-quarkus</module>
     <module>rag-api</module>
     <module>rag</module>
-    <module>rag-tika</module>
+    <!-- <module>rag-tika</module> -->
     <module>rag-testing</module>
   </modules>
 
