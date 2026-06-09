@@ -21,16 +21,21 @@ public class InMemoryCorpusStore implements CorpusStore {
 
     @Override
     public void ingest(CorpusRef corpus, List<ChunkInput> chunks) {
-        var docs = data.computeIfAbsent(corpus, k -> new LinkedHashMap<>());
-        for (ChunkInput chunk : chunks) {
-            docs.computeIfAbsent(chunk.sourceDocumentId(), k -> new ArrayList<>()).add(chunk);
-        }
+        data.compute(corpus, (key, docs) -> {
+            if (docs == null) docs = new LinkedHashMap<>();
+            for (ChunkInput chunk : chunks) {
+                docs.computeIfAbsent(chunk.sourceDocumentId(), k -> new ArrayList<>()).add(chunk);
+            }
+            return docs;
+        });
     }
 
     @Override
     public void deleteDocument(CorpusRef corpus, String sourceDocumentId) {
-        var docs = data.get(corpus);
-        if (docs != null) docs.remove(sourceDocumentId);
+        data.computeIfPresent(corpus, (key, docs) -> {
+            docs.remove(sourceDocumentId);
+            return docs.isEmpty() ? null : docs;
+        });
     }
 
     @Override
@@ -42,14 +47,18 @@ public class InMemoryCorpusStore implements CorpusStore {
     public List<String> listDocuments(CorpusRef corpus) {
         var docs = data.get(corpus);
         if (docs == null) return List.of();
-        return List.copyOf(docs.keySet());
+        synchronized (docs) {
+            return List.copyOf(docs.keySet());
+        }
     }
 
     public List<ChunkInput> getChunks(CorpusRef corpus) {
         var docs = data.get(corpus);
         if (docs == null) return List.of();
-        List<ChunkInput> all = new ArrayList<>();
-        docs.values().forEach(all::addAll);
-        return Collections.unmodifiableList(all);
+        synchronized (docs) {
+            List<ChunkInput> all = new ArrayList<>();
+            docs.values().forEach(all::addAll);
+            return Collections.unmodifiableList(all);
+        }
     }
 }

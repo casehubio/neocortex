@@ -16,12 +16,10 @@ import io.qdrant.client.QdrantClient;
 import io.qdrant.client.WithPayloadSelectorFactory;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.JsonWithInt.Value;
-import io.qdrant.client.grpc.Points.Fusion;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
 import io.qdrant.client.grpc.Points.QueryPoints;
+import io.qdrant.client.grpc.Points.Rrf;
 import io.qdrant.client.grpc.Points.ScoredPoint;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -31,7 +29,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 
-@ApplicationScoped
 public class HybridCaseRetriever implements CaseRetriever {
 
     private static final java.util.Set<String> RESERVED_PAYLOAD_KEYS =
@@ -51,7 +48,6 @@ public class HybridCaseRetriever implements CaseRetriever {
     private final CrossEncoderReranker reranker;
     private final CurrentPrincipal currentPrincipal;
 
-    @Inject
     public HybridCaseRetriever(
             QdrantClient client,
             EmbeddingModel embeddingModel,
@@ -129,7 +125,7 @@ public class HybridCaseRetriever implements CaseRetriever {
             .setCollectionName(collection)
             .addPrefetch(densePrefetch)
             .addPrefetch(sparsePrefetch)
-            .setQuery(QueryFactory.fusion(Fusion.RRF))
+            .setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(rrfK).build()))
             .setLimit(queryLimit)
             .setWithPayload(WithPayloadSelectorFactory.enable(true))
             .build();

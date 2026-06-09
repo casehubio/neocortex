@@ -30,11 +30,7 @@ import io.qdrant.client.grpc.Points.RetrievedPoint;
 import io.qdrant.client.grpc.Points.ScrollPoints;
 import io.qdrant.client.grpc.Points.ScrollResponse;
 import io.qdrant.client.grpc.Points.Vector;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +39,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 
-@ApplicationScoped
 public class QdrantCorpusStore implements CorpusStore {
 
     private final QdrantClient client;
@@ -56,7 +51,6 @@ public class QdrantCorpusStore implements CorpusStore {
 
     private final Set<String> knownCollections = ConcurrentHashMap.newKeySet();
 
-    @Inject
     public QdrantCorpusStore(
             QdrantClient client,
             EmbeddingModel embeddingModel,
