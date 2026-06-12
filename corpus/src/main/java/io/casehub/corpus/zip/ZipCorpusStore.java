@@ -194,23 +194,14 @@ public final class ZipCorpusStore implements CorpusStore, CorpusReader {
     }
 
     private void rollover() {
-        // 1. Get the active entry
         ChainEntry active = manifest.activeEntry()
                 .orElseThrow(() -> new IllegalStateException("No active entry during rollover"));
 
-        // 2. Compute content hash of the active ZIP
+        int entryCount = countDocumentEntries(activeZipPath);
+        writeInternalMeta(active, null);
         String contentHash = computeHash(activeZipPath);
 
-        // 3. Write _chain/meta.json inside the ZIP being closed
-        writeInternalMeta(active, contentHash);
-
-        // 4. Count entries in the ZIP (document entries only)
-        int entryCount = countDocumentEntries(activeZipPath);
-
-        // 5. Close the entry in the manifest
         manifest.closeEntry(active.uuid(), contentHash, entryCount);
-
-        // 6. Create a new active ZIP
         createNewActiveZip(nextSequence());
     }
 
@@ -248,9 +239,11 @@ public final class ZipCorpusStore implements CorpusStore, CorpusReader {
         sb.append("  \"uuid\": \"").append(entry.uuid()).append("\",\n");
         sb.append("  \"file\": \"").append(entry.file()).append("\",\n");
         sb.append("  \"sequence\": ").append(entry.sequence()).append(",\n");
-        sb.append("  \"status\": \"closed\",\n");
-        sb.append("  \"contentHash\": \"").append(contentHash).append("\"\n");
-        sb.append("}\n");
+        sb.append("  \"status\": \"").append(entry.status()).append("\"");
+        if (contentHash != null) {
+            sb.append(",\n  \"contentHash\": \"").append(contentHash).append("\"");
+        }
+        sb.append("\n}\n");
         return sb.toString();
     }
 

@@ -157,8 +157,7 @@ class ZipCorpusStoreRolloverTest {
         try (var is = zipFile.getInputStream(metaHeader)) {
             metaContent = new String(is.readAllBytes(), StandardCharsets.UTF_8);
         }
-        assertThat(metaContent).contains("\"status\": \"closed\"");
-        assertThat(metaContent).contains("\"contentHash\": \"sha256:");
+        assertThat(metaContent).contains("\"status\": \"active\"");
         assertThat(metaContent).contains("\"file\": \"test-corpus-1.zip\"");
     }
 
