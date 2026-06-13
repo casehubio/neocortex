@@ -127,6 +127,9 @@ public class CorpusBindingProducer {
             }
         }
 
+        // All config-driven bindings share the injected MetadataExtractor (YamlFrontmatterExtractor @DefaultBean).
+        // Per-corpus extractor selection deferred until a second document format is needed.
+        // Custom bindings via Instance<CorpusIngestionBinding> can already carry per-binding extractors.
         return new CorpusIngestionBinding(name, corpusRef, changeSource, reader, metadataExtractor);
     }
 }

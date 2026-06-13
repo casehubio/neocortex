@@ -34,7 +34,8 @@ public class FileCursorStore implements CursorStore {
             return Optional.empty();
         }
         try {
-            return Optional.of(Files.readString(file).trim());
+            String content = Files.readString(file).trim();
+            return content.isEmpty() ? Optional.empty() : Optional.of(content);
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to read cursor for " + corpusName, e);
         }
