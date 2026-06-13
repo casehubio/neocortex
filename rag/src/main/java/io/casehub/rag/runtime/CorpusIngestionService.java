@@ -2,6 +2,7 @@ package io.casehub.rag.runtime;
 
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.DocumentSplitter;
+import dev.langchain4j.data.document.splitter.DocumentSplitters;
 import dev.langchain4j.data.segment.TextSegment;
 import io.casehub.corpus.ChangedEntry;
 import io.casehub.corpus.ChangeSet;
@@ -11,7 +12,10 @@ import io.casehub.rag.CorpusRef;
 import io.casehub.rag.CursorStore;
 import io.casehub.rag.EmbeddingIngestor;
 import io.casehub.rag.ExtractionResult;
+import io.quarkus.scheduler.Scheduled;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -31,6 +35,10 @@ public class CorpusIngestionService {
     private final EmbeddingIngestor ingestor;
     private final CursorStore cursorStore;
     private final ConcurrentHashMap<String, ReentrantLock> locks = new ConcurrentHashMap<>();
+
+    @Inject CorpusBindingProducer bindingProducer;
+    @Inject Instance<CorpusIngestionBinding> customBindings;
+    @Inject IngestionConfig config;
 
     public CorpusIngestionService(EmbeddingIngestor ingestor, CursorStore cursorStore) {
         this.ingestor = ingestor;
@@ -218,5 +226,77 @@ public class CorpusIngestionService {
             }
         }
         return chunks;
+    }
+
+    // --- Scheduling and convenience methods ---
+
+    @Scheduled(every = "${casehub.rag.ingestion.interval:30s}",
+               concurrentExecution = Scheduled.ConcurrentExecution.SKIP)
+    void poll() {
+        for (CorpusIngestionBinding binding : allBindings()) {
+            IngestionMode mode = modeFor(binding);
+            if (mode == IngestionMode.AUTO) {
+                processBinding(binding, splitterFor(binding.name()));
+            }
+        }
+    }
+
+    public void triggerManual(String corpusName) {
+        for (CorpusIngestionBinding binding : allBindings()) {
+            if (binding.name().equals(corpusName)) {
+                processBinding(binding, splitterFor(binding.name()));
+                return;
+            }
+        }
+        LOG.warning(() -> "No binding found for corpus: " + corpusName);
+    }
+
+    public void reconcile(String corpusName) {
+        for (CorpusIngestionBinding binding : allBindings()) {
+            if (binding.name().equals(corpusName)) {
+                reconcile(corpusName, binding, splitterFor(binding.name()));
+                return;
+            }
+        }
+        LOG.warning(() -> "No binding found for corpus: " + corpusName);
+    }
+
+    public void reconcileAll() {
+        for (CorpusIngestionBinding binding : allBindings()) {
+            reconcile(binding.name(), binding, splitterFor(binding.name()));
+        }
+    }
+
+    private List<CorpusIngestionBinding> allBindings() {
+        List<CorpusIngestionBinding> all = new ArrayList<>();
+        if (bindingProducer != null) {
+            all.addAll(bindingProducer.bindings());
+        }
+        if (customBindings != null) {
+            customBindings.forEach(all::add);
+        }
+        return all;
+    }
+
+    private IngestionMode modeFor(CorpusIngestionBinding binding) {
+        if (config == null) return IngestionMode.AUTO;
+        var corpusConfig = config.corpora().get(binding.name());
+        if (corpusConfig == null) return IngestionMode.AUTO;
+        return corpusConfig.mode();
+    }
+
+    private DocumentSplitter splitterFor(String corpusName) {
+        if (config == null) return null;
+        var corpusConfig = config.corpora().get(corpusName);
+        if (corpusConfig == null || "none".equalsIgnoreCase(corpusConfig.chunking())) {
+            return null;
+        }
+        if ("recursive".equalsIgnoreCase(corpusConfig.chunking())) {
+            int maxSize = corpusConfig.chunkingMaxSize().orElse(1000);
+            int overlap = corpusConfig.chunkingOverlapSize().orElse(200);
+            return DocumentSplitters.recursive(maxSize, overlap);
+        }
+        LOG.warning(() -> "Unknown chunking strategy: " + corpusConfig.chunking() + " — defaulting to none");
+        return null;
     }
 }
