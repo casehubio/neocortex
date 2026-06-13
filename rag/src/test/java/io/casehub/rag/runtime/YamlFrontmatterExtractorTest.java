@@ -152,4 +152,13 @@ class YamlFrontmatterExtractorTest {
         assertThat(result.body()).isEqualTo(content);
         assertThat(result.metadata()).isEmpty();
     }
+
+    @Test
+    void handlesWindowsLineEndings() {
+        String content = "---\r\ntitle: Win Doc\r\ntags: [java]\r\n---\r\nBody here.";
+        ExtractionResult result = extractor.extract("test.md", content.getBytes(StandardCharsets.UTF_8));
+        assertThat(result.metadata()).containsEntry("title", "Win Doc");
+        assertThat(result.metadata()).containsEntry("tags", "[java]");
+        assertThat(result.body()).isEqualTo("Body here.");
+    }
 }

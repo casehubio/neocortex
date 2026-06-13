@@ -60,4 +60,16 @@ class FileCursorStoreTest {
         store.save("garden", "cursor");
         assertThat(Files.exists(tempDir.resolve("garden.cursor"))).isTrue();
     }
+
+    @Test
+    void emptyFileReturnsEmpty() throws Exception {
+        Files.writeString(tempDir.resolve("garden.cursor"), "");
+        assertThat(store.load("garden")).isEmpty();
+    }
+
+    @Test
+    void whitespaceOnlyFileReturnsEmpty() throws Exception {
+        Files.writeString(tempDir.resolve("garden.cursor"), "   \n  ");
+        assertThat(store.load("garden")).isEmpty();
+    }
 }
