@@ -324,6 +324,28 @@ class CorpusIngestionServiceTest {
         assertThat(cursorStore.load("garden")).contains("cursor-best-effort");
     }
 
+    // --- Test 13: blankBodySkipsIngestion ---
+
+    @Test
+    void blankBodySkipsIngestion() {
+        var changes = new ChangeSet(
+                List.of(new ChangedEntry("docs/blank.md", ChangeType.ADDED)),
+                "cursor-blank"
+        );
+        MetadataExtractor blankExtractor = (path, content) ->
+                new ExtractionResult("", Map.of("metadata", "only"));
+        var binding = binding(
+                fixedSource(changes),
+                stubReader(Map.of("docs/blank.md", "")),
+                blankExtractor
+        );
+
+        service().processBinding(binding);
+
+        assertThat(ingestor.getChunks(CORPUS)).isEmpty();
+        assertThat(cursorStore.load("garden")).contains("cursor-blank");
+    }
+
     // --- Helper methods ---
 
     private CorpusIngestionBinding binding(ChangeSource changeSource, CorpusReader reader) {

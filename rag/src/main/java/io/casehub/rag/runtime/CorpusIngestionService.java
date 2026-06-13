@@ -213,7 +213,9 @@ public class CorpusIngestionService {
         List<TextSegment> segments = splitter.split(doc);
         List<ChunkInput> chunks = new ArrayList<>(segments.size());
         for (TextSegment segment : segments) {
-            chunks.add(new ChunkInput(segment.text(), path, result.metadata()));
+            if (!segment.text().isBlank()) {
+                chunks.add(new ChunkInput(segment.text(), path, result.metadata()));
+            }
         }
         return chunks;
     }
