@@ -36,5 +36,9 @@ public final class FlatCorpusIngestDemo {
         System.out.println("\n=== Incremental Ingestion (no changes) ===");
         service.processBinding(binding, splitter);
         System.out.println("No new documents processed — cursor is current.");
+
+        System.out.println("\n=== Reconciliation ===");
+        service.reconcile("examples", binding, splitter);
+        System.out.println("Reconciliation complete — Qdrant state matches corpus.");
     }
 }

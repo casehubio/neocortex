@@ -42,15 +42,14 @@ Quarkus + Testcontainers Qdrant — end-to-end corpus ingestion and hybrid searc
 |---|:---:|:---:|
 | **Inference Engine** | | |
 | `OnnxInferenceModel` — load and run | x | x |
-| `InferenceInput.of()` — single text | x | x |
-| `InferenceInput.pair()` — text pairs | x | x |
-| Batch inference (`runBatch`) | x | x |
+| `InferenceInput.of()` — single text | | x |
+| `InferenceInput.pair()` — text pairs | | x |
 | `InMemoryInferenceModel` (smoke tests) | x | x |
 | **Task Wrappers** | | |
 | `NliClassifier` | x | |
 | NLI-based zero-shot classification | x | |
 | `TextClassifier` | x | |
-| `ScalarRegressor` | x | |
+| `ScalarRegressor` | smoke only | |
 | `CrossEncoderReranker` | x | x |
 | `SparseEmbedder` | x | x |
 | **Quarkus Integration** | | |
