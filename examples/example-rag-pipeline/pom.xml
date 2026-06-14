@@ -59,10 +59,13 @@
     </dependency>
 
     <!-- LangChain4j dense embeddings -->
+    <!-- TODO(#24): Enable for integration tests (Task 18) — not needed for smoke tests -->
+    <!--
     <dependency>
       <groupId>dev.langchain4j</groupId>
       <artifactId>langchain4j-embeddings</artifactId>
     </dependency>
+    -->
 
     <!-- Quarkus -->
     <dependency>
