@@ -49,7 +49,7 @@ class RagPipelineIT {
     @Order(1)
     void ingestAllDocuments() {
         var store = new FlatCorpusStore(corpusDir);
-        var changeSource = new FlatChangeSource(corpusDir);
+        var changeSource = new FlatChangeSource(store, corpusDir);
         var binding = new CorpusIngestionBinding(
             "examples", CORPUS, changeSource, store, new YamlFrontmatterExtractor());
 
