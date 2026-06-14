@@ -38,7 +38,7 @@ class ZeroShotClassificationDemoTest {
     @Test
     void coversAllThreeDomains() {
         var model = InMemoryInferenceModel.returning(0.3f, 0.3f, 0.4f);
-        var nli = new NliClassifier(model);
+        var nli = new NliClassifier(model, 0, 1, 2);
 
         List<ZeroShotClassificationDemo.Result> results = ZeroShotClassificationDemo.run(nli);
 

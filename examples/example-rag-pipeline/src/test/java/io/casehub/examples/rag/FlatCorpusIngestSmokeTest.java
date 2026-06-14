@@ -13,6 +13,7 @@ import io.casehub.rag.testing.InMemoryEmbeddingIngestor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -34,8 +35,8 @@ class FlatCorpusIngestSmokeTest {
     }
 
     @Test
-    void ingestsAllDocuments() throws IOException {
-        Path corpusDir = CorpusTestSupport.copyCorpusToTempDir();
+    void ingestsAllDocuments(@TempDir Path corpusDir) throws IOException {
+        CorpusTestSupport.copyCorpus(corpusDir);
         var store = new FlatCorpusStore(corpusDir);
         var changeSource = new FlatChangeSource(store, corpusDir);
         var binding = new CorpusIngestionBinding(
@@ -49,8 +50,8 @@ class FlatCorpusIngestSmokeTest {
     }
 
     @Test
-    void incrementalIngestProducesNoNewChunks() throws IOException {
-        Path corpusDir = CorpusTestSupport.copyCorpusToTempDir();
+    void incrementalIngestProducesNoNewChunks(@TempDir Path corpusDir) throws IOException {
+        CorpusTestSupport.copyCorpus(corpusDir);
         var store = new FlatCorpusStore(corpusDir);
         var changeSource = new FlatChangeSource(store, corpusDir);
         var binding = new CorpusIngestionBinding(
@@ -69,8 +70,8 @@ class FlatCorpusIngestSmokeTest {
     }
 
     @Test
-    void metadataExtractedFromFrontmatter() throws IOException {
-        Path corpusDir = CorpusTestSupport.copyCorpusToTempDir();
+    void metadataExtractedFromFrontmatter(@TempDir Path corpusDir) throws IOException {
+        CorpusTestSupport.copyCorpus(corpusDir);
         var store = new FlatCorpusStore(corpusDir);
         var changeSource = new FlatChangeSource(store, corpusDir);
         var binding = new CorpusIngestionBinding(

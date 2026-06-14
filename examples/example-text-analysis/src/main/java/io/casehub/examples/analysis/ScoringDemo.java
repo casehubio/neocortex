@@ -53,6 +53,7 @@ public final class ScoringDemo {
 
             System.out.println("=== Sentiment Scoring ===");
             printResults(runSentiment(classifier));
+            System.out.println("\nNote: runToxicity() requires a separate toxicity model (not bundled).");
         }
     }
 

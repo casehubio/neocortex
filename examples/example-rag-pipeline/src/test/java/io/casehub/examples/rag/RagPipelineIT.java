@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -34,7 +35,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RagPipelineIT {
 
     private static final CorpusRef CORPUS = new CorpusRef("demo-tenant", "examples");
-    private static Path corpusDir;
+
+    @TempDir
+    static Path corpusDir;
 
     @Inject EmbeddingIngestor ingestor;
     @Inject CursorStore cursorStore;
@@ -42,7 +45,7 @@ class RagPipelineIT {
 
     @BeforeAll
     static void copyCorpus() throws IOException {
-        corpusDir = CorpusTestSupport.copyCorpusToTempDir();
+        CorpusTestSupport.copyCorpus(corpusDir);
     }
 
     @Test

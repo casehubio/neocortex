@@ -2,8 +2,6 @@ package io.casehub.examples.analysis;
 
 import io.casehub.inference.inmem.InMemoryInferenceModel;
 import io.casehub.inference.tasks.NliClassifier;
-import io.casehub.inference.tasks.NliLabel;
-import io.casehub.inference.tasks.NliResult;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -18,7 +16,7 @@ class NliDemoTest {
     @Test
     void allDomainsProduceResults() {
         var model = InMemoryInferenceModel.returning(0.1f, 0.2f, 0.7f);
-        var nli = new NliClassifier(model);
+        var nli = new NliClassifier(model, 0, 1, 2);
 
         List<NliDemo.Result> results = NliDemo.run(nli);
 
@@ -36,7 +34,7 @@ class NliDemoTest {
     @Test
     void coversAllThreeDomains() {
         var model = InMemoryInferenceModel.returning(0.1f, 0.2f, 0.7f);
-        var nli = new NliClassifier(model);
+        var nli = new NliClassifier(model, 0, 1, 2);
 
         List<NliDemo.Result> results = NliDemo.run(nli);
 
@@ -47,7 +45,7 @@ class NliDemoTest {
     @Test
     void includesEntailmentAndContradictionPairs() {
         var model = InMemoryInferenceModel.returning(0.1f, 0.2f, 0.7f);
-        var nli = new NliClassifier(model);
+        var nli = new NliClassifier(model, 0, 1, 2);
 
         List<NliDemo.Result> results = NliDemo.run(nli);
 
