@@ -133,6 +133,46 @@ class HybridCaseRetrieverTest {
             .isInstanceOf(SecurityException.class);
     }
 
+    @Test
+    void denseOnlyModeIngestAndRetrieve() {
+        // Create ingestor and retriever with null SparseEmbedder — dense-only mode
+        EmbeddingModel denseOnlyModel = new RagTestFixtures.StubEmbeddingModel(DENSE_DIM);
+
+        QdrantEmbeddingIngestor denseOnlyStore = new QdrantEmbeddingIngestor(
+            client, denseOnlyModel, null, // no sparse embedder
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            principal
+        );
+
+        HybridCaseRetriever denseOnlyRetriever = new HybridCaseRetriever(
+            client, denseOnlyModel, null, // no sparse embedder
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            64, 64, 60,
+            false, 10, null,
+            principal
+        );
+
+        CorpusRef corpus = uniqueCorpus();
+        denseOnlyStore.ingest(corpus, List.of(
+            new ChunkInput("Dense-only retrieval works", "doc-1",
+                Map.of("category", "test")),
+            new ChunkInput("Another chunk for dense search", "doc-2",
+                Map.of("category", "test"))
+        ));
+
+        List<RetrievedChunk> results = denseOnlyRetriever.retrieve(
+            "dense retrieval", corpus, 10, null);
+
+        assertThat(results).isNotEmpty();
+        assertThat(results).allSatisfy(chunk -> {
+            assertThat(chunk.content()).isNotBlank();
+            assertThat(chunk.sourceDocumentId()).isNotBlank();
+            assertThat(chunk.relevanceScore()).isGreaterThan(0.0);
+        });
+    }
+
     // --- helpers ---
 
     private CorpusRef uniqueCorpus() {

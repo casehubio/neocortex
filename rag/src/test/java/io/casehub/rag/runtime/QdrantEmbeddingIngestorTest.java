@@ -166,6 +166,32 @@ class QdrantEmbeddingIngestorTest {
         assertThat(store.listDocuments(corpus)).isEmpty();
     }
 
+    @Test
+    void ingestDenseOnlyMode() throws Exception {
+        // Create ingestor with null SparseEmbedder — dense-only mode
+        QdrantEmbeddingIngestor denseOnlyStore = new QdrantEmbeddingIngestor(
+            client,
+            new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            null, // no sparse embedder
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            "dense", "sparse",
+            RagTestFixtures.stubPrincipal(TENANT)
+        );
+
+        CorpusRef corpus = uniqueCorpus();
+        denseOnlyStore.ingest(corpus, List.of(
+            new ChunkInput("dense-only chunk", "doc-1", Map.of("key", "val"))
+        ));
+
+        // Collection should exist
+        assertThat(client.collectionExistsAsync(
+            TenancyStrategy.SEPARATE_COLLECTIONS.collectionName(corpus)).get())
+            .isTrue();
+
+        // Document should be listed
+        assertThat(denseOnlyStore.listDocuments(corpus)).containsExactly("doc-1");
+    }
+
     // --- helpers ---
 
     private CorpusRef uniqueCorpus() {
