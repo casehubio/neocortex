@@ -84,6 +84,13 @@ public class HybridCaseRetriever implements CaseRetriever {
 
         String collection = tenancyStrategy.collectionName(corpus);
         Optional<Filter> tenantFilter = tenancyStrategy.tenantFilter(corpus);
+        Optional<Filter> payloadFilter = PayloadFilterTranslator.toQdrantFilter(filter);
+
+        Filter.Builder combined = Filter.newBuilder();
+        tenantFilter.ifPresent(tf -> combined.addAllMust(tf.getMustList()));
+        payloadFilter.ifPresent(pf -> combined.addAllMust(pf.getMustList()));
+        Optional<Filter> mergedFilter = combined.getMustCount() > 0
+            ? Optional.of(combined.build()) : Optional.empty();
 
         // Check collection exists — return empty if not
         if (!collectionExists(collection)) {
@@ -113,13 +120,13 @@ public class HybridCaseRetriever implements CaseRetriever {
                 .setQuery(QueryFactory.nearest(denseEmbedding.vectorAsList()))
                 .setUsing(denseVectorName)
                 .setLimit(denseTopK);
-            tenantFilter.ifPresent(densePrefetch::setFilter);
+            mergedFilter.ifPresent(densePrefetch::setFilter);
 
             PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
                 .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
                 .setUsing(sparseVectorName)
                 .setLimit(sparseTopK);
-            tenantFilter.ifPresent(sparsePrefetch::setFilter);
+            mergedFilter.ifPresent(sparsePrefetch::setFilter);
 
             queryPoints = QueryPoints.newBuilder()
                 .setCollectionName(collection)
@@ -137,7 +144,7 @@ public class HybridCaseRetriever implements CaseRetriever {
                 .setUsing(denseVectorName)
                 .setLimit(queryLimit)
                 .setWithPayload(WithPayloadSelectorFactory.enable(true));
-            tenantFilter.ifPresent(builder::setFilter);
+            mergedFilter.ifPresent(builder::setFilter);
             queryPoints = builder.build();
         }
 

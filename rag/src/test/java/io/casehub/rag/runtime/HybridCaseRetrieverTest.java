@@ -6,6 +6,7 @@ import io.casehub.inference.splade.SparseEmbedder;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import io.casehub.rag.ChunkInput;
 import io.casehub.rag.CorpusRef;
+import io.casehub.rag.PayloadFilter;
 import io.casehub.rag.RetrievedChunk;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
@@ -171,6 +172,24 @@ class HybridCaseRetrieverTest {
             assertThat(chunk.sourceDocumentId()).isNotBlank();
             assertThat(chunk.relevanceScore()).isGreaterThan(0.0);
         });
+    }
+
+    @Test
+    void retrieveWithPayloadFilterNarrowsResults() {
+        CorpusRef corpus = uniqueCorpus();
+        store.ingest(corpus, List.of(
+            new ChunkInput("Java CDI injection", "doc-1", Map.of("domain", "jvm")),
+            new ChunkInput("Python pip install", "doc-2", Map.of("domain", "python")),
+            new ChunkInput("Java Spring Boot", "doc-3", Map.of("domain", "jvm"))
+        ));
+
+        List<RetrievedChunk> allResults = retriever.retrieve("programming", corpus, 10, null);
+        List<RetrievedChunk> jvmOnly = retriever.retrieve("programming", corpus, 10,
+            PayloadFilter.eq("domain", "jvm"));
+
+        assertThat(allResults.size()).isGreaterThanOrEqualTo(jvmOnly.size());
+        assertThat(jvmOnly).allSatisfy(chunk ->
+            assertThat(chunk.metadata().get("domain")).isEqualTo("jvm"));
     }
 
     // --- helpers ---

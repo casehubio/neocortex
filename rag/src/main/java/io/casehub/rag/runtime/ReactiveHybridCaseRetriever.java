@@ -86,6 +86,13 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
 
             String collection = tenancyStrategy.collectionName(corpus);
             Optional<Filter> tenantFilter = tenancyStrategy.tenantFilter(corpus);
+            Optional<Filter> payloadFilter = PayloadFilterTranslator.toQdrantFilter(filter);
+
+            Filter.Builder combined = Filter.newBuilder();
+            tenantFilter.ifPresent(tf -> combined.addAllMust(tf.getMustList()));
+            payloadFilter.ifPresent(pf -> combined.addAllMust(pf.getMustList()));
+            Optional<Filter> mergedFilter = combined.getMustCount() > 0
+                ? Optional.of(combined.build()) : Optional.empty();
 
             return QdrantFutures.<Boolean>toUni(client.collectionExistsAsync(collection))
                 .chain(exists -> {
@@ -94,7 +101,7 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
                     }
                     return Uni.createFrom().item(() -> embedQuery(query))
                         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                        .chain(embeddings -> executeQuery(collection, tenantFilter,
+                        .chain(embeddings -> executeQuery(collection, mergedFilter,
                             embeddings, maxResults))
                         .map(this::mapToChunks)
                         .chain(chunks -> maybeRerank(query, chunks, maxResults));
