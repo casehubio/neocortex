@@ -10,6 +10,7 @@ import io.casehub.platform.api.identity.CurrentPrincipal;
 import io.casehub.platform.api.memory.MemoryPermissions;
 import io.casehub.rag.CaseRetriever;
 import io.casehub.rag.CorpusRef;
+import io.casehub.rag.PayloadFilter;
 import io.casehub.rag.RetrievedChunk;
 import io.qdrant.client.QueryFactory;
 import io.qdrant.client.QdrantClient;
@@ -78,7 +79,7 @@ public class HybridCaseRetriever implements CaseRetriever {
     }
 
     @Override
-    public List<RetrievedChunk> retrieve(String query, CorpusRef corpus, int maxResults) {
+    public List<RetrievedChunk> retrieve(String query, CorpusRef corpus, int maxResults, PayloadFilter filter) {
         MemoryPermissions.assertTenant(corpus.tenantId(), currentPrincipal, RequestContextCheck.isActive());
 
         String collection = tenancyStrategy.collectionName(corpus);

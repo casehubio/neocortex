@@ -89,7 +89,7 @@ class HybridCaseRetrieverTest {
                 Map.of("category", "tech"))
         ));
 
-        List<RetrievedChunk> results = retriever.retrieve("brown fox", corpus, 10);
+        List<RetrievedChunk> results = retriever.retrieve("brown fox", corpus, 10, null);
 
         assertThat(results).isNotEmpty();
         assertThat(results).allSatisfy(chunk -> {
@@ -111,7 +111,7 @@ class HybridCaseRetrieverTest {
             new ChunkInput("chunk three about birds", "doc-3", Map.of())
         ));
 
-        List<RetrievedChunk> results = retriever.retrieve("animals", corpus, 1);
+        List<RetrievedChunk> results = retriever.retrieve("animals", corpus, 1, null);
 
         assertThat(results).hasSizeLessThanOrEqualTo(1);
     }
@@ -120,7 +120,7 @@ class HybridCaseRetrieverTest {
     void retrieveEmptyCorpus() {
         CorpusRef corpus = uniqueCorpus(); // never ingested — collection does not exist
 
-        List<RetrievedChunk> results = retriever.retrieve("anything", corpus, 10);
+        List<RetrievedChunk> results = retriever.retrieve("anything", corpus, 10, null);
 
         assertThat(results).isEmpty();
     }
@@ -129,7 +129,7 @@ class HybridCaseRetrieverTest {
     void tenancyMismatchThrows() {
         CorpusRef wrongTenant = new CorpusRef("other-tenant", "corpus");
 
-        assertThatThrownBy(() -> retriever.retrieve("query", wrongTenant, 10))
+        assertThatThrownBy(() -> retriever.retrieve("query", wrongTenant, 10, null))
             .isInstanceOf(SecurityException.class);
     }
 
