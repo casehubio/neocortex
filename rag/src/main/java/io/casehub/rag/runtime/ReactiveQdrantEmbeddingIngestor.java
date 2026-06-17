@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -96,11 +97,16 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                 return new EmbeddingResult(denseResponse.content(), sparseEmbeddings);
             }).runSubscriptionOn(Infrastructure.getDefaultWorkerPool()))
             .chain(embeddings -> {
+                Map<String, Integer> counters = new HashMap<>();
                 List<PointStruct> points = new ArrayList<>(chunks.size());
                 for (int i = 0; i < chunks.size(); i++) {
-                    points.add(buildPoint(chunks.get(i), corpus,
+                    ChunkInput chunk = chunks.get(i);
+                    int chunkIndex = counters.merge(chunk.sourceDocumentId(), 0, Integer::sum);
+                    counters.put(chunk.sourceDocumentId(), chunkIndex + 1);
+                    points.add(buildPoint(chunk, corpus,
                         embeddings.dense.get(i),
-                        embeddings.sparse != null ? embeddings.sparse.get(i) : null));
+                        embeddings.sparse != null ? embeddings.sparse.get(i) : null,
+                        chunkIndex));
                 }
                 return QdrantFutures.toUni(client.upsertAsync(collection, points))
                     .replaceWithVoid();
@@ -225,7 +231,12 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
     }
 
     private PointStruct buildPoint(ChunkInput chunk, CorpusRef corpus,
-            Embedding denseEmbedding, Map<Integer, Float> sparseMap) {
+            Embedding denseEmbedding, Map<Integer, Float> sparseMap,
+            int chunkIndex) {
+        // Deterministic point ID from sourceDocumentId + per-document chunk index
+        String idInput = chunk.sourceDocumentId() + "#" + chunkIndex;
+        UUID pointId = UUID.nameUUIDFromBytes(idInput.getBytes(StandardCharsets.UTF_8));
+
         Vector denseVector = VectorFactory.vector(denseEmbedding.vectorAsList());
         Map<String, Vector> namedVectors;
         if (sparseMap != null) {
@@ -251,7 +262,7 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
             payload.put(meta.getKey(), ValueFactory.value(meta.getValue()));
         }
         return PointStruct.newBuilder()
-            .setId(PointIdFactory.id(UUID.randomUUID()))
+            .setId(PointIdFactory.id(pointId))
             .setVectors(VectorsFactory.namedVectors(namedVectors))
             .putAllPayload(payload)
             .build();
