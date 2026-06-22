@@ -655,7 +655,7 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 | L6 RAG SPI | Med (RetrievalQuery value type, QueryExpander SPI, CaseRetriever/ReactiveCaseRetriever SPI signature change) |
 | L7 RAG Runtime | Med (dense/sparse split — dense uses searchText(), sparse uses text(), HybridCaseRetriever updated) |
 | L10 CRAG | Low (activation model retrofit — classpath-only → classpath + config) |
-| L11 HyDE | High (new module: HydeCaseRetriever decorator, ReactiveHydeCaseRetriever, LlmQueryExpander, TemplateQueryExpander, HydeConfig, HydeBeanProducer) |
+| L11 HyDE | High (new module: HydeCaseRetriever decorator, ReactiveHydeCaseRetriever, LlmQueryExpander, TemplateQueryExpander, HydeConfig) |
 
 ---
 
@@ -1095,7 +1095,7 @@ CDI `@Decorator` with constructor injection for classpath-activated pipeline sta
 
 #### What it adds
 
-Config-gated HyDE query expansion — when `casehub-rag-hyde` is on the classpath and `casehub.rag.hyde.enabled=true`, `HydeCaseRetriever` and `ReactiveHydeCaseRetriever` intercept all `CaseRetriever.retrieve()` and `ReactiveCaseRetriever.retrieve()` calls via CDI `@Decorator`. Expands the original query through `QueryExpander` SPI before passing to the delegate retriever. Dense embedding uses the expanded `searchText()`; sparse embedding and reranking use the original `text()`. Two bundled expanders: `LlmQueryExpander` (LLM-generated hypothetical documents via LangChain4j `ChatLanguageModel`) and `TemplateQueryExpander` (pattern-based string expansion). `HydeBeanProducer` (`@IfBuildProperty`) gates all produced beans behind `casehub.rag.hyde.enabled`.
+Config-gated HyDE query expansion — when `casehub-rag-hyde` is on the classpath and `casehub.rag.hyde.enabled=true`, `HydeCaseRetriever` and `ReactiveHydeCaseRetriever` intercept all `CaseRetriever.retrieve()` and `ReactiveCaseRetriever.retrieve()` calls via CDI `@Decorator`. Expands the original query through `QueryExpander` SPI before passing to the delegate retriever. Dense embedding uses the expanded `searchText()`; sparse embedding and reranking use the original `text()`. Two bundled expanders: `LlmQueryExpander` (LLM-generated hypothetical documents via LangChain4j `ChatModel`) and `TemplateQueryExpander` (pattern-based string expansion). Each bean carries its own `@IfBuildProperty` annotation — decorators gated by `casehub.rag.hyde.enabled`, expanders gated by `casehub.rag.hyde.mode`.
 
 #### Accountability gaps closed
 
@@ -1113,9 +1113,8 @@ Config-gated HyDE query expansion — when `casehub-rag-hyde` is on the classpat
 | `rag-hyde/.../LlmQueryExpander.java` | QueryExpander impl — LLM generates hypothetical document |
 | `rag-hyde/.../TemplateQueryExpander.java` | QueryExpander impl — pattern-based string expansion |
 | `rag-hyde/.../HydeConfig.java` | @ConfigMapping — enabled flag, expander selection |
-| `rag-hyde/.../HydeBeanProducer.java` | @IfBuildProperty gated producer for QueryExpander + decorators |
 | `rag-api/.../RetrievalQuery.java` | Value type — text() + searchText(), replaces raw String in CaseRetriever SPI |
-| `rag-api/.../QueryExpander.java` | SPI — expand(String query) → RetrievalQuery |
+| `rag-api/.../QueryExpander.java` | SPI — expand(RetrievalQuery query) |
 
 #### Architectural decisions
 

@@ -62,6 +62,12 @@ class RetrievalQueryTest {
     }
 
     @Test
+    void blankExpandedTextThrows() {
+        assertThatThrownBy(() -> new RetrievalQuery("question", "  "))
+            .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void recordEquality() {
         var a = new RetrievalQuery("q", "e");
         var b = new RetrievalQuery("q", "e");
