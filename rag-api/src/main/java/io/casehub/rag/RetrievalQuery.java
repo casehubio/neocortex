@@ -11,6 +11,8 @@ public record RetrievalQuery(String text, String expandedText) {
     public RetrievalQuery {
         if (text == null || text.isBlank())
             throw new IllegalArgumentException("text must not be null or blank");
+        if (expandedText != null && expandedText.isBlank())
+            throw new IllegalArgumentException("expandedText must not be blank when provided");
     }
 
     public static RetrievalQuery of(String text) {
