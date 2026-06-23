@@ -1,7 +1,7 @@
 # ARC42STORIES — casehub-neural-text
 
 **Version:** 0.3  
-**Status:** All chapters complete (C1–C9) — J1 + J2 + J3 ✅ | J4 pending (C10, C11) 🔲  
+**Status:** All chapters complete (C1–C11) — J1 + J2 + J3 + J4 ✅  
 **Spec:** [arc42stories-spec.md](https://raw.githubusercontent.com/casehubio/parent/main/docs/arc42stories-spec.md)  
 **Last updated:** 2026-06-18
 
@@ -355,7 +355,7 @@ noClasses().that().resideInAPackage("io.casehub.inference..")
 | J1 Neural Inference | Deliver the standalone ONNX inference layer — SPI, runtime, adapters, SPLADE, Quarkus wiring | C1–C6 | ✅ Complete |
 | J2 RAG Integration | Deliver casehub-specific LangChain4j RAG pipeline with hybrid search | C7 | ✅ Complete |
 | J3 Corpus Storage | ZIP-backed document storage and ingestion bridge to RAG pipeline | C8–C9 | ✅ Complete |
-| J4 Retrieval Quality | Self-healing and expanded retrieval — evaluate, filter, correct, and expand queries | C10, C11 | 🔲 pending |
+| J4 Retrieval Quality | Self-healing and expanded retrieval — evaluate, filter, correct, and expand queries | C10, C11 | ✅ Complete |
 
 ### §9.2 Chapter Index
 
@@ -385,8 +385,8 @@ flowchart LR
   style C7 fill:#90EE90,color:#000
   style C8 fill:#90EE90,color:#000
   style C9 fill:#90EE90,color:#000
-  style C10 fill:#FFD700,color:#000
-  style C11 fill:#87CEEB,color:#000
+  style C10 fill:#90EE90,color:#000
+  style C11 fill:#90EE90,color:#000
 ```
 
 | # | Chapter | Journey | Layers touched | Delta summary | Status |
@@ -401,7 +401,7 @@ flowchart LR
 | 8 | Corpus Storage | J3 | L8, L9 | High, High | ✅ |
 | 9 | Ingestion Bridge | J3 | L6, L7 | Low, Med | ✅ |
 | 10 | Corrective RAG (CRAG) | J4 | L6, L7, L10 | L6: Low, L7: Low, L10: High | ✅ (#33, #38, #41) |
-| 11 | HyDE Query Expansion | J4 | L6, L7, L10, L11 | L6: Med, L7: Med, L10: Low, L11: High | 🔲 (#32) |
+| 11 | HyDE Query Expansion | J4 | L6, L7, L10, L11 | L6: Med, L7: Med, L10: Low, L11: High | ✅ (#32) |
 
 **Layer × Chapter matrix**
 
@@ -634,7 +634,7 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 
 #### Chapter 11 — HyDE Query Expansion
 
-**Journey:** J4 | **Sequence:** 2 of 2 | **Status:** 🔲
+**Journey:** J4 | **Sequence:** 2 of 2 | **Status:** ✅
 **Issues:** #32 | **Blocked by:** C7 (CaseRetriever SPI), C10 (CRAG)
 
 **What this delivers**
