@@ -9,6 +9,7 @@ import io.casehub.rag.RetrievedChunk;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;
+import jakarta.inject.Inject;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,6 +24,7 @@ public class InMemoryCaseRetriever implements CaseRetriever {
     private final InMemoryEmbeddingIngestor store;
     private final List<RetrievedChunk>      fixedResponse;
 
+    @Inject
     public InMemoryCaseRetriever(InMemoryEmbeddingIngestor store) {
         this.store = store;
         this.fixedResponse = null;
