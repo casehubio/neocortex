@@ -1,4 +1,4 @@
-package io.casehub.rag.hyde;
+package io.casehub.rag.expansion;
 
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.UserMessage;
@@ -24,8 +24,10 @@ class LlmQueryExpanderTest {
         });
 
         var expander = new LlmQueryExpander(mockModel, stubConfig(Optional.empty()));
-        var result = expander.expand(RetrievalQuery.of("what is diabetes?"));
+        var results = expander.expand(RetrievalQuery.of("what is diabetes?"));
 
+        assertThat(results).hasSize(1);
+        var result = results.get(0);
         assertThat(result.text()).isEqualTo("what is diabetes?");
         assertThat(result.expandedText()).isEqualTo(
             "Diabetes is a chronic condition characterized by elevated blood sugar.");
@@ -38,9 +40,10 @@ class LlmQueryExpanderTest {
         ChatModel mockModel = stubChatModel(prompt -> "custom response");
         var expander = new LlmQueryExpander(mockModel,
             stubConfig(Optional.of("Custom: %s")));
-        var result = expander.expand(RetrievalQuery.of("test query"));
+        var results = expander.expand(RetrievalQuery.of("test query"));
 
-        assertThat(result.expandedText()).isEqualTo("custom response");
+        assertThat(results).hasSize(1);
+        assertThat(results.get(0).expandedText()).isEqualTo("custom response");
     }
 
     @Test
@@ -49,8 +52,10 @@ class LlmQueryExpanderTest {
         var expander = new LlmQueryExpander(mockModel, stubConfig(Optional.empty()));
 
         var query = RetrievalQuery.of("my question");
-        var result = expander.expand(query);
+        var results = expander.expand(query);
 
+        assertThat(results).hasSize(1);
+        var result = results.get(0);
         assertThat(result.text()).isEqualTo("my question");
         assertThat(result.searchText()).isEqualTo("hypothetical passage");
     }
@@ -72,8 +77,8 @@ class LlmQueryExpanderTest {
         };
     }
 
-    private static HydeConfig stubConfig(Optional<String> promptTemplate) {
-        return new HydeConfig() {
+    private static ExpansionConfig stubConfig(Optional<String> promptTemplate) {
+        return new ExpansionConfig() {
             @Override public boolean enabled() { return true; }
             @Override public String mode() { return "llm"; }
             @Override public Optional<String> promptTemplate() { return promptTemplate; }

@@ -1,4 +1,4 @@
-package io.casehub.rag.hyde;
+package io.casehub.rag.expansion;
 
 import io.casehub.rag.CorpusRef;
 import io.casehub.rag.QueryExpander;
@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class ReactiveHydeCaseRetrieverTest {
+class ReactiveQueryExpandingCaseRetrieverTest {
 
     private static final CorpusRef CORPUS = new CorpusRef("tenant-1", "test-corpus");
 
@@ -27,8 +27,8 @@ class ReactiveHydeCaseRetrieverTest {
             return Uni.createFrom().item(List.of(chunk("result", "doc1", 0.9)));
         };
 
-        var hyde = new ReactiveHydeCaseRetriever(delegate, new InMemoryQueryExpander());
-        var results = hyde.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null)
+        var retriever = new ReactiveQueryExpandingCaseRetriever(delegate, new InMemoryQueryExpander());
+        var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null)
             .await().indefinitely();
 
         assertThat(results).hasSize(1);
@@ -47,8 +47,8 @@ class ReactiveHydeCaseRetrieverTest {
             throw new RuntimeException("LLM timeout");
         };
 
-        var hyde = new ReactiveHydeCaseRetriever(delegate, failingExpander);
-        var results = hyde.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null)
+        var retriever = new ReactiveQueryExpandingCaseRetriever(delegate, failingExpander);
+        var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null)
             .await().indefinitely();
 
         assertThat(results).hasSize(1);

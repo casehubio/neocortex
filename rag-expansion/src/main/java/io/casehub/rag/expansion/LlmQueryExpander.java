@@ -1,4 +1,4 @@
-package io.casehub.rag.hyde;
+package io.casehub.rag.expansion;
 
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.rag.QueryExpander;
@@ -8,7 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 @ApplicationScoped
-@IfBuildProperty(name = "casehub.rag.hyde.mode", stringValue = "llm", enableIfMissing = true)
+@IfBuildProperty(name = "casehub.rag.expansion.mode", stringValue = "llm", enableIfMissing = true)
 public class LlmQueryExpander implements QueryExpander {
 
     static final String DEFAULT_PROMPT =
@@ -17,20 +17,20 @@ public class LlmQueryExpander implements QueryExpander {
             + "an authoritative document. Do not include the question itself.\n\n"
             + "Question: %s\n\nPassage:";
 
-    private final ChatModel chatModel;
-    private final HydeConfig config;
+    private final ChatModel  chatModel;
+    private final ExpansionConfig config;
 
     @Inject
-    public LlmQueryExpander(ChatModel chatModel, HydeConfig config) {
+    public LlmQueryExpander(ChatModel chatModel, ExpansionConfig config) {
         this.chatModel = chatModel;
         this.config = config;
     }
 
     @Override
-    public RetrievalQuery expand(RetrievalQuery query) {
+    public java.util.List<RetrievalQuery> expand(RetrievalQuery query) {
         String prompt = config.promptTemplate().orElse(DEFAULT_PROMPT)
             .formatted(query.text());
         String hypothetical = chatModel.chat(prompt);
-        return query.withExpansion(hypothetical);
+        return java.util.List.of(query.withExpansion(hypothetical));
     }
 }

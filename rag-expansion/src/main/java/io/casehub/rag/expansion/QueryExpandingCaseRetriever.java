@@ -1,4 +1,4 @@
-package io.casehub.rag.hyde;
+package io.casehub.rag.expansion;
 
 import io.casehub.rag.CaseRetriever;
 import io.casehub.rag.CorpusRef;
@@ -19,17 +19,17 @@ import java.util.logging.Logger;
 
 @Decorator
 @Priority(200)
-@IfBuildProperty(name = "casehub.rag.hyde.enabled", stringValue = "true")
-public class HydeCaseRetriever implements CaseRetriever {
+@IfBuildProperty(name = "casehub.rag.expansion.enabled", stringValue = "true")
+public class QueryExpandingCaseRetriever implements CaseRetriever {
 
-    private static final Logger LOG = Logger.getLogger(HydeCaseRetriever.class.getName());
+    private static final Logger LOG = Logger.getLogger(QueryExpandingCaseRetriever.class.getName());
 
     private final CaseRetriever delegate;
     private final QueryExpander expander;
 
     @Inject
-    public HydeCaseRetriever(@Delegate @Any CaseRetriever delegate,
-                             QueryExpander expander) {
+    public QueryExpandingCaseRetriever(@Delegate @Any CaseRetriever delegate,
+                                       QueryExpander expander) {
         this.delegate = delegate;
         this.expander = expander;
     }
@@ -37,13 +37,18 @@ public class HydeCaseRetriever implements CaseRetriever {
     @Override
     public List<RetrievedChunk> retrieve(RetrievalQuery query, CorpusRef corpus,
                                           int maxResults, PayloadFilter filter) {
-        RetrievalQuery expanded;
+        List<RetrievalQuery> expanded;
         try {
             expanded = expander.expand(query);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Query expansion failed, using original query", e);
-            expanded = query;
+            expanded = List.of(query);
         }
-        return delegate.retrieve(expanded, corpus, maxResults, filter);
+
+        if (expanded.isEmpty()) {
+            expanded = List.of(query);
+        }
+
+        return delegate.retrieve(expanded.get(0), corpus, maxResults, filter);
     }
 }

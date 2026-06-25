@@ -1,4 +1,4 @@
-package io.casehub.rag.hyde;
+package io.casehub.rag.expansion;
 
 import io.casehub.rag.CaseRetriever;
 import io.casehub.rag.CorpusRef;
@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class HydeCaseRetrieverTest {
+class QueryExpandingCaseRetrieverTest {
 
     private static final CorpusRef CORPUS = new CorpusRef("tenant-1", "test-corpus");
 
@@ -27,8 +27,8 @@ class HydeCaseRetrieverTest {
         };
         var expander = new InMemoryQueryExpander();
 
-        var hyde = new HydeCaseRetriever(delegate, expander);
-        var results = hyde.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+        var retriever = new QueryExpandingCaseRetriever(delegate, expander);
+        var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
 
         assertThat(results).hasSize(1);
         assertThat(capturedQuery.get().text()).isEqualTo("original");
@@ -47,8 +47,8 @@ class HydeCaseRetrieverTest {
             throw new RuntimeException("LLM timeout");
         };
 
-        var hyde = new HydeCaseRetriever(delegate, failingExpander);
-        var results = hyde.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+        var retriever = new QueryExpandingCaseRetriever(delegate, failingExpander);
+        var results = retriever.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
 
         assertThat(results).hasSize(1);
         assertThat(capturedQuery.get().text()).isEqualTo("original");
@@ -65,8 +65,8 @@ class HydeCaseRetrieverTest {
             return List.of();
         };
 
-        var hyde = new HydeCaseRetriever(delegate, new InMemoryQueryExpander());
-        hyde.retrieve(RetrievalQuery.of("q"), CORPUS, 7, null);
+        var retriever = new QueryExpandingCaseRetriever(delegate, new InMemoryQueryExpander());
+        retriever.retrieve(RetrievalQuery.of("q"), CORPUS, 7, null);
 
         assertThat(capturedCorpus.get()).isEqualTo(CORPUS);
         assertThat(capturedMax[0]).isEqualTo(7);
