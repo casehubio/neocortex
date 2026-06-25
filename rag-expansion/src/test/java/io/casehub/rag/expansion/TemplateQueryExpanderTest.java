@@ -45,8 +45,10 @@ class TemplateQueryExpanderTest {
         return new ExpansionConfig() {
             @Override public boolean enabled() { return true; }
             @Override public String mode() { return "template"; }
+            @Override public int hypotheticalCount() { return 1; }
             @Override public Optional<String> promptTemplate() { return Optional.empty(); }
             @Override public Optional<String> template() { return template; }
+            @Override public Optional<String> stepBackPromptTemplate() { return Optional.empty(); }
         };
     }
 }

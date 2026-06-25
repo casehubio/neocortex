@@ -14,7 +14,12 @@ public interface ExpansionConfig {
     @WithDefault("llm")
     String mode();
 
+    @WithDefault("1")
+    int hypotheticalCount();
+
     Optional<String> promptTemplate();
 
     Optional<String> template();
+
+    Optional<String> stepBackPromptTemplate();
 }
