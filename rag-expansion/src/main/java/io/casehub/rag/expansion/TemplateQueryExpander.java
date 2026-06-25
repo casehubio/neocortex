@@ -2,6 +2,7 @@ package io.casehub.rag.expansion;
 
 import io.casehub.rag.QueryExpander;
 import io.casehub.rag.RetrievalQuery;
+import java.util.List;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -21,9 +22,9 @@ public class TemplateQueryExpander implements QueryExpander {
     }
 
     @Override
-    public java.util.List<RetrievalQuery> expand(RetrievalQuery query) {
+    public List<RetrievalQuery> expand(RetrievalQuery query) {
         String expanded = config.template().orElse(DEFAULT_TEMPLATE)
             .formatted(query.text());
-        return java.util.List.of(query.withExpansion(expanded));
+        return List.of(query.withExpansion(expanded));
     }
 }

@@ -3,6 +3,7 @@ package io.casehub.rag.expansion;
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.rag.QueryExpander;
 import io.casehub.rag.RetrievalQuery;
+import java.util.List;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -27,10 +28,10 @@ public class LlmQueryExpander implements QueryExpander {
     }
 
     @Override
-    public java.util.List<RetrievalQuery> expand(RetrievalQuery query) {
+    public List<RetrievalQuery> expand(RetrievalQuery query) {
         String prompt = config.promptTemplate().orElse(DEFAULT_PROMPT)
             .formatted(query.text());
         String hypothetical = chatModel.chat(prompt);
-        return java.util.List.of(query.withExpansion(hypothetical));
+        return List.of(query.withExpansion(hypothetical));
     }
 }
