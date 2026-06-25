@@ -3,11 +3,12 @@ package io.casehub.rag.expansion;
 import dev.langchain4j.model.chat.ChatModel;
 import io.casehub.rag.QueryExpander;
 import io.casehub.rag.RetrievalQuery;
-import java.util.ArrayList;
-import java.util.List;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @ApplicationScoped
 @IfBuildProperty(name = "casehub.rag.expansion.mode", stringValue = "llm", enableIfMissing = true)
@@ -19,7 +20,7 @@ public class LlmQueryExpander implements QueryExpander {
             + "an authoritative document. Do not include the question itself.\n\n"
             + "Question: %s\n\nPassage:";
 
-    private final ChatModel  chatModel;
+    private final ChatModel chatModel;
     private final ExpansionConfig config;
 
     @Inject
