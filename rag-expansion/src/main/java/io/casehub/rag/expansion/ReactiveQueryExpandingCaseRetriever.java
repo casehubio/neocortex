@@ -6,6 +6,7 @@ import io.casehub.rag.QueryExpander;
 import io.casehub.rag.ReactiveCaseRetriever;
 import io.casehub.rag.RetrievalQuery;
 import io.casehub.rag.RetrievedChunk;
+import io.casehub.rag.RrfFusion;
 import io.quarkus.arc.properties.IfBuildProperty;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.infrastructure.Infrastructure;
@@ -18,6 +19,7 @@ import jakarta.inject.Inject;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 @Decorator
 @Priority(200)
@@ -46,6 +48,23 @@ public class ReactiveQueryExpandingCaseRetriever implements ReactiveCaseRetrieve
                 return List.of(query);
             })
             .map(expanded -> expanded.isEmpty() ? List.of(query) : expanded)
-            .chain(expanded -> delegate.retrieve(expanded.get(0), corpus, maxResults, filter));
+            .chain(expanded -> {
+                // Single-query fast path: skip RRF fusion
+                if (expanded.size() == 1) {
+                    return delegate.retrieve(expanded.get(0), corpus, maxResults, filter);
+                }
+
+                // Multi-query path: fan out concurrently and merge via RRF
+                List<Uni<List<RetrievedChunk>>> retrievalUnis = expanded.stream()
+                    .map(expandedQuery -> delegate.retrieve(expandedQuery, corpus, maxResults, filter))
+                    .collect(Collectors.toList());
+
+                return Uni.combine().all().unis(retrievalUnis).with(resultSets -> {
+                    // Type-erased List<?> from combinator - cast to List<List<RetrievedChunk>>
+                    @SuppressWarnings("unchecked")
+                    List<List<RetrievedChunk>> typedResultSets = (List<List<RetrievedChunk>>) resultSets;
+                    return RrfFusion.fuse(typedResultSets, maxResults);
+                });
+            });
     }
 }

@@ -8,6 +8,7 @@ import io.casehub.rag.RetrievedChunk;
 import io.casehub.rag.testing.InMemoryQueryExpander;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
@@ -70,6 +71,61 @@ class QueryExpandingCaseRetrieverTest {
 
         assertThat(capturedCorpus.get()).isEqualTo(CORPUS);
         assertThat(capturedMax[0]).isEqualTo(7);
+    }
+
+    @Test
+    void multiQueryFansOutAndMergesViaRrf() {
+        var capturedQueries = new ArrayList<RetrievalQuery>();
+        CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
+            capturedQueries.add(query);
+            return List.of(chunk(query.searchText(), "doc-" + capturedQueries.size(), 0.9));
+        };
+        QueryExpander multiExpander = query -> List.of(
+            query,
+            RetrievalQuery.of("abstract version")
+        );
+
+        var decorator = new QueryExpandingCaseRetriever(delegate, multiExpander);
+        var results = decorator.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+
+        assertThat(capturedQueries).hasSize(2);
+        assertThat(capturedQueries.get(0).text()).isEqualTo("original");
+        assertThat(capturedQueries.get(1).text()).isEqualTo("abstract version");
+        assertThat(results).hasSize(2);
+    }
+
+    @Test
+    void singleQuerySkipsRrf() {
+        var capturedQueries = new ArrayList<RetrievalQuery>();
+        CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
+            capturedQueries.add(query);
+            return List.of(chunk("result", "doc1", 0.9));
+        };
+        QueryExpander singleExpander = query -> List.of(query.withExpansion("expanded"));
+
+        var decorator = new QueryExpandingCaseRetriever(delegate, singleExpander);
+        var results = decorator.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(results).hasSize(1);
+    }
+
+    @Test
+    void emptyExpansionFallsBackToOriginal() {
+        var capturedQueries = new ArrayList<RetrievalQuery>();
+        CaseRetriever delegate = (query, corpus, maxResults, filter) -> {
+            capturedQueries.add(query);
+            return List.of(chunk("result", "doc1", 0.9));
+        };
+        QueryExpander emptyExpander = query -> List.of();
+
+        var decorator = new QueryExpandingCaseRetriever(delegate, emptyExpander);
+        var results = decorator.retrieve(RetrievalQuery.of("original"), CORPUS, 10, null);
+
+        assertThat(capturedQueries).hasSize(1);
+        assertThat(capturedQueries.get(0).text()).isEqualTo("original");
+        assertThat(capturedQueries.get(0).expandedText()).isNull();
+        assertThat(results).hasSize(1);
     }
 
     private static RetrievedChunk chunk(String content, String docId, double score) {

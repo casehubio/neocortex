@@ -6,6 +6,7 @@ import io.casehub.rag.PayloadFilter;
 import io.casehub.rag.QueryExpander;
 import io.casehub.rag.RetrievalQuery;
 import io.casehub.rag.RetrievedChunk;
+import io.casehub.rag.RrfFusion;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.annotation.Priority;
 import jakarta.decorator.Decorator;
@@ -13,6 +14,7 @@ import jakarta.decorator.Delegate;
 import jakarta.enterprise.inject.Any;
 import jakarta.inject.Inject;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -49,6 +51,18 @@ public class QueryExpandingCaseRetriever implements CaseRetriever {
             expanded = List.of(query);
         }
 
-        return delegate.retrieve(expanded.get(0), corpus, maxResults, filter);
+        // Single-query fast path: skip RRF fusion
+        if (expanded.size() == 1) {
+            return delegate.retrieve(expanded.get(0), corpus, maxResults, filter);
+        }
+
+        // Multi-query path: fan out retrievals and merge via RRF
+        var resultSets = new ArrayList<List<RetrievedChunk>>(expanded.size());
+        for (var expandedQuery : expanded) {
+            var results = delegate.retrieve(expandedQuery, corpus, maxResults, filter);
+            resultSets.add(results);
+        }
+
+        return RrfFusion.fuse(resultSets, maxResults);
     }
 }
