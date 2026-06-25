@@ -77,14 +77,45 @@ class LlmQueryExpanderTest {
         };
     }
 
-    private static ExpansionConfig stubConfig(Optional<String> promptTemplate) {
+    @Test
+    void expandReturnsMultipleHypotheticals() {
+        int[] callCount = {0};
+        ChatModel model = stubChatModel(prompt -> {
+            callCount[0]++;
+            return "hypothetical " + callCount[0];
+        });
+        var expander = new LlmQueryExpander(model, stubConfig(Optional.empty(), 3));
+        var result = expander.expand(RetrievalQuery.of("test query"));
+
+        assertThat(result).hasSize(3);
+        assertThat(result.get(0).expandedText()).isEqualTo("hypothetical 1");
+        assertThat(result.get(1).expandedText()).isEqualTo("hypothetical 2");
+        assertThat(result.get(2).expandedText()).isEqualTo("hypothetical 3");
+        assertThat(result.get(0).text()).isEqualTo("test query");
+    }
+
+    @Test
+    void expandDefaultCountIsOne() {
+        ChatModel model = stubChatModel(prompt -> "single hypothetical");
+        var expander = new LlmQueryExpander(model, stubConfig(Optional.empty(), 1));
+        var result = expander.expand(RetrievalQuery.of("test"));
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).expandedText()).isEqualTo("single hypothetical");
+    }
+
+    private static ExpansionConfig stubConfig(Optional<String> promptTemplate, int hypotheticalCount) {
         return new ExpansionConfig() {
             @Override public boolean enabled() { return true; }
             @Override public String mode() { return "llm"; }
-            @Override public int hypotheticalCount() { return 1; }
+            @Override public int hypotheticalCount() { return hypotheticalCount; }
             @Override public Optional<String> promptTemplate() { return promptTemplate; }
             @Override public Optional<String> template() { return Optional.empty(); }
             @Override public Optional<String> stepBackPromptTemplate() { return Optional.empty(); }
         };
+    }
+
+    private static ExpansionConfig stubConfig(Optional<String> promptTemplate) {
+        return stubConfig(promptTemplate, 1);
     }
 }
