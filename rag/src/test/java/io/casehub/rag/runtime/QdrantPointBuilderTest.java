@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 class QdrantPointBuilderTest {
 
@@ -114,5 +115,17 @@ class QdrantPointBuilderTest {
 
         assertThat(point.getVectors().getVectors().getVectorsMap()).containsKey("dense");
         assertThat(point.getVectors().getVectors().getVectorsMap()).containsKey("sparse");
+    }
+
+    @Test
+    void buildPointRejectsTenantIdMetadata() {
+        ChunkInput chunk = new ChunkInput("text", "doc-1", Map.of("tenantId", "evil"));
+        Embedding embedding = Embedding.from(new float[]{0.1f, 0.2f});
+        CorpusRef corpus = new CorpusRef("t1", "corpus");
+
+        assertThat(catchThrowable(() -> QdrantPointBuilder.buildPoint(
+            chunk, corpus, embedding, null, 0, "dense", "sparse")))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("tenantId");
     }
 }

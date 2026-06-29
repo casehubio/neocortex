@@ -16,9 +16,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 final class QdrantPointBuilder {
+
+    static final Set<String> RESERVED_PAYLOAD_KEYS =
+        Set.of("content", "sourceDocumentId", "tenantId");
+
+    static final String BM25_MODEL = "qdrant/bm25";
+
+    private static final Set<String> QDRANT_RESERVED_KEYS = Set.of("tenantId");
 
     private QdrantPointBuilder() {}
 
@@ -64,6 +72,14 @@ final class QdrantPointBuilder {
         payload.put("content", ValueFactory.value(chunk.content()));
         payload.put("sourceDocumentId", ValueFactory.value(chunk.sourceDocumentId()));
         payload.put("tenantId", ValueFactory.value(corpus.tenantId()));
+
+        for (String key : chunk.metadata().keySet()) {
+            if (QDRANT_RESERVED_KEYS.contains(key)) {
+                throw new IllegalArgumentException(
+                    "metadata key '" + key + "' conflicts with reserved Qdrant payload field");
+            }
+        }
+
         for (Map.Entry<String, String> meta : chunk.metadata().entrySet()) {
             payload.put(meta.getKey(), ValueFactory.value(meta.getValue()));
         }

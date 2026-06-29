@@ -34,9 +34,6 @@ import java.util.concurrent.ExecutionException;
 
 public class HybridCaseRetriever implements CaseRetriever {
 
-    private static final java.util.Set<String> RESERVED_PAYLOAD_KEYS =
-        java.util.Set.of("content", "sourceDocumentId", "tenantId");
-
     private final QdrantClient client;
     private final EmbeddingModel embeddingModel;
     private final SparseEmbedder sparseEmbedder;
@@ -180,7 +177,7 @@ public class HybridCaseRetriever implements CaseRetriever {
             // Extract remaining payload entries as metadata (excluding reserved keys)
             Map<String, String> metadata = new HashMap<>();
             for (Map.Entry<String, Value> entry : payload.entrySet()) {
-                if (!RESERVED_PAYLOAD_KEYS.contains(entry.getKey())
+                if (!QdrantPointBuilder.RESERVED_PAYLOAD_KEYS.contains(entry.getKey())
                         && entry.getValue().hasStringValue()) {
                     metadata.put(entry.getKey(), entry.getValue().getStringValue());
                 }
