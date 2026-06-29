@@ -29,7 +29,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.OptionalDouble;
 import java.util.concurrent.ExecutionException;
 
 public class HybridCaseRetriever implements CaseRetriever {
@@ -37,58 +36,31 @@ public class HybridCaseRetriever implements CaseRetriever {
     private final QdrantClient client;
     private final EmbeddingModel embeddingModel;
     private final SparseEmbedder sparseEmbedder;
-    private final TenancyStrategy tenancyStrategy;
-    private final String denseVectorName;
-    private final String sparseVectorName;
-    private final int denseTopK;
-    private final int sparseTopK;
-    private final int rrfK;
-    private final boolean rerankEnabled;
-    private final int rerankTopN;
-    private final CrossEncoderReranker reranker;
     private final TenantGuard tenantGuard;
-    private final DenseQuantization quantizationType;
-    private final OptionalDouble oversampling;
+    private final CrossEncoderReranker reranker;
+    private final RagConfig config;
 
     HybridCaseRetriever(
             QdrantClient client,
             EmbeddingModel embeddingModel,
             SparseEmbedder sparseEmbedder,
-            TenancyStrategy tenancyStrategy,
-            String denseVectorName,
-            String sparseVectorName,
-            int denseTopK,
-            int sparseTopK,
-            int rrfK,
-            boolean rerankEnabled,
-            int rerankTopN,
-            CrossEncoderReranker reranker,
             TenantGuard tenantGuard,
-            DenseQuantization quantizationType,
-            OptionalDouble oversampling) {
+            CrossEncoderReranker reranker,
+            RagConfig config) {
         this.client = client;
         this.embeddingModel = embeddingModel;
         this.sparseEmbedder = sparseEmbedder;
-        this.tenancyStrategy = tenancyStrategy;
-        this.denseVectorName = denseVectorName;
-        this.sparseVectorName = sparseVectorName;
-        this.denseTopK = denseTopK;
-        this.sparseTopK = sparseTopK;
-        this.rrfK = rrfK;
-        this.rerankEnabled = rerankEnabled;
-        this.rerankTopN = rerankTopN;
-        this.reranker = reranker;
         this.tenantGuard = tenantGuard;
-        this.quantizationType = quantizationType;
-        this.oversampling = oversampling;
+        this.reranker = reranker;
+        this.config = config;
     }
 
     @Override
     public List<RetrievedChunk> retrieve(RetrievalQuery query, CorpusRef corpus, int maxResults, PayloadFilter filter) {
         tenantGuard.assertTenant(corpus.tenantId());
 
-        String collection = tenancyStrategy.collectionName(corpus);
-        Optional<Filter> tenantFilter = tenancyStrategy.tenantFilter(corpus);
+        String collection = config.tenancyStrategy().collectionName(corpus);
+        Optional<Filter> tenantFilter = config.tenancyStrategy().tenantFilter(corpus);
         Optional<Filter> payloadFilter = PayloadFilterTranslator.toQdrantFilter(filter);
 
         Filter.Builder combined = Filter.newBuilder();
@@ -106,8 +78,8 @@ public class HybridCaseRetriever implements CaseRetriever {
         Embedding denseEmbedding = embeddingModel.embed(TextSegment.from(query.searchText())).content();
 
         // Determine query limit: fetch more candidates if reranking
-        int queryLimit = rerankEnabled && reranker != null
-            ? Math.max(maxResults, rerankTopN)
+        int queryLimit = config.retrieval().rerankEnabled() && reranker != null
+            ? Math.max(maxResults, config.retrieval().rerankTopN())
             : maxResults;
 
         QueryPoints queryPoints;
@@ -123,24 +95,24 @@ public class HybridCaseRetriever implements CaseRetriever {
 
             PrefetchQuery.Builder densePrefetch = PrefetchQuery.newBuilder()
                 .setQuery(QueryFactory.nearest(denseEmbedding.vectorAsList()))
-                .setUsing(denseVectorName)
-                .setLimit(denseTopK);
-            if (quantizationType != DenseQuantization.NONE && oversampling.isPresent()) {
+                .setUsing(config.denseVectorName())
+                .setLimit(config.retrieval().denseTopK());
+            if (config.quantization().type() != DenseQuantization.NONE && config.quantization().oversampling().isPresent()) {
                 densePrefetch.setParams(quantizationSearchParams());
             }
             mergedFilter.ifPresent(densePrefetch::setFilter);
 
             PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
                 .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
-                .setUsing(sparseVectorName)
-                .setLimit(sparseTopK);
+                .setUsing(config.sparseVectorName())
+                .setLimit(config.retrieval().sparseTopK());
             mergedFilter.ifPresent(sparsePrefetch::setFilter);
 
             queryPoints = QueryPoints.newBuilder()
                 .setCollectionName(collection)
                 .addPrefetch(densePrefetch)
                 .addPrefetch(sparsePrefetch)
-                .setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(rrfK).build()))
+                .setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(config.retrieval().rrfK()).build()))
                 .setLimit(queryLimit)
                 .setWithPayload(WithPayloadSelectorFactory.enable(true))
                 .build();
@@ -149,10 +121,10 @@ public class HybridCaseRetriever implements CaseRetriever {
             QueryPoints.Builder builder = QueryPoints.newBuilder()
                 .setCollectionName(collection)
                 .setQuery(QueryFactory.nearest(denseEmbedding.vectorAsList()))
-                .setUsing(denseVectorName)
+                .setUsing(config.denseVectorName())
                 .setLimit(queryLimit)
                 .setWithPayload(WithPayloadSelectorFactory.enable(true));
-            if (quantizationType != DenseQuantization.NONE && oversampling.isPresent()) {
+            if (config.quantization().type() != DenseQuantization.NONE && config.quantization().oversampling().isPresent()) {
                 builder.setParams(quantizationSearchParams());
             }
             mergedFilter.ifPresent(builder::setFilter);
@@ -188,7 +160,7 @@ public class HybridCaseRetriever implements CaseRetriever {
         }
 
         // Optional cross-encoder reranking
-        if (rerankEnabled && reranker != null && !chunks.isEmpty()) {
+        if (config.retrieval().rerankEnabled() && reranker != null && !chunks.isEmpty()) {
             List<String> texts = new ArrayList<>(chunks.size());
             for (RetrievedChunk chunk : chunks) {
                 texts.add(chunk.content());
@@ -245,7 +217,7 @@ public class HybridCaseRetriever implements CaseRetriever {
     private SearchParams quantizationSearchParams() {
         return SearchParams.newBuilder()
             .setQuantization(QuantizationSearchParams.newBuilder()
-                .setOversampling(oversampling.getAsDouble())
+                .setOversampling(config.quantization().oversampling().getAsDouble())
                 .setRescore(true)
                 .build())
             .build();

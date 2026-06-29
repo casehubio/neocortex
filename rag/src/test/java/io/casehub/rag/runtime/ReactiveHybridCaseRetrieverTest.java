@@ -17,7 +17,6 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
 import java.util.Map;
-import java.util.OptionalDouble;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -60,23 +59,16 @@ class ReactiveHybridCaseRetrieverTest {
 
         TenantGuard guard = TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT));
 
+        RagConfig config = RagTestFixtures.stubConfig();
+
         store = new QdrantEmbeddingIngestor(
             client, embeddingModel, sparseEmbedder,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
-            guard,
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            guard, config
         );
 
         retriever = new ReactiveHybridCaseRetriever(
             client, embeddingModel, sparseEmbedder,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
-            64, 64, 60,
-            false, 10, null,
-            guard,
-            DenseQuantization.NONE, OptionalDouble.empty()
+            guard, null, config
         );
     }
 
@@ -143,13 +135,11 @@ class ReactiveHybridCaseRetrieverTest {
         TenantGuard noTenantGuard = TenantGuard.of(null);
         EmbeddingModel model = new RagTestFixtures.StubEmbeddingModel(DENSE_DIM);
 
+        RagConfig noTenantConfig = RagTestFixtures.stubConfig();
+
         QdrantEmbeddingIngestor noTenantStore = new QdrantEmbeddingIngestor(
             client, model, null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
-            noTenantGuard,
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            noTenantGuard, noTenantConfig
         );
 
         CorpusRef corpus = uniqueCorpus();
@@ -159,12 +149,7 @@ class ReactiveHybridCaseRetrieverTest {
 
         ReactiveHybridCaseRetriever noTenantRetriever = new ReactiveHybridCaseRetriever(
             client, model, null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
-            64, 64, 60,
-            false, 10, null,
-            noTenantGuard,
-            DenseQuantization.NONE, OptionalDouble.empty()
+            noTenantGuard, null, noTenantConfig
         );
 
         List<RetrievedChunk> results = noTenantRetriever.retrieve(

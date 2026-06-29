@@ -16,6 +16,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -59,11 +61,8 @@ class QdrantEmbeddingIngestorTest {
 
         store = new QdrantEmbeddingIngestor(
             client, embeddingModel, sparseEmbedder,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            RagTestFixtures.stubConfig()
         );
     }
 
@@ -173,11 +172,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null, // no sparse embedder
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            RagTestFixtures.stubConfig()
         );
 
         CorpusRef corpus = uniqueCorpus();
@@ -235,11 +231,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(null),
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            RagTestFixtures.stubConfig()
         );
 
         CorpusRef corpus = uniqueCorpus();
@@ -260,11 +253,8 @@ class QdrantEmbeddingIngestorTest {
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             new SparseEmbedder(InMemoryInferenceModel.returning(
                 0.5f, 0.0f, 0.3f, 0.0f, 0.8f, 0.0f, 0.0f, 0.2f)),
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            2,
-            DenseQuantization.NONE, true);
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), 2, 64, 64, 40, 60, false, 10, false));
 
         CorpusRef corpus = uniqueCorpus();
         batchedStore.ingest(corpus, List.of(
@@ -285,11 +275,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null, // dense-only for simplicity
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            2,
-            DenseQuantization.NONE, true);
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), 2, 64, 64, 40, 60, false, 10, false));
 
         CorpusRef corpus = uniqueCorpus();
         // Batch 1: [A#0, A#1], Batch 2: [A#2]
@@ -315,11 +302,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            1,
-            DenseQuantization.NONE, true);
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), 1, 64, 64, 40, 60, false, 10, false));
 
         CorpusRef corpus = uniqueCorpus();
         batchedStore.ingest(corpus, List.of(
@@ -337,11 +321,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            0,
-            DenseQuantization.NONE, true))
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), 0, 64, 64, 40, 60, false, 10, false)))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("batchSize");
     }
@@ -352,11 +333,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.BINARY, true
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.BINARY, true, OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE, 64, 64, 40, 60, false, 10, false)
         );
 
         CorpusRef corpus = uniqueCorpus();
@@ -379,11 +357,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.SCALAR, true
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.SCALAR, true, OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE, 64, 64, 40, 60, false, 10, false)
         );
 
         CorpusRef corpus = uniqueCorpus();
@@ -430,11 +405,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(2),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            RagTestFixtures.stubConfig()
         );
 
         assertThatThrownBy(() -> wrongDimStore.ingest(corpus, List.of(
@@ -522,11 +494,8 @@ class QdrantEmbeddingIngestorTest {
             client,
             new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
             null,
-            TenancyStrategy.SEPARATE_COLLECTIONS,
-            "dense", "sparse",
             TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            Integer.MAX_VALUE,
-            DenseQuantization.NONE, true
+            RagTestFixtures.stubConfig()
         );
 
         // Second ingest on existing collection with indexes already present
