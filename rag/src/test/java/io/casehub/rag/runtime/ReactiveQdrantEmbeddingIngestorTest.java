@@ -419,6 +419,7 @@ class ReactiveQdrantEmbeddingIngestorTest {
         assertThatThrownBy(() -> noSparseStore.ingest(corpus, List.of(
             new ChunkInput("content", "doc-1", Map.of())
         )).await().indefinitely())
+            .isInstanceOf(IllegalStateException.class)
             .hasMessageContaining("content")
             .hasMessageContaining("Text")
             .hasMessageContaining("Keyword");
