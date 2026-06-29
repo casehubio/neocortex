@@ -400,6 +400,82 @@ class ReactiveQdrantEmbeddingIngestorTest {
             .hasMessageContaining("Keyword");
     }
 
+    @Test
+    void ensureCollectionCreatesBm25SparseVector() throws Exception {
+        ReactiveQdrantEmbeddingIngestor bm25Store = new ReactiveQdrantEmbeddingIngestor(
+            client,
+            new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            null,
+            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE, 64, 64, 40, 60, false, 10, true));
+
+        CorpusRef corpus = uniqueCorpus();
+        bm25Store.ingest(corpus, List.of(
+            new ChunkInput("content", "doc-1", Map.of())
+        )).await().indefinitely();
+
+        var info = client.getCollectionInfoAsync(
+            TenancyStrategy.SEPARATE_COLLECTIONS.collectionName(corpus)).get();
+        var sparseVectors = info.getConfig().getParams().getSparseVectorsConfig().getMapMap();
+
+        assertThat(sparseVectors).containsKey("bm25");
+        assertThat(sparseVectors.get("bm25").getModifier())
+            .isEqualTo(io.qdrant.client.grpc.Collections.Modifier.Idf);
+    }
+
+    @Test
+    void ensureCollectionRejectsMissingBm25Vector() throws Exception {
+        CorpusRef corpus = uniqueCorpus();
+        String collection = TenancyStrategy.SEPARATE_COLLECTIONS.collectionName(corpus);
+
+        var denseParams = io.qdrant.client.grpc.Collections.VectorParams.newBuilder()
+            .setSize(DENSE_DIM)
+            .setDistance(io.qdrant.client.grpc.Collections.Distance.Cosine).build();
+        client.createCollectionAsync(
+            io.qdrant.client.grpc.Collections.CreateCollection.newBuilder()
+                .setCollectionName(collection)
+                .setVectorsConfig(io.qdrant.client.grpc.Collections.VectorsConfig.newBuilder()
+                    .setParamsMap(io.qdrant.client.grpc.Collections.VectorParamsMap.newBuilder()
+                        .putMap("dense", denseParams).build()).build())
+                .build()).get();
+
+        ReactiveQdrantEmbeddingIngestor bm25Store = new ReactiveQdrantEmbeddingIngestor(
+            client,
+            new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            null,
+            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+            RagTestFixtures.stubConfig("dense", "sparse", "bm25", TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true, OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE, 64, 64, 40, 60, false, 10, true));
+
+        assertThatThrownBy(() -> bm25Store.ingest(corpus, List.of(
+            new ChunkInput("content", "doc-1", Map.of())
+        )).await().indefinitely())
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessageContaining("bm25");
+    }
+
+    @Test
+    void ensureCollectionRejectsMissingSparseVector() throws Exception {
+        CorpusRef corpus = uniqueCorpus();
+        String collection = TenancyStrategy.SEPARATE_COLLECTIONS.collectionName(corpus);
+
+        var denseParams = io.qdrant.client.grpc.Collections.VectorParams.newBuilder()
+            .setSize(DENSE_DIM)
+            .setDistance(io.qdrant.client.grpc.Collections.Distance.Cosine).build();
+        client.createCollectionAsync(
+            io.qdrant.client.grpc.Collections.CreateCollection.newBuilder()
+                .setCollectionName(collection)
+                .setVectorsConfig(io.qdrant.client.grpc.Collections.VectorsConfig.newBuilder()
+                    .setParamsMap(io.qdrant.client.grpc.Collections.VectorParamsMap.newBuilder()
+                        .putMap("dense", denseParams).build()).build())
+                .build()).get();
+
+        assertThatThrownBy(() -> store.ingest(corpus, List.of(
+            new ChunkInput("content", "doc-1", Map.of())
+        )).await().indefinitely())
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessageContaining("sparse");
+    }
+
     // --- helpers ---
 
     private CorpusRef uniqueCorpus() {

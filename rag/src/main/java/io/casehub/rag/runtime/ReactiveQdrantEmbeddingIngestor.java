@@ -16,6 +16,7 @@ import io.qdrant.client.grpc.Collections.Distance;
 import io.qdrant.client.grpc.Collections.PayloadIndexParams;
 import io.qdrant.client.grpc.Collections.PayloadSchemaInfo;
 import io.qdrant.client.grpc.Collections.PayloadSchemaType;
+import io.qdrant.client.grpc.Collections.Modifier;
 import io.qdrant.client.grpc.Collections.SparseVectorConfig;
 import io.qdrant.client.grpc.Collections.SparseVectorParams;
 import io.qdrant.client.grpc.Collections.TextIndexParams;
@@ -51,6 +52,7 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
     private final SparseEmbedder sparseEmbedder;
     private final TenantGuard tenantGuard;
     private final RagConfig config;
+    private final BM25IndexRegistry bm25Registry;
 
     private final ConcurrentHashMap<String, Uni<Void>> ensuredCollections = new ConcurrentHashMap<>();
 
@@ -59,7 +61,8 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
             EmbeddingModel embeddingModel,
             SparseEmbedder sparseEmbedder,
             TenantGuard tenantGuard,
-            RagConfig config) {
+            RagConfig config,
+            BM25IndexRegistry bm25Registry) {
         if (config.embeddingBatchSize() <= 0) {
             throw new IllegalArgumentException("batchSize must be positive, got: " + config.embeddingBatchSize());
         }
@@ -68,6 +71,18 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
         this.sparseEmbedder = sparseEmbedder;
         this.tenantGuard = tenantGuard;
         this.config = config;
+        this.bm25Registry = bm25Registry;
+    }
+
+    // Test-convenience constructor
+    ReactiveQdrantEmbeddingIngestor(
+            QdrantClient client,
+            EmbeddingModel embeddingModel,
+            SparseEmbedder sparseEmbedder,
+            TenantGuard tenantGuard,
+            RagConfig config) {
+        this(client, embeddingModel, sparseEmbedder, tenantGuard, config,
+            new BM25IndexRegistry(config.tenancyStrategy()));
     }
 
     @Override
@@ -114,11 +129,19 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                                 points.add(QdrantPointBuilder.buildPoint(batch.get(i), corpus,
                                     embeddings.dense().get(i),
                                     embeddings.sparse() != null ? embeddings.sparse().get(i) : null,
-                                    chunkIndices[start + i], config.denseVectorName(), config.sparseVectorName()));
+                                    chunkIndices[start + i], config.denseVectorName(), config.sparseVectorName(),
+                                    config.bm25Enabled(), config.bm25VectorName()));
                             }
                             return QdrantFutures.toUni(client.upsertAsync(collection, points))
-                                .invoke(() -> LOG.fine(() -> "Ingested batch " + (batchNum + 1) + "/" + totalBatches
-                                    + " (" + end + "/" + chunks.size() + " chunks)"))
+                                .invoke(() -> {
+                                    // Update BM25 index
+                                    for (ChunkInput chunk : batch) {
+                                        bm25Registry.addChunk(corpus, chunk.sourceDocumentId(), chunk.content(),
+                                            chunk.metadata(), chunk.listMetadata());
+                                    }
+                                    LOG.fine(() -> "Ingested batch " + (batchNum + 1) + "/" + totalBatches
+                                        + " (" + end + "/" + chunks.size() + " chunks)");
+                                })
                                 .replaceWithVoid();
                         });
                     })
@@ -139,6 +162,7 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                 .ifPresent(tf -> tf.getMustList().forEach(filterBuilder::addMust));
 
             return QdrantFutures.toUni(client.deleteAsync(collection, filterBuilder.build()))
+                .invoke(() -> bm25Registry.removeDocument(corpus, sourceDocumentId))
                 .replaceWithVoid();
         });
     }
@@ -151,14 +175,19 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
 
             if (config.tenancyStrategy() == TenancyStrategy.SEPARATE_COLLECTIONS) {
                 return QdrantFutures.toUni(client.deleteCollectionAsync(collection))
-                    .invoke(() -> ensuredCollections.remove(collection))
+                    .invoke(() -> {
+                        ensuredCollections.remove(collection);
+                        bm25Registry.clear(corpus);
+                    })
                     .replaceWithVoid();
             } else {
                 Optional<Filter> tenantFilter = config.tenancyStrategy().tenantFilter(corpus);
                 if (tenantFilter.isPresent()) {
                     return QdrantFutures.toUni(client.deleteAsync(collection, tenantFilter.get()))
+                        .invoke(() -> bm25Registry.clear(corpus))
                         .replaceWithVoid();
                 }
+                bm25Registry.clear(corpus);
                 return Uni.createFrom().voidItem();
             }
         });
@@ -199,6 +228,20 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                                             + ") does not match existing collection dimension ("
                                             + existingDim + ") for collection '" + k
                                             + "'. Re-index the collection or adjust matryoshka.dimension.");
+                                }
+                                var existingSparse = info.getConfig().getParams()
+                                    .getSparseVectorsConfig().getMapMap();
+                                if (sparseEmbedder != null && !existingSparse.containsKey(config.sparseVectorName())) {
+                                    throw new IllegalStateException(
+                                        "Existing collection '" + k
+                                            + "' is missing required sparse vector '" + config.sparseVectorName()
+                                            + "'. Re-create the collection with sparse vector support.");
+                                }
+                                if (config.bm25Enabled() && !existingSparse.containsKey(config.bm25VectorName())) {
+                                    throw new IllegalStateException(
+                                        "Existing collection '" + k
+                                            + "' is missing required sparse vector '" + config.bm25VectorName()
+                                            + "'. Re-create the collection with BM25 support.");
                                 }
                                 return ensurePayloadIndexes(k, info.getPayloadSchemaMap());
                             });
@@ -269,11 +312,16 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
         CreateCollection.Builder builder = CreateCollection.newBuilder()
             .setCollectionName(collection)
             .setVectorsConfig(VectorsConfig.newBuilder().setParamsMap(paramsMap).build());
-        if (sparseEmbedder != null) {
-            SparseVectorConfig sparseConfig = SparseVectorConfig.newBuilder()
-                .putMap(config.sparseVectorName(), SparseVectorParams.getDefaultInstance())
-                .build();
-            builder.setSparseVectorsConfig(sparseConfig);
+        if (sparseEmbedder != null || config.bm25Enabled()) {
+            SparseVectorConfig.Builder sparseConfigBuilder = SparseVectorConfig.newBuilder();
+            if (sparseEmbedder != null) {
+                sparseConfigBuilder.putMap(config.sparseVectorName(), SparseVectorParams.getDefaultInstance());
+            }
+            if (config.bm25Enabled()) {
+                sparseConfigBuilder.putMap(config.bm25VectorName(),
+                    SparseVectorParams.newBuilder().setModifier(Modifier.Idf).build());
+            }
+            builder.setSparseVectorsConfig(sparseConfigBuilder.build());
         }
         return builder.build();
     }
