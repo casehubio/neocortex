@@ -19,7 +19,6 @@ public class RagBeanProducer {
     @Inject Instance<SparseEmbedder> sparseEmbedderInstance;
     @Inject Instance<CrossEncoderReranker> rerankerInstance;
     @Inject Instance<CurrentPrincipal> currentPrincipalInstance;
-    @Inject BM25IndexRegistry bm25Registry;
 
     private EmbeddingModel effectiveEmbeddingModel() {
         return config.matryoshka().dimension().isPresent()
@@ -48,7 +47,7 @@ public class RagBeanProducer {
     @ApplicationScoped
     QdrantEmbeddingIngestor corpusStore() {
         return new QdrantEmbeddingIngestor(client, effectiveEmbeddingModel(),
-            resolveSparseEmbedder(), resolveTenantGuard(), config, bm25Registry);
+            resolveSparseEmbedder(), resolveTenantGuard(), config);
     }
 
     @Produces

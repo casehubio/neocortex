@@ -52,7 +52,6 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
     private final SparseEmbedder sparseEmbedder;
     private final TenantGuard tenantGuard;
     private final RagConfig config;
-    private final BM25IndexRegistry bm25Registry;
 
     private final ConcurrentHashMap<String, Uni<Void>> ensuredCollections = new ConcurrentHashMap<>();
 
@@ -61,8 +60,7 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
             EmbeddingModel embeddingModel,
             SparseEmbedder sparseEmbedder,
             TenantGuard tenantGuard,
-            RagConfig config,
-            BM25IndexRegistry bm25Registry) {
+            RagConfig config) {
         if (config.embeddingBatchSize() <= 0) {
             throw new IllegalArgumentException("batchSize must be positive, got: " + config.embeddingBatchSize());
         }
@@ -71,18 +69,6 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
         this.sparseEmbedder = sparseEmbedder;
         this.tenantGuard = tenantGuard;
         this.config = config;
-        this.bm25Registry = bm25Registry;
-    }
-
-    // Test-convenience constructor
-    ReactiveQdrantEmbeddingIngestor(
-            QdrantClient client,
-            EmbeddingModel embeddingModel,
-            SparseEmbedder sparseEmbedder,
-            TenantGuard tenantGuard,
-            RagConfig config) {
-        this(client, embeddingModel, sparseEmbedder, tenantGuard, config,
-            new BM25IndexRegistry(config.tenancyStrategy()));
     }
 
     @Override
@@ -134,11 +120,6 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                             }
                             return QdrantFutures.toUni(client.upsertAsync(collection, points))
                                 .invoke(() -> {
-                                    // Update BM25 index
-                                    for (ChunkInput chunk : batch) {
-                                        bm25Registry.addChunk(corpus, chunk.sourceDocumentId(), chunk.content(),
-                                            chunk.metadata(), chunk.listMetadata());
-                                    }
                                     LOG.fine(() -> "Ingested batch " + (batchNum + 1) + "/" + totalBatches
                                         + " (" + end + "/" + chunks.size() + " chunks)");
                                 })
@@ -162,7 +143,6 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
                 .ifPresent(tf -> tf.getMustList().forEach(filterBuilder::addMust));
 
             return QdrantFutures.toUni(client.deleteAsync(collection, filterBuilder.build()))
-                .invoke(() -> bm25Registry.removeDocument(corpus, sourceDocumentId))
                 .replaceWithVoid();
         });
     }
@@ -175,19 +155,14 @@ public class ReactiveQdrantEmbeddingIngestor implements ReactiveEmbeddingIngesto
 
             if (config.tenancyStrategy() == TenancyStrategy.SEPARATE_COLLECTIONS) {
                 return QdrantFutures.toUni(client.deleteCollectionAsync(collection))
-                    .invoke(() -> {
-                        ensuredCollections.remove(collection);
-                        bm25Registry.clear(corpus);
-                    })
+                    .invoke(() -> ensuredCollections.remove(collection))
                     .replaceWithVoid();
             } else {
                 Optional<Filter> tenantFilter = config.tenancyStrategy().tenantFilter(corpus);
                 if (tenantFilter.isPresent()) {
                     return QdrantFutures.toUni(client.deleteAsync(collection, tenantFilter.get()))
-                        .invoke(() -> bm25Registry.clear(corpus))
                         .replaceWithVoid();
                 }
-                bm25Registry.clear(corpus);
                 return Uni.createFrom().voidItem();
             }
         });

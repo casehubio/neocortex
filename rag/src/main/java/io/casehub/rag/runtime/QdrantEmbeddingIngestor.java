@@ -48,7 +48,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
     private final SparseEmbedder sparseEmbedder;
     private final TenantGuard tenantGuard;
     private final RagConfig config;
-    private final BM25IndexRegistry bm25Registry;
 
     private final Set<String> knownCollections = ConcurrentHashMap.newKeySet();
 
@@ -57,8 +56,7 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
             EmbeddingModel embeddingModel,
             SparseEmbedder sparseEmbedder,
             TenantGuard tenantGuard,
-            RagConfig config,
-            BM25IndexRegistry bm25Registry) {
+            RagConfig config) {
         if (config.embeddingBatchSize() <= 0) {
             throw new IllegalArgumentException("batchSize must be positive, got: " + config.embeddingBatchSize());
         }
@@ -67,18 +65,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         this.sparseEmbedder = sparseEmbedder;
         this.tenantGuard = tenantGuard;
         this.config = config;
-        this.bm25Registry = bm25Registry;
-    }
-
-    // Test-convenience constructor
-    QdrantEmbeddingIngestor(
-            QdrantClient client,
-            EmbeddingModel embeddingModel,
-            SparseEmbedder sparseEmbedder,
-            TenantGuard tenantGuard,
-            RagConfig config) {
-        this(client, embeddingModel, sparseEmbedder, tenantGuard, config,
-            new BM25IndexRegistry(config.tenancyStrategy()));
     }
 
     @Override
@@ -128,12 +114,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
                 throw new RuntimeException("Upsert failed", e.getCause());
             }
 
-            // Update BM25 index
-            for (ChunkInput chunk : batch) {
-                bm25Registry.addChunk(corpus, chunk.sourceDocumentId(), chunk.content(),
-                    chunk.metadata(), chunk.listMetadata());
-            }
-
             final int logBatchNum = batchNum + 1;
             final int logEnd = end;
             LOG.fine(() -> "Ingested batch " + logBatchNum + "/" + totalBatches
@@ -160,9 +140,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         } catch (ExecutionException e) {
             throw new RuntimeException("Delete failed", e.getCause());
         }
-
-        // Remove from BM25 index
-        bm25Registry.removeDocument(corpus, sourceDocumentId);
     }
 
     @Override
@@ -188,9 +165,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         } catch (ExecutionException e) {
             throw new RuntimeException("DeleteCorpus failed", e.getCause());
         }
-
-        // Clear BM25 index
-        bm25Registry.clear(corpus);
     }
 
     @Override
