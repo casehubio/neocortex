@@ -56,6 +56,6 @@ public class RagBeanProducer {
     HybridCaseRetriever caseRetriever() {
         return new HybridCaseRetriever(client, effectiveEmbeddingModel(),
             resolveSparseEmbedder(), resolveTenantGuard(),
-            resolveReranker(), config, bm25Registry);
+            resolveReranker(), config);
     }
 }

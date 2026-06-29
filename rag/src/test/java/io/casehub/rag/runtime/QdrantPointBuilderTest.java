@@ -130,6 +130,19 @@ class QdrantPointBuilderTest {
     }
 
     @Test
+    void buildPointRejectsTenantIdInListMetadata() {
+        ChunkInput chunk = new ChunkInput("text", "doc-1", Map.of(),
+            Map.of("tenantId", List.of("evil")));
+        Embedding embedding = Embedding.from(new float[]{0.1f, 0.2f});
+        CorpusRef corpus = new CorpusRef("t1", "corpus");
+
+        assertThat(catchThrowable(() -> QdrantPointBuilder.buildPoint(
+            chunk, corpus, embedding, null, 0, "dense", "sparse", false, "bm25")))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("tenantId");
+    }
+
+    @Test
     void buildPointWithBm25Vector() {
         ChunkInput chunk = new ChunkInput("ConcurrentHashMap is useful", "doc-1", Map.of());
         Embedding embedding = Embedding.from(new float[]{0.1f, 0.2f});

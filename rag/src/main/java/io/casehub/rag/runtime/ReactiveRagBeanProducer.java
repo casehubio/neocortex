@@ -60,6 +60,6 @@ public class ReactiveRagBeanProducer {
     ReactiveHybridCaseRetriever caseRetriever() {
         return new ReactiveHybridCaseRetriever(client, effectiveEmbeddingModel(),
             resolveSparseEmbedder(), resolveTenantGuard(),
-            resolveReranker(), config, bm25Registry);
+            resolveReranker(), config);
     }
 }

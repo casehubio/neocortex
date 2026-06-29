@@ -87,6 +87,12 @@ final class QdrantPointBuilder {
                     "metadata key '" + key + "' conflicts with reserved Qdrant payload field");
             }
         }
+        for (String key : chunk.listMetadata().keySet()) {
+            if (QDRANT_RESERVED_KEYS.contains(key)) {
+                throw new IllegalArgumentException(
+                    "listMetadata key '" + key + "' conflicts with reserved Qdrant payload field");
+            }
+        }
 
         for (Map.Entry<String, String> meta : chunk.metadata().entrySet()) {
             payload.put(meta.getKey(), ValueFactory.value(meta.getValue()));

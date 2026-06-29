@@ -41,26 +41,7 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
     private final TenantGuard tenantGuard;
     private final CrossEncoderReranker reranker;
     private final RagConfig config;
-    private final BM25IndexRegistry bm25Registry;
 
-    ReactiveHybridCaseRetriever(
-            QdrantClient client,
-            EmbeddingModel embeddingModel,
-            SparseEmbedder sparseEmbedder,
-            TenantGuard tenantGuard,
-            CrossEncoderReranker reranker,
-            RagConfig config,
-            BM25IndexRegistry bm25Registry) {
-        this.client = client;
-        this.embeddingModel = embeddingModel;
-        this.sparseEmbedder = sparseEmbedder;
-        this.tenantGuard = tenantGuard;
-        this.reranker = reranker;
-        this.config = config;
-        this.bm25Registry = bm25Registry;
-    }
-
-    /** Backward-compatible constructor without BM25IndexRegistry. */
     ReactiveHybridCaseRetriever(
             QdrantClient client,
             EmbeddingModel embeddingModel,
@@ -68,7 +49,12 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
             TenantGuard tenantGuard,
             CrossEncoderReranker reranker,
             RagConfig config) {
-        this(client, embeddingModel, sparseEmbedder, tenantGuard, reranker, config, null);
+        this.client = client;
+        this.embeddingModel = embeddingModel;
+        this.sparseEmbedder = sparseEmbedder;
+        this.tenantGuard = tenantGuard;
+        this.reranker = reranker;
+        this.config = config;
     }
 
     @Override
