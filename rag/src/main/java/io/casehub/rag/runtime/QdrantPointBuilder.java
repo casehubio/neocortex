@@ -67,6 +67,10 @@ final class QdrantPointBuilder {
         for (Map.Entry<String, String> meta : chunk.metadata().entrySet()) {
             payload.put(meta.getKey(), ValueFactory.value(meta.getValue()));
         }
+        for (Map.Entry<String, List<String>> meta : chunk.listMetadata().entrySet()) {
+            payload.put(meta.getKey(), ValueFactory.list(
+                meta.getValue().stream().map(ValueFactory::value).toList()));
+        }
 
         return PointStruct.newBuilder()
             .setId(PointIdFactory.id(pointId))

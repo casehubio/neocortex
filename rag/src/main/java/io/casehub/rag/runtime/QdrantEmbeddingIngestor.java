@@ -322,6 +322,9 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         checkIndexType(existingSchema, "content", PayloadSchemaType.Text, collection);
         checkIndexType(existingSchema, "sourceDocumentId", PayloadSchemaType.Keyword, collection);
         checkIndexType(existingSchema, "tenantId", PayloadSchemaType.Keyword, collection);
+        checkIndexType(existingSchema, "domain", PayloadSchemaType.Keyword, collection);
+        checkIndexType(existingSchema, "type", PayloadSchemaType.Keyword, collection);
+        checkIndexType(existingSchema, "tags", PayloadSchemaType.Keyword, collection);
 
         if (!existingSchema.containsKey("content")) {
             PayloadIndexParams textParams = PayloadIndexParams.newBuilder()
@@ -341,6 +344,18 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         }
         if (!existingSchema.containsKey("tenantId")) {
             client.createPayloadIndexAsync(collection, "tenantId",
+                PayloadSchemaType.Keyword, null, true, null, null).get();
+        }
+        if (!existingSchema.containsKey("domain")) {
+            client.createPayloadIndexAsync(collection, "domain",
+                PayloadSchemaType.Keyword, null, true, null, null).get();
+        }
+        if (!existingSchema.containsKey("type")) {
+            client.createPayloadIndexAsync(collection, "type",
+                PayloadSchemaType.Keyword, null, true, null, null).get();
+        }
+        if (!existingSchema.containsKey("tags")) {
+            client.createPayloadIndexAsync(collection, "tags",
                 PayloadSchemaType.Keyword, null, true, null, null).get();
         }
     }
