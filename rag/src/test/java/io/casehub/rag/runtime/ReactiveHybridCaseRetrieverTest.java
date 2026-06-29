@@ -17,6 +17,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -154,6 +156,73 @@ class ReactiveHybridCaseRetrieverTest {
 
         List<RetrievedChunk> results = noTenantRetriever.retrieve(
             RetrievalQuery.of("searchable"), corpus, 10, null).await().indefinitely();
+        assertThat(results).isNotEmpty();
+    }
+
+    @Test
+    void bm25OnlyModeIngestAndRetrieve() {
+        // Dense + BM25, no SPLADE
+        RagConfig bm25Config = RagTestFixtures.stubConfig("dense", "sparse", "bm25",
+            TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true,
+            OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE,
+            64, 64, 40, 60, false, 10, true);
+
+        QdrantEmbeddingIngestor bm25Store = new QdrantEmbeddingIngestor(
+            client, new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            null, TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)), bm25Config);
+
+        ReactiveHybridCaseRetriever bm25Retriever = new ReactiveHybridCaseRetriever(
+            client, new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            null, TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+            null, bm25Config);
+
+        CorpusRef corpus = uniqueCorpus();
+        bm25Store.ingest(corpus, List.of(
+            new ChunkInput("ConcurrentHashMap is thread-safe", "doc-1",
+                Map.of("category", "java")),
+            new ChunkInput("Python asyncio event loop", "doc-2",
+                Map.of("category", "python"))
+        ));
+
+        List<RetrievedChunk> results = bm25Retriever.retrieve(
+            RetrievalQuery.of("HashMap"), corpus, 10, null)
+            .await().indefinitely();
+
+        assertThat(results).isNotEmpty();
+    }
+
+    @Test
+    void threeWayRrfIngestAndRetrieve() {
+        // Dense + SPLADE + BM25
+        InMemoryInferenceModel spladeModel = InMemoryInferenceModel.returning(
+            0.5f, 0.0f, 0.3f, 0.0f, 0.8f, 0.0f, 0.0f, 0.2f);
+        SparseEmbedder sparseEmbedder = new SparseEmbedder(spladeModel);
+
+        RagConfig threeWayConfig = RagTestFixtures.stubConfig("dense", "sparse", "bm25",
+            TenancyStrategy.SEPARATE_COLLECTIONS, DenseQuantization.NONE, true,
+            OptionalDouble.empty(), OptionalInt.empty(), Integer.MAX_VALUE,
+            64, 64, 40, 60, false, 10, true);
+
+        QdrantEmbeddingIngestor store3 = new QdrantEmbeddingIngestor(
+            client, new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            sparseEmbedder, TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+            threeWayConfig);
+
+        ReactiveHybridCaseRetriever retriever3 = new ReactiveHybridCaseRetriever(
+            client, new RagTestFixtures.StubEmbeddingModel(DENSE_DIM),
+            sparseEmbedder, TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+            null, threeWayConfig);
+
+        CorpusRef corpus = uniqueCorpus();
+        store3.ingest(corpus, List.of(
+            new ChunkInput("ApplicationScoped CDI bean", "doc-1", Map.of()),
+            new ChunkInput("Quarkus REST endpoint", "doc-2", Map.of())
+        ));
+
+        List<RetrievedChunk> results = retriever3.retrieve(
+            RetrievalQuery.of("CDI bean"), corpus, 10, null)
+            .await().indefinitely();
+
         assertThat(results).isNotEmpty();
     }
 

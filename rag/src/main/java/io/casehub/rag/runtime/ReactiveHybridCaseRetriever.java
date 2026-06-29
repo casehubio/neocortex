@@ -16,6 +16,7 @@ import io.qdrant.client.QdrantClient;
 import io.qdrant.client.WithPayloadSelectorFactory;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.JsonWithInt.Value;
+import io.qdrant.client.grpc.Points.Document;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.Rrf;
@@ -40,6 +41,7 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
     private final TenantGuard tenantGuard;
     private final CrossEncoderReranker reranker;
     private final RagConfig config;
+    private final BM25IndexRegistry bm25Registry;
 
     ReactiveHybridCaseRetriever(
             QdrantClient client,
@@ -47,13 +49,26 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
             SparseEmbedder sparseEmbedder,
             TenantGuard tenantGuard,
             CrossEncoderReranker reranker,
-            RagConfig config) {
+            RagConfig config,
+            BM25IndexRegistry bm25Registry) {
         this.client = client;
         this.embeddingModel = embeddingModel;
         this.sparseEmbedder = sparseEmbedder;
         this.tenantGuard = tenantGuard;
         this.reranker = reranker;
         this.config = config;
+        this.bm25Registry = bm25Registry;
+    }
+
+    /** Backward-compatible constructor without BM25IndexRegistry. */
+    ReactiveHybridCaseRetriever(
+            QdrantClient client,
+            EmbeddingModel embeddingModel,
+            SparseEmbedder sparseEmbedder,
+            TenantGuard tenantGuard,
+            CrossEncoderReranker reranker,
+            RagConfig config) {
+        this(client, embeddingModel, sparseEmbedder, tenantGuard, reranker, config, null);
     }
 
     @Override
@@ -78,7 +93,7 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
                     }
                     return Uni.createFrom().item(() -> embedQuery(query))
                         .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                        .chain(embeddings -> executeQuery(collection, mergedFilter,
+                        .chain(embeddings -> executeQuery(query, collection, mergedFilter,
                             embeddings, maxResults))
                         .map(this::mapToChunks)
                         .chain(chunks -> maybeRerank(query, chunks, maxResults));
@@ -93,22 +108,19 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
         return new QueryEmbeddings(denseEmbedding, sparseMap);
     }
 
-    private Uni<List<ScoredPoint>> executeQuery(String collection,
+    private Uni<List<ScoredPoint>> executeQuery(RetrievalQuery query, String collection,
             Optional<Filter> mergedFilter, QueryEmbeddings embeddings, int maxResults) {
         int queryLimit = config.retrieval().rerankEnabled() && reranker != null
             ? Math.max(maxResults, config.retrieval().rerankTopN())
             : maxResults;
 
         QueryPoints queryPoints;
-        if (embeddings.sparse != null) {
-            // Hybrid mode: dense + sparse prefetch with RRF fusion
-            List<Float> sparseValues = new ArrayList<>(embeddings.sparse.size());
-            List<Integer> sparseIndices = new ArrayList<>(embeddings.sparse.size());
-            for (Map.Entry<Integer, Float> entry : embeddings.sparse.entrySet()) {
-                sparseIndices.add(entry.getKey());
-                sparseValues.add(entry.getValue());
-            }
+        boolean useRrf = embeddings.sparse != null || config.bm25Enabled();
+        if (useRrf) {
+            QueryPoints.Builder qb = QueryPoints.newBuilder()
+                .setCollectionName(collection);
 
+            // Dense prefetch (always present in RRF mode)
             PrefetchQuery.Builder densePrefetch = PrefetchQuery.newBuilder()
                 .setQuery(QueryFactory.nearest(embeddings.dense.vectorAsList()))
                 .setUsing(config.denseVectorName())
@@ -117,23 +129,46 @@ public class ReactiveHybridCaseRetriever implements ReactiveCaseRetriever {
                 densePrefetch.setParams(quantizationSearchParams());
             }
             mergedFilter.ifPresent(densePrefetch::setFilter);
+            qb.addPrefetch(densePrefetch);
 
-            PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
-                .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
-                .setUsing(config.sparseVectorName())
-                .setLimit(config.retrieval().sparseTopK());
-            mergedFilter.ifPresent(sparsePrefetch::setFilter);
+            // SPLADE prefetch (when available)
+            if (embeddings.sparse != null) {
+                List<Float> sparseValues = new ArrayList<>(embeddings.sparse.size());
+                List<Integer> sparseIndices = new ArrayList<>(embeddings.sparse.size());
+                for (Map.Entry<Integer, Float> entry : embeddings.sparse.entrySet()) {
+                    sparseIndices.add(entry.getKey());
+                    sparseValues.add(entry.getValue());
+                }
 
-            queryPoints = QueryPoints.newBuilder()
-                .setCollectionName(collection)
-                .addPrefetch(densePrefetch)
-                .addPrefetch(sparsePrefetch)
-                .setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(config.retrieval().rrfK()).build()))
-                .setLimit(queryLimit)
-                .setWithPayload(WithPayloadSelectorFactory.enable(true))
-                .build();
+                PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
+                    .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
+                    .setUsing(config.sparseVectorName())
+                    .setLimit(config.retrieval().sparseTopK());
+                mergedFilter.ifPresent(sparsePrefetch::setFilter);
+                qb.addPrefetch(sparsePrefetch);
+            }
+
+            // BM25 prefetch (when enabled)
+            if (config.bm25Enabled()) {
+                String expandedQuery = CamelCaseExpander.expand(query.text());
+                PrefetchQuery.Builder bm25Prefetch = PrefetchQuery.newBuilder()
+                    .setQuery(QueryFactory.nearest(
+                        Document.newBuilder()
+                            .setText(expandedQuery)
+                            .setModel(QdrantPointBuilder.BM25_MODEL)
+                            .build()))
+                    .setUsing(config.bm25VectorName())
+                    .setLimit(config.retrieval().bm25TopK());
+                mergedFilter.ifPresent(bm25Prefetch::setFilter);
+                qb.addPrefetch(bm25Prefetch);
+            }
+
+            qb.setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(config.retrieval().rrfK()).build()))
+               .setLimit(queryLimit)
+               .setWithPayload(WithPayloadSelectorFactory.enable(true));
+            queryPoints = qb.build();
         } else {
-            // Dense-only mode: direct nearest-neighbor query
+            // Dense-only mode: direct nearest-neighbor query (no fusion)
             QueryPoints.Builder builder = QueryPoints.newBuilder()
                 .setCollectionName(collection)
                 .setQuery(QueryFactory.nearest(embeddings.dense.vectorAsList()))

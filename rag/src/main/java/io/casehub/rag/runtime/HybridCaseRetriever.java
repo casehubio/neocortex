@@ -16,6 +16,7 @@ import io.qdrant.client.QdrantClient;
 import io.qdrant.client.WithPayloadSelectorFactory;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.JsonWithInt.Value;
+import io.qdrant.client.grpc.Points.Document;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.Rrf;
@@ -39,6 +40,7 @@ public class HybridCaseRetriever implements CaseRetriever {
     private final TenantGuard tenantGuard;
     private final CrossEncoderReranker reranker;
     private final RagConfig config;
+    private final BM25IndexRegistry bm25Registry;
 
     HybridCaseRetriever(
             QdrantClient client,
@@ -46,13 +48,26 @@ public class HybridCaseRetriever implements CaseRetriever {
             SparseEmbedder sparseEmbedder,
             TenantGuard tenantGuard,
             CrossEncoderReranker reranker,
-            RagConfig config) {
+            RagConfig config,
+            BM25IndexRegistry bm25Registry) {
         this.client = client;
         this.embeddingModel = embeddingModel;
         this.sparseEmbedder = sparseEmbedder;
         this.tenantGuard = tenantGuard;
         this.reranker = reranker;
         this.config = config;
+        this.bm25Registry = bm25Registry;
+    }
+
+    /** Backward-compatible constructor without BM25IndexRegistry. */
+    HybridCaseRetriever(
+            QdrantClient client,
+            EmbeddingModel embeddingModel,
+            SparseEmbedder sparseEmbedder,
+            TenantGuard tenantGuard,
+            CrossEncoderReranker reranker,
+            RagConfig config) {
+        this(client, embeddingModel, sparseEmbedder, tenantGuard, reranker, config, null);
     }
 
     @Override
@@ -83,16 +98,12 @@ public class HybridCaseRetriever implements CaseRetriever {
             : maxResults;
 
         QueryPoints queryPoints;
-        if (sparseEmbedder != null) {
-            // Hybrid mode: dense + sparse prefetch with RRF fusion
-            Map<Integer, Float> sparseMap = sparseEmbedder.embed(query.text());
-            List<Float> sparseValues = new ArrayList<>(sparseMap.size());
-            List<Integer> sparseIndices = new ArrayList<>(sparseMap.size());
-            for (Map.Entry<Integer, Float> entry : sparseMap.entrySet()) {
-                sparseIndices.add(entry.getKey());
-                sparseValues.add(entry.getValue());
-            }
+        boolean useRrf = sparseEmbedder != null || config.bm25Enabled();
+        if (useRrf) {
+            QueryPoints.Builder qb = QueryPoints.newBuilder()
+                .setCollectionName(collection);
 
+            // Dense prefetch (always present in RRF mode)
             PrefetchQuery.Builder densePrefetch = PrefetchQuery.newBuilder()
                 .setQuery(QueryFactory.nearest(denseEmbedding.vectorAsList()))
                 .setUsing(config.denseVectorName())
@@ -101,23 +112,47 @@ public class HybridCaseRetriever implements CaseRetriever {
                 densePrefetch.setParams(quantizationSearchParams());
             }
             mergedFilter.ifPresent(densePrefetch::setFilter);
+            qb.addPrefetch(densePrefetch);
 
-            PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
-                .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
-                .setUsing(config.sparseVectorName())
-                .setLimit(config.retrieval().sparseTopK());
-            mergedFilter.ifPresent(sparsePrefetch::setFilter);
+            // SPLADE prefetch (when available)
+            if (sparseEmbedder != null) {
+                Map<Integer, Float> sparseMap = sparseEmbedder.embed(query.text());
+                List<Float> sparseValues = new ArrayList<>(sparseMap.size());
+                List<Integer> sparseIndices = new ArrayList<>(sparseMap.size());
+                for (Map.Entry<Integer, Float> entry : sparseMap.entrySet()) {
+                    sparseIndices.add(entry.getKey());
+                    sparseValues.add(entry.getValue());
+                }
 
-            queryPoints = QueryPoints.newBuilder()
-                .setCollectionName(collection)
-                .addPrefetch(densePrefetch)
-                .addPrefetch(sparsePrefetch)
-                .setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(config.retrieval().rrfK()).build()))
-                .setLimit(queryLimit)
-                .setWithPayload(WithPayloadSelectorFactory.enable(true))
-                .build();
+                PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
+                    .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
+                    .setUsing(config.sparseVectorName())
+                    .setLimit(config.retrieval().sparseTopK());
+                mergedFilter.ifPresent(sparsePrefetch::setFilter);
+                qb.addPrefetch(sparsePrefetch);
+            }
+
+            // BM25 prefetch (when enabled)
+            if (config.bm25Enabled()) {
+                String expandedQuery = CamelCaseExpander.expand(query.text());
+                PrefetchQuery.Builder bm25Prefetch = PrefetchQuery.newBuilder()
+                    .setQuery(QueryFactory.nearest(
+                        Document.newBuilder()
+                            .setText(expandedQuery)
+                            .setModel(QdrantPointBuilder.BM25_MODEL)
+                            .build()))
+                    .setUsing(config.bm25VectorName())
+                    .setLimit(config.retrieval().bm25TopK());
+                mergedFilter.ifPresent(bm25Prefetch::setFilter);
+                qb.addPrefetch(bm25Prefetch);
+            }
+
+            qb.setQuery(QueryFactory.rrf(Rrf.newBuilder().setK(config.retrieval().rrfK()).build()))
+               .setLimit(queryLimit)
+               .setWithPayload(WithPayloadSelectorFactory.enable(true));
+            queryPoints = qb.build();
         } else {
-            // Dense-only mode: direct nearest-neighbor query
+            // Dense-only mode: direct nearest-neighbor query (no fusion)
             QueryPoints.Builder builder = QueryPoints.newBuilder()
                 .setCollectionName(collection)
                 .setQuery(QueryFactory.nearest(denseEmbedding.vectorAsList()))
