@@ -8,7 +8,7 @@ public interface CbrCaseMemoryStore {
 
     void registerSchema(CbrFeatureSchema schema);
 
-    String store(CbrCase cbrCase, String entityId, MemoryDomain domain,
+    String store(CbrCase cbrCase, String caseType, String entityId, MemoryDomain domain,
                  String tenantId, String caseId);
 
     <C extends CbrCase> List<C> retrieveSimilar(CbrQuery query, Class<C> caseType);

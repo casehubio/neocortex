@@ -9,7 +9,7 @@ public interface ReactiveCbrCaseMemoryStore {
 
     Uni<Void> registerSchema(CbrFeatureSchema schema);
 
-    Uni<String> store(CbrCase cbrCase, String entityId, MemoryDomain domain,
+    Uni<String> store(CbrCase cbrCase, String caseType, String entityId, MemoryDomain domain,
                       String tenantId, String caseId);
 
     <C extends CbrCase> Uni<List<C>> retrieveSimilar(CbrQuery query, Class<C> caseType);
