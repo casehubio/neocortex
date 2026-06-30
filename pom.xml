@@ -28,6 +28,7 @@
     <module>rag-expansion</module>
     <module>corpus-api</module>
     <module>corpus</module>
+    <module>memory-api</module>
     <module>examples/example-text-analysis</module>
     <module>examples/example-rag-pipeline</module>
   </modules>
@@ -167,6 +168,11 @@
       <dependency>
         <groupId>io.casehub</groupId>
         <artifactId>casehub-corpus</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.casehub</groupId>
+        <artifactId>casehub-memory-api</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
