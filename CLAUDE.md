@@ -142,6 +142,12 @@ casehub-specific LangChain4j RAG pipeline wiring. Exposes `EmbeddingIngestor` SP
 
 Tracks `casehubio/parent#164`.
 
+### 3. CBR Memory (`memory-*` modules)
+
+Case-Based Reasoning retrieval SPI and implementations. `CbrCaseMemoryStore` (standalone SPI — does not extend `CaseMemoryStore`) provides structured feature-vector similarity search over past cases. Open `CbrCase` type hierarchy supports Textual, Feature-Vector, and Plan-Based CBR paradigms. Qdrant-backed implementation uses payload filters (categorical exact-match, numeric range) + optional dense vector for `problem()` text similarity. In-memory implementation for testing. Delegates durable storage to platform's `CaseMemoryStore` via composition.
+
+Tracks `casehubio/neural-text#20`, `casehubio/parent#227`. Design spec: `specs/issue-20-cbr-retrieval-architecture/`.
+
 ---
 
 ## Module Structure
