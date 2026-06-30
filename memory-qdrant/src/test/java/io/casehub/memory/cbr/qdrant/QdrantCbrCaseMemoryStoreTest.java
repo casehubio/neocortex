@@ -49,7 +49,8 @@ class QdrantCbrCaseMemoryStoreTest extends CbrCaseMemoryStoreContractTest {
             CbrCollectionManager collectionManager = new CbrCollectionManager(client, config);
 
             // No embedding model — payload-filter-only mode
-            qdrantStore = new QdrantCbrCaseMemoryStore(collectionManager, null, config);
+            // No delegate — Qdrant-only mode for contract test
+            qdrantStore = new QdrantCbrCaseMemoryStore(collectionManager, null, config, null);
         }
         return qdrantStore;
     }
