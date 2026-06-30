@@ -32,6 +32,7 @@
     <module>memory</module>
     <module>memory-testing</module>
     <module>memory-cbr-inmem</module>
+    <module>memory-qdrant</module>
     <module>examples/example-text-analysis</module>
     <module>examples/example-rag-pipeline</module>
   </modules>
@@ -191,6 +192,11 @@
       <dependency>
         <groupId>io.casehub</groupId>
         <artifactId>casehub-memory-cbr-inmem</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.casehub</groupId>
+        <artifactId>casehub-memory-qdrant</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
