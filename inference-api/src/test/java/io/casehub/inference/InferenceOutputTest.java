@@ -100,4 +100,30 @@ class InferenceOutputTest {
         InferenceOutput c = InferenceOutput.of(1f, 3f);
         assertNotEquals(a, c);
     }
+
+    @Test
+    void outputDefensiveCopyOnAccess() {
+        var outputs = Map.of("a", new float[][]{{1f, 2f}});
+        InferenceOutput out = new InferenceOutput(outputs);
+        float[][] returned = out.output("a");
+        returned[0][0] = 999f;
+        assertEquals(1f, out.output("a")[0][0]);
+    }
+
+    @Test
+    void vectorDefensiveCopyOnAccess() {
+        var outputs = Map.of("a", new float[][]{{1f, 2f}});
+        InferenceOutput out = new InferenceOutput(outputs);
+        float[] returned = out.vector("a");
+        returned[0] = 999f;
+        assertEquals(1f, out.vector("a")[0]);
+    }
+
+    @Test
+    void outputNamesIsUnmodifiable() {
+        var outputs = Map.of("a", new float[][]{{1f}});
+        InferenceOutput out = new InferenceOutput(outputs);
+        Set<String> names = out.outputNames();
+        assertThrows(UnsupportedOperationException.class, () -> names.add("hacked"));
+    }
 }
