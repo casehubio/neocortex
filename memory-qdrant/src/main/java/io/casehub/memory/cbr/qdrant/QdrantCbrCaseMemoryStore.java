@@ -134,18 +134,13 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
                 MemoryAttributeKeys.formatConfidence(cbrCase.confidence()));
         }
 
-        // Discriminator: textual or feature-vector
+        attributes.put("cbr.type", cbrCase.cbrType());
         if (cbrCase instanceof FeatureVectorCbrCase fv) {
-            attributes.put("cbr.type", "feature-vector");
-            // Serialize features to JSON
             try {
-                String featuresJson = MAPPER.writeValueAsString(fv.features());
-                attributes.put("cbr.features", featuresJson);
+                attributes.put("cbr.features", MAPPER.writeValueAsString(fv.features()));
             } catch (JsonProcessingException e) {
                 throw new RuntimeException("Failed to serialize features to JSON", e);
             }
-        } else {
-            attributes.put("cbr.type", "textual");
         }
 
         // Add caseType to attributes for reconstruction
@@ -296,33 +291,39 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
         }
     }
 
-    @SuppressWarnings("unchecked")
     private <C extends CbrCase> C reconstructCase(Map<String, Value> payload, Class<C> caseClass) {
         String problem = extractString(payload, "problem");
         String solution = extractString(payload, "solution");
-        String outcome = extractString(payload, "outcome");
-        Double confidence = extractDouble(payload, "confidence");
-
         if (problem == null || solution == null) return null;
 
-        // Check if features are available
+        String outcome = extractString(payload, "outcome");
+        Double confidence = extractDouble(payload, "confidence");
+        String cbrType = extractString(payload, "_cbr_type");
+
+        CbrCase reconstructed = switch (cbrType) {
+            case FeatureVectorCbrCase.CBR_TYPE -> reconstructFeatureVector(payload, problem, solution, outcome, confidence);
+            case TextualCbrCase.CBR_TYPE -> new TextualCbrCase(problem, solution, outcome, confidence);
+            case null -> throw new IllegalStateException("Missing _cbr_type in CBR point");
+            default -> throw new IllegalArgumentException("Unknown CBR type: " + cbrType);
+        };
+
+        if (!caseClass.isInstance(reconstructed)) return null;
+        return caseClass.cast(reconstructed);
+    }
+
+    private CbrCase reconstructFeatureVector(Map<String, Value> payload,
+                                              String problem, String solution,
+                                              String outcome, Double confidence) {
         String featuresJson = extractString(payload, "_features_json");
-        if (featuresJson != null && (caseClass == FeatureVectorCbrCase.class
-                || caseClass == CbrCase.class || caseClass.isAssignableFrom(FeatureVectorCbrCase.class))) {
-            try {
-                Map<String, Object> features = MAPPER.readValue(featuresJson, MAP_TYPE);
-                return (C) new FeatureVectorCbrCase(problem, solution, outcome, confidence, features);
-            } catch (Exception e) {
-                LOG.log(Level.WARNING, "Failed to deserialize features JSON", e);
-            }
+        if (featuresJson == null) {
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, Map.of());
         }
-
-        if (caseClass == TextualCbrCase.class || caseClass == CbrCase.class
-                || caseClass.isAssignableFrom(TextualCbrCase.class)) {
-            return (C) new TextualCbrCase(problem, solution, outcome, confidence);
+        try {
+            Map<String, Object> features = MAPPER.readValue(featuresJson, MAP_TYPE);
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, features);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Corrupted _features_json in CBR point", e);
         }
-
-        return null;
     }
 
     private static String extractString(Map<String, Value> payload, String key) {
