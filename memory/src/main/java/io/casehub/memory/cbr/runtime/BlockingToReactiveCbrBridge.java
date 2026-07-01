@@ -1,8 +1,8 @@
 package io.casehub.memory.cbr.runtime;
 
 import io.casehub.memory.cbr.*;
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.EraseRequest;
+import io.casehub.memory.MemoryDomain;
 import io.quarkus.arc.DefaultBean;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.infrastructure.Infrastructure;

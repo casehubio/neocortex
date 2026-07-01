@@ -1,7 +1,7 @@
 package io.casehub.memory.cbr;
 
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.EraseRequest;
+import io.casehub.memory.MemoryDomain;
 import io.smallrye.mutiny.Uni;
 import java.util.List;
 

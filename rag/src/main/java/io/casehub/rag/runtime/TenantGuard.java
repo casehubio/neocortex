@@ -1,7 +1,7 @@
 package io.casehub.rag.runtime;
 
 import io.casehub.platform.api.identity.CurrentPrincipal;
-import io.casehub.platform.api.memory.MemoryPermissions;
+import io.casehub.memory.MemoryPermissions;
 
 @FunctionalInterface
 interface TenantGuard {

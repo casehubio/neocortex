@@ -1,6 +1,6 @@
 package io.casehub.memory.cbr;
 
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.MemoryDomain;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Objects;
