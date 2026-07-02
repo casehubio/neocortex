@@ -178,7 +178,8 @@ def run_benchmark(
               f"NL={results[name]['overall_nl_precision']:.1%}")
         if "VOCABULARY_GAP" in by_mode:
             vg = by_mode["VOCABULARY_GAP"]
-            print(f"  VOCABULARY_GAP: KW={vg['mean_kw']:.1%} NL={vg['mean_nl']:.1%}")
+            if vg["mean_kw"] is not None and vg["mean_nl"] is not None:
+                print(f"  VOCABULARY_GAP: KW={vg['mean_kw']:.1%} NL={vg['mean_nl']:.1%}")
 
     return results
 
