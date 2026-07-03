@@ -5,8 +5,8 @@ import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.cbr.CbrCaseMemoryStore;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
+import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.inject.Disposes;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 public class QdrantCbrBeanProducer {
 
     private final QdrantCbrConfig config;
+    private volatile QdrantClient client;
 
     @Inject
     Instance<EmbeddingModel> embeddingModelInstance;
@@ -29,33 +30,27 @@ public class QdrantCbrBeanProducer {
 
     @Produces
     @ApplicationScoped
-    QdrantClient qdrantClient() {
+    CbrCaseMemoryStore cbrCaseMemoryStore() {
         var grpcBuilder = QdrantGrpcClient.newBuilder(
             config.host(), config.port(), config.useTls());
         config.apiKey().ifPresent(grpcBuilder::withApiKey);
-        return new QdrantClient(grpcBuilder.build());
-    }
+        client = new QdrantClient(grpcBuilder.build());
 
-    void close(@Disposes QdrantClient client) {
-        try {
-            client.close();
-        } catch (Exception ignored) {
-        }
-    }
-
-    @Produces
-    @ApplicationScoped
-    CbrCollectionManager cbrCollectionManager(QdrantClient client) {
-        return new CbrCollectionManager(client, config);
-    }
-
-    @Produces
-    @ApplicationScoped
-    CbrCaseMemoryStore cbrCaseMemoryStore(CbrCollectionManager collectionManager) {
+        var collectionManager = new CbrCollectionManager(client, config);
         EmbeddingModel embeddingModel = embeddingModelInstance.isResolvable()
             ? embeddingModelInstance.get() : null;
         CaseMemoryStore delegate = delegateInstance.isResolvable()
             ? delegateInstance.get() : null;
         return new QdrantCbrCaseMemoryStore(collectionManager, embeddingModel, config, delegate);
+    }
+
+    @PreDestroy
+    void close() {
+        if (client != null) {
+            try {
+                client.close();
+            } catch (Exception ignored) {
+            }
+        }
     }
 }
