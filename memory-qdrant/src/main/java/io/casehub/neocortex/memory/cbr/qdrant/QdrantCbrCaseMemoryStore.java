@@ -160,7 +160,7 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <C extends CbrCase> List<C> retrieveSimilar(CbrQuery query, Class<C> caseClass) {
+    public <C extends CbrCase> List<ScoredCbrCase<C>> retrieveSimilar(CbrQuery query, Class<C> caseClass) {
         CbrFeatureSchema schema = schemas.get(query.caseType());
         if (schema != null) {
             CbrQueryTranslator.validateQueryFeatures(query.features(), schema);
@@ -168,7 +168,6 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
         String collection = collectionManager.collectionName(query.caseType());
 
-        // Check collection exists
         try {
             if (!collectionManager.client().collectionExistsAsync(collection).get()) {
                 return List.of();
@@ -182,15 +181,15 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
         Filter filter = CbrQueryTranslator.toFilter(query, schema);
 
-        // CBR retrieval is payload-filter-based; dense vector search is future work
+        // Dense search is wired in Task 2 — for now, filter-only
         List<ScoredPoint> scoredPoints = executeFilterQuery(collection, filter, query.topK());
 
-        List<C> results = new ArrayList<>(scoredPoints.size());
+        List<ScoredCbrCase<C>> results = new ArrayList<>(scoredPoints.size());
         for (ScoredPoint point : scoredPoints) {
             try {
                 C cbrCase = (C) reconstructCase(point.getPayloadMap(), caseClass);
                 if (cbrCase != null) {
-                    results.add(cbrCase);
+                    results.add(new ScoredCbrCase<>(cbrCase, point.getScore()));
                 }
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "Failed to reconstruct case from point", e);
