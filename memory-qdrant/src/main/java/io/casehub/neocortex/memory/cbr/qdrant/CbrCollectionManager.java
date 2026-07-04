@@ -184,6 +184,15 @@ final class CbrCollectionManager {
             PayloadSchemaType.Float, null, true, null, null).get();
     }
 
+    /**
+     * Invalidate the cached state for a collection, forcing the next
+     * {@link #ensureCollection} call to re-check and recreate if needed.
+     * Used by reconciliation when a collection is found to be missing.
+     */
+    void invalidateCollection(String caseType) {
+        knownCollections.remove(collectionName(caseType));
+    }
+
     QdrantClient client() {
         return client;
     }
