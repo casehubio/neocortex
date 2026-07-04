@@ -228,13 +228,13 @@ public class JpaMemoryStore implements CaseMemoryStore {
         var sql = new StringBuilder("SELECT * FROM memory_entry WHERE tenant_id = :tenantId");
         if (request.domain() != null) sql.append(" AND domain = :domain");
         if (request.attributeKey() != null) {
-            // Detect dialect: check if running on H2 (no FTS config means H2 mode)
+            // Detect dialect: FTS enabled → PostgreSQL, disabled → H2
             boolean isPostgres = config.fts().enabled();
             if (isPostgres) {
                 sql.append(" AND attributes::jsonb->>:attrKey = :attrValue");
             } else {
                 // H2: use LIKE pattern matching for JSON
-                sql.append(" AND attributes LIKE :attrPattern");
+                sql.append(" AND attributes LIKE :attrPattern ESCAPE '\\'");
             }
         }
         if (request.afterMemoryId() != null) sql.append(" AND memory_id > :cursor");
@@ -252,8 +252,10 @@ public class JpaMemoryStore implements CaseMemoryStore {
                 nq.setParameter("attrKey", request.attributeKey());
                 nq.setParameter("attrValue", request.attributeValue());
             } else {
-                // H2: pattern like %"key":"value"%
-                String pattern = "%\"" + request.attributeKey() + "\":\"" + request.attributeValue() + "\"%";
+                // H2: pattern like %"key":"value"% with escaped SQL wildcards
+                String escapedKey = request.attributeKey().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+                String escapedValue = request.attributeValue().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+                String pattern = "%\"" + escapedKey + "\":\"" + escapedValue + "\"%";
                 nq.setParameter("attrPattern", pattern);
             }
         }
