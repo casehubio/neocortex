@@ -63,6 +63,16 @@ Hortora/engine#24 needs retrieval frequency and quality tracking for a
    reactive) has exactly one decorator — no guard fires, no skipping
    needed. Correct in all deployment modes.
 
+   **Failure isolation.** Unlike CRAG, which transforms the retrieval result
+   and whose failures are semantically meaningful to the caller, tracking
+   is purely observational — it never affects which chunks are returned.
+   The decorator catches all exceptions from `tracker.record()` and
+   `event.fire()`/`fireAsync()`, logs them, and returns the delegate's
+   results unchanged. Tracking failures are never propagated to the
+   caller. This is a behavioral contract, not an implementation
+   suggestion — an implementor must not follow CRAG's exception
+   propagation pattern here.
+
 3. **One feedback call with graduated outcome.** Rather than separate
    "accessed" and "rated" calls, a single `feedback()` call captures the
    outcome. If a client reports feedback, they necessarily accessed the
@@ -358,6 +368,10 @@ when `casehub.rag.tracking.enabled=true`.
 despite both tracking decorators being in the call chain. Also tests the
 native-reactive path (bridge displaced) to confirm each side records
 independently.
+
+**Failure isolation test:** Verifies that when `RetrievalTracker.record()`
+throws, the decorator returns the delegate's chunks unchanged and logs the
+failure. The caller's `retrieve()` must succeed with the correct results.
 
 ## What This Enables (future, not in scope for #105)
 
