@@ -21,6 +21,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -261,10 +262,11 @@ public class SqliteRetrievalTracker implements RetrievalTracker {
     // --- package-private for tests ---
 
     void clearAll() {
-        try (Connection conn = dataSource.getConnection()) {
-            conn.createStatement().executeUpdate("DELETE FROM retrieval_feedback");
-            conn.createStatement().executeUpdate("DELETE FROM retrieved_documents");
-            conn.createStatement().executeUpdate("DELETE FROM retrieval_records");
+        try (Connection conn = dataSource.getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("DELETE FROM retrieval_feedback");
+            stmt.executeUpdate("DELETE FROM retrieved_documents");
+            stmt.executeUpdate("DELETE FROM retrieval_records");
         } catch (SQLException e) {
             throw new IllegalStateException("clearAll() failed", e);
         }

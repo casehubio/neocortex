@@ -62,8 +62,8 @@ public class ReactiveTrackingCaseRetriever implements ReactiveCaseRetriever {
                         return TrackingLogic.stamp(chunks, id);
                     })
                     .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
-                    .onFailure().recoverWithItem(() -> {
-                        LOG.warn("Retrieval tracking failed — returning results unchanged");
+                    .onFailure().recoverWithItem(failure -> {
+                        LOG.warn("Retrieval tracking failed — returning results unchanged", failure);
                         return chunks;
                     });
             });

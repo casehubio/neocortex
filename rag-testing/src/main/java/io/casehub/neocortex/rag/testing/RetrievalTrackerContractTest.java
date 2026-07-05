@@ -44,6 +44,14 @@ public abstract class RetrievalTrackerContractTest {
     }
 
     @Test
+    void record_emptyResults() {
+        tracker().record(RetrievalQuery.of("q"), CORPUS, List.of(), 10);
+        var records = tracker().findRecords(CORPUS, Instant.EPOCH, Instant.MAX);
+        assertThat(records).hasSize(1);
+        assertThat(records.getFirst().documents()).isEmpty();
+    }
+
+    @Test
     void record_deduplicatesChunksByDocId_maxScore() {
         var dups = List.of(
             new RetrievedChunk("c1", "doc-1", 0.7, Map.of()),
