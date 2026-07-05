@@ -50,6 +50,19 @@ Hortora/engine#24 needs retrieval frequency and quality tracking for a
    `Event<RetrievalRecorded>` CDI event — the same mechanism CRAG uses
    for `RetrievalQuality`.
 
+   **Double-recording guard.** When the default `BlockingToReactiveCaseRetriever`
+   bridge is active, a reactive consumer's call traverses both decorator
+   chains — the reactive tracking decorator wraps the bridge, which
+   delegates to the decorated blocking `CaseRetriever` including the
+   blocking tracking decorator. Without a guard, both decorators record
+   the same retrieval. The solution follows CRAG's `isAlreadyGraded()`
+   pattern: the first tracking decorator to record adds a `_trackingId`
+   metadata key to the returned chunks; the second decorator detects this
+   key via `isAlreadyTracked()` and skips recording. When the bridge is
+   displaced by a native reactive implementation, each path (blocking,
+   reactive) has exactly one decorator — no guard fires, no skipping
+   needed. Correct in all deployment modes.
+
 3. **One feedback call with graduated outcome.** Rather than separate
    "accessed" and "rated" calls, a single `feedback()` call captures the
    outcome. If a client reports feedback, they necessarily accessed the
@@ -338,6 +351,13 @@ extend it — same pattern as `CbrCaseMemoryStoreContractTest`.
 **Decorator integration test:** `@QuarkusTest` in `rag-tracking` verifying
 that the decorator records retrievals and fires `RetrievalRecorded` events
 when `casehub.rag.tracking.enabled=true`.
+
+**Double-recording guard test:** `@QuarkusTest` with the
+`BlockingToReactiveCaseRetriever` bridge active, verifying that a reactive
+`retrieve()` call produces exactly one tracking record and one CDI event
+despite both tracking decorators being in the call chain. Also tests the
+native-reactive path (bridge displaced) to confirm each side records
+independently.
 
 ## What This Enables (future, not in scope for #105)
 
