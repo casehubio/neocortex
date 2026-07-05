@@ -60,6 +60,10 @@ public final class SparseEmbedder {
     }
 
     private float[] extractSparseVector(InferenceOutput output) {
+        if (output.outputNames().size() != 1) {
+            throw new IllegalStateException(
+                "SparseEmbedder requires a single-output model, got: " + output.outputNames());
+        }
         String name = output.outputNames().iterator().next();
         float[][] matrix = output.output(name);
         if (matrix.length == 1) {
@@ -69,6 +73,9 @@ public final class SparseEmbedder {
     }
 
     private float[] maxPool(float[][] tokenVectors) {
+        if (tokenVectors.length == 0) {
+            return new float[0];
+        }
         int vocabSize = tokenVectors[0].length;
         float[] pooled = new float[vocabSize];
         for (float[] tokenVector : tokenVectors) {
