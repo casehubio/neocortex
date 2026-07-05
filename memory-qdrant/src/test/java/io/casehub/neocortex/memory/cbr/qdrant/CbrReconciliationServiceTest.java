@@ -57,7 +57,9 @@ class CbrReconciliationServiceTest {
 
     @Test
     void reconcile_noDelegate_returnsNoOp() {
-        var service = new CbrReconciliationService(collectionManager, null, config, null);
+        var service = new CbrReconciliationService(collectionManager,
+            (dev.langchain4j.model.embedding.EmbeddingModel) null, config,
+            (io.casehub.neocortex.memory.CaseMemoryStore) null);
         var result = service.reconcile("test-type", TENANT);
         assertThat(result.orphansRemoved()).isZero();
         assertThat(result.entriesReindexed()).isZero();

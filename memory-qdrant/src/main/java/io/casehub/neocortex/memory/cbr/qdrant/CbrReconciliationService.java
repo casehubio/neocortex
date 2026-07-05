@@ -12,12 +12,16 @@ import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Common.PointId;
 import io.qdrant.client.grpc.Points.PointStruct;
 import io.qdrant.client.grpc.Points.ScrollPoints;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+@ApplicationScoped
 public class CbrReconciliationService {
 
     private static final Logger LOG = Logger.getLogger(CbrReconciliationService.class.getName());
@@ -27,6 +31,17 @@ public class CbrReconciliationService {
     private final EmbeddingModel embeddingModel;
     private final QdrantCbrConfig config;
     private final CaseMemoryStore delegate;
+
+    @Inject
+    CbrReconciliationService(CbrCollectionManager collectionManager,
+                              Instance<EmbeddingModel> embeddingModelInstance,
+                              QdrantCbrConfig config,
+                              Instance<CaseMemoryStore> delegateInstance) {
+        this.collectionManager = collectionManager;
+        this.embeddingModel = embeddingModelInstance.isResolvable() ? embeddingModelInstance.get() : null;
+        this.config = config;
+        this.delegate = delegateInstance.isResolvable() ? delegateInstance.get() : null;
+    }
 
     CbrReconciliationService(CbrCollectionManager collectionManager,
                               EmbeddingModel embeddingModel,
@@ -97,7 +112,6 @@ public class CbrReconciliationService {
                         cbrCase, caseType, memory.entityId(), memory.domain().name(),
                         memory.tenantId(), memory.caseId(), embedding, config.denseVectorName());
                     batch.add(point);
-                    reindexed++;
                 } catch (Exception e) {
                     LOG.log(Level.WARNING, "Failed to reindex memory " + entry.getValue().memoryId(), e);
                     errors++;
@@ -105,7 +119,11 @@ public class CbrReconciliationService {
             }
             if (!batch.isEmpty()) {
                 try {
-                    collectionManager.client().upsertAsync(collection, batch).get();
+                    for (int i = 0; i < batch.size(); i += DEFAULT_PAGE_SIZE) {
+                        List<PointStruct> chunk = batch.subList(i, Math.min(i + DEFAULT_PAGE_SIZE, batch.size()));
+                        collectionManager.client().upsertAsync(collection, chunk).get();
+                        reindexed += chunk.size();
+                    }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     throw new RuntimeException("Interrupted during batch upsert", e);
