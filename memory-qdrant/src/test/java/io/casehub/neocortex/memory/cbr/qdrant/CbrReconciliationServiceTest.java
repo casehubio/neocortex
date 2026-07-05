@@ -182,6 +182,15 @@ class CbrReconciliationServiceTest {
     }
 
     @Test
+    void discoverTenants_delegateWithoutCapability_throwsMemoryCapabilityException() {
+        var noDiscoverDelegate = new NoScanDelegateStore();
+        var service = new CbrReconciliationService(collectionManager, null, config, noDiscoverDelegate, null);
+        assertThatThrownBy(() -> service.discoverTenants("type"))
+            .isInstanceOf(MemoryCapabilityException.class)
+            .hasMessageContaining("DISCOVER_TENANTS");
+    }
+
+    @Test
     void reconcileAll_reconcilesMultipleTenants() {
         cbrStore.registerSchema(CbrFeatureSchema.of("multi-type", FeatureField.categorical("cat")));
         cbrStore.store(new FeatureVectorCbrCase("p1", "s1", null, null,
@@ -195,7 +204,7 @@ class CbrReconciliationServiceTest {
 
         var results = reconciler.reconcileAll("multi-type", Set.of("t1", "t2"));
         assertThat(results).hasSize(2);
-        assertThat(results).allMatch(r -> r.entriesReindexed() > 0 || r.errors() == 0);
+        assertThat(results).allMatch(r -> r.entriesReindexed() > 0 && r.errors() == 0);
     }
 
     @Test
@@ -213,6 +222,31 @@ class CbrReconciliationServiceTest {
         var results = reconciler.reconcileAll("auto-type");
         assertThat(results).hasSize(2);
         assertThat(results).allMatch(r -> r.entriesReindexed() > 0);
+    }
+
+    @Test
+    void reconcileAll_partialFailure_capturesErrorsAndSuccesses() {
+        cbrStore.registerSchema(CbrFeatureSchema.of("partial-type", FeatureField.categorical("cat")));
+        cbrStore.store(new FeatureVectorCbrCase("p1", "s1", null, null,
+            Map.of("cat", "A")), "partial-type", ENTITY, CBR, "good-tenant", "case-1");
+
+        // Store invalid memory for bad tenant (missing 'solution' attribute)
+        delegate.storeRaw("case-bad", ENTITY, CBR, "bad-tenant", "problem text",
+            Map.of(CbrAttributeKeys.CBR_CASE_TYPE, "partial-type",
+                   CbrAttributeKeys.CBR_TYPE, FeatureVectorCbrCase.CBR_TYPE));
+        // Missing solution → CbrMemoryDeserializer returns empty → reconciliation error
+
+        // Delete collection to force reindex for good-tenant
+        String collection = collectionManager.collectionName("partial-type");
+        try { collectionManager.client().deleteCollectionAsync(collection).get(); } catch (Exception e) { throw new RuntimeException(e); }
+
+        var results = reconciler.reconcileAll("partial-type", Set.of("good-tenant", "bad-tenant"));
+        assertThat(results).hasSize(2);
+
+        // One tenant should have reindexed successfully
+        assertThat(results).anyMatch(r -> r.entriesReindexed() > 0 && r.errors() == 0);
+        // One tenant should have an error
+        assertThat(results).anyMatch(r -> r.errors() > 0);
     }
 
     // --- Test doubles ---
