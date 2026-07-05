@@ -8,6 +8,8 @@ import io.casehub.neocortex.memory.cbr.CbrCase;
 import io.qdrant.client.ConditionFactory;
 import io.qdrant.client.PointIdFactory;
 import io.qdrant.client.WithPayloadSelectorFactory;
+import io.qdrant.client.grpc.Common.Filter;
+import io.qdrant.client.grpc.Common.PointId;
 import io.qdrant.client.grpc.Points.PointStruct;
 import io.qdrant.client.grpc.Points.ScrollPoints;
 
@@ -139,11 +141,11 @@ public class CbrReconciliationService {
                                      Map<UUID, Memory> delegateIndex)
             throws InterruptedException, ExecutionException {
         int orphansRemoved = 0;
-        var filter = io.qdrant.client.grpc.Common.Filter.newBuilder()
+        var filter = Filter.newBuilder()
             .addMust(ConditionFactory.matchKeyword("tenantId", tenantId))
             .build();
 
-        io.qdrant.client.grpc.Common.PointId nextPageOffset = null;
+        PointId nextPageOffset = null;
         boolean hasMore = true;
 
         while (hasMore) {

@@ -4,6 +4,7 @@ import io.casehub.neocortex.memory.*;
 import io.casehub.neocortex.memory.cbr.*;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.GenericContainer;
@@ -45,6 +46,13 @@ class CbrReconciliationServiceTest {
         delegate = new InMemoryDelegateStore();
         cbrStore = new QdrantCbrCaseMemoryStore(collectionManager, null, config, delegate);
         reconciler = new CbrReconciliationService(collectionManager, null, config, delegate);
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (collectionManager != null) {
+            try { collectionManager.client().close(); } catch (Exception ignored) {}
+        }
     }
 
     @Test
@@ -137,6 +145,19 @@ class CbrReconciliationServiceTest {
         assertThat(result.entriesReindexed()).isEqualTo(1);
     }
 
+    @Test
+    void reconcile_deserializationFailure_incrementsErrorCount() {
+        // Store a memory directly in delegate with missing 'solution' attribute
+        delegate.storeRaw("case-err", ENTITY, CBR, TENANT, "problem text",
+            Map.of(CbrAttributeKeys.CBR_CASE_TYPE, "err-type",
+                   CbrAttributeKeys.CBR_TYPE, FeatureVectorCbrCase.CBR_TYPE));
+        // Missing solution → CbrMemoryDeserializer returns empty
+
+        var result = reconciler.reconcile("err-type", TENANT);
+        assertThat(result.errors()).isEqualTo(1);
+        assertThat(result.entriesReindexed()).isZero();
+    }
+
     // --- Test doubles ---
 
     private QdrantCbrConfig testConfig(int testId) {
@@ -191,6 +212,13 @@ class CbrReconciliationServiceTest {
             MemoryInput input = CbrMemorySerializer.serialize(
                 cbrCase, entityId, domain, tenantId, caseId, caseType);
             store(input);
+        }
+
+        void storeRaw(String caseId, String entityId, MemoryDomain domain,
+                      String tenantId, String text, Map<String, String> attributes) {
+            String id = UUID.randomUUID().toString();
+            entries.add(new Memory(id, entityId, domain, tenantId, caseId,
+                text, attributes, Instant.now()));
         }
 
         void eraseAll() { entries.clear(); }
