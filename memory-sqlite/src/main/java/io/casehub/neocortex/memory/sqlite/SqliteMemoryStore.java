@@ -302,6 +302,10 @@ public class SqliteMemoryStore implements CaseMemoryStore {
     @Timed(value = "casehub.memory.sqlite", histogram = true, extraTags = {"operation", "discoverTenants"})
     @Override
     public Set<String> discoverTenants(String attributeKey, String attributeValue) {
+        if ((attributeKey == null) != (attributeValue == null)) {
+            throw new IllegalArgumentException(
+                "attributeKey and attributeValue must both be null or both be non-null");
+        }
         MemoryPermissions.assertCrossTenantAdmin(principal);
 
         StringBuilder sql = new StringBuilder("SELECT DISTINCT tenant_id FROM memory_entry WHERE 1=1");

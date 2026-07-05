@@ -56,11 +56,10 @@ public class NoOpCaseMemoryStore implements GraphCaseMemoryStore {
 
     @Override
     public Set<String> discoverTenants(final String attributeKey, final String attributeValue) {
+        if ((attributeKey == null) != (attributeValue == null)) {
+            throw new IllegalArgumentException(
+                "attributeKey and attributeValue must both be null or both be non-null");
+        }
         return Set.of();
-    }
-
-    @Override
-    public void requireCapability(final MemoryCapability capability) {
-        // No-op: NoOpCaseMemoryStore has no real capabilities
     }
 }

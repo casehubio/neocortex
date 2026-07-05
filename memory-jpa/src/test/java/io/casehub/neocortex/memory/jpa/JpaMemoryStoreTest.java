@@ -207,7 +207,7 @@ class JpaMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = jpaStore.discoverTenants("cbr.caseType", "game");
-        assertEquals(Set.of("tenant-a", "tenant-b"), tenants);
+        assertThat(tenants).containsExactlyInAnyOrder("tenant-a", "tenant-b");
     }
 
     @Test
@@ -219,7 +219,7 @@ class JpaMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = jpaStore.discoverTenants(null, null);
-        assertEquals(Set.of("tenant-a", "tenant-b"), tenants);
+        assertThat(tenants).containsExactlyInAnyOrder("tenant-a", "tenant-b");
     }
 
     @Test
@@ -229,6 +229,6 @@ class JpaMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = jpaStore.discoverTenants("k", "nonexistent");
-        assertTrue(tenants.isEmpty());
+        assertThat(tenants).isEmpty();
     }
 }

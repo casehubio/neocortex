@@ -156,6 +156,10 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     @Timed(value = "casehub.memory.inmem", histogram = true, extraTags = {"operation", "discoverTenants"})
     @Override
     public Set<String> discoverTenants(String attributeKey, String attributeValue) {
+        if ((attributeKey == null) != (attributeValue == null)) {
+            throw new IllegalArgumentException(
+                "attributeKey and attributeValue must both be null or both be non-null");
+        }
         MemoryPermissions.assertCrossTenantAdmin(principal);
         return store.values().stream()
             .flatMap(List::stream)

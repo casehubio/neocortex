@@ -270,6 +270,10 @@ public class JpaMemoryStore implements CaseMemoryStore {
     @Override
     @Transactional(TxType.REQUIRED)
     public Set<String> discoverTenants(String attributeKey, String attributeValue) {
+        if ((attributeKey == null) != (attributeValue == null)) {
+            throw new IllegalArgumentException(
+                "attributeKey and attributeValue must both be null or both be non-null");
+        }
         MemoryPermissions.assertCrossTenantAdmin(principal);
 
         boolean isH2 = !config.fts().enabled();

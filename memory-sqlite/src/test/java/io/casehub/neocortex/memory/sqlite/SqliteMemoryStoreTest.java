@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @QuarkusTest
@@ -252,7 +253,7 @@ class SqliteMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = sqliteStore.discoverTenants("cbr.caseType", "game");
-        assertEquals(Set.of("tenant-a", "tenant-b"), tenants);
+        assertThat(tenants).containsExactlyInAnyOrder("tenant-a", "tenant-b");
     }
 
     @Test
@@ -264,7 +265,7 @@ class SqliteMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = sqliteStore.discoverTenants(null, null);
-        assertEquals(Set.of("tenant-a", "tenant-b"), tenants);
+        assertThat(tenants).containsExactlyInAnyOrder("tenant-a", "tenant-b");
     }
 
     @Test
@@ -274,6 +275,6 @@ class SqliteMemoryStoreTest extends CaseMemoryStoreContractTest {
 
         principal.setCrossTenantAdmin(true);
         Set<String> tenants = sqliteStore.discoverTenants("k", "nonexistent");
-        assertTrue(tenants.isEmpty());
+        assertThat(tenants).isEmpty();
     }
 }
