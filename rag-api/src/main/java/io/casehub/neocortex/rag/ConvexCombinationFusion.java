@@ -79,7 +79,7 @@ public final class ConvexCombinationFusion {
     private static double[] minMax(List<RetrievedChunk> chunks) {
         if (chunks.isEmpty()) return new double[] {0.0, 0.0};
         double min = Double.MAX_VALUE;
-        double max = Double.MIN_VALUE;
+        double max = -Double.MAX_VALUE;
         for (RetrievedChunk chunk : chunks) {
             double score = chunk.relevanceScore();
             if (score < min) min = score;

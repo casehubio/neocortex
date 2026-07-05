@@ -83,6 +83,15 @@ class ConvexCombinationFusionTest {
         assertEquals(2, result.size());
     }
 
+    @Test
+    void fuseSingleChunkAtZeroScoreNormalizesToOne() {
+        var leg = List.of(chunk("a", 0.0));
+        var legs = List.of(new ConvexCombinationFusion.ScoredLeg(leg, 1.0));
+        List<RetrievedChunk> result = ConvexCombinationFusion.fuse(legs, 10);
+        assertEquals(1, result.size());
+        assertEquals(1.0, result.get(0).relevanceScore(), 1e-5);
+    }
+
     private RetrievedChunk chunk(String id, double score) {
         return new RetrievedChunk(id, id, score, Map.of());
     }
