@@ -54,7 +54,7 @@ public final class OnnxInferenceModel implements InferenceModel {
 
     /**
      * Creates a new model from the given configuration. Loads the ONNX model,
-     * validates its inputs (must have {@code input_ids} and {@code attention_mask}),
+     * validates its inputs (must have {@code input_ids} and {@code attention_mask}, or recognized aliases),
      * validates its outputs (at least one, each rank 2 or 3), and creates the tokenizer.
      *
      * <p>Supports multi-output models (e.g., BGE-M3 with dense, sparse, and ColBERT heads)
@@ -376,7 +376,9 @@ public final class OnnxInferenceModel implements InferenceModel {
         }
 
         // input_ids and attention_mask are required
+        List<String> knownAliases = INPUT_ALIASES.getOrDefault(canonicalName, List.of());
         throw new ModelLoadException(
-            "Could not resolve required input '" + canonicalName + "' in model inputs: " + modelInputs);
+            "Could not resolve required input '" + canonicalName + "' in model inputs: " + modelInputs
+            + ". Known aliases: " + knownAliases);
     }
 }
