@@ -84,6 +84,27 @@ class EmbeddingTextSimilarityTest {
     }
 
     @Test
+    void embedFailurePropagates() {
+        EmbeddingModel failingModel = new EmbeddingModel() {
+            @Override
+            public Response<Embedding> embed(TextSegment segment) {
+                throw new RuntimeException("Embedding service unavailable");
+            }
+
+            @Override
+            public Response<List<Embedding>> embedAll(List<TextSegment> segments) {
+                throw new RuntimeException("Embedding service unavailable");
+            }
+
+            @Override
+            public int dimension() { return 3; }
+        };
+        var sim = new EmbeddingTextSimilarity(failingModel);
+        assertThatThrownBy(() -> sim.compute("a", "b"))
+            .isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
     void queryEmbeddingCachedAcrossCalls() {
         int[] callCount = {0};
         EmbeddingModel countingModel = new EmbeddingModel() {
@@ -133,7 +154,6 @@ class EmbeddingTextSimilarityTest {
         assertThat(embedAllCalls[0]).isEqualTo(1);
 
         // compute() should hit warm cache — no additional embed calls
-        int[] singleCalls = {0};
         sim.compute("a", "b");
         assertThat(embedAllCalls[0]).isEqualTo(1);
     }
