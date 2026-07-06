@@ -1,6 +1,7 @@
 package io.casehub.neocortex.memory.cbr;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Computes CBR similarity scores using per-field local similarity functions
@@ -52,6 +53,7 @@ public final class CbrSimilarityScorer {
                                 Map<String, Double> weights,
                                 CbrFeatureSchema schema,
                                 Map<String, LocalSimilarityFunction> overrides) {
+        Objects.requireNonNull(overrides, "overrides");
         if (queryFeatures.isEmpty()) return 1.0;
         if (schema == null) return 1.0;
 
