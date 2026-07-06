@@ -33,21 +33,24 @@ public interface LocalSimilarityFunction {
 
 Contract: returns similarity in [0, 1]. Pure Java, Tier 1 clean. Serves as the extension point for all three issues (#106, #107, #108).
 
-### 2. `FeatureField.Text` — opt-out via `semantic` flag
+### 2. `FeatureField.Text` — opt-in via `semantic` flag
 
 ```java
 record Text(String name, boolean semantic) implements FeatureField {
     public Text { Objects.requireNonNull(name, "name"); }
-    public Text(String name) { this(name, true); }
-    public Text exactMatch() { return new Text(name, false); }
+    public Text(String name) { this(name, false); }
 }
 ```
 
-- `FeatureField.text("description")` — `semantic=true`, auto-upgrades to embedding similarity when `EmbeddingModel` is available.
-- `FeatureField.text("label").exactMatch()` — `semantic=false`, keeps exact match regardless.
-- Existing callers via `FeatureField.text("name")` get `semantic=true` automatically.
+- `FeatureField.text("label")` — `semantic=false` (default), exact match.
+- `FeatureField.semanticText("description")` — `semantic=true`, auto-upgrades to embedding similarity when `EmbeddingModel` is available.
+- Existing callers via `FeatureField.text("name")` are unchanged — they remain exact match.
 
-Factory method unchanged: `static FeatureField text(String name) { return new Text(name); }`
+Factory methods:
+```java
+static FeatureField text(String name) { return new Text(name); }
+static FeatureField semanticText(String name) { return new Text(name, true); }
+```
 
 ### 3. `CbrSimilarityScorer` — new 5-arg `score()` overload
 
@@ -76,7 +79,7 @@ private static double localSimilarity(FeatureField field, Object queryVal, Objec
 }
 ```
 
-### 4. `EmbeddingTextSimilarity` — implementation in `memory-qdrant`
+### 4. `EmbeddingTextSimilarity` — implementation in `memory-cbr-embedding`
 
 ```java
 public class EmbeddingTextSimilarity implements LocalSimilarityFunction {
@@ -85,6 +88,19 @@ public class EmbeddingTextSimilarity implements LocalSimilarityFunction {
 
     public EmbeddingTextSimilarity(EmbeddingModel model) {
         this.model = Objects.requireNonNull(model);
+    }
+
+    public void precompute(List<String> texts) {
+        List<TextSegment> uncached = texts.stream()
+            .filter(t -> !cache.containsKey(t))
+            .distinct()
+            .map(TextSegment::from).toList();
+        if (!uncached.isEmpty()) {
+            List<Embedding> embeddings = model.embedAll(uncached).content();
+            for (int i = 0; i < uncached.size(); i++) {
+                cache.put(uncached.get(i).text(), embeddings.get(i));
+            }
+        }
     }
 
     @Override
@@ -100,10 +116,13 @@ public class EmbeddingTextSimilarity implements LocalSimilarityFunction {
 }
 ```
 
-- Caches embeddings by text string — query text embedded once, reused across all N case comparisons.
+- Lives in new `memory-cbr-embedding` module — depends on `memory-api` + `langchain4j-core`. Zero Qdrant dependencies. Any store implementation can reuse it.
+- `precompute(List<String>)` batch-embeds all texts in a single `embedAll()` call. The store calls this with all candidate text values before the scoring loop. Individual `compute()` calls hit the warm cache.
+- `compute()` still works without `precompute()` (lazy embedding via `computeIfAbsent`), but batch precomputation is the expected usage for performance.
 - Single instance shared across all semantic Text fields in one query.
 - Clamps negative cosine to 0.0 — consistent with the scorer's [0, 1] range.
 - Not CDI-managed — created per query by the store, discarded after.
+- Failure behavior: embedding failures propagate as exceptions, consistent with existing `problem()` embedding in `executeDenseSearch()`. No silent fallback — fail-fast ensures callers know when the embedding model is unavailable. Batch precomputation via `precompute()` reduces the failure surface from N×K sequential calls to 1-2 batch calls.
 
 ### 5. Store wiring
 
@@ -123,9 +142,36 @@ private Map<String, LocalSimilarityFunction> buildTextOverrides(CbrFeatureSchema
 }
 ```
 
-Called in `retrieveSimilar()` before the scoring loop.
+Called in `retrieveSimilar()` before the scoring loop, only when `schema` is non-null:
 
-**InMemoryCbrCaseMemoryStore** — no changes. Continues using the 4-arg `score()`.
+```java
+CbrFeatureSchema schema = schemas.get(query.caseType());
+if (schema != null) {
+    CbrQueryTranslator.validateQueryFeatures(query.features(), schema);
+}
+Map<String, LocalSimilarityFunction> overrides = schema != null
+    ? buildTextOverrides(schema)
+    : Map.of();
+// After reconstructing candidates, batch-precompute embeddings:
+// textSim.precompute(allSemanticTextValues)
+// Then score with overrides:
+double featureScore = CbrSimilarityScorer.score(
+    query.features(), cbrCase.features(), query.weights(), schema, overrides);
+```
+
+When `schema` is null, the 5-arg `score()` with empty overrides delegates to the 4-arg behavior (returns 1.0).
+
+**InMemoryCbrCaseMemoryStore** — uses 5-arg `score()` with empty overrides:
+
+```java
+Map<String, LocalSimilarityFunction> overrides = schema != null
+    ? buildTextOverrides(schema)
+    : Map.of();
+double featureScore = CbrSimilarityScorer.score(
+    query.features(), stored.cbrCase().features(), query.weights(), schema, overrides);
+```
+
+The InMemory store uses the same scoring code path as Qdrant. Without an `EmbeddingModel`, `buildTextOverrides()` returns `Map.of()` and Text fields use exact match. A testing constructor accepts a `Function<CbrFeatureSchema, Map<String, LocalSimilarityFunction>>` override builder, allowing unit tests to verify override behavior without requiring langchain4j dependencies.
 
 ## Testing
 
@@ -134,13 +180,18 @@ Called in `retrieveSimilar()` before the scoring loop.
    - Override for one field, default for others
    - Empty overrides preserves existing behavior
 
-2. **`EmbeddingTextSimilarityTest`** (memory-qdrant) — unit test with deterministic stub `EmbeddingModel`:
+2. **`EmbeddingTextSimilarityTest`** (memory-cbr-embedding) — unit test with deterministic stub `EmbeddingModel`:
    - Identical texts → similarity 1.0
    - Different texts → similarity < 1.0
    - Query embedding cached across calls
    - Negative cosine clamped to 0.0
+   - `precompute()` batch-embeds uncached texts in single `embedAll()` call
+   - `compute()` hits warm cache after `precompute()`
 
-3. **`CbrCaseMemoryStoreContractTest`** (memory-testing) — unchanged. Uses Categorical fields.
+3. **`CbrCaseMemoryStoreContractTest`** (memory-testing) — extended with Text field:
+   - Schema includes `text("description")` alongside existing Categorical and Numeric fields
+   - Text exact match: identical strings → 1.0, different strings → 0.0
+   - Text field scoring consistent across store implementations
 
 4. **`QdrantCbrCaseMemoryStoreTest`** (memory-qdrant) — integration test with Testcontainers Qdrant + stub EmbeddingModel verifying end-to-end semantic text ranking.
 
@@ -148,19 +199,22 @@ Called in `retrieveSimilar()` before the scoring loop.
 
 | Module | Changes |
 |--------|---------|
-| `memory-api` | New `LocalSimilarityFunction`. `FeatureField.Text` gains `semantic` + `exactMatch()`. `CbrSimilarityScorer` gains 5-arg `score()`. |
-| `memory-qdrant` | New `EmbeddingTextSimilarity`. `QdrantCbrCaseMemoryStore.retrieveSimilar()` builds overrides. |
-| `memory-cbr-inmem` | No changes. |
-| `memory-testing` | No changes. |
+| `memory-api` | New `LocalSimilarityFunction`. `FeatureField.Text` gains `semantic` flag. New `semanticText()` factory method. `CbrSimilarityScorer` gains 5-arg `score()`. |
+| `memory-cbr-embedding` | **New module.** `EmbeddingTextSimilarity` with batch `precompute()`. Depends on `memory-api` + `langchain4j-core`. Zero Qdrant dependencies. |
+| `memory-qdrant` | `QdrantCbrCaseMemoryStore.retrieveSimilar()` builds overrides via `buildTextOverrides()`. Depends on `memory-cbr-embedding`. |
+| `memory-cbr-inmem` | Uses 5-arg `score()` with `Map.of()` overrides. Testing constructor accepts override builder function. |
+| `memory-testing` | Contract test extended with `text("description")` field. |
 
 ## Performance
 
 Per-query cost for N candidates with K semantic Text fields:
 - K embed calls for query text (cached → effectively 1 per unique value)
-- N × K embed calls for case text values
-- Typical N=50, K=1: ~51 embedding calls at ~1-5ms each (ONNX local) = 50-250ms
+- N × K embed calls for case text values — batch-precomputed via `embedAll()` in 1-2 calls
+- Typical N=50, K=1: ~52 unique texts, batch-embedded in 1-2 `embedAll()` calls
+- ONNX local: ~5-15ms total for batch embedding
+- Remote models (OpenAI, Cohere): ~200-400ms for 1-2 batch API calls (vs ~5s for 50 sequential calls without batch)
 
-Acceptable for CBR queries (not a hot path). Batch embedding is a future optimization if needed.
+Batch precomputation via `precompute()` is the expected usage. Sequential `compute()` without precompute works (lazy embedding via `computeIfAbsent`) but is not recommended for remote models.
 
 ## Future extensibility
 
