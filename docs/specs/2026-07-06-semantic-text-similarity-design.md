@@ -126,12 +126,14 @@ public class EmbeddingTextSimilarity implements LocalSimilarityFunction {
 
 ### 5. Store wiring
 
-**QdrantCbrCaseMemoryStore** — builds overrides when EmbeddingModel is present:
+**QdrantCbrCaseMemoryStore** — builds overrides when EmbeddingModel is present.
+
+`buildTextOverrides()` takes an externally-created `textSim` instance so the caller retains a reference for precomputation:
 
 ```java
-private Map<String, LocalSimilarityFunction> buildTextOverrides(CbrFeatureSchema schema) {
-    if (embeddingModel == null) return Map.of();
-    EmbeddingTextSimilarity textSim = new EmbeddingTextSimilarity(embeddingModel);
+private Map<String, LocalSimilarityFunction> buildTextOverrides(
+        CbrFeatureSchema schema, EmbeddingTextSimilarity textSim) {
+    if (textSim == null) return Map.of();
     Map<String, LocalSimilarityFunction> overrides = new HashMap<>();
     for (FeatureField field : schema.fields()) {
         if (field instanceof FeatureField.Text t && t.semantic()) {
@@ -142,36 +144,74 @@ private Map<String, LocalSimilarityFunction> buildTextOverrides(CbrFeatureSchema
 }
 ```
 
-Called in `retrieveSimilar()` before the scoring loop, only when `schema` is non-null:
+`retrieveSimilar()` restructured to a two-pass flow — reconstruct all candidates first, then batch-precompute, then score:
 
 ```java
 CbrFeatureSchema schema = schemas.get(query.caseType());
 if (schema != null) {
     CbrQueryTranslator.validateQueryFeatures(query.features(), schema);
 }
+
+// 1. Build overrides (textSim reference retained for precompute)
+EmbeddingTextSimilarity textSim = (schema != null && embeddingModel != null)
+    ? new EmbeddingTextSimilarity(embeddingModel) : null;
 Map<String, LocalSimilarityFunction> overrides = schema != null
-    ? buildTextOverrides(schema)
+    ? buildTextOverrides(schema, textSim)
     : Map.of();
-// After reconstructing candidates, batch-precompute embeddings:
-// textSim.precompute(allSemanticTextValues)
-// Then score with overrides:
-double featureScore = CbrSimilarityScorer.score(
-    query.features(), cbrCase.features(), query.weights(), schema, overrides);
+
+// ... dense search / filter query ...
+
+// 2. Reconstruct all candidates (pass 1)
+List<ReconstructedCandidate<C>> reconstructed = new ArrayList<>();
+for (ScoredPoint point : scoredPoints) {
+    C cbrCase = (C) reconstructCase(point.getPayloadMap(), caseClass);
+    if (cbrCase != null) reconstructed.add(new ReconstructedCandidate<>(cbrCase, point.getScore()));
+}
+
+// 3. Batch precompute embeddings for all semantic text values
+if (textSim != null && !overrides.isEmpty()) {
+    List<String> texts = collectSemanticTextValues(query, reconstructed, overrides.keySet());
+    textSim.precompute(texts);
+}
+
+// 4. Score and filter (pass 2 — compute() hits warm cache)
+for (var rc : reconstructed) {
+    double featureScore = CbrSimilarityScorer.score(
+        query.features(), rc.cbrCase().features(), query.weights(), schema, overrides);
+    // ... compositeScore, minSimilarity filter, collect ...
+}
+```
+
+`collectSemanticTextValues()` uses `instanceof String s` for null-safe collection — `null instanceof String` is `false`, so missing feature values are naturally excluded without explicit null checks:
+
+```java
+private List<String> collectSemanticTextValues(
+        CbrQuery query, List<ReconstructedCandidate<?>> candidates, Set<String> fieldNames) {
+    List<String> texts = new ArrayList<>();
+    for (String fieldName : fieldNames) {
+        if (query.features().get(fieldName) instanceof String s) texts.add(s);
+        for (var rc : candidates) {
+            if (rc.cbrCase().features().get(fieldName) instanceof String s) texts.add(s);
+        }
+    }
+    return texts;
+}
 ```
 
 When `schema` is null, the 5-arg `score()` with empty overrides delegates to the 4-arg behavior (returns 1.0).
 
-**InMemoryCbrCaseMemoryStore** — uses 5-arg `score()` with empty overrides:
+**InMemoryCbrCaseMemoryStore** — same two-pass flow with empty overrides by default:
 
 ```java
+// InMemory has no EmbeddingModel, so textSim is always null
 Map<String, LocalSimilarityFunction> overrides = schema != null
-    ? buildTextOverrides(schema)
+    ? overrideBuilder.apply(schema)  // defaults to schema -> Map.of()
     : Map.of();
 double featureScore = CbrSimilarityScorer.score(
     query.features(), stored.cbrCase().features(), query.weights(), schema, overrides);
 ```
 
-The InMemory store uses the same scoring code path as Qdrant. Without an `EmbeddingModel`, `buildTextOverrides()` returns `Map.of()` and Text fields use exact match. A testing constructor accepts a `Function<CbrFeatureSchema, Map<String, LocalSimilarityFunction>>` override builder, allowing unit tests to verify override behavior without requiring langchain4j dependencies.
+The InMemory store uses the same scoring code path as Qdrant. Without an `EmbeddingModel`, overrides are empty and Text fields use exact match. A testing constructor accepts a `Function<CbrFeatureSchema, Map<String, LocalSimilarityFunction>>` override builder, allowing unit tests to verify override behavior without requiring langchain4j dependencies. The InMemory store does not need a two-pass loop — it iterates its in-memory list and scores directly, since `precompute()` is only needed when embedding calls are expensive (Qdrant reconstructing from payloads).
 
 ## Testing
 
