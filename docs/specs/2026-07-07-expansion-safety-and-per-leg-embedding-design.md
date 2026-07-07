@@ -18,7 +18,12 @@ query expansion and hybrid retrieval pipeline:
    the result for all legs — dense, sparse, ColBERT, and BM25. When expansion is
    active, `searchText()` returns the hypothetical document. Dense embeddings benefit
    from this (HyDE bridges the query-document semantic gap), but sparse and ColBERT
-   are harmed — they need exact vocabulary from the original query.
+   are harmed — they need exact vocabulary from the original query. ARC42STORIES C11
+   documents this dense/sparse split as the intended design (L7: "dense uses
+   searchText(), sparse uses text()"; L11: "Dense embedding uses the expanded
+   searchText(); sparse embedding and reranking use the original text()"), but the
+   code never implemented the split — `HybridCaseRetriever` uses a single embedding
+   for all legs. This spec closes that implementation gap.
 
 ## Design
 
@@ -28,18 +33,29 @@ query expansion and hybrid retrieval pipeline:
 implementations). The decorator always ensures the original query is present in the
 expanded list before fan-out and RRF fusion.
 
-**Mechanism:** after calling `expander.expand(query)`, check if any returned query has
-`expandedText() == null` (which identifies the unmodified original). If not, prepend
-the original query to the list.
+**Mechanism:** after calling `expander.expand(query)`, check if the original query
+is present using record equality. If not, prepend it.
 
 ```java
-if (expanded.stream().noneMatch(q -> q.expandedText() == null)) {
+if (!expanded.contains(query)) {
     var withOriginal = new ArrayList<RetrievalQuery>(expanded.size() + 1);
     withOriginal.add(query);
     withOriginal.addAll(expanded);
     expanded = withOriginal;
 }
 ```
+
+This uses `RetrievalQuery` record equality (both `text` and `expandedText` fields)
+to precisely identify the unmodified original. Unlike a `expandedText() == null`
+check, this correctly handles custom `QueryExpander` implementations that return
+reformulated queries via `RetrievalQuery.of("reformulated")` — such queries have
+`expandedText == null` but are not the original.
+
+**SPI contract note:** `QueryExpander` implementations that return reformulated
+queries (not the original) SHOULD use `withExpansion()` to distinguish them from
+the original. The decorator's `contains()` check handles the case where they don't,
+but `withExpansion()` makes the intent explicit and ensures `searchText()` returns
+the right text for per-leg embedding routing.
 
 **Impact per expander:**
 
@@ -56,26 +72,38 @@ this change. The single-query fast path (skip RRF) still applies when the list h
 exactly one element — but with the prepend, that only happens when the expander
 returns the original unmodified (NoOp case).
 
+**RRF interaction with per-leg embedding (#113):** when the decorator prepends the
+original query, lexical legs (sparse, BM25) produce identical or near-identical
+results for the original and expanded queries (both use `text()` for these legs).
+Documents that rank well on lexical legs get RRF scores from both result sets,
+effectively upweighting lexical precision relative to HyDE-enhanced dense results.
+This is the intended behavior — the original query prepend exists as a safety net,
+and the lexical boost reflects higher confidence in lexically-matched documents.
+The HyDE-enhanced dense leg adds diversity by surfacing semantically relevant
+documents that lack lexical overlap. Issue #120 (expansion drift metrics) will
+provide empirical data to validate this balance.
+
 ### #113 — Per-Leg Embedding Separation
 
-**Config property:** `casehub.rag.retrieval.per-leg-embedding` (boolean, default `false`).
+Per-leg embedding is unconditional: when expansion is active (`query.expandedText()
+!= null`), sparse and ColBERT legs use an embedding of the original `text()` while
+the dense leg uses `searchText()`. No config flag — the split is always correct when
+expansion produces non-original text, and the short-circuit when `expandedText ==
+null` avoids any extra cost when expansion is inactive.
 
-Added to `RagConfig.Retrieval`:
-```java
-@WithDefault("false")
-boolean perLegEmbedding();
-```
-
-**Mechanism:** when enabled and expansion is active (`query.expandedText() != null`),
-perform two embed calls:
+**Mechanism:** when `expandedText != null`, batch-embed both texts in a single call:
 
 ```java
-MultiModalEmbedding denseEmbedding = embedder.embed(query.searchText());
-MultiModalEmbedding lexicalEmbedding;
-if (config.retrieval().perLegEmbedding() && query.expandedText() != null) {
-    lexicalEmbedding = embedder.embed(query.text());
+MultiModalEmbedding searchTextEmbedding;
+MultiModalEmbedding originalTextEmbedding;
+if (query.expandedText() != null) {
+    List<MultiModalEmbedding> embeddings = embedder.embedBatch(
+        List.of(query.searchText(), query.text()));
+    searchTextEmbedding = embeddings.get(0);
+    originalTextEmbedding = embeddings.get(1);
 } else {
-    lexicalEmbedding = denseEmbedding;
+    searchTextEmbedding = embedder.embed(query.searchText());
+    originalTextEmbedding = searchTextEmbedding;
 }
 ```
 
@@ -83,10 +111,25 @@ if (config.retrieval().perLegEmbedding() && query.expandedText() != null) {
 
 | Leg | Embedding source | Text used |
 |-----|-----------------|-----------|
-| Dense | `denseEmbedding.dense()` | `searchText()` (expanded) |
-| Sparse (SPLADE) | `lexicalEmbedding.sparse()` | `text()` (original) |
-| ColBERT rerank | `lexicalEmbedding.colbert()` | `text()` (original) |
+| Dense | `searchTextEmbedding.dense()` | `searchText()` (expanded) |
+| Sparse (SPLADE) | `originalTextEmbedding.sparse()` | `text()` (original) |
+| ColBERT rerank | `originalTextEmbedding.colbert()` | `text()` (original) |
 | BM25 | N/A (text-based) | `text()` (already correct) |
+
+**Capability checks:** `hasSparse` and ColBERT availability checks reference
+`originalTextEmbedding` since these are the embeddings routed to the sparse and
+ColBERT legs:
+
+```java
+boolean hasSparse = originalTextEmbedding.sparse() != null;
+// ...
+if (embedder.supportedModes().contains(EmbeddingMode.COLBERT)
+        && originalTextEmbedding.colbert() != null
+        && config.retrieval().rerankEnabled()) {
+```
+
+In practice, both embeddings come from the same embedder so capability presence is
+identical — but the check should reference the embedding that will actually be used.
 
 **Rationale for per-modality assignment:**
 
@@ -96,20 +139,25 @@ if (config.retrieval().perLegEmbedding() && query.expandedText() != null) {
   ratio per token; MaxSim was designed to handle query-document asymmetry natively.
 - **BM25** is pure lexical matching — already uses `query.text()`.
 
+**Rationale for unconditional behavior (no config flag):** using expanded text for
+sparse and ColBERT legs is not a quality tradeoff — it is actively wrong. SPLADE
+produces term weights tuned for query-length text; a HyDE hypothetical document has
+synthetic terms, longer text, and different vocabulary distribution. The additional
+embedding cost when expansion is active is negligible: local ONNX embedding is
+~5-15ms while the LLM call for HyDE is ~500-2000ms, making the embedding overhead
+<3% of the expansion cost. A config flag that defaults to "broken sparse" when
+expansion is enabled would be a silent-degradation trap.
+
 **Code paths affected** (in both `HybridCaseRetriever` and `ReactiveHybridCaseRetriever`):
 
 1. Server-side fusion (RRF/DBSF with prefetch legs) — sparse prefetch and ColBERT
-   outer query switch to `lexicalEmbedding`
+   outer query switch to `originalTextEmbedding`
 2. CC fusion (`executeConvexCombinationFusion`) — sparse leg switches to
-   `lexicalEmbedding`; ColBERT rerank is not supported in CC path
+   `originalTextEmbedding`; ColBERT rerank is not supported in CC path
 3. Dense-only mode — no change (no sparse/ColBERT legs)
 
 **Short-circuit:** when `query.expandedText() == null` (no expansion active),
-`lexicalEmbedding == denseEmbedding` — single embed call, zero extra cost.
-
-**Cost when active:** 2x embedding latency per retrieval. This is why the feature
-defaults to `false` — enable it to measure the retrieval quality improvement, then
-decide whether the latency cost is justified.
+`originalTextEmbedding == searchTextEmbedding` — single embed call, zero extra cost.
 
 ## Testing
 
@@ -119,19 +167,31 @@ decide whether the latency cost is justified.
 - Reactive decorator: same
 - `StepBackQueryExpander` does not get a duplicate original
 - Single-query fast path still works for NoOp
+- Custom expander returning `RetrievalQuery.of("reformulated")` (no `withExpansion()`)
+  still gets original prepended
 
 ### #113 tests
 
-- `perLegEmbedding=false`: single embed call, current behaviour preserved
-- `perLegEmbedding=true`, expansion active: two embed calls, correct text routed to each leg
-- `perLegEmbedding=true`, no expansion: single embed call (short-circuit)
+- No expansion active: single embed call, current behaviour preserved
+- Expansion active: two texts batched via `embedBatch()`, correct text routed to each leg
 - Both blocking and reactive variants
 - Server-side fusion and CC fusion paths
+- `hasSparse` and ColBERT checks reference `originalTextEmbedding`
+
+### Combined #119 + #113 + CRAG integration
+
+- Expansion decorator prepends original, each expanded query passes through CRAG
+  individually, CRAG re-retrieval with higher top-K hits `HybridCaseRetriever` with
+  per-leg embedding correctly applied
 
 ## ARC42STORIES
 
-Update C11 to reflect per-leg embedding as a config-gated capability. The documented
-intent (sparse uses original text) was correct — the code now matches when enabled.
+ARC42STORIES C11 L7 and L11 documented the dense/sparse split as shipped behavior.
+The `RetrievalQuery` type and its `text()`/`searchText()` methods were designed to
+support the split, but `HybridCaseRetriever` never implemented it — a single
+`embed(query.searchText())` call was used for all legs. This spec closes the gap:
+the code now matches the documented architecture. No ARC42STORIES text change
+needed — the existing description becomes accurate.
 
 ## Out of Scope
 
