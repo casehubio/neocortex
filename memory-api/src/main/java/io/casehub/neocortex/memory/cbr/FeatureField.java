@@ -11,12 +11,12 @@ public sealed interface FeatureField permits FeatureField.Categorical, FeatureFi
             Objects.requireNonNull(name, "name");
             if (similaritySpec != null) {
                 switch (similaritySpec) {
-                    case SimilaritySpec.CategoricalTable _ -> {}
-                    case SimilaritySpec.GaussianDecay _ -> throw new IllegalArgumentException(
+                    case SimilaritySpec.CategoricalTable ct -> {}
+                    case SimilaritySpec.GaussianDecay gd -> throw new IllegalArgumentException(
                         "Categorical fields only support CategoricalTable specs");
-                    case SimilaritySpec.StepDecay _ -> throw new IllegalArgumentException(
+                    case SimilaritySpec.StepDecay sd -> throw new IllegalArgumentException(
                         "Categorical fields only support CategoricalTable specs");
-                    case SimilaritySpec.ExponentialDecay _ -> throw new IllegalArgumentException(
+                    case SimilaritySpec.ExponentialDecay ed -> throw new IllegalArgumentException(
                         "Categorical fields only support CategoricalTable specs");
                 }
             }
@@ -31,10 +31,10 @@ public sealed interface FeatureField permits FeatureField.Categorical, FeatureFi
                 "min must be <= max, got min=" + min + " max=" + max);
             if (similaritySpec != null) {
                 switch (similaritySpec) {
-                    case SimilaritySpec.GaussianDecay _ -> {}
-                    case SimilaritySpec.StepDecay _ -> {}
-                    case SimilaritySpec.ExponentialDecay _ -> {}
-                    case SimilaritySpec.CategoricalTable _ -> throw new IllegalArgumentException(
+                    case SimilaritySpec.GaussianDecay gd -> {}
+                    case SimilaritySpec.StepDecay sd -> {}
+                    case SimilaritySpec.ExponentialDecay ed -> {}
+                    case SimilaritySpec.CategoricalTable ct -> throw new IllegalArgumentException(
                         "Numeric fields do not support CategoricalTable specs");
                 }
             }
