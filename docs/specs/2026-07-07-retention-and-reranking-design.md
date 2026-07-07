@@ -19,6 +19,14 @@ Keeping them in separate modules (`rag-crag/` + `rag-reranking/`) would create t
 with identical `inference-tasks` dependency and lose the opportunity for score propagation
 (eliminating double cross-encoder inference when both are enabled).
 
+**Note:** Issue #121 originally placed reranking in `rag/` alongside `HybridCaseRetriever`.
+This spec places it in `rag-crossencoder/` instead because: (a) reranking shares the
+`inference-tasks` dependency with CRAG — one optional dep = one module, (b) score
+propagation requires `RerankingLogic` and `CrossEncoderRelevanceEvaluator` to share a
+metadata key constant, which is natural within a module but requires a cross-module
+dependency otherwise, (c) the bean producer serves both features. This deviation from
+the issue is intentional.
+
 ### Changes
 
 | Before | After |
@@ -123,6 +131,14 @@ when callers (e.g. adaptive search) already pass inflated limits.
 | Adaptive (limit=32) | 32 | max(32, 30) = 32 | No |
 | Small request (limit=5) | 5 | max(5, 30) = 30 | No |
 
+**Deployment prerequisite:** The server-side ColBERT reranking pool
+`casehub.rag.retrieval.rerankTopN` (default 10) caps the fusion prefetch limit
+in `HybridCaseRetriever`. When client-side cross-encoder reranking is enabled,
+`rerankTopN` must be ≥ `rerankPoolSize` (default 30) — otherwise the server
+truncates the candidate pool before the client-side reranker sees it.
+Hortora/engine#41 tracks increasing `rerankTopN` to 30–40. A startup warning
+should be logged if `rerankPoolSize > rerankTopN` and both features are enabled.
+
 ### Configuration
 
 ```java
@@ -142,18 +158,46 @@ public interface RerankingConfig {
 |--------|---------|
 | `rerank(reranker, queryText, chunks, maxResults)` | Checks for pre-computed scores, falls back to cross-encoder, sorts, truncates |
 | `hasPrecomputedScores(chunks)` | Checks metadata for `_crossEncoderScore` key |
-| `attachScores(chunks, scores)` | Writes cross-encoder scores to chunk metadata |
+| `attachScores(chunks, scores)` | Returns new chunks with cross-encoder scores in metadata |
 | `isAlreadyReranked(chunks)` | Duplicate-application guard |
 | `stamp(chunks)` | Marks chunks to prevent double-application through bridge |
 
+**`rerank()` contract:**
+
+- **Text extraction:** Uses `RetrievedChunk.content()` as cross-encoder input.
+- **Index mapping:** `RankedResult.originalIndex()` preserves positional correspondence
+  between the input chunk list and the ranked results.
+- **Score handling:** The original `relevanceScore` field on `RetrievedChunk` is NOT
+  updated — it preserves the original retrieval/fusion score. The cross-encoder score
+  is stored in metadata under `_crossEncoderScore`. Both signals are available to
+  `TrackingCaseRetriever` (which records `relevanceScore` in `retrieved_documents`)
+  and to downstream analytics.
+- **Return:** Sorted by cross-encoder score descending, truncated to `maxResults`.
+
 ### Score Propagation
 
-When CRAG scores chunks via `CrossEncoderRelevanceEvaluator`, it calls
-`RerankingLogic.attachScores()` to store scores in `RetrievedChunk.metadata`
-under key `_crossEncoderScore`. When the reranker runs outside CRAG in the
-decorator chain, it reads these scores instead of re-invoking the cross-encoder.
+Score propagation eliminates double cross-encoder inference when both CRAG and
+reranking are enabled. The mechanism:
 
-This eliminates double cross-encoder inference when both features are enabled.
+1. `CrossEncoderRelevanceEvaluator` exposes a concrete-class method
+   `evaluateBatchWithScores(String query, List<String> chunkContents)` returning
+   `List<ScoredGrade>` where `ScoredGrade` is `record ScoredGrade(RelevanceGrade grade, float score)`.
+   Both types live in the `crossencoder` package (not in the `rag-api` SPI).
+
+2. The existing `evaluateBatch()` delegates to `evaluateBatchWithScores()` internally,
+   extracting only grades. The `RelevanceEvaluator` SPI remains unchanged.
+
+3. `CorrectiveCaseRetriever` injects `RelevanceEvaluator` as before (preserving test
+   compatibility with `InMemoryRelevanceEvaluator`). At the call site, when the injected
+   evaluator is a `CrossEncoderRelevanceEvaluator`, it calls `evaluateBatchWithScores()`
+   to obtain both grades and scores. It passes grades to `CragEvaluationLogic.gradeChunks()`
+   unchanged, then calls `RerankingLogic.attachScores()` on the surviving chunks to write
+   scores into metadata.
+
+4. When the reranker decorator runs (priority 75), `RerankingLogic.hasPrecomputedScores()`
+   checks chunk metadata for `_crossEncoderScore`. If present, it sorts by pre-computed
+   scores and skips the cross-encoder call entirely.
+
 Both classes share the metadata key constant directly within the same module.
 
 When reranking runs WITHOUT CRAG (CRAG disabled, reranking enabled), no
@@ -166,6 +210,15 @@ Validates `CrossEncoderReranker` bean availability. Always active when the modul
 is on the classpath (no `@IfBuildProperty` gate — CDI `@IfBuildProperty` doesn't
 support OR-gating). Uses `Instance<CrossEncoderReranker>` for graceful error if
 no reranker bean is configured.
+
+**Activation semantics when both features are disabled:** CDI `@Produces` methods
+are lazy — they fire only when a bean of that type is injected. When both CRAG and
+reranking are disabled, their decorators (`CorrectiveCaseRetriever`, `RerankingCaseRetriever`)
+are gated by `@IfBuildProperty` and never instantiated. No injection of `RelevanceEvaluator`
+or `CrossEncoderReranker` occurs, so the producer methods are never called. The producer
+bean instance itself is created (it's `@ApplicationScoped`) but remains inert — no
+validation, no exceptions. `Instance<CrossEncoderReranker>` is a CDI lookup handle
+that does not eagerly resolve the target bean.
 
 The `CrossEncoderReranker` bean is produced by the consuming app:
 ```java
@@ -207,8 +260,13 @@ DELETE FROM retrieved_documents WHERE retrieval_id IN
 DELETE FROM retrieval_records WHERE timestamp < ?;
 ```
 
-The existing index `idx_records_corpus_ts ON (tenant_id, corpus_name, timestamp)`
-covers the `timestamp < ?` predicate. No Flyway migration needed.
+The existing composite index `idx_records_corpus_ts ON (tenant_id, corpus_name, timestamp)`
+does NOT cover a bare `WHERE timestamp < ?` predicate — its leading columns are
+`tenant_id` and `corpus_name`. The purge query performs a full table scan. This is
+acceptable: the table is bounded by the retention period (≤90 days of data), and the
+purge runs once per 24 hours on the cold path. Adding a dedicated `timestamp` index
+would optimise the cold path at the cost of write overhead on every INSERT (the hot
+path — every retrieval call). No Flyway migration needed.
 
 ### InMemoryRetrievalTracker Implementation
 
@@ -231,7 +289,7 @@ Add to `RetrievalTrackerContractTest`:
 | Test | Asserts |
 |------|---------|
 | `purge_deletesOldRecordsAndChildren` | Record before cutoff is purged with its documents and feedback |
-| `purge_preservesRecentRecords` | Record after cutoff survives |
+| `purge_preservesRecentRecordsAndChildren` | Record after cutoff survives with its documents and feedback intact |
 | `purge_returnsDeletedCount` | Return value matches deleted record count |
 | `purge_emptyWhenNothingOld` | Returns 0 when nothing to purge |
 
@@ -254,18 +312,26 @@ public class RetentionScheduler {
 
     @PostConstruct void start() {
         if (retentionDays <= 0) return;
-        executor = Executors.newSingleThreadScheduledExecutor();
+        executor = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "rag-retention-purge");
+            t.setDaemon(true);
+            return t;
+        });
         executor.scheduleAtFixedRate(this::purge, 1, 24, TimeUnit.HOURS);
     }
 
     @PreDestroy void stop() {
-        if (executor != null) executor.shutdownNow();
+        if (executor != null) executor.shutdown();
     }
 
     void purge() {
-        Instant cutoff = Instant.now().minus(retentionDays, ChronoUnit.DAYS);
-        int deleted = tracker.purgeOlderThan(cutoff);
-        // log result
+        try {
+            Instant cutoff = Instant.now().minus(retentionDays, ChronoUnit.DAYS);
+            int deleted = tracker.purgeOlderThan(cutoff);
+            LOG.infof("Retention purge: deleted %d records older than %s", deleted, cutoff);
+        } catch (Exception e) {
+            LOG.error("Retention purge failed — will retry next cycle", e);
+        }
     }
 }
 ```
@@ -289,6 +355,7 @@ After implementation:
 ## 5. Files Changed Summary
 
 ### New files
+- `rag-crossencoder/src/.../ScoredGrade.java`
 - `rag-crossencoder/src/.../reranking/RerankingCaseRetriever.java`
 - `rag-crossencoder/src/.../reranking/ReactiveRerankingCaseRetriever.java`
 - `rag-crossencoder/src/.../reranking/RerankingLogic.java`
@@ -309,7 +376,8 @@ After implementation:
 - `rag-tracking/.../BlockingToReactiveRetrievalTracker.java` — bridge `purgeOlderThan`
 - `rag-testing/.../InMemoryRetrievalTracker.java` — implement `purgeOlderThan`
 - `rag-testing/.../RetrievalTrackerContractTest.java` — add purge tests
-- `rag-crossencoder/.../corrective/CragEvaluationLogic.java` — call `RerankingLogic.attachScores()` after scoring
+- `rag-crossencoder/.../corrective/CrossEncoderRelevanceEvaluator.java` — add `evaluateBatchWithScores()`
+- `rag-crossencoder/.../corrective/CorrectiveCaseRetriever.java` — score propagation via `RerankingLogic.attachScores()`
 - `rag-crossencoder/.../CrossEncoderBeanProducer.java` — renamed from CragBeanProducer, gate on either feature
 - `pom.xml` (parent) — rename module entry
 - `CLAUDE.md` — module table, maven coordinates, descriptions
