@@ -4,9 +4,12 @@ import io.casehub.neocortex.rag.CorpusRef;
 import io.casehub.neocortex.rag.PayloadFilter;
 import io.casehub.neocortex.rag.ReactiveCaseRetriever;
 import io.casehub.neocortex.rag.RelevanceEvaluator;
+import io.casehub.neocortex.rag.RelevanceGrade;
 import io.casehub.neocortex.rag.RetrievalQuality;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import io.casehub.neocortex.rag.RetrievedChunk;
+import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
+import io.casehub.neocortex.rag.crossencoder.reranking.RerankingLogic;
 import io.quarkus.arc.properties.IfBuildProperty;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.infrastructure.Infrastructure;
@@ -60,8 +63,20 @@ public class ReactiveCorrectiveCaseRetriever implements ReactiveCaseRetriever {
         return Uni.createFrom().item(() -> {
                 List<String> contents = chunks.stream()
                     .map(RetrievedChunk::content).toList();
-                return CragEvaluationLogic.gradeChunks(chunks,
-                    evaluator.evaluateBatch(query.text(), contents));
+                List<RelevanceGrade> grades;
+                List<RetrievedChunk> gradedInput = chunks;
+
+                if (evaluator instanceof CrossEncoderRelevanceEvaluator ceEval) {
+                    var scored = ceEval.evaluateBatchWithScores(
+                        query.text(), contents);
+                    grades = scored.stream().map(ScoredGrade::grade).toList();
+                    float[] scores = extractScores(scored);
+                    gradedInput = RerankingLogic.attachScores(chunks, scores);
+                } else {
+                    grades = evaluator.evaluateBatch(query.text(), contents);
+                }
+
+                return CragEvaluationLogic.gradeChunks(gradedInput, grades);
             })
             .runSubscriptionOn(Infrastructure.getDefaultWorkerPool())
             .onItem().transformToUni(initial -> {
@@ -100,8 +115,26 @@ public class ReactiveCorrectiveCaseRetriever implements ReactiveCaseRetriever {
                         return Uni.createFrom().item(() -> {
                                 List<String> newContents = newChunks.stream()
                                     .map(RetrievedChunk::content).toList();
-                                return CragEvaluationLogic.gradeChunks(newChunks,
-                                    evaluator.evaluateBatch(query.text(), newContents));
+                                List<RelevanceGrade> newGrades;
+                                List<RetrievedChunk> newGradedInput = newChunks;
+
+                                if (evaluator instanceof
+                                        CrossEncoderRelevanceEvaluator ceEval) {
+                                    var scored =
+                                        ceEval.evaluateBatchWithScores(
+                                            query.text(), newContents);
+                                    newGrades = scored.stream()
+                                        .map(ScoredGrade::grade).toList();
+                                    float[] newScores = extractScores(scored);
+                                    newGradedInput = RerankingLogic.attachScores(
+                                        newChunks, newScores);
+                                } else {
+                                    newGrades = evaluator.evaluateBatch(
+                                        query.text(), newContents);
+                                }
+
+                                return CragEvaluationLogic.gradeChunks(
+                                    newGradedInput, newGrades);
                             })
                             .runSubscriptionOn(
                                 Infrastructure.getDefaultWorkerPool())
@@ -128,5 +161,13 @@ public class ReactiveCorrectiveCaseRetriever implements ReactiveCaseRetriever {
                             });
                     });
             });
+    }
+
+    private static float[] extractScores(List<ScoredGrade> scored) {
+        float[] scores = new float[scored.size()];
+        for (int i = 0; i < scored.size(); i++) {
+            scores[i] = scored.get(i).score();
+        }
+        return scores;
     }
 }

@@ -4,8 +4,8 @@ import io.casehub.neocortex.inference.tasks.CrossEncoderReranker;
 import io.casehub.neocortex.inference.tasks.RankedResult;
 import io.casehub.neocortex.rag.RelevanceEvaluator;
 import io.casehub.neocortex.rag.RelevanceGrade;
+import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public final class CrossEncoderRelevanceEvaluator implements RelevanceEvaluator {
@@ -35,14 +35,20 @@ public final class CrossEncoderRelevanceEvaluator implements RelevanceEvaluator 
 
     @Override
     public List<RelevanceGrade> evaluateBatch(String query, List<String> chunkContents) {
+        return evaluateBatchWithScores(query, chunkContents).stream()
+            .map(ScoredGrade::grade).toList();
+    }
+
+    public List<ScoredGrade> evaluateBatchWithScores(String query,
+                                                      List<String> chunkContents) {
         if (chunkContents.isEmpty()) return List.of();
         List<RankedResult> ranked = reranker.rerank(query, chunkContents);
-        List<RelevanceGrade> grades = new ArrayList<>(chunkContents.size());
-        for (int i = 0; i < chunkContents.size(); i++) grades.add(null);
+        ScoredGrade[] results = new ScoredGrade[chunkContents.size()];
         for (RankedResult r : ranked) {
-            grades.set(r.originalIndex(), gradeFromScore(r.score()));
+            results[r.originalIndex()] = new ScoredGrade(
+                gradeFromScore(r.score()), r.score());
         }
-        return List.copyOf(grades);
+        return List.of(results);
     }
 
     private RelevanceGrade gradeFromScore(float score) {

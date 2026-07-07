@@ -4,9 +4,12 @@ import io.casehub.neocortex.rag.CaseRetriever;
 import io.casehub.neocortex.rag.CorpusRef;
 import io.casehub.neocortex.rag.PayloadFilter;
 import io.casehub.neocortex.rag.RelevanceEvaluator;
+import io.casehub.neocortex.rag.RelevanceGrade;
 import io.casehub.neocortex.rag.RetrievalQuality;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import io.casehub.neocortex.rag.RetrievedChunk;
+import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
+import io.casehub.neocortex.rag.crossencoder.reranking.RerankingLogic;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.annotation.Priority;
 import jakarta.decorator.Decorator;
@@ -49,8 +52,19 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
         }
 
         List<String> contents = chunks.stream().map(RetrievedChunk::content).toList();
-        var initial = CragEvaluationLogic.gradeChunks(chunks,
-            evaluator.evaluateBatch(query.text(), contents));
+        List<RelevanceGrade> grades;
+        List<RetrievedChunk> gradedInput = chunks;
+
+        if (evaluator instanceof CrossEncoderRelevanceEvaluator ceEval) {
+            var scored = ceEval.evaluateBatchWithScores(query.text(), contents);
+            grades = scored.stream().map(ScoredGrade::grade).toList();
+            float[] scores = extractScores(scored);
+            gradedInput = RerankingLogic.attachScores(chunks, scores);
+        } else {
+            grades = evaluator.evaluateBatch(query.text(), contents);
+        }
+
+        var initial = CragEvaluationLogic.gradeChunks(gradedInput, grades);
         int totalRetrieved = chunks.size();
 
         List<RetrievedChunk> surviving = new ArrayList<>(
@@ -73,8 +87,20 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
             if (!newChunks.isEmpty()) {
                 List<String> newContents = newChunks.stream()
                     .map(RetrievedChunk::content).toList();
-                var expansionResult = CragEvaluationLogic.gradeChunks(newChunks,
-                    evaluator.evaluateBatch(query.text(), newContents));
+                List<RelevanceGrade> newGrades;
+                List<RetrievedChunk> newGradedInput = newChunks;
+
+                if (evaluator instanceof CrossEncoderRelevanceEvaluator ceEval) {
+                    var scored = ceEval.evaluateBatchWithScores(query.text(), newContents);
+                    newGrades = scored.stream().map(ScoredGrade::grade).toList();
+                    float[] newScores = extractScores(scored);
+                    newGradedInput = RerankingLogic.attachScores(newChunks, newScores);
+                } else {
+                    newGrades = evaluator.evaluateBatch(query.text(), newContents);
+                }
+
+                var expansionResult = CragEvaluationLogic.gradeChunks(
+                    newGradedInput, newGrades);
 
                 totalRetrieved += newChunks.size();
                 correct += expansionResult.correct();
@@ -93,5 +119,13 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
             totalRetrieved, correct, ambiguous, incorrect, expanded));
 
         return result;
+    }
+
+    private static float[] extractScores(List<ScoredGrade> scored) {
+        float[] scores = new float[scored.size()];
+        for (int i = 0; i < scored.size(); i++) {
+            scores[i] = scored.get(i).score();
+        }
+        return scores;
     }
 }
