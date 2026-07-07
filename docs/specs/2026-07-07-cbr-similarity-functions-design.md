@@ -83,16 +83,20 @@ flag, which works through the caller override mechanism (see §Interaction with 
 Each record validates accepted spec types at construction:
 
 ```java
-public interface FeatureField {
+public sealed interface FeatureField permits FeatureField.Categorical, FeatureField.Numeric, FeatureField.Text {
     String name();
 
     record Categorical(String name, SimilaritySpec similaritySpec) implements FeatureField {
         public Categorical(String name) { this(name, null); }
         public Categorical {
             Objects.requireNonNull(name, "name");
-            if (similaritySpec != null && !(similaritySpec instanceof SimilaritySpec.CategoricalTable)) {
-                throw new IllegalArgumentException(
-                    "Categorical fields only support CategoricalTable specs");
+            if (similaritySpec != null) {
+                switch (similaritySpec) {
+                    case SimilaritySpec.CategoricalTable _ -> {}
+                    case SimilaritySpec.GaussianDecay _, SimilaritySpec.StepDecay _,
+                         SimilaritySpec.ExponentialDecay _ -> throw new IllegalArgumentException(
+                        "Categorical fields only support CategoricalTable specs");
+                }
             }
         }
     }
@@ -179,12 +183,14 @@ private static double categoricalSimilarity(FeatureField.Categorical field,
     if (field.similaritySpec() == null) return queryVal.equals(caseVal) ? 1.0 : 0.0;
     return switch (field.similaritySpec()) {
         case SimilaritySpec.CategoricalTable(var table) -> {
-            String q = queryVal.toString();
-            String c = caseVal.toString();
+            String q = (String) queryVal;
+            String c = (String) caseVal;
             if (q.equals(c)) yield 1.0;
             yield table.getOrDefault(q, Map.of()).getOrDefault(c, 0.0);
         }
-        default -> throw new IllegalStateException("Unexpected spec on Categorical");
+        case SimilaritySpec.GaussianDecay _, SimilaritySpec.StepDecay _,
+             SimilaritySpec.ExponentialDecay _ ->
+            throw new IllegalStateException("Unexpected spec on Categorical");
     };
 }
 
@@ -206,7 +212,8 @@ private static double numericSimilarity(FeatureField.Numeric field,
             normalizedDistance <= tol ? 1.0 : 0.0;
         case SimilaritySpec.ExponentialDecay(var rate) ->
             Math.exp(-rate * normalizedDistance);
-        default -> throw new IllegalStateException("Unexpected spec on Numeric");
+        case SimilaritySpec.CategoricalTable _ ->
+            throw new IllegalStateException("Unexpected spec on Numeric");
     };
 }
 
@@ -318,7 +325,7 @@ This extends the sealed interface without changing existing code. The scorer add
 | File | Change |
 |------|--------|
 | `SimilaritySpec` | **New file.** Sealed interface with `CategoricalTable`, `GaussianDecay`, `StepDecay`, `ExponentialDecay` + inner `CategoricalTableBuilder` |
-| `FeatureField` | `Categorical` and `Numeric` gain optional `SimilaritySpec` parameter with backward-compatible constructors. New factory method overloads. |
+| `FeatureField` | **Sealed.** `Categorical` and `Numeric` gain optional `SimilaritySpec` parameter with backward-compatible constructors. New factory method overloads. Sealing enables exhaustive pattern matching in the scorer and all dispatch sites (`CbrQueryTranslator`, `CbrCollectionManager`, `InMemoryCbrCaseMemoryStore`). |
 | `CbrSimilarityScorer.localSimilarity()` | Refactored to pattern-match on field type + SimilaritySpec. `numericSimilarity()` refactored to extract `computeNormalizedDistance()`. |
 | `CbrSimilarityScorerTest` | New tests for SimilaritySpec resolution and all decay functions |
 | `FeatureFieldTest` | New tests for construction with SimilaritySpec, validation |
@@ -362,7 +369,7 @@ This extends the sealed interface without changing existing code. The scorer add
 - `GaussianDecay` on Categorical → throws at construction
 - `GaussianDecay` on Numeric → accepted
 - `CategoricalTable` on Numeric → throws at construction
-- Exhaustive switch: adding a new SimilaritySpec variant forces handling in Numeric's constructor (sealed interface)
+- Exhaustive switch: adding a new SimilaritySpec variant forces handling in both Categorical and Numeric constructors, and in both scorer dispatch methods (sealed interface — compiler-enforced at all four sites)
 
 ### Precedence chain
 - Caller override beats SimilaritySpec: field has `GaussianDecay`, caller provides custom fn → custom fn wins
