@@ -110,7 +110,8 @@ public class RerankingCaseRetriever implements CaseRetriever {
         if (RerankingLogic.isAlreadyReranked(candidates)) {
             return candidates.subList(0, Math.min(candidates.size(), maxResults));
         }
-        return RerankingLogic.rerank(reranker, query.text(), candidates, maxResults);
+        return RerankingLogic.stamp(
+            RerankingLogic.rerank(reranker, query.text(), candidates, maxResults));
     }
 }
 ```
@@ -131,13 +132,16 @@ when callers (e.g. adaptive search) already pass inflated limits.
 | Adaptive (limit=32) | 32 | max(32, 30) = 32 | No |
 | Small request (limit=5) | 5 | max(5, 30) = 30 | No |
 
-**Deployment prerequisite:** The server-side ColBERT reranking pool
+**Deployment prerequisite (ColBERT only):** The server-side ColBERT reranking pool
 `casehub.rag.retrieval.rerankTopN` (default 10) caps the fusion prefetch limit
-in `HybridCaseRetriever`. When client-side cross-encoder reranking is enabled,
-`rerankTopN` must be ≥ `rerankPoolSize` (default 30) — otherwise the server
-truncates the candidate pool before the client-side reranker sees it.
-Hortora/engine#41 tracks increasing `rerankTopN` to 30–40. A startup warning
-should be logged if `rerankPoolSize > rerankTopN` and both features are enabled.
+in `HybridCaseRetriever` — but ONLY when server-side ColBERT reranking is also
+enabled (`casehub.rag.retrieval.rerankEnabled=true` with ColBERT embeddings
+available). When ColBERT is NOT enabled, `HybridCaseRetriever` passes `maxResults`
+directly to Qdrant without a `rerankTopN` cap — the reranker's overfetched
+`fetchSize` flows through uncapped. A startup warning should be logged only when
+ALL of: client-side reranking enabled, server-side ColBERT reranking enabled,
+AND `rerankPoolSize > rerankTopN`. Hortora/engine#41 tracks increasing
+`rerankTopN` to 30–40.
 
 ### Configuration
 
@@ -159,8 +163,8 @@ public interface RerankingConfig {
 | `rerank(reranker, queryText, chunks, maxResults)` | Checks for pre-computed scores, falls back to cross-encoder, sorts, truncates |
 | `hasPrecomputedScores(chunks)` | Checks metadata for `_crossEncoderScore` key |
 | `attachScores(chunks, scores)` | Returns new chunks with cross-encoder scores in metadata |
-| `isAlreadyReranked(chunks)` | Duplicate-application guard |
-| `stamp(chunks)` | Marks chunks to prevent double-application through bridge |
+| `isAlreadyReranked(chunks)` | Duplicate-application guard — checks for `_reranked` metadata key (distinct from `_crossEncoderScore` to avoid false positives from CRAG score propagation) |
+| `stamp(chunks)` | Returns new chunks with `_reranked=true` in metadata — prevents double-application through blocking-to-reactive bridge |
 
 **`rerank()` contract:**
 
@@ -187,12 +191,16 @@ reranking are enabled. The mechanism:
 2. The existing `evaluateBatch()` delegates to `evaluateBatchWithScores()` internally,
    extracting only grades. The `RelevanceEvaluator` SPI remains unchanged.
 
-3. `CorrectiveCaseRetriever` injects `RelevanceEvaluator` as before (preserving test
-   compatibility with `InMemoryRelevanceEvaluator`). At the call site, when the injected
-   evaluator is a `CrossEncoderRelevanceEvaluator`, it calls `evaluateBatchWithScores()`
-   to obtain both grades and scores. It passes grades to `CragEvaluationLogic.gradeChunks()`
-   unchanged, then calls `RerankingLogic.attachScores()` on the surviving chunks to write
-   scores into metadata.
+3. `CorrectiveCaseRetriever` and `ReactiveCorrectiveCaseRetriever` both inject
+   `RelevanceEvaluator` as before (preserving test compatibility with
+   `InMemoryRelevanceEvaluator`). At ALL call sites where `evaluator.evaluateBatch()`
+   is invoked — both the initial evaluation AND the expansion evaluation — when the
+   injected evaluator is a `CrossEncoderRelevanceEvaluator`, it calls
+   `evaluateBatchWithScores()` to obtain both grades and scores. It passes grades to
+   `CragEvaluationLogic.gradeChunks()` unchanged, then calls
+   `RerankingLogic.attachScores()` on the surviving chunks to write scores into
+   metadata. This ensures ALL survivors (initial and expansion) carry
+   `_crossEncoderScore` — the reranker never sees a mix of scored and unscored chunks.
 
 4. When the reranker decorator runs (priority 75), `RerankingLogic.hasPrecomputedScores()`
    checks chunk metadata for `_crossEncoderScore`. If present, it sorts by pre-computed
@@ -377,7 +385,8 @@ After implementation:
 - `rag-testing/.../InMemoryRetrievalTracker.java` — implement `purgeOlderThan`
 - `rag-testing/.../RetrievalTrackerContractTest.java` — add purge tests
 - `rag-crossencoder/.../corrective/CrossEncoderRelevanceEvaluator.java` — add `evaluateBatchWithScores()`
-- `rag-crossencoder/.../corrective/CorrectiveCaseRetriever.java` — score propagation via `RerankingLogic.attachScores()`
+- `rag-crossencoder/.../corrective/CorrectiveCaseRetriever.java` — score propagation via `RerankingLogic.attachScores()` at both initial and expansion call sites
+- `rag-crossencoder/.../corrective/ReactiveCorrectiveCaseRetriever.java` — same score propagation changes as blocking variant
 - `rag-crossencoder/.../CrossEncoderBeanProducer.java` — renamed from CragBeanProducer, gate on either feature
 - `pom.xml` (parent) — rename module entry
 - `CLAUDE.md` — module table, maven coordinates, descriptions
