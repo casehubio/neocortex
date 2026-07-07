@@ -10,9 +10,9 @@
     <version>0.2-SNAPSHOT</version>
   </parent>
 
-  <artifactId>casehub-neocortex-rag-crag</artifactId>
-  <name>CaseHub Neocortex - RAG CRAG</name>
-  <description>Corrective RAG — CDI @Decorator on CaseRetriever that evaluates retrieval quality, filters irrelevant chunks, and expands search. Classpath-activated.</description>
+  <artifactId>casehub-neocortex-rag-crossencoder</artifactId>
+  <name>CaseHub Neocortex - RAG Cross-Encoder</name>
+  <description>Cross-encoder powered features: Corrective RAG (evaluates retrieval quality, filters irrelevant chunks, expands search) and reranking. Classpath-activated.</description>
 
   <dependencies>
 

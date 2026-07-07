@@ -1,4 +1,4 @@
-package io.casehub.neocortex.rag.crag;
+package io.casehub.neocortex.rag.crossencoder.corrective;
 
 import io.casehub.neocortex.inference.inmem.InMemoryInferenceModel;
 import io.casehub.neocortex.inference.tasks.CrossEncoderReranker;

@@ -1,4 +1,4 @@
-package io.casehub.neocortex.rag.crag;
+package io.casehub.neocortex.rag.crossencoder.corrective;
 
 import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;

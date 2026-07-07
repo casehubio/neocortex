@@ -1,7 +1,9 @@
-package io.casehub.neocortex.rag.crag;
+package io.casehub.neocortex.rag.crossencoder;
 
 import io.casehub.neocortex.inference.tasks.CrossEncoderReranker;
 import io.casehub.neocortex.rag.RelevanceEvaluator;
+import io.casehub.neocortex.rag.crossencoder.corrective.CragConfig;
+import io.casehub.neocortex.rag.crossencoder.corrective.CrossEncoderRelevanceEvaluator;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
@@ -10,7 +12,7 @@ import jakarta.inject.Inject;
 
 @ApplicationScoped
 @IfBuildProperty(name = "casehub.rag.crag.enabled", stringValue = "true")
-public class CragBeanProducer {
+public class CrossEncoderBeanProducer {
 
     @Inject CragConfig config;
     @Inject Instance<CrossEncoderReranker> rerankerInstance;
