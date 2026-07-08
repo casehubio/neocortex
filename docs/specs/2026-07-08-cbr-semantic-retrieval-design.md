@@ -73,12 +73,12 @@ auto-degrades silently (with a log warning):
 No validation error — this matches the existing organic fallback behavior
 in `QdrantCbrCaseMemoryStore` and extends it to explicit mode dispatch.
 
-### `CbrFusion` utility class
+### `ScoreFusion` utility class
 
-Package: `io.casehub.neocortex.memory.cbr` (next to `CbrSimilarityScorer`).
+Package: `io.casehub.neocortex.memory` (domain-neutral, shared by CBR and RAG).
 
 ```java
-public final class CbrFusion {
+public final class ScoreFusion {
 
     record ScoredLeg<T>(
         List<T> items,
@@ -106,12 +106,15 @@ public final class CbrFusion {
 Generic over `T` — operates on `ScoredCbrCase` or any future type. Score
 extraction via function reference. ID extraction for deduplication across legs.
 
-**RRF algorithm:** For each candidate across all legs, compute
-`score = Σ 1/(k + rank_i)` where `rank_i` is the candidate's 1-based position
-in leg `i`. Candidates absent from a leg contribute nothing. Sort descending,
-take `topK`.
+**RRF algorithm:** Each leg is sorted internally by `scoreExtractor` descending
+before computing ranks — no pre-sorted precondition on callers. For each
+candidate across all legs, compute `score = Σ 1/(k + rank_i)` where `rank_i`
+is the candidate's 1-based position in leg `i`. Candidates absent from a leg
+contribute nothing. Sort descending, take `topK`.
 
-**CC algorithm:** Per leg, min-max normalize scores to [0, 1]. Per candidate,
+**CC algorithm:** Per leg, min-max normalize scores to [0, 1]. When all items
+in a leg have the same score (min = max), all items receive normalized score
+1.0 (treats equal scores as "all equally good"). Per candidate,
 `composite = Σ(weight_i × normalized_score_i)`. Weights renormalized to sum
 to 1.0. Dedup by ID (keep highest composite). Sort descending, take `topK`.
 
@@ -128,8 +131,8 @@ values in [0, 1]).
 
 **Relationship to `RrfFusion`:** `rag-api` contains `RrfFusion`, a
 `RetrievedChunk`-specific RRF implementation used by query expansion.
-`CbrFusion` is the generic replacement. Issue #124 tracks migrating
-`RrfFusion` callers to `CbrFusion` and removing `RrfFusion`.
+`ScoreFusion` is the generic replacement. Issue #124 tracks migrating
+`RrfFusion` callers to `ScoreFusion` and removing `RrfFusion`.
 
 ### `ScoredCbrCase` changes
 
@@ -148,7 +151,7 @@ reranking decorator to stamp results and prevent double-reranking.
 ### `CbrSimilarityScorer.compositeScore()` — superseded
 
 `compositeScore(featureScore, vectorScore, vectorWeight)` is superseded by
-`CbrFusion.convexCombination()` and removed. The single call site in
+`ScoreFusion.convexCombination()` and removed. The single call site in
 `QdrantCbrCaseMemoryStore` is replaced by the mode-dispatched fusion path.
 
 ## `QdrantCbrCaseMemoryStore` Changes — `memory-qdrant`
@@ -179,16 +182,19 @@ auto-degradation when prerequisites are absent (see §Auto-degradation):
    with a vector score from Qdrant
 2. Execute filter-only scroll — `max(topK, overFetchLimit)` candidates
 3. Merge candidate pools by case ID — reconstruct each case once
-4. Score feature leg: `CbrSimilarityScorer.score()` on all candidates
+4. Precompute `EmbeddingTextSimilarity` for semantic text fields —
+   batch-embed all text values across merged candidates (same two-pass
+   pattern as FEATURE_ONLY path)
+5. Score feature leg: `CbrSimilarityScorer.score()` on all candidates
    (dense-only candidates get feature-scored too — they have payload)
-5. Build two `ScoredLeg`s:
+6. Build two `ScoredLeg`s:
    - Feature leg: all candidates with feature scores,
      weight = `1 - vectorWeight`
    - Semantic leg: candidates from dense search with vector scores,
      weight = `vectorWeight`
-6. Call `CbrFusion.rrf()` or `CbrFusion.convexCombination()` based on
+7. Call `ScoreFusion.rrf()` or `ScoreFusion.convexCombination()` based on
    `fusionStrategy`
-7. If `fusionStrategy` is CC: filter by `minSimilarity`, take `topK`.
+8. If `fusionStrategy` is CC: filter by `minSimilarity`, take `topK`.
    If RRF: skip `minSimilarity` (rank-based scores are not similarity
    values), take `topK` only
 
@@ -246,8 +252,13 @@ Behaviour:
 2. Delegate to wrapped store
 3. Extract `problem()` text from query and each candidate case
 4. Call `CrossEncoderReranker.rerank(query.problem(), candidateProblems)`
-5. Re-sort results by cross-encoder score, trim to original `topK`
-6. Stamp results via `ScoredCbrCase.withReranked()` — sets `reranked=true`
+5. Sigmoid-normalize raw cross-encoder logits: `1 / (1 + exp(-rawScore))`
+   → scores in [0, 1]. Cross-encoder models (e.g., MS-MARCO) output
+   unbounded logits; `ScoredCbrCase` validates `[-1, 1]`.
+6. Re-sort by normalized score, trim to original `topK`. Output
+   `ScoredCbrCase` instances carry the normalized cross-encoder score
+   (not the original fused score).
+7. Stamp results via `ScoredCbrCase.withReranked()` — sets `reranked=true`
 
 Guards:
 - `FEATURE_ONLY` mode: skip entirely (no semantic text to cross-encode)
@@ -268,7 +279,7 @@ Guards:
 
 ## Testing
 
-### `CbrFusion` unit tests (memory-api test sources)
+### `ScoreFusion` unit tests (memory-api test sources)
 
 - RRF with two legs, disjoint candidates — rank-based scoring
 - RRF with overlapping candidates — score accumulation across legs
@@ -278,6 +289,7 @@ Guards:
 - Empty leg — handled gracefully
 - `topK` trimming
 - CC weight renormalization
+- CC with constant-score leg — all items normalized to 1.0 (no division by zero)
 
 ### `CbrCaseMemoryStoreContractTest` additions (memory-testing)
 
@@ -307,6 +319,7 @@ Tests all implementations (including `InMemoryCbrCaseMemoryStore`) must pass:
 - Disabled config skips reranking
 - Overfetch + trim to `topK`
 - Double-reranking guard
+- Sigmoid normalization of cross-encoder scores — output in [0, 1]
 
 ## Module Placement Summary
 
@@ -314,10 +327,10 @@ Tests all implementations (including `InMemoryCbrCaseMemoryStore`) must pass:
 |-----------|--------|-----------|
 | `RetrievalMode` enum | `memory-api` | API type on `CbrQuery` |
 | `CbrFusionStrategy` enum | `memory-api` | API type |
-| `CbrFusion` utility | `memory-api` | Pure algorithm, zero deps, shared by all backends |
+| `ScoreFusion` utility | `memory-api` | Pure algorithm, zero deps, shared by all backends |
 | `CbrQuery` field additions | `memory-api` | Record change |
 | `ScoredCbrCase` `reranked` field | `memory-api` | Record change, used by reranking decorator |
-| `compositeScore()` removal | `memory-api` | Superseded by `CbrFusion.convexCombination()` |
+| `compositeScore()` removal | `memory-api` | Superseded by `ScoreFusion.convexCombination()` |
 | Two-pass retrieval | `memory-qdrant` | Qdrant-specific orchestration |
 | Mode degradation | `memory-cbr-inmem` | Auto-degrade for missing embedding |
 | Reranking decorator | `memory-cbr-crossencoder` (new) | Isolates inference-tasks dep, classpath-activated |
@@ -329,4 +342,4 @@ Tests all implementations (including `InMemoryCbrCaseMemoryStore`) must pass:
   fusion not applicable
 - Changes to `CaseRetriever` or the RAG path — this is CBR-only
 - BM25 leg for CBR — tracked in #123
-- `RrfFusion` → `CbrFusion` consolidation (RAG callers) — tracked in #124
+- `RrfFusion` → `ScoreFusion` consolidation (RAG callers) — tracked in #124
