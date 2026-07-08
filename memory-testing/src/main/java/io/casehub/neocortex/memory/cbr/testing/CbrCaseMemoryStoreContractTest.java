@@ -651,4 +651,62 @@ public abstract class CbrCaseMemoryStoreContractTest {
         assertThat(results).hasSize(1);
         assertThat(results.get(0).cbrCase().features().get("val")).isEqualTo(55.0);
     }
+
+    // --- Retrieval mode tests ---
+
+    @Test
+    void retrieveSimilar_featureOnly_ignoresProblem() {
+        registerDefaultSchema();
+        store().store(new FeatureVectorCbrCase("problem text", "solution",
+            null, null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, null);
+        var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
+                Map.of("opponent_race", "Zerg"), 5)
+            .withProblem("some problem")
+            .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
+        var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
+        assertThat(results).isNotEmpty();
+    }
+
+    @Test
+    void retrieveSimilar_defaultRetrievalMode_isHybrid() {
+        var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
+            Map.of("opponent_race", "Zerg"), 5);
+        assertThat(query.retrievalMode()).isEqualTo(RetrievalMode.HYBRID);
+    }
+
+    @Test
+    void retrieveSimilar_defaultFusionStrategy_isRrf() {
+        var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
+            Map.of("opponent_race", "Zerg"), 5);
+        assertThat(query.fusionStrategy()).isEqualTo(CbrFusionStrategy.RRF);
+    }
+
+    @Test
+    void retrieveSimilar_hybrid_withoutEmbeddingModel_degradesToFeatureOnly() {
+        registerDefaultSchema();
+        store().store(new FeatureVectorCbrCase("problem text", "solution",
+            null, null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, null);
+        var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
+                Map.of("opponent_race", "Zerg"), 5)
+            .withProblem("problem")
+            .withRetrievalMode(RetrievalMode.HYBRID);
+        var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
+        assertThat(results).isNotEmpty();
+    }
+
+    @Test
+    void retrieveSimilar_semanticOnly_withoutEmbeddingModel_returnsEmpty() {
+        registerDefaultSchema();
+        store().store(new FeatureVectorCbrCase("problem text", "solution",
+            null, null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, null);
+        var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
+                Map.of("opponent_race", "Zerg"), 5)
+            .withProblem("problem")
+            .withRetrievalMode(RetrievalMode.SEMANTIC_ONLY);
+        var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
+        assertThat(results).isEmpty();
+    }
 }
