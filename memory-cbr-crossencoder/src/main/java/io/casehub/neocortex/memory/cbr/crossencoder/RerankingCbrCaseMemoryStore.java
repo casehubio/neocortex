@@ -64,9 +64,7 @@ public class RerankingCbrCaseMemoryStore implements CbrCaseMemoryStore {
         }
 
         int fetchSize = Math.max(query.topK(), config.rerankPoolSize());
-        CbrQuery overfetchQuery = query.withRetrievalMode(query.retrievalMode())
-            .withFusionStrategy(query.fusionStrategy());
-        overfetchQuery = new CbrQuery(
+        CbrQuery overfetchQuery = new CbrQuery(
             query.tenantId(), query.domain(), query.caseType(),
             query.features(), query.weights(), fetchSize,
             query.minSimilarity(), query.notBefore(), query.problem(),
