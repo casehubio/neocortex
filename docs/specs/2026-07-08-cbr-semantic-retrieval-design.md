@@ -115,8 +115,11 @@ contribute nothing. Sort descending, take `topK`.
 **CC algorithm:** Per leg, min-max normalize scores to [0, 1]. When all items
 in a leg have the same score (min = max), all items receive normalized score
 1.0 (treats equal scores as "all equally good"). Per candidate,
-`composite = Σ(weight_i × normalized_score_i)`. Weights renormalized to sum
-to 1.0. Dedup by ID (keep highest composite). Sort descending, take `topK`.
+`composite = Σ(weight_i × normalized_score_i)`. Candidates absent from a
+leg contribute 0.0 for that leg's weighted term (penalized for not being
+found by that retrieval strategy — same convention as RRF's "contribute
+nothing"). Weights renormalized to sum to 1.0. Dedup by ID (keep highest
+composite). Sort descending, take `topK`.
 
 **Score normalization:** RRF output scores are normalized to [0, 1] by
 dividing by the theoretical maximum `N/(k+1)` where N is the number of legs.
@@ -265,6 +268,15 @@ Guards:
 - `problem()` is null: skip entirely
 - Config disabled: pass-through
 - Already reranked (`ScoredCbrCase.reranked()` true on all inputs): pass-through
+
+### CDI wiring
+
+Constructor injection: `Instance<CrossEncoderReranker>` (optional resolution,
+not direct injection). If `rerankerInstance.isResolvable()` is false,
+pass-through — consistent with the other guards. The consuming application
+must produce a `CrossEncoderReranker` CDI bean (typically via
+`inference-quarkus` model configuration). Follows the established pattern
+from `rag-crossencoder`'s `CrossEncoderBeanProducer`.
 
 ### Activation
 
