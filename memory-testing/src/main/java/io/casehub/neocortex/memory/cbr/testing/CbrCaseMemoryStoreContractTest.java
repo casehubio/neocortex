@@ -658,8 +658,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void retrieveSimilar_featureOnly_ignoresProblem() {
         registerDefaultSchema();
         store().store(new FeatureVectorCbrCase("problem text", "solution",
-            null, null, Map.of("opponent_race", "Zerg")),
-            "starcraft-game", ENTITY, CBR, TENANT, null);
+            "WIN", null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, "case-mode-1");
         var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
                 Map.of("opponent_race", "Zerg"), 5)
             .withProblem("some problem")
@@ -686,8 +686,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void retrieveSimilar_hybrid_withoutEmbeddingModel_degradesToFeatureOnly() {
         registerDefaultSchema();
         store().store(new FeatureVectorCbrCase("problem text", "solution",
-            null, null, Map.of("opponent_race", "Zerg")),
-            "starcraft-game", ENTITY, CBR, TENANT, null);
+            "WIN", null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, "case-mode-2");
         var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
                 Map.of("opponent_race", "Zerg"), 5)
             .withProblem("problem")
@@ -700,8 +700,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void retrieveSimilar_semanticOnly_withoutEmbeddingModel_returnsEmpty() {
         registerDefaultSchema();
         store().store(new FeatureVectorCbrCase("problem text", "solution",
-            null, null, Map.of("opponent_race", "Zerg")),
-            "starcraft-game", ENTITY, CBR, TENANT, null);
+            "WIN", null, Map.of("opponent_race", "Zerg")),
+            "starcraft-game", ENTITY, CBR, TENANT, "case-mode-3");
         var query = CbrQuery.of(TENANT, CBR, "starcraft-game",
                 Map.of("opponent_race", "Zerg"), 5)
             .withProblem("problem")
