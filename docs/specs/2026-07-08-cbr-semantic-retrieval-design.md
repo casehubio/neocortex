@@ -297,6 +297,7 @@ from `rag-crossencoder`'s `CrossEncoderBeanProducer`.
 - RRF with overlapping candidates — score accumulation across legs
 - RRF score normalization — output in [0, 1]
 - CC with two legs — min-max normalization and weighted sum
+- CC with disjoint candidates — absent contributes 0.0
 - Single-leg fusion — degenerates to passthrough
 - Empty leg — handled gracefully
 - `topK` trimming
