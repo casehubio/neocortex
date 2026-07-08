@@ -210,8 +210,8 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
                 query.features(), rc.cbrCase().features(), query.weights(), schema, overrides);
             double finalScore;
             if (denseSearch) {
-                finalScore = CbrSimilarityScorer.compositeScore(
-                    featureScore, rc.vectorScore(), query.vectorWeight());
+                finalScore = query.vectorWeight() * rc.vectorScore()
+                    + (1.0 - query.vectorWeight()) * featureScore;
             } else {
                 finalScore = featureScore;
             }
