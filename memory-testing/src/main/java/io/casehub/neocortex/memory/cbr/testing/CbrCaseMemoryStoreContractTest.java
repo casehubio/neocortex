@@ -234,7 +234,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
             "starcraft-game", ENTITY, CBR, TENANT, "case-new");
 
         var q = new CbrQuery(TENANT, CBR, "starcraft-game",
-            Map.of("opponent_race", "Zerg"), Map.of(), 10, 0.0, boundary, null, 0.5);
+            Map.of("opponent_race", "Zerg"), Map.of(), 10, 0.0, boundary, null, 0.5,
+            RetrievalMode.HYBRID, CbrFusionStrategy.RRF);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
         assertThat(results.getFirst().cbrCase().problem()).isEqualTo("new game");
