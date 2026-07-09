@@ -175,7 +175,7 @@ class CbrPointBuilderTest {
         assertThat(vectors).containsKey("dense");
         assertThat(vectors).containsKey("sparse");
         assertThat(vectors).containsKey("bm25");
-        assertThat(vectors.get("dense").getDataList()).hasSize(4);
+        assertThat(vectors.get("dense").getDense().getDataList()).hasSize(4);
         assertThat(vectors.get("sparse").getSparse().getIndicesList()).containsExactlyInAnyOrder(5, 12);
         assertThat(vectors.get("bm25").getDocument().getText()).isEqualTo("expanded text");
         assertThat(vectors.get("bm25").getDocument().getModel()).isEqualTo("Qdrant/bm25");
