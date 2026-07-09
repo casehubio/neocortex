@@ -266,6 +266,9 @@ class QdrantCbrCaseMemoryStoreTest extends CbrCaseMemoryStoreContractTest {
 
             @Override
             public boolean spladeEnabled()           {return true;}
+
+            @Override
+            public boolean allowSparseVectorMigration() {return true;}
         };
         var manager2 = new CbrCollectionManager(client, config2);
         manager2.ensureCollection("splade-evolve", 1);
@@ -327,6 +330,9 @@ class QdrantCbrCaseMemoryStoreTest extends CbrCaseMemoryStoreContractTest {
 
             @Override
             public boolean bm25Enabled()             {return true;}
+
+            @Override
+            public boolean allowSparseVectorMigration() {return true;}
         };
         var manager2 = new CbrCollectionManager(client, config2);
         manager2.ensureCollection("bm25-evolve", 1);

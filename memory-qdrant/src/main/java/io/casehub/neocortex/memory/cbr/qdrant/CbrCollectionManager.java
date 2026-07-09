@@ -9,7 +9,6 @@ import io.qdrant.client.grpc.Collections.Modifier;
 import io.qdrant.client.grpc.Collections.PayloadSchemaType;
 import io.qdrant.client.grpc.Collections.SparseVectorConfig;
 import io.qdrant.client.grpc.Collections.SparseVectorParams;
-import io.qdrant.client.grpc.Collections.UpdateCollection;
 import io.qdrant.client.grpc.Collections.VectorParams;
 import io.qdrant.client.grpc.Collections.VectorParamsMap;
 import io.qdrant.client.grpc.Collections.VectorsConfig;
@@ -83,6 +82,9 @@ final class CbrCollectionManager {
                             + " are affected. Run reconciliation per tenant to recover data.");
                         client.deleteCollectionAsync(collection).get();
                     } else if (hasMissingSparseVectors(info)) {
+                        if (!config.allowSparseVectorMigration()) {
+                            throw new CbrSparseVectorMigrationException(collection);
+                        }
                         LOG.warning("Collection " + collection
                             + " missing required sparse vectors — recreating."
                             + " Run reconciliation per tenant to recover data.");
@@ -92,6 +94,9 @@ final class CbrCollectionManager {
                         return;
                     }
                 } else if (hasMissingSparseVectors(info)) {
+                    if (!config.allowSparseVectorMigration()) {
+                        throw new CbrSparseVectorMigrationException(collection);
+                    }
                     LOG.warning("Collection " + collection
                         + " missing required sparse vectors — recreating."
                         + " Run reconciliation per tenant to recover data.");
@@ -131,7 +136,7 @@ final class CbrCollectionManager {
             createBasePayloadIndexes(collection);
             knownCollections.add(collection);
 
-        } catch (CbrDimensionMismatchException e) {
+        } catch (CbrDimensionMismatchException | CbrSparseVectorMigrationException e) {
             throw e;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

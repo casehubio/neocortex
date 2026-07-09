@@ -162,6 +162,26 @@ class CbrPointBuilderTest {
     }
 
     @Test
+    void buildPoint_withDenseAndSparseAndBm25_allVectorsPresent() {
+        var cbrCase = new TextualCbrCase("problem", "solution", null, null);
+        float[] vector = {0.1f, 0.2f, 0.3f, 0.4f};
+        Embedding embedding = Embedding.from(vector);
+        Map<Integer, Float> sparse = Map.of(5, 0.8f, 12, 0.3f);
+        PointStruct point = CbrPointBuilder.buildPoint(cbrCase, "type",
+                                                       "e1", "d1", "t1", "c1", embedding, "dense",
+                                                       sparse, "sparse", "expanded text", "bm25", "Qdrant/bm25");
+
+        var vectors = point.getVectors().getVectors().getVectorsMap();
+        assertThat(vectors).containsKey("dense");
+        assertThat(vectors).containsKey("sparse");
+        assertThat(vectors).containsKey("bm25");
+        assertThat(vectors.get("dense").getDataList()).hasSize(4);
+        assertThat(vectors.get("sparse").getSparse().getIndicesList()).containsExactlyInAnyOrder(5, 12);
+        assertThat(vectors.get("bm25").getDocument().getText()).isEqualTo("expanded text");
+        assertThat(vectors.get("bm25").getDocument().getModel()).isEqualTo("Qdrant/bm25");
+    }
+
+    @Test
     void buildPoint_withoutSparseOrBm25_noExtraVectors() {
         var cbrCase = new TextualCbrCase("problem", "solution", null, null);
         PointStruct point = CbrPointBuilder.buildPoint(cbrCase, "type",

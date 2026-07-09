@@ -175,7 +175,8 @@ public class CbrReconciliationService {
             meterRegistry.counter("casehub.cbr.reconciliation.errors", "caseType", caseType).increment(errors);
         }
 
-        return new ReconciliationResult(caseType, tenantId, orphansRemoved, reindexed, enriched, errors);}
+        return new ReconciliationResult(caseType, tenantId, orphansRemoved, reindexed, enriched, errors);
+    }
 
     public Set<String> discoverTenants(String caseType) {
         if (delegate == null) {

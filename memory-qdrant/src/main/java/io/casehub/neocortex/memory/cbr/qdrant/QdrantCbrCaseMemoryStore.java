@@ -123,13 +123,13 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
         // SPLADE sparse embedding
         Map<Integer, Float> sparseEmbedding = null;
-        if (sparseEmbedder != null && config.spladeEnabled()) {
+        if (sparseEmbedder != null && config.spladeEnabled() && cbrCase.problem() != null) {
             sparseEmbedding = sparseEmbedder.embed(cbrCase.problem());
         }
 
         // BM25 text (camel-case expanded)
         String bm25Text = null;
-        if (config.bm25Enabled()) {
+        if (config.bm25Enabled() && cbrCase.problem() != null) {
             bm25Text = CamelCaseExpander.expand(cbrCase.problem());
         }
 
@@ -372,7 +372,7 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
         var                                                 featureScoredLeg = new ScoreFusion.ScoredLeg<>(featureLeg, FusionEntry::score, featureWeight);
 
         // Compute renormalized semantic sub-weights among active legs
-        double rawDense      = config.ccWeights().dense();
+        double rawDense      = (!denseLeg.isEmpty()) ? config.ccWeights().dense() : 0.0;
         double rawSparse     = (!spladeLeg.isEmpty()) ? config.ccWeights().sparse() : 0.0;
         double rawBm25       = (!bm25Leg.isEmpty()) ? config.ccWeights().bm25() : 0.0;
         double semanticTotal = rawDense + rawSparse + rawBm25;

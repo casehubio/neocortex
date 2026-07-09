@@ -30,6 +30,9 @@ public interface QdrantCbrConfig {
     @WithDefault("false")
     boolean allowDimensionMigration();
 
+    @WithDefault("false")
+    default boolean allowSparseVectorMigration() { return false; }
+
     @WithDefault("3")
     int oversampleFactor();
 
