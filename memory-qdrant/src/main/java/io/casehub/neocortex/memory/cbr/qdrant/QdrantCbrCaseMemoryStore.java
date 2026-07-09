@@ -13,8 +13,10 @@ import io.casehub.neocortex.memory.EraseRequest;
 import io.casehub.neocortex.memory.MemoryAttributeKeys;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.fusion.CamelCaseExpander;
 import io.casehub.neocortex.fusion.FusionStrategy;
 import io.casehub.neocortex.fusion.ScoreFusion;
+import io.casehub.neocortex.inference.splade.SparseEmbedder;
 import io.qdrant.client.ConditionFactory;
 import io.qdrant.client.WithPayloadSelectorFactory;
 import io.qdrant.client.grpc.Common.Filter;
@@ -58,6 +60,7 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
     private final CbrCollectionManager collectionManager;
     private final EmbeddingModel embeddingModel; // nullable
+    private final SparseEmbedder sparseEmbedder; // nullable — optional SPLADE embedder
     private final QdrantCbrConfig config;
     private final CaseMemoryStore delegate; // nullable — when present, delegate durable storage
     private final Map<String, CbrFeatureSchema> schemas = new ConcurrentHashMap<>();
@@ -66,21 +69,32 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
     QdrantCbrCaseMemoryStore(CbrCollectionManager collectionManager,
                               Instance<EmbeddingModel> embeddingModelInstance,
                               QdrantCbrConfig config,
-                              Instance<CaseMemoryStore> delegateInstance) {
+                              Instance<CaseMemoryStore> delegateInstance,
+                              Instance<SparseEmbedder> sparseEmbedderInstance) {
         this.collectionManager = collectionManager;
         this.embeddingModel = embeddingModelInstance.isResolvable() ? embeddingModelInstance.get() : null;
         this.config = config;
         this.delegate = delegateInstance.isResolvable() ? delegateInstance.get() : null;
+        this.sparseEmbedder = sparseEmbedderInstance.isResolvable() ? sparseEmbedderInstance.get() : null;
     }
 
     QdrantCbrCaseMemoryStore(CbrCollectionManager collectionManager,
                               EmbeddingModel embeddingModel,
                               QdrantCbrConfig config,
                               CaseMemoryStore delegate) {
+        this(collectionManager, embeddingModel, config, delegate, null);
+    }
+
+    QdrantCbrCaseMemoryStore(CbrCollectionManager collectionManager,
+                              EmbeddingModel embeddingModel,
+                              QdrantCbrConfig config,
+                              CaseMemoryStore delegate,
+                              SparseEmbedder sparseEmbedder) {
         this.collectionManager = collectionManager;
         this.embeddingModel = embeddingModel;
         this.config = config;
         this.delegate = delegate;
+        this.sparseEmbedder = sparseEmbedder;
     }
 
     @Override
@@ -107,9 +121,23 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
             embedding = embeddingModel.embed(TextSegment.from(cbrCase.problem())).content();
         }
 
+        // SPLADE sparse embedding
+        Map<Integer, Float> sparseEmbedding = null;
+        if (sparseEmbedder != null && config.spladeEnabled()) {
+            sparseEmbedding = sparseEmbedder.embed(cbrCase.problem());
+        }
+
+        // BM25 text (camel-case expanded)
+        String bm25Text = null;
+        if (config.bm25Enabled()) {
+            bm25Text = CamelCaseExpander.expand(cbrCase.problem());
+        }
+
         PointStruct point = CbrPointBuilder.buildPoint(
             cbrCase, caseType, entityId, domain.name(), tenantId, caseId,
-            embedding, config.denseVectorName());
+            embedding, config.denseVectorName(),
+            sparseEmbedding, config.spladeVectorName(),
+            bm25Text, config.bm25VectorName(), config.bm25Model());
 
         String collection = collectionManager.collectionName(caseType);
 
