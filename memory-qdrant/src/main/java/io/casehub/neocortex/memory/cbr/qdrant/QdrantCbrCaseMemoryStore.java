@@ -13,6 +13,7 @@ import io.casehub.neocortex.memory.EraseRequest;
 import io.casehub.neocortex.memory.MemoryAttributeKeys;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.fusion.FusionStrategy;
 import io.casehub.neocortex.fusion.ScoreFusion;
 import io.qdrant.client.ConditionFactory;
 import io.qdrant.client.WithPayloadSelectorFactory;
@@ -291,19 +292,19 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
         java.util.function.Function<FusionEntry<C>, String> idExtractor = FusionEntry::pointId;
 
-        List<ScoreFusion.FusedResult<FusionEntry<C>>> fused;
-        if (query.fusionStrategy() == CbrFusionStrategy.RRF) {
-            fused = ScoreFusion.rrf(List.of(featureScoredLeg, semanticScoredLeg),
+        List<ScoreFusion.FusedResult<FusionEntry<C>>> fused = switch (query.fusionStrategy()) {
+            case RRF -> ScoreFusion.rrf(List.of(featureScoredLeg, semanticScoredLeg),
                 idExtractor, query.topK(), 60);
-        } else {
-            fused = ScoreFusion.convexCombination(List.of(featureScoredLeg, semanticScoredLeg),
+            case CC -> ScoreFusion.convexCombination(List.of(featureScoredLeg, semanticScoredLeg),
                 idExtractor, query.topK());
-        }
+            case DBSF -> throw new UnsupportedOperationException(
+                "DBSF is not supported for CBR — use RRF or CC");
+        };
 
         List<ScoredCbrCase<C>> results = new ArrayList<>(fused.size());
         for (var f : fused) {
             double score = Math.max(-1.0, Math.min(1.0, f.score()));
-            if (query.fusionStrategy() == CbrFusionStrategy.RRF || score >= query.minSimilarity()) {
+            if (query.fusionStrategy() == FusionStrategy.RRF || score >= query.minSimilarity()) {
                 results.add(new ScoredCbrCase<>(f.item().cbrCase(), score));
             }
         }
