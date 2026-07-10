@@ -106,6 +106,11 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
     @Override
     public String store(CbrCase cbrCase, String caseType, String entityId,
                         MemoryDomain domain, String tenantId, String caseId) {
+        CbrFeatureSchema schema = schemas.get(caseType);
+        if (schema != null) {
+            CbrFeatureValidator.validateStoreFeatures(cbrCase.features(), schema);
+        }
+
         // Delegate durable storage to CaseMemoryStore if present
         String memoryId = caseId;
         if (delegate != null) {
@@ -193,6 +198,14 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
         }
 
         Filter filter = CbrQueryTranslator.toIdentityFilter(query);
+        if (!query.filters().isEmpty()) {
+            if (schema == null) {
+                throw new IllegalStateException(
+                    "Cannot apply structural filters: no schema registered for caseType '"
+                    + query.caseType() + "'");
+            }
+            filter = CbrQueryTranslator.applyStructuralFilters(filter, query.filters(), schema);
+        }
         RetrievalMode effectiveMode = resolveEffectiveMode(query);
         if (effectiveMode == null) {
             return List.of();

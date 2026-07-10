@@ -1,6 +1,8 @@
 package io.casehub.neocortex.memory.cbr.qdrant;
 
 import io.casehub.neocortex.memory.cbr.CbrFeatureSchema;
+import io.casehub.neocortex.memory.cbr.CbrFeatureValidator;
+import io.casehub.neocortex.memory.cbr.CbrFilter;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.FeatureField;
 import io.casehub.neocortex.memory.cbr.NumericRange;
@@ -115,6 +117,54 @@ final class CbrQueryTranslator {
 
         return builder.build();
     }
+
+    static Filter applyStructuralFilters(Filter baseFilter,
+                                         Map<String, CbrFilter> filters,
+                                         CbrFeatureSchema schema) {
+        if (filters.isEmpty()) {return baseFilter;}
+        CbrFeatureValidator.validateFilters(filters, schema);
+
+        Filter.Builder builder = baseFilter.toBuilder();
+        for (var entry : filters.entrySet()) {
+            String       payloadKey = "f_" + entry.getKey();
+            CbrFilter    filter     = entry.getValue();
+            FeatureField field      = CbrFeatureValidator.findField(schema, entry.getKey());
+
+            switch (filter) {
+                case CbrFilter.Contains c -> builder.addMust(ConditionFactory.matchKeyword(payloadKey, c.value()));
+                case CbrFilter.ContainsAll ca -> ca.values().forEach(v ->
+                                                                             builder.addMust(ConditionFactory.matchKeyword(payloadKey, v)));
+                case CbrFilter.ContainsAny ca -> builder.addMust(ConditionFactory.matchKeywords(payloadKey, ca.values()));
+                case CbrFilter.HasMatch hm -> {
+                    if (field instanceof FeatureField.ObjectList) {
+                        Filter.Builder inner = Filter.newBuilder();
+                        for (var sub : hm.subFields().entrySet()) {
+                            addSubFieldCondition(inner, sub.getKey(), sub.getValue());
+                        }
+                        builder.addMust(ConditionFactory.nested(payloadKey, inner.build()));
+                    } else {
+                        for (var sub : hm.subFields().entrySet()) {
+                            addSubFieldCondition(builder, payloadKey + "." + sub.getKey(), sub.getValue());
+                        }
+                    }
+                }
+            }
+        }
+        return builder.build();
+    }
+
+    private static void addSubFieldCondition(Filter.Builder builder, String key, Object value) {
+        if (value instanceof String s) {
+            builder.addMust(ConditionFactory.matchKeyword(key, s));
+        } else if (value instanceof NumericRange range) {
+            builder.addMust(ConditionFactory.range(key,
+                                                   Range.newBuilder().setGte(range.min()).setLte(range.max()).build()));
+        } else if (value instanceof Number n) {
+            builder.addMust(ConditionFactory.range(key,
+                                                   Range.newBuilder().setGte(n.doubleValue()).setLte(n.doubleValue()).build()));
+        }
+    }
+
 
     /**
      * Validate query features against schema types.
