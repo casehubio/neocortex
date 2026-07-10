@@ -97,6 +97,8 @@ public final class CbrSimilarityScorer {
             case FeatureField.CategoricalList cl -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.NestedObject no -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.ObjectList ol -> throw new IllegalStateException("Structured field in scorer");
+            case FeatureField.TimeSeries ts -> throw new UnsupportedOperationException("temporal: TODO");
+            case FeatureField.DiscreteSequence ds -> throw new UnsupportedOperationException("temporal: TODO");
         };}
 
     private static double categoricalSimilarity(FeatureField.Categorical field,

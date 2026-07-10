@@ -53,6 +53,8 @@ public final class CbrFeatureValidator {
                         validateInnerValues(entry.getKey(), map, ol.innerFields());
                     }
                 }
+                case FeatureField.TimeSeries ts -> throw new UnsupportedOperationException("temporal: TODO");
+                case FeatureField.DiscreteSequence ds -> throw new UnsupportedOperationException("temporal: TODO");
             }
         }
     }
@@ -77,6 +79,8 @@ public final class CbrFeatureValidator {
                     "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
                 case FeatureField.ObjectList ol -> throw new IllegalArgumentException(
                     "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
+                case FeatureField.TimeSeries ts -> throw new UnsupportedOperationException("temporal: TODO");
+                case FeatureField.DiscreteSequence ds -> throw new UnsupportedOperationException("temporal: TODO");
             }
         }
     }
