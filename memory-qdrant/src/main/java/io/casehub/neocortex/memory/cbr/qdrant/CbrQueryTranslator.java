@@ -96,6 +96,12 @@ final class CbrQueryTranslator {
                     }
                     case FeatureField.Text t ->
                         builder.addMust(ConditionFactory.matchKeyword(payloadKey, (String) value));
+                    case FeatureField.CategoricalList cl -> throw new IllegalStateException(
+                        "Structured field in toFilter — use applyStructuralFilters");
+                    case FeatureField.NestedObject no -> throw new IllegalStateException(
+                        "Structured field in toFilter — use applyStructuralFilters");
+                    case FeatureField.ObjectList ol -> throw new IllegalStateException(
+                        "Structured field in toFilter — use applyStructuralFilters");
                 }
             }
         }
@@ -142,6 +148,12 @@ final class CbrQueryTranslator {
                             + value.getClass().getSimpleName());
                     }
                 }
+                case FeatureField.CategoricalList cl -> throw new IllegalArgumentException(
+                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
+                case FeatureField.NestedObject no -> throw new IllegalArgumentException(
+                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
+                case FeatureField.ObjectList ol -> throw new IllegalArgumentException(
+                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
             }
         }
     }

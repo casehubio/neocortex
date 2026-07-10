@@ -535,6 +535,9 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
                 }
                 case FeatureField.Categorical c -> {}
                 case FeatureField.Numeric n -> {}
+                case FeatureField.CategoricalList cl -> {}
+                case FeatureField.NestedObject no -> {}
+                case FeatureField.ObjectList ol -> {}
             }
         }
         return overrides.isEmpty() ? Map.of() : Collections.unmodifiableMap(overrides);
