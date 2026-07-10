@@ -70,26 +70,25 @@ sealed interface FeatureField permits
             Objects.requireNonNull(name, "name");
             Objects.requireNonNull(innerFields, "innerFields");
             innerFields = List.copyOf(innerFields);
-            for (FeatureField f : innerFields) {
-                if (f instanceof CategoricalList || f instanceof NestedObject || f instanceof ObjectList)
-                    throw new IllegalArgumentException(
-                        "Inner fields must be flat (Categorical/Numeric/Text), got: " + f.getClass().getSimpleName());
-            }
+            validateFlatFields(innerFields);
         }
     }
 
     record ObjectList(String name, List<FeatureField> innerFields) implements FeatureField {
         // Stores List<Map<String, Object>>. Inner fields must be flat.
-        // Same validation as NestedObject.
         public ObjectList {
             Objects.requireNonNull(name, "name");
             Objects.requireNonNull(innerFields, "innerFields");
             innerFields = List.copyOf(innerFields);
-            for (FeatureField f : innerFields) {
-                if (f instanceof CategoricalList || f instanceof NestedObject || f instanceof ObjectList)
-                    throw new IllegalArgumentException(
-                        "Inner fields must be flat (Categorical/Numeric/Text), got: " + f.getClass().getSimpleName());
-            }
+            validateFlatFields(innerFields);
+        }
+    }
+
+    private static void validateFlatFields(List<FeatureField> fields) {
+        for (FeatureField f : fields) {
+            if (f instanceof CategoricalList || f instanceof NestedObject || f instanceof ObjectList)
+                throw new IllegalArgumentException(
+                    "Inner fields must be flat (Categorical/Numeric/Text), got: " + f.getClass().getSimpleName());
         }
     }
 }
@@ -141,6 +140,13 @@ public sealed interface CbrFilter {
         public HasMatch {
             Objects.requireNonNull(subFields, "subFields");
             if (subFields.isEmpty()) throw new IllegalArgumentException("subFields must not be empty");
+            for (Map.Entry<String, Object> e : subFields.entrySet()) {
+                Object v = e.getValue();
+                if (!(v instanceof String) && !(v instanceof Number) && !(v instanceof NumericRange))
+                    throw new IllegalArgumentException(
+                        "Sub-field '" + e.getKey() + "' value must be String, Number, or NumericRange, got: "
+                        + v.getClass().getSimpleName());
+            }
             subFields = Map.copyOf(subFields);
         }
     }
@@ -224,8 +230,26 @@ New method `applyStructuralFilters(Filter baseFilter, Map<String, CbrFilter> fil
 Sub-field value mapping in `HasMatch`: `String` → `matchKeyword`, `Number` →
 `range(gte=val, lte=val)`, `NumericRange` → `range(gte=min, lte=max)`.
 
-Applied in all retrieval paths (identity filter and feature filter) — structural
-filters are always hard pre-filters regardless of retrieval mode.
+### Integration Point — QdrantCbrCaseMemoryStore.retrieveSimilar()
+
+Structural filters are combined with the identity filter **once**, before
+dispatching to any retrieval path. This ensures consistent filtering regardless
+of retrieval mode:
+
+```java
+Filter filter = CbrQueryTranslator.toIdentityFilter(query);
+if (!query.filters().isEmpty() && schema != null) {
+    filter = CbrQueryTranslator.applyStructuralFilters(filter, query.filters(), schema);
+}
+return switch (effectiveMode) {
+    case FEATURE_ONLY -> retrieveFeatureOnly(..., filter, ...);
+    case SEMANTIC_ONLY -> retrieveSemanticOnly(..., filter, ...);
+    case HYBRID -> retrieveHybrid(..., filter, ...);
+};
+```
+
+The same pattern applies to `InMemoryCbrCaseMemoryStore.retrieveSimilar()`:
+structural filters are evaluated after identity filters, before scoring.
 
 Validation: filter type must match schema field type. `Contains`/`ContainsAll`/`ContainsAny`
 only on `CategoricalList`. `HasMatch` only on `NestedObject` or `ObjectList`.
@@ -237,7 +261,10 @@ Unknown field → `IllegalArgumentException`.
 
 - `CategoricalList` → `PayloadSchemaType.Keyword` index on `f_<name>` (Qdrant
   auto-handles array-contains on keyword-indexed array fields)
-- `NestedObject` → no explicit index (dot-notation works on unindexed fields)
+- `NestedObject` → per-inner-field indexes with dot-notation path:
+  `f_<name>.<innerFieldName>` with appropriate `PayloadSchemaType` (Keyword for
+  Categorical/Text inner fields, Float for Numeric). Without indexes, dot-notation
+  filtering causes full payload scans — unacceptable for production collections.
 - `ObjectList` → per-inner-field indexes with array path syntax:
   `f_<name>[].<innerFieldName>` with appropriate `PayloadSchemaType`
 
@@ -245,18 +272,19 @@ Unknown field → `IllegalArgumentException`.
 
 ### CbrSimilarityScorer — Skip Structured Fields
 
-Structured fields are invisible to scoring. The scorer's iteration over query
-features adds an early skip:
+Structured fields are invisible to scoring. `CbrFeatureValidator.validateQueryFeatures()`
+rejects any feature whose schema field is a structured type with a clear message:
 
 ```java
-if (field instanceof CategoricalList
-    || field instanceof NestedObject
-    || field instanceof ObjectList) continue;
+throw new IllegalArgumentException(
+    "Structured field '" + name + "' must be queried via filters, not features");
 ```
 
-Structured fields contribute nothing to `weightedSum` or `totalWeight`. If a caller
-accidentally puts a structured value in `features` instead of `filters`, it is
-silently ignored in scoring.
+This catches caller bugs at validation time rather than silently ignoring them.
+
+The scorer's `localSimilarity()` switch adds explicit cases for the three new
+variants that throw `IllegalStateException` — these are unreachable (validation
+prevents it) but required for exhaustive switch compilation on the sealed type.
 
 ## In-Memory Backend
 
@@ -278,6 +306,23 @@ applied after identity filters, before scoring:
 
 Missing field in stored case → no match (returns false).
 
+### Jackson Type Mapping Contract
+
+Case reconstruction uses `_features_json` with `TypeReference<Map<String, Object>>`.
+Jackson's default deserialization produces specific Java types that in-memory filter
+evaluation must account for:
+
+- JSON arrays → `ArrayList<Object>`
+- JSON strings → `String`
+- JSON fractional numbers → `Double`
+- JSON integer numbers → `Integer` (or `Long` for large values)
+- JSON objects → `LinkedHashMap<String, Object>`
+
+`HasMatch` sub-field matching uses `doubleValue()` for numeric comparisons, which
+handles both `Integer` and `Double` correctly. String matching uses `equals()`.
+Contract tests must verify round-trip correctness for each structured value type
+to ensure in-memory and Qdrant backends produce identical results.
+
 ## Validation
 
 ### CbrFeatureValidator — Shared Utility
@@ -298,34 +343,77 @@ between `CbrQueryTranslator.validateQueryFeatures()` and
 
 - **CbrReconciliationService** — re-creates points from CbrCase; structured features
   flow through `features()` → `CbrPointBuilder` automatically.
-- **Cross-encoder reranking decorator** — delegates CbrQuery, operates on `problem()`
-  text. Does not inspect `features` or `filters`.
+- **Cross-encoder reranking decorator** — operates on `problem()` text for
+  reranking. Both `RerankingCbrCaseMemoryStore` and `ReactiveRerankingCbrCaseMemoryStore`
+  construct overfetch `CbrQuery` instances with positional arguments. These must
+  pass through `query.filters()` to the new constructor parameter — otherwise
+  structural filters would be silently dropped during reranking overfetch. This is
+  a **correctness** requirement, not just a compile fix.
 - **Reactive bridge** (`BlockingToReactiveCbrBridge`) — `filters` passes through
   CbrQuery record. No new reactive methods needed.
 
 ## Contract Tests
 
-New tests in `CbrCaseMemoryStoreContractTest` (~10 tests):
+New tests in `CbrCaseMemoryStoreContractTest` (~15 tests):
 
 1. CategoricalList store and retrieve (with and without Contains filter)
 2. ContainsAll — matches subset, rejects missing element
 3. ContainsAny — matches any present, rejects all absent
 4. NestedObject store and HasMatch — categorical sub-field match
 5. NestedObject HasMatch with NumericRange — range sub-field match
-6. ObjectList HasMatch — any-element matching
-7. ObjectList HasMatch with multiple sub-fields — same-element constraint
-8. Mixed flat + structured — scoring on flat features, filtering on structured
-9. Validation: wrong filter type on wrong field type → IllegalArgumentException
-10. Validation: store-time type mismatch → IllegalArgumentException
+6. NestedObject HasMatch with exact numeric sub-field — `Number` match via `doubleValue()`
+7. ObjectList HasMatch — any-element matching
+8. ObjectList HasMatch with multiple sub-fields — same-element constraint
+9. ObjectList HasMatch with no matching element — verify empty result
+10. Mixed flat + structured — scoring on flat features, filtering on structured
+11. Multiple filters on different fields — verify AND semantics across filters
+12. Filter on field not present in stored case — verify no match (returns false)
+13. Empty CategoricalList stored, then filtered with Contains — verify no match
+14. Validation: wrong filter type on wrong field type → IllegalArgumentException
+15. Validation: store-time type mismatch → IllegalArgumentException
+16. Validation: structured field name in features map → IllegalArgumentException
+
+## Sealed Switch Site Updates
+
+Adding three new variants to the `FeatureField` sealed interface requires updating
+all exhaustive switch expressions/statements. There are **5 switch sites** across
+the codebase:
+
+| # | Location | File | Treatment |
+|---|----------|------|-----------|
+| 1 | `CbrSimilarityScorer.localSimilarity()` | memory-api | Unreachable: `validateQueryFeatures()` rejects structured fields in features before scoring. Cases throw `IllegalStateException` for compiler exhaustiveness. |
+| 2 | `CbrQueryTranslator.toFilter()` | memory-qdrant | Unreachable for same reason. Cases throw `IllegalStateException`. |
+| 3 | `CbrQueryTranslator.validateQueryFeatures()` | memory-qdrant | Active: new cases reject structured field types in features with `IllegalArgumentException`. |
+| 4 | `CbrCollectionManager.registerSchemaIndexes()` | memory-qdrant | Active: new cases create appropriate payload indexes (see §Storage). |
+| 5 | `QdrantCbrCaseMemoryStore.buildTextOverrides()` | memory-qdrant | No-op: structured fields are not `Text`, so new cases are empty `-> {}`. |
+
+Additionally, `InMemoryCbrCaseMemoryStore.validateQueryFeatures()` uses `instanceof`
+chains (not a switch expression) — it needs the same structured field rejection logic
+as site #3. This validation is consolidated in `CbrFeatureValidator`.
 
 ## Module Impact
 
 | Module | Changes |
 |---|---|
-| `memory-api` | FeatureField (3 variants), CbrFilter (new type), CbrQuery (filters field), CbrFeatureValidator (new), CbrSimilarityScorer (skip structured) |
-| `memory-cbr-inmem` | InMemoryCbrCaseMemoryStore (filter evaluation) |
-| `memory-qdrant` | CbrPointBuilder (structured serialization), CbrQueryTranslator (structural filters), CbrCollectionManager (payload indexes), QdrantCbrCaseMemoryStore (wire filters) |
-| `memory-testing` | CbrCaseMemoryStoreContractTest (~10 new tests) |
+| `memory-api` | FeatureField (3 variants + `validateFlatFields`), CbrFilter (new type), CbrQuery (filters field), CbrFeatureValidator (new), CbrSimilarityScorer (switch update) |
+| `memory-cbr-inmem` | InMemoryCbrCaseMemoryStore (filter evaluation, validation via CbrFeatureValidator) |
+| `memory-qdrant` | CbrPointBuilder (structured serialization), CbrQueryTranslator (structural filters, switch updates), CbrCollectionManager (payload indexes incl. NestedObject), QdrantCbrCaseMemoryStore (wire filters, switch update in buildTextOverrides) |
+| `memory-testing` | CbrCaseMemoryStoreContractTest (~16 new tests) |
 | `memory` | NoOpCbrCaseMemoryStore (compile fix — CbrQuery constructor) |
-| `memory-cbr-crossencoder` | Compile fix — CbrQuery constructor passthrough |
+| `memory-cbr-crossencoder` | Correctness fix — CbrQuery overfetch must pass through `query.filters()` |
 | `memory-cbr-embedding` | No changes |
+
+## Deferred Items
+
+| Item | Rationale | Issue |
+|---|---|---|
+| `NumericList` (`List<Number>`) | No concrete use case in current requirements. Game phases are strings (CategoricalList), moment sequences are objects (ObjectList). Numeric trajectories are naturally keyed by time point (NestedObject). | To be filed |
+| `NotContains` / `NotContainsAny` filter variants | Negation filters are a natural extension but not needed for initial structured field support. | To be filed |
+| Graded similarity over structured fields | Domain-specific and poorly generalised (Design Decision 1). Callers use `LocalSimilarityFunction` overrides. | To be filed |
+
+Recursive nesting beyond one level is already tracked in #91.
+
+## Implementation Notes
+
+- ARC42STORIES.MD does not currently cover CBR memory modules. As part of this
+  implementation, update §5 Building Block View with memory module documentation.
