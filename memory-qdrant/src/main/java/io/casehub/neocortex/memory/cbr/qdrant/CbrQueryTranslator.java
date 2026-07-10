@@ -170,43 +170,7 @@ final class CbrQueryTranslator {
      * Validate query features against schema types.
      * Throws IllegalArgumentException on type mismatches.
      */
-    static void validateQueryFeatures(Map<String, Object> features, CbrFeatureSchema schema) {
-        for (Map.Entry<String, Object> entry : features.entrySet()) {
-            FeatureField field = findField(schema, entry.getKey());
-            if (field == null) continue;
-
-            Object value = entry.getValue();
-            switch (field) {
-                case FeatureField.Categorical c -> {
-                    if (!(value instanceof String)) {
-                        throw new IllegalArgumentException(
-                            "Categorical field '" + entry.getKey() + "' requires String, got: "
-                            + value.getClass().getSimpleName());
-                    }
-                }
-                case FeatureField.Numeric n -> {
-                    if (!(value instanceof Number) && !(value instanceof NumericRange)) {
-                        throw new IllegalArgumentException(
-                            "Numeric field '" + entry.getKey() + "' requires Number or NumericRange, got: "
-                            + value.getClass().getSimpleName());
-                    }
-                }
-                case FeatureField.Text t -> {
-                    if (!(value instanceof String)) {
-                        throw new IllegalArgumentException(
-                            "Text field '" + entry.getKey() + "' requires String, got: "
-                            + value.getClass().getSimpleName());
-                    }
-                }
-                case FeatureField.CategoricalList cl -> throw new IllegalArgumentException(
-                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
-                case FeatureField.NestedObject no -> throw new IllegalArgumentException(
-                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
-                case FeatureField.ObjectList ol -> throw new IllegalArgumentException(
-                    "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
-            }
-        }
-    }
+    static void validateQueryFeatures(Map<String, Object> features, CbrFeatureSchema schema) {CbrFeatureValidator.validateQueryFeatures(features, schema);}
 
     private static FeatureField findField(CbrFeatureSchema schema, String name) {
         for (FeatureField f : schema.fields()) {

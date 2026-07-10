@@ -13,14 +13,14 @@ public final class CbrFeatureValidator {
             if (field == null) continue;
             Object value = entry.getValue();
             switch (field) {
-                case FeatureField.Categorical c -> requireType(entry.getKey(), value, String.class);
+                case FeatureField.Categorical c -> requireType(entry.getKey(), value, String.class, "Categorical");
                 case FeatureField.Numeric n -> {
                     if (!(value instanceof Number) && !(value instanceof NumericRange))
                         throw new IllegalArgumentException(
                             "Numeric field '" + entry.getKey() + "' requires Number or NumericRange, got: "
                             + value.getClass().getSimpleName());
                 }
-                case FeatureField.Text t -> requireType(entry.getKey(), value, String.class);
+                case FeatureField.Text t -> requireType(entry.getKey(), value, String.class, "Text");
                 case FeatureField.CategoricalList cl -> {
                     if (!(value instanceof List<?> list))
                         throw new IllegalArgumentException(
@@ -63,14 +63,14 @@ public final class CbrFeatureValidator {
             if (field == null) continue;
             Object value = entry.getValue();
             switch (field) {
-                case FeatureField.Categorical c -> requireType(entry.getKey(), value, String.class);
+                case FeatureField.Categorical c -> requireType(entry.getKey(), value, String.class, "Categorical");
                 case FeatureField.Numeric n -> {
                     if (!(value instanceof Number) && !(value instanceof NumericRange))
                         throw new IllegalArgumentException(
                             "Numeric field '" + entry.getKey() + "' requires Number or NumericRange, got: "
                             + value.getClass().getSimpleName());
                 }
-                case FeatureField.Text t -> requireType(entry.getKey(), value, String.class);
+                case FeatureField.Text t -> requireType(entry.getKey(), value, String.class, "Text");
                 case FeatureField.CategoricalList cl -> throw new IllegalArgumentException(
                     "Structured field '" + entry.getKey() + "' must be queried via filters, not features");
                 case FeatureField.NestedObject no -> throw new IllegalArgumentException(
@@ -149,10 +149,10 @@ public final class CbrFeatureValidator {
                 + "' requires CategoricalList field, got: " + field.getClass().getSimpleName());
     }
 
-    private static void requireType(String name, Object value, Class<?> expected) {
+    private static void requireType(String name, Object value, Class<?> expected, String fieldTypeName) {
         if (!expected.isInstance(value))
             throw new IllegalArgumentException(
-                "Field '" + name + "' requires " + expected.getSimpleName()
+                fieldTypeName + " field '" + name + "' requires " + expected.getSimpleName()
                 + ", got: " + value.getClass().getSimpleName());
     }
 
@@ -167,14 +167,14 @@ public final class CbrFeatureValidator {
             if (inner == null) continue;
             Object value = entry.getValue();
             switch (inner) {
-                case FeatureField.Categorical c -> requireType(parentName + "." + key, value, String.class);
+                case FeatureField.Categorical c -> requireType(parentName + "." + key, value, String.class, "Categorical");
                 case FeatureField.Numeric n -> {
                     if (!(value instanceof Number))
                         throw new IllegalArgumentException(
                             "Inner field '" + parentName + "." + key + "' requires Number, got: "
                             + value.getClass().getSimpleName());
                 }
-                case FeatureField.Text t -> requireType(parentName + "." + key, value, String.class);
+                case FeatureField.Text t -> requireType(parentName + "." + key, value, String.class, "Text");
                 default -> {}
             }
         }
