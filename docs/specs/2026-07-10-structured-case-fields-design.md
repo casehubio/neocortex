@@ -311,6 +311,22 @@ Validation: filter type must match schema field type. `Contains`/`ContainsAll`/`
 only on `CategoricalList`. `HasMatch` only on `NestedObject` or `ObjectList`.
 Unknown field → `IllegalArgumentException`.
 
+For `HasMatch` filters, sub-field validation against the inner field schema ensures
+the value-type-driven condition mapping is always consistent with the inner field's
+index type:
+
+- Sub-field name must exist in the target field's inner schema. Unknown sub-field →
+  `IllegalArgumentException`. Without this, Qdrant queries a payload path with no
+  data and no index, producing silent empty results.
+- Sub-field value type must match inner field type:
+  - `Categorical`/`Text` inner field → value must be `String`
+  - `Numeric` inner field → value must be `Number` or `NumericRange`
+
+  Mismatched types produce wrong Qdrant conditions (e.g., `range()` on a Keyword
+  index, or `matchKeyword()` on a Float index). In the in-memory backend, the same
+  mismatch silently returns no match via `Number.equals(String)` → false. Both
+  backends diverge on the same invalid query.
+
 ### CbrCollectionManager — Payload Indexes
 
 `registerSchemaIndexes` switch adds cases for new variants:
@@ -392,6 +408,14 @@ between `CbrQueryTranslator.validateQueryFeatures()` and
   `NestedObject` requires `Map<String, Object>` with inner values matching inner
   schema, `ObjectList` requires `List<Map<String, Object>>` with same inner validation.
 - `validateFilters(filters, schema)` — query-time filter-field compatibility checking.
+  Top-level: filter type vs schema field type (Contains on CategoricalList, HasMatch
+  on NestedObject/ObjectList). For `HasMatch`: sub-field names validated against the
+  target field's inner schema (unknown → `IllegalArgumentException`), and sub-field
+  value types validated against inner field types (`Categorical`/`Text` → String,
+  `Numeric` → Number/NumericRange). This ensures the value-type-driven Qdrant
+  condition mapping (String → `matchKeyword`, Number → `range`) is always consistent
+  with the inner field's payload index type (Keyword for Categorical/Text, Float for
+  Numeric).
 - `validateQueryFeatures(features, schema)` — existing flat feature validation,
   extracted from the two current duplicate implementations.
 
@@ -429,7 +453,7 @@ but required for filtered queries.
 
 ## Contract Tests
 
-New tests in `CbrCaseMemoryStoreContractTest` (~20 tests):
+New tests in `CbrCaseMemoryStoreContractTest` (~23 tests):
 
 1. CategoricalList store and retrieve (with and without Contains filter)
 2. ContainsAll — matches subset, rejects missing element
@@ -451,6 +475,9 @@ New tests in `CbrCaseMemoryStoreContractTest` (~20 tests):
 18. Validation: inner Categorical field with SimilaritySpec → IllegalArgumentException
 19. Validation: inner Text field with semantic=true → IllegalArgumentException
 20. Validation: duplicate field names in CbrFeatureSchema → IllegalArgumentException
+21. Validation: HasMatch with non-existent sub-field name → IllegalArgumentException
+22. Validation: HasMatch with Number value on Categorical inner field → IllegalArgumentException
+23. Validation: HasMatch with String value on Numeric inner field → IllegalArgumentException
 
 ## Sealed Switch Site Updates
 
@@ -477,7 +504,7 @@ as site #3. This validation is consolidated in `CbrFeatureValidator`.
 | `memory-api` | FeatureField (3 variants + `validateFlatFields`), CbrFilter (new type), CbrQuery (filters field), CbrFeatureSchema (field name uniqueness), CbrFeatureValidator (new), CbrSimilarityScorer (switch update) |
 | `memory-cbr-inmem` | InMemoryCbrCaseMemoryStore (filter evaluation, validation via CbrFeatureValidator) |
 | `memory-qdrant` | CbrPointBuilder (structured serialization), CbrQueryTranslator (structural filters, switch updates), CbrCollectionManager (payload indexes incl. NestedObject), QdrantCbrCaseMemoryStore (wire filters, switch update in buildTextOverrides) |
-| `memory-testing` | CbrCaseMemoryStoreContractTest (~20 new tests) |
+| `memory-testing` | CbrCaseMemoryStoreContractTest (~23 new tests) |
 | `memory` | NoOpCbrCaseMemoryStore (compile fix — CbrQuery constructor) |
 | `memory-cbr-crossencoder` | Correctness fix — CbrQuery overfetch must pass through `query.filters()` |
 | `memory-cbr-embedding` | No changes |
