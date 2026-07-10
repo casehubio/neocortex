@@ -1,6 +1,6 @@
 # Temporal Case Representation — Design Spec
 
-**Issue:** casehubio/neocortex#91
+**Issue:** casehubio/neocortex#91, casehubio/neocortex#92 (algorithms)
 **Date:** 2026-07-10
 **Status:** Draft
 
@@ -35,9 +35,19 @@ record TimeSeries(String name, List<FeatureField> innerFields,
 
 An ordered sequence of observations over time. Each observation is a `Map<String, Object>` validated against `innerFields` — reusing the same flat-field whitelist that `NestedObject` and `ObjectList` enforce (only Categorical, Numeric, Text inner fields; no nesting, no SimilaritySpec on inner fields, no semantic Text).
 
-`timestampField` names one of the `innerFields` that serves as the ordering axis. Must refer to a `Numeric` inner field. Observations are stored in ascending timestamp order — enforced at store-time validation.
+`timestampField` names one of the `innerFields` that serves as the ordering axis. Must refer to a `Numeric` inner field. The timestamp field is excluded from DTW distance computation — it serves only as the ordering axis for store-time validation. DTW's time-warping handles temporal misalignment; including an explicit time dimension would defeat that purpose by double-counting temporal distance.
+
+Observations are stored in ascending timestamp order — enforced at store-time validation.
 
 Store value: `List<Map<String, Object>>`.
+
+**Constructor validation:**
+1. `name` must not be null
+2. `innerFields` must not be null or empty
+3. `innerFields` validated via `validateFlatFields()` — same whitelist as NestedObject/ObjectList (only Categorical, Numeric, Text; no nesting, no SimilaritySpec, no semantic Text). TimeSeries and DiscreteSequence are rejected as inner fields.
+4. `timestampField` must not be null and must reference an existing inner field by name
+5. The referenced inner field must be `Numeric`
+6. At least one non-timestamp `Numeric` inner field must exist — otherwise DTW computes distance over zero dimensions and always returns similarity 1.0
 
 #### DiscreteSequence
 
@@ -103,10 +113,10 @@ Two pure-Java implementations in `memory-api`. No external dependencies.
 
 Standard DTW with Euclidean distance on multi-dimensional observations.
 
-- Only `Numeric` inner fields participate in distance computation. Categorical and Text inner fields are structural metadata — ignored by DTW.
-- Distance between two observations: Euclidean distance across all shared numeric inner fields, each normalized by the field's `[min, max]` range (fields with different scales contribute equally).
+- Only `Numeric` inner fields participate in distance computation, **excluding the timestamp field** (which serves only as the ordering axis — see §1). Categorical and Text inner fields are structural metadata — ignored by DTW.
+- Distance between two observations: Euclidean distance across all non-timestamp numeric inner fields, each normalized by the field's `[min, max]` range (fields with different scales contribute equally).
 - Cost matrix: standard O(n×m) dynamic programming. No windowing constraint (full matrix).
-- Normalization: DTW distance divided by `max(n, m)` for length independence.
+- Normalization: DTW distance divided by `max(n, m)` for length independence. This normalization favors partial matches — a short query matched against a long case uses the longer length as denominator, giving higher similarity than `/(n+m)` would. This is the right default for a domain-agnostic system: a 5-step partial trajectory should match against the corresponding portion of a 50-step case without being penalized for the unmatched suffix. Alternative normalizations (`/(n+m)`, `/pathLength`) can be added via SimilaritySpec in #92.
 - Similarity: `1.0 / (1.0 + normalizedDtwDistance)` — maps distance ∈ [0, ∞) to similarity ∈ (0, 1]. Zero distance → 1.0.
 
 #### Edit Distance — for DiscreteSequence
@@ -117,6 +127,10 @@ Standard Levenshtein distance with uniform costs (insert = delete = substitute =
 - Similarity: `1.0 - (editDistance / max(n, m))`. Zero edits → 1.0. Both empty → 1.0.
 
 #### Integration into CbrSimilarityScorer
+
+**Skip-logic in `score()`:** The scorer currently skips structured fields (CategoricalList, NestedObject, ObjectList) with explicit `instanceof` checks before reaching `localSimilarity()`. Temporal fields are score-participating and must NOT be skipped. The guard must be updated to explicitly list only the non-scorable types, or switched to a positive check for scorable types, to make the intent clear. Temporal fields that happen to pass through via negative matching is fragile.
+
+**Missing temporal features in query:** If a query omits a temporal feature defined in the schema, it is excluded from the weighted sum — consistent with flat field behavior. If the query includes a temporal feature but the stored case doesn't have it, similarity is 0.0. This is intentional: missing data is treated as maximally dissimilar, same as all other field types. No special "unknown" handling for temporal fields.
 
 New branches in `localSimilarity()`:
 
@@ -135,6 +149,8 @@ Three-level precedence applies:
 For 1000 cases × 50 time steps × 5 numeric fields per observation:
 - DTW: ~50×50 = 2,500 cells × 1000 candidates = 2.5M cells. Each cell: 5 normalized subtractions + sqrt. Estimate: < 50ms.
 - Pre-filtering by tenant, caseType, flat features, notBefore reduces candidates before temporal scoring runs.
+
+**Worst case:** If temporal features are the primary discriminator and flat features provide little filtering, the full candidate set reaches DTW scoring. Client-side DTW remains acceptable up to ~5,000 candidates. Beyond that, approximate DTW (LB_Keogh, Sakoe-Chiba band) or sequence embeddings are needed — both deferred to #92 and future work respectively. The current architecture scores all features together in `CbrSimilarityScorer.score()`; a two-pass approach (flat features first, temporal scoring on top-N survivors) would bound DTW invocations but changes scoring semantics. This optimization is deferred.
 
 ### 4. CbrQuery interaction
 
@@ -183,12 +199,24 @@ No code changes. Delegates to `CbrSimilarityScorer` and `CbrFeatureValidator` wh
 
 | Module | Changes |
 |--------|---------|
-| `memory-api` | `FeatureField` — add TimeSeries, DiscreteSequence. `CbrFeatureValidator` — validation for new types. `CbrSimilarityScorer` — DTW and edit distance + new localSimilarity branches. New: `DtwSimilarity`, `EditDistanceSimilarity` utility classes. |
+| `memory-api` | `FeatureField` — add TimeSeries, DiscreteSequence sealed permits. `FeatureField.validateFlatFields()` — reject temporal types as inner fields. `CbrFeatureValidator` — store/query/filter validation for new types. `CbrSimilarityScorer` — update skip-logic in `score()`, add DTW/edit distance branches in `localSimilarity()`. New: `DtwSimilarity`, `EditDistanceSimilarity` utility classes. |
 | `memory-testing` | `CbrCaseMemoryStoreContractTest` — ~25 new tests. Unit tests for DTW and edit distance. |
 | `memory-cbr-inmem` | No code changes (delegates to scorer/validator). |
-| `memory-qdrant` | Reconstruction handles temporal values. Filter rejection for temporal fields. |
+| `memory-qdrant` | `CbrQueryTranslator` — reject temporal fields in filter translation (exhaustive switch update). Reconstruction handles temporal values via existing `_features_json` path. |
 
 No new modules.
+
+**Exhaustive switch sites** (compiler will enforce — enumerated here for implementation clarity):
+
+| File | Method | Required change |
+|------|--------|----------------|
+| `FeatureField` | `validateFlatFields()` | Reject TimeSeries and DiscreteSequence as inner fields |
+| `CbrSimilarityScorer` | `score()` | Update skip-logic — don't skip temporal fields |
+| `CbrSimilarityScorer` | `localSimilarity()` | Add DTW and edit distance branches |
+| `CbrFeatureValidator` | `validateStoreFeatures()` | Add temporal validation cases |
+| `CbrFeatureValidator` | `validateQueryFeatures()` | Allow temporal fields (unlike structured) |
+| `CbrFeatureValidator` | `validateFilters()` | Reject filters on temporal fields |
+| `CbrQueryTranslator` | filter translation | Reject temporal fields (throw like structured) |
 
 ## Out of scope
 
@@ -196,7 +224,7 @@ No new modules.
 - **Sequence embeddings** — encoding sequences into vectors for Qdrant-native search. Future enhancement.
 - **Temporal-specific CbrFilter variants** — "sequence contains subsequence". Model via flat features if needed.
 - **Qdrant payload indexing for temporal fields** — no per-observation indexes. Temporal fields scored client-side.
-- **Alignment path extraction** — DTW can produce the optimal alignment path for explainability. Listed in #92 acceptance criteria. DTW implementation here computes cost matrix; path extraction adds without API change.
+- **Alignment path extraction** — DTW can produce the optimal alignment path for explainability. Listed in #92 acceptance criteria. DTW implementation here computes cost matrix; path extraction adds without API change. Since this spec delivers the core DTW/edit distance algorithms that #92 tracks, a separate issue should be filed for alignment path extraction (the remaining #92 acceptance criterion that this spec does not deliver).
 
 ## Contract tests
 
@@ -205,6 +233,10 @@ No new modules.
 **Schema and validation:**
 - `temporal_timeSeries_schemaCreation`
 - `temporal_discreteSequence_schemaCreation`
+- `temporal_timeSeries_validation_timestampFieldMustExist`
+- `temporal_timeSeries_validation_timestampFieldMustBeNumeric`
+- `temporal_timeSeries_validation_requiresNonTimestampNumericField`
+- `temporal_timeSeries_validation_rejectsTemporalInnerFields`
 - `temporal_timeSeries_validation_storeAscendingTimestamps`
 - `temporal_timeSeries_validation_storeNonAscending_rejected`
 - `temporal_timeSeries_validation_missingTimestampField_rejected`
@@ -219,6 +251,7 @@ No new modules.
 - `temporal_timeSeries_differentSequences_scoredByDtw`
 - `temporal_timeSeries_variableLength_handledByDtw`
 - `temporal_timeSeries_singleObservation_degenerateDtw`
+- `temporal_timeSeries_dtwExcludesTimestampField`
 - `temporal_discreteSequence_identicalSequences_scorePerfect`
 - `temporal_discreteSequence_oneSubstitution_scoreLessThanPerfect`
 - `temporal_discreteSequence_completelyDifferent_scoreNearZero`
@@ -234,3 +267,20 @@ No new modules.
 - `temporal_timeSeries_storeAndRetrieve_roundTrip`
 - `temporal_discreteSequence_storeAndRetrieve_roundTrip`
 - `temporal_coexistsWithStructuredFields`
+
+## Design Review Log
+
+Adversarial review: 1 round, 11 issues raised. Workspace: `~/adr/casehub-neocortex/temporal-case-representation-20260710-192419/`
+
+| ID | Issue | Resolution |
+|----|-------|------------|
+| R1-02 | DTW must exclude timestamp field from distance | **Accepted** — spec updated §1 and §3 |
+| R1-03 | TimeSeries with zero scorable Numeric fields undefined | **Accepted** — constructor validation added to §1 |
+| R1-04 | Spec delivers #92's algorithms, should reference both | **Accepted** — issue reference updated, alignment path noted for separate issue |
+| R1-05 | Scorer skip-logic not addressed | **Accepted** — explicit guidance added to §3 |
+| R1-06 | TimeSeries constructor validation not specified | **Accepted** — full validation list added to §1 |
+| R1-07 | Exhaustive switch sites not enumerated | **Accepted** — switch site table added to §6 |
+| R1-08 | DTW performance worst-case analysis | **Accepted** — worst-case bound and deferred optimization documented |
+| R1-09 | Missing temporal feature behavior unspecified | **Accepted** — confirmed 0.0 consistent with flat fields, documented in §3 |
+| R1-10 | DTW normalization rationale not documented | **Accepted** — rationale added to §3 |
+| R1-11 | DiscreteSequence optional SimilaritySpec for future | **Deferred** — pre-release, record change is free; explicitly deferred to #92 |
