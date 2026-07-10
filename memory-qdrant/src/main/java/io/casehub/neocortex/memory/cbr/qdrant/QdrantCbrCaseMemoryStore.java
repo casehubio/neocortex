@@ -183,6 +183,11 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
         if (schema != null) {
             CbrQueryTranslator.validateQueryFeatures(query.features(), schema);
         }
+        if (!query.filters().isEmpty() && schema == null) {
+            throw new IllegalStateException(
+                "Cannot apply structural filters: no schema registered for caseType '"
+                + query.caseType() + "'");
+        }
 
         String collection = collectionManager.collectionName(query.caseType());
 
@@ -199,11 +204,6 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
 
         Filter filter = CbrQueryTranslator.toIdentityFilter(query);
         if (!query.filters().isEmpty()) {
-            if (schema == null) {
-                throw new IllegalStateException(
-                    "Cannot apply structural filters: no schema registered for caseType '"
-                    + query.caseType() + "'");
-            }
             filter = CbrQueryTranslator.applyStructuralFilters(filter, query.filters(), schema);
         }
         RetrievalMode effectiveMode = resolveEffectiveMode(query);
