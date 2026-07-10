@@ -180,7 +180,7 @@ public final class CbrFeatureValidator {
         }
     }
 
-    static FeatureField findField(CbrFeatureSchema schema, String name) {
+    public static FeatureField findField(CbrFeatureSchema schema, String name) {
         for (FeatureField f : schema.fields()) {
             if (f.name().equals(name)) return f;
         }
