@@ -86,7 +86,7 @@ sealed interface FeatureField permits
 
     private static void validateFlatFields(List<FeatureField> fields) {
         for (FeatureField f : fields) {
-            if (f instanceof CategoricalList || f instanceof NestedObject || f instanceof ObjectList)
+            if (!(f instanceof Categorical) && !(f instanceof Numeric) && !(f instanceof Text))
                 throw new IllegalArgumentException(
                     "Inner fields must be flat (Categorical/Numeric/Text), got: " + f.getClass().getSimpleName());
         }
@@ -238,7 +238,12 @@ of retrieval mode:
 
 ```java
 Filter filter = CbrQueryTranslator.toIdentityFilter(query);
-if (!query.filters().isEmpty() && schema != null) {
+if (!query.filters().isEmpty()) {
+    if (schema == null) {
+        throw new IllegalStateException(
+            "Cannot apply structural filters: no schema registered for caseType '"
+            + query.caseType() + "'");
+    }
     filter = CbrQueryTranslator.applyStructuralFilters(filter, query.filters(), schema);
 }
 return switch (effectiveMode) {
@@ -248,8 +253,11 @@ return switch (effectiveMode) {
 };
 ```
 
-The same pattern applies to `InMemoryCbrCaseMemoryStore.retrieveSimilar()`:
-structural filters are evaluated after identity filters, before scoring.
+Structural filters are hard pre-filters — silently ignoring them when a schema is
+missing is a correctness violation. Callers providing filters expect them to be
+applied. The same guard applies to `InMemoryCbrCaseMemoryStore.retrieveSimilar()`:
+structural filters are evaluated after identity filters, before scoring, and
+require a registered schema.
 
 Validation: filter type must match schema field type. `Contains`/`ContainsAll`/`ContainsAny`
 only on `CategoricalList`. `HasMatch` only on `NestedObject` or `ObjectList`.
@@ -339,6 +347,25 @@ between `CbrQueryTranslator.validateQueryFeatures()` and
 - `validateQueryFeatures(features, schema)` — existing flat feature validation,
   extracted from the two current duplicate implementations.
 
+### Store-Time Validation Integration Point
+
+Both store implementations call `validateStoreFeatures` when a schema is registered:
+
+```java
+// In store() — after schema lookup, before serialization/storage
+CbrFeatureSchema schema = schemas.get(caseType);
+if (schema != null) {
+    CbrFeatureValidator.validateStoreFeatures(cbrCase.features(), schema);
+}
+```
+
+When no schema is registered, store-time validation is skipped. This is intentional:
+`CbrPointBuilder` serializes structured values to `_features_json` regardless of
+schema, ensuring data is persisted. Without a schema, the values are stored but not
+indexed for filtering — a subsequent `registerSchema()` + reconciliation makes them
+filterable. This matches the existing pattern where schemas are optional for storage
+but required for filtered queries.
+
 ## Unchanged Components
 
 - **CbrReconciliationService** — re-creates points from CbrCase; structured features
@@ -372,6 +399,7 @@ New tests in `CbrCaseMemoryStoreContractTest` (~15 tests):
 14. Validation: wrong filter type on wrong field type → IllegalArgumentException
 15. Validation: store-time type mismatch → IllegalArgumentException
 16. Validation: structured field name in features map → IllegalArgumentException
+17. Validation: query with non-empty filters and no registered schema → IllegalStateException
 
 ## Sealed Switch Site Updates
 
@@ -409,6 +437,7 @@ as site #3. This validation is consolidated in `CbrFeatureValidator`.
 |---|---|---|
 | `NumericList` (`List<Number>`) | No concrete use case in current requirements. Game phases are strings (CategoricalList), moment sequences are objects (ObjectList). Numeric trajectories are naturally keyed by time point (NestedObject). | To be filed |
 | `NotContains` / `NotContainsAny` filter variants | Negation filters are a natural extension but not needed for initial structured field support. | To be filed |
+| Compound same-field filters (`AllOf`) | `Map<String, CbrFilter>` allows one filter per field. Compound conditions on the same field (e.g., two `HasMatch` on one `ObjectList`) require an `AllOf(List<CbrFilter>)` wrapper. Expressible at Qdrant level but not in the Java API. Single-filter-per-field covers all current use cases. | To be filed |
 | Graded similarity over structured fields | Domain-specific and poorly generalised (Design Decision 1). Callers use `LocalSimilarityFunction` overrides. | To be filed |
 
 Recursive nesting beyond one level is already tracked in #91.
