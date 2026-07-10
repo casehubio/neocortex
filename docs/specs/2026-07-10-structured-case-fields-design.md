@@ -85,10 +85,30 @@ sealed interface FeatureField permits
     }
 
     private static void validateFlatFields(List<FeatureField> fields) {
+        Set<String> names = new HashSet<>();
         for (FeatureField f : fields) {
-            if (!(f instanceof Categorical) && !(f instanceof Numeric) && !(f instanceof Text))
-                throw new IllegalArgumentException(
-                    "Inner fields must be flat (Categorical/Numeric/Text), got: " + f.getClass().getSimpleName());
+            if (!names.add(f.name()))
+                throw new IllegalArgumentException("Duplicate inner field name: '" + f.name() + "'");
+            switch (f) {
+                case Categorical c -> {
+                    if (c.similaritySpec() != null) throw new IllegalArgumentException(
+                        "Inner field '" + c.name() + "': SimilaritySpec not supported — inner fields are filter-only");
+                }
+                case Numeric n -> {
+                    if (n.similaritySpec() != null) throw new IllegalArgumentException(
+                        "Inner field '" + n.name() + "': SimilaritySpec not supported — inner fields are filter-only");
+                }
+                case Text t -> {
+                    if (t.semantic()) throw new IllegalArgumentException(
+                        "Inner field '" + t.name() + "': semantic matching not supported — inner fields are filter-only");
+                }
+                case CategoricalList cl -> throw new IllegalArgumentException(
+                    "Inner fields must be flat (Categorical/Numeric/Text), got: CategoricalList");
+                case NestedObject no -> throw new IllegalArgumentException(
+                    "Inner fields must be flat (Categorical/Numeric/Text), got: NestedObject");
+                case ObjectList ol -> throw new IllegalArgumentException(
+                    "Inner fields must be flat (Categorical/Numeric/Text), got: ObjectList");
+            }
         }
     }
 }
@@ -192,6 +212,34 @@ All existing `with*` methods updated to thread `filters` through.
 
 **Breaking change**: Record constructor gains a parameter. Pre-release — direct
 constructor callers (tests, backends) need updating. Factory method callers unaffected.
+
+### CbrFeatureSchema — Field Name Uniqueness
+
+With mixed flat and structured field types sharing the same `FeatureField` sealed
+interface, duplicate field names cause cross-type shadowing: every `findField`
+implementation (in `CbrSimilarityScorer`, `CbrQueryTranslator`, and
+`CbrFeatureValidator`) uses linear scan returning the first match. A schema with
+both `categorical("posture")` and `categoricalList("posture")` would silently
+shadow the list variant, causing filter validation to check against the wrong
+field type.
+
+Add uniqueness validation to the compact constructor:
+
+```java
+public CbrFeatureSchema {
+    Objects.requireNonNull(caseType, "caseType required");
+    if (caseType.isBlank()) throw new IllegalArgumentException("caseType must not be blank");
+    Objects.requireNonNull(fields, "fields required");
+    fields = List.copyOf(fields);
+    Set<String> names = new HashSet<>();
+    for (FeatureField f : fields) {
+        if (!names.add(f.name()))
+            throw new IllegalArgumentException("Duplicate field name: '" + f.name() + "'");
+    }
+}
+```
+
+This is O(n) and runs once at schema construction time.
 
 ## Storage
 
@@ -381,7 +429,7 @@ but required for filtered queries.
 
 ## Contract Tests
 
-New tests in `CbrCaseMemoryStoreContractTest` (~15 tests):
+New tests in `CbrCaseMemoryStoreContractTest` (~20 tests):
 
 1. CategoricalList store and retrieve (with and without Contains filter)
 2. ContainsAll — matches subset, rejects missing element
@@ -400,6 +448,9 @@ New tests in `CbrCaseMemoryStoreContractTest` (~15 tests):
 15. Validation: store-time type mismatch → IllegalArgumentException
 16. Validation: structured field name in features map → IllegalArgumentException
 17. Validation: query with non-empty filters and no registered schema → IllegalStateException
+18. Validation: inner Categorical field with SimilaritySpec → IllegalArgumentException
+19. Validation: inner Text field with semantic=true → IllegalArgumentException
+20. Validation: duplicate field names in CbrFeatureSchema → IllegalArgumentException
 
 ## Sealed Switch Site Updates
 
@@ -423,10 +474,10 @@ as site #3. This validation is consolidated in `CbrFeatureValidator`.
 
 | Module | Changes |
 |---|---|
-| `memory-api` | FeatureField (3 variants + `validateFlatFields`), CbrFilter (new type), CbrQuery (filters field), CbrFeatureValidator (new), CbrSimilarityScorer (switch update) |
+| `memory-api` | FeatureField (3 variants + `validateFlatFields`), CbrFilter (new type), CbrQuery (filters field), CbrFeatureSchema (field name uniqueness), CbrFeatureValidator (new), CbrSimilarityScorer (switch update) |
 | `memory-cbr-inmem` | InMemoryCbrCaseMemoryStore (filter evaluation, validation via CbrFeatureValidator) |
 | `memory-qdrant` | CbrPointBuilder (structured serialization), CbrQueryTranslator (structural filters, switch updates), CbrCollectionManager (payload indexes incl. NestedObject), QdrantCbrCaseMemoryStore (wire filters, switch update in buildTextOverrides) |
-| `memory-testing` | CbrCaseMemoryStoreContractTest (~16 new tests) |
+| `memory-testing` | CbrCaseMemoryStoreContractTest (~20 new tests) |
 | `memory` | NoOpCbrCaseMemoryStore (compile fix — CbrQuery constructor) |
 | `memory-cbr-crossencoder` | Correctness fix — CbrQuery overfetch must pass through `query.filters()` |
 | `memory-cbr-embedding` | No changes |
