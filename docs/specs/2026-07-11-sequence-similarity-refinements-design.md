@@ -53,10 +53,22 @@ public record DtwResult(double score, List<AlignmentPair> alignment) {}
 ```
 
 ```java
-public record EditDistanceResult(double score, List<AlignmentPair> alignment) {}
+public enum EditOp { MATCH, SUBSTITUTE, INSERT, DELETE }
 ```
 
-Separate types (not a shared `SequenceResult`) because they carry different semantic interpretations and future extensions may diverge (e.g., `DtwResult` might gain warp distance per step).
+The operation type for each step in an edit distance alignment. The algorithm knows the operation during backtracing — encoding it avoids pushing algorithmic knowledge to consumers.
+
+```java
+public record EditStep(int queryIndex, int caseIndex, EditOp operation) {}
+```
+
+A single step in an edit distance alignment path, with its operation explicitly tagged.
+
+```java
+public record EditDistanceResult(double score, List<EditStep> alignment) {}
+```
+
+Separate result types (not a shared `SequenceResult`) because they carry different semantic interpretations: DTW alignment uses `AlignmentPair` (all steps are "aligned with" — one operation type), edit distance uses `EditStep` (four distinct operation types). Future extensions may further diverge (e.g., `DtwResult` might gain warp distance per step).
 
 ### 2. DtwSimilarity changes
 
@@ -125,23 +137,26 @@ public static EditDistanceResult compute(List<String> query, List<String> caseSe
                                           Map<String, Map<String, Double>> substitutionSimilarities)
 ```
 
+The DP table is always `double[][]`, even for uniform costs (where match = 0.0, substitution = 1.0). At the scales involved (max 50×50 = 2,500 cells), the performance difference between `int` and `double` is negligible, and a single code path eliminates conditional branching.
+
 When `substitutionSimilarities` is non-null and non-empty:
-- DP table changes from `int[][]` to `double[][]`
 - Substitution cost: `1.0 - similarity(a, b)` where similarity is looked up from the table (default 0.0 for unspecified pairs, meaning cost 1.0 — same as uniform Levenshtein)
 - Insert/delete costs remain 1.0
 - Similarity formula: `1.0 - (weightedEditDistance / max(n, m))`
+
+When `substitutionSimilarities` is null or empty, uniform costs apply: `query[i].equals(case[j]) ? 0.0 : 1.0`.
 
 The substitution similarities map uses the same mirror semantics as `CategoricalTable`: `similarity(A, B) == similarity(B, A)`. Validated at `EditDistanceSpec` construction time.
 
 **Alignment path extraction:**
 
-Same backtracing approach as DTW. The path encodes the operation sequence:
-- Diagonal step where `query[i] == case[j]` → match
-- Diagonal step where `query[i] != case[j]` → substitution
-- Vertical step (i decreases, j stays) → deletion from query
-- Horizontal step (j decreases, i stays) → insertion from case
+Same backtracing approach as DTW, but each step is tagged with its `EditOp` during backtracing:
+- Diagonal step where `query[i] == case[j]` → `EditOp.MATCH`
+- Diagonal step where `query[i] != case[j]` → `EditOp.SUBSTITUTE`
+- Vertical step (i decreases, j stays) → `EditOp.DELETE`
+- Horizontal step (j decreases, i stays) → `EditOp.INSERT`
 
-The consumer distinguishes operations by comparing the path steps against the input sequences — no explicit operation tagging needed.
+The operation is encoded in each `EditStep` at construction time — consumers do not need to re-derive it from step directions.
 
 ### 4. SimilaritySpec — new sealed permits
 
@@ -170,6 +185,8 @@ public sealed interface SimilaritySpec permits
     }
 }
 ```
+
+**Extensibility rationale:** `DtwSpec(null)` (no window) and `EditDistanceSpec(Map.of())` (no custom costs) produce the same behavior as having no spec at all today. The distinction is intentional: these specs are extension points. `DtwSpec` will gain additional fields — step pattern constraints (#138 Itakura parallelogram), distance functions, normalization modes. `EditDistanceSpec` will gain insert/delete cost configuration (#139). A `DtwSpec(null)` is "DTW with all defaults, explicitly configured" — semantically distinct from "no spec" because it declares the intent to use DTW-specific configuration, even when all parameters are currently at their defaults.
 
 `EditDistanceSpec.mirrorAndValidate()` reuses the same validation pattern as `CategoricalTable.mirrorAndValidate()` — extract the shared logic into a `private static` method on `SimilaritySpec` (e.g., `validateAndMirrorSimilarityMap`) that both records call from their compact constructors. The validation rules are identical: scores in [0,1], self-pairs ignored, asymmetric entries mirrored, conflicting scores rejected.
 
@@ -231,22 +248,31 @@ static FeatureField discreteSequence(String name, SimilaritySpec spec)
 
 ### 6. CbrSimilarityScorer integration
 
-The scorer's temporal branches read SimilaritySpec from the field and pass configuration to the algorithms:
+The scorer's existing private helper methods (`dtwSimilarity()` and `editDistanceSimilarity()`) are updated to read `SimilaritySpec` from the field and pass configuration to the algorithms:
 
 ```java
-case FeatureField.TimeSeries ts -> {
+@SuppressWarnings("unchecked")
+private static double dtwSimilarity(FeatureField.TimeSeries ts,
+                                     Object queryVal, Object caseVal) {
     Integer windowSize = ts.similaritySpec() instanceof SimilaritySpec.DtwSpec ds
         ? ds.windowSize() : null;
-    return DtwSimilarity.compute(queryList, caseList, ts, windowSize).score();
+    return DtwSimilarity.compute(
+        (List<Map<String, Object>>) queryVal,
+        (List<Map<String, Object>>) caseVal, ts, windowSize).score();
 }
 
-case FeatureField.DiscreteSequence ds -> {
+@SuppressWarnings("unchecked")
+private static double editDistanceSimilarity(FeatureField.DiscreteSequence ds,
+                                              Object queryVal, Object caseVal) {
     Map<String, Map<String, Double>> subSim = ds.similaritySpec()
         instanceof SimilaritySpec.EditDistanceSpec es
         ? es.substitutionSimilarities() : null;
-    return EditDistanceSimilarity.compute(queryList, caseList, subSim).score();
+    return EditDistanceSimilarity.compute(
+        (List<String>) queryVal, (List<String>) caseVal, subSim).score();
 }
 ```
+
+Note: `editDistanceSimilarity()` gains a `DiscreteSequence` parameter (currently it only receives the values). The `localSimilarity()` switch is updated to pass the field: `case FeatureField.DiscreteSequence ds -> editDistanceSimilarity(ds, queryVal, caseVal)`.
 
 Three-level precedence is preserved — caller-provided `LocalSimilarityFunction` override still bypasses the spec entirely.
 
@@ -262,6 +288,8 @@ Adding two new `SimilaritySpec` permits and modifying two `FeatureField` records
 | `FeatureField.Numeric` | constructor | Reject DtwSpec, EditDistanceSpec |
 | `FeatureField.TimeSeries` | constructor | Accept DtwSpec, reject others |
 | `FeatureField.DiscreteSequence` | constructor | Accept EditDistanceSpec, reject others |
+| `CbrSimilarityScorer` | `categoricalSimilarity()` | Reject DtwSpec, EditDistanceSpec |
+| `CbrSimilarityScorer` | `numericSimilarity()` | Reject DtwSpec, EditDistanceSpec |
 
 **FeatureField switches (TimeSeries/DiscreteSequence record changes):**
 
@@ -277,11 +305,13 @@ For 1000 cases × 50 time steps × 5 numeric fields:
 
 The performance criterion (1000×50 < 500ms) is met with margin.
 
+**Normalization note:** DTW uses asymptotic normalization (`1.0 / (1.0 + normalizedDistance)`) while edit distance uses linear normalization (`1.0 - editDistance / max(n, m)`). The formulas differ because the underlying distance spaces have different properties — DTW distance is unbounded (sum of per-observation Euclidean distances can exceed sequence length), requiring an asymptotic formula that maps [0, ∞) → (0, 1]. Edit distance is bounded by `max(n, m)`, so linear normalization correctly maps [0, max(n,m)] → [0, 1]. Both formulas are monotonically decreasing with respect to actual distance, producing valid similarity scores in [0, 1]. These normalization formulas were established in #91 and are unchanged by this spec.
+
 ## Module impact
 
 | Module | Changes |
 |--------|---------|
-| `memory-api` | `SimilaritySpec` +2 sealed permits (DtwSpec, EditDistanceSpec). `FeatureField.TimeSeries` +SimilaritySpec field. `FeatureField.DiscreteSequence` +SimilaritySpec field. New factory overloads. `DtwSimilarity` → returns `DtwResult`, gains windowed support. `EditDistanceSimilarity` → returns `EditDistanceResult`, gains weighted substitution, `double[][]` DP table. `CbrSimilarityScorer` → reads spec from temporal fields, passes to algorithms. New records: `AlignmentPair`, `DtwResult`, `EditDistanceResult`. |
+| `memory-api` | `SimilaritySpec` +2 sealed permits (DtwSpec, EditDistanceSpec). `FeatureField.TimeSeries` +SimilaritySpec field. `FeatureField.DiscreteSequence` +SimilaritySpec field. New factory overloads. `DtwSimilarity` → returns `DtwResult`, gains windowed support. `EditDistanceSimilarity` → returns `EditDistanceResult`, gains weighted substitution, always `double[][]` DP table. `CbrSimilarityScorer` → reads spec from temporal fields, passes to algorithms; `categoricalSimilarity()` and `numericSimilarity()` gain reject cases for DtwSpec/EditDistanceSpec. New types: `AlignmentPair`, `DtwResult`, `EditOp`, `EditStep`, `EditDistanceResult`. |
 | `memory-api` tests | DTW: windowed computation, alignment path correctness, window clamping for unequal lengths, edge cases. EditDistance: weighted substitution costs, fractional distances, alignment path correctness. SimilaritySpec: DtwSpec/EditDistanceSpec validation. FeatureField: spec acceptance/rejection on temporal fields. |
 | `memory-testing` | Contract test additions: windowed DTW retrieval, weighted edit distance retrieval, SimilaritySpec on temporal fields affects ranking. |
 
@@ -290,10 +320,10 @@ No changes to: `memory-cbr-inmem`, `memory-qdrant`, `memory-cbr-embedding`, `mem
 ## Out of scope
 
 - **`CbrSimilarityScorer.scoreDetailed()` → `SimilarityBreakdown`** — surfacing per-field breakdowns + alignment paths through the scorer to consumers. Belongs with #84 (ExplanationRenderer SPI).
-- **Approximate DTW (LB_Keogh lower bound + early abandonment)** — scalability optimization for >5000 candidates. Not needed at current scale.
-- **Itakura parallelogram constraint** — alternative to Sakoe-Chiba with different warping shape. Can be added as another DtwSpec variant or a separate spec.
+- **Approximate DTW (LB_Keogh lower bound + early abandonment)** — scalability optimization for >5000 candidates. Not needed at current scale. → #137
+- **Itakura parallelogram constraint** — alternative to Sakoe-Chiba with different warping shape. Can be added as another DtwSpec variant or a separate spec. → #138
 - **Sequence embeddings** — encoding sequences into fixed-length vectors for Qdrant-native search. Future enhancement, ties to ONNX infrastructure (#77).
-- **Insert/delete cost configuration for edit distance** — currently fixed at 1.0. Domain need unclear. Can be added to EditDistanceSpec later.
+- **Insert/delete cost configuration for edit distance** — currently fixed at 1.0. Domain need unclear. Can be added to EditDistanceSpec later. → #139
 
 ## Contract tests
 
