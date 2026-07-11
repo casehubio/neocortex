@@ -177,6 +177,12 @@ reverse(path)
 
 Unlike DTW (where every step aligns two elements), edit distance DELETE and INSERT steps involve only one sequence. The uninvolved index is `-1` — see §1 for full index semantics.
 
+Edge cases:
+- Both empty → empty path, score 1.0 (early return — avoids division by zero in `max(n, m)`)
+- One empty → **non-empty path**, score 0.0. When case is empty, the path consists entirely of DELETE steps (`EditStep(0, -1, DELETE)`, ..., `EditStep(n-1, -1, DELETE)`). When query is empty, the path consists entirely of INSERT steps (`EditStep(-1, 0, INSERT)`, ..., `EditStep(-1, m-1, INSERT)`). The backtracing pseudocode above handles this naturally (the `j == 0` and fallback branches fire exclusively). **This differs from DTW**, where one-empty produces an empty path because DTW alignment is undefined when one sequence has no elements. For edit distance, the transformation is well-defined — every element in the non-empty sequence is inserted or deleted.
+
+The current `EditDistanceSimilarity.compute()` early-returns `0.0` for one-empty cases. With the return type changing to `EditDistanceResult`, this early return is removed — the DP + backtracing produces the correct non-empty path. The both-empty early return is retained.
+
 ### 4. SimilaritySpec — new sealed permits
 
 ```java
