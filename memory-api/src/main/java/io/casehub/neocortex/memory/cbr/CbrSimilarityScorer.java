@@ -164,9 +164,8 @@ public final class CbrSimilarityScorer {
     private static double dtwSimilarity(FeatureField.TimeSeries ts,
                                          Object queryVal, Object caseVal) {
         return DtwSimilarity.compute(
-            (java.util.List<java.util.Map<String, Object>>) queryVal,
-            (java.util.List<java.util.Map<String, Object>>) caseVal, ts);
-    }
+                (java.util.List<java.util.Map<String, Object>>) queryVal,
+                (java.util.List<java.util.Map<String, Object>>) caseVal, ts).score();}
 
     @SuppressWarnings("unchecked")
     private static double editDistanceSimilarity(Object queryVal, Object caseVal) {
