@@ -170,9 +170,8 @@ public final class CbrSimilarityScorer {
     @SuppressWarnings("unchecked")
     private static double editDistanceSimilarity(Object queryVal, Object caseVal) {
         return EditDistanceSimilarity.compute(
-            (java.util.List<String>) queryVal,
-            (java.util.List<String>) caseVal);
-    }
+                (java.util.List<String>) queryVal,
+                (java.util.List<String>) caseVal).score();}
 
     private static FeatureField findField(CbrFeatureSchema schema, String name) {
         for (FeatureField f : schema.fields()) {
