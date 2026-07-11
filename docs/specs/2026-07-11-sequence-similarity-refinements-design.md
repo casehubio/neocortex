@@ -46,7 +46,7 @@ Three new records in `memory-api`:
 public record AlignmentPair(int queryIndex, int caseIndex) {}
 ```
 
-A single step in an alignment path. For DTW, each pair means "query observation i aligned with case observation j." For edit distance, the path encodes match/substitute/insert/delete operations — diagonal steps are matches or substitutions, vertical steps are deletions, horizontal steps are insertions.
+A single step in a DTW alignment path. Each pair means "query observation i aligned with case observation j." In DTW, every step aligns two elements — there are no gaps.
 
 ```java
 public record DtwResult(double score, List<AlignmentPair> alignment) {}
@@ -62,7 +62,13 @@ The operation type for each step in an edit distance alignment. The algorithm kn
 public record EditStep(int queryIndex, int caseIndex, EditOp operation) {}
 ```
 
-A single step in an edit distance alignment path, with its operation explicitly tagged.
+A single step in an edit distance alignment path, with its operation explicitly tagged. Index semantics vary by operation:
+
+- **MATCH / SUBSTITUTE**: `queryIndex` and `caseIndex` identify the aligned elements — `query[queryIndex]` corresponds to `case[caseIndex]`.
+- **DELETE**: `queryIndex` identifies the deleted query element (`query[queryIndex]`). `caseIndex` is `-1` — no case element is involved in a deletion.
+- **INSERT**: `caseIndex` identifies the inserted case element (`case[caseIndex]`). `queryIndex` is `-1` — no query element is involved in an insertion.
+
+The `-1` sentinel follows Java convention (`String.indexOf()`, `Collections.binarySearch()`). Consumers use the `EditOp` discriminator to determine which indices are meaningful.
 
 ```java
 public record EditDistanceResult(double score, List<EditStep> alignment) {}
@@ -150,13 +156,26 @@ The substitution similarities map uses the same mirror semantics as `Categorical
 
 **Alignment path extraction:**
 
-Same backtracing approach as DTW, but each step is tagged with its `EditOp` during backtracing:
-- Diagonal step where `query[i] == case[j]` → `EditOp.MATCH`
-- Diagonal step where `query[i] != case[j]` → `EditOp.SUBSTITUTE`
-- Vertical step (i decreases, j stays) → `EditOp.DELETE`
-- Horizontal step (j decreases, i stays) → `EditOp.INSERT`
+Backtrace from `(n, m)` to `(0, 0)`, tagging each step with its `EditOp`:
 
-The operation is encoded in each `EditStep` at construction time — consumers do not need to re-derive it from step directions.
+```
+path = []
+i = n, j = m
+while i > 0 or j > 0:
+    if i > 0 and j > 0 and diagonal is best predecessor:
+        op = query[i-1] == case[j-1] ? MATCH : SUBSTITUTE
+        path.add(EditStep(i-1, j-1, op))
+        i--, j--
+    else if i > 0 and up is best (or j == 0):
+        path.add(EditStep(i-1, -1, DELETE))
+        i--
+    else:
+        path.add(EditStep(-1, j-1, INSERT))
+        j--
+reverse(path)
+```
+
+Unlike DTW (where every step aligns two elements), edit distance DELETE and INSERT steps involve only one sequence. The uninvolved index is `-1` — see §1 for full index semantics.
 
 ### 4. SimilaritySpec — new sealed permits
 
@@ -188,7 +207,7 @@ public sealed interface SimilaritySpec permits
 
 **Extensibility rationale:** `DtwSpec(null)` (no window) and `EditDistanceSpec(Map.of())` (no custom costs) produce the same behavior as having no spec at all today. The distinction is intentional: these specs are extension points. `DtwSpec` will gain additional fields — step pattern constraints (#138 Itakura parallelogram), distance functions, normalization modes. `EditDistanceSpec` will gain insert/delete cost configuration (#139). A `DtwSpec(null)` is "DTW with all defaults, explicitly configured" — semantically distinct from "no spec" because it declares the intent to use DTW-specific configuration, even when all parameters are currently at their defaults.
 
-`EditDistanceSpec.mirrorAndValidate()` reuses the same validation pattern as `CategoricalTable.mirrorAndValidate()` — extract the shared logic into a `private static` method on `SimilaritySpec` (e.g., `validateAndMirrorSimilarityMap`) that both records call from their compact constructors. The validation rules are identical: scores in [0,1], self-pairs ignored, asymmetric entries mirrored, conflicting scores rejected.
+`EditDistanceSpec.mirrorAndValidate()` reuses the same validation pattern as `CategoricalTable.mirrorAndValidate()` — extract the shared logic into a `private static` method on `SimilaritySpec` (e.g., `validateAndMirrorSimilarityMap`) that both records call from their compact constructors. The validation rules are identical: scores must be finite and in [0,1] (reject `NaN` and `Infinity`), self-pairs ignored, asymmetric entries mirrored, conflicting scores rejected. The score check uses `Double.isNaN(score) || score < 0.0 || score > 1.0` — the explicit NaN check is required because `NaN < 0.0` and `NaN > 1.0` both evaluate to `false` in IEEE 754. This also fixes a pre-existing bug in `CategoricalTable.mirrorAndValidate()` where NaN scores passed validation silently.
 
 ### 5. FeatureField — temporal fields gain SimilaritySpec
 
@@ -365,6 +384,8 @@ Unit tests in `memory-api`:
 - `alignmentPath_identicalSequences_allDiagonal`
 - `alignmentPath_insertionAndDeletion`
 - `alignmentPath_substitution`
+- `weightedSubstitution_changesAlignmentPath`
+- `alignmentPath_deleteAtStart_queryIndexValid_caseIndexMinusOne`
 
 **SimilaritySpecTest additions:**
 - `dtwSpec_nullWindowSize_accepted`
@@ -373,5 +394,6 @@ Unit tests in `memory-api`:
 - `dtwSpec_negativeWindowSize_rejected`
 - `editDistanceSpec_emptyMap_accepted`
 - `editDistanceSpec_mirrorValidation`
+- `editDistanceSpec_nanScore_rejected`
 - `editDistanceSpec_outOfRangeScore_rejected`
 - `editDistanceSpec_conflictingScores_rejected`
