@@ -98,7 +98,7 @@ public final class CbrSimilarityScorer {
             case FeatureField.NestedObject no -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.ObjectList ol -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.TimeSeries ts -> dtwSimilarity(ts, queryVal, caseVal);
-            case FeatureField.DiscreteSequence ds -> editDistanceSimilarity(queryVal, caseVal);
+            case FeatureField.DiscreteSequence ds -> editDistanceSimilarity(ds, queryVal, caseVal);
         };}
 
     private static double categoricalSimilarity(FeatureField.Categorical field,
@@ -162,16 +162,24 @@ public final class CbrSimilarityScorer {
 
     @SuppressWarnings("unchecked")
     private static double dtwSimilarity(FeatureField.TimeSeries ts,
-                                         Object queryVal, Object caseVal) {
+                                        Object queryVal, Object caseVal) {
+        Integer windowSize = ts.similaritySpec() instanceof SimilaritySpec.DtwSpec ds
+                             ? ds.windowSize() : null;
         return DtwSimilarity.compute(
                 (java.util.List<java.util.Map<String, Object>>) queryVal,
-                (java.util.List<java.util.Map<String, Object>>) caseVal, ts).score();}
+                (java.util.List<java.util.Map<String, Object>>) caseVal, ts, windowSize).score();
+    }
 
     @SuppressWarnings("unchecked")
-    private static double editDistanceSimilarity(Object queryVal, Object caseVal) {
+    private static double editDistanceSimilarity(FeatureField.DiscreteSequence ds,
+                                                 Object queryVal, Object caseVal) {
+        java.util.Map<String, java.util.Map<String, Double>> subSim =
+                ds.similaritySpec() instanceof SimilaritySpec.EditDistanceSpec es
+                ? es.substitutionSimilarities() : null;
         return EditDistanceSimilarity.compute(
                 (java.util.List<String>) queryVal,
-                (java.util.List<String>) caseVal).score();}
+                (java.util.List<String>) caseVal, subSim).score();
+    }
 
     private static FeatureField findField(CbrFeatureSchema schema, String name) {
         for (FeatureField f : schema.fields()) {
