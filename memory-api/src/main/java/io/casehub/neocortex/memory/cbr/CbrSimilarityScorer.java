@@ -103,27 +103,30 @@ public final class CbrSimilarityScorer {
 
     private static double categoricalSimilarity(FeatureField.Categorical field,
                                                  Object queryVal, Object caseVal) {
-        if (field.similaritySpec() == null) return queryVal.equals(caseVal) ? 1.0 : 0.0;
+        if (field.similaritySpec() == null) {return queryVal.equals(caseVal) ? 1.0 : 0.0;}
         return switch (field.similaritySpec()) {
             case SimilaritySpec.CategoricalTable ct -> {
                 String q = (String) queryVal;
                 String c = (String) caseVal;
-                if (q.equals(c)) yield 1.0;
+                if (q.equals(c)) {yield 1.0;}
                 yield ct.similarities().getOrDefault(q, Map.of()).getOrDefault(c, 0.0);
             }
             case SimilaritySpec.GaussianDecay gd -> throw new IllegalStateException(
-                "Unexpected spec on Categorical: " + field.similaritySpec());
+                    "Unexpected spec on Categorical: " + field.similaritySpec());
             case SimilaritySpec.StepDecay sd -> throw new IllegalStateException(
-                "Unexpected spec on Categorical: " + field.similaritySpec());
+                    "Unexpected spec on Categorical: " + field.similaritySpec());
             case SimilaritySpec.ExponentialDecay ed -> throw new IllegalStateException(
-                "Unexpected spec on Categorical: " + field.similaritySpec());
-        };
-    }
+                    "Unexpected spec on Categorical: " + field.similaritySpec());
+            case SimilaritySpec.DtwSpec ds -> throw new IllegalStateException(
+                    "Unexpected spec on Categorical: " + field.similaritySpec());
+            case SimilaritySpec.EditDistanceSpec es -> throw new IllegalStateException(
+                    "Unexpected spec on Categorical: " + field.similaritySpec());
+        };}
 
     private static double numericSimilarity(FeatureField.Numeric field,
                                              Object queryVal, Object caseVal) {
         double range = field.max() - field.min();
-        if (range <= 0) return queryVal.equals(caseVal) ? 1.0 : 0.0;
+        if (range <= 0) {return queryVal.equals(caseVal) ? 1.0 : 0.0;}
 
         double normalizedDistance = computeNormalizedDistance(field, queryVal, caseVal);
 
@@ -131,16 +134,16 @@ public final class CbrSimilarityScorer {
             return Math.max(0.0, 1.0 - normalizedDistance);
         }
         return switch (field.similaritySpec()) {
-            case SimilaritySpec.GaussianDecay gd ->
-                Math.exp(-normalizedDistance * normalizedDistance / (2 * gd.sigma() * gd.sigma()));
-            case SimilaritySpec.StepDecay sd ->
-                normalizedDistance <= sd.tolerance() ? 1.0 : 0.0;
-            case SimilaritySpec.ExponentialDecay ed ->
-                Math.exp(-ed.decayRate() * normalizedDistance);
+            case SimilaritySpec.GaussianDecay gd -> Math.exp(-normalizedDistance * normalizedDistance / (2 * gd.sigma() * gd.sigma()));
+            case SimilaritySpec.StepDecay sd -> normalizedDistance <= sd.tolerance() ? 1.0 : 0.0;
+            case SimilaritySpec.ExponentialDecay ed -> Math.exp(-ed.decayRate() * normalizedDistance);
             case SimilaritySpec.CategoricalTable ct -> throw new IllegalStateException(
-                "Unexpected spec on Numeric: " + field.similaritySpec());
-        };
-    }
+                    "Unexpected spec on Numeric: " + field.similaritySpec());
+            case SimilaritySpec.DtwSpec ds -> throw new IllegalStateException(
+                    "Unexpected spec on Numeric: " + field.similaritySpec());
+            case SimilaritySpec.EditDistanceSpec es -> throw new IllegalStateException(
+                    "Unexpected spec on Numeric: " + field.similaritySpec());
+        };}
 
     private static double computeNormalizedDistance(FeatureField.Numeric field,
                                                     Object queryVal, Object caseVal) {

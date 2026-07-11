@@ -24,6 +24,10 @@ public sealed interface FeatureField permits FeatureField.Categorical, FeatureFi
                             "Categorical fields only support CategoricalTable specs");
                     case SimilaritySpec.ExponentialDecay ed -> throw new IllegalArgumentException(
                             "Categorical fields only support CategoricalTable specs");
+                    case SimilaritySpec.DtwSpec ds -> throw new IllegalArgumentException(
+                            "Categorical fields only support CategoricalTable specs");
+                    case SimilaritySpec.EditDistanceSpec es -> throw new IllegalArgumentException(
+                            "Categorical fields only support CategoricalTable specs");
                 }
             }
         }
@@ -45,6 +49,10 @@ public sealed interface FeatureField permits FeatureField.Categorical, FeatureFi
                     case SimilaritySpec.ExponentialDecay ed -> {}
                     case SimilaritySpec.CategoricalTable ct -> throw new IllegalArgumentException(
                             "Numeric fields do not support CategoricalTable specs");
+                    case SimilaritySpec.DtwSpec ds -> throw new IllegalArgumentException(
+                            "Numeric fields do not support DtwSpec specs");
+                    case SimilaritySpec.EditDistanceSpec es -> throw new IllegalArgumentException(
+                            "Numeric fields do not support EditDistanceSpec specs");
                 }
             }
         }
