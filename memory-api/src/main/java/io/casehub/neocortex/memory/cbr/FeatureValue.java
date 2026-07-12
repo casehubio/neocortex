@@ -58,4 +58,28 @@ public sealed interface FeatureValue {
     static StructListVal structList(List<Map<String, FeatureValue>> items) { return new StructListVal(items); }
     @SafeVarargs
     static StructListVal structList(Map<String, FeatureValue>... items) { return new StructListVal(List.of(items)); }
+
+    @SuppressWarnings("unchecked")
+    static FeatureValue of(Object value) {
+        if (value instanceof FeatureValue fv) {return fv;}
+        if (value instanceof String s) {return string(s);}
+        if (value instanceof Number n) {return number(n.doubleValue());}
+        if (value instanceof List<?> list) {
+            if (list.isEmpty()) {return stringList(List.of());}
+            Object first = list.getFirst();
+            if (first instanceof String) {return stringList((List<String>) list);}
+            if (first instanceof Number) {
+                return numberList(list.stream().map(e -> ((Number) e).doubleValue()).toList());
+            }
+            throw new IllegalArgumentException("unsupported list element type: " + first.getClass().getName());
+        }
+        throw new IllegalArgumentException("unsupported feature value type: " + value.getClass().getName());
+    }
+
+    static Map<String, FeatureValue> toFeatureMap(Map<String, Object> raw) {
+        var result = new java.util.LinkedHashMap<String, FeatureValue>(raw.size());
+        raw.forEach((k, v) -> {if (v != null) {result.put(k, of(v));}});
+        return result;
+    }
+
 }
