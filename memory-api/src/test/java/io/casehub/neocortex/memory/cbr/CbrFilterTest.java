@@ -24,8 +24,8 @@ class CbrFilterTest {
 
     @Test
     void containsAll_validValues() {
-        var f = CbrFilter.containsAll(List.of("A", string("B")));
-        assertThat(f.values()).containsExactly("A", string("B"));
+        var f = CbrFilter.containsAll(List.of("A", "B"));
+        assertThat(f.values()).containsExactly("A", "B");
     }
 
     @Test
@@ -45,8 +45,8 @@ class CbrFilterTest {
 
     @Test
     void containsAny_validValues() {
-        var f = CbrFilter.containsAny(List.of("X", string("Y")));
-        assertThat(f.values()).containsExactly("X", string("Y"));
+        var f = CbrFilter.containsAny(List.of("X", "Y"));
+        assertThat(f.values()).containsExactly("X", "Y");
     }
 
     @Test
@@ -77,7 +77,7 @@ class CbrFilterTest {
 
     @Test
     void hasMatch_acceptsNumericRange() {
-        var f = CbrFilter.hasMatch(Map.of("score", NumericRange.of(80, 90)));
+        var f = CbrFilter.hasMatch(Map.of("score", FeatureValue.range(80, 90)));
         assertThat(f.subFields().get("score")).isInstanceOf(NumericRange.class);
     }
 

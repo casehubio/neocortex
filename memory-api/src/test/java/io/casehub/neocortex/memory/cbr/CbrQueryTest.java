@@ -115,15 +115,15 @@ class CbrQueryTest {
     @Test
     void withWeights_setsWeights() {
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5)
-            .withWeights(Map.of("a", 2.0, "b", number(1.0)));
-        assertThat(q.weights()).containsEntry("a", number(2.0)).containsEntry("b", number(1.0));
+            .withWeights(Map.of("a", 2.0, "b", 1.0));
+        assertThat(q.weights()).containsEntry("a", 2.0).containsEntry("b", 1.0);
     }
 
     @Test
     void withWeight_addsSingleWeight() {
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5)
-            .withWeight("a", number(2.0)).withWeight("b", number(1.0));
-        assertThat(q.weights()).containsEntry("a", number(2.0)).containsEntry("b", number(1.0));
+            .withWeight("a", 2.0).withWeight("b", 1.0);
+        assertThat(q.weights()).containsEntry("a", 2.0).containsEntry("b", 1.0);
     }
 
     @Test
@@ -135,9 +135,9 @@ class CbrQueryTest {
     @Test
     void weightsDefensivelyCopied() {
         var weights = new java.util.HashMap<String, Double>();
-        weights.put("a", number(1.0));
+        weights.put("a", 1.0);
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5).withWeights(weights);
-        weights.put("b", number(2.0));
+        weights.put("b", 2.0);
         assertThat(q.weights()).doesNotContainKey("b");
     }
 
@@ -146,7 +146,7 @@ class CbrQueryTest {
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5)
             .withWeights(Map.of("a", 2.0)).withVectorWeight(0.3)
             .withProblem("test");
-        assertThat(q.weights()).containsEntry("a", number(2.0));
+        assertThat(q.weights()).containsEntry("a", 2.0);
         assertThat(q.vectorWeight()).isEqualTo(0.3);
     }
 
@@ -155,7 +155,7 @@ class CbrQueryTest {
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5)
             .withWeights(Map.of("a", 2.0)).withVectorWeight(0.3)
             .withMinSimilarity(0.5);
-        assertThat(q.weights()).containsEntry("a", number(2.0));
+        assertThat(q.weights()).containsEntry("a", 2.0);
         assertThat(q.vectorWeight()).isEqualTo(0.3);
     }
 
@@ -164,7 +164,7 @@ class CbrQueryTest {
         var q = CbrQuery.of("t", CBR, "type", Map.of(), 5)
             .withWeights(Map.of("a", 2.0)).withVectorWeight(0.3)
             .withNotBefore(java.time.Instant.now());
-        assertThat(q.weights()).containsEntry("a", number(2.0));
+        assertThat(q.weights()).containsEntry("a", 2.0);
         assertThat(q.vectorWeight()).isEqualTo(0.3);
     }
 
@@ -200,7 +200,7 @@ class CbrQueryTest {
             .withWeights(Map.of("a", 2.0)).withVectorWeight(0.3)
             .withProblem("test").withFusionStrategy(FusionStrategy.CC)
             .withRetrievalMode(RetrievalMode.SEMANTIC_ONLY);
-        assertThat(q.weights()).containsEntry("a", number(2.0));
+        assertThat(q.weights()).containsEntry("a", 2.0);
         assertThat(q.vectorWeight()).isEqualTo(0.3);
         assertThat(q.problem()).isEqualTo("test");
         assertThat(q.fusionStrategy()).isEqualTo(FusionStrategy.CC);
@@ -254,7 +254,7 @@ class CbrQueryTest {
                         .withWeights(Map.of("race", 2.0)).withProblem("test")
                         .withFilter("phases", CbrFilter.contains("A"));
         assertThat(q.features()).containsEntry("race", string("Zerg"));
-        assertThat(q.weights()).containsEntry("race", number(2.0));
+        assertThat(q.weights()).containsEntry("race", 2.0);
         assertThat(q.problem()).isEqualTo("test");
     }
 }

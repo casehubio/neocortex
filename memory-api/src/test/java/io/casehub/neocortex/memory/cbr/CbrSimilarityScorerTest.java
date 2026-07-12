@@ -52,7 +52,7 @@ class CbrSimilarityScorerTest {
     @Test
     void numericRangeInsideScoresOne() {
         double sim = CbrSimilarityScorer.score(
-            Map.of("score", NumericRange.of(40.0, 60.0)),
+            Map.of("score", FeatureValue.range(40.0, 60.0)),
             Map.of("score", number(50.0)), Map.of(), SCHEMA);
         assertThat(sim).isEqualTo(1.0);
     }
@@ -63,7 +63,7 @@ class CbrSimilarityScorerTest {
         // distance to nearest bound = 80-60 = 20, decay = 20/100 = 0.2
         // sim = 1.0 - 0.2 = 0.8
         double sim = CbrSimilarityScorer.score(
-            Map.of("score", NumericRange.of(40.0, 60.0)),
+            Map.of("score", FeatureValue.range(40.0, 60.0)),
             Map.of("score", number(80.0)), Map.of(), SCHEMA);
         assertThat(sim).isCloseTo(0.8, org.assertj.core.data.Offset.offset(1e-9));
     }
@@ -73,7 +73,7 @@ class CbrSimilarityScorerTest {
         // case value 0, range [90,100], field range [0,100]
         // distance = 90, decay = 90/100 = 0.9, sim = 0.1
         double sim = CbrSimilarityScorer.score(
-            Map.of("score", NumericRange.of(90.0, 100.0)),
+            Map.of("score", FeatureValue.range(90.0, 100.0)),
             Map.of("score", number(0.0)), Map.of(), SCHEMA);
         assertThat(sim).isCloseTo(0.1, org.assertj.core.data.Offset.offset(1e-9));
     }
@@ -100,7 +100,7 @@ class CbrSimilarityScorerTest {
         double sim = CbrSimilarityScorer.score(
             Map.of("color", string("red"), "score", number(80.0)),
             Map.of("color", string("red"), "score", number(60.0)),
-            Map.of("color", number(2.0), "score", number(1.0)),
+            Map.of("color", 2.0, "score", 1.0),
             SCHEMA);
         assertThat(sim).isCloseTo(2.8 / 3.0, org.assertj.core.data.Offset.offset(1e-9));
     }
@@ -173,7 +173,7 @@ class CbrSimilarityScorerTest {
         double sim = CbrSimilarityScorer.score(
             Map.of("color", string("red"), "score", number(50.0), "label", string("a")),
             Map.of("color", string("red"), "score", number(0.0), "label", string("b")),
-            Map.of("color", number(3.0), "score", number(1.0), "label", number(1.0)),
+            Map.of("color", 3.0, "score", 1.0, "label", 1.0),
             SCHEMA);
         assertThat(sim).isCloseTo(0.7, org.assertj.core.data.Offset.offset(1e-9));
     }
@@ -181,11 +181,11 @@ class CbrSimilarityScorerTest {
     @Test
     void overrideReplacesDefaultTextBehavior() {
         LocalSimilarityFunction prefixMatch = (q, c) ->
-            ((String) c).startsWith((String) q) ? 1.0 : 0.0;
+            ((FeatureValue.StringVal) c).value().startsWith(((FeatureValue.StringVal) q).value()) ? 1.0 : 0.0;
 
         double sim = CbrSimilarityScorer.score(
             Map.of("label", string("hel")),
-            Map.of("label", "hello world"),
+            Map.of("label", string("hello world")),
             Map.of(),
             SCHEMA,
             Map.of("label", prefixMatch));
@@ -336,7 +336,7 @@ class CbrSimilarityScorerTest {
         var schema = CbrFeatureSchema.of("test",
             FeatureField.numeric("s", 0, 100, new SimilaritySpec.GaussianDecay(0.5)));
         double sim = CbrSimilarityScorer.score(
-            Map.of("s", NumericRange.of(40, 60)), Map.of("s", number(50.0)), Map.of(), schema);
+            Map.of("s", FeatureValue.range(40, 60)), Map.of("s", number(50.0)), Map.of(), schema);
         assertThat(sim).isEqualTo(1.0);
     }
 
@@ -345,7 +345,7 @@ class CbrSimilarityScorerTest {
         var schema = CbrFeatureSchema.of("test",
             FeatureField.numeric("s", 0, 100, new SimilaritySpec.GaussianDecay(0.5)));
         double sim = CbrSimilarityScorer.score(
-            Map.of("s", NumericRange.of(40, 60)), Map.of("s", number(80.0)), Map.of(), schema);
+            Map.of("s", FeatureValue.range(40, 60)), Map.of("s", number(80.0)), Map.of(), schema);
         // distance from nearest bound (60) = 20, normalized = 0.2
         assertThat(sim).isCloseTo(Math.exp(-0.04 / (2 * 0.25)),
             org.assertj.core.data.Offset.offset(1e-6));
@@ -403,16 +403,16 @@ class CbrSimilarityScorerTest {
     @Test
     void dtwSpec_windowedDtw_affectsScore() {
         var schema = CbrFeatureSchema.of("ts-test",
-                                         FeatureField.timeSeries("curve", string("t"),
+                                         FeatureField.timeSeries("curve", "t",
                                                                  new SimilaritySpec.DtwSpec(new WarpingConstraint.SakoeChibaBand(1)),
                                                                  FeatureField.numeric("t", 0, 10),
                                                                  FeatureField.numeric("val", 0, 100)));
-        var q = java.util.Map.<String, FeatureValue>of("curve", java.util.List.of(
-                java.util.Map.of("t", number(1), "val", number(10)),
-                java.util.Map.of("t", number(2), "val", number(90))));
-        var c = java.util.Map.<String, FeatureValue>of("curve", java.util.List.of(
-                java.util.Map.of("t", number(1), "val", number(90)),
-                java.util.Map.of("t", number(2), "val", number(10))));
+        var q = java.util.Map.<String, FeatureValue>of("curve", structList(java.util.List.of(
+                java.util.Map.<String, FeatureValue>of("t", number(1), "val", number(10)),
+                java.util.Map.<String, FeatureValue>of("t", number(2), "val", number(90)))));
+        var c = java.util.Map.<String, FeatureValue>of("curve", structList(java.util.List.of(
+                java.util.Map.<String, FeatureValue>of("t", number(1), "val", number(90)),
+                java.util.Map.<String, FeatureValue>of("t", number(2), "val", number(10)))));
         double score = CbrSimilarityScorer.score(q, c, java.util.Map.of(), schema);
         assertThat(score).isGreaterThan(0.0).isLessThan(1.0);
     }
@@ -420,11 +420,11 @@ class CbrSimilarityScorerTest {
     @Test
     void editDistanceSpec_weightedSubstitution_affectsScore() {
         var spec = new SimilaritySpec.EditDistanceSpec(java.util.Map.of(
-                "MACRO", java.util.Map.of("DEFENSIVE", number(0.8))));
+                "MACRO", java.util.Map.of("DEFENSIVE", 0.8)));
         var schema = CbrFeatureSchema.of("seq-test",
                                          FeatureField.discreteSequence("phases", spec));
-        var    q        = java.util.Map.<String, FeatureValue>of("phases", java.util.List.of("MACRO"));
-        var    c        = java.util.Map.<String, FeatureValue>of("phases", java.util.List.of("DEFENSIVE"));
+        var    q        = java.util.Map.<String, FeatureValue>of("phases", stringList("MACRO"));
+        var    c        = java.util.Map.<String, FeatureValue>of("phases", stringList("DEFENSIVE"));
         double withSpec = CbrSimilarityScorer.score(q, c, Map.of(), schema);
 
         var schemaNoSpec = CbrFeatureSchema.of("seq-test2",
@@ -442,7 +442,7 @@ class CbrSimilarityScorerTest {
 
         Map<String, FeatureValue> query = Map.of("temperature", number(50.0), "severity", string("high"));
         Map<String, FeatureValue> stored = Map.of("temperature", number(60.0), "severity", string("high"));
-        Map<String, Double> weights = Map.of("temperature", number(2.0), "severity", number(1.0));
+        Map<String, Double> weights = Map.of("temperature", 2.0, "severity", 1.0);
 
         CbrSimilarityScorer.SimilarityBreakdown breakdown =
             CbrSimilarityScorer.scoreDetailed(query, stored, weights, schema, Map.of());
