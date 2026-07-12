@@ -48,7 +48,7 @@ public sealed interface WarpingConstraint {
 
 The parallelogram constrains path slope rather than absolute deviation — narrows at corners, widens in the middle (opposite of Sakoe-Chiba).
 
-**Itakura infeasibility:** Before the DP loop, check `max(n, m) / (double) min(n, m) > maxSlope`. When true, no monotonic path from (1,1) to (n,m) can satisfy the slope constraint — return `DtwResult(0.0, List.of())`. This distinguishes infeasible constraints (empty alignment) from very dissimilar sequences (non-empty alignment, low score). Unlike Sakoe-Chiba — which guarantees endpoint reachability via `w = max(windowSize, |n-m|)` — the Itakura parallelogram has no such self-correction; infeasibility is an inherent property of slope-bounded warping on length-mismatched sequences.
+**Itakura infeasibility:** Inside the DP loop, after computing `jStart` and `jEnd` for each row, check `if (jStart > jEnd) return new DtwResult(0.0, List.of())`. This catches all infeasibility cases — including discrete ceil/floor rounding edge cases where the continuous-domain length ratio passes but individual rows become empty (e.g., n=4, m=3, maxSlope=1.5: ratio 1.33 ≤ 1.5 but row 2 has jStart=2 > jEnd=1). Short-circuits at the first empty row. Unlike Sakoe-Chiba — which guarantees endpoint reachability via `w = max(windowSize, |n-m|)` — the Itakura parallelogram has no such self-correction; infeasibility is an inherent property of slope-bounded warping on length-mismatched sequences.
 
 ### Files Changed
 
@@ -244,7 +244,7 @@ All inner filters must match — loop and short-circuit on first failure.
 
 ### Qdrant Mapping
 
-Translate each inner filter and add all conditions to `must`. For `HasMatch` inside `AllOf` on an ObjectList, each generates its own `nested()` condition.
+Each inner filter is dispatched through the standard per-filter-type translation, preserving polarity — positive filters (Contains, ContainsAll, ContainsAny, ContainsRange, HasMatch) route to `must`, negation filters (NotContains, NotContainsAny) route to `must_not`. AllOf is a conjunction wrapper, not a polarity override. Requires extracting the per-filter dispatch in `applyStructuralFilters()` into a helper method so AllOf can delegate recursively (depth exactly 1 since nested AllOf is rejected at construction).
 
 ### Files Changed
 
