@@ -1,5 +1,7 @@
 package io.casehub.neocortex.memory.cbr;
 
+import static io.casehub.neocortex.memory.cbr.FeatureValue.*;
+
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
@@ -22,8 +24,8 @@ class CbrFilterTest {
 
     @Test
     void containsAll_validValues() {
-        var f = CbrFilter.containsAll(List.of("A", "B"));
-        assertThat(f.values()).containsExactly("A", "B");
+        var f = CbrFilter.containsAll(List.of("A", string("B")));
+        assertThat(f.values()).containsExactly("A", string("B"));
     }
 
     @Test
@@ -43,8 +45,8 @@ class CbrFilterTest {
 
     @Test
     void containsAny_validValues() {
-        var f = CbrFilter.containsAny(List.of("X", "Y"));
-        assertThat(f.values()).containsExactly("X", "Y");
+        var f = CbrFilter.containsAny(List.of("X", string("Y")));
+        assertThat(f.values()).containsExactly("X", string("Y"));
     }
 
     @Test
@@ -55,7 +57,7 @@ class CbrFilterTest {
 
     @Test
     void hasMatch_validSubFields() {
-        var f = CbrFilter.hasMatch(Map.of("type", "FIRST_CONTACT", "minute", 3.2));
+        var f = CbrFilter.hasMatch(Map.of("type", string("FIRST_CONTACT"), "minute", number(3.2)));
         assertThat(f.subFields()).hasSize(2);
     }
 
@@ -68,7 +70,7 @@ class CbrFilterTest {
 
     @Test
     void hasMatch_invalidSubFieldValueTypeRejected() {
-        assertThatThrownBy(() -> CbrFilter.hasMatch(Map.of("bad", List.of("x"))))
+        assertThatThrownBy(() -> CbrFilter.hasMatch(Map.of("bad", stringList("x"))))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("must be String, Number, or NumericRange");
     }
@@ -81,10 +83,10 @@ class CbrFilterTest {
 
     @Test
     void hasMatch_defensivelyCopied() {
-        var map = new java.util.HashMap<String, Object>();
-        map.put("type", "X");
+        var map = new java.util.HashMap<String, FeatureValue>();
+        map.put("type", string("X"));
         var f = CbrFilter.hasMatch(map);
-        map.put("extra", "Y");
+        map.put("extra", string("Y"));
         assertThat(f.subFields()).hasSize(1);
     }
 }

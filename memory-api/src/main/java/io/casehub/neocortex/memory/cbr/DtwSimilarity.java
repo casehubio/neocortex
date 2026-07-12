@@ -8,14 +8,14 @@ public final class DtwSimilarity {
 
     private DtwSimilarity() {}
 
-    public static DtwResult compute(List<Map<String, Object>> query,
-                                    List<Map<String, Object>> caseSeq,
+    public static DtwResult compute(List<Map<String, FeatureValue>> query,
+                                    List<Map<String, FeatureValue>> caseSeq,
                                     FeatureField.TimeSeries schema) {
         return compute(query, caseSeq, schema, new WarpingConstraint.Unconstrained());
     }
 
-    public static DtwResult compute(List<Map<String, Object>> query,
-                                    List<Map<String, Object>> caseSeq,
+    public static DtwResult compute(List<Map<String, FeatureValue>> query,
+                                    List<Map<String, FeatureValue>> caseSeq,
                                     FeatureField.TimeSeries schema,
                                     WarpingConstraint constraint) {
         int n = query.size();
@@ -122,17 +122,18 @@ public final class DtwSimilarity {
         return result;
     }
 
-    private static double observationDistance(Map<String, Object> a, Map<String, Object> b,
+    private static double observationDistance(Map<String, FeatureValue> a, Map<String, FeatureValue> b,
                                               List<FeatureField.Numeric> fields) {
         double sumSq = 0.0;
         for (FeatureField.Numeric f : fields) {
             double range = f.max() - f.min();
             if (range <= 0) {continue;}
-            Number aVal = (Number) a.get(f.name());
-            Number bVal = (Number) b.get(f.name());
-            if (aVal == null || bVal == null) {continue;}
-            double diff = (aVal.doubleValue() - bVal.doubleValue()) / range;
-            sumSq += diff * diff;
+            FeatureValue aVal = a.get(f.name());
+            FeatureValue bVal = b.get(f.name());
+            if (aVal instanceof FeatureValue.NumberVal aN && bVal instanceof FeatureValue.NumberVal bN) {
+                double diff = (aN.value() - bN.value()) / range;
+                sumSq += diff * diff;
+            }
         }
         return Math.sqrt(sumSq);
     }

@@ -1,5 +1,7 @@
 package io.casehub.neocortex.memory.cbr;
 
+import static io.casehub.neocortex.memory.cbr.FeatureValue.*;
+
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
@@ -24,19 +26,19 @@ class CbrFeatureValidatorTest {
     @Test
     void validateStoreFeatures_validFlatFeatures() {
         CbrFeatureValidator.validateStoreFeatures(
-            Map.of("posture", "AGGRESSIVE", "score", 85), SCHEMA);
+            Map.of("posture", string("AGGRESSIVE"), "score", number(85)), SCHEMA);
     }
 
     @Test
     void validateStoreFeatures_validCategoricalList() {
         CbrFeatureValidator.validateStoreFeatures(
-            Map.of("phases", List.of("EARLY", "MID")), SCHEMA);
+            Map.of("phases", List.of("EARLY", string("MID"))), SCHEMA);
     }
 
     @Test
     void validateStoreFeatures_categoricalListRequiresList() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateStoreFeatures(
-            Map.of("phases", "not_a_list"), SCHEMA))
+            Map.of("phases", string("not_a_list")), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -50,13 +52,13 @@ class CbrFeatureValidatorTest {
     @Test
     void validateStoreFeatures_validNestedObject() {
         CbrFeatureValidator.validateStoreFeatures(
-            Map.of("economy", Map.of("minute_3", 45, "tier", "gold")), SCHEMA);
+            Map.of("economy", Map.of("minute_3", number(45), "tier", string("gold"))), SCHEMA);
     }
 
     @Test
     void validateStoreFeatures_nestedObjectRequiresMap() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateStoreFeatures(
-            Map.of("economy", "not_a_map"), SCHEMA))
+            Map.of("economy", string("not_a_map")), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -64,21 +66,21 @@ class CbrFeatureValidatorTest {
     void validateStoreFeatures_validObjectList() {
         CbrFeatureValidator.validateStoreFeatures(
             Map.of("moments", List.of(
-                Map.of("type", "FIRST_CONTACT", "minute", 3.2),
-                Map.of("type", "BATTLE_WON", "minute", 5.1))), SCHEMA);
+                Map.of("type", string("FIRST_CONTACT"), "minute", number(3.2)),
+                Map.of("type", string("BATTLE_WON"), "minute", number(5.1)))), SCHEMA);
     }
 
     @Test
     void validateStoreFeatures_objectListRequiresListOfMaps() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateStoreFeatures(
-            Map.of("moments", List.of("not", "maps")), SCHEMA))
+            Map.of("moments", List.of("not", string("maps"))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void validateStoreFeatures_unknownFieldsIgnored() {
         CbrFeatureValidator.validateStoreFeatures(
-            Map.of("unknown_field", "any_value"), SCHEMA);
+            Map.of("unknown_field", string("any_value")), SCHEMA);
     }
 
     // --- validateQueryFeatures ---
@@ -86,7 +88,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateQueryFeatures_rejectsStructuredFieldInFeatures() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateQueryFeatures(
-            Map.of("phases", List.of("A")), SCHEMA))
+            Map.of("phases", stringList("A")), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("must be queried via filters");
     }
@@ -94,7 +96,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateQueryFeatures_rejectsNestedObjectInFeatures() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateQueryFeatures(
-            Map.of("economy", Map.of("x", 1)), SCHEMA))
+            Map.of("economy", Map.of("x", number(1))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("must be queried via filters");
     }
@@ -102,7 +104,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateQueryFeatures_rejectsObjectListInFeatures() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateQueryFeatures(
-            Map.of("moments", List.of(Map.of("x", "y"))), SCHEMA))
+            Map.of("moments", List.of(Map.of("x", string("y")))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("must be queried via filters");
     }
@@ -110,7 +112,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateQueryFeatures_acceptsFlatFeatures() {
         CbrFeatureValidator.validateQueryFeatures(
-            Map.of("posture", "AGGRESSIVE"), SCHEMA);
+            Map.of("posture", string("AGGRESSIVE")), SCHEMA);
     }
 
     // --- validateFilters ---
@@ -124,13 +126,13 @@ class CbrFeatureValidatorTest {
     @Test
     void validateFilters_containsAllOnCategoricalList() {
         CbrFeatureValidator.validateFilters(
-            Map.of("phases", CbrFilter.containsAll(List.of("A", "B"))), SCHEMA);
+            Map.of("phases", CbrFilter.containsAll(List.of("A", string("B")))), SCHEMA);
     }
 
     @Test
     void validateFilters_containsAnyOnCategoricalList() {
         CbrFeatureValidator.validateFilters(
-            Map.of("phases", CbrFilter.containsAny(List.of("A", "B"))), SCHEMA);
+            Map.of("phases", CbrFilter.containsAny(List.of("A", string("B")))), SCHEMA);
     }
 
     @Test
@@ -143,19 +145,19 @@ class CbrFeatureValidatorTest {
     @Test
     void validateFilters_hasMatchOnObjectList() {
         CbrFeatureValidator.validateFilters(
-            Map.of("moments", CbrFilter.hasMatch(Map.of("type", "X"))), SCHEMA);
+            Map.of("moments", CbrFilter.hasMatch(Map.of("type", string("X")))), SCHEMA);
     }
 
     @Test
     void validateFilters_hasMatchOnNestedObject() {
         CbrFeatureValidator.validateFilters(
-            Map.of("economy", CbrFilter.hasMatch(Map.of("tier", "gold"))), SCHEMA);
+            Map.of("economy", CbrFilter.hasMatch(Map.of("tier", string("gold")))), SCHEMA);
     }
 
     @Test
     void validateFilters_hasMatchOnCategoricalListRejected() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateFilters(
-            Map.of("phases", CbrFilter.hasMatch(Map.of("x", "y"))), SCHEMA))
+            Map.of("phases", CbrFilter.hasMatch(Map.of("x", string("y")))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -169,7 +171,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateFilters_hasMatchUnknownSubFieldRejected() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateFilters(
-            Map.of("moments", CbrFilter.hasMatch(Map.of("nonexistent", "val"))), SCHEMA))
+            Map.of("moments", CbrFilter.hasMatch(Map.of("nonexistent", string("val")))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("not found in inner schema");
     }
@@ -177,7 +179,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateFilters_hasMatchWrongSubFieldTypeRejected_numericFieldGotString() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateFilters(
-            Map.of("moments", CbrFilter.hasMatch(Map.of("minute", "not_a_number"))), SCHEMA))
+            Map.of("moments", CbrFilter.hasMatch(Map.of("minute", string("not_a_number")))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("requires Number or NumericRange");
     }
@@ -185,7 +187,7 @@ class CbrFeatureValidatorTest {
     @Test
     void validateFilters_hasMatchWrongSubFieldTypeRejected_categoricalFieldGotNumber() {
         assertThatThrownBy(() -> CbrFeatureValidator.validateFilters(
-            Map.of("economy", CbrFilter.hasMatch(Map.of("tier", 42))), SCHEMA))
+            Map.of("economy", CbrFilter.hasMatch(Map.of("tier", number(42)))), SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessageContaining("requires String");
     }
@@ -199,7 +201,7 @@ class CbrFeatureValidatorTest {
     // --- Temporal: store-time TimeSeries ---
 
     private static final CbrFeatureSchema TEMPORAL_SCHEMA = CbrFeatureSchema.of("game",
-        FeatureField.timeSeries("curve", "t",
+        FeatureField.timeSeries("curve", string("t"),
             FeatureField.numeric("t", 0, 30),
             FeatureField.numeric("val", 0, 100),
             FeatureField.categorical("label")),
@@ -208,18 +210,18 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_validAscending() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 1, "val", 30, "label", "A"),
-            Map.of("t", 3, "val", 45, "label", "B")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(1), "val", number(30), "label", string("A")),
+            Map.of("t", number(3), "val", number(45), "label", string("B"))));
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA));
     }
 
     @Test
     void store_timeSeries_nonAscending_rejected() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 3, "val", 45, "label", "B"),
-            Map.of("t", 1, "val", 30, "label", "A")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(3), "val", number(45), "label", string("B")),
+            Map.of("t", number(1), "val", number(30), "label", string("A"))));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
@@ -228,9 +230,9 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_equalTimestamps_rejected() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 1, "val", 30, "label", "A"),
-            Map.of("t", 1, "val", 45, "label", "B")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(1), "val", number(30), "label", string("A")),
+            Map.of("t", number(1), "val", number(45), "label", string("B"))));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
@@ -239,8 +241,8 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_missingTimestampField_rejected() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("val", 30, "label", "A")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("val", number(30), "label", string("A"))));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
@@ -249,7 +251,7 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_wrongType_rejected() {
-        var features = Map.<String, Object>of("curve", "not-a-list");
+        var features = Map.<String, FeatureValue>of("curve", string("not-a-list"));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
@@ -257,8 +259,8 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_wrongInnerType_rejected() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 1, "val", "not-a-number", "label", "A")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(1), "val", string("not-a-number"), "label", string("A"))));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
@@ -266,7 +268,7 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_timeSeries_emptyList_accepted() {
-        var features = Map.<String, Object>of("curve", List.of());
+        var features = Map.<String, FeatureValue>of("curve", List.of());
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA));
     }
@@ -275,14 +277,14 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_discreteSequence_valid() {
-        var features = Map.<String, Object>of("phases", List.of("A", "B", "C"));
+        var features = Map.<String, FeatureValue>of("phases", List.of("A", string("B"), "C"));
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA));
     }
 
     @Test
     void store_discreteSequence_wrongType_rejected() {
-        var features = Map.<String, Object>of("phases", "not-a-list");
+        var features = Map.<String, FeatureValue>of("phases", string("not-a-list"));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
@@ -290,7 +292,7 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_discreteSequence_nonStringElement_rejected() {
-        var features = Map.<String, Object>of("phases", List.of("A", 42));
+        var features = Map.<String, FeatureValue>of("phases", List.of("A", number(42)));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class);
@@ -298,7 +300,7 @@ class CbrFeatureValidatorTest {
 
     @Test
     void store_discreteSequence_emptyList_accepted() {
-        var features = Map.<String, Object>of("phases", List.of());
+        var features = Map.<String, FeatureValue>of("phases", List.of());
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateStoreFeatures(features, TEMPORAL_SCHEMA));
     }
@@ -307,24 +309,24 @@ class CbrFeatureValidatorTest {
 
     @Test
     void query_timeSeries_allowed() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 1, "val", 30, "label", "A")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(1), "val", number(30), "label", string("A"))));
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateQueryFeatures(features, TEMPORAL_SCHEMA));
     }
 
     @Test
     void query_discreteSequence_allowed() {
-        var features = Map.<String, Object>of("phases", List.of("A", "B"));
+        var features = Map.<String, FeatureValue>of("phases", List.of("A", string("B")));
         assertThatNoException().isThrownBy(() ->
             CbrFeatureValidator.validateQueryFeatures(features, TEMPORAL_SCHEMA));
     }
 
     @Test
     void query_timeSeries_nonAscending_rejected() {
-        var features = Map.<String, Object>of("curve", List.of(
-            Map.of("t", 3, "val", 45, "label", "B"),
-            Map.of("t", 1, "val", 30, "label", "A")));
+        var features = Map.<String, FeatureValue>of("curve", List.of(
+            Map.of("t", number(3), "val", number(45), "label", string("B")),
+            Map.of("t", number(1), "val", number(30), "label", string("A"))));
         assertThatThrownBy(() ->
             CbrFeatureValidator.validateQueryFeatures(features, TEMPORAL_SCHEMA))
             .isInstanceOf(IllegalArgumentException.class)
