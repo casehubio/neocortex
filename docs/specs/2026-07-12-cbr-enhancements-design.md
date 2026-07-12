@@ -22,6 +22,7 @@ New top-level sealed interface `WarpingConstraint` (follows existing pattern of 
 
 ```java
 public sealed interface WarpingConstraint {
+    record Unconstrained() implements WarpingConstraint {}
     record SakoeChibaBand(int windowSize) implements WarpingConstraint {
         // windowSize >= 1
     }
@@ -31,13 +32,13 @@ public sealed interface WarpingConstraint {
 }
 ```
 
-`DtwSpec` changes from `DtwSpec(Integer windowSize)` to `DtwSpec(WarpingConstraint constraint)`. Null constraint = unconstrained DTW. **Breaking change** — all callers migrate.
+`DtwSpec` changes from `DtwSpec(Integer windowSize)` to `DtwSpec(WarpingConstraint constraint)`. Non-null — `Unconstrained()` replaces the previous null/absent semantics. **Breaking change** — all callers migrate.
 
 ### Implementation
 
 `DtwSimilarity.compute()` dispatches on constraint type to compute `jStart`/`jEnd` per row:
 
-- **null** → unconstrained: `w = max(n, m)`, existing logic
+- **Unconstrained** → `w = max(n, m)`, existing logic
 - **SakoeChibaBand** → existing Sakoe-Chiba: `w = max(windowSize, |n-m|)`
 - **ItakuraParallelogram** → parallelogram bounds at row `i`:
   ```
@@ -46,6 +47,8 @@ public sealed interface WarpingConstraint {
   ```
 
 The parallelogram constrains path slope rather than absolute deviation — narrows at corners, widens in the middle (opposite of Sakoe-Chiba).
+
+**Itakura infeasibility:** Before the DP loop, check `max(n, m) / (double) min(n, m) > maxSlope`. When true, no monotonic path from (1,1) to (n,m) can satisfy the slope constraint — return `DtwResult(0.0, List.of())`. This distinguishes infeasible constraints (empty alignment) from very dissimilar sequences (non-empty alignment, low score). Unlike Sakoe-Chiba — which guarantees endpoint reachability via `w = max(windowSize, |n-m|)` — the Itakura parallelogram has no such self-correction; infeasibility is an inherent property of slope-bounded warping on length-mismatched sequences.
 
 ### Files Changed
 
@@ -158,12 +161,12 @@ case CbrFilter.ContainsRange cr ->
 |------|--------|
 | `memory-api` FeatureField.java | Add NumericList variant + factory method + validateFlatFields rejection |
 | `memory-api` CbrFilter.java | Add ContainsRange variant + factory method |
-| `memory-api` CbrFeatureValidator.java | Store/query/filter validation for NumericList + ContainsRange |
+| `memory-api` CbrFeatureValidator.java | Store/query/filter validation for NumericList + ContainsRange. New `requireNumericList()` helper (parallel to `requireCategoricalList()`) validates field is NumericList |
 | `memory-api` CbrSimilarityScorer.java | Skip NumericList (like CategoricalList) |
 | `memory-cbr-inmem` InMemoryCbrCaseMemoryStore.java | Filter evaluation for ContainsRange |
-| `memory-qdrant` CbrQueryTranslator.java | Range condition on array field |
-| `memory-qdrant` CbrPointBuilder.java | Serialize List<Number> to Qdrant payload |
-| `memory-qdrant` QdrantCbrCaseMemoryStore.java | Float payload index for NumericList fields |
+| `memory-qdrant` CbrQueryTranslator.java | `toFilter()`: add NumericList case (throws — filter-only field). `applyStructuralFilters()`: ContainsRange → range condition on array field |
+| `memory-qdrant` CbrCollectionManager.java | `registerSchemaIndexes()`: float payload index for NumericList fields |
+| `memory-qdrant` QdrantCbrCaseMemoryStore.java | `buildTextOverrides()`: add NumericList case (empty handler — no text semantics) |
 | `memory-testing` contract tests | NumericList store/retrieve/filter tests |
 
 ---
