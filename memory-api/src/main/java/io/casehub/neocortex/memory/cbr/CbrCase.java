@@ -9,5 +9,5 @@ public interface CbrCase {
     String outcome();
     Double confidence();
 
-    default Map<String, FeatureValue> features() {return Map.of();}f();}
+    default Map<String, FeatureValue> features() { return Map.of(); }
 }
