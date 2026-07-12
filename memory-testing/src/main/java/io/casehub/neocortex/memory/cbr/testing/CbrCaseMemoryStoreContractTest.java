@@ -154,7 +154,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
     @Test
     void planCbrCase_storeAndRetrieve() {
-        var trace = new PlanTrace("scout", string("reconnaissance"), "drone-scout", "SUCCESS", number(1), Map.of());
+        var trace = new PlanTrace("scout", "reconnaissance", "drone-scout", "SUCCESS", 1, Map.of());
         var c = new PlanCbrCase("Zerg roach rush", "early pressure", "WIN", 0.85,
                                 Map.of("opponent_race", string("Zerg"), "detected_build", string("ROACH_RUSH")),
                                 List.of(trace));
@@ -170,7 +170,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
     @Test
     void planCbrCase_featureMatchRanking() {
-        var trace = new PlanTrace("b", string("c"), "w", string("OK"), 1, Map.of());
+        var trace = new PlanTrace("b", "c", "w", "OK", 1, Map.of());
         store().store(new PlanCbrCase("Zerg game", "rush", "WIN", null,
                                       Map.of("opponent_race", string("Zerg")), List.of(trace)),
                       "starcraft-game", ENTITY, CBR, TENANT, "plan-1");
@@ -190,9 +190,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void planCbrCase_planTraceRoundTrip() {
         var trace1 = new PlanTrace("scout", "reconnaissance", "drone-scout", "SUCCESS", 1,
-                                   Map.of("duration", number(30)));
+                                   Map.of("duration", 30));
         var trace2 = new PlanTrace("attack", "aggression", "roach-push", "SUCCESS", 2,
-                                   Map.of("supply", number(44)));
+                                   Map.of("supply", 44));
         var c = new PlanCbrCase("Zerg game", "rush", "WIN", 0.9,
                                 Map.of("opponent_race", string("Zerg")),
                                 List.of(trace1, trace2));
@@ -217,7 +217,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                       "starcraft-game", ENTITY, CBR, TENANT, "fv-1");
         store().store(new PlanCbrCase("Plan game", "strat", "WIN", null,
                                       Map.of("opponent_race", string("Zerg")),
-                                      List.of(new PlanTrace("b", string("c"), "w", string("OK"), 1, Map.of()))),
+                                      List.of(new PlanTrace("b", "c", "w", "OK", 1, Map.of()))),
                       "starcraft-game", ENTITY, CBR, TENANT, "plan-1");
 
         var fvResults = store().retrieveSimilar(
@@ -291,7 +291,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
         // Query for army_size_ratio ~0.7 with range tolerance
         var q = CbrQuery.of(TENANT, CBR, "starcraft-game",
                             Map.of("opponent_race", string("Zerg"),
-                                   "army_size_ratio", NumericRange.within(0.7, 0.15)), 5);
+                                   "army_size_ratio", range(0.595, 0.805)), 5);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         // Both returned (minSimilarity=0.0), close game ranks higher
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
@@ -310,7 +310,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
         var q = CbrQuery.of(TENANT, CBR, "starcraft-game",
                             Map.of("opponent_race", string("Zerg"),
-                                   "army_size_ratio", NumericRange.exact(0.7)), 5);
+                                   "army_size_ratio", range(0.7, 0.7)), 5);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         // Both returned, exact match ranks first
         assertThat(results).hasSizeGreaterThanOrEqualTo(1);
@@ -343,7 +343,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                       "starcraft-game", ENTITY, CBR, TENANT, "case-1");
 
         var q = CbrQuery.of(TENANT, CBR, "starcraft-game",
-                            Map.of("army_size_ratio", NumericRange.within(0.7, 0.1)), 5);
+                            Map.of("army_size_ratio", range(0.63, 0.77)), 5);
         assertThatCode(() -> store().retrieveSimilar(q, FeatureVectorCbrCase.class))
                 .doesNotThrowAnyException();
     }
@@ -355,7 +355,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                       "starcraft-game", ENTITY, CBR, TENANT, "case-1");
 
         assertThatThrownBy(() -> store().retrieveSimilar(
-                CbrQuery.of(TENANT, CBR, "starcraft-game", Map.of("opponent_race", 42), 5),
+                CbrQuery.of(TENANT, CBR, "starcraft-game", Map.of("opponent_race", number(42)), 5),
                 FeatureVectorCbrCase.class))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -556,11 +556,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void textExactMatch_identicalStrings() {
         store().store(new FeatureVectorCbrCase("game", "strat", "WIN", null,
-                                               Map.of("opponent_race", string("Zerg"), "notes", "early pool")),
+                                               Map.of("opponent_race", string("Zerg"), "notes", string("early pool"))),
                       "starcraft-game", ENTITY, CBR, TENANT, "case-1");
 
         var q = CbrQuery.of(TENANT, CBR, "starcraft-game",
-                            Map.of("notes", "early pool"), 5);
+                            Map.of("notes", string("early pool")), 5);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
         assertThat(results.getFirst().score()).isEqualTo(1.0);
@@ -569,14 +569,14 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void textExactMatch_differentStrings() {
         store().store(new FeatureVectorCbrCase("match", "strat", "WIN", null,
-                                               Map.of("opponent_race", string("Zerg"), "notes", "early pool")),
+                                               Map.of("opponent_race", string("Zerg"), "notes", string("early pool"))),
                       "starcraft-game", ENTITY, CBR, TENANT, "case-1");
         store().store(new FeatureVectorCbrCase("no match", "strat", "WIN", null,
-                                               Map.of("opponent_race", string("Zerg"), "notes", "late game macro")),
+                                               Map.of("opponent_race", string("Zerg"), "notes", string("late game macro"))),
                       "starcraft-game", ENTITY, CBR, TENANT, "case-2");
 
         var q = CbrQuery.of(TENANT, CBR, "starcraft-game",
-                            Map.of("notes", "early pool"), 5);
+                            Map.of("notes", string("early pool")), 5);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
         assertThat(results.get(0).cbrCase().problem()).isEqualTo("match");
@@ -613,7 +613,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                 FeatureVectorCbrCase.class);
 
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
-        assertThat(results.get(0).cbrCase().features().get("condition")).isEqualTo("migraine");
+        assertThat(results.get(0).cbrCase().features().get("condition")).isEqualTo(string("migraine"));
         assertThat(results.get(0).score()).isGreaterThan(results.get(1).score());
     }
 
@@ -637,7 +637,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                 FeatureVectorCbrCase.class);
 
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
-        assertThat(results.get(0).cbrCase().features().get("val")).isEqualTo(50.0);
+        assertThat(results.get(0).cbrCase().features().get("val")).isEqualTo(number(50.0));
         assertThat(results.get(0).score()).isGreaterThan(results.get(1).score());
     }
 
@@ -666,11 +666,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
         var results = store().retrieveSimilar(
                 CbrQuery.of(TENANT, CBR, "step",
-                            Map.of("val", 50.0), 10).withMinSimilarity(0.5),
+                            Map.of("val", number(50.0)), 10).withMinSimilarity(0.5),
                 FeatureVectorCbrCase.class);
 
         assertThat(results).hasSize(1);
-        assertThat(results.get(0).cbrCase().features().get("val")).isEqualTo(55.0);
+        assertThat(results.get(0).cbrCase().features().get("val")).isEqualTo(number(55.0));
     }
 
     // --- Retrieval mode tests ---
@@ -758,9 +758,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_categoricalList_containsFilter() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("ALL_IN"),
-                                      "phases", List.of("EARLY_AGGRESSION", "MID_SKIRMISH", "LATE_PUSH")), "g1");
+                                      "phases", stringList("EARLY_AGGRESSION", "MID_SKIRMISH", "LATE_PUSH")), "g1");
         storeGameCase("game2", Map.of("posture", string("DEFENSIVE"),
-                                      "phases", List.of("TURTLE", "LATE_PUSH")), "g2");
+                                      "phases", stringList("TURTLE", "LATE_PUSH")), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.contains("EARLY_AGGRESSION"));
@@ -773,9 +773,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_categoricalList_noFilter_returnsAll() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("ALL_IN"),
-                                      "phases", List.of("EARLY", "MID")), "g1");
+                                      "phases", stringList("EARLY", "MID")), "g1");
         storeGameCase("game2", Map.of("posture", string("DEFENSIVE"),
-                                      "phases", List.of("TURTLE")), "g2");
+                                      "phases", stringList("TURTLE")), "g2");
 
         var q       = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
@@ -786,9 +786,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_containsAll_matchesSubset() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("A", "B", "C")), "g1");
+                                      "phases", stringList("A", "B", "C")), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "phases", List.of("A", "D")), "g2");
+                                      "phases", stringList("A", "D")), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.containsAll(List.of("A", "B")));
@@ -801,7 +801,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_containsAll_rejectsMissingElement() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("A", "B")), "g1");
+                                      "phases", stringList("A", "B")), "g1");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.containsAll(List.of("A", "C")));
@@ -813,9 +813,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_containsAny_matchesAnyPresent() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("A", "B")), "g1");
+                                      "phases", stringList("A", "B")), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "phases", List.of("C", "D")), "g2");
+                                      "phases", stringList("C", "D")), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.containsAny(List.of("X", "A")));
@@ -828,7 +828,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_containsAny_rejectsAllAbsent() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("A", "B")), "g1");
+                                      "phases", stringList("A", "B")), "g1");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.containsAny(List.of("X", "Y")));
@@ -840,9 +840,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_nestedObject_hasMatch_categoricalSubField() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "economy", Map.of("minute_3", number(45), "tier", string("gold"))), "g1");
+                                      "economy", struct(Map.of("minute_3", number(45), "tier", string("gold")))), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "economy", Map.of("minute_3", number(30), "tier", string("silver"))), "g2");
+                                      "economy", struct(Map.of("minute_3", number(30), "tier", string("silver")))), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("economy", CbrFilter.hasMatch(Map.of("tier", string("gold"))));
@@ -855,9 +855,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_nestedObject_hasMatch_numericRange() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "economy", Map.of("minute_3", number(45), "tier", string("gold"))), "g1");
+                                      "economy", struct(Map.of("minute_3", number(45), "tier", string("gold")))), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "economy", Map.of("minute_3", number(80), "tier", string("gold"))), "g2");
+                                      "economy", struct(Map.of("minute_3", number(80), "tier", string("gold")))), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("economy", CbrFilter.hasMatch(Map.of("minute_3", FeatureValue.range(40, 50))));
@@ -870,7 +870,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_nestedObject_hasMatch_exactNumeric() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "economy", Map.of("minute_3", number(45), "tier", string("gold"))), "g1");
+                                      "economy", struct(Map.of("minute_3", number(45), "tier", string("gold")))), "g1");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("economy", CbrFilter.hasMatch(Map.of("minute_3", number(45))));
@@ -882,11 +882,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_objectList_hasMatch_anyElementMatching() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "moments", List.of(
+                                      "moments", structList(
                         Map.of("type", string("FIRST_CONTACT"), "minute", number(3.2)),
                         Map.of("type", string("BATTLE_WON"), "minute", number(5.1)))), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "moments", List.of(
+                                      "moments", structList(
                         Map.of("type", string("RETREAT"), "minute", number(8.0)))), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
@@ -900,7 +900,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_objectList_hasMatch_multipleSubFields_sameElement() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "moments", List.of(
+                                      "moments", structList(
                         Map.of("type", string("FIRST_CONTACT"), "minute", number(3.2)),
                         Map.of("type", string("BATTLE_WON"), "minute", number(5.1)))), "g1");
 
@@ -917,7 +917,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_objectList_hasMatch_noMatchingElement() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "moments", List.of(Map.of("type", string("RETREAT"), "minute", number(8.0)))), "g1");
+                                      "moments", structList(Map.of("type", string("RETREAT"), "minute", number(8.0)))), "g1");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("moments", CbrFilter.hasMatch(Map.of("type", string("FIRST_CONTACT"))));
@@ -928,9 +928,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_mixedFlatAndStructured() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("ALL_IN"), "score", number(85),
-                                      "phases", List.of("EARLY", "MID")), "g1");
+                                      "phases", stringList("EARLY", "MID")), "g1");
         storeGameCase("game2", Map.of("posture", string("DEFENSIVE"), "score", number(30),
-                                      "phases", List.of("EARLY", "LATE")), "g2");
+                                      "phases", stringList("EARLY", "LATE")), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game",
                             Map.of("posture", string("ALL_IN"), "score", number(80)), 10)
@@ -944,11 +944,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_multipleFiltersAndSemantics() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("EARLY", "MID"),
-                                      "economy", Map.of("minute_3", number(50), "tier", string("gold"))), "g1");
+                                      "phases", stringList("EARLY", "MID"),
+                                      "economy", struct(Map.of("minute_3", number(50), "tier", string("gold")))), "g1");
         storeGameCase("game2", Map.of("posture", string("Y"),
-                                      "phases", List.of("EARLY", "MID"),
-                                      "economy", Map.of("minute_3", number(50), "tier", string("silver"))), "g2");
+                                      "phases", stringList("EARLY", "MID"),
+                                      "economy", struct(Map.of("minute_3", number(50), "tier", string("silver")))), "g2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.contains("EARLY"))
@@ -972,7 +972,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_emptyCategoricalListFiltered() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of()), "g1");
+                                      "phases", stringList()), "g1");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.contains("A"));
@@ -999,7 +999,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_validation_structuredFieldInFeatures() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "phases", List.of("A")), "g1");
+                                      "phases", stringList("A")), "g1");
         var q = CbrQuery.of(TENANT, CBR, "game",
                             Map.of("phases", stringList("A")), 10);
         assertThatThrownBy(() -> store().retrieveSimilar(q, FeatureVectorCbrCase.class))
@@ -1047,7 +1047,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_validation_hasMatchNonexistentSubField() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "moments", List.of(Map.of("type", string("X"), "minute", number(1.0)))), "g1");
+                                      "moments", structList(Map.of("type", string("X"), "minute", number(1.0)))), "g1");
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("moments", CbrFilter.hasMatch(Map.of("nonexistent", string("val"))));
         assertThatThrownBy(() -> store().retrieveSimilar(q, FeatureVectorCbrCase.class))
@@ -1059,19 +1059,19 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_validation_hasMatchWrongSubFieldType() {
         registerStructuredSchema();
         storeGameCase("game1", Map.of("posture", string("X"),
-                                      "moments", List.of(Map.of("type", string("X"), "minute", number(1.0)))), "g1");
+                                      "moments", structList(Map.of("type", string("X"), "minute", number(1.0)))), "g1");
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("moments", CbrFilter.hasMatch(Map.of("minute", string("not_a_number"))));
         assertThatThrownBy(() -> store().retrieveSimilar(q, FeatureVectorCbrCase.class))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("requires Number or NumericRange");
+                .hasMessageContaining("requires NumberVal or RangeVal");
     }
 
     @Test
     void structuredFields_notContains_excludesCasesWithValue() {
         registerStructuredSchema();
-        storeGameCase("has-rush", Map.of("posture", string("X"), "phases", List.of("EARLY", string("RUSH"), "LATE")), "c1");
-        storeGameCase("no-rush", Map.of("posture", string("X"), "phases", List.of("EARLY", string("MACRO"), "LATE")), "c2");
+        storeGameCase("has-rush", Map.of("posture", string("X"), "phases", stringList("EARLY", "RUSH", "LATE")), "c1");
+        storeGameCase("no-rush", Map.of("posture", string("X"), "phases", stringList("EARLY", "MACRO", "LATE")), "c2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.notContains("RUSH"))
@@ -1084,9 +1084,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void structuredFields_notContainsAny_excludesCasesWithAnyValue() {
         registerStructuredSchema();
-        storeGameCase("has-rush", Map.of("posture", string("X"), "phases", List.of("EARLY", string("RUSH"))), "c1");
-        storeGameCase("has-cheese", Map.of("posture", string("X"), "phases", List.of("EARLY", string("CHEESE"))), "c2");
-        storeGameCase("clean", Map.of("posture", string("X"), "phases", List.of("EARLY", string("MACRO"))), "c3");
+        storeGameCase("has-rush", Map.of("posture", string("X"), "phases", stringList("EARLY", "RUSH")), "c1");
+        storeGameCase("has-cheese", Map.of("posture", string("X"), "phases", stringList("EARLY", "CHEESE")), "c2");
+        storeGameCase("clean", Map.of("posture", string("X"), "phases", stringList("EARLY", "MACRO")), "c3");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.notContainsAny(List.of("RUSH", "CHEESE")))
@@ -1120,7 +1120,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void numericList_storeAndRetrieve() {
         registerNumericListSchema();
-        storeNumericListCase("high scorer", Map.of("region", string("NA"), "scores", List.of(85, 92, 78)), "c1");
+        storeNumericListCase("high scorer", Map.of("region", string("NA"), "scores", numberList(85.0, 92.0, 78.0)), "c1");
         var q = CbrQuery.of(TENANT, CBR, "player-stats", Map.of("region", string("NA")), 10)
                         .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
@@ -1130,11 +1130,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void numericList_containsRange_matchesElementInRange() {
         registerNumericListSchema();
-        storeNumericListCase("has-90s", Map.of("region", string("NA"), "scores", List.of(85, 92, 78)), "c1");
-        storeNumericListCase("no-90s", Map.of("region", string("NA"), "scores", List.of(50, 60, 70)), "c2");
+        storeNumericListCase("has-90s", Map.of("region", string("NA"), "scores", numberList(85.0, 92.0, 78.0)), "c1");
+        storeNumericListCase("no-90s", Map.of("region", string("NA"), "scores", numberList(50.0, 60.0, 70.0)), "c2");
 
         var q = CbrQuery.of(TENANT, CBR, "player-stats", Map.of(), 10)
-                        .withFilter("scores", CbrFilter.containsRange(FeatureValue.range(90, 100)))
+                        .withFilter("scores", CbrFilter.containsRange(new NumericRange(90, 100)))
                         .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1144,10 +1144,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void numericList_containsRange_noMatch() {
         registerNumericListSchema();
-        storeNumericListCase("low", Map.of("region", string("NA"), "scores", List.of(10, 20, 30)), "c1");
+        storeNumericListCase("low", Map.of("region", string("NA"), "scores", numberList(10.0, 20.0, 30.0)), "c1");
 
         var q = CbrQuery.of(TENANT, CBR, "player-stats", Map.of(), 10)
-                        .withFilter("scores", CbrFilter.containsRange(FeatureValue.range(90, 100)))
+                        .withFilter("scores", CbrFilter.containsRange(new NumericRange(90, 100)))
                         .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).isEmpty();
@@ -1158,7 +1158,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
         registerNumericListSchema();
         assertThatThrownBy(() -> {
             var q = CbrQuery.of(TENANT, CBR, "player-stats",
-                                Map.of("scores", List.of(50, 60)), 10);
+                                Map.of("scores", numberList(50.0, 60.0)), 10);
             store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         }).isInstanceOf(IllegalArgumentException.class);
     }
@@ -1174,7 +1174,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void numericList_validation_containsRangeOnCategoricalList_rejected() {
         registerStructuredSchema();
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
-                        .withFilter("phases", CbrFilter.containsRange(FeatureValue.range(1, 5)));
+                        .withFilter("phases", CbrFilter.containsRange(new NumericRange(1, 5)));
         assertThatThrownBy(() -> store().retrieveSimilar(q, FeatureVectorCbrCase.class))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -1183,11 +1183,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void structuredFields_allOf_twoHasMatch_onObjectList() {
         registerStructuredSchema();
         storeGameCase("both-match", Map.of("posture", string("X"),
-                                           "moments", List.of(
+                                           "moments", structList(
                         Map.of("type", string("FIRST_CONTACT"), "minute", number(3.0)),
                         Map.of("type", string("BATTLE_WON"), "minute", number(8.0)))), "c1");
         storeGameCase("only-one", Map.of("posture", string("X"),
-                                         "moments", List.of(
+                                         "moments", structList(
                         Map.of("type", string("FIRST_CONTACT"), "minute", number(3.0)))), "c2");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
@@ -1203,9 +1203,9 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void structuredFields_allOf_containsAndNotContains() {
         registerStructuredSchema();
-        storeGameCase("has-rush-no-cheese", Map.of("posture", string("X"), "phases", List.of("RUSH", string("MACRO"))), "c1");
-        storeGameCase("has-both", Map.of("posture", string("X"), "phases", List.of("RUSH", string("CHEESE"))), "c2");
-        storeGameCase("has-neither", Map.of("posture", string("X"), "phases", List.of("MACRO", string("LATE"))), "c3");
+        storeGameCase("has-rush-no-cheese", Map.of("posture", string("X"), "phases", stringList("RUSH", "MACRO")), "c1");
+        storeGameCase("has-both", Map.of("posture", string("X"), "phases", stringList("RUSH", "CHEESE")), "c2");
+        storeGameCase("has-neither", Map.of("posture", string("X"), "phases", stringList("MACRO", "LATE")), "c3");
 
         var q = CbrQuery.of(TENANT, CBR, "game", Map.of(), 10)
                         .withFilter("phases", CbrFilter.allOf(
@@ -1272,8 +1272,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_validation_storeAscendingTimestamps() {
         registerTemporalSchema();
         storeTemporalCase("test", Map.of(
-                                  "race", "Terran",
-                                  "economyCurve", List.of(
+                                  "race", string("Terran"),
+                                  "economyCurve", structList(
                                           Map.of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                                           Map.of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")))),
                           "valid");
@@ -1283,8 +1283,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_validation_storeNonAscending_rejected() {
         registerTemporalSchema();
         assertThatThrownBy(() -> storeTemporalCase("test", Map.of(
-                                                           "race", "Terran",
-                                                           "economyCurve", List.of(
+                                                           "race", string("Terran"),
+                                                           "economyCurve", structList(
                                                                    Map.of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")),
                                                                    Map.of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))),
                                                    "invalid"))
@@ -1295,8 +1295,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_validation_missingTimestampField_rejected() {
         registerTemporalSchema();
         assertThatThrownBy(() -> storeTemporalCase("test", Map.of(
-                                                           "race", "Terran",
-                                                           "economyCurve", List.of(Map.of("economy", number(30), "army", number(0), "posture", string("MACRO")))),
+                                                           "race", string("Terran"),
+                                                           "economyCurve", structList(Map.of("economy", number(30), "army", number(0), "posture", string("MACRO")))),
                                                    "invalid"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -1305,8 +1305,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_validation_innerFieldTypes() {
         registerTemporalSchema();
         assertThatThrownBy(() -> storeTemporalCase("test", Map.of(
-                                                           "race", "Terran",
-                                                           "economyCurve", List.of(Map.of("minute", number(1), "economy", string("not-a-number"), "army", number(0), "posture", string("MACRO")))),
+                                                           "race", string("Terran"),
+                                                           "economyCurve", structList(Map.of("minute", number(1), "economy", string("not-a-number"), "army", number(0), "posture", string("MACRO")))),
                                                    "invalid"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -1314,23 +1314,23 @@ public abstract class CbrCaseMemoryStoreContractTest {
     @Test
     void temporal_timeSeries_validation_emptyList_accepted() {
         registerTemporalSchema();
-        storeTemporalCase("test", Map.of("race", string("Terran"), "economyCurve", List.of()), "empty");
+        storeTemporalCase("test", Map.of("race", string("Terran"), "economyCurve", structList()), "empty");
     }
 
     @Test
     void temporal_discreteSequence_validation_storeListOfStrings() {
         registerTemporalSchema();
         storeTemporalCase("test", Map.of(
-                "race", "Terran",
-                "phaseProgression", List.of("MACRO", "AGGRESSIVE", "ALL_IN")), "valid-seq");
+                "race", string("Terran"),
+                "phaseProgression", stringList("MACRO", "AGGRESSIVE", "ALL_IN")), "valid-seq");
     }
 
     @Test
     void temporal_discreteSequence_validation_storeWrongType_rejected() {
         registerTemporalSchema();
         assertThatThrownBy(() -> storeTemporalCase("test", Map.of(
-                "race", "Terran",
-                "phaseProgression", "not-a-list"), "invalid"))
+                "race", string("Terran"),
+                "phaseProgression", string("not-a-list")), "invalid"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -1349,10 +1349,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
         var curve = List.of(
                 Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                 Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")));
-        storeTemporalCase("game", Map.of("race", string("Terran"), "economyCurve", curve), "c1");
+        storeTemporalCase("game", Map.of("race", string("Terran"), "economyCurve", structList(curve)), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("economyCurve", curve), 10)
+                                Map.of("economyCurve", structList(curve)), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1363,11 +1363,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_differentSequences_scoredByDtw() {
         registerTemporalSchema();
         storeTemporalCase("close", Map.of("race", string("Terran"),
-                                          "economyCurve", List.of(
+                                          "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(32), "army", number(1), "posture", string("MACRO")),
                         Map.<String, FeatureValue>of("minute", number(3), "economy", number(47), "army", number(6), "posture", string("MACRO")))), "close");
         storeTemporalCase("far", Map.of("race", string("Terran"),
-                                        "economyCurve", List.of(
+                                        "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(200), "army", number(100), "posture", string("AGGRESSIVE")),
                         Map.<String, FeatureValue>of("minute", number(3), "economy", number(400), "army", number(150), "posture", string("ALL_IN")))), "far");
 
@@ -1375,7 +1375,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
                 Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                 Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")));
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("economyCurve", queryCurve), 10)
+                                Map.of("economyCurve", structList(queryCurve)), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
@@ -1386,16 +1386,16 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_variableLength_handledByDtw() {
         registerTemporalSchema();
         storeTemporalCase("short", Map.of("race", string("Terran"),
-                                          "economyCurve", List.of(
+                                          "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), "short");
         storeTemporalCase("long", Map.of("race", string("Terran"),
-                                         "economyCurve", List.of(
+                                         "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                         Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")),
                         Map.<String, FeatureValue>of("minute", number(5), "economy", number(60), "army", number(10), "posture", string("AGGRESSIVE")))), "long");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("economyCurve", List.of(
+                                Map.of("economyCurve", structList(
                                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                                         Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")))), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
@@ -1407,11 +1407,11 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_dtwExcludesTimestampField() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "economyCurve", List.of(
+                                         "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(29), "economy", number(50), "army", number(10), "posture", string("MACRO")))), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("economyCurve", List.of(
+                                Map.of("economyCurve", structList(
                                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(50), "army", number(10), "posture", string("MACRO")))), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
@@ -1423,10 +1423,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_identicalSequences_scorePerfect() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "phaseProgression", List.of("MACRO", "AGGRESSIVE", "ALL_IN")), "c1");
+                                         "phaseProgression", stringList("MACRO", "AGGRESSIVE", "ALL_IN")), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("phaseProgression", List.of("MACRO", string("AGGRESSIVE"), "ALL_IN")), 10)
+                                Map.of("phaseProgression", stringList("MACRO", "AGGRESSIVE", "ALL_IN")), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1437,10 +1437,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_oneSubstitution_scoreLessThanPerfect() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "phaseProgression", List.of("MACRO", "AGGRESSIVE", "ALL_IN")), "c1");
+                                         "phaseProgression", stringList("MACRO", "AGGRESSIVE", "ALL_IN")), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("phaseProgression", List.of("MACRO", string("DEFENSIVE"), "ALL_IN")), 10)
+                                Map.of("phaseProgression", stringList("MACRO", "DEFENSIVE", "ALL_IN")), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1451,10 +1451,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_completelyDifferent_scoreNearZero() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "phaseProgression", List.of("A", "B", "C")), "c1");
+                                         "phaseProgression", stringList("A", "B", "C")), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("phaseProgression", List.of("X", string("Y"), "Z")), 10)
+                                Map.of("phaseProgression", stringList("X", "Y", "Z")), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1465,10 +1465,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_bothEmpty_scorePerfect() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "phaseProgression", List.of()), "c1");
+                                         "phaseProgression", stringList()), "c1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("phaseProgression", List.of()), 10)
+                                Map.of("phaseProgression", stringList()), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
@@ -1479,16 +1479,16 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_mixedFlatAndTemporal_weightedScoring() {
         registerTemporalSchema();
         storeTemporalCase("sameRaceDiffCurve", Map.of(
-                "race", "Terran", "mmr", 4500,
-                "economyCurve", List.of(
+                "race", string("Terran"), "mmr", number(4500),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(200), "army", number(100), "posture", string("AGGRESSIVE")))), "c1");
         storeTemporalCase("diffRaceSameCurve", Map.of(
-                "race", "Zerg", "mmr", 4500,
-                "economyCurve", List.of(
+                "race", string("Zerg"), "mmr", number(4500),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), "c2");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("race", string("Terran"), "economyCurve", List.of(
+                                Map.of("race", string("Terran"), "economyCurve", structList(
                                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
@@ -1499,16 +1499,16 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_weightOverride_temporalFieldDominates() {
         registerTemporalSchema();
         storeTemporalCase("sameRaceDiffCurve", Map.of(
-                "race", "Terran",
-                "economyCurve", List.of(
+                "race", string("Terran"),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(200), "army", number(100), "posture", string("AGGRESSIVE")))), "c1");
         storeTemporalCase("diffRaceSameCurve", Map.of(
-                "race", "Zerg",
-                "economyCurve", List.of(
+                "race", string("Zerg"),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), "c2");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("race", string("Terran"), "economyCurve", List.of(
+                                Map.of("race", string("Terran"), "economyCurve", structList(
                                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), 10)
                             .withWeight("economyCurve", 10.0).withWeight("race", 0.1)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
@@ -1523,14 +1523,13 @@ public abstract class CbrCaseMemoryStoreContractTest {
         var curve = List.of(
                 Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                 Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")));
-        storeTemporalCase("game", Map.of("race", string("Terran"), "economyCurve", curve), "rt1");
+        storeTemporalCase("game", Map.of("race", string("Terran"), "economyCurve", structList(curve)), "rt1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game", Map.of("race", string("Terran")), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
-        @SuppressWarnings("unchecked")
-        var retrieved = (List<Map<String, FeatureValue>>) results.get(0).cbrCase().features().get("economyCurve");
+        var retrieved = ((FeatureValue.StructListVal) results.get(0).cbrCase().features().get("economyCurve")).items();
         assertThat(retrieved).hasSize(2);
     }
 
@@ -1538,14 +1537,13 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_storeAndRetrieve_roundTrip() {
         registerTemporalSchema();
         storeTemporalCase("game", Map.of("race", string("Terran"),
-                                         "phaseProgression", List.of("MACRO", "AGGRESSIVE", "ALL_IN")), "rt2");
+                                         "phaseProgression", stringList("MACRO", "AGGRESSIVE", "ALL_IN")), "rt2");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game", Map.of("race", string("Terran")), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
-        @SuppressWarnings("unchecked")
-        var retrieved = (List<String>) results.get(0).cbrCase().features().get("phaseProgression");
+        var retrieved = ((FeatureValue.StringListVal) results.get(0).cbrCase().features().get("phaseProgression")).values();
         assertThat(retrieved).containsExactly("MACRO", "AGGRESSIVE", "ALL_IN");
     }
 
@@ -1561,10 +1559,10 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
         store().store(
                 new FeatureVectorCbrCase("problem", "solution", null, null, Map.of(
-                        "race", "Terran",
-                        "tags", List.of("aggro", "fast"),
-                        "trajectory", List.of(Map.<String, FeatureValue>of("t", number(1), "v", number(50))),
-                        "phases", List.of("A", "B"))),
+                        "race", string("Terran"),
+                        "tags", stringList("aggro", "fast"),
+                        "trajectory", structList(Map.<String, FeatureValue>of("t", number(1), "v", number(50))),
+                        "phases", stringList("A", "B"))),
                 "mixed", ENTITY, CBR, TENANT, "mixed-1");
 
         var query = CbrQuery.of(TENANT, CBR, "mixed", Map.of("race", string("Terran")), 10)
@@ -1577,16 +1575,16 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_flatFeatureFilter_reducesCandidatesBeforeDtw() {
         registerTemporalSchema();
         storeTemporalCase("terran-game", Map.of(
-                "race", "Terran",
-                "economyCurve", List.of(
+                "race", string("Terran"),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), "t1");
         storeTemporalCase("zerg-game", Map.of(
-                "race", "Zerg",
-                "economyCurve", List.of(
+                "race", string("Zerg"),
+                "economyCurve", structList(
                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), "z1");
 
         var query = CbrQuery.of(TENANT, CBR, "temporal-game",
-                                Map.of("race", string("Terran"), "economyCurve", List.of(
+                                Map.of("race", string("Terran"), "economyCurve", structList(
                                         Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")))), 10)
                             .withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
@@ -1608,8 +1606,8 @@ public abstract class CbrCaseMemoryStoreContractTest {
                                                                            FeatureField.categorical("posture")),
                                                    FeatureField.discreteSequence("phaseProgression",
                                                                                  new SimilaritySpec.EditDistanceSpec(Map.of(
-                                                                                         "MACRO", Map.of("DEFENSIVE", number(0.8), "AGGRESSIVE", number(0.3)),
-                                                                                         "DEFENSIVE", Map.of("AGGRESSIVE", number(0.1)))))));
+                                                                                         "MACRO", Map.of("DEFENSIVE", 0.8, "AGGRESSIVE", 0.3),
+                                                                                         "DEFENSIVE", Map.of("AGGRESSIVE", 0.1))))));
     }
 
     private String storeTemporalSpecCase(String problem, Map<String, FeatureValue> features, String caseId) {
@@ -1649,19 +1647,19 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_dtwSpec_affectsRetrieval() {
         registerTemporalSchemaWithSpecs();
         storeTemporalSpecCase("close match", Map.of(
-                                      "race", "Terran",
-                                      "economyCurve", List.of(
+                                      "race", string("Terran"),
+                                      "economyCurve", structList(
                                               Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                                               Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")))),
                               "close");
         storeTemporalSpecCase("far match", Map.of(
-                                      "race", "Terran",
-                                      "economyCurve", List.of(
+                                      "race", string("Terran"),
+                                      "economyCurve", structList(
                                               Map.<String, FeatureValue>of("minute", number(1), "economy", number(400), "army", number(150), "posture", string("AGGRESSIVE")),
                                               Map.<String, FeatureValue>of("minute", number(3), "economy", number(100), "army", number(50), "posture", string("DEFENSIVE")))),
                               "far");
         var query = CbrQuery.of(TENANT, CBR, "temporal-game-specs", Map.of(
-                                        "economyCurve", List.of(
+                                        "economyCurve", structList(
                                                 Map.<String, FeatureValue>of("minute", number(1), "economy", number(32), "army", number(2), "posture", string("MACRO")),
                                                 Map.<String, FeatureValue>of("minute", number(3), "economy", number(47), "army", number(7), "posture", string("MACRO")))),
                                 10).withRetrievalMode(RetrievalMode.FEATURE_ONLY);
@@ -1674,15 +1672,15 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_discreteSequence_editDistanceSpec_affectsRetrieval() {
         registerTemporalSchemaWithSpecs();
         storeTemporalSpecCase("defensive", Map.of(
-                                      "race", "Terran",
-                                      "phaseProgression", List.of("MACRO", "DEFENSIVE")),
+                                      "race", string("Terran"),
+                                      "phaseProgression", stringList("MACRO", "DEFENSIVE")),
                               "def");
         storeTemporalSpecCase("aggressive", Map.of(
-                                      "race", "Terran",
-                                      "phaseProgression", List.of("MACRO", "AGGRESSIVE")),
+                                      "race", string("Terran"),
+                                      "phaseProgression", stringList("MACRO", "AGGRESSIVE")),
                               "agg");
         var query = CbrQuery.of(TENANT, CBR, "temporal-game-specs", Map.of(
-                                        "phaseProgression", List.of("MACRO", "MACRO")),
+                                        "phaseProgression", stringList("MACRO", "MACRO")),
                                 10).withRetrievalMode(RetrievalMode.FEATURE_ONLY);
         var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
         assertThat(results).hasSizeGreaterThanOrEqualTo(2);
@@ -1693,13 +1691,13 @@ public abstract class CbrCaseMemoryStoreContractTest {
     void temporal_timeSeries_windowedDtw_similarResult() {
         registerTemporalSchemaWithSpecs();
         storeTemporalSpecCase("windowed test", Map.of(
-                                      "race", "Terran",
-                                      "economyCurve", List.of(
+                                      "race", string("Terran"),
+                                      "economyCurve", structList(
                                               Map.<String, FeatureValue>of("minute", number(1), "economy", number(30), "army", number(0), "posture", string("MACRO")),
                                               Map.<String, FeatureValue>of("minute", number(3), "economy", number(45), "army", number(5), "posture", string("MACRO")))),
                               "w1");
         var query = CbrQuery.of(TENANT, CBR, "temporal-game-specs", Map.of(
-                                        "economyCurve", List.of(
+                                        "economyCurve", structList(
                                                 Map.<String, FeatureValue>of("minute", number(1), "economy", number(32), "army", number(2), "posture", string("MACRO")),
                                                 Map.<String, FeatureValue>of("minute", number(3), "economy", number(43), "army", number(3), "posture", string("MACRO")))),
                                 10).withRetrievalMode(RetrievalMode.FEATURE_ONLY);

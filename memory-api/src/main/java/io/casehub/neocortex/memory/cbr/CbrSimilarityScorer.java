@@ -91,8 +91,58 @@ public final class CbrSimilarityScorer {
         return new SimilarityBreakdown(score, featureSims);
     }
 
+    public static SimilarityBreakdown scoreDetailed(Map<String, FeatureValue> queryFeatures,
+                                                    Map<String, FeatureValue> caseFeatures,
+                                                    Map<String, Double> weights,
+                                                    CbrFeatureSchema schema,
+                                                    Map<String, LocalSimilarityFunction> overrides,
+                                                    double dtwAbandonCostThreshold) {
+        Objects.requireNonNull(overrides, "overrides");
+        if (queryFeatures.isEmpty()) {return new SimilarityBreakdown(1.0, Map.of());}
+        if (schema == null) {return new SimilarityBreakdown(1.0, Map.of());}
+
+        double              weightedSum      = 0.0;
+        double              totalWeight      = 0.0;
+        Map<String, Double> rawContributions = new java.util.LinkedHashMap<>();
+
+        for (Map.Entry<String, FeatureValue> entry : queryFeatures.entrySet()) {
+            FeatureField field = findField(schema, entry.getKey());
+            if (field == null) {continue;}
+            if (field instanceof FeatureField.CategoricalList
+                || field instanceof FeatureField.NumericList
+                || field instanceof FeatureField.NestedObject
+                || field instanceof FeatureField.ObjectList) {continue;}
+
+            double       weight    = weights.getOrDefault(entry.getKey(), 1.0);
+            FeatureValue caseValue = caseFeatures.get(entry.getKey());
+            double localSim = caseValue == null ? 0.0
+                                                : localSimilarity(field, entry.getValue(), caseValue, overrides, dtwAbandonCostThreshold);
+
+            double contribution = weight * localSim;
+            weightedSum += contribution;
+            totalWeight += weight;
+            rawContributions.put(entry.getKey(), contribution);
+        }
+
+        double              score       = totalWeight > 0 ? weightedSum / totalWeight : 1.0;
+        Map<String, Double> featureSims = new java.util.LinkedHashMap<>();
+        if (totalWeight > 0) {
+            for (var e : rawContributions.entrySet()) {
+                featureSims.put(e.getKey(), e.getValue() / totalWeight);
+            }
+        }
+        return new SimilarityBreakdown(score, featureSims);
+    }
+
+
     private static double localSimilarity(FeatureField field, FeatureValue queryVal, FeatureValue caseVal,
                                           Map<String, LocalSimilarityFunction> overrides) {
+        return localSimilarity(field, queryVal, caseVal, overrides, Double.POSITIVE_INFINITY);
+    }
+
+    private static double localSimilarity(FeatureField field, FeatureValue queryVal, FeatureValue caseVal,
+                                          Map<String, LocalSimilarityFunction> overrides,
+                                          double dtwAbandonCostThreshold) {
         LocalSimilarityFunction override = overrides.get(field.name());
         if (override != null) {return override.compute(queryVal, caseVal);}
 
@@ -104,7 +154,7 @@ public final class CbrSimilarityScorer {
             case FeatureField.NumericList nl -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.NestedObject no -> throw new IllegalStateException("Structured field in scorer");
             case FeatureField.ObjectList ol -> throw new IllegalStateException("Structured field in scorer");
-            case FeatureField.TimeSeries ts -> dtwSimilarity(ts, queryVal, caseVal);
+            case FeatureField.TimeSeries ts -> dtwSimilarity(ts, queryVal, caseVal, dtwAbandonCostThreshold);
             case FeatureField.DiscreteSequence ds -> editDistanceSimilarity(ds, queryVal, caseVal);
         };
     }
@@ -175,12 +225,14 @@ public final class CbrSimilarityScorer {
     }
 
     private static double dtwSimilarity(FeatureField.TimeSeries ts,
-                                        FeatureValue queryVal, FeatureValue caseVal) {
+                                        FeatureValue queryVal, FeatureValue caseVal,
+                                        double abandonCostThreshold) {
         WarpingConstraint constraint = ts.similaritySpec() instanceof SimilaritySpec.DtwSpec ds
                                        ? ds.constraint() : new WarpingConstraint.Unconstrained();
         if (queryVal instanceof FeatureValue.StructListVal qObs
             && caseVal instanceof FeatureValue.StructListVal cObs) {
-            return DtwSimilarity.compute(qObs.items(), cObs.items(), ts, constraint).score();
+            return DtwSimilarity.compute(qObs.items(), cObs.items(), ts, constraint,
+                                         abandonCostThreshold).score();
         }
         return 0.0;
     }

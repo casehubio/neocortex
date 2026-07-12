@@ -1,11 +1,11 @@
 package io.casehub.neocortex.memory.cbr;
 
-import static io.casehub.neocortex.memory.cbr.FeatureValue.*;
-
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
 import java.util.Map;
 
+import static io.casehub.neocortex.memory.cbr.FeatureValue.number;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
@@ -261,4 +261,45 @@ class DtwSimilarityTest {
     }
 
 
+    @Test
+    void earlyAbandon_tightThreshold_returnsZero() {
+        var query   = List.of(obs(1, 0.0), obs(2, 0.0));
+        var caseSeq = List.of(obs(1, 100.0), obs(2, 100.0));
+        DtwResult result = DtwSimilarity.compute(query, caseSeq, SCHEMA,
+                                                 new WarpingConstraint.Unconstrained(), 0.001);
+        assertThat(result.score()).isEqualTo(0.0);
+        assertThat(result.alignment()).isEmpty();
+    }
+
+    @Test
+    void earlyAbandon_looseThreshold_completesNormally() {
+        var obs = obs(1, 50.0);
+        DtwResult result = DtwSimilarity.compute(List.of(obs), List.of(obs), SCHEMA,
+                                                 new WarpingConstraint.Unconstrained(), 1000.0);
+        assertThat(result.score()).isEqualTo(1.0);
+        assertThat(result.alignment()).isNotEmpty();
+    }
+
+    @Test
+    void earlyAbandon_infinity_behavesLikeNoAbandon() {
+        var       query     = List.of(obs(1, 10.0));
+        var       caseSeq   = List.of(obs(1, 90.0));
+        DtwResult noAbandon = DtwSimilarity.compute(query, caseSeq, SCHEMA);
+        DtwResult withInf = DtwSimilarity.compute(query, caseSeq, SCHEMA,
+                                                  new WarpingConstraint.Unconstrained(), Double.POSITIVE_INFINITY);
+        assertThat(withInf.score()).isEqualTo(noAbandon.score());
+    }
+
+    @Test
+    void earlyAbandon_worksWithSakoeChibaBand() {
+        var query   = List.of(obs(1, 0.0), obs(2, 0.0), obs(3, 0.0));
+        var caseSeq = List.of(obs(1, 100.0), obs(2, 100.0), obs(3, 100.0));
+        DtwResult result = DtwSimilarity.compute(query, caseSeq, SCHEMA,
+                                                 new WarpingConstraint.SakoeChibaBand(1), 0.001);
+        assertThat(result.score()).isEqualTo(0.0);
+    }
+
+    private static Map<String, FeatureValue> obs(double time, double val) {
+        return Map.of("t", FeatureValue.number(time), "val", FeatureValue.number(val));
+    }
 }

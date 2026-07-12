@@ -18,6 +18,14 @@ public final class DtwSimilarity {
                                     List<Map<String, FeatureValue>> caseSeq,
                                     FeatureField.TimeSeries schema,
                                     WarpingConstraint constraint) {
+        return compute(query, caseSeq, schema, constraint, Double.POSITIVE_INFINITY);
+    }
+
+    public static DtwResult compute(List<Map<String, FeatureValue>> query,
+                                    List<Map<String, FeatureValue>> caseSeq,
+                                    FeatureField.TimeSeries schema,
+                                    WarpingConstraint constraint,
+                                    double abandonCostThreshold) {
         int n = query.size();
         int m = caseSeq.size();
         if (n == 0 && m == 0) {return new DtwResult(1.0, List.of());}
@@ -37,10 +45,17 @@ public final class DtwSimilarity {
             int jStart = computeJStart(i, n, m, constraint);
             int jEnd   = computeJEnd(i, n, m, constraint);
             if (jStart > jEnd) {return new DtwResult(0.0, List.of());}
+
+            double rowMin = Double.MAX_VALUE;
             for (int j = jStart; j <= jEnd; j++) {
                 double dist = observationDistance(query.get(i - 1), caseSeq.get(j - 1), numericFields);
                 cost[i][j] = dist + Math.min(cost[i - 1][j],
                                              Math.min(cost[i][j - 1], cost[i - 1][j - 1]));
+                rowMin     = Math.min(rowMin, cost[i][j]);
+            }
+
+            if (rowMin > abandonCostThreshold) {
+                return new DtwResult(0.0, List.of());
             }
         }
 
@@ -51,6 +66,7 @@ public final class DtwSimilarity {
         List<AlignmentPair> path = backtrace(cost, n, m, constraint);
         return new DtwResult(score, path);
     }
+
 
     private static List<AlignmentPair> backtrace(double[][] cost, int n, int m,
                                                  WarpingConstraint constraint) {

@@ -11,8 +11,11 @@ import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.CbrSimilarityScorer;
 import io.casehub.neocortex.memory.cbr.FeatureField;
 import io.casehub.neocortex.memory.cbr.FeatureValue;
+import io.casehub.neocortex.memory.cbr.LbKeogh;
 import io.casehub.neocortex.memory.cbr.RetrievalMode;
 import io.casehub.neocortex.memory.cbr.ScoredCbrCase;
+import io.casehub.neocortex.memory.cbr.SimilaritySpec;
+import io.casehub.neocortex.memory.cbr.WarpingConstraint;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;
@@ -76,26 +79,59 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
             CbrFeatureValidator.validateFilters(query.filters(), schema);
         }
 
+        List<FeatureField.TimeSeries> dtwBandFields = schema == null ? List.of()
+            : schema.fields().stream()
+                .filter(f -> f instanceof FeatureField.TimeSeries ts
+                    && ts.similaritySpec() instanceof SimilaritySpec.DtwSpec ds
+                    && ds.constraint() instanceof WarpingConstraint.SakoeChibaBand)
+                .map(f -> (FeatureField.TimeSeries) f)
+                .toList();
+
         List<ScoredCbrCase<C>> candidates = new ArrayList<>();
         for (StoredCase stored : cases) {
-            if (!stored.tenantId().equals(query.tenantId())) {continue;}
-            if (!stored.domain().equals(query.domain())) {continue;}
-            if (!stored.caseType().equals(query.caseType())) {continue;}
-            if (query.notBefore() != null && stored.storedAt().isBefore(query.notBefore())) {continue;}
-            if (!caseClass.isInstance(stored.cbrCase())) {continue;}
+            if (!stored.tenantId().equals(query.tenantId())) continue;
+            if (!stored.domain().equals(query.domain())) continue;
+            if (!stored.caseType().equals(query.caseType())) continue;
+            if (query.notBefore() != null && stored.storedAt().isBefore(query.notBefore())) continue;
+            if (!caseClass.isInstance(stored.cbrCase())) continue;
 
-            if (!matchesFilters(stored.cbrCase(), query.filters(), schema)) {continue;}
+            if (!matchesFilters(stored.cbrCase(), query.filters(), schema)) continue;
+
+            double abandonCost = Double.POSITIVE_INFINITY;
+            if (!dtwBandFields.isEmpty() && candidates.size() >= query.topK()) {
+                double kthScore = candidates.get(query.topK() - 1).score();
+                if (kthScore > 0) {
+                    boolean pruned = false;
+                    for (FeatureField.TimeSeries ts : dtwBandFields) {
+                        int windowSize = ((WarpingConstraint.SakoeChibaBand) ((SimilaritySpec.DtwSpec) ts.similaritySpec()).constraint()).windowSize();
+                        FeatureValue queryTs = query.features().get(ts.name());
+                        FeatureValue caseTs = stored.cbrCase().features().get(ts.name());
+                        if (queryTs instanceof FeatureValue.StructListVal qObs
+                            && caseTs instanceof FeatureValue.StructListVal cObs) {
+                            int maxLen = Math.max(qObs.items().size(), cObs.items().size());
+                            abandonCost = (1.0 / kthScore - 1.0) * maxLen;
+                            LbKeogh.Envelope env = LbKeogh.computeEnvelope(cObs.items(), ts, windowSize);
+                            if (LbKeogh.lowerBound(qObs.items(), env, ts) > abandonCost) {
+                                pruned = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (pruned) continue;
+                }
+            }
 
             CbrSimilarityScorer.SimilarityBreakdown breakdown = CbrSimilarityScorer.scoreDetailed(
-                    query.features(), stored.cbrCase().features(), query.weights(), schema, Map.of());
+                    query.features(), stored.cbrCase().features(), query.weights(), schema, Map.of(),
+                    abandonCost);
 
             if (breakdown.score() >= query.minSimilarity()) {
                 candidates.add(new ScoredCbrCase<>((C) stored.cbrCase(), breakdown.score(), false,
                                                    breakdown.featureSimilarities()));
+                candidates.sort((a, b) -> Double.compare(b.score(), a.score()));
             }
         }
 
-        candidates.sort((a, b) -> Double.compare(b.score(), a.score()));
         List<ScoredCbrCase<C>> results = candidates.size() <= query.topK()
                                          ? candidates
                                          : candidates.subList(0, query.topK());
