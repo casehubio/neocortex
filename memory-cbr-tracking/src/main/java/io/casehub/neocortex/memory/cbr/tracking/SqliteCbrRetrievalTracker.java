@@ -5,10 +5,15 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import io.casehub.neocortex.fusion.FusionStrategy;
 import io.casehub.neocortex.memory.MemoryDomain;
+import io.casehub.neocortex.memory.cbr.CbrFilter;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.CbrRetrievalTrace;
 import io.casehub.neocortex.memory.cbr.CbrRetrievalTracker;
+import io.casehub.neocortex.memory.cbr.FeatureValue;
+import io.casehub.neocortex.memory.cbr.NumericRange;
+import io.casehub.neocortex.memory.cbr.RetrievalMode;
 import io.casehub.neocortex.memory.cbr.ScoredCbrCase;
 import io.quarkus.scheduler.Scheduled;
 import jakarta.annotation.PostConstruct;
@@ -26,9 +31,11 @@ import java.sql.SQLException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @ApplicationScoped
 public class SqliteCbrRetrievalTracker implements CbrRetrievalTracker {
@@ -36,6 +43,8 @@ public class SqliteCbrRetrievalTracker implements CbrRetrievalTracker {
     private static final Logger LOG = Logger.getLogger(SqliteCbrRetrievalTracker.class);
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final TypeReference<List<CbrRetrievalTrace.TracedCase>> TRACED_LIST_TYPE =
+            new TypeReference<>() {};
+    private static final TypeReference<Map<String, Object>> MAP_TYPE =
             new TypeReference<>() {};
 
     private HikariDataSource dataSource;
@@ -106,13 +115,7 @@ public class SqliteCbrRetrievalTracker implements CbrRetrievalTracker {
         String queryJson;
         try {
             resultsJson = MAPPER.writeValueAsString(traced);
-            queryJson = MAPPER.writeValueAsString(Map.of(
-                    "caseType", query.caseType(),
-                    "tenantId", query.tenantId(),
-                    "domain", query.domain().name(),
-                    "retrievalMode", query.retrievalMode().name(),
-                    "topK", query.topK(),
-                    "minSimilarity", query.minSimilarity()));
+            queryJson = MAPPER.writeValueAsString(serializeQuery(query));
         } catch (JsonProcessingException e) {
             throw new RuntimeException("Failed to serialize trace", e);
         }
@@ -151,11 +154,12 @@ public class SqliteCbrRetrievalTracker implements CbrRetrievalTracker {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     String traceId = rs.getString("trace_id");
+                    String queryJsonStr = rs.getString("query_json");
                     String resultsJson = rs.getString("results_json");
                     String timestamp = rs.getString("timestamp");
 
                     List<CbrRetrievalTrace.TracedCase> results = MAPPER.readValue(resultsJson, TRACED_LIST_TYPE);
-                    CbrQuery query = CbrQuery.of(tenantId, domain, caseType, Map.of(), 1);
+                    CbrQuery query = deserializeQuery(MAPPER.readValue(queryJsonStr, MAP_TYPE));
                     traces.add(new CbrRetrievalTrace(traceId, query, results, Instant.parse(timestamp)));
                 }
             }
@@ -187,5 +191,85 @@ public class SqliteCbrRetrievalTracker implements CbrRetrievalTracker {
         } catch (Exception e) {
             LOG.warn("Failed to purge expired CBR retrieval traces", e);
         }
+    }
+
+    static Map<String, Object> serializeQuery(CbrQuery query) {
+        var map = new LinkedHashMap<String, Object>();
+        map.put("caseType", query.caseType());
+        map.put("tenantId", query.tenantId());
+        map.put("domain", query.domain().name());
+        map.put("retrievalMode", query.retrievalMode().name());
+        map.put("topK", query.topK());
+        map.put("minSimilarity", query.minSimilarity());
+        map.put("vectorWeight", query.vectorWeight());
+        map.put("fusionStrategy", query.fusionStrategy().name());
+        map.put("features", FeatureValue.toRawMap(query.features()));
+        if (query.problem() != null) map.put("problem", query.problem());
+        if (query.notBefore() != null) map.put("notBefore", query.notBefore().toString());
+        if (!query.weights().isEmpty()) map.put("weights", query.weights());
+        if (!query.filters().isEmpty()) {
+            var filterMap = new LinkedHashMap<String, Object>();
+            query.filters().forEach((k, v) -> filterMap.put(k, serializeFilter(v)));
+            map.put("filters", filterMap);
+        }
+        return map;
+    }
+
+    @SuppressWarnings("unchecked")
+    static CbrQuery deserializeQuery(Map<String, Object> map) {
+        String ct = (String) map.get("caseType");
+        String tid = (String) map.get("tenantId");
+        MemoryDomain dom = new MemoryDomain((String) map.get("domain"));
+        RetrievalMode mode = RetrievalMode.valueOf((String) map.get("retrievalMode"));
+        int topK = ((Number) map.get("topK")).intValue();
+        double minSim = ((Number) map.get("minSimilarity")).doubleValue();
+        double vecW = ((Number) map.getOrDefault("vectorWeight", 0.5)).doubleValue();
+        FusionStrategy fusion = FusionStrategy.valueOf((String) map.getOrDefault("fusionStrategy", "RRF"));
+        Map<String, FeatureValue> features = map.containsKey("features")
+                ? FeatureValue.toFeatureMap((Map<String, Object>) map.get("features"))
+                : Map.of();
+        String problem = (String) map.get("problem");
+        Instant notBefore = map.containsKey("notBefore") ? Instant.parse((String) map.get("notBefore")) : null;
+        Map<String, Double> weights = map.containsKey("weights")
+                ? ((Map<String, Object>) map.get("weights")).entrySet().stream()
+                    .collect(Collectors.toMap(Map.Entry::getKey, e -> ((Number) e.getValue()).doubleValue()))
+                : Map.of();
+        Map<String, CbrFilter> filters = map.containsKey("filters")
+                ? ((Map<String, Object>) map.get("filters")).entrySet().stream()
+                    .collect(Collectors.toMap(Map.Entry::getKey, e -> deserializeFilter((Map<String, Object>) e.getValue())))
+                : Map.of();
+        return new CbrQuery(tid, dom, ct, features, filters, weights,
+                topK, minSim, notBefore, problem, vecW, mode, fusion);
+    }
+
+    static Map<String, Object> serializeFilter(CbrFilter filter) {
+        return switch (filter) {
+            case CbrFilter.Contains c -> Map.of("type", "Contains", "value", c.value());
+            case CbrFilter.ContainsAll c -> Map.of("type", "ContainsAll", "values", c.values());
+            case CbrFilter.ContainsAny c -> Map.of("type", "ContainsAny", "values", c.values());
+            case CbrFilter.HasMatch c -> Map.of("type", "HasMatch", "subFields", FeatureValue.toRawMap(c.subFields()));
+            case CbrFilter.NotContains c -> Map.of("type", "NotContains", "value", c.value());
+            case CbrFilter.NotContainsAny c -> Map.of("type", "NotContainsAny", "values", c.values());
+            case CbrFilter.ContainsRange c -> Map.of("type", "ContainsRange", "min", c.range().min(), "max", c.range().max());
+            case CbrFilter.AllOf c -> Map.of("type", "AllOf", "filters", c.filters().stream().map(SqliteCbrRetrievalTracker::serializeFilter).toList());
+        };
+    }
+
+    @SuppressWarnings("unchecked")
+    static CbrFilter deserializeFilter(Map<String, Object> map) {
+        String type = (String) map.get("type");
+        return switch (type) {
+            case "Contains" -> CbrFilter.contains((String) map.get("value"));
+            case "ContainsAll" -> CbrFilter.containsAll((List<String>) map.get("values"));
+            case "ContainsAny" -> CbrFilter.containsAny((List<String>) map.get("values"));
+            case "HasMatch" -> CbrFilter.hasMatch(FeatureValue.toFeatureMap((Map<String, Object>) map.get("subFields")));
+            case "NotContains" -> CbrFilter.notContains((String) map.get("value"));
+            case "NotContainsAny" -> CbrFilter.notContainsAny((List<String>) map.get("values"));
+            case "ContainsRange" -> CbrFilter.containsRange(NumericRange.of(
+                    ((Number) map.get("min")).doubleValue(), ((Number) map.get("max")).doubleValue()));
+            case "AllOf" -> CbrFilter.allOf(((List<Map<String, Object>>) map.get("filters")).stream()
+                    .map(SqliteCbrRetrievalTracker::deserializeFilter).toArray(CbrFilter[]::new));
+            default -> throw new IllegalArgumentException("Unknown filter type: " + type);
+        };
     }
 }

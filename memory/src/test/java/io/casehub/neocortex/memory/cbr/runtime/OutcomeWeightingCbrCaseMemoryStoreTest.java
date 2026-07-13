@@ -7,6 +7,7 @@ import io.casehub.neocortex.memory.cbr.CbrCaseMemoryStore;
 import io.casehub.neocortex.memory.cbr.CbrFeatureSchema;
 import io.casehub.neocortex.memory.cbr.CbrOutcome;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
+import io.casehub.neocortex.memory.cbr.OutcomeWeightingFunction;
 import io.casehub.neocortex.memory.cbr.FeatureVectorCbrCase;
 import io.casehub.neocortex.memory.cbr.ScoredCbrCase;
 import org.junit.jupiter.api.Test;
@@ -78,6 +79,16 @@ class OutcomeWeightingCbrCaseMemoryStoreTest {
         var decorator = new OutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class);
         assertThat(results).isEmpty();
+    }
+
+    @Test void customWeightingFunction_applied() {
+        var c = testCase("p", 0.8);
+        var delegate = stubDelegate(List.of(
+                new ScoredCbrCase<>(c, "c1", 0.9, false, Map.of())));
+        OutcomeWeightingFunction custom = (sim, conf) -> sim * conf;
+        var decorator = new OutcomeWeightingCbrCaseMemoryStore(delegate, custom);
+        var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class);
+        assertThat(results.getFirst().score()).isCloseTo(0.9 * 0.8, within(1e-9));
     }
 
     @Test void resortsAfterWeighting() {

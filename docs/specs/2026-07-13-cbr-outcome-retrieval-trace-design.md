@@ -370,6 +370,7 @@ chain). Tests use a mock delegate and verify weighting behavior in isolation:
 | `casehub.cbr.outcome-weighting.enabled` | `false` | memory |
 | `casehub.cbr.outcome-weighting.influence` | `0.3` | memory |
 | `casehub.cbr.tracking.enabled` | `false` | memory-cbr-tracking |
-| `casehub.cbr.tracking.retention.days` | `90` | memory-cbr-tracking |
+| `casehub.cbr.tracking.retention-days` | `90` | memory-cbr-tracking |
 | `casehub.cbr.tracking.sqlite.path` | — | memory-cbr-tracking |
-| `casehub.cbr.tracking.sqlite.pool.max-size` | `5` | memory-cbr-tracking |
+| `casehub.cbr.tracking.sqlite.pool-max-size` | `5` | memory-cbr-tracking |
+| `casehub.cbr.tracking.sqlite.busy-timeout-ms` | `5000` | memory-cbr-tracking |
