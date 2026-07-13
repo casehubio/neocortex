@@ -17,9 +17,15 @@ A `PlanAdapter` SPI in `memory-api` that transforms a retrieved `PlanCbrCase` in
 ### Position in the data flow
 
 ```
-retrieveSimilar() → [reranking] → [outcome weighting] → [tracking]
-    → PlanAdapter.adapt() ← NEW
-    → map to RetrievedExperience → routing strategies
+caller → retrieveSimilar()
+           ↓ (passes through decorator chain: Tracking @50 → OutcomeWeighting @65 → Reranking @75 → Base)
+         List<ScoredCbrCase<PlanCbrCase>>
+           ↓
+         PlanAdapter.adapt(each) ← NEW
+           ↓
+         map AdaptedPlan → RetrievedExperience
+           ↓
+         routing strategies
 ```
 
 The adapter sits between retrieval (storage-layer concern) and consumption (routing-layer concern). It is NOT a `@Decorator` on `CbrCaseMemoryStore` — it's a separate SPI called by the consumer between retrieval and consumption. Reasons:
@@ -39,12 +45,13 @@ The adapter sits between retrieval (storage-layer concern) and consumption (rout
 ```java
 package io.casehub.neocortex.memory.cbr;
 
-@FunctionalInterface
 public interface PlanAdapter {
     AdaptedPlan adapt(ScoredCbrCase<PlanCbrCase> retrieved,
                       Map<String, FeatureValue> currentFeatures);
 }
 ```
+
+Not `@FunctionalInterface` — unlike `OutcomeWeightingFunction` (which is genuinely a math function `(double, double) -> double`), `PlanAdapter` is a domain SPI that may acquire lifecycle methods (e.g., `supports(CbrCase)`) as the platform evolves. Matches the convention of other CBR SPIs (`CbrCaseMemoryStore`, `CbrRetrievalTracker`, `ExplanationRenderer`) — none of which are `@FunctionalInterface`.
 
 The context parameter is the current case's feature map — the same data that drove retrieval. Engine-specific context (available workers, trust scores, capability registry) is injected by the implementation via CDI, not passed through the SPI method. This keeps the SPI in Tier 1 (zero engine deps).
 
@@ -68,6 +75,7 @@ public record AdaptedStep(
     String bindingName,
     String capabilityName,
     String workerName,
+    String stepOutcome,
     int priority,
     Map<String, Object> parameters,
     AdaptationAction action,
@@ -79,7 +87,12 @@ public record AdaptedStep(
         if (priority < 0) throw new IllegalArgumentException("priority must be >= 0");
         parameters = parameters != null ? Map.copyOf(parameters) : Map.of();
         Objects.requireNonNull(action, "action");
-        // workerName nullable (REMOVED steps)
+        // workerName nullable — REMOVED steps (no worker to assign) and
+        //   ADDED steps (worker selection is the routing strategy's job)
+        // stepOutcome nullable — null for ADDED steps (no historical execution).
+        //   For RETAINED/BOOSTED/SUPPRESSED/SUBSTITUTED: carries the original
+        //   PlanTrace.stepOutcome (a RoutingOutcome name string). Required by
+        //   CbrAgentRoutingStrategy.analyseExperiences() for weighted success rates.
         // reason nullable (RETAINED steps)
     }
 }
@@ -100,11 +113,13 @@ public enum AdaptationAction {
 
 ### AdaptationTrace
 
-Audit record analogous to `CbrRetrievalTrace`:
+Audit record for a single plan adaptation. Captures what was adapted and the
+context that drove the adaptation, for compliance and debugging.
 
 ```java
 public record AdaptationTrace(
     String traceId,
+    String retrievalTraceId,
     String sourceCaseId,
     double sourceScore,
     List<AdaptedStep> steps,
@@ -119,6 +134,10 @@ public record AdaptationTrace(
         currentFeatures = Map.copyOf(currentFeatures);
         Objects.requireNonNull(timestamp, "timestamp");
         // sourceCaseId nullable (when caseId unavailable)
+        // retrievalTraceId nullable — links to the CbrRetrievalTrace that
+        //   produced the source case, establishing full provenance from
+        //   retrieval through adaptation. Null when adaptation is triggered
+        //   outside the retrieval flow or when tracking is disabled.
     }
 }
 ```
@@ -137,6 +156,65 @@ public record CbrAdaptationRecorded(AdaptationTrace trace) {
 
 No dedicated `AdaptationTracker` SPI — the CDI event is sufficient. If persistent tracking becomes needed, it follows the `memory-cbr-tracking` pattern.
 
+### TrackingPlanAdapter (decorator)
+
+Fires `CbrAdaptationRecorded` — same pattern as `TrackingCbrCaseMemoryStore` fires `CbrRetrievalRecorded`.
+
+```java
+@Decorator
+@Priority(50)
+@IfBuildProperty(name = "casehub.cbr.adaptation-tracking.enabled", stringValue = "true")
+public class TrackingPlanAdapter implements PlanAdapter {
+
+    private final PlanAdapter delegate;
+    private final Consumer<CbrAdaptationRecorded> eventSink;
+
+    @Inject
+    TrackingPlanAdapter(@Delegate @Any PlanAdapter delegate,
+                        Event<CbrAdaptationRecorded> recordedEvent) {
+        this(delegate, recordedEvent::fire);
+    }
+
+    TrackingPlanAdapter(PlanAdapter delegate,
+                        Consumer<CbrAdaptationRecorded> eventSink) {
+        this.delegate = delegate;
+        this.eventSink = eventSink;
+    }
+
+    @Override
+    public AdaptedPlan adapt(ScoredCbrCase<PlanCbrCase> retrieved,
+                             Map<String, FeatureValue> currentFeatures) {
+        AdaptedPlan result = delegate.adapt(retrieved, currentFeatures);
+        try {
+            var trace = new AdaptationTrace(
+                UUID.randomUUID().toString(),
+                null,  // retrievalTraceId — set by engine integration if available
+                retrieved.caseId(),
+                retrieved.score(),
+                result.steps(),
+                currentFeatures,
+                Instant.now()
+            );
+            eventSink.accept(new CbrAdaptationRecorded(trace));
+        } catch (Exception e) {
+            LOG.warn("CBR adaptation tracking failed — returning result unchanged", e);
+        }
+        return result;
+    }
+}
+```
+
+Responsibilities:
+1. **traceId generation** — UUID, generated by the decorator
+2. **timestamp capture** — `Instant.now()` after adaptation completes
+3. **trace assembly** — builds `AdaptationTrace` from the `ScoredCbrCase` input, `currentFeatures` input, and `AdaptedPlan` output
+4. **event firing** — `CbrAdaptationRecorded` via CDI `Event.fire()`
+5. **failure isolation** — tracking failure never breaks adaptation (warn + return result unchanged)
+
+Opt-in via `@IfBuildProperty`, matching the retrieval tracking pattern. Trace creation happens even when the adapter is a no-op (consistent with retrieval tracking which records all retrievals, not just interesting ones).
+
+The `retrievalTraceId` field is null at this layer because the decorator has no access to the retrieval trace. Engine integration (casehubio/engine#727) can set it by wrapping the adapter call with a subclass or by constructing a richer trace after the fact.
+
 ## Default Implementation
 
 ```java
@@ -150,7 +228,7 @@ public class NoOpPlanAdapter implements PlanAdapter {
             retrieved.cbrCase().planTrace().stream()
                 .map(t -> new AdaptedStep(
                     t.bindingName(), t.capabilityName(), t.workerName(),
-                    t.priority(), t.parameters(),
+                    t.stepOutcome(), t.priority(), t.parameters(),
                     AdaptationAction.RETAINED, null))
                 .toList()
         );
@@ -169,7 +247,7 @@ The issue mentions "this plan succeeded 4/5 times for similar cases" as a retrie
 
 A plan with 4/5 success rate has high confidence → higher retrieval rank. No additional work needed in this issue.
 
-Per-step quality across multiple plans (cross-plan structural analysis) is tracked in separate issues (#88).
+Per-step quality across multiple plans (cross-plan structural analysis) is tracked in #148.
 
 ## Module Placement
 
@@ -182,6 +260,7 @@ Per-step quality across multiple plans (cross-plan structural analysis) is track
 | `AdaptationTrace` | `memory-api` | `io.casehub.neocortex.memory.cbr` |
 | `CbrAdaptationRecorded` | `memory-api` | `io.casehub.neocortex.memory.cbr` |
 | `NoOpPlanAdapter` | `memory` | `io.casehub.neocortex.memory.cbr.runtime` |
+| `TrackingPlanAdapter` | `memory-cbr-tracking` | `io.casehub.neocortex.memory.cbr.tracking` |
 | Contract tests | `memory-testing` | `io.casehub.neocortex.memory.cbr.testing` |
 
 ## Testing Strategy
@@ -203,12 +282,20 @@ Per-step quality across multiple plans (cross-plan structural analysis) is track
 2. **noOp_preserves_step_fields** — bindingName, capabilityName, workerName, priority, parameters all round-trip
 3. **noOp_empty_trace** — empty plan trace → empty steps
 
+### TrackingPlanAdapter tests in memory-cbr-tracking
+
+1. **tracking_fires_event_after_adaptation** — `CbrAdaptationRecorded` event fired with valid `AdaptationTrace`
+2. **tracking_trace_contains_correct_fields** — traceId non-null, sourceCaseId from input, sourceScore from input, steps from result, currentFeatures from input, timestamp non-null
+3. **tracking_failure_does_not_break_adaptation** — event sink throws → adaptation result still returned (matching retrieval pattern: "tracker failure never breaks retrieval")
+4. **tracking_fires_for_noop_adapter** — trace recorded even when adapter makes no changes (all RETAINED)
+
 ### Value type tests in memory-api
 
-1. **AdaptedStep validation** — null bindingName rejected, negative priority rejected, null action rejected, null workerName allowed (REMOVED), null reason allowed (RETAINED)
+1. **AdaptedStep validation** — null bindingName rejected, negative priority rejected, null action rejected, null workerName allowed (REMOVED and ADDED), null stepOutcome allowed (ADDED), null reason allowed (RETAINED)
 2. **AdaptedPlan immutability** — steps list is defensively copied
 3. **AdaptationTrace immutability** — steps and features defensively copied
-4. **AdaptationAction coverage** — all enum values accessible
+4. **AdaptationTrace_retrievalTraceId_nullable** — null retrievalTraceId accepted
+5. **AdaptationAction coverage** — all enum values accessible
 
 ## Downstream Integration
 
@@ -229,6 +316,6 @@ Clinical provides its own `PlanAdapter` for AE escalation plans — different ad
 ## Out of Scope
 
 - Engine-side `PlanAdapter` implementation (casehubio/engine#727)
-- Cross-plan structural analysis / ensemble adaptation (#88)
+- Cross-plan structural analysis / ensemble adaptation (#148)
 - Persistent adaptation tracking storage (follow-on if needed)
 - `ReactivePlanAdapter` — add when a reactive consumer needs it (same pattern as `ReactiveCbrCaseMemoryStore`)
