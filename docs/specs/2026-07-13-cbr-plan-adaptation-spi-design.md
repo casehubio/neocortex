@@ -279,7 +279,7 @@ Per-step quality across multiple plans (cross-plan structural analysis) is track
 ### NoOpPlanAdapter unit tests in memory/
 
 1. **noOp_retains_all_steps** — all steps RETAINED, null reasons
-2. **noOp_preserves_step_fields** — bindingName, capabilityName, workerName, priority, parameters all round-trip
+2. **noOp_preserves_step_fields** — bindingName, capabilityName, workerName, stepOutcome, priority, parameters all round-trip
 3. **noOp_empty_trace** — empty plan trace → empty steps
 
 ### TrackingPlanAdapter tests in memory-cbr-tracking
@@ -297,6 +297,14 @@ Per-step quality across multiple plans (cross-plan structural analysis) is track
 4. **AdaptationTrace_retrievalTraceId_nullable** — null retrievalTraceId accepted
 5. **AdaptationAction coverage** — all enum values accessible
 
+## Configuration
+
+| Property | Default | Module |
+|----------|---------|--------|
+| `casehub.cbr.adaptation-tracking.enabled` | `false` | memory-cbr-tracking |
+
+Matches the retrieval tracking convention (`casehub.cbr.tracking.enabled`). When `false`, `TrackingPlanAdapter` is not activated and no `CbrAdaptationRecorded` events are fired.
+
 ## Downstream Integration
 
 ### Engine (casehubio/engine#727)
@@ -304,10 +312,25 @@ Per-step quality across multiple plans (cross-plan structural analysis) is track
 `CbrRetrievalService` wires `PlanAdapter` between retrieval and mapping:
 
 ```
-retrieveSimilar() → planAdapter.adapt(each) → map AdaptedPlan → RetrievedExperience
+retrieveSimilar() → planAdapter.adapt(each) → action-aware mapping → RetrievedExperience → routing strategies
 ```
 
-Engine provides a real `PlanAdapter` implementation that injects `CapabilityRegistry`, `TrustScoreSource`, etc. `CbrAgentRoutingStrategy.analyseExperiences()` refactored to consume adapted steps.
+Engine provides a real `PlanAdapter` implementation that injects `CapabilityRegistry`, `TrustScoreSource`, etc.
+
+#### Action-aware mapping to ExperiencePlanStep
+
+`AdaptedStep` carries the `action` field and the original `stepOutcome`. `ExperiencePlanStep` (engine-api) has neither. The mapping from `AdaptedStep` → `ExperiencePlanStep` must interpret `stepOutcome` through the `action` lens:
+
+| AdaptationAction | workerName | stepOutcome mapping | Rationale |
+|------------------|-----------|-------------------|-----------|
+| RETAINED | original | original | Unchanged — historical outcome applies directly |
+| BOOSTED | original | original | Priority changed, same worker — outcome still valid |
+| SUPPRESSED | original | original | Priority changed, same worker — outcome still valid |
+| SUBSTITUTED | new worker | null | Original outcome was for the replaced worker — no evidence for the new one |
+| ADDED | null or new | null | No historical execution exists |
+| REMOVED | — | excluded | Step dropped from the adapted plan — not mapped |
+
+`CbrAgentRoutingStrategy.analyseExperiences()` currently calls `RoutingOutcome.valueOf(step.stepOutcome())` which catches `IllegalArgumentException` but not `NullPointerException`. Engine#727 must guard against null `stepOutcome` — treating it as "no evidence" (weight 0.0), consistent with the existing unknown-value handling.
 
 ### Clinical (casehubio/clinical#118)
 
