@@ -32,6 +32,12 @@ traceability is a compliance requirement.
 - `CbrOutcome` record with EMA `adjustConfidence`
 - All 6 implementations, 9 contract tests
 
+**Out of scope (follow-on issues):**
+- Configurable learning rate per case type (#143) — deferred from #140 → #84;
+  orthogonal to outcome-weighted retrieval (concerns `recordOutcome` behavior,
+  not retrieval scoring)
+- ARC42STORIES.MD update for CBR Phase 4 (#144) — done after implementation
+
 ## Architecture
 
 ### New Types in memory-api
@@ -79,13 +85,35 @@ query the tracker.
 public interface CbrRetrievalTracker {
     String record(CbrQuery query, List<ScoredCbrCase<?>> results);
     List<CbrRetrievalTrace> findTraces(String caseType, String tenantId,
+                                        MemoryDomain domain,
                                         Instant since, Instant until);
     int purgeOlderThan(Instant cutoff);
 }
 ```
 
-Three methods: record, query, purge. No feedback method — outcome feedback is
-already handled by `CbrCaseMemoryStore.recordOutcome` (the Revise step from #140).
+Three methods: record, query, purge. `findTraces` filters by `domain` because
+the same `caseType` can exist in different memory domains — a compliance audit
+for a specific domain (e.g., clinical) must not return traces from other domains.
+No feedback method — outcome feedback is already handled by
+`CbrCaseMemoryStore.recordOutcome` (the Revise step from #140).
+
+#### ReactiveCbrRetrievalTracker (SPI)
+
+```java
+public interface ReactiveCbrRetrievalTracker {
+    Uni<String> record(CbrQuery query, List<ScoredCbrCase<?>> results);
+    Uni<List<CbrRetrievalTrace>> findTraces(String caseType, String tenantId,
+                                             MemoryDomain domain,
+                                             Instant since, Instant until);
+    Uni<Integer> purgeOlderThan(Instant cutoff);
+}
+```
+
+Mutiny `Uni` variants of all three methods, matching the platform's reactive
+parity convention (`RetrievalTracker` / `ReactiveRetrievalTracker` in RAG).
+`BlockingToReactiveCbrRetrievalTracker` bridge in memory-cbr-tracking wraps
+the blocking tracker with `runSubscriptionOn(workerPool)`, same pattern as
+`BlockingToReactiveRetrievalTracker` in rag-tracking.
 
 #### OutcomeWeightingFunction (SPI)
 
@@ -107,32 +135,40 @@ public interface ExplanationRenderer {
 }
 ```
 
-Transforms a trace into a structured explanation. Generic default in
-memory module; domain-specific implementations override via CDI priority.
+Transforms a trace into a human-readable explanation for display and
+logging. Generic default in memory module; domain-specific implementations
+override via CDI priority. Compliance consumers requiring structured,
+machine-parseable output should use `CbrRetrievalTrace` directly — the
+renderer is a presentation layer, not the compliance interface.
 
 ### Decorator Priority Chain
 
 ```
-caller → Tracking(100) → OutcomeWeighting(90) → Reranking(75) → Base Store
+caller → Tracking(50) → OutcomeWeighting(65) → Reranking(75) → Base Store
 ```
+
+In CDI, lower `@Priority` values are called first (outermost). This matches
+the established RAG decorator convention where `TrackingCaseRetriever` sits
+at `@Priority(50)`.
 
 Each independently activatable via `@IfBuildProperty`. All have blocking +
 reactive parity.
 
 **Why this ordering:**
-- Tracking (100, outermost) records the fully-processed result — what the
-  caller actually receives. Post-weighting, post-reranking.
-- Outcome weighting (90) runs after reranking so it doesn't interfere with
+- Tracking (50, outermost) records the fully-processed result — what the
+  caller actually receives. Post-weighting, post-reranking. Consistent with
+  RAG tracking at `@Priority(50)`.
+- Outcome weighting (65) runs after reranking so it doesn't interfere with
   the reranker's pool selection. The reranker gets the full similarity-scored
   pool, produces its best ranking, then confidence modulates final scores.
-- Reranking (75, existing) — unchanged.
+- Reranking (75, existing) — unchanged, innermost of the three.
 
 ### Outcome Weighting Decorator (memory module)
 
 `io.casehub.neocortex.memory.cbr.runtime.OutcomeWeightingCbrCaseMemoryStore`
 
 ```
-@Decorator @Priority(90)
+@Decorator @Priority(65)
 @IfBuildProperty(name = "casehub.cbr.outcome-weighting.enabled", stringValue = "true")
 ```
 
@@ -156,7 +192,7 @@ Reactive variant: `ReactiveOutcomeWeightingCbrCaseMemoryStore`
 `io.casehub.neocortex.memory.cbr.tracking.TrackingCbrCaseMemoryStore`
 
 ```
-@Decorator @Priority(100)
+@Decorator @Priority(50)
 @IfBuildProperty(name = "casehub.cbr.tracking.enabled", stringValue = "true")
 ```
 
@@ -169,17 +205,48 @@ Behavior:
 
 Reactive variant: `ReactiveTrackingCbrCaseMemoryStore`
 
+**Double-recording guard.** When `BlockingToReactiveCbrBridge` is active, a
+reactive consumer's call traverses both decorator chains — the reactive tracking
+decorator wraps the bridge, which delegates to the decorated blocking chain
+including the blocking tracking decorator. Without a guard, both decorators
+record the same retrieval.
+
+The CBR guard uses bridge-detection rather than RAG's metadata-stamp approach
+(CBR's `ScoredCbrCase` record has no metadata map, unlike RAG's `RetrievedChunk`).
+The reactive tracking decorator is injected with
+`Instance<BlockingToReactiveCbrBridge>`. At construction time, if the bridge is
+resolvable, the reactive decorator becomes a pass-through — the blocking decorator
+handles all tracking since every call (blocking or reactive via bridge) traverses
+the blocking chain. When a native reactive `ReactiveCbrCaseMemoryStore`
+implementation displaces the bridge, each path has exactly one tracking
+decorator — no guard needed, no skipping.
+
+Correct in all deployment modes:
+- Bridge active → blocking decorator records, reactive decorator passes through
+- Native reactive → each path has one decorator, each records independently
+
 ### SQLite Tracker (memory-cbr-tracking module)
 
 `SqliteCbrRetrievalTracker` — same pattern as `SqliteRetrievalTracker` in
 rag-tracking:
 - SQLite + HikariCP (WAL mode)
-- Flyway V1 schema: traces table (traceId, caseType, tenantId, queryJson,
-  resultsJson, timestamp)
-- `CbrRetentionScheduler` — `ScheduledExecutorService` daemon thread,
-  `casehub.cbr.tracking.retention.days` (default 90), purge every 24h
+- Flyway V1 schema: traces table (traceId, caseType, tenantId, domain,
+  queryJson, resultsJson, timestamp)
+- Retention: `@Scheduled(every = "24h")` method on `SqliteCbrRetrievalTracker`
+  calls `purgeOlderThan`, configured via
+  `casehub.cbr.tracking.retention.days` (default 90). Uses `quarkus-scheduler`
+  for graceful shutdown, dev-mode restart safety, and health check visibility.
 
-Dependencies: sqlite-jdbc, hikaricp, flyway-core.
+**Serialization strategy.** `queryJson` stores `CbrQuery` with features
+serialized via `FeatureValue.toRawValue()` → Jackson → TEXT. Deserialization
+uses `FeatureValue.of(Object)` to reconstruct from the raw value round-trip.
+`resultsJson` stores `List<TracedCase>` — all fields are primitives
+(`String`, `double`, `boolean`, `Map<String, Double>`, `Double`), no sealed
+hierarchy or generics involved. The `record()` method extracts `TracedCase`
+projections from `ScoredCbrCase<?>` before serializing, avoiding the generic
+type erasure problem entirely.
+
+Dependencies: sqlite-jdbc, hikaricp, flyway-core, quarkus-scheduler.
 
 ### ExplanationRenderer Default (memory module)
 
@@ -202,10 +269,15 @@ No domain knowledge — just field names and scores.
 
 ```
 memory-api          ← new SPIs + value types (zero new deps)
+                      CbrRetrievalTracker, ReactiveCbrRetrievalTracker,
+                      CbrRetrievalTrace, CbrRetrievalRecorded,
+                      OutcomeWeightingFunction, ExplanationRenderer
 memory              ← outcome weighting decorator + default function
                       + DefaultExplanationRenderer (no new deps)
-memory-cbr-tracking ← tracking decorator + SQLite tracker + retention
-                      (new module: sqlite-jdbc, hikaricp, flyway-core)
+memory-cbr-tracking ← tracking decorator + SQLite tracker
+                      + BlockingToReactiveCbrRetrievalTracker bridge
+                      (new module: sqlite-jdbc, hikaricp, flyway-core,
+                       quarkus-scheduler)
 memory-testing      ← InMemoryCbrRetrievalTracker + contract test base
 ```
 
@@ -247,6 +319,22 @@ memory-testing      ← InMemoryCbrRetrievalTracker + contract test base
 - `SqliteCbrRetrievalTrackerTest` extends `CbrRetrievalTrackerContractTest` —
   WAL mode, Flyway migration, retention scheduler
 
+### Decorator Chain Integration Test
+
+`@QuarkusTest` in memory-cbr-tracking verifying the full chain
+(Tracking → OutcomeWeighting → Reranking → Base) executes in the correct
+priority order and the trace captures post-weighting, post-reranking results.
+Validates that `@Priority(50)` tracking is outermost and records what the
+caller actually receives.
+
+### Double-Recording Guard Test
+
+`@QuarkusTest` with `BlockingToReactiveCbrBridge` active, verifying that a
+reactive `retrieveSimilar()` call produces exactly one `CbrRetrievalTrace`
+record and one `CbrRetrievalRecorded` CDI event despite both tracking
+decorators being in the call chain. Also tests the native-reactive path
+(bridge displaced) to confirm each path records independently.
+
 ### Outcome Weighting Integration
 
 Tested via `OutcomeWeightingCbrCaseMemoryStoreTest` (decorator unit test, not
@@ -265,3 +353,5 @@ chain). Tests use a mock delegate and verify weighting behavior in isolation:
 | `casehub.cbr.outcome-weighting.influence` | `0.3` | memory |
 | `casehub.cbr.tracking.enabled` | `false` | memory-cbr-tracking |
 | `casehub.cbr.tracking.retention.days` | `90` | memory-cbr-tracking |
+| `casehub.cbr.tracking.sqlite.path` | — | memory-cbr-tracking |
+| `casehub.cbr.tracking.sqlite.pool.max-size` | `5` | memory-cbr-tracking |
