@@ -5,18 +5,12 @@ import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.CbrRetrievalTrace;
 import io.casehub.neocortex.memory.cbr.CbrRetrievalTracker;
 import io.casehub.neocortex.memory.cbr.ScoredCbrCase;
-import jakarta.annotation.Priority;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.inject.Alternative;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-@Alternative
-@Priority(1)
-@ApplicationScoped
 public class InMemoryCbrRetrievalTracker implements CbrRetrievalTracker {
 
     private final List<CbrRetrievalTrace> traces = new CopyOnWriteArrayList<>();
