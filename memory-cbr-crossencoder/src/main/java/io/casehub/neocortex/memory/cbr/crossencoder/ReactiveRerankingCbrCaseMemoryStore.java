@@ -94,6 +94,12 @@ public class ReactiveRerankingCbrCaseMemoryStore implements ReactiveCbrCaseMemor
         return delegate.eraseEntity(entityId, tenantId);
     }
 
+    @Override
+    public Uni<Void> recordOutcome(String caseId, String tenantId, CbrOutcome outcome) {
+        return delegate.recordOutcome(caseId, tenantId, outcome);
+    }
+
+
     private <C extends CbrCase> List<ScoredCbrCase<C>> rerankBlocking(
             CbrQuery query, List<ScoredCbrCase<C>> candidates) {
         List<String> problemTexts = candidates.stream()

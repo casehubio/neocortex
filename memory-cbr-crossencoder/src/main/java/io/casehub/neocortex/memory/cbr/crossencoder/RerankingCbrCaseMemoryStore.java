@@ -110,6 +110,12 @@ public class RerankingCbrCaseMemoryStore implements CbrCaseMemoryStore {
         return delegate.eraseEntity(entityId, tenantId);
     }
 
+    @Override
+    public void recordOutcome(String caseId, String tenantId, CbrOutcome outcome) {
+        delegate.recordOutcome(caseId, tenantId, outcome);
+    }
+
+
     private boolean shouldSkip(CbrQuery query) {
         if (reranker == null) return true;
         if (query.retrievalMode() == RetrievalMode.FEATURE_ONLY) return true;
