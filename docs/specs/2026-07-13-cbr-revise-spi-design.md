@@ -150,24 +150,29 @@ history implicitly via the EMA formula. Outcome history/traceability is #84's co
 
 **NoOpCbrCaseMemoryStore:** No-op, returns immediately.
 
-**InMemoryCbrCaseMemoryStore:** Find StoredCase by caseId + tenantId, reconstruct
-CbrCase via `withOutcome()`, replace entry.
+**InMemoryCbrCaseMemoryStore:** Find StoredCase by caseId + tenantId. Skip if
+`outcome.observedAt()` ≤ `stored.lastOutcomeAt` (idempotency guard). Reconstruct
+CbrCase via `withOutcome()`, replace entry. `StoredCase` carries `lastOutcomeAt` —
+detail and timestamp are storage-level metadata, not surfaced through `CbrCase`.
 
 **QdrantCbrCaseMemoryStore:** Payload-only update — no re-embedding needed:
 1. For each registered caseType, compute deterministic UUID via
    `CbrPointBuilder.pointId(tenantId, caseType, caseId)`
 2. Direct `getAsync(collection, uuid)` — O(1) lookup, no scroll
-3. If found: read current `confidence` from payload, compute new confidence via
+3. If found: check `last_outcome_at` payload — skip if ≥ `outcome.observedAt()`
+   (idempotency guard against duplicate CloudEvent delivery)
+4. Read current `confidence` from payload, compute new confidence via
    `CbrOutcome.adjustConfidence(old, outcome.successRate(), CbrOutcome.DEFAULT_LEARNING_RATE)`
-4. `setPayload` to update: `outcome`, `confidence`, `outcome_detail`, `last_outcome_at`
-5. Break on first match — a caseId belongs to exactly one collection
+5. `setPayload` to update: `outcome`, `confidence`, `outcome_detail`, `last_outcome_at`
+6. Break on first match — a caseId belongs to exactly one collection
 
 Case not found is silently ignored — the consumer may receive outcomes for erased cases
 or cases in a different backend.
 
-**JpaCbrCaseMemoryStore:** Find entity by caseId + tenantId, update outcome/confidence/
-outcomeDetail/lastOutcomeAt fields, persist. Uses `CbrOutcome.DEFAULT_LEARNING_RATE`
-for confidence adjustment.
+**JpaCbrCaseMemoryStore:** Find entity by caseId + tenantId. Skip if
+`entity.lastOutcomeAt` ≥ `outcome.observedAt()` (idempotency guard). Update
+outcome/confidence/outcomeDetail/lastOutcomeAt fields, persist. Uses
+`CbrOutcome.DEFAULT_LEARNING_RATE` for confidence adjustment.
 
 **New columns on `CbrCaseEntity`:**
 
@@ -202,11 +207,14 @@ DDL migration adds two nullable columns to `cbr_case` — no data backfill neede
 | `recordOutcome_nullInitialConfidence_treatsAsOne` | No initial confidence → baseline 1.0 |
 | `recordOutcome_unknownCaseId_silentlyIgnored` | Non-existent caseId → no exception |
 | `recordOutcome_preservesOtherFields` | problem/solution/features unchanged after outcome update |
-| `recordOutcome_detail_persisted` | Detail string round-trips through store and retrieve |
+| `recordOutcome_withDetail_doesNotCorruptCase` | Recording with a detail string preserves all case fields; detail verified in backend-specific tests |
+| `recordOutcome_duplicateObservedAt_idempotent` | Same caseId + same observedAt applied twice → confidence unchanged after second call |
 
 ### CloudEvent Consumer
 
-CDI bean in the runtime module that closes the feedback loop:
+CDI bean in the `memory/` module (`casehub-neocortex-memory`) that closes the feedback
+loop. New compile dependency: `casehub-desiredstate-api` (for `CbrOutcomeData` and
+`CbrEventTypes`).
 
 ```java
 @ApplicationScoped
@@ -243,8 +251,9 @@ structured outcome history is #84's concern.
 - `CbrCaseMemoryStore.recordOutcome()` + reactive parity
 - All 6 implementations (NoOp, InMemory, Qdrant, JPA, reranking decorator, bridge)
 - JPA migration: `outcome_detail` and `last_outcome_at` columns on `cbr_case`
-- CloudEvent consumer for `io.casehub.cbr.outcome` (runtime module)
-- Contract tests (8 new)
+- CloudEvent consumer for `io.casehub.cbr.outcome` in `memory/` module
+- New dependency: `casehub-desiredstate-api` in `memory/` (for consumer event types)
+- Contract tests (9 new)
 - CLAUDE.md module description update
 
 **Out of scope (follow-on issues):**
@@ -264,4 +273,6 @@ structured outcome history is #84's concern.
 | EMA location | Static on CbrOutcome | Pure function, testable in isolation, shared across backends |
 | Learning rate | `DEFAULT_LEARNING_RATE = 0.2` constant | Explicit threading; configurable per case type in #84 |
 | withOutcome | Abstract on CbrCase | Compile-time safety; each record knows its own fields |
-| CloudEvent consumer | In scope | Closes the feedback loop; SPI is dead code without it |
+| CloudEvent consumer | In scope, `memory/` module | Closes the feedback loop; desiredstate-api is a stable API dependency |
+| Detail storage | Backend-level, not on CbrCase | Observation metadata ≠ case domain; avoids bloating the retrieval interface |
+| Idempotency | `observedAt` guard in all backends | At-least-once delivery causes EMA drift without guard; one-line check |
