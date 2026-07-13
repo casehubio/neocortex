@@ -32,6 +32,14 @@ traceability is a compliance requirement.
 - `CbrOutcome` record with EMA `adjustConfidence`
 - All 6 implementations, 9 contract tests
 
+**Prerequisite API change:**
+- Add `String caseId` to `ScoredCbrCase` — the record currently has no case
+  identifier. Without it, `TracedCase.caseId` can't be populated, and callers
+  receiving retrieval results have no way to reference matched cases for
+  outcome correlation, audit trails, or display. All store implementations
+  (InMemory, Qdrant) already have the caseId internally — they just don't
+  surface it. Pre-release; breaking change costs nothing.
+
 **Out of scope (follow-on issues):**
 - Configurable learning rate per case type (#143) — deferred from #140 → #84;
   orthogonal to outcome-weighted retrieval (concerns `recordOutcome` behavior,
@@ -199,11 +207,12 @@ Reactive variant: `ReactiveOutcomeWeightingCbrCaseMemoryStore`
 Behavior:
 1. Delegates `retrieveSimilar` to inner chain
 2. Calls `CbrRetrievalTracker.record(query, results)` → gets traceId
-3. Fires `CbrRetrievalRecorded` CDI event
+3. Fires `CbrRetrievalRecorded` CDI event via `Event.fire()` (synchronous)
 4. Returns results unchanged (tracking is observation, not mutation)
 5. Tracker failure never breaks retrieval (warn + return results)
 
-Reactive variant: `ReactiveTrackingCbrCaseMemoryStore`
+Reactive variant: `ReactiveTrackingCbrCaseMemoryStore` — uses `Event.fireAsync()`
+for non-blocking event delivery on the Vert.x event loop.
 
 **Double-recording guard.** When `BlockingToReactiveCbrBridge` is active, a
 reactive consumer's call traverses both decorator chains — the reactive tracking
@@ -213,13 +222,19 @@ record the same retrieval.
 
 The CBR guard uses bridge-detection rather than RAG's metadata-stamp approach
 (CBR's `ScoredCbrCase` record has no metadata map, unlike RAG's `RetrievedChunk`).
-The reactive tracking decorator is injected with
-`Instance<BlockingToReactiveCbrBridge>`. At construction time, if the bridge is
-resolvable, the reactive decorator becomes a pass-through — the blocking decorator
-handles all tracking since every call (blocking or reactive via bridge) traverses
-the blocking chain. When a native reactive `ReactiveCbrCaseMemoryStore`
-implementation displaces the bridge, each path has exactly one tracking
-decorator — no guard needed, no skipping.
+A marker interface `BridgedCbrStore` in memory-api indicates that the delegate
+is a blocking-to-reactive bridge. `BlockingToReactiveCbrBridge` in the memory
+module implements it. The reactive tracking decorator checks
+`delegate instanceof BridgedCbrStore` at construction time — if the bridge is
+present, the reactive decorator becomes a pass-through. This keeps the
+dependency on memory-api only (no concrete-class coupling from
+memory-cbr-tracking to the memory module).
+
+When the bridge is active, the blocking decorator handles all tracking since
+every call (blocking or reactive via bridge) traverses the blocking chain.
+When a native reactive `ReactiveCbrCaseMemoryStore` implementation displaces
+the bridge, each path has exactly one tracking decorator — no guard needed,
+no skipping.
 
 Correct in all deployment modes:
 - Bridge active → blocking decorator records, reactive decorator passes through
@@ -271,7 +286,9 @@ No domain knowledge — just field names and scores.
 memory-api          ← new SPIs + value types (zero new deps)
                       CbrRetrievalTracker, ReactiveCbrRetrievalTracker,
                       CbrRetrievalTrace, CbrRetrievalRecorded,
-                      OutcomeWeightingFunction, ExplanationRenderer
+                      OutcomeWeightingFunction, ExplanationRenderer,
+                      BridgedCbrStore (marker interface)
+                      ScoredCbrCase — add String caseId field
 memory              ← outcome weighting decorator + default function
                       + DefaultExplanationRenderer (no new deps)
 memory-cbr-tracking ← tracking decorator + SQLite tracker
@@ -289,6 +306,7 @@ memory-testing      ← InMemoryCbrRetrievalTracker + contract test base
 - `record_returnsNonBlankTraceId`
 - `record_persistsQueryAndResults`
 - `findTraces_byCaseTypeAndTenant`
+- `findTraces_domainIsolation`
 - `findTraces_timeRangeFiltering`
 - `findTraces_emptyWhenNoMatches`
 - `findTraces_multipleTraces_orderedByTimestamp`
