@@ -21,12 +21,14 @@ case confidence.
 
 ```java
 public record CbrOutcome(
-    Result result,
+    Outcome result,
     double successRate,
     String detail,
     Instant observedAt
 ) {
-    public enum Result { SUCCESS, PARTIAL, FAILURE }
+    public enum Outcome { SUCCESS, PARTIAL, FAILURE }
+
+    public static final double DEFAULT_LEARNING_RATE = 0.2;
 
     public CbrOutcome {
         Objects.requireNonNull(result);
@@ -36,9 +38,9 @@ public record CbrOutcome(
     }
 
     public static CbrOutcome of(double successRate, String detail, Instant observedAt) {
-        Result result = successRate == 1.0 ? Result.SUCCESS
-                      : successRate == 0.0 ? Result.FAILURE
-                      : Result.PARTIAL;
+        Outcome result = successRate == 1.0 ? Outcome.SUCCESS
+                       : successRate == 0.0 ? Outcome.FAILURE
+                       : Outcome.PARTIAL;
         return new CbrOutcome(result, successRate, detail, observedAt);
     }
 
@@ -55,7 +57,12 @@ public record CbrOutcome(
 - `FAILURE` — successRate = 0.0
 - `PARTIAL` — 0.0 < successRate < 1.0
 
-The `Result` enum classifies the observed result. The EMA formula uses `successRate`
+The `of()` factory uses exact IEEE 754 equality (`== 0.0`, `== 1.0`). This is correct
+for integer ratio inputs (e.g. `(double) success / resolved` from `CbrOutcomeData`).
+Callers with non-integer arithmetic should use the full constructor with an explicit
+`Outcome` value.
+
+The `Outcome` enum classifies the observed result. The EMA formula uses `successRate`
 directly — the enum does not affect the calculation.
 
 `detail` is nullable — free-form context (e.g. node outcome summary from CloudEvent).
@@ -65,38 +72,52 @@ directly — the enum does not affect the calculation.
 **CbrCaseMemoryStore:**
 
 ```java
-void recordOutcome(String caseId, String caseType, String tenantId, CbrOutcome outcome);
+void recordOutcome(String caseId, String tenantId, CbrOutcome outcome);
 ```
 
 **ReactiveCbrCaseMemoryStore:**
 
 ```java
-Uni<Void> recordOutcome(String caseId, String caseType, String tenantId, CbrOutcome outcome);
+Uni<Void> recordOutcome(String caseId, String tenantId, CbrOutcome outcome);
 ```
 
 No default methods — all implementations must handle it explicitly.
 
-**Signature rationale:** `caseType` is needed to resolve the collection/table. `tenantId`
-scopes the lookup. Without both, the store would scan all collections across all tenants.
-The desiredstate spec's `CbrOutcomeData` carries `tenancyId` — the consumer maps it to
-`tenantId`.
+**Signature rationale:** `caseId` and `tenantId` are the minimum keys to locate a case.
+`caseType` is intentionally omitted — the CloudEvent consumer receives `CbrOutcomeData`
+which carries `sourceId` (mapped to `caseId`) and `tenancyId` (mapped to `tenantId`)
+but not `caseType`. Backends that partition by caseType (Qdrant) iterate registered
+schemas — the same cross-collection pattern already established in `erase()` and
+`eraseEntity()`.
 
 ### CbrCase.withOutcome
 
-Default method on `CbrCase` for immutable record reconstruction:
+Abstract method on `CbrCase` for immutable record reconstruction:
 
 ```java
-default CbrCase withOutcome(String outcome, Double confidence) {
-    return switch (this) {
-        case FeatureVectorCbrCase f -> new FeatureVectorCbrCase(
-            f.problem(), f.solution(), outcome, confidence, f.features());
-        case PlanCbrCase p -> new PlanCbrCase(
-            p.problem(), p.solution(), outcome, confidence, p.features(), p.planTraces());
-        case TextualCbrCase t -> new TextualCbrCase(
-            t.problem(), t.solution(), outcome, confidence);
-        default -> throw new UnsupportedOperationException(
-            "withOutcome not supported for " + getClass().getName());
-    };
+CbrCase withOutcome(String outcome, Double confidence);
+```
+
+Each record implements it — compile-time safety ensures new subtypes cannot silently
+inherit a broken default:
+
+```java
+// FeatureVectorCbrCase
+@Override
+public CbrCase withOutcome(String outcome, Double confidence) {
+    return new FeatureVectorCbrCase(problem(), solution(), outcome, confidence, features());
+}
+
+// PlanCbrCase
+@Override
+public CbrCase withOutcome(String outcome, Double confidence) {
+    return new PlanCbrCase(problem(), solution(), outcome, confidence, features(), planTrace());
+}
+
+// TextualCbrCase
+@Override
+public CbrCase withOutcome(String outcome, Double confidence) {
+    return new TextualCbrCase(problem(), solution(), outcome, confidence);
 }
 ```
 
@@ -110,7 +131,7 @@ Standard exponential moving average:
 newConfidence = (1 - learningRate) * oldConfidence + learningRate * successRate
 ```
 
-- `learningRate` default: 0.2
+- `learningRate` default: `CbrOutcome.DEFAULT_LEARNING_RATE` (0.2)
 - `oldConfidence` null: treated as 1.0 (unobserved case starts at full confidence)
 - Bidirectional: SUCCESS increases, FAILURE decreases, converges toward observed rate
 
@@ -121,7 +142,7 @@ With learningRate=0.2 and oldConfidence=0.8:
 
 ### Overwrite-in-Place
 
-Each `recordOutcome` overwrites the `outcome` field with the latest `Result` name and
+Each `recordOutcome` overwrites the `outcome` field with the latest `Outcome` name and
 recalculates `confidence` via EMA. No outcome history is stored — confidence encodes
 history implicitly via the EMA formula. Outcome history/traceability is #84's concern.
 
@@ -133,16 +154,29 @@ history implicitly via the EMA formula. Outcome history/traceability is #84's co
 CbrCase via `withOutcome()`, replace entry.
 
 **QdrantCbrCaseMemoryStore:** Payload-only update — no re-embedding needed:
-1. Scroll by caseId + tenantId filter on the caseType collection
-2. Read current `confidence` from payload
-3. Compute new confidence via EMA
+1. For each registered caseType, compute deterministic UUID via
+   `CbrPointBuilder.pointId(tenantId, caseType, caseId)`
+2. Direct `getAsync(collection, uuid)` — O(1) lookup, no scroll
+3. If found: read current `confidence` from payload, compute new confidence via
+   `CbrOutcome.adjustConfidence(old, outcome.successRate(), CbrOutcome.DEFAULT_LEARNING_RATE)`
 4. `setPayload` to update: `outcome`, `confidence`, `outcome_detail`, `last_outcome_at`
+5. Break on first match — a caseId belongs to exactly one collection
 
 Case not found is silently ignored — the consumer may receive outcomes for erased cases
 or cases in a different backend.
 
-**JpaCbrCaseMemoryStore:** Find entity by caseId + tenantId, update outcome/confidence
-fields, persist.
+**JpaCbrCaseMemoryStore:** Find entity by caseId + tenantId, update outcome/confidence/
+outcomeDetail/lastOutcomeAt fields, persist. Uses `CbrOutcome.DEFAULT_LEARNING_RATE`
+for confidence adjustment.
+
+**New columns on `CbrCaseEntity`:**
+
+| Column | Type | Nullable |
+|--------|------|----------|
+| `outcome_detail` | TEXT | Yes |
+| `last_outcome_at` | TIMESTAMP | Yes |
+
+DDL migration adds two nullable columns to `cbr_case` — no data backfill needed.
 
 **RerankingCbrCaseMemoryStore (+ reactive):** Pass-through to delegate.
 
@@ -170,21 +204,50 @@ fields, persist.
 | `recordOutcome_preservesOtherFields` | problem/solution/features unchanged after outcome update |
 | `recordOutcome_detail_persisted` | Detail string round-trips through store and retrieve |
 
+### CloudEvent Consumer
+
+CDI bean in the runtime module that closes the feedback loop:
+
+```java
+@ApplicationScoped
+public class CbrOutcomeConsumer {
+
+    @Inject CbrCaseMemoryStore store;
+
+    public void onEvent(@Observes @CloudEventType(CbrEventTypes.CBR_OUTCOME)
+                        CloudEvent event) {
+        CbrOutcomeData data = deserialize(event);
+        CbrOutcome outcome = CbrOutcome.of(
+            data.successRate(),
+            summarize(data.nodeOutcomes()),
+            data.observedAt());
+        store.recordOutcome(data.sourceId(), data.tenancyId(), outcome);
+    }
+}
+```
+
+**Mapping:** `sourceId` → `caseId` (per the desiredstate spec's sourceId contract),
+`tenancyId` → `tenantId`. The consumer constructs `CbrOutcome` from the event data
+and delegates to the SPI — no transformation beyond mapping field names.
+
+`detail` is populated by summarizing `nodeOutcomes` (e.g. "3/4 nodes succeeded,
+1 FAILED: node-xyz"). This is a human-readable summary, not structured data —
+structured outcome history is #84's concern.
+
 ## Scope
 
 **In scope (#140):**
-- `CbrOutcome` record + `Result` enum in memory-api
-- `CbrOutcome.adjustConfidence()` static EMA method
-- `CbrCase.withOutcome()` default method
+- `CbrOutcome` record + `Outcome` enum in memory-api
+- `CbrOutcome.adjustConfidence()` static EMA method + `DEFAULT_LEARNING_RATE` constant
+- `CbrCase.withOutcome()` abstract method + implementations on all three records
 - `CbrCaseMemoryStore.recordOutcome()` + reactive parity
 - All 6 implementations (NoOp, InMemory, Qdrant, JPA, reranking decorator, bridge)
+- JPA migration: `outcome_detail` and `last_outcome_at` columns on `cbr_case`
+- CloudEvent consumer for `io.casehub.cbr.outcome` (runtime module)
 - Contract tests (8 new)
 - CLAUDE.md module description update
 
 **Out of scope (follow-on issues):**
-- CloudEvent consumer for `io.casehub.cbr.outcome` — Quarkus CDI integration in a
-  runtime module, depends on CloudEvents SDK and platform event routing. Separate
-  architectural layer from the SPI.
 - Outcome-weighted retrieval (#84) — using recorded outcomes to rank results
 - Outcome history / audit trail (#84) — traceability
 - Configurable learning rate per case type (#84)
@@ -195,9 +258,10 @@ fields, persist.
 |----------|--------|-----------|
 | Outcome model | Overwrite-in-place | EMA encodes history implicitly; audit trail is #84 |
 | Confidence baseline | 1.0 for null | Unobserved = full confidence; first outcome adjusts |
-| Learning rate | Hardcoded 0.2 | Sufficient for Revise; configurable per case type in #84 |
 | Case not found | Silent ignore | Consumer may receive outcomes for erased or cross-backend cases |
-| Signature | caseId + caseType + tenantId | Backend needs collection/table scope; avoids full scan |
+| Signature | caseId + tenantId (no caseType) | Consumer has no caseType; backends iterate schemas like erase() |
+| Enum naming | `Outcome` (not `Result`) | Consistent with desiredstate spec; avoids java.sql collision |
 | EMA location | Static on CbrOutcome | Pure function, testable in isolation, shared across backends |
-| withOutcome | Default on CbrCase | Keeps records immutable; runtime guard for unknown subtypes |
-| CloudEvent consumer | Separate issue | Different layer (CDI wiring) from SPI (data model + storage) |
+| Learning rate | `DEFAULT_LEARNING_RATE = 0.2` constant | Explicit threading; configurable per case type in #84 |
+| withOutcome | Abstract on CbrCase | Compile-time safety; each record knows its own fields |
+| CloudEvent consumer | In scope | Closes the feedback loop; SPI is dead code without it |
