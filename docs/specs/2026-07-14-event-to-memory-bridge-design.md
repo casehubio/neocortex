@@ -6,15 +6,15 @@
 
 ## Problem
 
-Multiple repos independently implement the same "listen to domain event, extract facts, call CaseMemoryStore.store()" pattern:
+Multiple repos independently implement the same "inject CaseMemoryStore, guard resolvability, isolate errors, call store()" pattern:
 
-- **engine** `CaseMemoryObserver` — stores structured memories on CaseCompleted/Cancelled/Failed events
-- **devtown** `CaseMemoryEmitter` — stores PR review facts on ReviewCompletedEvent
-- **devtown** `FeatureVectorEmitter` — stores feature vectors programmatically
+- **engine** `CaseMemoryObserver` — CDI async observer (`@ObservesAsync`) that stores structured memories on CaseCompleted/Cancelled/Failed events
+- **devtown** `CaseMemoryEmitter` — CDI async observer (`@ObservesAsync`) that stores PR review facts on ReviewCompletedEvent
+- **devtown** `FeatureVectorEmitter` — programmatic caller (no observer annotation) that stores feature vectors on demand
 
 All three share identical boilerplate: `Instance<CaseMemoryStore>` injection, `isResolvable()` guard, try/catch error isolation, and (in engine's case) `Instance.destroy()` lifecycle cleanup. Devtown's emitters omit `destroy()` — a correctness gap that leaks `@Dependent`-scoped beans.
 
-The domain-specific fact extraction (event → MemoryInput) is 95% of each consumer and cannot be abstracted. The shared cross-cutting concern is the store lifecycle and error isolation wrapper.
+The domain-specific fact extraction (event → MemoryInput) is 95% of each consumer and cannot be abstracted. The shared cross-cutting concern is the store lifecycle and error isolation wrapper — regardless of whether the caller is an event observer or a programmatic service.
 
 ## Solution
 
@@ -48,6 +48,8 @@ public class MemoryEmitter {
     public void emit(MemoryInput input) {
         try {
             store.store(input);
+        } catch (SecurityException e) {
+            throw e;
         } catch (Exception e) {
             LOG.warnf(e, "Memory emission failed for entity=%s domain=%s tenant=%s",
                 input.entityId(), input.domain().name(), input.tenantId());
@@ -57,7 +59,14 @@ public class MemoryEmitter {
     public void emitAll(List<MemoryInput> inputs) {
         if (inputs.isEmpty()) return;
         try {
-            store.storeAll(inputs);
+            var result = store.storeAll(inputs);
+            if (!result.allSucceeded()) {
+                LOG.warnf("Memory batch partial failure: %d/%d inputs failed (first entity=%s domain=%s)",
+                    result.failures().size(), inputs.size(),
+                    inputs.getFirst().entityId(), inputs.getFirst().domain().name());
+            }
+        } catch (SecurityException e) {
+            throw e;
         } catch (Exception e) {
             LOG.warnf(e, "Memory batch emission failed (%d inputs, first entity=%s domain=%s)",
                 inputs.size(), inputs.getFirst().entityId(), inputs.getFirst().domain().name());
@@ -72,9 +81,11 @@ public class MemoryEmitter {
 
 `Error` subtypes (OOM, StackOverflow) propagate. Only `Exception` is swallowed. Matches the existing convention in all three consumers.
 
-### DD2: SecurityException is swallowed
+### DD2: SecurityException propagates
 
-`MemoryPermissions.assertTenant()` throws `SecurityException`. In fire-and-forget context (`@ObservesAsync`), propagating this crashes the observer thread for no benefit — the caller already authenticated before firing the event. For callers that need tenant assertion to propagate, inject `CaseMemoryStore` directly (the canonical pattern documented in the SPI javadoc).
+`SecurityException` from `MemoryPermissions.assertTenant()` is re-thrown, not swallowed. This is safe for `@ObservesAsync` callers because adapters use the 3-arg `assertTenant(tenantId, principal, requestContextActive())` form — when no CDI request scope is active (the async observer case), `assertTenant` trusts the `tenantId` directly and never throws. SecurityException only fires when a request scope IS active and the tenantId mismatches the authenticated principal — a genuine tenant violation that must not be silently absorbed.
+
+`MemoryEmitter` does not call `assertTenant()` itself. Adapters enforce tenant assertion as part of the SPI contract (`CaseMemoryStore` javadoc: "Adapters MUST call `MemoryPermissions.assertTenant` before delegating to the backend"). The emitter's role is error isolation for backend failures, not security enforcement — duplicating the tenant check would be redundant with the adapter contract.
 
 ### DD3: Void return
 
@@ -90,7 +101,13 @@ Firing `MemoryEmitted` events after store would add extensibility for auditing/m
 
 ## Module Placement
 
-`memory/` module, package `io.casehub.memory.runtime` — alongside `NoOpCaseMemoryStore` and `CaseEnrichmentDecorator`.
+`memory/` module, package `io.casehub.memory.runtime` — alongside `CaseEnrichmentDecorator` (same package). Note: `NoOpCaseMemoryStore` and `BlockingToReactiveBridge` share the same filesystem directory but declare `io.casehub.neocortex.memory.runtime` — a pre-existing package/path inconsistency in the codebase. `MemoryEmitter` uses `io.casehub.memory.runtime` to match the filesystem path and `CaseEnrichmentDecorator`.
+
+## SPI Javadoc Update
+
+The `CaseMemoryStore.store()` javadoc's "Emission pattern" section documents direct injection as the canonical pattern. Implementation must add a fire-and-forget paragraph:
+
+> **Fire-and-forget:** for CDI observers ({@code @ObservesAsync}) and other contexts where backend failures must not propagate, inject {@code MemoryEmitter} instead — it wraps this store with error isolation and structured logging. {@code SecurityException} from tenant assertion still propagates through {@code MemoryEmitter}.
 
 ## Testing
 
@@ -99,15 +116,19 @@ Firing `MemoryEmitted` events after store would add extensibility for auditing/m
 | `emit()` delegates to `store.store()` | Input reaches the store unchanged |
 | `emitAll()` delegates to `store.storeAll()` | Batch delegation |
 | `emitAll()` with empty list | No store call, no exception |
-| Store throws RuntimeException | Not propagated, warning logged |
-| Store throws SecurityException | Not propagated (fire-and-forget semantics) |
+| `emit()` — store throws RuntimeException | Not propagated, warning logged |
+| `emitAll()` — store throws RuntimeException | Not propagated, warning logged |
+| `emit()` — store throws SecurityException | Propagated to caller (not swallowed) |
+| `emitAll()` — storeAll throws SecurityException | Propagated to caller (not swallowed) |
+| `emitAll()` — storeAll returns partial failures | `StoreAllResult.failures()` logged, no exception |
+| `emit(null)` | NPE caught and logged (fail-safe, not fail-fast) |
 
 ## Consumer Migration (peer repos)
 
 This session delivers `MemoryEmitter` in neocortex. Consumer migration is tracked as separate issues on peer repos:
 
-- **casehubio/engine**: simplify `CaseMemoryObserver` to use `MemoryEmitter` — removes Instance lifecycle, try/catch, destroy()
-- **casehubio/devtown**: simplify `CaseMemoryEmitter` and `FeatureVectorEmitter` — also fixes the missing `destroy()` bug
+- **casehubio/engine#731**: simplify `CaseMemoryObserver` to use `MemoryEmitter` — removes Instance lifecycle, try/catch, destroy()
+- **casehubio/devtown#150**: simplify `CaseMemoryEmitter` and `FeatureVectorEmitter` — also fixes the missing `destroy()` bug
 
 ## Scope
 
