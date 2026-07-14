@@ -121,7 +121,6 @@ The `CaseMemoryStore.store()` javadoc's "Emission pattern" section documents dir
 | `emit()` — store throws SecurityException | Propagated to caller (not swallowed) |
 | `emitAll()` — storeAll throws SecurityException | Propagated to caller (not swallowed) |
 | `emitAll()` — storeAll returns partial failures | `StoreAllResult.failures()` logged, no exception |
-| `emit(null)` | NPE caught and logged (fail-safe, not fail-fast) |
 
 ## Consumer Migration (peer repos)
 
