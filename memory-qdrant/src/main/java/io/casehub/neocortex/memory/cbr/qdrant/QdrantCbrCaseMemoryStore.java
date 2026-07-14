@@ -658,7 +658,7 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
                                                                      .setWithPayload(WithPayloadSelectorFactory.include(List.of("_stored_at")))
                                                                      .build()).get();
 
-                    var points = scrollResult.getResultList();
+                    var points = new ArrayList<>(scrollResult.getResultList());
                     if (points.size() > policy.maxCasesPerType()) {
                         points.sort((a, b) -> {
                             long aTime = a.getPayloadOrDefault("_stored_at", ValueFactory.value(0L))
