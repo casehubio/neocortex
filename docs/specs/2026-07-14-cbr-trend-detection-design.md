@@ -210,7 +210,17 @@ with TrendSpec are present, returns the input map unchanged.
 `expandSchema` — returns a new `CbrFeatureSchema` with derived Numeric fields
 appended for each TimeSeries field that has a non-null TrendSpec. The original
 schema is not modified. `CbrFeatureSchema` remains a pure value record with no
-expansion logic in its constructor.
+expansion logic in its constructor. **Idempotent:** if derived fields for a
+TimeSeries are already present in the schema (matching the naming pattern for
+the given TrendSpec), they are skipped. Calling `expandSchema` on an
+already-expanded schema returns an identical schema without collision errors.
+
+**Observation ordering precondition:** all order-dependent metrics (DELTA,
+DURATION, ACCELERATION) assume observations are in ascending timestamp order.
+This is not validated by TrendAnalyzer — it is already enforced by
+`CbrFeatureValidator.validateTimeSeries()`, which rejects non-ascending
+timestamps at both store and query time. DTW processing relies on the same
+ordering guarantee.
 
 **Algorithms (all O(n)):**
 
@@ -301,8 +311,9 @@ underlying store.
 `@Decorator @Priority(90)` on CbrCaseMemoryStore. Intercepts three methods:
 
 1. **`registerSchema()`** — calls `TrendAnalyzer.expandSchema(schema)` and
-   delegates with the expanded schema. Maintains an internal map of
-   caseType → expanded schema for use in store/query interception.
+   delegates with the expanded schema. Maintains an internal
+   `ConcurrentHashMap<String, CbrFeatureSchema>` of caseType → expanded
+   schema for use in store/query interception.
 
 2. **`store()`** — looks up the expanded schema for the caseType. If schema
    has TimeSeries fields with TrendSpec, calls
@@ -318,6 +329,9 @@ underlying store.
    contain manually-set derived field values but no raw TimeSeries data,
    those values pass through unchanged — enrichment only processes
    TimeSeries values that are actually present.
+
+If `store()` or `retrieveSimilar()` is called with a caseType that has no
+registered schema, the decorator delegates without modification.
 
 Priority 90 places enrichment early — before outcome weighting (65),
 cross-encoder reranking (75), and tracking (50).
@@ -405,6 +419,7 @@ and adjust empirically based on domain-specific relevance.
 - `enrichFeatures` with multiple TimeSeries fields — returns new map, input unchanged
 - `expandSchema` produces correct derived fields and ranges
 - `expandSchema` rejects name collisions between declared and derived fields
+- `expandSchema` is idempotent — double-expansion returns identical schema
 
 ### Contract tests (memory-testing, CbrCaseMemoryStoreContractTest)
 
