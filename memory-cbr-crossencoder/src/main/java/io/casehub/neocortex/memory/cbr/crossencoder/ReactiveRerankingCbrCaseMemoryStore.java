@@ -7,6 +7,7 @@ import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.cbr.CbrCase;
 import io.casehub.neocortex.memory.cbr.CbrFeatureSchema;
 import io.casehub.neocortex.memory.cbr.CbrOutcome;
+import io.casehub.neocortex.memory.cbr.CbrRetentionPolicy;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.ReactiveCbrCaseMemoryStore;
 import io.casehub.neocortex.memory.cbr.RetrievalMode;
@@ -98,6 +99,11 @@ public class ReactiveRerankingCbrCaseMemoryStore implements ReactiveCbrCaseMemor
     @Override
     public Uni<Void> recordOutcome(String caseId, String tenantId, CbrOutcome outcome) {
         return delegate.recordOutcome(caseId, tenantId, outcome);
+    }
+
+    @Override
+    public Uni<Integer> purge(CbrRetentionPolicy policy) {
+        return delegate.purge(policy);
     }
 
 
