@@ -8,8 +8,9 @@ import io.casehub.neocortex.memory.cbr.CbrCaseMemoryStore;
 import io.casehub.neocortex.memory.cbr.CbrFeatureSchema;
 import io.casehub.neocortex.memory.cbr.CbrFilter;
 import io.casehub.neocortex.memory.cbr.CbrOutcome;
-import io.casehub.neocortex.memory.cbr.CbrRetentionPolicy;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
+import io.casehub.neocortex.memory.cbr.CbrRetentionPolicy;
+import io.casehub.neocortex.memory.cbr.TemporalDecay;
 import io.casehub.neocortex.memory.cbr.FeatureField;
 import io.casehub.neocortex.memory.cbr.FeatureValue;
 import io.casehub.neocortex.memory.cbr.FeatureVectorCbrCase;
@@ -282,7 +283,7 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
         var q = new CbrQuery(TENANT, CBR, "starcraft-game",
                              Map.of("opponent_race", string("Zerg")), Map.of(), Map.of(), 10, 0.0, boundary, null, 0.5,
-                             RetrievalMode.HYBRID, FusionStrategy.RRF);
+                             RetrievalMode.HYBRID, FusionStrategy.RRF, null);
         var results = store().retrieveSimilar(q, FeatureVectorCbrCase.class);
         assertThat(results).hasSize(1);
         assertThat(results.getFirst().cbrCase().problem()).isEqualTo("new game");
@@ -1953,5 +1954,46 @@ public abstract class CbrCaseMemoryStoreContractTest {
         var policy  = new CbrRetentionPolicy(TENANT, CBR, "diagnosis", 365, 2);
         int deleted = store().purge(policy);
         assertThat(deleted).isEqualTo(2);
+    }
+
+    @Test
+    void temporalDecay_null_noEffect() {
+        registerDefaultSchema();
+        store().store(new FeatureVectorCbrCase("p1", "s1", null, null,
+                                               Map.of("severity", FeatureValue.string("HIGH"))),
+                      "diagnosis", ENTITY, CBR, TENANT, "case-1");
+
+        var query = CbrQuery.of(TENANT, CBR, "diagnosis",
+                                Map.of("severity", FeatureValue.string("HIGH")), 10);
+        assertThat(query.temporalDecay()).isNull();
+        var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().score()).isCloseTo(1.0, within(0.01));
+    }
+
+    @Test
+    void temporalDecay_longHalfLife_recentCasesUnaffected() {
+        registerDefaultSchema();
+        store().store(new FeatureVectorCbrCase("p1", "s1", null, null,
+                                               Map.of("severity", FeatureValue.string("HIGH"))),
+                      "diagnosis", ENTITY, CBR, TENANT, "case-1");
+
+        var query = CbrQuery.of(TENANT, CBR, "diagnosis",
+                                Map.of("severity", FeatureValue.string("HIGH")), 10)
+                            .withTemporalDecay(new TemporalDecay.HalfLife(java.time.Duration.ofDays(365)));
+        var results = store().retrieveSimilar(query, FeatureVectorCbrCase.class);
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().score()).isCloseTo(1.0, within(0.01));
+    }
+
+    @Test
+    void temporalDecay_withTemporalDecay_builderPreservesOtherFields() {
+        var base = CbrQuery.of(TENANT, CBR, "diagnosis",
+                               Map.of("severity", FeatureValue.string("HIGH")), 5)
+                           .withMinSimilarity(0.3);
+        var decayed = base.withTemporalDecay(new TemporalDecay.HalfLife(java.time.Duration.ofDays(30)));
+        assertThat(decayed.minSimilarity()).isEqualTo(0.3);
+        assertThat(decayed.topK()).isEqualTo(5);
+        assertThat(decayed.temporalDecay()).isInstanceOf(TemporalDecay.HalfLife.class);
     }
 }

@@ -75,7 +75,7 @@ public class RerankingCbrCaseMemoryStore implements CbrCaseMemoryStore {
                 query.tenantId(), query.domain(), query.caseType(),
                 query.features(), query.filters(), query.weights(), fetchSize,
                 query.minSimilarity(), query.notBefore(), query.problem(),
-                query.vectorWeight(), query.retrievalMode(), query.fusionStrategy());
+                query.vectorWeight(), query.retrievalMode(), query.fusionStrategy(), query.temporalDecay());
 
         List<ScoredCbrCase<C>> candidates = delegate.retrieveSimilar(overfetchQuery, caseClass);
         if (candidates.isEmpty()) {return candidates;}

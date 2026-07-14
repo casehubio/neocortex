@@ -69,7 +69,7 @@ public class ReactiveRerankingCbrCaseMemoryStore implements ReactiveCbrCaseMemor
                 query.tenantId(), query.domain(), query.caseType(),
                 query.features(), query.filters(), query.weights(), fetchSize,
                 query.minSimilarity(), query.notBefore(), query.problem(),
-                query.vectorWeight(), query.retrievalMode(), query.fusionStrategy());
+                query.vectorWeight(), query.retrievalMode(), query.fusionStrategy(), query.temporalDecay());
 
         return delegate.retrieveSimilar(overfetchQuery, caseClass)
                        .onItem().transformToUni(candidates -> {

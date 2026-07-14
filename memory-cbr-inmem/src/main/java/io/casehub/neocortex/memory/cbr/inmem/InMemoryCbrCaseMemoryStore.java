@@ -127,9 +127,13 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
                     query.features(), stored.cbrCase().features(), query.weights(), schema, Map.of(),
                     abandonCost);
 
-            if (breakdown.score() >= query.minSimilarity()) {
+            double score = breakdown.score();
+            if (query.temporalDecay() != null) {
+                score *= query.temporalDecay().factor(stored.storedAt(), Instant.now());
+            }
+            if (score >= query.minSimilarity()) {
                 candidates.add(new ScoredCbrCase<>((C) stored.cbrCase(), stored.caseId(),
-                                                   breakdown.score(), false, breakdown.featureSimilarities()));
+                                                   score, false, breakdown.featureSimilarities()));
                 candidates.sort((a, b) -> Double.compare(b.score(), a.score()));
             }
         }
