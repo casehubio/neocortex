@@ -175,7 +175,7 @@ class DecoratorChainIntegrationTest {
             var weighted = new java.util.ArrayList<ScoredCbrCase<C>>(results.size());
             for (var sc : results) {
                 double conf = sc.cbrCase().confidence() != null ? sc.cbrCase().confidence() : 1.0;
-                weighted.add(new ScoredCbrCase<>(sc.cbrCase(), sc.caseId(), fn.apply(sc.score(), conf), sc.reranked(), sc.featureSimilarities()));
+                weighted.add(sc.withScore(fn.apply(sc.score(), conf)));
             }
             weighted.sort((a, b) -> Double.compare(b.score(), a.score()));
             return Collections.unmodifiableList(weighted);

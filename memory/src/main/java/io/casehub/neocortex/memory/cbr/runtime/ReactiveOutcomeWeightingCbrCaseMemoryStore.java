@@ -61,8 +61,7 @@ public class ReactiveOutcomeWeightingCbrCaseMemoryStore implements ReactiveCbrCa
                         double confidence = scored.cbrCase().confidence() != null
                                 ? scored.cbrCase().confidence() : 1.0;
                         double newScore = weightingFunction.apply(scored.score(), confidence);
-                        weighted.add(new ScoredCbrCase<>(scored.cbrCase(), scored.caseId(),
-                                newScore, scored.reranked(), scored.featureSimilarities()));
+                        weighted.add(scored.withScore(newScore));
                     }
                     weighted.sort((a, b) -> Double.compare(b.score(), a.score()));
                     return Collections.unmodifiableList(weighted);

@@ -145,7 +145,7 @@ public class JpaCbrCaseMemoryStore implements CbrCaseMemoryStore {
             }
             if (score >= query.minSimilarity()) {
                 candidates.add(new ScoredCbrCase<>((C) reconstructed, entity.caseId,
-                                                   score, false, breakdown.featureSimilarities()));
+                                                   score, false, breakdown.featureSimilarities(), entity.storedAt));
             }
         }
 

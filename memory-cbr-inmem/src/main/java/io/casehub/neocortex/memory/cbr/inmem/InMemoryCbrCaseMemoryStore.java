@@ -133,7 +133,7 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
             }
             if (score >= query.minSimilarity()) {
                 candidates.add(new ScoredCbrCase<>((C) stored.cbrCase(), stored.caseId(),
-                                                   score, false, breakdown.featureSimilarities()));
+                                                   score, false, breakdown.featureSimilarities(), stored.storedAt()));
                 candidates.sort((a, b) -> Double.compare(b.score(), a.score()));
             }
         }
