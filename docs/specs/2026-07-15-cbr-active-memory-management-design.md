@@ -245,15 +245,23 @@ However, adding `supersede()` and `reinstate()` to the `CbrCaseMemoryStore` inte
 **storedAt population:**
 - `storedAt_populatedOnRetrievedCases` — store a case, retrieve it, assert `storedAt` is non-null and recent
 
-**Supersession:**
+**Supersession (contract-level — SPI-observable behavior only):**
 - `supersede_excludesFromRetrieval` — store, supersede, retrieve → empty
 - `reinstate_restoresRetrievalVisibility` — store, supersede, reinstate, retrieve → found
-- `supersede_idempotent` — double supersede doesn't throw
+- `supersede_alreadySuperseded_noThrow` — double supersede doesn't throw, case remains excluded
 - `reinstate_idempotent` — reinstate active case doesn't throw
 - `supersede_nonExistentCase_noOp` — supersede unknown caseId doesn't throw
 - `supersede_eraseStillWorks` — superseded case is still erasable
 - `supersede_recordOutcomeStillWorks` — can record outcome on superseded case
 - `supersede_purgeStillApplies` — retention purge includes superseded cases
+
+**Supersession metadata-update (store-level — per-store test classes):**
+
+The metadata-update semantics from §2.1 (timestamp preserved, metadata correctable) cannot be verified through the SPI because supersession metadata is not SPI-readable (deferred to #155). These tests belong in each store's own test class (`InMemoryCbrCaseMemoryStoreTest`, `JpaCbrCaseMemoryStoreTest`, `QdrantCbrCaseMemoryStoreTest`), where internal state can be queried directly:
+
+- `supersede_repeatCall_preservesTimestamp` — supersede twice, verify `supersededAt` unchanged
+- `supersede_repeatCall_updatesNonNullMetadata` — supersede with reason A, supersede with reason B, verify B stored
+- `supersede_repeatCall_nullDoesNotOverwrite` — supersede with reason, supersede with null reason, verify original preserved
 
 ### 3.2 Decay decorator tests (memory/ module)
 
