@@ -65,6 +65,28 @@ class DecoratorChainIntegrationTest {
         assertThat(tracedScores).containsExactly(weightedC2, weightedC1);
     }
 
+    @Test void storedAt_preservedThroughDecoratorChain() {
+        Instant oneHourAgo = Instant.now().minusSeconds(3600);
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.8, Map.of());
+        var baseResults = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
+                new ScoredCbrCase<>(c, "c1", 0.9, false, Map.of(), oneHourAgo));
+
+        CbrCaseMemoryStore base = stubBlockingDelegate(baseResults);
+        CbrCaseMemoryStore weighted = new WeightingWrapper(base,
+                (score, confidence) -> score * (0.7 + 0.3 * confidence));
+        var decayed = new io.casehub.neocortex.memory.cbr.runtime.TemporalDecayCbrCaseMemoryStore(weighted);
+
+        var query = CbrQuery.of("t1", CBR, "default", Map.of(), 5)
+                .withTemporalDecay(new io.casehub.neocortex.memory.cbr.TemporalDecay.HalfLife(java.time.Duration.ofHours(1)));
+        var results = decayed.retrieveSimilar(query, FeatureVectorCbrCase.class);
+
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().storedAt()).isEqualTo(oneHourAgo);
+        double expectedWeighted = 0.9 * (0.7 + 0.3 * 0.8);
+        double expectedDecayed = expectedWeighted * 0.5;
+        assertThat(results.getFirst().score()).isCloseTo(expectedDecayed, org.assertj.core.data.Offset.offset(0.05));
+    }
+
     @Test void reactiveDoubleRecordingGuard_bridgedStore_recordsOnce() {
         var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(new ScoredCbrCase<>(c, "c1", 0.85));

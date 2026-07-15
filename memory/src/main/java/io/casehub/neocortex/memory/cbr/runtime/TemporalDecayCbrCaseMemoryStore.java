@@ -28,7 +28,7 @@ public class TemporalDecayCbrCaseMemoryStore implements CbrCaseMemoryStore {
     private final CbrCaseMemoryStore delegate;
 
     @Inject
-    TemporalDecayCbrCaseMemoryStore(@Delegate @Any CbrCaseMemoryStore delegate) {
+    public TemporalDecayCbrCaseMemoryStore(@Delegate @Any CbrCaseMemoryStore delegate) {
         this.delegate = delegate;
     }
 
