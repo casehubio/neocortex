@@ -635,6 +635,72 @@ public class QdrantCbrCaseMemoryStore implements CbrCaseMemoryStore {
     }
 
     @Override
+    public void supersede(String caseId, String tenantId, String supersedingCaseId, String reason) {
+        java.util.Objects.requireNonNull(caseId, "caseId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        for (String caseType : schemas.keySet()) {
+            String collection = collectionManager.collectionName(caseType);
+            try {
+                if (!collectionManager.client().collectionExistsAsync(collection).get()) continue;
+                UUID pointUuid = CbrPointBuilder.pointId(tenantId, caseType, caseId);
+                var pointId = PointIdFactory.id(pointUuid);
+                var points = collectionManager.client().retrieveAsync(collection, List.of(pointId), true, false, null).get();
+                if (points.isEmpty()) continue;
+
+                var payload = points.getFirst().getPayloadMap();
+                Map<String, Value> updates = new HashMap<>();
+
+                Value existing = payload.get("_superseded_at");
+                if (existing != null && existing.hasIntegerValue() && existing.getIntegerValue() > 0) {
+                    if (supersedingCaseId != null) updates.put("_superseding_case_id", ValueFactory.value(supersedingCaseId));
+                    if (reason != null) updates.put("_supersession_reason", ValueFactory.value(reason));
+                } else {
+                    updates.put("_superseded_at", ValueFactory.value(Instant.now().toEpochMilli()));
+                    if (supersedingCaseId != null) updates.put("_superseding_case_id", ValueFactory.value(supersedingCaseId));
+                    if (reason != null) updates.put("_supersession_reason", ValueFactory.value(reason));
+                }
+
+                if (!updates.isEmpty()) {
+                    collectionManager.client().setPayloadAsync(collection, updates, (PointId) pointId, null, null, null).get();
+                }
+                return;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Interrupted during supersede", e);
+            } catch (ExecutionException e) {
+                throw new RuntimeException("supersede failed", e.getCause());
+            }
+        }
+    }
+
+    @Override
+    public void reinstate(String caseId, String tenantId) {
+        java.util.Objects.requireNonNull(caseId, "caseId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        for (String caseType : schemas.keySet()) {
+            String collection = collectionManager.collectionName(caseType);
+            try {
+                if (!collectionManager.client().collectionExistsAsync(collection).get()) continue;
+                UUID pointUuid = CbrPointBuilder.pointId(tenantId, caseType, caseId);
+                var pointId = PointIdFactory.id(pointUuid);
+                var points = collectionManager.client().retrieveAsync(collection, List.of(pointId), true, false, null).get();
+                if (points.isEmpty()) continue;
+
+                Map<String, Value> updates = new HashMap<>();
+                updates.put("_superseded_at", ValueFactory.value(0L));
+                collectionManager.client().setPayloadAsync(collection, updates, (PointId) pointId, null, null, null).get();
+                collectionManager.client().deletePayloadAsync(collection, List.of("_superseded_at", "_superseding_case_id", "_supersession_reason"), (PointId) pointId, null, null, null).get();
+                return;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Interrupted during reinstate", e);
+            } catch (ExecutionException e) {
+                throw new RuntimeException("reinstate failed", e.getCause());
+            }
+        }
+    }
+
+    @Override
     public Integer purge(CbrRetentionPolicy policy) {
         int deleted = 0;
         List<String> targetTypes = policy.caseType() != null

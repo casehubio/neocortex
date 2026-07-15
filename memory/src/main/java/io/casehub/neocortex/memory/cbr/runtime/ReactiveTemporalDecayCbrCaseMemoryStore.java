@@ -63,4 +63,6 @@ public class ReactiveTemporalDecayCbrCaseMemoryStore implements ReactiveCbrCaseM
     @Override public Uni<Integer> eraseEntity(String e, String t) { return delegate.eraseEntity(e, t); }
     @Override public Uni<Void> recordOutcome(String ci, String t, CbrOutcome o) { return delegate.recordOutcome(ci, t, o); }
     @Override public Uni<Integer> purge(CbrRetentionPolicy p) { return delegate.purge(p); }
+    @Override public Uni<Void> supersede(String caseId, String tenantId, String supersedingCaseId, String reason) { return delegate.supersede(caseId, tenantId, supersedingCaseId, reason); }
+    @Override public Uni<Void> reinstate(String caseId, String tenantId) { return delegate.reinstate(caseId, tenantId); }
 }

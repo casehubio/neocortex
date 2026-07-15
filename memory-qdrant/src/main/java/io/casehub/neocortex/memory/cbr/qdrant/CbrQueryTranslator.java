@@ -39,6 +39,8 @@ final class CbrQueryTranslator {
         builder.addMust(ConditionFactory.matchKeyword("domain", query.domain().name()));
         builder.addMust(ConditionFactory.matchKeyword("caseType", query.caseType()));
 
+        builder.addMust(ConditionFactory.isNull("_superseded_at"));
+
         if (query.notBefore() != null) {
             builder.addMust(ConditionFactory.range("_stored_at",
                 Range.newBuilder()
@@ -112,6 +114,8 @@ final class CbrQueryTranslator {
                 }
             }
         }
+
+        builder.addMust(ConditionFactory.isNull("_superseded_at"));
 
         if (query.notBefore() != null) {
             builder.addMust(ConditionFactory.range("_stored_at",

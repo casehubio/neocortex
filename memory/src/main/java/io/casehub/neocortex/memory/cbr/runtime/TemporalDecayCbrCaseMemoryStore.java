@@ -60,4 +60,6 @@ public class TemporalDecayCbrCaseMemoryStore implements CbrCaseMemoryStore {
     @Override public Integer eraseEntity(String e, String t) { return delegate.eraseEntity(e, t); }
     @Override public void recordOutcome(String ci, String t, CbrOutcome o) { delegate.recordOutcome(ci, t, o); }
     @Override public Integer purge(CbrRetentionPolicy p) { return delegate.purge(p); }
+    @Override public void supersede(String caseId, String tenantId, String supersedingCaseId, String reason) { delegate.supersede(caseId, tenantId, supersedingCaseId, reason); }
+    @Override public void reinstate(String caseId, String tenantId) { delegate.reinstate(caseId, tenantId); }
 }

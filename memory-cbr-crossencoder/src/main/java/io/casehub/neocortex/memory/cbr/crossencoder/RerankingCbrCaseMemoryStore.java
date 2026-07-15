@@ -122,6 +122,16 @@ public class RerankingCbrCaseMemoryStore implements CbrCaseMemoryStore {
         return delegate.purge(policy);
     }
 
+    @Override
+    public void supersede(String caseId, String tenantId, String supersedingCaseId, String reason) {
+        delegate.supersede(caseId, tenantId, supersedingCaseId, reason);
+    }
+
+    @Override
+    public void reinstate(String caseId, String tenantId) {
+        delegate.reinstate(caseId, tenantId);
+    }
+
 
     private boolean shouldSkip(CbrQuery query) {
         if (reranker == null) return true;

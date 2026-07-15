@@ -118,6 +118,8 @@ class DecoratorChainIntegrationTest {
             @Override public Integer eraseEntity(String e, String t) { return 0; }
             @Override public void recordOutcome(String c, String t, CbrOutcome o) {}
             @Override public Integer purge(CbrRetentionPolicy p) { return 0; }
+            @Override public void supersede(String c, String t, String s, String r) {}
+            @Override public void reinstate(String c, String t) {}
         };
     }
 
@@ -131,6 +133,8 @@ class DecoratorChainIntegrationTest {
             @Override public Uni<Integer> eraseEntity(String e, String t) { return Uni.createFrom().item(0); }
             @Override public Uni<Void> recordOutcome(String c, String t, CbrOutcome o) { return Uni.createFrom().voidItem(); }
             @Override public Uni<Integer> purge(CbrRetentionPolicy p) { return Uni.createFrom().item(0); }
+            @Override public Uni<Void> supersede(String c, String t, String s, String r) { return Uni.createFrom().voidItem(); }
+            @Override public Uni<Void> reinstate(String c, String t) { return Uni.createFrom().voidItem(); }
         };
     }
 
@@ -184,6 +188,8 @@ class DecoratorChainIntegrationTest {
         @Override public Integer eraseEntity(String e, String t) { return delegate.eraseEntity(e, t); }
         @Override public void recordOutcome(String c, String t, CbrOutcome o) { delegate.recordOutcome(c, t, o); }
         @Override public Integer purge(CbrRetentionPolicy p) { return delegate.purge(p); }
+        @Override public void supersede(String c, String t, String s, String r) { delegate.supersede(c, t, s, r); }
+        @Override public void reinstate(String c, String t) { delegate.reinstate(c, t); }
     }
 
     private static final class BridgedReactiveTestStore implements ReactiveCbrCaseMemoryStore, BridgedCbrStore {
@@ -196,6 +202,8 @@ class DecoratorChainIntegrationTest {
         @Override public Uni<Integer> eraseEntity(String e, String t) { return Uni.createFrom().item(() -> delegate.eraseEntity(e, t)); }
         @Override public Uni<Void> recordOutcome(String c, String t, CbrOutcome o) { return Uni.createFrom().voidItem().invoke(() -> delegate.recordOutcome(c, t, o)); }
         @Override public Uni<Integer> purge(CbrRetentionPolicy p) { return Uni.createFrom().item(() -> delegate.purge(p)); }
+        @Override public Uni<Void> supersede(String c, String t, String s, String r) { return Uni.createFrom().voidItem().invoke(() -> delegate.supersede(c, t, s, r)); }
+        @Override public Uni<Void> reinstate(String c, String t) { return Uni.createFrom().voidItem().invoke(() -> delegate.reinstate(c, t)); }
     }
 
     private static final class SimpleReactiveCbrRetrievalTracker implements ReactiveCbrRetrievalTracker {

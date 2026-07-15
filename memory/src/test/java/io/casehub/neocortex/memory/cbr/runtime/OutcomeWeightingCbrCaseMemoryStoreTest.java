@@ -122,6 +122,8 @@ class OutcomeWeightingCbrCaseMemoryStoreTest {
             @Override public Integer eraseEntity(String e, String t) { return 0; }
             @Override public void recordOutcome(String c, String t, CbrOutcome o) {}
             @Override public Integer purge(io.casehub.neocortex.memory.cbr.CbrRetentionPolicy p) { return 0; }
+            @Override public void supersede(String c, String t, String s, String r) {}
+            @Override public void reinstate(String c, String t) {}
         };
     }
 }
