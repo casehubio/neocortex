@@ -162,7 +162,7 @@ Add to `CbrCaseMemoryStore`:
 ```java
 void supersede(String caseId, String tenantId,
                @Nullable String supersedingCaseId, @Nullable String reason);
-void reinstate(String caseId, String tenantId, @Nullable String reason);
+void reinstate(String caseId, String tenantId);
 ```
 
 Reactive parity on `ReactiveCbrCaseMemoryStore`:
@@ -170,12 +170,12 @@ Reactive parity on `ReactiveCbrCaseMemoryStore`:
 ```java
 Uni<Void> supersede(String caseId, String tenantId,
                     @Nullable String supersedingCaseId, @Nullable String reason);
-Uni<Void> reinstate(String caseId, String tenantId, @Nullable String reason);
+Uni<Void> reinstate(String caseId, String tenantId);
 ```
 
 **Semantics:**
-- `supersede` sets `supersededAt` to the current timestamp, stores `supersedingCaseId` and `reason` alongside it. Idempotent — calling on an already-superseded case is a no-op.
-- `reinstate` clears `supersededAt`, `supersedingCaseId`, and `reason` (sets to null). Idempotent — calling on an active case is a no-op.
+- `supersede` sets `supersededAt` to the current timestamp, stores `supersedingCaseId` and `reason` alongside it. If the case is already superseded, `supersededAt` is NOT updated (preserving when the case was first superseded), but `supersedingCaseId` and `reason` are updated if the new values are non-null. This allows metadata correction without a reinstate/re-supersede cycle.
+- `reinstate` clears `supersededAt`, `supersedingCaseId`, and `reason` (sets to null). Idempotent — calling on an active case is a no-op. Reinstatement is a structural operation (make the case visible again); reinstatement reasons, if needed, belong in an external audit log, not the case store.
 - Both throw `IllegalArgumentException` if `caseId` or `tenantId` is null.
 - Neither method throws if the case doesn't exist — silent no-op (consistent with `recordOutcome` behavior).
 - `supersedingCaseId` and `reason` are audit metadata — both nullable. In domains like overturned rulings or revised protocols, the reason and the replacing case are critical audit data. Adding these later would be a breaking SPI change across all implementations.
@@ -200,6 +200,8 @@ Uni<Void> reinstate(String caseId, String tenantId, @Nullable String reason);
 
 For in-memory: `InMemoryCbrCaseMemoryStore.retrieveSimilar()` skips cases where `stored.supersededAt() != null`.
 
+For JPA: `JpaCbrCaseMemoryStore.retrieveSimilar()` adds `AND e.supersededAt IS NULL` to the JPQL query at line 119. The current query filters only by tenantId, domain, caseType, and optionally notBefore — without this condition, superseded cases appear in JPA retrieval results.
+
 **`toFilter()` deletion:** `CbrQueryTranslator.toFilter()` is dead code — zero production callers (only referenced by `CbrQueryTranslatorTest`). Its Javadoc says "Retained for backward compatibility" but there is no backward compatibility concern in this platform. Delete `toFilter()` and its tests to eliminate the risk of a future caller bypassing the supersession filter.
 
 ### 2.4 Supersession and other operations
@@ -211,8 +213,8 @@ For in-memory: `InMemoryCbrCaseMemoryStore.retrieveSimilar()` skips cases where 
 | `recordOutcome()` | Allowed on superseded cases — outcome data is independent of active status |
 | `erase()` / `eraseEntity()` | Erases superseded cases too — GDPR erasure is unconditional |
 | `purge()` | Purges superseded cases too — retention applies regardless of status |
-| `supersede()` | Sets `supersededAt`; idempotent |
-| `reinstate()` | Clears `supersededAt`; idempotent |
+| `supersede()` | Sets `supersededAt` on first call; subsequent calls update metadata only (timestamp preserved) |
+| `reinstate()` | Clears all supersession metadata (`supersededAt`, `supersedingCaseId`, `reason`); idempotent |
 
 ### 2.5 Decorator chain impact
 
@@ -277,7 +279,7 @@ However, adding `supersede()` and `reinstate()` to the `CbrCaseMemoryStore` inte
 | **memory/** | New `TemporalDecayCbrCaseMemoryStore` @Decorator @Priority(80) + reactive. `OutcomeWeightingCbrCaseMemoryStore` + reactive: use `withScore()` instead of constructing new instances. `TrendEnrichmentCbrCaseMemoryStore` + reactive: delegate `supersede()`/`reinstate()`. `BlockingToReactiveCbrBridge`: delegate new methods. `NoOpCbrCaseMemoryStore`: empty implementations. |
 | **memory-cbr-inmem** | Remove store-level decay. Populate `storedAt`. Implement `supersede()`, `reinstate()`. |
 | **memory-qdrant** | Populate `storedAt`. Implement `supersede()`, `reinstate()`. Add `_superseded_at` filter in `CbrQueryTranslator.toIdentityFilter()`. Delete dead-code `toFilter()` method and its tests. |
-| **memory-cbr-jpa** | Remove store-level decay. Implement `supersede()`, `reinstate()`. Add Flyway migration for `superseded_at`, `superseding_case_id`, `supersession_reason` columns. Populate `storedAt`. |
+| **memory-cbr-jpa** | Remove store-level decay. Implement `supersede()`, `reinstate()`. Add `AND e.supersededAt IS NULL` to retrieval JPQL. Add Flyway migration for `superseded_at`, `superseding_case_id`, `supersession_reason` columns. Populate `storedAt`. |
 | **memory-cbr-crossencoder** | `RerankingCbrCaseMemoryStore` + reactive: use `withScore().withReranked()` instead of constructing new instances. Delegate `supersede()`/`reinstate()`. |
 | **memory-cbr-tracking** | `TrackingCbrCaseMemoryStore` + reactive: delegate `supersede()`/`reinstate()`. Chain integration test per §3.3. |
 | **memory-testing** | Contract tests per §3.1. Decay decorator unit tests per §3.2. |
