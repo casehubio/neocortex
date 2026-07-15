@@ -128,9 +128,6 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
                     abandonCost);
 
             double score = breakdown.score();
-            if (query.temporalDecay() != null) {
-                score *= query.temporalDecay().factor(stored.storedAt(), Instant.now());
-            }
             if (score >= query.minSimilarity()) {
                 candidates.add(new ScoredCbrCase<>((C) stored.cbrCase(), stored.caseId(),
                                                    score, false, breakdown.featureSimilarities(), stored.storedAt()));
