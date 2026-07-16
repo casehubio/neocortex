@@ -189,6 +189,15 @@ Root-scope cases are visible everywhere — `Path.root().isAncestorOf(anyNonRoot
 
 Flyway migration adds a `scope` VARCHAR column to `cbr_case` with default `''` (root scope). Existing rows default to root scope, preserving backward compatibility: root-scope queries continue to find all pre-existing cases. An index on `(tenant_id, domain, case_type, scope)` replaces the existing `(tenant_id, domain, case_type)` index.
 
+### Qdrant Migration
+
+Existing Qdrant points have no `scope` payload field. The `matchKeywords("scope", ancestorScopes)` filter evaluates to false on points with a missing field, so unpatched points silently vanish from results after deployment.
+
+Migration is two parts:
+
+1. **Index creation** — `CbrCollectionManager.BASE_KEYWORD_FIELDS` extended to include `"scope"`. New collections get the keyword index automatically. For existing collections, `ensureCollection` creates the index if absent.
+2. **Backfill** — `ensureCollection` scrolls all points in the collection where `scope` is absent (Qdrant's `IsEmpty` condition on the `scope` field) and sets `scope = ""` via `setPayload`. This runs once per collection on first startup after upgrade; subsequent calls skip (no points match the `IsEmpty` filter). Bounded by collection size, not tree depth.
+
 ## ScopeDecay Decorator
 
 `ScopeDecayCbrCaseMemoryStore` `@Decorator` `@Priority(85)` — between TrendEnrichment (90) and TemporalDecay (80).
@@ -239,12 +248,12 @@ Added to `CbrCaseMemoryStoreContractTest`:
 
 Decorator unit tests (`ScopeDecayCbrCaseMemoryStoreTest`):
 
-6. **Null scopeDecay** — pass-through.
-7. **Exponential decay** — exact=1.0, parent=0.5, grandparent=0.25.
-8. **Linear decay** — scores decrease linearly.
-9. **Step decay** — exact=1.0, ancestors=step value.
-10. **Below minSimilarity after decay** — filtered out.
-11. **Re-sort after decay** — order changes when decay inverts relative scores.
+7. **Null scopeDecay** — pass-through.
+8. **Exponential decay** — exact=1.0, parent=0.5, grandparent=0.25.
+9. **Linear decay** — scores decrease linearly.
+10. **Step decay** — exact=1.0, ancestors=step value.
+11. **Below minSimilarity after decay** — filtered out.
+12. **Re-sort after decay** — order changes when decay inverts relative scores.
 
 ## Out of Scope
 
