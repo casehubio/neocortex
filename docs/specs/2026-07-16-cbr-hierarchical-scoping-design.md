@@ -18,7 +18,7 @@ Clinical and multi-scope domains need a hierarchy: entity-level cases (patient),
 
 3. **Blended retrieval with scope decay.** Cases from all ancestor scopes are included in results. A `ScopeDecay` function (on `CbrQuery`, like `TemporalDecay`) applies a score multiplier based on depth distance. Store-level filtering prevents child-scope cases from leaking upward.
 
-4. **Aggregates are regular cases.** Cross-scope aggregation (e.g., "3 of 5 sites show AE rate above threshold") is the domain's responsibility. The domain creates a regular `CbrCase` at a higher scope with provenance tracked via feature fields. No aggregation SPI.
+4. **Aggregates are regular cases.** Cross-scope aggregation (e.g., "3 of 5 sites show AE rate above threshold") is the domain's responsibility. The domain creates a regular `CbrCase` at a higher scope with provenance tracked via feature fields. No aggregation SPI. **Aggregate integrity after entity erasure** is also the domain's responsibility — scope isolation guarantees that `eraseEntity()` does not cascade to aggregate-scope cases (different scope, different entityId), but the domain must recompute aggregates when source data changes. See #159 for the reactive notification mechanism.
 
 5. **No scope-based erasure in this issue.** `entityId` remains the GDPR Art.17 anchor. Scope-based bulk erasure (`eraseByScope`) filed as #158 for follow-on.
 
@@ -67,6 +67,10 @@ String store(CbrCase cbrCase, String caseType, String entityId, MemoryDomain dom
 ```
 
 `scope` is required, non-null. Callers that don't care about hierarchy pass `Path.root()`.
+
+**Scope immutability:** `scope` is set at store time and cannot be changed, consistent with `entityId`, `domain`, and `tenantId`. If a case needs to move to a different scope (e.g., patient transfers between sites), store a new case at the new scope and use `supersede()` to mark the old one.
+
+**Root query semantics:** A query with `Path.root()` sees only root-scope cases — not all cases. Root has no ancestors, and child-scope cases don't leak upward. This is correct by the visibility model but is a semantic shift for callers: pre-scope queries saw all cases; post-scope root queries see only root-scope cases. Since the Flyway migration defaults existing rows to root scope (see §JPA Migration below), existing callers see all their existing cases. New cases stored at non-root scopes are deliberately invisible to root queries. Scope-agnostic listing (e.g., for admin or diagnostics) is outside the `retrieveSimilar` contract and handled by direct store access.
 
 `ReactiveCbrCaseMemoryStore` — same change, returns `Uni<String>`.
 
@@ -124,7 +128,7 @@ The scope decay decorator reads `scope` to compute depth distance. Existing conv
 
 ## ScopeDecay
 
-Sealed interface mirroring `TemporalDecay` — pure function from depth distance to score multiplier:
+Sealed interface analogous to `TemporalDecay` — pure function from depth distance to score multiplier. Unlike `TemporalDecay.factor(Instant, Instant)` which encapsulates both distance computation and decay (since temporal distance depends on wall-clock time), `ScopeDecay.factor(int)` takes a pre-computed depth distance because scope distance is a pure structural property of two `Path` values. The decorator computes `depthDistance` and passes it in — this is intentionally simpler, not an accidental divergence.
 
 ```java
 public sealed interface ScopeDecay {
@@ -155,6 +159,14 @@ Validation:
 - `Linear.maxDepth` must be ≥ 1
 - `Step.beyondExact` must be in [0, 1]
 
+### Strategy selection guidance
+
+`Linear(maxDepth)` produces factor 0.0 when `depthDistance == maxDepth`. If `maxDepth` equals the actual tree depth, root-scope cases (cross-trial safety signals, regulatory defaults) get factor 0.0 and are eliminated. This is by design — linear decay reaches zero at the configured boundary. To preserve root visibility from deep queries:
+
+- **Exponential** — asymptotically approaches zero but never reaches it. `Exponential(0.5)` at depth 3: factor = 0.125.
+- **Step** — configurable floor for all ancestor scopes. `Step(0.3)` gives factor 0.3 for any non-exact match.
+- **Linear with headroom** — set `maxDepth` greater than the expected tree depth. `Linear(5)` on a 3-level tree: root factor = 0.4.
+
 ## Store-Level Scope Filtering
 
 Each store adds scope visibility to its retrieval alongside the existing `tenantId`/`domain`/`caseType` equality checks:
@@ -170,8 +182,12 @@ Root-scope cases are visible everywhere — `Path.root().isAncestorOf(anyNonRoot
 ### Per-store implementation notes
 
 - **InMemoryCbrCaseMemoryStore** — one predicate added to the retrieval loop. `StoredCase` record gains a `Path scope` field.
-- **QdrantCbrCaseMemoryStore** — scope stored as a payload field. Filter constructed to match cases whose scope path is a prefix of (or equal to) the query scope.
+- **QdrantCbrCaseMemoryStore** — scope stored as a keyword payload field (`scope` = `Path.value()`, e.g. `""` for root, `"trial-alpha/site-north"` for a site scope). At query time, `CbrQueryTranslator.toIdentityFilter()` enumerates all ancestor scope values from the query scope and uses `ConditionFactory.matchKeywords("scope", ancestorScopes)` — Qdrant's match-any filter. For query scope `trial-alpha/site-north/patient-42`, the filter matches scope IN `["", "trial-alpha", "trial-alpha/site-north", "trial-alpha/site-north/patient-42"]`. Ancestor enumeration is bounded by depth (typically ≤5) and must be constructed by iterating `Path.segments()` — not by walking `Path.parent()`, which returns `null` at depth 1 (not `Path.root()`), so parent-chain traversal misses root.
 - **JpaCbrCaseMemoryStore** — scope stored as a VARCHAR column. SQL: `scope_value = '' OR scope_value = :queryScope OR :queryScope LIKE scope_value || '/%'`.
+
+### JPA Migration
+
+Flyway migration adds a `scope` VARCHAR column to `cbr_case` with default `''` (root scope). Existing rows default to root scope, preserving backward compatibility: root-scope queries continue to find all pre-existing cases. An index on `(tenant_id, domain, case_type, scope)` replaces the existing `(tenant_id, domain, case_type)` index.
 
 ## ScopeDecay Decorator
 
@@ -219,6 +235,7 @@ Added to `CbrCaseMemoryStoreContractTest`:
 3. **Root visibility** — store at root, query from any scope → visible.
 4. **Branch isolation** — store at `trial-alpha/site-north`, query at `trial-beta/site-south` → not returned.
 5. **Scope round-trip** — store with scope, retrieve → `ScoredCbrCase.scope()` matches.
+6. **Root-scope query isolation** — store at `trial-alpha/site-north`, query from `Path.root()` → case NOT returned. Validates no-upward-leakage at the root boundary.
 
 Decorator unit tests (`ScopeDecayCbrCaseMemoryStoreTest`):
 
@@ -232,5 +249,6 @@ Decorator unit tests (`ScopeDecayCbrCaseMemoryStoreTest`):
 ## Out of Scope
 
 - **Scope-based bulk erasure** → #158
+- **Aggregate adjustment on entity erasure** → #159 (reactive notification so domains can recompute aggregates when source cases are erased)
 - **Scope-aware retention policy** → follow-on (natural extension of `CbrRetentionPolicy`)
 - **Cross-scope aggregation SPI** → not needed (aggregates are regular cases at higher scopes)
