@@ -17,9 +17,7 @@ public interface CbrCaseMemoryStore {
 
     Integer eraseEntity(String entityId, String tenantId);
 
-    default Integer eraseByScope(io.casehub.platform.api.path.Path scope, String tenantId) {
-        throw new UnsupportedOperationException("eraseByScope not yet implemented");
-    }
+    Integer eraseByScope(io.casehub.platform.api.path.Path scope, String tenantId);
 
 
     void recordOutcome(String caseId, String tenantId, CbrOutcome outcome);

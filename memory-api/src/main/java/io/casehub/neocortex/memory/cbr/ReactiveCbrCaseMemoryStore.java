@@ -18,9 +18,7 @@ public interface ReactiveCbrCaseMemoryStore {
 
     Uni<Integer> eraseEntity(String entityId, String tenantId);
 
-    default Uni<Integer> eraseByScope(io.casehub.platform.api.path.Path scope, String tenantId) {
-        return Uni.createFrom().failure(new UnsupportedOperationException("eraseByScope not yet implemented"));
-    }
+    Uni<Integer> eraseByScope(io.casehub.platform.api.path.Path scope, String tenantId);
 
 
     Uni<Void> recordOutcome(String caseId, String tenantId, CbrOutcome outcome);
