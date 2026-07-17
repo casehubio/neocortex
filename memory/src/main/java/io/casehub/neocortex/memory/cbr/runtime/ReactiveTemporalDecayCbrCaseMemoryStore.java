@@ -58,7 +58,9 @@ public class ReactiveTemporalDecayCbrCaseMemoryStore implements ReactiveCbrCaseM
     }
 
     @Override public Uni<Void> registerSchema(CbrFeatureSchema schema) { return delegate.registerSchema(schema); }
-    @Override public Uni<String> store(CbrCase c, String ct, String e, MemoryDomain d, String t, String ci) { return delegate.store(c, ct, e, d, t, ci); }
+
+    @Override
+    public Uni<String> store(CbrCase c, String ct, String e, MemoryDomain d, String t, String ci, io.casehub.platform.api.path.Path scope) {return delegate.store(c, ct, e, d, t, ci, scope);}
     @Override public Uni<Integer> erase(EraseRequest r) { return delegate.erase(r); }
     @Override public Uni<Integer> eraseEntity(String e, String t) { return delegate.eraseEntity(e, t); }
     @Override public Uni<Void> recordOutcome(String ci, String t, CbrOutcome o) { return delegate.recordOutcome(ci, t, o); }

@@ -55,7 +55,7 @@ public class TemporalDecayCbrCaseMemoryStore implements CbrCaseMemoryStore {
     }
 
     @Override public void registerSchema(CbrFeatureSchema schema) { delegate.registerSchema(schema); }
-    @Override public String store(CbrCase c, String ct, String e, MemoryDomain d, String t, String ci) { return delegate.store(c, ct, e, d, t, ci); }
+    @Override public String store(CbrCase c, String ct, String e, MemoryDomain d, String t, String ci, io.casehub.platform.api.path.Path scope) { return delegate.store(c, ct, e, d, t, ci, scope); }
     @Override public Integer erase(EraseRequest r) { return delegate.erase(r); }
     @Override public Integer eraseEntity(String e, String t) { return delegate.eraseEntity(e, t); }
     @Override public void recordOutcome(String ci, String t, CbrOutcome o) { delegate.recordOutcome(ci, t, o); }
