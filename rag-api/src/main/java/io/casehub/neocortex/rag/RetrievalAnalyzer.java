@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -65,6 +66,25 @@ public final class RetrievalAnalyzer {
 
         return result;
     }
+
+    public static Set<String> unretrievedDocuments(
+            RetrievalTracker tracker,
+            EmbeddingIngestor ingestor,
+            CorpusRef corpus,
+            Instant since, Instant until) {
+
+        Set<String>  retrieved    = tracker.findRetrievedDocumentIds(corpus, since, until);
+        List<String> allDocuments = ingestor.listDocuments(corpus);
+
+        Set<String> unretrieved = new LinkedHashSet<>();
+        for (String docId : allDocuments) {
+            if (!retrieved.contains(docId)) {
+                unretrieved.add(docId);
+            }
+        }
+        return unretrieved;
+    }
+
 
     private record DocAppearance(Instant timestamp, double score) {}
 }
