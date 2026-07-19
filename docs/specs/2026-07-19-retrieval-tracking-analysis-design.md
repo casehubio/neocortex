@@ -126,13 +126,15 @@ Caller-controlled heuristic parameters:
 | Field | Type | Default | Notes |
 |-------|------|---------|-------|
 | `minRetrievalsForQualityCheck` | `int` | 3 | Document must have at least this many retrievals before checking feedback quality |
+| `minFeedbackForQualityCheck` | `int` | 3 | Document must have at least this many feedback entries before the low-quality ratio is meaningful |
 | `lowQualityRatio` | `double` | 0.7 | Fraction of NOT_RELEVANT + PARTIALLY_RELEVANT feedback to trigger HIGH_RETRIEVAL_LOW_QUALITY |
 | `staleWindow` | `Duration` | 90 days | No retrieval within this window → STALE |
 
 `QualityThresholds.defaults()` provides the default values.
 
-Validation: `minRetrievalsForQualityCheck` must be ≥ 1, `lowQualityRatio`
-must be in [0, 1], `staleWindow` must not be null.
+Validation: `minRetrievalsForQualityCheck` must be ≥ 1,
+`minFeedbackForQualityCheck` must be ≥ 1, `lowQualityRatio` must be in
+[0, 1], `staleWindow` must not be null.
 
 ## API (rag-api)
 
@@ -200,10 +202,12 @@ the window. Cheap — no record-level iteration.
 **HIGH_RETRIEVAL_LOW_QUALITY ratio computation:** The denominator is
 `sum(feedbackDistribution.values())` — the total number of feedback
 entries for the document. The numerator is `NOT_RELEVANT count +
-PARTIALLY_RELEVANT count`. When the denominator is zero (no feedback
-submitted for the document), the quality check is skipped — the
-document is not flagged. Absence of feedback is not evidence of low
-quality.
+PARTIALLY_RELEVANT count`. The quality check is skipped when:
+- The denominator is zero (no feedback submitted) — absence of feedback
+  is not evidence of low quality.
+- The denominator is below `minFeedbackForQualityCheck` — sparse
+  feedback produces unreliable ratios (e.g., 1 negative review out of
+  100 retrievals would produce a 100% ratio from a sample of 1).
 
 Returns a flat list sorted by signal severity: NEVER_RETRIEVED first,
 then HIGH_RETRIEVAL_LOW_QUALITY, then STALE. Each entry carries its
@@ -283,6 +287,7 @@ assertions.
 - HIGH_RETRIEVAL_LOW_QUALITY not flagged when below threshold
 - Below minRetrievalsForQualityCheck → not flagged even with bad feedback
 - Above minRetrievalsForQualityCheck with zero feedback → not flagged (denominator zero, quality check skipped)
+- Above minRetrievalsForQualityCheck with feedback below minFeedbackForQualityCheck → not flagged (sparse feedback guard)
 - STALE when last retrieval outside stale window
 - Multiple signals possible → highest severity only
 - Custom thresholds override defaults
@@ -290,7 +295,7 @@ assertions.
 
 **`QualityThresholds`:**
 - `defaults()` returns expected values
-- Validation: negative minRetrievals rejected, ratio outside [0,1] rejected, null staleWindow rejected
+- Validation: negative minRetrievals rejected, negative minFeedback rejected, ratio outside [0,1] rejected, null staleWindow rejected
 
 ## Consumer Upgrade Path (Not In Scope)
 
