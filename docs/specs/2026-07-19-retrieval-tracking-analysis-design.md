@@ -46,9 +46,17 @@ but the logic is generic and belongs in neocortex.
    that each compute one analysis dimension independently:
    `documentStats`, `unretrievedDocuments`, `qualitySignals`. Consumers
    call only what they need. The query→document→outcome correlation graph
-   (mentioned in the issue) is deferred — it's a fundamentally different
-   kind of computation (graph-building vs. aggregation) with no consumer
-   yet.
+   (mentioned in the issue) is deferred to #167 — it's a fundamentally
+   different kind of computation (graph-building vs. aggregation) with
+   no consumer yet. **Issue #109 will remain open** after this work
+   lands, with #167 as the remaining deliverable.
+
+   Issue #109 also lists "surface curation recommendations." The
+   `QualitySignal` enum provides the foundation: domain-agnostic
+   classifications that consumers map to domain-specific actions
+   (garden: review/erase; clinical: flag for expert review). This is
+   consistent with neocortex being Foundation tier — it surfaces the
+   signal, consumers interpret it as a recommendation.
 
 5. **Caller-controlled thresholds.** What counts as "low quality" or
    "stale" depends on the corpus and domain. `QualityThresholds` puts
@@ -68,7 +76,7 @@ Per-document retrieval statistics computed from `RetrievalRecord` and
 | `retrievalCount` | `int` | Total retrieval appearances in the window |
 | `firstRetrieved` | `Instant` | Earliest retrieval timestamp |
 | `lastRetrieved` | `Instant` | Most recent retrieval timestamp |
-| `averageRelevanceScore` | `double` | Mean relevance score across all appearances |
+| `averageRetrievalScore` | `double` | Mean retrieval score across all appearances |
 | `feedbackDistribution` | `Map<RetrievalOutcome, Integer>` | Outcome → count; empty if no feedback |
 
 `feedbackDistribution` uses the existing `RetrievalOutcome` enum. An empty
@@ -97,6 +105,19 @@ Domain-agnostic quality classification:
 
 Consumers map these to domain actions. Garden: review/erase. Clinical:
 flag for expert review. Legal: archive check.
+
+**Interaction with data retention:** `RetrievalTracker.purgeOlderThan()`
+and `RetentionScheduler` (default: 90 days, per #110) purge old
+retrieval records. This affects signal semantics:
+- `NEVER_RETRIEVED` means "no retrieval record exists in the store" —
+  the document may have been retrieved before the retention window and
+  subsequently purged. Consumers that need to distinguish "truly never
+  retrieved" from "retrieved but purged" must maintain their own
+  out-of-band record or accept the ambiguity.
+- `STALE` only functions within the retention window. A `staleWindow`
+  exceeding the effective retention period produces no STALE results
+  because the records that would prove staleness have been purged.
+  Callers should set `staleWindow` ≤ retention period.
 
 ### QualityThresholds
 
@@ -144,13 +165,29 @@ public final class RetrievalAnalyzer {
 
 ### Method Behaviour
 
-**`documentStats`** — Calls `tracker.findRecords()` and
-`tracker.findFeedback()` once each for the given corpus and time window.
-Iterates in memory: groups retrieved documents by `sourceDocumentId`,
-computes count, min/max timestamps, average relevance score. Joins
-feedback by `(retrievalId, sourceDocumentId)` to build the feedback
-distribution. Returns only documents that appear in retrieval records
-(not the full corpus inventory).
+**`documentStats`** — The `since`/`until` parameters define the
+*retrieval window*: which retrieval events are included. Feedback
+follows via the retrieval link, not by its own timestamp.
+
+Algorithm:
+1. Calls `tracker.findRecords(corpus, since, until)` to select
+   retrieval events within the window.
+2. Calls `tracker.findFeedback(corpus, since, Instant.MAX)` — uses
+   `since` as the lower bound (feedback is always submitted after the
+   retrieval) but removes the upper bound so late-submitted feedback
+   for retrievals in the window is captured. `findFeedback` filters on
+   `retrieval_feedback.timestamp` (the SPI spec's documented semantics),
+   so without the widened upper bound, feedback submitted after `until`
+   for retrievals before `until` would be silently dropped.
+3. Post-filters feedback: only entries whose `retrievalId` matches a
+   record from step 1 contribute to `feedbackDistribution`. Feedback
+   for retrievals outside the window is discarded.
+4. Groups by `sourceDocumentId`: computes count, min/max timestamps,
+   average retrieval score. Each feedback entry's `outcome` increments
+   the distribution for its `sourceDocumentId`.
+
+Returns only documents that appear in retrieval records (not the full
+corpus inventory).
 
 **`unretrievedDocuments`** — Calls `tracker.findRetrievedDocumentIds()`
 and `ingestor.listDocuments()`. Returns the set difference:
@@ -165,6 +202,24 @@ then HIGH_RETRIEVAL_LOW_QUALITY, then STALE. Each entry carries its
 (null stats for NEVER_RETRIEVED — no retrieval data exists by definition).
 When a document could match multiple signals, only the highest severity
 is emitted.
+
+**Severity ordering rationale:**
+- `NEVER_RETRIEVED` is highest: zero-value documents are the clearest
+  curation candidates — no retrieval data exists, so the action (remove
+  or review) is unambiguous.
+- `HIGH_RETRIEVAL_LOW_QUALITY` is next: actively retrieved but poorly
+  rated. Requires investigation (embedding quality? outdated content?)
+  before action — more nuanced than never-retrieved.
+- `STALE` is lowest: formerly useful documents that may return to
+  relevance (seasonal queries, periodic topics). Least urgent.
+
+**Overlap example:** Given a 1-year analysis window and a 90-day stale
+window, a document retrieved 50 times in the first 6 months with mostly
+negative feedback, but not retrieved in the last 90 days, matches both
+`HIGH_RETRIEVAL_LOW_QUALITY` and `STALE`. Only
+`HIGH_RETRIEVAL_LOW_QUALITY` is emitted (higher severity). The consumer
+can inspect `DocumentStats.lastRetrieved` to detect staleness
+independently if needed.
 
 All methods are stateless. No caching, no side effects, no CDI.
 
@@ -230,31 +285,40 @@ Engine's `gardenUnretrieved` MCP tool can replace its ~60 lines of inline
 analysis with:
 
 ```java
+// Stats for ALL documents (used for display/reporting of the full corpus)
 Map<String, DocumentStats> stats = RetrievalAnalyzer.documentStats(
         tracker, corpus, since, until);
+
+// Signals for flagged documents only (each carries its DocumentStats)
 List<DocumentQualitySignal> signals = RetrievalAnalyzer.qualitySignals(
         tracker, ingestor, corpus, since, until,
         new QualityThresholds(minDays, 0.7, Duration.ofDays(staleDays)));
 ```
+
+Both calls are shown because the consumer needs stats for ALL documents
+(the output table), not just flagged ones. `qualitySignals()` calls
+`documentStats()` internally but only returns stats for documents that
+match a signal. If the consumer only needs flagged document stats,
+calling `qualitySignals()` alone suffices.
 
 The MCP tool retains garden-specific logic: `minDays` filtering based on
 GE date parsing, domain grouping from document ID path prefixes, and
 human-readable formatted output. The generic computation moves to
 neocortex.
 
-Engine upgrade is a follow-up change in `Hortora/engine`, not part of #109.
+Engine upgrade is tracked as #168, not part of #109.
 
 ## What This Enables (future)
 
-- Query→document→outcome correlation graph (deferred — no consumer yet)
+- Query→document→outcome correlation graph (#167)
 - Retrieval strategy A/B comparison via outcome distributions
 - Automatic re-ranking model training from feedback signals
 - Scheduled curation reports via CDI `@Scheduled` + analysis service
 
 ## Out of Scope
 
-- Query→document→outcome correlation graph (deferred to follow-up)
-- Engine `gardenUnretrieved` refactoring (separate repo)
+- Query→document→outcome correlation graph (#167)
+- Engine `gardenUnretrieved` refactoring (#168)
 - Reactive variants (the underlying `RetrievalTracker` methods are blocking;
   reactive callers use the existing `BlockingToReactiveRetrievalTracker`
   bridge — the analysis methods themselves are pure computation that
