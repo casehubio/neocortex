@@ -195,7 +195,16 @@ documents in the ingestor inventory with zero retrieval records in
 the window. Cheap — no record-level iteration.
 
 **`qualitySignals`** — Calls `documentStats()` internally, then calls
-`unretrievedDocuments()`. Applies thresholds from `QualityThresholds`.
+`unretrievedDocuments()`. Applies thresholds from `QualityThresholds`:
+
+**HIGH_RETRIEVAL_LOW_QUALITY ratio computation:** The denominator is
+`sum(feedbackDistribution.values())` — the total number of feedback
+entries for the document. The numerator is `NOT_RELEVANT count +
+PARTIALLY_RELEVANT count`. When the denominator is zero (no feedback
+submitted for the document), the quality check is skipped — the
+document is not flagged. Absence of feedback is not evidence of low
+quality.
+
 Returns a flat list sorted by signal severity: NEVER_RETRIEVED first,
 then HIGH_RETRIEVAL_LOW_QUALITY, then STALE. Each entry carries its
 `DocumentStats` so the consumer can inspect underlying data
@@ -258,6 +267,9 @@ assertions.
 - Mixed feedback outcomes (each outcome counted)
 - No retrievals in window (empty map)
 - Multiple chunks collapsed to same sourceDocumentId
+- Late feedback included: retrieval in window, feedback submitted after `until` → feedback appears in distribution
+- Out-of-window feedback excluded: retrieval outside window, feedback timestamp after `since` → feedback discarded by `retrievalId` post-filter
+- Feedback at exactly `until`: included (upper bound widened to `Instant.MAX`)
 
 **`unretrievedDocuments`:**
 - All documents retrieved → empty set
@@ -270,6 +282,7 @@ assertions.
 - HIGH_RETRIEVAL_LOW_QUALITY when ratio exceeds threshold
 - HIGH_RETRIEVAL_LOW_QUALITY not flagged when below threshold
 - Below minRetrievalsForQualityCheck → not flagged even with bad feedback
+- Above minRetrievalsForQualityCheck with zero feedback → not flagged (denominator zero, quality check skipped)
 - STALE when last retrieval outside stale window
 - Multiple signals possible → highest severity only
 - Custom thresholds override defaults
