@@ -44,6 +44,11 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
         schemas.put(schema.caseType(), schema);
     }
 
+    public void clearCases() {
+        cases.clear();
+    }
+
+
     @Override
     public String store(CbrCase cbrCase, String caseType, String entityId, MemoryDomain domain,
                         String tenantId, String caseId, io.casehub.platform.api.path.Path scope) {

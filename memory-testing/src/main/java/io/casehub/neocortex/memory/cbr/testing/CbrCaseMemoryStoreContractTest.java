@@ -55,8 +55,12 @@ public abstract class CbrCaseMemoryStoreContractTest {
 
     protected abstract CbrCaseMemoryStore store();
 
+    protected void clearStore() {}
+
+
     @BeforeEach
     void registerDefaultSchema() {
+        clearStore();
         store().registerSchema(CbrFeatureSchema.of("starcraft-game",
                                                    FeatureField.categorical("opponent_race"),
                                                    FeatureField.categorical("detected_build"),

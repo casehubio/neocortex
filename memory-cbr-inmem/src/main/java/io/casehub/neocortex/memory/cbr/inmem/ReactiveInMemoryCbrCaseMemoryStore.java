@@ -11,9 +11,9 @@ import io.casehub.neocortex.memory.cbr.CbrRetentionPolicy;
 import io.casehub.neocortex.memory.cbr.ReactiveCbrCaseMemoryStore;
 import io.casehub.neocortex.memory.cbr.ScoredCbrCase;
 import io.smallrye.mutiny.Uni;
-import jakarta.enterprise.inject.Alternative;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Alternative;
 import jakarta.inject.Inject;
 
 import java.util.List;
@@ -85,5 +85,11 @@ public class ReactiveInMemoryCbrCaseMemoryStore implements ReactiveCbrCaseMemory
     @Override
     public Uni<Void> reinstate(String caseId, String tenantId) {
         return Uni.createFrom().voidItem().invoke(() -> delegate.reinstate(caseId, tenantId));
+    }
+
+    public void clearCases() {
+        if (delegate instanceof InMemoryCbrCaseMemoryStore inmem) {
+            inmem.clearCases();
+        }
     }
 }
