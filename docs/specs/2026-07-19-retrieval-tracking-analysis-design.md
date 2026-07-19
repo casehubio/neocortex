@@ -310,7 +310,7 @@ Map<String, DocumentStats> stats = RetrievalAnalyzer.documentStats(
 // Signals for flagged documents only (each carries its DocumentStats)
 List<DocumentQualitySignal> signals = RetrievalAnalyzer.qualitySignals(
         tracker, ingestor, corpus, since, until,
-        new QualityThresholds(minDays, 0.7, Duration.ofDays(staleDays)));
+        new QualityThresholds(minDays, 3, 0.7, Duration.ofDays(staleDays)));
 ```
 
 Both calls are shown because the consumer needs stats for ALL documents
