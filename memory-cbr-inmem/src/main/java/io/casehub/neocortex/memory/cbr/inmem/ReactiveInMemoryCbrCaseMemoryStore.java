@@ -87,6 +87,17 @@ public class ReactiveInMemoryCbrCaseMemoryStore implements ReactiveCbrCaseMemory
         return Uni.createFrom().voidItem().invoke(() -> delegate.reinstate(caseId, tenantId));
     }
 
+    @Override
+    public Uni<io.casehub.neocortex.memory.cbr.SupersessionStatus> getSupersessionStatus(String caseId, String tenantId) {
+        return Uni.createFrom().item(() -> delegate.getSupersessionStatus(caseId, tenantId));
+    }
+
+    @Override
+    public Uni<List<io.casehub.neocortex.memory.cbr.SupersessionStatus>> findSupersededCases(String tenantId, io.casehub.neocortex.memory.MemoryDomain domain) {
+        return Uni.createFrom().item(() -> delegate.findSupersededCases(tenantId, domain));
+    }
+
+
     public void clearCases() {
         if (delegate instanceof InMemoryCbrCaseMemoryStore inmem) {
             inmem.clearCases();
