@@ -311,7 +311,7 @@ public class JpaCbrCaseMemoryStore implements CbrCaseMemoryStore {
     }
 
     private CbrCase reconstruct(CbrCaseEntity entity) {
-        Map<String, FeatureValue> features = FeatureValue.toFeatureMap(deserializeMap(entity.features));
+        Map<String, FeatureValue> features = deserializeFeatures(entity.features);
         return switch (entity.cbrType) {
             case "plan" -> new PlanCbrCase(
                     entity.problem, entity.solution, entity.outcome, entity.confidence,
@@ -397,10 +397,11 @@ public class JpaCbrCaseMemoryStore implements CbrCaseMemoryStore {
         }
     }
 
-    private Map<String, Object> deserializeMap(String json) {
+    private Map<String, FeatureValue> deserializeFeatures(String json) {
         if (json == null || json.isBlank()) {return Map.of();}
         try {
-            return objectMapper.readValue(json, MAP_TYPE);
+            Map<String, Object> raw = objectMapper.readValue(json, MAP_TYPE);
+            return FeatureValue.toFeatureMap(raw);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Failed to deserialize features JSON", e);
         }
