@@ -183,9 +183,11 @@ public class InMemoryCbrCaseMemoryStore implements CbrCaseMemoryStore {
                     && !outcome.observedAt().isAfter(stored.lastOutcomeAt())) {
                     return;
                 }
+                CbrFeatureSchema schema = schemas.get(stored.caseType());
+                double lr = (schema != null && schema.learningRate() != null)
+                            ? schema.learningRate() : CbrOutcome.DEFAULT_LEARNING_RATE;
                 double newConfidence = CbrOutcome.adjustConfidence(
-                        stored.cbrCase().confidence(), outcome.successRate(),
-                        CbrOutcome.DEFAULT_LEARNING_RATE);
+                        stored.cbrCase().confidence(), outcome.successRate(), lr);
                 CbrCase updated = stored.cbrCase().withOutcome(
                         outcome.result().name(), newConfidence);
                 cases.set(i, new StoredCase(stored.id(), updated, stored.caseType(),

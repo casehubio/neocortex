@@ -219,8 +219,11 @@ public class JpaCbrCaseMemoryStore implements CbrCaseMemoryStore {
             && !outcome.observedAt().isAfter(entity.lastOutcomeAt)) {
             return;
         }
+        CbrFeatureSchema schema = schemas.get(entity.caseType);
+        double lr = (schema != null && schema.learningRate() != null)
+                    ? schema.learningRate() : CbrOutcome.DEFAULT_LEARNING_RATE;
         double newConfidence = CbrOutcome.adjustConfidence(
-                entity.confidence, outcome.successRate(), CbrOutcome.DEFAULT_LEARNING_RATE);
+                entity.confidence, outcome.successRate(), lr);
         entity.outcome       = outcome.result().name();
         entity.confidence    = newConfidence;
         entity.outcomeDetail = outcome.detail();

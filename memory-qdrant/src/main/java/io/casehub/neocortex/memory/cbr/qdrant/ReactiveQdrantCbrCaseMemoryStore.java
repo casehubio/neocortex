@@ -677,8 +677,11 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
                                 }
 
                                 Double oldConfidence = extractDouble(payload, "confidence");
+                                CbrFeatureSchema schema = schemas.get(caseType);
+                                double lr = (schema != null && schema.learningRate() != null)
+                                            ? schema.learningRate() : CbrOutcome.DEFAULT_LEARNING_RATE;
                                 double newConfidence = CbrOutcome.adjustConfidence(
-                                    oldConfidence, outcome.successRate(), CbrOutcome.DEFAULT_LEARNING_RATE);
+                                    oldConfidence, outcome.successRate(), lr);
 
                                 Map<String, Value> updates = new HashMap<>();
                                 updates.put("outcome", ValueFactory.value(outcome.result().name()));

@@ -1800,6 +1800,31 @@ public abstract class CbrCaseMemoryStoreContractTest {
     }
 
     @Test
+    void recordOutcome_customLearningRate_convergesFaster() {
+        var fastSchema = new CbrFeatureSchema("fast-learn",
+                                              java.util.List.of(FeatureField.categorical("cat"), FeatureField.numeric("val", 0, 100)),
+                                              0.8);
+        store().registerSchema(fastSchema);
+
+        store().store(new FeatureVectorCbrCase("p", "s", "o", 1.0,
+                                               Map.of("cat", string("a"), "val", number(50))),
+                      "fast-learn", ENTITY, CBR, TENANT, "c-lr-1", Path.root());
+
+        store().recordOutcome("c-lr-1", TENANT,
+                              CbrOutcome.of(0.0, "fail", Instant.now()));
+
+        var results = store().retrieveSimilar(
+                CbrQuery.of(TENANT, CBR, Path.root(), "fast-learn",
+                            Map.of("cat", string("a"), "val", number(50)), 10)
+                        .withRetrievalMode(RetrievalMode.FEATURE_ONLY),
+                FeatureVectorCbrCase.class);
+        assertThat(results).hasSize(1);
+        // With learning rate 0.8: confidence = (1-0.8)*1.0 + 0.8*0.0 = 0.2
+        assertThat(results.getFirst().cbrCase().confidence()).isCloseTo(0.2, within(0.01));
+    }
+
+
+    @Test
     void recordOutcome_nullInitialConfidence_treatsAsOne() {
         store().store(new FeatureVectorCbrCase("prob", "sol", null, null,
                                                Map.of("opponent_race", string("Zerg"))),
