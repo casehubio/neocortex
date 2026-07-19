@@ -85,6 +85,63 @@ public final class RetrievalAnalyzer {
         return unretrieved;
     }
 
+    public static List<DocumentQualitySignal> qualitySignals(
+            RetrievalTracker tracker,
+            EmbeddingIngestor ingestor,
+            CorpusRef corpus,
+            Instant since, Instant until,
+            QualityThresholds thresholds) {
+
+        Map<String, DocumentStats> stats       = documentStats(tracker, corpus, since, until);
+        Set<String>                unretrieved = unretrievedDocuments(tracker, ingestor, corpus, since, until);
+
+        List<DocumentQualitySignal> neverRetrievedSignals = new ArrayList<>();
+        List<DocumentQualitySignal> lowQualitySignals     = new ArrayList<>();
+        List<DocumentQualitySignal> staleSignals          = new ArrayList<>();
+
+        for (String docId : unretrieved) {
+            neverRetrievedSignals.add(
+                    new DocumentQualitySignal(docId, null, QualitySignal.NEVER_RETRIEVED));
+        }
+
+        Instant staleCutoff = until.minus(thresholds.staleWindow());
+
+        for (var entry : stats.entrySet()) {
+            String        docId = entry.getKey();
+            DocumentStats ds    = entry.getValue();
+
+            if (ds.retrievalCount() >= thresholds.minRetrievalsForQualityCheck()) {
+                int totalFeedback = ds.feedbackDistribution().values().stream()
+                                      .mapToInt(Integer::intValue).sum();
+                if (totalFeedback >= thresholds.minFeedbackForQualityCheck()) {
+                    int lowCount = ds.feedbackDistribution()
+                                     .getOrDefault(RetrievalOutcome.NOT_RELEVANT, 0)
+                                   + ds.feedbackDistribution()
+                                       .getOrDefault(RetrievalOutcome.PARTIALLY_RELEVANT, 0);
+                    double ratio = (double) lowCount / totalFeedback;
+                    if (ratio >= thresholds.lowQualityRatio()) {
+                        lowQualitySignals.add(
+                                new DocumentQualitySignal(docId, ds,
+                                                          QualitySignal.HIGH_RETRIEVAL_LOW_QUALITY));
+                        continue;
+                    }
+                }
+            }
+
+            if (ds.lastRetrieved().isBefore(staleCutoff)) {
+                staleSignals.add(
+                        new DocumentQualitySignal(docId, ds, QualitySignal.STALE));
+            }
+        }
+
+        List<DocumentQualitySignal> result = new ArrayList<>(
+                neverRetrievedSignals.size() + lowQualitySignals.size() + staleSignals.size());
+        result.addAll(neverRetrievedSignals);
+        result.addAll(lowQualitySignals);
+        result.addAll(staleSignals);
+        return result;
+    }
+
 
     private record DocAppearance(Instant timestamp, double score) {}
 }
