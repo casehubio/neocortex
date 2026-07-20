@@ -13,8 +13,13 @@ provided. Structured fields are excluded from both `weightedSum` and
 `totalWeight` — they contribute nothing to the score. The `return 0.0` branches
 in `localSimilarity()` are unreachable dead code behind this guard.
 
-This gap was left by #128: structured fields were intended as "filter-only" but
-should participate in scoring with sensible defaults.
+Additionally, `CbrFeatureValidator.validateQueryFeatures()` rejects structured
+fields in query features entirely ("must be queried via filters, not features"),
+preventing them from reaching the scorer through any store backend.
+
+Both enforcement points — the validator rejection and the scorer's `continue`
+guard — implement the original "filter-only" policy from #128. Both must be
+removed for structured fields to participate in scoring.
 
 ## Design Principle
 
@@ -126,6 +131,10 @@ algorithms:
 - Remove the `continue` guard in both `scoreDetailed()` overloads that skips
   structured fields when no override is present
 - Four switch branches updated (`return 0.0` → algorithm call) in `localSimilarity()`
+- Update `CbrFeatureValidator.validateQueryFeatures()` to accept structured
+  field types with type validation (matching `validateStoreFeatures()`:
+  `StringListVal` for CategoricalList, `NumberListVal` for NumericList,
+  `StructVal` for NestedObject, `StructListVal` for ObjectList)
 - Update class-level Javadoc to list all seven type defaults
 - Unit tests for all four defaults, edge cases, and precedence chain
 
@@ -133,7 +142,8 @@ algorithms:
 
 - New `SimilaritySpec` variants for structured fields — deferred until need
 - Changes to `FeatureField` records
-- Changes to store implementations (algorithms are in the scorer)
+- Changes to store implementations (the validator and scorer are in memory-api;
+  stores call the validator unchanged)
 - `LocalSimilarityFunction` documentation patterns (separate commit)
 - Update `validateFlatFields` error messages from "filter-only" to reflect
   scoring participation (#170)
@@ -142,4 +152,8 @@ algorithms:
 
 - `memory-api/src/main/java/.../CbrSimilarityScorer.java` (`continue` guard
   removal, algorithm methods, Javadoc update)
+- `memory-api/src/main/java/.../CbrFeatureValidator.java` (accept structured
+  fields in query features with type validation)
 - `memory-api/src/test/java/.../CbrSimilarityScorerTest.java`
+- `memory-api/src/test/java/.../CbrFeatureValidatorTest.java` (rejection tests
+  become acceptance-with-validation tests)
