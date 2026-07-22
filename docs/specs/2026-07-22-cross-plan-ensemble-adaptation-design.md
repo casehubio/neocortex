@@ -137,8 +137,8 @@ public record StepConsensus(
         // capabilityName nullable — AdaptedStep permits null capabilityName
         // (ADDED steps with unresolved capability). Step identity uses
         // Objects.equals for comparison, so null == null is correct.
-        if (occurrenceCount < 0)
-            throw new IllegalArgumentException("occurrenceCount must be >= 0");
+        if (occurrenceCount < 1)
+            throw new IllegalArgumentException("occurrenceCount must be >= 1");
         if (totalPlans < 1)
             throw new IllegalArgumentException("totalPlans must be >= 1");
         workerDistribution = workerDistribution != null ? Map.copyOf(workerDistribution) : Map.of();
@@ -179,6 +179,7 @@ Gives routing strategies and audit consumers a classified signal without needing
 ```java
 public record EnsembleTrace(
     String traceId,
+    String retrievalTraceId,
     String caseType,
     List<String> sourceCaseIds,
     List<StepConsensus> stepAnalysis,
@@ -190,6 +191,8 @@ public record EnsembleTrace(
 ) {
     public EnsembleTrace {
         Objects.requireNonNull(traceId, "traceId");
+        // retrievalTraceId nullable — set by engine integration, not available
+        // at the decorator layer (same pattern as AdaptationTrace.retrievalTraceId)
         Objects.requireNonNull(caseType, "caseType");
         Objects.requireNonNull(sourceCaseIds, "sourceCaseIds");
         sourceCaseIds = List.copyOf(sourceCaseIds);
@@ -250,6 +253,7 @@ public class TrackingPlanEnsembleAnalyzer implements PlanEnsembleAnalyzer {
         try {
             var trace = new EnsembleTrace(
                 UUID.randomUUID().toString(),
+                null,  // retrievalTraceId — set by engine integration
                 caseType,
                 result.sourceCaseIds(),
                 result.stepAnalysis(),
@@ -307,23 +311,23 @@ public class NoOpPlanEnsembleAnalyzer implements PlanEnsembleAnalyzer {
         List<StepConsensus> analysis = best.steps().stream()
             .map(s -> new StepConsensus(
                 s.bindingName(), s.capabilityName(),
-                1, adaptedPlans.size(),
+                1, 1,
                 s.workerName() != null ? Map.of(s.workerName(), 1) : Map.of(),
                 s.stepOutcome() != null ? Map.of(s.stepOutcome(), 1) : Map.of(),
                 Map.of(s.priority(), 1),
                 caseId != null ? List.of(caseId) : List.of(),
-                adaptedPlans.size() == 1 ? StepAgreement.UNANIMOUS : StepAgreement.UNIQUE))
+                StepAgreement.UNANIMOUS))
             .toList();
 
         return new EnsemblePlan(best, analysis,
             caseId != null ? List.of(caseId) : List.of(),
             Math.max(0.0, scoredCases.get(bestIdx).score()),
-            adaptedPlans.size());
+            1);
     }
 }
 ```
 
-Zero behavioral change by default. Picks the top-scoring case's adapted plan and reports each step as UNIQUE (since it only looked at one plan). Existing consumers work without ensemble until they provide an implementation.
+Zero behavioral change by default. Picks the top-scoring case's adapted plan and reports `inputPlanCount = 1` with all steps UNANIMOUS — honestly reflecting that only one plan was examined. Consumers see `{occurrenceCount: 1, totalPlans: 1, agreement: UNANIMOUS}` which correctly conveys "full consensus within the examined scope" rather than the misleading `{occurrenceCount: 1, totalPlans: 5, agreement: UNIQUE}` which would imply weak consensus from thorough analysis. Existing consumers work without ensemble until they provide an implementation.
 
 ## Module Placement
 
@@ -358,23 +362,25 @@ No new modules. Follows the module placement established by `PlanAdapter` (#85).
 ### NoOp tests in memory/
 
 1. **noOp_returns_best_scoring_plan** — picks highest-score case's adapted plan
-2. **noOp_step_analysis_reflects_single_plan** — each step shows occurrenceCount=1
+2. **noOp_step_analysis_reflects_single_plan** — each step shows occurrenceCount=1, totalPlans=1, agreement=UNANIMOUS
 3. **noOp_empty_input** — returns empty ensemble
 4. **noOp_preserves_step_fields** — all fields round-trip
 5. **noOp_multiple_plans_picks_best** — with 3 plans at different scores, picks highest
+6. **noOp_multi_plan_reports_inputPlanCount_1** — with N>1 plans, inputPlanCount=1 (not N)
 
 ### Value type tests in memory-api/
 
 1. **EnsemblePlan_confidence_range** — reject < 0 and > 1
 2. **EnsemblePlan_inputPlanCount_minimum** — reject < 0
 3. **EnsemblePlan_immutability** — stepAnalysis and sourceCaseIds defensively copied
-4. **StepConsensus_validation** — null bindingName rejected, null capabilityName accepted, negative occurrenceCount rejected, totalPlans < 1 rejected
+4. **StepConsensus_validation** — null bindingName rejected, null capabilityName accepted, occurrenceCount < 1 rejected, totalPlans < 1 rejected
 5. **StepConsensus_immutability** — distributions (including priorityDistribution) and contributingCaseIds defensively copied
 6. **StepConsensus_null_distributions_default_to_empty** — null maps (including priorityDistribution) → empty maps
 7. **StepAgreement_coverage** — all enum values accessible
 8. **EnsembleTrace_immutability** — all collections (including synthesizedSteps) defensively copied
 9. **EnsembleTrace_null_traceId_rejected** — NPE
-10. **EnsemblePlan_empty_input_invariant** — inputPlanCount=0 with non-empty stepAnalysis rejected
+10. **EnsembleTrace_retrievalTraceId_nullable** — null retrievalTraceId accepted
+11. **EnsemblePlan_empty_input_invariant** — inputPlanCount=0 with non-empty stepAnalysis rejected
 
 ### Tracking tests in memory-cbr-tracking/
 
