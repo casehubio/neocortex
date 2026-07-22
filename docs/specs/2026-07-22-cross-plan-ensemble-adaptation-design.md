@@ -82,7 +82,7 @@ Not `@FunctionalInterface` — domain SPI that may acquire lifecycle methods, ma
 
 **Parameters:**
 - `caseType` — threads through from config, same as `PlanAdapter.adapt()`
-- `scoredCases` — raw retrieval results for provenance (caseId, score, confidence, features)
+- `scoredCases` — raw retrieval results for provenance (caseId, score, featureSimilarities)
 - `adaptedPlans` — output of per-plan `PlanAdapter.adapt()`, already context-adapted
 - `currentFeatures` — the current case's feature map
 
@@ -106,6 +106,8 @@ public record EnsemblePlan(
             throw new IllegalArgumentException("ensembleConfidence must be in [0,1]");
         if (inputPlanCount < 0)
             throw new IllegalArgumentException("inputPlanCount must be >= 0");
+        if (inputPlanCount == 0 && !stepAnalysis.isEmpty())
+            throw new IllegalArgumentException("stepAnalysis must be empty when inputPlanCount is 0");
     }
 }
 ```
@@ -126,28 +128,33 @@ public record StepConsensus(
     int totalPlans,
     Map<String, Integer> workerDistribution,
     Map<String, Integer> outcomeDistribution,
+    Map<Integer, Integer> priorityDistribution,
     List<String> contributingCaseIds,
     StepAgreement agreement
 ) {
     public StepConsensus {
         Objects.requireNonNull(bindingName, "bindingName");
-        Objects.requireNonNull(capabilityName, "capabilityName");
+        // capabilityName nullable — AdaptedStep permits null capabilityName
+        // (ADDED steps with unresolved capability). Step identity uses
+        // Objects.equals for comparison, so null == null is correct.
         if (occurrenceCount < 0)
             throw new IllegalArgumentException("occurrenceCount must be >= 0");
         if (totalPlans < 1)
             throw new IllegalArgumentException("totalPlans must be >= 1");
         workerDistribution = workerDistribution != null ? Map.copyOf(workerDistribution) : Map.of();
         outcomeDistribution = outcomeDistribution != null ? Map.copyOf(outcomeDistribution) : Map.of();
+        priorityDistribution = priorityDistribution != null ? Map.copyOf(priorityDistribution) : Map.of();
         contributingCaseIds = contributingCaseIds != null ? List.copyOf(contributingCaseIds) : List.of();
         Objects.requireNonNull(agreement, "agreement");
     }
 }
 ```
 
-**Step identity:** two adapted steps are "the same step" when they share `bindingName` + `capabilityName`. Worker and outcome are what varies — that's what the distribution maps capture.
+**Step identity:** two adapted steps are "the same step" when they share `bindingName` + `capabilityName` (compared via `Objects.equals` — null `capabilityName` on both sides is a match). Worker, outcome, and priority are what varies — that's what the distribution maps capture.
 
 - `workerDistribution` — e.g., `{"Worker-A": 3, "Worker-B": 2}` — divergence visible at a glance
 - `outcomeDistribution` — e.g., `{"COMPLETED": 4, "FAULTED": 1}` — per-step quality signal
+- `priorityDistribution` — e.g., `{1: 4, 5: 1}` — priority consensus/divergence across plans
 - `contributingCaseIds` — which cases had this step (provenance)
 - `agreement` — classified enum (see below)
 
@@ -175,6 +182,7 @@ public record EnsembleTrace(
     String caseType,
     List<String> sourceCaseIds,
     List<StepConsensus> stepAnalysis,
+    List<AdaptedStep> synthesizedSteps,
     int inputPlanCount,
     double ensembleConfidence,
     Map<String, FeatureValue> currentFeatures,
@@ -187,6 +195,8 @@ public record EnsembleTrace(
         sourceCaseIds = List.copyOf(sourceCaseIds);
         Objects.requireNonNull(stepAnalysis, "stepAnalysis");
         stepAnalysis = List.copyOf(stepAnalysis);
+        Objects.requireNonNull(synthesizedSteps, "synthesizedSteps");
+        synthesizedSteps = List.copyOf(synthesizedSteps);
         Objects.requireNonNull(currentFeatures, "currentFeatures");
         currentFeatures = Map.copyOf(currentFeatures);
         Objects.requireNonNull(timestamp, "timestamp");
@@ -194,7 +204,7 @@ public record EnsembleTrace(
 }
 ```
 
-Captures analysis results and context for audit. Does not duplicate the synthesized plan (derivable from the step analysis).
+Captures analysis results, synthesized steps, and context for audit. Self-contained — an auditor can reconstruct what was analyzed and what was produced without external lookups.
 
 ### CbrEnsembleRecorded
 
@@ -243,6 +253,7 @@ public class TrackingPlanEnsembleAnalyzer implements PlanEnsembleAnalyzer {
                 caseType,
                 result.sourceCaseIds(),
                 result.stepAnalysis(),
+                result.synthesizedPlan().steps(),
                 result.inputPlanCount(),
                 result.ensembleConfidence(),
                 currentFeatures,
@@ -299,13 +310,14 @@ public class NoOpPlanEnsembleAnalyzer implements PlanEnsembleAnalyzer {
                 1, adaptedPlans.size(),
                 s.workerName() != null ? Map.of(s.workerName(), 1) : Map.of(),
                 s.stepOutcome() != null ? Map.of(s.stepOutcome(), 1) : Map.of(),
+                Map.of(s.priority(), 1),
                 caseId != null ? List.of(caseId) : List.of(),
                 adaptedPlans.size() == 1 ? StepAgreement.UNANIMOUS : StepAgreement.UNIQUE))
             .toList();
 
         return new EnsemblePlan(best, analysis,
             caseId != null ? List.of(caseId) : List.of(),
-            scoredCases.get(bestIdx).score(),
+            Math.max(0.0, scoredCases.get(bestIdx).score()),
             adaptedPlans.size());
     }
 }
@@ -327,13 +339,13 @@ Zero behavioral change by default. Picks the top-scoring case's adapted plan and
 | `TrackingPlanEnsembleAnalyzer` | `memory-cbr-tracking` | `io.casehub.neocortex.memory.cbr.tracking` |
 | Contract tests | `memory-testing` | `io.casehub.neocortex.memory.cbr.testing` |
 
-No new modules. Follows the exact pattern established by `PlanAdapter` (#85).
+No new modules. Follows the module placement established by `PlanAdapter` (#85).
 
 ## Testing Strategy
 
 ### Contract tests in memory-testing
 
-`PlanEnsembleAnalyzerContractTest` — abstract base class that implementations extend:
+`PlanEnsembleAnalyzerContractTest` — abstract base class that implementations extend. Establishes the CBR SPI contract test pattern; `PlanAdapterContractTest` (specified in #85 but not yet implemented) should be created alongside:
 
 1. **single_plan_returns_that_plan** — N=1, synthesized plan matches input
 2. **empty_plans_handled** — empty list produces empty EnsemblePlan
@@ -356,12 +368,13 @@ No new modules. Follows the exact pattern established by `PlanAdapter` (#85).
 1. **EnsemblePlan_confidence_range** — reject < 0 and > 1
 2. **EnsemblePlan_inputPlanCount_minimum** — reject < 0
 3. **EnsemblePlan_immutability** — stepAnalysis and sourceCaseIds defensively copied
-4. **StepConsensus_validation** — null bindingName rejected, null capabilityName rejected, negative occurrenceCount rejected, totalPlans < 1 rejected
-5. **StepConsensus_immutability** — distributions and contributingCaseIds defensively copied
-6. **StepConsensus_null_distributions_default_to_empty** — null maps → empty maps
+4. **StepConsensus_validation** — null bindingName rejected, null capabilityName accepted, negative occurrenceCount rejected, totalPlans < 1 rejected
+5. **StepConsensus_immutability** — distributions (including priorityDistribution) and contributingCaseIds defensively copied
+6. **StepConsensus_null_distributions_default_to_empty** — null maps (including priorityDistribution) → empty maps
 7. **StepAgreement_coverage** — all enum values accessible
-8. **EnsembleTrace_immutability** — all collections defensively copied
+8. **EnsembleTrace_immutability** — all collections (including synthesizedSteps) defensively copied
 9. **EnsembleTrace_null_traceId_rejected** — NPE
+10. **EnsemblePlan_empty_input_invariant** — inputPlanCount=0 with non-empty stepAnalysis rejected
 
 ### Tracking tests in memory-cbr-tracking/
 
