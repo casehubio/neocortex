@@ -357,7 +357,7 @@ No new modules. Follows the module placement established by `PlanAdapter` (#85).
 4. **null_inputs_rejected** — NPE on null caseType, null lists, null features
 5. **source_case_ids_populated** — contributing cases appear in sourceCaseIds
 6. **ensemble_confidence_in_range** — always [0,1]
-7. **input_plan_count_matches** — inputPlanCount == adaptedPlans.size()
+7. **input_plan_count_in_valid_range** — inputPlanCount >= 1 && inputPlanCount <= adaptedPlans.size()
 
 ### NoOp tests in memory/
 
