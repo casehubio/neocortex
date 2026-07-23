@@ -1,32 +1,31 @@
 package io.casehub.neocortex.rag.runtime;
 
-import io.casehub.neocortex.inference.EmbeddingMode;
-import io.casehub.neocortex.inference.MultiModalEmbedder;
-import io.casehub.neocortex.inference.MultiModalEmbedding;
-import io.casehub.neocortex.rag.CaseRetriever;
 import io.casehub.neocortex.fusion.CamelCaseExpander;
 import io.casehub.neocortex.fusion.FusionStrategy;
 import io.casehub.neocortex.fusion.ScoreFusion;
+import io.casehub.neocortex.inference.EmbeddingMode;
+import io.casehub.neocortex.inference.MatryoshkaMultiModalEmbedder;
+import io.casehub.neocortex.inference.MultiModalEmbedder;
+import io.casehub.neocortex.inference.MultiModalEmbedding;
+import io.casehub.neocortex.rag.CaseRetriever;
 import io.casehub.neocortex.rag.CorpusRef;
 import io.casehub.neocortex.rag.PayloadFilter;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import io.casehub.neocortex.rag.RetrievedChunk;
-import io.qdrant.client.QueryFactory;
+import io.casehub.platform.api.identity.CurrentPrincipal;
 import io.qdrant.client.QdrantClient;
+import io.qdrant.client.QueryFactory;
 import io.qdrant.client.WithPayloadSelectorFactory;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.JsonWithInt.Value;
 import io.qdrant.client.grpc.Points.Document;
 import io.qdrant.client.grpc.Points.Fusion;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
+import io.qdrant.client.grpc.Points.QuantizationSearchParams;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.Rrf;
 import io.qdrant.client.grpc.Points.ScoredPoint;
 import io.qdrant.client.grpc.Points.SearchParams;
-import io.qdrant.client.grpc.Points.QuantizationSearchParams;
-
-import io.casehub.neocortex.inference.MatryoshkaMultiModalEmbedder;
-import io.casehub.platform.api.identity.CurrentPrincipal;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
@@ -70,128 +69,107 @@ public class HybridCaseRetriever implements CaseRetriever {
     public List<RetrievedChunk> retrieve(RetrievalQuery query, CorpusRef corpus, int maxResults, PayloadFilter filter) {
         tenantGuard.assertTenant(corpus.tenantId());
 
-        String collection = config.tenancyStrategy().collectionName(corpus);
-        Optional<Filter> tenantFilter = config.tenancyStrategy().tenantFilter(corpus);
+        String           collection    = config.tenancyStrategy().collectionName(corpus);
+        Optional<Filter> tenantFilter  = config.tenancyStrategy().tenantFilter(corpus);
         Optional<Filter> payloadFilter = PayloadFilterTranslator.toQdrantFilter(filter);
 
         Filter.Builder combined = Filter.newBuilder();
         tenantFilter.ifPresent(tf -> combined.addAllMust(tf.getMustList()));
         payloadFilter.ifPresent(pf -> combined.addAllMust(pf.getMustList()));
         Optional<Filter> mergedFilter = combined.getMustCount() > 0
-            ? Optional.of(combined.build()) : Optional.empty();
+                                        ? Optional.of(combined.build()) : Optional.empty();
 
-        // Check collection exists — return empty if not
         if (!collectionExists(collection)) {
             return List.of();
         }
 
-        // Embed query: when expansion is active, batch-embed both searchText (expanded)
-        // and text (original). Dense leg uses searchText, sparse/ColBERT use text.
-        MultiModalEmbedding searchTextEmbedding;
-        MultiModalEmbedding originalTextEmbedding;
-        if (query.expandedText() != null) {
-            List<MultiModalEmbedding> embeddings = embedder.embedBatch(
-                List.of(query.searchText(), query.text()));
-            searchTextEmbedding = embeddings.get(0);
-            originalTextEmbedding = embeddings.get(1);
-        } else {
-            searchTextEmbedding = embedder.embed(query.searchText());
-            originalTextEmbedding = searchTextEmbedding;
-        }
+        MultiModalEmbedding embedding = embedder.embedSeparate(query.searchText(), query.text());
 
-        List<Float> denseVector = QdrantPointBuilder.floatListFrom(searchTextEmbedding.dense());
+        List<Float> denseVector = QdrantPointBuilder.floatListFrom(embedding.dense());
 
-        boolean hasSparse = originalTextEmbedding.sparse() != null;
-        boolean useFusion = hasSparse || config.bm25Enabled();
+        boolean        hasSparse      = embedding.sparse() != null;
+        boolean        useFusion      = hasSparse || config.bm25Enabled();
         FusionStrategy fusionStrategy = config.retrieval().fusionStrategy();
 
-        // CC fusion uses client-side fusion, not server-side prefetch
         if (useFusion && fusionStrategy == FusionStrategy.CC) {
-            return executeConvexCombinationFusion(collection, query, searchTextEmbedding,
-                originalTextEmbedding, mergedFilter, maxResults);
+            return executeConvexCombinationFusion(collection, query, embedding, mergedFilter, maxResults);
         }
 
         QueryPoints queryPoints;
         if (useFusion) {
             List<PrefetchQuery> prefetchLegs = new ArrayList<>();
 
-            // Dense prefetch (always present in fusion mode)
             PrefetchQuery.Builder densePrefetch = PrefetchQuery.newBuilder()
-                .setQuery(QueryFactory.nearest(denseVector))
-                .setUsing(config.denseVectorName())
-                .setLimit(config.retrieval().denseTopK());
+                                                               .setQuery(QueryFactory.nearest(denseVector))
+                                                               .setUsing(config.denseVectorName())
+                                                               .setLimit(config.retrieval().denseTopK());
             if (config.quantization().type() != DenseQuantization.NONE && config.quantization().oversampling().isPresent()) {
                 densePrefetch.setParams(quantizationSearchParams());
             }
             mergedFilter.ifPresent(densePrefetch::setFilter);
             prefetchLegs.add(densePrefetch.build());
 
-            // SPLADE prefetch (when available)
             if (hasSparse) {
-                Map<Integer, Float> sparseMap = originalTextEmbedding.sparse();
-                List<Float> sparseValues = new ArrayList<>(sparseMap.size());
-                List<Integer> sparseIndices = new ArrayList<>(sparseMap.size());
+                Map<Integer, Float> sparseMap     = embedding.sparse();
+                List<Float>         sparseValues  = new ArrayList<>(sparseMap.size());
+                List<Integer>       sparseIndices = new ArrayList<>(sparseMap.size());
                 for (Map.Entry<Integer, Float> entry : sparseMap.entrySet()) {
                     sparseIndices.add(entry.getKey());
                     sparseValues.add(entry.getValue());
                 }
 
                 PrefetchQuery.Builder sparsePrefetch = PrefetchQuery.newBuilder()
-                    .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
-                    .setUsing(config.sparseVectorName())
-                    .setLimit(config.retrieval().sparseTopK());
+                                                                    .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
+                                                                    .setUsing(config.sparseVectorName())
+                                                                    .setLimit(config.retrieval().sparseTopK());
                 mergedFilter.ifPresent(sparsePrefetch::setFilter);
                 prefetchLegs.add(sparsePrefetch.build());
             }
 
-            // BM25 prefetch (when enabled)
             if (config.bm25Enabled()) {
                 String expandedQuery = CamelCaseExpander.expand(query.text());
                 PrefetchQuery.Builder bm25Prefetch = PrefetchQuery.newBuilder()
-                    .setQuery(QueryFactory.nearest(
-                        Document.newBuilder()
-                            .setText(expandedQuery)
-                            .setModel(QdrantPointBuilder.BM25_MODEL)
-                            .build()))
-                    .setUsing(config.bm25VectorName())
-                    .setLimit(config.retrieval().bm25TopK());
+                                                                  .setQuery(QueryFactory.nearest(
+                                                                          Document.newBuilder()
+                                                                                  .setText(expandedQuery)
+                                                                                  .setModel(QdrantPointBuilder.BM25_MODEL)
+                                                                                  .build()))
+                                                                  .setUsing(config.bm25VectorName())
+                                                                  .setLimit(config.retrieval().bm25TopK());
                 mergedFilter.ifPresent(bm25Prefetch::setFilter);
                 prefetchLegs.add(bm25Prefetch.build());
             }
 
-            // ColBERT MAX_SIM two-stage: fusion as prefetch, ColBERT as outer query
-            // Note: CC fusion does not support ColBERT reranking (handled separately above)
             if (embedder.supportedModes().contains(EmbeddingMode.COLBERT)
-                    && originalTextEmbedding.colbert() != null
-                    && config.retrieval().rerankEnabled()) {
+                && embedding.colbert() != null
+                && config.retrieval().rerankEnabled()) {
                 queryPoints = QueryPoints.newBuilder()
-                    .setCollectionName(collection)
-                    .addPrefetch(PrefetchQuery.newBuilder()
-                        .setQuery(buildFusionQuery(fusionStrategy))
-                        .setLimit(config.retrieval().rerankTopN())
-                        .addAllPrefetch(prefetchLegs))
-                    .setQuery(QueryFactory.nearest(originalTextEmbedding.colbert()))
-                    .setUsing(config.colbertVectorName())
-                    .setLimit(maxResults)
-                    .setWithPayload(WithPayloadSelectorFactory.enable(true))
-                    .build();
+                                         .setCollectionName(collection)
+                                         .addPrefetch(PrefetchQuery.newBuilder()
+                                                                   .setQuery(buildFusionQuery(fusionStrategy))
+                                                                   .setLimit(config.retrieval().rerankTopN())
+                                                                   .addAllPrefetch(prefetchLegs))
+                                         .setQuery(QueryFactory.nearest(embedding.colbert()))
+                                         .setUsing(config.colbertVectorName())
+                                         .setLimit(maxResults)
+                                         .setWithPayload(WithPayloadSelectorFactory.enable(true))
+                                         .build();
             } else {
                 QueryPoints.Builder qb = QueryPoints.newBuilder()
-                    .setCollectionName(collection);
+                                                    .setCollectionName(collection);
                 qb.addAllPrefetch(prefetchLegs);
                 qb.setQuery(buildFusionQuery(fusionStrategy))
-                   .setLimit(maxResults)
-                   .setWithPayload(WithPayloadSelectorFactory.enable(true));
+                  .setLimit(maxResults)
+                  .setWithPayload(WithPayloadSelectorFactory.enable(true));
                 queryPoints = qb.build();
             }
         } else {
-            // Dense-only mode: direct nearest-neighbor query (no fusion)
             QueryPoints.Builder builder = QueryPoints.newBuilder()
-                .setCollectionName(collection)
-                .setQuery(QueryFactory.nearest(denseVector))
-                .setUsing(config.denseVectorName())
-                .setLimit(maxResults)
-                .setWithPayload(WithPayloadSelectorFactory.enable(true));
+                                                     .setCollectionName(collection)
+                                                     .setQuery(QueryFactory.nearest(denseVector))
+                                                     .setUsing(config.denseVectorName())
+                                                     .setLimit(maxResults)
+                                                     .setWithPayload(WithPayloadSelectorFactory.enable(true));
             if (config.quantization().type() != DenseQuantization.NONE && config.quantization().oversampling().isPresent()) {
                 builder.setParams(quantizationSearchParams());
             }
@@ -199,11 +177,9 @@ public class HybridCaseRetriever implements CaseRetriever {
             queryPoints = builder.build();
         }
 
-        // Execute query and map to chunks
-        List<ScoredPoint> scoredPoints = executeQuery(queryPoints);
-        List<RetrievedChunk> chunks = mapToChunks(scoredPoints);
+        List<ScoredPoint>    scoredPoints = executeQuery(queryPoints);
+        List<RetrievedChunk> chunks       = mapToChunks(scoredPoints);
 
-        // Sort by descending relevance and return
         chunks.sort((a, b) -> Double.compare(b.relevanceScore(), a.relevanceScore()));
         return Collections.unmodifiableList(chunks);
     }
@@ -257,19 +233,18 @@ public class HybridCaseRetriever implements CaseRetriever {
     }
 
     private List<RetrievedChunk> executeConvexCombinationFusion(
-            String collection, RetrievalQuery query, MultiModalEmbedding searchTextEmbedding,
-            MultiModalEmbedding originalTextEmbedding, Optional<Filter> mergedFilter, int maxResults) {
+            String collection, RetrievalQuery query, MultiModalEmbedding embedding,
+            Optional<Filter> mergedFilter, int maxResults) {
 
-        List<Float> denseVector = QdrantPointBuilder.floatListFrom(searchTextEmbedding.dense());
-        List<ScoreFusion.ScoredLeg<RetrievedChunk>> legs = new ArrayList<>();
+        List<Float>                                 denseVector = QdrantPointBuilder.floatListFrom(embedding.dense());
+        List<ScoreFusion.ScoredLeg<RetrievedChunk>> legs        = new ArrayList<>();
 
-        // Dense leg
         QueryPoints.Builder denseQuery = QueryPoints.newBuilder()
-            .setCollectionName(collection)
-            .setQuery(QueryFactory.nearest(denseVector))
-            .setUsing(config.denseVectorName())
-            .setLimit(config.retrieval().denseTopK())
-            .setWithPayload(WithPayloadSelectorFactory.enable(true));
+                                                    .setCollectionName(collection)
+                                                    .setQuery(QueryFactory.nearest(denseVector))
+                                                    .setUsing(config.denseVectorName())
+                                                    .setLimit(config.retrieval().denseTopK())
+                                                    .setWithPayload(WithPayloadSelectorFactory.enable(true));
         if (config.quantization().type() != DenseQuantization.NONE && config.quantization().oversampling().isPresent()) {
             denseQuery.setParams(quantizationSearchParams());
         }
@@ -278,58 +253,56 @@ public class HybridCaseRetriever implements CaseRetriever {
         List<ScoredPoint> densePoints = executeQuery(denseQuery.build());
         if (!densePoints.isEmpty()) {
             legs.add(new ScoreFusion.ScoredLeg<>(
-                mapToChunks(densePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().dense()));
+                    mapToChunks(densePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().dense()));
         }
 
-        // Sparse leg (if available)
-        if (originalTextEmbedding.sparse() != null) {
-            Map<Integer, Float> sparseMap = originalTextEmbedding.sparse();
-            List<Float> sparseValues = new ArrayList<>(sparseMap.size());
-            List<Integer> sparseIndices = new ArrayList<>(sparseMap.size());
+        if (embedding.sparse() != null) {
+            Map<Integer, Float> sparseMap     = embedding.sparse();
+            List<Float>         sparseValues  = new ArrayList<>(sparseMap.size());
+            List<Integer>       sparseIndices = new ArrayList<>(sparseMap.size());
             for (Map.Entry<Integer, Float> entry : sparseMap.entrySet()) {
                 sparseIndices.add(entry.getKey());
                 sparseValues.add(entry.getValue());
             }
 
             QueryPoints.Builder sparseQuery = QueryPoints.newBuilder()
-                .setCollectionName(collection)
-                .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
-                .setUsing(config.sparseVectorName())
-                .setLimit(config.retrieval().sparseTopK())
-                .setWithPayload(WithPayloadSelectorFactory.enable(true));
+                                                         .setCollectionName(collection)
+                                                         .setQuery(QueryFactory.nearest(sparseValues, sparseIndices))
+                                                         .setUsing(config.sparseVectorName())
+                                                         .setLimit(config.retrieval().sparseTopK())
+                                                         .setWithPayload(WithPayloadSelectorFactory.enable(true));
             mergedFilter.ifPresent(sparseQuery::setFilter);
 
             List<ScoredPoint> sparsePoints = executeQuery(sparseQuery.build());
             if (!sparsePoints.isEmpty()) {
                 legs.add(new ScoreFusion.ScoredLeg<>(
-                    mapToChunks(sparsePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().sparse()));
+                        mapToChunks(sparsePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().sparse()));
             }
         }
 
-        // BM25 leg (if enabled)
         if (config.bm25Enabled()) {
             String expandedQuery = CamelCaseExpander.expand(query.text());
             QueryPoints.Builder bm25Query = QueryPoints.newBuilder()
-                .setCollectionName(collection)
-                .setQuery(QueryFactory.nearest(
-                    Document.newBuilder()
-                        .setText(expandedQuery)
-                        .setModel(QdrantPointBuilder.BM25_MODEL)
-                        .build()))
-                .setUsing(config.bm25VectorName())
-                .setLimit(config.retrieval().bm25TopK())
-                .setWithPayload(WithPayloadSelectorFactory.enable(true));
+                                                       .setCollectionName(collection)
+                                                       .setQuery(QueryFactory.nearest(
+                                                               Document.newBuilder()
+                                                                       .setText(expandedQuery)
+                                                                       .setModel(QdrantPointBuilder.BM25_MODEL)
+                                                                       .build()))
+                                                       .setUsing(config.bm25VectorName())
+                                                       .setLimit(config.retrieval().bm25TopK())
+                                                       .setWithPayload(WithPayloadSelectorFactory.enable(true));
             mergedFilter.ifPresent(bm25Query::setFilter);
 
             List<ScoredPoint> bm25Points = executeQuery(bm25Query.build());
             if (!bm25Points.isEmpty()) {
                 legs.add(new ScoreFusion.ScoredLeg<>(
-                    mapToChunks(bm25Points), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().bm25()));
+                        mapToChunks(bm25Points), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().bm25()));
             }
         }
 
         return ScoreFusion.convexCombination(legs, RetrievedChunk::fusionKey, maxResults)
-            .stream().map(f -> f.item().withRelevanceScore(f.score())).toList();
+                          .stream().map(f -> f.item().withRelevanceScore(f.score())).toList();
     }
 
     private List<RetrievedChunk> mapToChunks(List<ScoredPoint> scoredPoints) {

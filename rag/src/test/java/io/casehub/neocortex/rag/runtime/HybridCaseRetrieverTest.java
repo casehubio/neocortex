@@ -301,56 +301,51 @@ class HybridCaseRetrieverTest {
     }
 
     @Test
-    void usesEmbedBatchWhenExpansionActive() {
+    void usesEmbedSeparateWhenExpansionActive() {
         RagTestFixtures.StubMultiModalEmbedder stub = RagTestFixtures.stubEmbedder(DENSE_DIM, true);
 
         CorpusRef corpus = uniqueCorpus();
-        // Ingest first so collection exists
         var ingestor = new QdrantEmbeddingIngestor(client, stub,
-            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            RagTestFixtures.stubConfig());
+                                                   TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+                                                   RagTestFixtures.stubConfig());
         ingestor.ingest(corpus, List.of(
-            new ChunkInput("test content", "doc-1", Map.of())));
+                new ChunkInput("test content", "doc-1", Map.of())));
 
         var retriever = new HybridCaseRetriever(client, stub,
-            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            RagTestFixtures.stubConfig());
+                                                TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+                                                RagTestFixtures.stubConfig());
 
         stub.clearCalls();
 
-        // Query WITH expansion active
         var expandedQuery = RetrievalQuery.of("original").withExpansion("hypothetical");
         retriever.retrieve(expandedQuery, corpus, 10, null);
 
-        // Should use embedBatch with [searchText, text]
-        assertThat(stub.batchCalls()).hasSize(1);
-        assertThat(stub.batchCalls().get(0)).containsExactly("hypothetical", "original");
-        assertThat(stub.embedCalls()).isEmpty();
+        assertThat(stub.separateCalls()).hasSize(1);
+        assertThat(stub.separateCalls().get(0)).containsExactly("hypothetical", "original");
+        assertThat(stub.batchCalls()).isEmpty();
     }
 
     @Test
-    void usesSingleEmbedWhenNoExpansion() {
+    void usesEmbedSeparateWithSameTextWhenNoExpansion() {
         RagTestFixtures.StubMultiModalEmbedder stub = RagTestFixtures.stubEmbedder(DENSE_DIM, true);
 
         CorpusRef corpus = uniqueCorpus();
         var ingestor = new QdrantEmbeddingIngestor(client, stub,
-            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            RagTestFixtures.stubConfig());
+                                                   TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+                                                   RagTestFixtures.stubConfig());
         ingestor.ingest(corpus, List.of(
-            new ChunkInput("test content", "doc-1", Map.of())));
+                new ChunkInput("test content", "doc-1", Map.of())));
 
         var retriever = new HybridCaseRetriever(client, stub,
-            TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
-            RagTestFixtures.stubConfig());
+                                                TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT)),
+                                                RagTestFixtures.stubConfig());
 
         stub.clearCalls();
 
-        // Query WITHOUT expansion
         retriever.retrieve(RetrievalQuery.of("original"), corpus, 10, null);
 
-        // Should use single embed call
-        assertThat(stub.embedCalls()).hasSize(1);
-        assertThat(stub.embedCalls().get(0)).isEqualTo("original");
+        assertThat(stub.separateCalls()).hasSize(1);
+        assertThat(stub.separateCalls().get(0)).containsExactly("original", "original");
         assertThat(stub.batchCalls()).isEmpty();
     }
 
