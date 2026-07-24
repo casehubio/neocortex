@@ -34,7 +34,7 @@ class ReactiveTrackingCbrCaseMemoryStoreTest {
     @Test void recordsTraceAndFiresEvent() {
         var tracker = stubTracker();
         var eventRef = new AtomicReference<CbrRetrievalRecorded>();
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
                 new ScoredCbrCase<>(c, "c1", 0.85));
         var delegate = stubDelegate(results);
@@ -59,7 +59,7 @@ class ReactiveTrackingCbrCaseMemoryStoreTest {
             @Override public Uni<List<CbrRetrievalTrace>> findTraces(String ct, String t, MemoryDomain d, Instant s, Instant u) { return Uni.createFrom().item(List.of()); }
             @Override public Uni<Integer> purgeOlderThan(Instant cutoff) { return Uni.createFrom().item(0); }
         };
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
                 new ScoredCbrCase<>(c, "c1", 0.85));
         var delegate = stubDelegate(results);
@@ -73,9 +73,9 @@ class ReactiveTrackingCbrCaseMemoryStoreTest {
 
     @Test void resultsUnchanged() {
         var tracker = stubTracker();
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
-                new ScoredCbrCase<>(c, "c1", 0.85, true, Map.of("f", 0.9), null, io.casehub.platform.api.path.Path.root()));
+                new ScoredCbrCase<>(c, "c1", 0.85, true, Map.of("f", 0.9), null, io.casehub.platform.api.path.Path.root(), null));
         var delegate = stubDelegate(results);
         var decorator = new ReactiveTrackingCbrCaseMemoryStore(delegate, tracker, stubEvent(new AtomicReference<>()));
 
@@ -90,7 +90,7 @@ class ReactiveTrackingCbrCaseMemoryStoreTest {
     @Test void bridgeActive_passesThrough() {
         var tracker = stubTracker();
         var eventRef = new AtomicReference<CbrRetrievalRecorded>();
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
                 new ScoredCbrCase<>(c, "c1", 0.85));
         var bridgedDelegate = stubBridgedDelegate(results);

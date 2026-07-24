@@ -35,8 +35,8 @@ class DecoratorChainIntegrationTest {
     private static final MemoryDomain CBR = new MemoryDomain("cbr");
 
     @Test void blockingChain_trackingCapturesPostWeightedScores() {
-        var c1 = new FeatureVectorCbrCase("p1", "s1", null, 0.5, Map.of());
-        var c2 = new FeatureVectorCbrCase("p2", "s2", null, 1.0, Map.of());
+        var c1 = new FeatureVectorCbrCase("p1", "s1", null, 0.5, Map.of(), null, null);
+        var c2 = new FeatureVectorCbrCase("p2", "s2", null, 1.0, Map.of(), null, null);
         var baseResults = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
                 new ScoredCbrCase<>(c1, "c1", 0.9),
                 new ScoredCbrCase<>(c2, "c2", 0.8));
@@ -67,9 +67,9 @@ class DecoratorChainIntegrationTest {
 
     @Test void storedAt_preservedThroughDecoratorChain() {
         Instant oneHourAgo = Instant.now().minusSeconds(3600);
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.8, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.8, Map.of(), null, null);
         var baseResults = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(
-                new ScoredCbrCase<>(c, "c1", 0.9, false, Map.of(), oneHourAgo, io.casehub.platform.api.path.Path.root()));
+                new ScoredCbrCase<>(c, "c1", 0.9, false, Map.of(), oneHourAgo, io.casehub.platform.api.path.Path.root(), null));
 
         CbrCaseMemoryStore base = stubBlockingDelegate(baseResults);
         CbrCaseMemoryStore weighted = new WeightingWrapper(base,
@@ -88,7 +88,7 @@ class DecoratorChainIntegrationTest {
     }
 
     @Test void reactiveDoubleRecordingGuard_bridgedStore_recordsOnce() {
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(new ScoredCbrCase<>(c, "c1", 0.85));
 
         var blockingTracker = new InMemoryCbrRetrievalTracker();
@@ -112,7 +112,7 @@ class DecoratorChainIntegrationTest {
     }
 
     @Test void reactiveNonBridgedStore_recordsOnReactiveSide() {
-        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of());
+        var c = new FeatureVectorCbrCase("p", "s", null, 0.9, Map.of(), null, null);
         var results = List.<ScoredCbrCase<FeatureVectorCbrCase>>of(new ScoredCbrCase<>(c, "c1", 0.85));
 
         var reactiveTracker = new SimpleReactiveCbrRetrievalTracker();

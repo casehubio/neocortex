@@ -25,8 +25,8 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
         var highConf = testCase("high", 0.9);
         var lowConf = testCase("low", 0.5);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(lowConf, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root()),
-                new ScoredCbrCase<>(highConf, "c2", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(lowConf, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null),
+                new ScoredCbrCase<>(highConf, "c2", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely();
@@ -36,7 +36,7 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
     @Test void nullConfidence_treatedAsOne() {
         var noOutcome = testCase("none", null);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(noOutcome, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(noOutcome, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely();
@@ -47,8 +47,8 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
         var a = testCase("a", 1.0);
         var b = testCase("b", 1.0);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(a, "c1", 0.9, false, Map.of(), null, io.casehub.platform.api.path.Path.root()),
-                new ScoredCbrCase<>(b, "c2", 0.7, false, Map.of(), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(a, "c1", 0.9, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null),
+                new ScoredCbrCase<>(b, "c2", 0.7, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely();
@@ -60,7 +60,7 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
         var lowConf = testCase("low", 0.1);
         var noEffect = new DefaultOutcomeWeightingFunction(0.0);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(lowConf, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(lowConf, "c1", 0.8, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, noEffect);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely();
@@ -70,7 +70,7 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
     @Test void preservesCaseIdAndRerankedFlag() {
         var c = testCase("p", 0.8);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(c, "case-42", 0.9, true, Map.of("f", 0.95), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(c, "case-42", 0.9, true, Map.of("f", 0.95), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var result = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely().getFirst();
@@ -91,8 +91,8 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
         var highSim = testCase("highSim", 0.3);
         var lowSim = testCase("lowSim", 1.0);
         var delegate = stubDelegate(List.of(
-                new ScoredCbrCase<>(highSim, "c1", 0.9, false, Map.of(), null, io.casehub.platform.api.path.Path.root()),
-                new ScoredCbrCase<>(lowSim, "c2", 0.5, false, Map.of(), null, io.casehub.platform.api.path.Path.root())));
+                new ScoredCbrCase<>(highSim, "c1", 0.9, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null),
+                new ScoredCbrCase<>(lowSim, "c2", 0.5, false, Map.of(), null, io.casehub.platform.api.path.Path.root(), null)));
         var decorator = new ReactiveOutcomeWeightingCbrCaseMemoryStore(delegate, fn);
         var results = decorator.retrieveSimilar(testQuery(), FeatureVectorCbrCase.class)
                 .await().indefinitely();
@@ -100,7 +100,7 @@ class ReactiveOutcomeWeightingCbrCaseMemoryStoreTest {
     }
 
     private FeatureVectorCbrCase testCase(String problem, Double confidence) {
-        return new FeatureVectorCbrCase(problem, "sol", null, confidence, Map.of());
+        return new FeatureVectorCbrCase(problem, "sol", null, confidence, Map.of(), null, null);
     }
 
     private CbrQuery testQuery() {

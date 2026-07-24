@@ -279,7 +279,7 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
                     double score = CbrSimilarityScorer.score(
                         query.features(), rc.cbrCase().features(), query.weights(), schema, overrides);
                     if (score >= query.minSimilarity()) {
-                        candidates.add(new ScoredCbrCase<>(rc.cbrCase(), rc.caseId(), score, false, Map.of(), rc.storedAt(), rc.scope()));
+                        candidates.add(new ScoredCbrCase<>(rc.cbrCase(), rc.caseId(), score, false, Map.of(), rc.storedAt(), rc.scope(), null));
                     }
                 }
                 candidates.sort((a, b) -> Double.compare(b.score(), a.score()));
@@ -312,7 +312,7 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
                         if (cbrCase != null && point.getScore() >= query.minSimilarity()) {
                             String caseId = extractString(point.getPayloadMap(), "caseId");
                             Instant storedAt = extractStoredAt(point.getPayloadMap());
-                            candidates.add(new ScoredCbrCase<>(cbrCase, caseId, point.getScore(), false, Map.of(), storedAt, extractScope(point.getPayloadMap())));
+                            candidates.add(new ScoredCbrCase<>(cbrCase, caseId, point.getScore(), false, Map.of(), storedAt, extractScope(point.getPayloadMap()), null));
                         }
                     } catch (Exception e) {
                         LOG.log(Level.WARNING, "Failed to reconstruct case from point", e);
@@ -464,7 +464,7 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
         for (var f : fused) {
             double score = Math.max(-1.0, Math.min(1.0, f.score()));
             if (query.fusionStrategy() == FusionStrategy.RRF || score >= query.minSimilarity()) {
-                results.add(new ScoredCbrCase<>(f.item().cbrCase(), f.item().caseId(), score, false, Map.of(), f.item().storedAt(), f.item().scope()));
+                results.add(new ScoredCbrCase<>(f.item().cbrCase(), f.item().caseId(), score, false, Map.of(), f.item().storedAt(), f.item().scope(), null));
             }
         }
         return Collections.unmodifiableList(results);
@@ -938,7 +938,7 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
         CbrCase reconstructed = switch (cbrType) {
             case FeatureVectorCbrCase.CBR_TYPE -> reconstructFeatureVector(payload, problem, solution, outcome, confidence);
             case PlanCbrCase.CBR_TYPE -> reconstructPlanCase(payload, problem, solution, outcome, confidence);
-            case TextualCbrCase.CBR_TYPE -> new TextualCbrCase(problem, solution, outcome, confidence);
+            case TextualCbrCase.CBR_TYPE -> new TextualCbrCase(problem, solution, outcome, confidence, null, null);
             case null -> throw new IllegalStateException("Missing _cbr_type in CBR point");
             default -> throw new IllegalArgumentException("Unknown CBR type: " + cbrType);
         };
@@ -970,7 +970,7 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
             }
         }
 
-        return new PlanCbrCase(problem, solution, outcome, confidence, features, planTrace);
+        return new PlanCbrCase(problem, solution, outcome, confidence, features, planTrace, null, null);
     }
 
     private CbrCase reconstructFeatureVector(Map<String, Value> payload,
@@ -978,11 +978,11 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
                                              String outcome, Double confidence) {
         String featuresJson = extractString(payload, "_features_json");
         if (featuresJson == null) {
-            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, Map.of());
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, Map.of(), null, null);
         }
         try {
             var features = CbrPointBuilder.fromRawMap(MAPPER.readValue(featuresJson, MAP_TYPE));
-            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, features);
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, features, null, null);
         } catch (JsonProcessingException e) {
             throw new RuntimeException("Corrupted _features_json in CBR point", e);
         }

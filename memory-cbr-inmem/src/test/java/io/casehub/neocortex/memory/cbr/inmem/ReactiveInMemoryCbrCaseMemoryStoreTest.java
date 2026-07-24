@@ -23,7 +23,7 @@ class ReactiveInMemoryCbrCaseMemoryStoreTest {
         delegate.registerSchema(schema);
         delegate.store(
             new FeatureVectorCbrCase("problem", "solution", "outcome", null,
-                Map.of("color", FeatureValue.string("red"))),
+                                     Map.of("color", FeatureValue.string("red")), null, null),
             "test", "entity", DOMAIN, TENANT, null, Path.of("root"));
         return delegate;
     }
@@ -37,7 +37,7 @@ class ReactiveInMemoryCbrCaseMemoryStoreTest {
         var store = new ReactiveInMemoryCbrCaseMemoryStore(delegate);
 
         var cbrCase = new FeatureVectorCbrCase("problem", "solution", "outcome", null,
-            Map.of("color", FeatureValue.string("red")));
+                                               Map.of("color", FeatureValue.string("red")), null, null);
         String id = store.store(cbrCase, "test", "entity", DOMAIN, TENANT, null,
             Path.of("root")).await().indefinitely();
         assertNotNull(id);

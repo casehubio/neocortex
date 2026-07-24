@@ -82,7 +82,8 @@ public class ReactiveTrackingCbrCaseMemoryStore implements ReactiveCbrCaseMemory
                             var traced = results.stream()
                                     .map(s -> new CbrRetrievalTrace.TracedCase(
                                             s.caseId(), s.score(), s.reranked(),
-                                            s.featureSimilarities(), s.cbrCase().confidence()))
+                                            s.featureSimilarities(), s.cbrCase().confidence(),
+                                            s.cbrCase().trustScore(), s.cbrCase().producerAgentId(), null))
                                     .toList();
                             recordedEvent.fireAsync(new CbrRetrievalRecorded(traceId, query, traced));
                         })
