@@ -933,12 +933,14 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
 
         String outcome = extractString(payload, "outcome");
         Double confidence = extractDouble(payload, "confidence");
+        Double trustScore = extractDouble(payload, "trust_score");
+        String producerAgentId = extractString(payload, "producer_agent_id");
         String cbrType = extractString(payload, "_cbr_type");
 
         CbrCase reconstructed = switch (cbrType) {
-            case FeatureVectorCbrCase.CBR_TYPE -> reconstructFeatureVector(payload, problem, solution, outcome, confidence);
-            case PlanCbrCase.CBR_TYPE -> reconstructPlanCase(payload, problem, solution, outcome, confidence);
-            case TextualCbrCase.CBR_TYPE -> new TextualCbrCase(problem, solution, outcome, confidence, null, null);
+            case FeatureVectorCbrCase.CBR_TYPE -> reconstructFeatureVector(payload, problem, solution, outcome, confidence, trustScore, producerAgentId);
+            case PlanCbrCase.CBR_TYPE -> reconstructPlanCase(payload, problem, solution, outcome, confidence, trustScore, producerAgentId);
+            case TextualCbrCase.CBR_TYPE -> new TextualCbrCase(problem, solution, outcome, confidence, trustScore, producerAgentId);
             case null -> throw new IllegalStateException("Missing _cbr_type in CBR point");
             default -> throw new IllegalArgumentException("Unknown CBR type: " + cbrType);
         };
@@ -949,7 +951,8 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
 
     private CbrCase reconstructPlanCase(Map<String, Value> payload,
                                         String problem, String solution,
-                                        String outcome, Double confidence) {
+                                        String outcome, Double confidence,
+                                        Double trustScore, String producerAgentId) {
         Map<String, FeatureValue> features = Map.of();
         String featuresJson = extractString(payload, "_features_json");
         if (featuresJson != null) {
@@ -970,19 +973,20 @@ public class ReactiveQdrantCbrCaseMemoryStore implements ReactiveCbrCaseMemorySt
             }
         }
 
-        return new PlanCbrCase(problem, solution, outcome, confidence, features, planTrace, null, null);
+        return new PlanCbrCase(problem, solution, outcome, confidence, features, planTrace, trustScore, producerAgentId);
     }
 
     private CbrCase reconstructFeatureVector(Map<String, Value> payload,
                                              String problem, String solution,
-                                             String outcome, Double confidence) {
+                                             String outcome, Double confidence,
+                                             Double trustScore, String producerAgentId) {
         String featuresJson = extractString(payload, "_features_json");
         if (featuresJson == null) {
-            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, Map.of(), null, null);
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, Map.of(), trustScore, producerAgentId);
         }
         try {
             var features = CbrPointBuilder.fromRawMap(MAPPER.readValue(featuresJson, MAP_TYPE));
-            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, features, null, null);
+            return new FeatureVectorCbrCase(problem, solution, outcome, confidence, features, trustScore, producerAgentId);
         } catch (JsonProcessingException e) {
             throw new RuntimeException("Corrupted _features_json in CBR point", e);
         }
