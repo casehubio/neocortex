@@ -10,10 +10,6 @@ import java.util.function.ToDoubleFunction;
 
 public final class ScoreFusion {
 
-    public record ScoredLeg<T>(List<T> items, ToDoubleFunction<T> scoreExtractor, double weight) {}
-
-    public record FusedResult<T>(T item, double score) {}
-
     private ScoreFusion() {}
 
     public static <T> List<FusedResult<T>> rrf(
@@ -49,31 +45,32 @@ public final class ScoreFusion {
             double                    normalized = maxScore > 0 ? entry.getValue() / maxScore : 0.0;
             result.add(new FusedResult<>(items.get(entry.getKey()), normalized));
         }
-        return List.copyOf(result);}
+        return List.copyOf(result);
+    }
 
     public static <T> List<FusedResult<T>> convexCombination(
             List<ScoredLeg<T>> legs,
             Function<T, String> idExtractor,
             int topK) {
-        if (legs.isEmpty()) return List.of();
+        if (legs.isEmpty()) {return List.of();}
 
         double totalWeight = legs.stream().mapToDouble(ScoredLeg::weight).sum();
-        if (totalWeight <= 0) return List.of();
+        if (totalWeight <= 0) {return List.of();}
 
         Map<String, Double> composites = new LinkedHashMap<>();
-        Map<String, T> items = new LinkedHashMap<>();
+        Map<String, T>      items      = new LinkedHashMap<>();
 
         for (ScoredLeg<T> leg : legs) {
             double normalizedWeight = leg.weight() / totalWeight;
             double min = leg.items().stream()
-                .mapToDouble(leg.scoreExtractor()).min().orElse(0);
+                            .mapToDouble(leg.scoreExtractor()).min().orElse(0);
             double max = leg.items().stream()
-                .mapToDouble(leg.scoreExtractor()).max().orElse(0);
+                            .mapToDouble(leg.scoreExtractor()).max().orElse(0);
             double range = max - min;
 
             for (T item : leg.items()) {
-                String id = idExtractor.apply(item);
-                double raw = leg.scoreExtractor().applyAsDouble(item);
+                String id   = idExtractor.apply(item);
+                double raw  = leg.scoreExtractor().applyAsDouble(item);
                 double norm = range > 0 ? (raw - min) / range : 1.0;
                 composites.merge(id, normalizedWeight * norm, Double::sum);
                 items.putIfAbsent(id, item);
@@ -90,4 +87,8 @@ public final class ScoreFusion {
         }
         return List.copyOf(result);
     }
+
+    public record ScoredLeg<T>(List<T> items, ToDoubleFunction<T> scoreExtractor, double weight) {}
+
+    public record FusedResult<T>(T item, double score) {}
 }
