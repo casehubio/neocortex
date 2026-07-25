@@ -21,35 +21,35 @@ public final class ScoreFusion {
             Function<T, String> idExtractor,
             int topK,
             double k) {
-        if (legs.isEmpty()) return List.of();
-
         Map<String, Double> scores = new LinkedHashMap<>();
-        Map<String, T> items = new LinkedHashMap<>();
+        Map<String, T>      items  = new LinkedHashMap<>();
 
+        double totalWeight = 0;
         for (ScoredLeg<T> leg : legs) {
+            totalWeight += leg.weight();
+            if (leg.weight() <= 0) {continue;}
             List<T> sorted = new ArrayList<>(leg.items());
             sorted.sort(Comparator.comparingDouble(leg.scoreExtractor()).reversed());
             for (int rank = 0; rank < sorted.size(); rank++) {
-                T item = sorted.get(rank);
-                String id = idExtractor.apply(item);
-                scores.merge(id, 1.0 / (k + rank + 1), Double::sum);
+                T      item = sorted.get(rank);
+                String id   = idExtractor.apply(item);
+                scores.merge(id, leg.weight() / (k + rank + 1), Double::sum);
                 items.putIfAbsent(id, item);
             }
         }
 
-        double maxScore = (double) legs.size() / (k + 1);
+        double maxScore = totalWeight > 0 ? totalWeight / (k + 1) : 0;
 
         List<Map.Entry<String, Double>> sorted = new ArrayList<>(scores.entrySet());
         sorted.sort(Map.Entry.<String, Double>comparingByValue().reversed());
 
         List<FusedResult<T>> result = new ArrayList<>(Math.min(sorted.size(), topK));
         for (int i = 0; i < Math.min(sorted.size(), topK); i++) {
-            Map.Entry<String, Double> entry = sorted.get(i);
-            double normalized = maxScore > 0 ? entry.getValue() / maxScore : 0.0;
+            Map.Entry<String, Double> entry      = sorted.get(i);
+            double                    normalized = maxScore > 0 ? entry.getValue() / maxScore : 0.0;
             result.add(new FusedResult<>(items.get(entry.getKey()), normalized));
         }
-        return List.copyOf(result);
-    }
+        return List.copyOf(result);}
 
     public static <T> List<FusedResult<T>> convexCombination(
             List<ScoredLeg<T>> legs,
