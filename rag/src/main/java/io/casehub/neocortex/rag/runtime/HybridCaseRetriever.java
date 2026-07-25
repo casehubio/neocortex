@@ -278,7 +278,7 @@ public class HybridCaseRetriever implements CaseRetriever {
         List<ScoredPoint> densePoints = executeQuery(denseQuery.build());
         if (!densePoints.isEmpty()) {
             legs.add(new ScoreFusion.ScoredLeg<>(
-                mapToChunks(densePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().dense()));
+                mapToChunks(densePoints), RetrievedChunk::relevanceScore, config.retrieval().weights().dense()));
         }
 
         // Sparse leg (if available)
@@ -302,7 +302,7 @@ public class HybridCaseRetriever implements CaseRetriever {
             List<ScoredPoint> sparsePoints = executeQuery(sparseQuery.build());
             if (!sparsePoints.isEmpty()) {
                 legs.add(new ScoreFusion.ScoredLeg<>(
-                    mapToChunks(sparsePoints), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().sparse()));
+                    mapToChunks(sparsePoints), RetrievedChunk::relevanceScore, config.retrieval().weights().sparse()));
             }
         }
 
@@ -324,7 +324,7 @@ public class HybridCaseRetriever implements CaseRetriever {
             List<ScoredPoint> bm25Points = executeQuery(bm25Query.build());
             if (!bm25Points.isEmpty()) {
                 legs.add(new ScoreFusion.ScoredLeg<>(
-                    mapToChunks(bm25Points), RetrievedChunk::relevanceScore, config.retrieval().ccWeights().bm25()));
+                    mapToChunks(bm25Points), RetrievedChunk::relevanceScore, config.retrieval().weights().bm25()));
             }
         }
 
