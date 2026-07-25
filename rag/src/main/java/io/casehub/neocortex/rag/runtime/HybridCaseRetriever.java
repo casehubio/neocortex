@@ -426,6 +426,32 @@ public class HybridCaseRetriever implements CaseRetriever {
             }
         }
 
+        double qualityWeight = config.retrieval().weights().quality();
+        Optional<String> qualityFieldOpt = config.retrieval().qualityPayloadField();
+        if (qualityWeight > 0 && qualityFieldOpt.isPresent()) {
+            String qualityField = qualityFieldOpt.get();
+            double qualityMax = config.retrieval().qualityMax();
+
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            List<RetrievedChunk> qualityItems = new ArrayList<>();
+            for (var leg : legs) {
+                for (var item : leg.items()) {
+                    if (seen.add(item.fusionKey())) {
+                        String rawValue = item.metadata().get(qualityField);
+                        if (rawValue != null) {
+                            try {
+                                double val = Double.parseDouble(rawValue);
+                                qualityItems.add(item.withRelevanceScore(Math.min(val / qualityMax, 1.0)));
+                            } catch (NumberFormatException ignored) {}
+                        }
+                    }
+                }
+            }
+            if (!qualityItems.isEmpty()) {
+                legs.add(new ScoreFusion.ScoredLeg<>(qualityItems, RetrievedChunk::relevanceScore, qualityWeight));
+            }
+        }
+
         return ScoreFusion.convexCombination(legs, RetrievedChunk::fusionKey, maxResults)
             .stream().map(f -> f.item().withRelevanceScore(f.score())).toList();
     }
@@ -445,9 +471,15 @@ public class HybridCaseRetriever implements CaseRetriever {
             // Extract remaining payload entries as metadata (excluding reserved keys)
             Map<String, String> metadata = new HashMap<>();
             for (Map.Entry<String, Value> entry : payload.entrySet()) {
-                if (!QdrantPointBuilder.RESERVED_PAYLOAD_KEYS.contains(entry.getKey())
-                        && entry.getValue().hasStringValue()) {
-                    metadata.put(entry.getKey(), entry.getValue().getStringValue());
+                if (!QdrantPointBuilder.RESERVED_PAYLOAD_KEYS.contains(entry.getKey())) {
+                    Value v = entry.getValue();
+                    if (v.hasStringValue()) {
+                        metadata.put(entry.getKey(), v.getStringValue());
+                    } else if (v.hasDoubleValue()) {
+                        metadata.put(entry.getKey(), String.valueOf(v.getDoubleValue()));
+                    } else if (v.hasIntegerValue()) {
+                        metadata.put(entry.getKey(), String.valueOf(v.getIntegerValue()));
+                    }
                 }
             }
 
