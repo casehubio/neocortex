@@ -22,8 +22,15 @@ public interface InferenceModel extends AutoCloseable {
      * Batch inference. Returns one output per input, in order. The returned
      * list is unmodifiable.
      *
+     * <p><strong>Batch-composition warning:</strong> ONNX transformer models may produce
+     * different output for the same input text at different batch sizes. Padding shorter
+     * inputs to the batch-maximum sequence length changes attention-mask tensor shapes,
+     * causing floating-point divergence in softmax attention. Callers that need
+     * consistent embeddings must maintain consistent batch composition across
+     * ingestion and retrieval paths.
+     *
      * @throws IllegalArgumentException if inputs is null or contains null elements
-     * @throws InferenceException if model is closed or inference fails
+     * @throws InferenceException       if model is closed or inference fails
      */
     List<InferenceOutput> runBatch(List<InferenceInput> inputs);
 

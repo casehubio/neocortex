@@ -1,8 +1,6 @@
 package io.casehub.neocortex.inference;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -25,33 +23,37 @@ public interface MultiModalEmbedder {
     /**
      * Embed a batch of texts.
      *
+     * <p><strong>Batch-composition warning:</strong> ONNX transformer models may produce
+     * different embeddings for the same text at different batch sizes due to
+     * padding/attention-mask tensor shape differences. See
+     * {@link InferenceModel#runBatch} for details.
+     *
      * @param texts Input texts
      * @return Multi-modal embeddings in the same order as inputs
      */
     List<MultiModalEmbedding> embedBatch(List<String> texts);
 
-    default MultiModalEmbedding embed(Map<EmbeddingMode, String> textsByMode) {
-        Objects.requireNonNull(textsByMode.get(EmbeddingMode.DENSE), "DENSE text is required");
-        Map<String, MultiModalEmbedding> cache = new LinkedHashMap<>();
-        for (String text : textsByMode.values()) {
-            cache.computeIfAbsent(text, this::embed);
-        }
-        float[] dense       = cache.get(textsByMode.get(EmbeddingMode.DENSE)).dense();
-        var     sparseText  = textsByMode.get(EmbeddingMode.SPARSE);
-        var     colbertText = textsByMode.get(EmbeddingMode.COLBERT);
-        return new MultiModalEmbedding(
-                dense,
-                sparseText != null ? cache.get(sparseText).sparse() : null,
-                colbertText != null ? cache.get(colbertText).colbert() : null);
-    }
-
+    /**
+     * Embed with per-leg text separation: dense embedding from {@code denseText},
+     * sparse and ColBERT from {@code nonDenseText}. This is the canonical API for
+     * query embedding when query expansion produces different text for dense vs
+     * sparse/ColBERT legs.
+     *
+     * <p>Preserves batch composition by delegating to {@link #embedBatch} when texts
+     * differ, ensuring both texts are processed in a single forward pass (batch=2).
+     * When texts are equal, short-circuits to {@link #embed(String)} (batch=1).
+     *
+     * @param denseText    text for dense embedding (e.g., expanded query)
+     * @param nonDenseText text for sparse and ColBERT embeddings (e.g., original query)
+     * @return combined embedding: dense from denseText, sparse/colbert from nonDenseText
+     */
     default MultiModalEmbedding embedSeparate(String denseText, String nonDenseText) {
         Objects.requireNonNull(denseText, "denseText must not be null");
         Objects.requireNonNull(nonDenseText, "nonDenseText must not be null");
         if (denseText.equals(nonDenseText)) {return embed(denseText);}
-        List<MultiModalEmbedding> batch = embedBatch(List.of(denseText, nonDenseText));
-        MultiModalEmbedding denseResult    = batch.get(0);
-        MultiModalEmbedding nonDenseResult = batch.get(1);
+        List<MultiModalEmbedding> batch          = embedBatch(List.of(denseText, nonDenseText));
+        MultiModalEmbedding       denseResult    = batch.get(0);
+        MultiModalEmbedding       nonDenseResult = batch.get(1);
         return new MultiModalEmbedding(
                 denseResult.dense(),
                 nonDenseResult.sparse(),
