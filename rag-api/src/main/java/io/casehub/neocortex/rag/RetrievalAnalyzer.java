@@ -241,6 +241,103 @@ public final class RetrievalAnalyzer {
         return result;
     }
 
+    public static CorrelationGraph correlationGraph(
+            RetrievalTracker tracker, CorpusRef corpus,
+            Instant since, Instant until) {
+
+        List<RetrievalRecord>   records     = tracker.findRecords(corpus, since, until);
+        List<RetrievalFeedback> allFeedback = tracker.findFeedback(corpus, since, until);
+
+        if (records.isEmpty()) {
+            return new CorrelationGraph(Map.of(), Map.of());
+        }
+
+        Set<String> inWindowRetrievalIds = new HashSet<>();
+        for (RetrievalRecord r : records) {
+            inWindowRetrievalIds.add(r.retrievalId());
+        }
+
+        Map<String, List<RetrievalOutcome>> feedbackIndex = new HashMap<>();
+        for (RetrievalFeedback fb : allFeedback) {
+            if (inWindowRetrievalIds.contains(fb.retrievalId())) {
+                feedbackIndex.computeIfAbsent(
+                        fb.retrievalId() + "\0" + fb.sourceDocumentId(),
+                        k -> new ArrayList<>()).add(fb.outcome());
+            }
+        }
+
+        Map<String, Integer>                                     queryRetrievalCount = new HashMap<>();
+        Map<String, Map<String, List<Double>>>                   queryDocScores      = new HashMap<>();
+        Map<String, Map<String, Map<RetrievalOutcome, Integer>>> queryDocOutcomes    = new HashMap<>();
+
+        for (RetrievalRecord r : records) {
+            String qKey = r.query().text().strip().toLowerCase();
+            queryRetrievalCount.merge(qKey, 1, Integer::sum);
+
+            for (RetrievedDocumentRef doc : r.documents()) {
+                queryDocScores
+                        .computeIfAbsent(qKey, k -> new HashMap<>())
+                        .computeIfAbsent(doc.sourceDocumentId(), k -> new ArrayList<>())
+                        .add(doc.relevanceScore());
+
+                String                 fbKey    = r.retrievalId() + "\0" + doc.sourceDocumentId();
+                List<RetrievalOutcome> outcomes = feedbackIndex.getOrDefault(fbKey, List.of());
+                for (RetrievalOutcome outcome : outcomes) {
+                    queryDocOutcomes
+                            .computeIfAbsent(qKey, k -> new HashMap<>())
+                            .computeIfAbsent(doc.sourceDocumentId(), k -> new EnumMap<>(RetrievalOutcome.class))
+                            .merge(outcome, 1, Integer::sum);
+                }
+            }
+        }
+
+        Map<String, Map<String, EdgeStats>> queryEdgeMap = new LinkedHashMap<>();
+        for (var qEntry : queryDocScores.entrySet()) {
+            String                 qKey  = qEntry.getKey();
+            Map<String, EdgeStats> edges = new LinkedHashMap<>();
+            for (var dEntry : qEntry.getValue().entrySet()) {
+                String       docId  = dEntry.getKey();
+                List<Double> scores = dEntry.getValue();
+                int          count  = scores.size();
+                double       avg    = scores.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
+                Map<RetrievalOutcome, Integer> dist = queryDocOutcomes
+                                                              .getOrDefault(qKey, Map.of())
+                                                              .getOrDefault(docId, Map.of());
+                edges.put(docId, new EdgeStats(count, avg, dist));
+            }
+            queryEdgeMap.put(qKey, edges);
+        }
+
+        Map<String, QueryNode> queryNodes = new LinkedHashMap<>();
+        for (var entry : queryEdgeMap.entrySet()) {
+            String qKey = entry.getKey();
+            queryNodes.put(qKey, new QueryNode(
+                    qKey, queryRetrievalCount.get(qKey), entry.getValue()));
+        }
+
+        Map<String, Map<String, EdgeStats>> docEdgeMap        = new LinkedHashMap<>();
+        Map<String, Integer>                docRetrievalCount = new HashMap<>();
+        for (var qEntry : queryEdgeMap.entrySet()) {
+            String qKey = qEntry.getKey();
+            for (var dEntry : qEntry.getValue().entrySet()) {
+                String docId = dEntry.getKey();
+                docEdgeMap.computeIfAbsent(docId, k -> new LinkedHashMap<>())
+                          .put(qKey, dEntry.getValue());
+                docRetrievalCount.merge(docId,
+                                        dEntry.getValue().coOccurrenceCount(), Integer::sum);
+            }
+        }
+
+        Map<String, DocumentNode> documentNodes = new LinkedHashMap<>();
+        for (var entry : docEdgeMap.entrySet()) {
+            documentNodes.put(entry.getKey(), new DocumentNode(
+                    entry.getKey(), docRetrievalCount.get(entry.getKey()),
+                    entry.getValue()));
+        }
+
+        return new CorrelationGraph(queryNodes, documentNodes);
+    }
+
 
     private record DocAppearance(Instant timestamp, double score) {}
 }
