@@ -8,7 +8,7 @@ import io.casehub.neocortex.rag.RelevanceGrade;
 import io.casehub.neocortex.rag.RetrievalQuality;
 import io.casehub.neocortex.rag.RetrievalQuery;
 import io.casehub.neocortex.rag.RetrievedChunk;
-import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
+import io.casehub.neocortex.rag.ScoredGrade;
 import io.casehub.neocortex.rag.crossencoder.reranking.RerankingLogic;
 import io.quarkus.arc.properties.IfBuildProperty;
 import jakarta.annotation.Priority;

@@ -4,7 +4,7 @@ import io.casehub.neocortex.inference.tasks.CrossEncoderReranker;
 import io.casehub.neocortex.inference.tasks.RankedResult;
 import io.casehub.neocortex.rag.RelevanceEvaluator;
 import io.casehub.neocortex.rag.RelevanceGrade;
-import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
+import io.casehub.neocortex.rag.ScoredGrade;
 
 import java.util.List;
 

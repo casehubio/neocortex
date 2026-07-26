@@ -3,7 +3,7 @@ package io.casehub.neocortex.rag.crossencoder.corrective;
 import io.casehub.neocortex.inference.inmem.InMemoryInferenceModel;
 import io.casehub.neocortex.inference.tasks.CrossEncoderReranker;
 import io.casehub.neocortex.rag.RelevanceGrade;
-import io.casehub.neocortex.rag.crossencoder.ScoredGrade;
+import io.casehub.neocortex.rag.ScoredGrade;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
