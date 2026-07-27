@@ -64,16 +64,6 @@ public class QdrantEmbeddingIngestor implements EmbeddingIngestor {
         this.config = config;
     }
 
-    /**
-     * Ingest chunks into Qdrant, embedding in batches of {@code embeddingBatchSize}.
-     *
-     * <p><strong>Batch-composition note:</strong> ingestion embeds at the configured batch
-     * size (default 100), while query-time embedding uses batch=1 (no expansion) or
-     * batch=2 (with expansion via {@link MultiModalEmbedder#embedSeparate}). This
-     * batch-size asymmetry is a known property — ONNX transformer models may produce
-     * slightly different vectors for the same text at different batch sizes, but
-     * empirical benchmarks show no measurable precision impact from this asymmetry.
-     */
     @Override
     public void ingest(CorpusRef corpus, List<ChunkInput> chunks) {
         tenantGuard.assertTenant(corpus.tenantId());

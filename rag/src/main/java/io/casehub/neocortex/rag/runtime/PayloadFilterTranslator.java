@@ -13,7 +13,7 @@ import java.util.Optional;
  * {@link Filter}/{@link Condition} objects.
  *
  * <p>Package-private — consumers interact with the filter through
- * {@link HybridCaseRetriever}.
+ * {@link HybridCaseRetriever} and {@link ReactiveHybridCaseRetriever}.
  */
 final class PayloadFilterTranslator {
 
