@@ -222,4 +222,21 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             removed += before - memories.size();
         }
         return removed;}
+
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {
+        CaseMemoryStore.super.updateImportance(memoryId, tenantId, importance);
+        for (var memories : store.values()) {
+            for (int i = 0; i < memories.size(); i++) {
+                Memory m = memories.get(i);
+                if (memoryId.equals(m.memoryId()) && tenantId.equals(m.tenantId())) {
+                    memories.set(i, new Memory(m.memoryId(), m.entityId(), m.domain(),
+                                               m.tenantId(), m.caseId(), m.text(), m.attributes(),
+                                               m.createdAt(), importance));
+                    return;
+                }
+            }
+        }
+    }
+
 }

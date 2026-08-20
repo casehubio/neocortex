@@ -478,6 +478,24 @@ public class SqliteMemoryStore implements CaseMemoryStore {
         }
     }
 
+    @Timed(value = "casehub.memory.sqlite", histogram = true, extraTags = {"operation", "updateImportance"})
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {
+        CaseMemoryStore.super.updateImportance(memoryId, tenantId, importance);
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(
+                     "UPDATE memory_entry SET importance = ? WHERE memory_id = ? AND tenant_id = ?")) {
+            ps.setDouble(1, importance);
+            ps.setString(2, memoryId);
+            ps.setString(3, tenantId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IllegalStateException("updateImportance() failed", e);
+        }
+    }
+
+
     private Memory toMemory(ResultSet rs) throws SQLException {
         return new Memory(
             rs.getString("memory_id"),

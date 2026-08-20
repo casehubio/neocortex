@@ -1,6 +1,15 @@
 package io.casehub.memory.runtime;
 
-import io.casehub.neocortex.memory.*;
+import io.casehub.neocortex.memory.CaseEnrichmentStep;
+import io.casehub.neocortex.memory.CaseMemoryStore;
+import io.casehub.neocortex.memory.EraseRequest;
+import io.casehub.neocortex.memory.Memory;
+import io.casehub.neocortex.memory.MemoryCapability;
+import io.casehub.neocortex.memory.MemoryInput;
+import io.casehub.neocortex.memory.MemoryQuery;
+import io.casehub.neocortex.memory.MemoryRetentionPolicy;
+import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.StoreAllResult;
 import jakarta.annotation.Priority;
 import jakarta.decorator.Decorator;
 import jakarta.decorator.Delegate;
@@ -59,6 +68,10 @@ public class CaseEnrichmentDecorator implements CaseMemoryStore {
     @Override public List<Memory> scan(MemoryScanRequest request) { return delegate.scan(request); }
     @Override public Set<String> discoverTenants(String attributeKey, String attributeValue) { return delegate.discoverTenants(attributeKey, attributeValue); }
     @Override public int purge(MemoryRetentionPolicy policy) { return delegate.purge(policy); }
+
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {delegate.updateImportance(memoryId, tenantId, importance);}
+
 
     private MemoryInput applyEnrichment(MemoryInput input) {
         if (sortedSteps.isEmpty()) return input;

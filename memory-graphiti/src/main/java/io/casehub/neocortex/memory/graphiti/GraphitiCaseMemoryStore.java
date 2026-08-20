@@ -374,4 +374,10 @@ public class GraphitiCaseMemoryStore implements GraphCaseMemoryStore {
         }
         return false;
     }
+
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {
+        GraphCaseMemoryStore.super.updateImportance(memoryId, tenantId, importance);
+        LOG.warnv("updateImportance not supported by Graphiti — memory {0} importance unchanged", memoryId);
+    }
 }

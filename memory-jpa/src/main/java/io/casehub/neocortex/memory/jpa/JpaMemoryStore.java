@@ -343,6 +343,19 @@ public class JpaMemoryStore implements CaseMemoryStore {
         return query.executeUpdate();
     }
 
+    @Transactional
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {
+        CaseMemoryStore.super.updateImportance(memoryId, tenantId, importance);
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        em.createQuery("UPDATE MemoryEntry m SET m.importance = :importance WHERE m.id = :memoryId AND m.tenantId = :tenantId")
+          .setParameter("importance", importance)
+          .setParameter("memoryId", memoryId)
+          .setParameter("tenantId", tenantId)
+          .executeUpdate();
+    }
+
+
     private Memory toMemory(MemoryEntry e) {
         return new Memory(
             e.memoryId,

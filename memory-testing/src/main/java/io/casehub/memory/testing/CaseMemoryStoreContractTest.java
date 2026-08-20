@@ -3,9 +3,9 @@ package io.casehub.neocortex.memory.testing;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.EraseRequest;
 import io.casehub.neocortex.memory.MemoryAttributeKeys;
+import io.casehub.neocortex.memory.MemoryCapability;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.MemoryInput;
-import io.casehub.neocortex.memory.MemoryCapability;
 import io.casehub.neocortex.memory.MemoryOrder;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.MemoryRetentionPolicy;
@@ -454,4 +454,28 @@ public abstract class CaseMemoryStoreContractTest {
         assertEquals(0, store().query(query()).size());
         assertEquals(1, store().query(MemoryQuery.forEntity("entity-1", OTHER_DOMAIN, TENANT)).size());
     }
+
+    @Test
+    void updateImportance_updatesStoredScore() {
+        var id = store().store(input("important event"));
+        store().updateImportance(id, TENANT, 0.85);
+        var results = store().query(new MemoryQuery(
+                List.of("entity-1"), DOMAIN, TENANT, null, null, 10, null, MemoryOrder.CHRONOLOGICAL));
+        assertFalse(results.isEmpty());
+        assertEquals(0.85, results.get(0).importance(), 0.001);
+    }
+
+    @Test
+    void updateImportance_unknownMemory_noError() {
+        store().updateImportance("nonexistent-id", TENANT, 0.5);
+    }
+
+    @Test
+    void updateImportance_outOfRange_throwsIllegalArgument() {
+        assertThrows(IllegalArgumentException.class, () ->
+                                                             store().updateImportance("any", TENANT, 1.5));
+        assertThrows(IllegalArgumentException.class, () ->
+                                                             store().updateImportance("any", TENANT, -0.1));
+    }
+
 }

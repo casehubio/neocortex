@@ -228,4 +228,10 @@ public interface CaseMemoryStore {
         return new StoreAllResult(stored, failures);
     }
 
+
+    default void updateImportance(String memoryId, String tenantId, double importance) {
+        if (importance < 0.0 || importance > 1.0) {
+            throw new IllegalArgumentException("importance must be in [0, 1], got " + importance);
+        }
+    }
 }

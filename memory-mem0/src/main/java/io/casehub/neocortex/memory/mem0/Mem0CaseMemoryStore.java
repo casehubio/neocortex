@@ -277,4 +277,10 @@ public class Mem0CaseMemoryStore implements CaseMemoryStore {
         }
         return new Mem0StoreException(status, body, e);
     }
+
+    @Override
+    public void updateImportance(String memoryId, String tenantId, double importance) {
+        CaseMemoryStore.super.updateImportance(memoryId, tenantId, importance);
+        LOG.warnv("updateImportance not supported by Mem0 — memory {0} importance unchanged", memoryId);
+    }
 }
