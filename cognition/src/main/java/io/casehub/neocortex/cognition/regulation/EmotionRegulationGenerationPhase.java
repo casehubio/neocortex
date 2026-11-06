@@ -232,6 +232,20 @@ public class EmotionRegulationGenerationPhase {
               .append("  rule-following: ").append(axes.ruleFollowing()).append("\n\n");
         }
 
+        // Webb et al. 2012, Nathanson 1992, Yang et al. 2025 — self-conscious emotion regulation guidance
+        if (pinnedStrategy == null && dominantEmotionType != null
+                && RegulationStrategyPredictor.emotionCategory(dominantEmotionType)
+                        == RegulationStrategyPredictor.EmotionCategory.SELF_CONSCIOUS) {
+            sb.append("Self-conscious emotion guidance: Shame and remorse are self-evaluative — ")
+                    .append("the emotion IS about the self's failure against its own standards. ")
+                    .append("Pure suppression leaves the self-evaluation unaddressed (Webb et al. 2012). ")
+                    .append("For avoidant personalities, temporal containment is adaptive: contain the expression ")
+                    .append("now, with awareness that the self-evaluation will be processed when cognitive ")
+                    .append("resources are available (Nathanson 1992 compass of shame; Yang et al. 2025). ")
+                    .append("This is not suppression-as-avoidance — it is staged regulation where ")
+                    .append("containment enables later reappraisal.\n\n");
+        }
+
         sb.append("Current emotions (post-appraisal):\n");
         for (var emotion : appraisal.emotions()) {
             sb.append("- ").append(emotion.type().name())

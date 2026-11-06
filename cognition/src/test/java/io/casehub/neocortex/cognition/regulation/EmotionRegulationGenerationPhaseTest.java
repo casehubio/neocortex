@@ -320,5 +320,58 @@ class EmotionRegulationGenerationPhaseTest {
         assertThat(message).doesNotContain("Personality disposition");
     }
 
+    @Test
+    void userMessageIncludesSelfConsciousGuidanceForShame() {
+        var emotion = new CognitiveEmotion(EmotionType.SHAME, 0.6, "self",
+                                           Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+        var axes      = new DispositionAxes("cooperative", "moderate", "conservative", "low", "avoidant");
+
+        var message = EmotionRegulationGenerationPhase.buildUserMessage(
+                context, appraisal, List.of(), 0.5, null, 0.0, null, null, axes, EmotionType.SHAME);
+
+        assertThat(message).contains("Self-conscious emotion guidance");
+        assertThat(message).contains("self-evaluative");
+        assertThat(message).contains("temporal containment");
+        assertThat(message).contains("Webb et al. 2012");
+    }
+
+    @Test
+    void userMessageIncludesSelfConsciousGuidanceForRemorse() {
+        var emotion = new CognitiveEmotion(EmotionType.REMORSE, 0.6, "self",
+                                           Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+
+        var message = EmotionRegulationGenerationPhase.buildUserMessage(
+                context, appraisal, List.of(), 0.5, null, 0.0, null, null, null, EmotionType.REMORSE);
+
+        assertThat(message).contains("Self-conscious emotion guidance");
+    }
+
+    @Test
+    void userMessageOmitsSelfConsciousGuidanceForAnger() {
+        var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.6, "rival",
+                                           Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+
+        var message = EmotionRegulationGenerationPhase.buildUserMessage(
+                context, appraisal, List.of(), 0.5, null, 0.0, null, null, null, EmotionType.ANGER);
+
+        assertThat(message).doesNotContain("Self-conscious emotion guidance");
+    }
+
+    @Test
+    void userMessageOmitsSelfConsciousGuidanceWhenStrategyPinned() {
+        var emotion = new CognitiveEmotion(EmotionType.SHAME, 0.6, "self",
+                                           Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
+
+        var message = EmotionRegulationGenerationPhase.buildUserMessage(
+                context, appraisal, List.of(), 0.5, null, 0.0, null,
+                EmotionRegulationStrategy.COGNITIVE_CHANGE, null, EmotionType.SHAME);
+
+        assertThat(message).doesNotContain("Self-conscious emotion guidance");
+    }
+
 
 }
