@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
 import io.casehub.neocortex.cognition.core.CognitionTickContext;
 import io.casehub.neocortex.cognition.drive.DriveAxis;
+import io.casehub.neocortex.cognitive.EmotionType;
+import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.platform.agent.AgentEvent;
 import io.casehub.platform.agent.AgentSessionInit;
 import io.casehub.platform.agent.session.SessionPipeline;
@@ -162,24 +164,33 @@ public class EmotionRegulationGenerationPhase {
     }
 
     static String buildUserMessage(CognitionTickContext context, AppraisalResult appraisal,
-                                     List<EmotionRegulationResult> history, double regulationEffort,
-                                     @Nullable CognitiveLoadEstimate loadEstimate,
-                                     double regulationFatigue,
-                                     @Nullable StrategyFailureSignal failureSignal,
-                                     @Nullable EmotionRegulationStrategy pinnedStrategy) {
+                                   List<EmotionRegulationResult> history, double regulationEffort,
+                                   @Nullable CognitiveLoadEstimate loadEstimate,
+                                   double regulationFatigue,
+                                   @Nullable StrategyFailureSignal failureSignal,
+                                   @Nullable EmotionRegulationStrategy pinnedStrategy) {return buildUserMessage(context, appraisal, history, regulationEffort, loadEstimate, regulationFatigue, failureSignal, pinnedStrategy, null, null);}
+
+    static String buildUserMessage(CognitionTickContext context, AppraisalResult appraisal,
+                                   List<EmotionRegulationResult> history, double regulationEffort,
+                                   @Nullable CognitiveLoadEstimate loadEstimate,
+                                   double regulationFatigue,
+                                   @Nullable StrategyFailureSignal failureSignal,
+                                   @Nullable EmotionRegulationStrategy pinnedStrategy,
+                                   @Nullable DispositionAxes axes,
+                                   @Nullable EmotionType dominantEmotionType) {
         var sb = new StringBuilder();
 
         if (pinnedStrategy != null) {
             sb.append("Strategy: ").append(pinnedStrategy.name())
-                    .append(" (personality-derived — generate the embodied experience for this strategy)\n\n");
+              .append(" (personality-derived — generate the embodied experience for this strategy)\n\n");
         }
 
         sb.append("Regulation effort: ").append(String.format("%.2f", regulationEffort))
-                .append(" (0=negligible, 1=maximum urgency)\n\n");
+          .append(" (0=negligible, 1=maximum urgency)\n\n");
 
         if (regulationFatigue > 0.01) {
             sb.append("Regulation fatigue: ").append(String.format("%.0f%%", regulationFatigue * 100))
-                    .append(" — repeated regulation is depleting capacity");
+              .append(" — repeated regulation is depleting capacity");
             if (regulationFatigue > 0.7) {
                 sb.append("; approaching breakdown, suppression may fail entirely");
             }
@@ -188,48 +199,60 @@ public class EmotionRegulationGenerationPhase {
 
         if (loadEstimate != null) {
             sb.append("Cognitive load: ").append(loadEstimate.level().name())
-                    .append(" (drives=").append(loadEstimate.activeDrives())
-                    .append(", goals=").append(loadEstimate.activeGoals())
-                    .append(", ToM targets=").append(loadEstimate.mentalModelTargets())
-                    .append(")\n\n");
+              .append(" (drives=").append(loadEstimate.activeDrives())
+              .append(", goals=").append(loadEstimate.activeGoals())
+              .append(", ToM targets=").append(loadEstimate.mentalModelTargets())
+              .append(")\n\n");
         }
 
         if (failureSignal != null) {
             if (failureSignal.breakthrough()) {
                 sb.append("⚠ BREAKTHROUGH: ").append(failureSignal.failingStrategy().name())
-                        .append(" has failed entirely — effectiveness dropped to ")
-                        .append(String.format("%.2f", failureSignal.currentEffectiveness()))
-                        .append(". The held-back emotion is breaking through. Choose a different strategy.\n\n");
+                  .append(" has failed entirely — effectiveness dropped to ")
+                  .append(String.format("%.2f", failureSignal.currentEffectiveness()))
+                  .append(". The held-back emotion is breaking through. Choose a different strategy.\n\n");
             } else {
                 sb.append("⚠ STRATEGY FAILING: ").append(failureSignal.failingStrategy().name())
-                        .append(" effectiveness declined from ")
-                        .append(String.format("%.2f", failureSignal.initialEffectiveness()))
-                        .append(" to ").append(String.format("%.2f", failureSignal.currentEffectiveness()))
-                        .append(" over ").append(failureSignal.consecutiveDeclines())
-                        .append(" ticks. Consider switching strategies.\n\n");
+                  .append(" effectiveness declined from ")
+                  .append(String.format("%.2f", failureSignal.initialEffectiveness()))
+                  .append(" to ").append(String.format("%.2f", failureSignal.currentEffectiveness()))
+                  .append(" over ").append(failureSignal.consecutiveDeclines())
+                  .append(" ticks. Consider switching strategies.\n\n");
             }
+        }
+
+        // Personality disposition on predictor fall-through (Petter et al. 2025)
+        if (pinnedStrategy == null && axes != null) {
+            sb.append("Personality disposition (predictor did not pin a strategy — use these to ")
+              .append("select a personality-congruent regulation):\n")
+              .append("  conflict-mode: ").append(axes.conflictMode()).append("\n")
+              .append("  social-orient: ").append(axes.socialOrient()).append("\n")
+              .append("  risk-appetite: ").append(axes.riskAppetite()).append("\n")
+              .append("  autonomy: ").append(axes.autonomy()).append("\n")
+              .append("  rule-following: ").append(axes.ruleFollowing()).append("\n\n");
         }
 
         sb.append("Current emotions (post-appraisal):\n");
         for (var emotion : appraisal.emotions()) {
             sb.append("- ").append(emotion.type().name())
-                    .append(": intensity=").append(String.format("%.2f", emotion.intensity()))
-                    .append(", subject=").append(emotion.subjectId())
-                    .append("\n");
+              .append(": intensity=").append(String.format("%.2f", emotion.intensity()))
+              .append(", subject=").append(emotion.subjectId())
+              .append("\n");
         }
 
         if (!history.isEmpty()) {
             sb.append("\nRecent regulation history:\n");
             for (var prev : history) {
                 sb.append("- ").append(prev.strategy().name())
-                        .append(" on ").append(String.join(", ", prev.targetEmotions()))
-                        .append(": effectiveness=").append(String.format("%.2f", prev.effectiveness()))
-                        .append("\n");
+                  .append(" on ").append(String.join(", ", prev.targetEmotions()))
+                  .append(": effectiveness=").append(String.format("%.2f", prev.effectiveness()))
+                  .append("\n");
             }
         }
 
         return sb.toString();
     }
+
 
     private static @Nullable EmotionRegulationResult parseResponse(String response) throws Exception {
         var jsonStart = response.indexOf('{');
