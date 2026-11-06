@@ -157,5 +157,19 @@ Even with continuous weights, some combinations will remain unpredictable. The d
 ### 4. End-to-end eval is prerequisite
 Without measuring the LLM's response quality on fall-through cases, Phase 2's architecture decision (replace boolean vs. augment with continuous weights) would be based on guesswork, not evidence. Build the end-to-end eval first, measure Phase 1's actual impact, then design Phase 2.
 
-### 5. Literature review needed for CDE weight tables
+### 5. Shame has dimensions beyond personality disposition (NOT implemented — Phase 2 design input)
+
+**None of the following is implemented in Phase 1. These are design observations that emerged during the session and should inform Phase 2's approach to shame regulation.**
+
+Three dimensions make shame qualitatively different from other emotions, and the current predictor accounts for none of them:
+
+**Memory-triggered compounding:** Unlike anger or fear (responses to present events), shame compounds through memory retrieval. Previous shame episodes are surfaced during appraisal and amplify the current intensity. Repeated promise-violation creates accumulating shame where each cycle undermines the character's self-narrative — not just the act but the pattern the acts reveal. The existing salience-scored memory system already handles retrieval; the question is whether the regulation system should receive memory context (count/recency of similar episodes) alongside disposition axes.
+
+**Relationship-modulated intensity:** Shame intensity scales with relational closeness and obligation structure. Failing a casual acquaintance produces mild discomfort. Failing someone you are responsible for produces shame that attacks self-concept. The quality changes — "I forgot" vs. "I failed them as a parent." The social cognition model already tracks trust rates and conflict interpretation per relationship; the question is whether the regulation pipeline should receive relational context for self-conscious emotions.
+
+**Personality-gated depth:** High grandiosity + high callousness (Cluster-B traits) can produce surface-level shame that doesn't persist — grandiosity reframes failure externally, callousness doesn't register the other's hurt as relevant to self-evaluation. The PersonalityFacets system already models these dimensions, and the CDE expression style derivations already handle the grandiosity × callousness interaction for gloating/gallantry. The question is whether the predictor needs PersonalityFacets (not just DispositionAxes) to assess how deeply shame penetrates, and whether the LLM guidance should differentiate between identity-threatening shame and surface-level social discomfort.
+
+**Existing infrastructure that connects:** salience-scored memory (compounding), social cognition model (relational closeness), CDE expression styles (grandiosity × callousness). The building blocks exist in the platform; the regulation system doesn't yet consume them for shame.
+
+### 6. Literature review needed for CDE weight tables
 If Phase 2 adds a `deriveRegulationDefaults()` pathway to CognitiveDerivationEngine, the weight tables (which disposition axis values map to which suppression/reappraisal/redirect capacities) must be grounded in published personality-regulation correlations. Hughes et al. (2020) and Petter et al. (2025) provide the starting point, but the specific axis-to-weight mappings need validation against the empirical literature — not intuitive assignment.
