@@ -104,30 +104,42 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         }
 
         double currentFatigue = fatigueTracker.currentFatigue(context.agentId(), context.tenantId());
-        var pendingSignal = failureSignals.remove(context.agentId() + ":" + context.tenantId());
+        var    pendingSignal  = failureSignals.remove(context.agentId() + ":" + context.tenantId());
 
         if (generationPhase == null) {return;}
 
+        var peakEmotion = appraisal.get().emotions().stream()
+                                   .max(java.util.Comparator.comparingDouble(e -> e.intensity()))
+                                   .orElse(null);
+
         // Petter 2025: try personality-driven strategy prediction before LLM
-        EmotionRegulationStrategy pinnedStrategy = null;
+        EmotionRegulationStrategy                            pinnedStrategy = null;
+        io.casehub.neocortex.cognitive.index.DispositionAxes axes           = null;
         if (strategyPredictor != null && defaultsRegistry != null && pendingSignal == null) {
             pinnedStrategy = tryPredictStrategy(context, appraisal.get(), currentFatigue);
             if (pinnedStrategy != null) {
                 var pinned = pinnedStrategy;
                 LOG.fine(() -> String.format("regulation predictor: agent=%s strategy=%s (pinned)",
-                        context.agentId(), pinned));
+                                             context.agentId(), pinned));
             } else {
                 LOG.fine(() -> String.format("regulation predictor: agent=%s fell-through → LLM",
-                        context.agentId()));
+                                             context.agentId()));
+                // Pass personality context to LLM on fall-through
+                var defaults = defaultsRegistry.forAgent(context.agentId());
+                if (defaults.isPresent() && defaults.get().descriptor() != null) {
+                    axes = defaults.get().descriptor().disposition();
+                }
             }
         }
 
+        var dominantType = peakEmotion != null ? peakEmotion.type() : null;
         var history = (mindMapStore != null)
                       ? EmotionRegulationMindMapAdapter.loadHistory(
                 mindMapStore, context.agentId(), context.tenantId(), HISTORY_LIMIT)
                       : List.<EmotionRegulationResult>of();
         var result = generationPhase.generate(context, appraisal.get(), history,
-                regulationEffort, currentFatigue, pendingSignal, pinnedStrategy);
+                                              regulationEffort, currentFatigue, pendingSignal, pinnedStrategy,
+                                              axes, dominantType);
         if (result != null) {
             String key = context.agentId() + ":" + context.tenantId();
             results.put(key, result);
