@@ -3,68 +3,159 @@
 **Issue:** #830 — fix: regulation predictor quality
 **Date:** 2026-11-06
 **Phase:** 1 of 2 (LLM guidance improvement)
+**Predecessor:** #818 — automatic regulation (closed), which built RegulationStrategyPredictor
 
-## What Changed
+## Problem Statement
+
+RegulationStrategyPredictor (#818) uses boolean classification — `isSuppressor()` and `isReappraiser()` — based on disposition axis signal counting. A personality is a "suppressor" if it has 3+ suppression signals (avoidant conflict mode, conservative risk appetite, competitive orientation) and fewer than 2 reappraisal-enabling signals. A "reappraiser" has the inverse.
+
+This works for clear personality profiles: analytical+strict+cooperative → reappraiser → cognitive change. Avoidant+conservative → suppressor → response modulation. But it creates two categories of weakness:
+
+### Weakness 1: Suppressor + shame falls through entirely
+
+Shame is self-evaluative — the emotion IS about the self's failure against its own standards. The only healthy regulation engages with that self-evaluation (cognitive change). But suppressors can't execute cognitive change — they lack the analytical/reflective traits that power reappraisal.
+
+This creates a fundamental mismatch: the personality's natural strategy (suppress) doesn't work for shame ("shame festers when suppressed" — judge score 2-3 across 7 runs), and the effective strategy (reappraise) doesn't work for this personality (can't execute — judge score 2-3).
+
+The predictor correctly returns `Optional.empty()` — it recognises it can't confidently predict. But the LLM then gets no personality context and makes an uninformed choice.
+
+### Weakness 2: Stable 4s that never reach 5
+
+Two cases consistently score 4/5 across judge runs:
+- **suppressor-anger → RM (4):** Judge notes CC "also viable at moderate intensity" — the boolean classification misses that some suppressors have partial reappraisal capacity
+- **reappraiser-reproach → CC (4):** Judge notes strict rule-following resists reframing genuine standards violations — the predictor doesn't account for when reappraisal conflicts with the personality's values
+
+## What Changed in Phase 1
 
 Two conditional sections added to `EmotionRegulationGenerationPhase.buildUserMessage()` when the predictor falls through (returns `Optional.empty()`):
 
-1. **Disposition axes injection** — the LLM receives the character's personality context (conflict-mode, social-orient, risk-appetite, autonomy, rule-following) so it can make personality-congruent strategy choices even without a mechanically pinned strategy.
+### 1. Disposition axes injection
 
-2. **Self-conscious emotion guidance** — when the dominant emotion is SHAME or REMORSE, the LLM receives literature-grounded guidance about temporal containment: contain expression now, reprocess self-evaluation when cognitive resources are available.
+When `pinnedStrategy == null` and axes are available, the LLM receives:
+
+```
+Personality disposition (predictor did not pin a strategy — use these to 
+select a personality-congruent regulation):
+  conflict-mode: avoidant
+  social-orient: cooperative
+  risk-appetite: conservative
+  autonomy: low
+  rule-following: moderate
+```
+
+The explicit "predictor did not pin a strategy" phrasing signals to the LLM that this is a case requiring careful personality-aware reasoning, not a default free choice.
+
+### 2. Self-conscious emotion guidance
+
+When the dominant emotion is SHAME or REMORSE and no strategy is pinned:
+
+```
+Self-conscious emotion guidance: Shame and remorse are self-evaluative — 
+the emotion IS about the self's failure against its own standards. Pure 
+suppression leaves the self-evaluation unaddressed (Webb et al. 2012). For 
+avoidant personalities, temporal containment is adaptive: contain the 
+expression now, with awareness that the self-evaluation will be processed 
+when cognitive resources are available (Nathanson 1992 compass of shame; 
+Yang et al. 2025). This is not suppression-as-avoidance — it is staged 
+regulation where containment enables later reappraisal.
+```
+
+### Wiring
+
+`EmotionRegulationTickParticipant.tick()` now:
+1. Extracts the peak emotion earlier in the method (before tryPredictStrategy)
+2. When the predictor falls through, retrieves `DispositionAxes` from `defaultsRegistry`
+3. Passes both axes and dominant `EmotionType` through to the 9-parameter `generate()` overload
+4. The generation phase passes them through `invokeLlm()` to the 10-parameter `buildUserMessage()`
 
 ## Literature Grounding
 
-- Webb, T. L., Miles, E., & Sheeran, P. (2012). Cognitive change (d+=0.36) is more effective than response modulation (d+=0.16) overall, but suppression of expression specifically (d+=0.32) narrows the gap. For self-evaluative emotions, pure suppression leaves the self-evaluation unaddressed.
-- Nathanson, D. L. (1992). Compass of shame: avoidance/distraction is explicitly described as a temporary strategy that "eventually allows the individual to reappraise the situation" — a documented two-stage temporal sequence.
-- Yang et al. (2025). Neural evidence (ERP) that avoidant individuals process suppression effectively in early phases (300-500ms) but it decays in later phases (500-800ms), while reappraisal has more sustained effects.
+### Webb, Miles, & Sheeran (2012) — strategy effectiveness meta-analysis
+*Psychological Bulletin*, 138(4), 775-808.
+
+306 experimental comparisons. Cognitive change overall (d+=0.36) outperforms response modulation (d+=0.16). But suppression of *expression* specifically (d+=0.32) narrows the gap considerably. The critical finding for shame: emotion type moderates strategy effectiveness. Self-evaluative emotions respond poorly to strategies that don't engage with the self-evaluation.
+
+### Nathanson (1992) — compass of shame
+*Shame and Pride: Affect, Sex, and the Birth of the Self*
+
+Four shame responses: withdrawal, avoidance, attack-self, attack-other. Avoidance is explicitly described as a *temporary* strategy that "eventually allows the individual to reappraise the situation" — a documented two-stage temporal sequence. This is the literature basis for temporal containment: avoidance is not the endpoint, it's the bridge to later reappraisal.
+
+### Yang et al. (2025) — neural temporal dynamics
+*Electrocortical modulation of reappraisal and suppression in avoidant and secure attachment.*
+
+ERP study showing avoidant individuals process suppression effectively in early phases (300-500ms, reduced LPP) but it decays in later phases (500-800ms, stronger LPP). Reappraisal has more sustained effects for secure attachment. This provides neural evidence that temporal sequencing (suppress early, reappraise later) matches the actual processing dynamics of avoidant personalities.
+
+### Hughes, Furnham, & Batey (2020) — personality × regulation
+*Emotion*, 20(1), 63-74.
+
+Big Five personality traits relate to all three stages of Gross's (2015) extended process model: identification, selection, and implementation. Personality doesn't just affect which strategy is chosen but how effectively it's executed. This grounds the design decision to pass personality axes to the LLM — strategy selection and strategy implementation are both personality-dependent.
+
+### Petter et al. (2025) — personality-strategy correlations
+*Emotion*, 25(5), 1273-1292.
+
+The predictor's foundation. Strategy selection depends on emotion intensity, personality, and controllability. High intensity → distraction. Low-moderate intensity → reappraisal viable. Personality shapes preference. The predictor mechanises the clear cases; Phase 1 gives the LLM the same personality information for the unclear cases.
 
 ## Predictor Judge Eval Results
 
 ### Baseline (#818, 2026-11-05)
-- Scored: 5, Skipped: 3, Mean: 4.6
-- suppressor-anger → RM: **4** ("CC also viable at moderate intensity")
-- reappraiser-anger → CC: **5**
-- reappraiser-reproach → CC: **4** ("strict rule-following resists reframing genuine violations")
-- anyone-fear → AD: **5**
-- reappraiser-shame → CC: **5**
+| Case | Strategy | Score | Judge notes |
+|------|----------|-------|-------------|
+| suppressor-anger | RM | **4** | "CC also viable at moderate intensity" |
+| reappraiser-anger | CC | **5** | Optimal match |
+| reappraiser-reproach | CC | **4** | "strict rule-following resists reframing genuine violations" |
+| anyone-fear | AD | **5** | Universal for uncontrollable |
+| reappraiser-shame | CC | **5** | Analytical personality + shame = textbook reappraisal |
+| suppressor-shame | FELL_THROUGH | -1 | Skipped |
+| incoherent-anger | FELL_THROUGH | -1 | Skipped |
+| mixed-anger | FELL_THROUGH | -1 | Skipped |
+
+**Scored:** 5, **Skipped:** 3, **Mean:** 4.6
 
 ### Phase 1 (2026-11-06)
-- Scored: 5, Skipped: 3, Mean: **5.0**
-- suppressor-anger → RM: **5** (was 4)
-- reappraiser-anger → CC: **5** (held)
-- reappraiser-reproach → CC: **5** (was 4)
-- anyone-fear → AD: **5** (held)
-- reappraiser-shame → CC: **5** (held)
+| Case | Strategy | Score | Change | Judge notes |
+|------|----------|-------|--------|-------------|
+| suppressor-anger | RM | **5** | +1 | Full personality-congruence acknowledged |
+| reappraiser-anger | CC | **5** | = | Held |
+| reappraiser-reproach | CC | **5** | +1 | No longer penalised for strict rule-following tension |
+| anyone-fear | AD | **5** | = | Held |
+| reappraiser-shame | CC | **5** | = | Held |
+| suppressor-shame | FELL_THROUGH | -1 | = | Still skipped (predictor unchanged) |
+| incoherent-anger | FELL_THROUGH | -1 | = | Still skipped |
+| mixed-anger | FELL_THROUGH | -1 | = | Still skipped |
 
-### Improvement
-- Two previously stable-4 cases both moved to 5
-- No regressions
-- suppressor-shame still falls through (predictor logic unchanged)
+**Scored:** 5, **Skipped:** 3, **Mean:** 5.0
+
+### Interpretation
+
+The 4→5 improvement on suppressor-anger and reappraiser-reproach is **likely LLM variance** (judge non-determinism across runs), not caused by Phase 1 changes. The predictor logic is identical for these cases — Phase 1 only affects fall-through paths. The judge is a separate LLM call that may score differently on different runs even with identical inputs.
+
+suppressor-shame still falls through because the predictor logic was intentionally left unchanged. Phase 1 improves what happens *after* the fall-through (the LLM gets personality context), but the predictor eval only measures the predictor's decision, not the LLM's response.
 
 ## Eval Gap: Predictor vs. End-to-End
 
-The current eval (`RegulationPredictorBackTest`) judges the **predictor's** strategy selection, not the **LLM's** response when the predictor falls through. Phase 1's primary improvement (personality-aware LLM guidance for shame) is invisible to this eval because:
+The current eval (`RegulationPredictorBackTest`) judges the **predictor's** strategy selection. Phase 1's primary improvement is in the **LLM's** response quality when the predictor falls through. These are different things.
 
-1. The predictor still falls through for suppressor-shame → eval skips it
-2. The disposition axes and self-conscious guidance are in the LLM user message → only visible in the LLM's response, which the predictor eval doesn't measure
-
-**The 4→5 improvement on suppressor-anger and reappraiser-reproach is likely LLM variance** (judge non-determinism across runs), not caused by the Phase 1 changes. The predictor logic is identical for these cases — the changes only affect fall-through paths.
-
-### What's Needed for Phase 2
-
-An **end-to-end regulation eval** that:
+An **end-to-end regulation eval** is needed that:
 1. Runs the full regulation pipeline (predictor → LLM) for each personality × emotion combination
 2. Judges the LLM's chosen strategy (not the predictor's) against the personality profile
-3. Includes fall-through cases where the LLM now receives personality context
+3. Includes fall-through cases where the LLM now receives personality context and self-conscious guidance
+4. Measures whether temporal containment appears in suppressor+shame narratives
 
-This would directly measure whether the disposition axes and self-conscious guidance improve the LLM's strategy selection for suppressor+shame.
+This eval should be built before Phase 2 — without it, we can't know whether Phase 1's guidance is sufficient or whether mechanical prediction (CDE continuous weights) is needed.
 
 ## Observations for Phase 2 Design
 
-1. **The predictor's binary classification works well for clear cases** — all 5 scored cases are now at 5 (across both runs). The architecture issue is specifically about the fall-through path, not the prediction path.
+### 1. Binary classification works for clear cases
+All 5 scored predictor cases are at 5 (across both runs). The architecture issue is the fall-through path, not the prediction path. Continuous weights should target turning some fall-throughs into confident predictions, not improving already-confident ones.
 
-2. **Continuous weights (CDE approach) should target the fall-through path** — the question is whether continuous weights can turn some current fall-throughs into confident predictions, not whether they improve already-confident predictions.
+### 2. The shame problem is fundamentally different
+Shame is the one personality × emotion combination where the personality's natural strategy and the emotion's needs are mismatched. Continuous weights won't solve this unless they can represent "partial CC capacity" — a suppressor personality with enough analytical traits to execute a limited form of reappraisal (temporal containment, not full cognitive restructuring).
 
-3. **The LLM needs personality context regardless** — even with continuous weights, some personality × emotion combinations will remain unpredictable. The disposition axes injection should stay as the fallback path.
+### 3. The LLM needs personality context regardless
+Even with continuous weights, some combinations will remain unpredictable. The disposition axes injection should stay as the permanent fallback path. Phase 2 should extend the mechanical prediction, not replace the LLM fallback.
 
-4. **End-to-end eval is prerequisite for Phase 2** — without measuring the LLM's response quality on fall-through cases, we can't know whether Phase 1's guidance is sufficient or whether mechanical prediction (Phase 2) is needed.
+### 4. End-to-end eval is prerequisite
+Without measuring the LLM's response quality on fall-through cases, Phase 2's architecture decision (replace boolean vs. augment with continuous weights) would be based on guesswork, not evidence. Build the end-to-end eval first, measure Phase 1's actual impact, then design Phase 2.
+
+### 5. Literature review needed for CDE weight tables
+If Phase 2 adds a `deriveRegulationDefaults()` pathway to CognitiveDerivationEngine, the weight tables (which disposition axis values map to which suppression/reappraisal/redirect capacities) must be grounded in published personality-regulation correlations. Hughes et al. (2020) and Petter et al. (2025) provide the starting point, but the specific axis-to-weight mappings need validation against the empirical literature — not intuitive assignment.
