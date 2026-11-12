@@ -34,6 +34,11 @@
     <module>memory-testing</module>
     <module>memory-cbr-inmem</module>
     <module>memory-qdrant</module>
+    <module>memory-inmem</module>
+    <module>memory-jpa</module>
+    <module>memory-sqlite</module>
+    <module>memory-mem0</module>
+    <module>memory-graphiti</module>
     <module>examples/example-text-analysis</module>
     <module>examples/example-rag-pipeline</module>
   </modules>
@@ -107,6 +112,18 @@
         <groupId>io.casehub</groupId>
         <artifactId>casehub-platform-api</artifactId>
         <version>${casehub-platform-api.version}</version>
+      </dependency>
+
+      <!-- Memory backend dependencies (from platform migration) -->
+      <dependency>
+        <groupId>org.xerial</groupId>
+        <artifactId>sqlite-jdbc</artifactId>
+        <version>3.53.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>com.zaxxer</groupId>
+        <artifactId>HikariCP</artifactId>
+        <version>7.0.2</version>
       </dependency>
 
       <!-- casehub-neocortex internal artifacts -->
@@ -306,6 +323,11 @@
               <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
             </systemPropertyVariables>
           </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>${surefire-plugin.version}</version>
         </plugin>
         <plugin>
           <groupId>io.smallrye</groupId>

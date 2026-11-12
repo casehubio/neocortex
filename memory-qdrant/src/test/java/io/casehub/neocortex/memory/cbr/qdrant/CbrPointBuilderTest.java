@@ -91,6 +91,29 @@ class CbrPointBuilderTest {
     }
 
     @Test
+    void buildPoint_stores_cbr_type_discriminator() {
+        var textual = new TextualCbrCase("problem", "solution", null, null);
+        PointStruct point = CbrPointBuilder.buildPoint(textual, "game",
+            "e1", "cbr", "t1", "c1", null, "dense");
+        assertThat(point.getPayloadMap().get("_cbr_type").getStringValue()).isEqualTo("textual");
+        assertThat(point.getPayloadMap()).doesNotContainKey("_case_class");
+
+        var fv = new FeatureVectorCbrCase("p", "s", null, null, Map.of("race", "Zerg"));
+        PointStruct fvPoint = CbrPointBuilder.buildPoint(fv, "game",
+            "e1", "cbr", "t1", "c2", null, "dense");
+        assertThat(fvPoint.getPayloadMap().get("_cbr_type").getStringValue()).isEqualTo("feature-vector");
+    }
+
+    @Test
+    void buildPoint_featureVectorCase_emptyFeatures_still_writes_features_json() {
+        var fv = new FeatureVectorCbrCase("p", "s", null, null, Map.of());
+        PointStruct point = CbrPointBuilder.buildPoint(fv, "game",
+            "e1", "cbr", "t1", "c1", null, "dense");
+        assertThat(point.getPayloadMap().get("_features_json").getStringValue()).isEqualTo("{}");
+        assertThat(point.getPayloadMap().get("_cbr_type").getStringValue()).isEqualTo("feature-vector");
+    }
+
+    @Test
     void pointId_matchesBuildPointId() {
         UUID expected = CbrPointBuilder.pointId("tenant-1", "game", "case-1");
         String expectedIdInput = "tenant-1#game#case-1";

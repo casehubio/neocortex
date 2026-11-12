@@ -67,4 +67,24 @@ class CbrCaseTest {
         assertThatThrownBy(() -> new FeatureVectorCbrCase("p", "s", null, null, null))
             .isInstanceOf(NullPointerException.class);
     }
+
+    @Test
+    void textualCbrCase_cbrType_returns_textual() {
+        var c = new TextualCbrCase("problem", "solution", null, null);
+        assertThat(c.cbrType()).isEqualTo("textual");
+    }
+
+    @Test
+    void featureVectorCbrCase_cbrType_returns_feature_vector() {
+        var c = new FeatureVectorCbrCase("p", "s", null, null, Map.of("race", "Zerg"));
+        assertThat(c.cbrType()).isEqualTo("feature-vector");
+    }
+
+    @Test
+    void cbrType_constants_match_method_return() {
+        assertThat(TextualCbrCase.CBR_TYPE).isEqualTo("textual");
+        assertThat(FeatureVectorCbrCase.CBR_TYPE).isEqualTo("feature-vector");
+        assertThat(new TextualCbrCase("p", "s", null, null).cbrType()).isEqualTo(TextualCbrCase.CBR_TYPE);
+        assertThat(new FeatureVectorCbrCase("p", "s", null, null, Map.of()).cbrType()).isEqualTo(FeatureVectorCbrCase.CBR_TYPE);
+    }
 }

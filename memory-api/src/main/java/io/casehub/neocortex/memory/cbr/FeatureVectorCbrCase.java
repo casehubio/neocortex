@@ -6,6 +6,8 @@ import java.util.Objects;
 public record FeatureVectorCbrCase(String problem, String solution,
                                     String outcome, Double confidence,
                                     Map<String, Object> features) implements CbrCase {
+    public static final String CBR_TYPE = "feature-vector";
+    @Override public String cbrType() { return CBR_TYPE; }
     public FeatureVectorCbrCase {
         Objects.requireNonNull(problem, "problem required");
         if (problem.isBlank()) throw new IllegalArgumentException("problem must not be blank");

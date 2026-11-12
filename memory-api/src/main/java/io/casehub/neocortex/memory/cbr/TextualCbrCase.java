@@ -4,6 +4,8 @@ import java.util.Objects;
 
 public record TextualCbrCase(String problem, String solution,
                               String outcome, Double confidence) implements CbrCase {
+    public static final String CBR_TYPE = "textual";
+    @Override public String cbrType() { return CBR_TYPE; }
     public TextualCbrCase {
         Objects.requireNonNull(problem, "problem required");
         if (problem.isBlank()) throw new IllegalArgumentException("problem must not be blank");
