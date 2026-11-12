@@ -59,6 +59,23 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
 
             Respond with JSON only: {"description": "..."}""";
 
+    private static final String SYSTEM_PROMPT_WITH_EXTREME = """
+            You describe an agent's cognitive search disposition — how they \
+            naturally approach exploration and problem-solving, shaped by their personality.
+
+            Given the search budget parameters, write TWO descriptions of 2-3 sentences \
+            each, both in second person ("you"):
+
+            1. **Normal range** — how they naturally explore under moderate motivation.
+            2. **Extreme intensity** — how their exploration changes under extreme \
+            motivation pressure (past their tolerance peak). What degrades first and \
+            what holds? Does pressure sharpen their focus or scatter it?
+
+            Do not name the parameters. Do not give instructions. Describe the felt \
+            cognitive state.
+
+            Respond with JSON only: {"normal": "...", "extreme": "..."}""";
+
     private final MindMapStore store;
     private final CognitiveDefaultsRegistry defaultsRegistry;
     private final @Nullable SessionPipeline sessionPipeline;
@@ -100,6 +117,8 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
             String agentId = defaults.agentId();
             SearchBudgetConfig config = defaults.searchBudgetConfig();
 
+            boolean hasExtremeFeatures = config.extremeInteraction() != null || config.fatigue() != null;
+
             if (sessionPipeline != null) {
                 agentConfigs.add(Map.entry(agentId, config));
                 tasks.add(session -> {
@@ -110,33 +129,48 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
                                .filter(e -> e instanceof AgentEvent.TextDelta)
                                .map(e -> ((AgentEvent.TextDelta) e).text())
                                .forEach(responseText::append);
-                        String description = extractDescription(responseText.toString());
-                        if (description == null) description = generateFallback(config);
-                        crystallise(agentId, tenantId, description);
+                        if (hasExtremeFeatures) {
+                            String normal = extractField(responseText.toString(), "normal");
+                            String extreme = extractField(responseText.toString(), "extreme");
+                            if (normal == null) normal = generateFallback(config);
+                            if (extreme == null) extreme = generateExtremeFallback(config);
+                            crystallise(agentId, tenantId, normal, extreme);
+                        } else {
+                            String description = extractDescription(responseText.toString());
+                            if (description == null) description = generateFallback(config);
+                            crystallise(agentId, tenantId, description, null);
+                        }
                     } catch (Exception e) {
                         LOG.log(Level.FINE, "LLM call failed for " + agentId, e);
-                        crystallise(agentId, tenantId, generateFallback(config));
+                        crystallise(agentId, tenantId, generateFallback(config),
+                                hasExtremeFeatures ? generateExtremeFallback(config) : null);
                     }
                 });
             } else {
-                crystallise(agentId, tenantId, generateFallback(config));
+                crystallise(agentId, tenantId, generateFallback(config),
+                        hasExtremeFeatures ? generateExtremeFallback(config) : null);
             }
         }
 
         if (!tasks.isEmpty() && sessionPipeline != null) {
+            boolean anyExtreme = agentConfigs.stream()
+                    .anyMatch(e -> e.getValue().extremeInteraction() != null || e.getValue().fatigue() != null);
             try {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
-                        SYSTEM_PROMPT, "search-budget-description", tasks);
+                        anyExtreme ? SYSTEM_PROMPT_WITH_EXTREME : SYSTEM_PROMPT,
+                        "search-budget-description", tasks);
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "LLM search budget description generation failed", e);
                 for (var entry : agentConfigs) {
-                    crystallise(entry.getKey(), tenantId, generateFallback(entry.getValue()));
+                    boolean extreme = entry.getValue().extremeInteraction() != null || entry.getValue().fatigue() != null;
+                    crystallise(entry.getKey(), tenantId, generateFallback(entry.getValue()),
+                            extreme ? generateExtremeFallback(entry.getValue()) : null);
                 }
             }
         }
     }
 
-    private void crystallise(String agentId, String tenantId, String description) {
+    private void crystallise(String agentId, String tenantId, String description, @Nullable String extremeDescription) {
         var existing = store.search(MindMapQuery.of(tenantId, 10)
                         .withTraits(Set.of(GENERATED_TRAIT)))
                 .stream()
@@ -144,17 +178,22 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
                 .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                 .findFirst();
 
+        var props = new java.util.HashMap<String, String>();
+        props.put("description", description);
+        if (extremeDescription != null) {
+            props.put("extreme-description", extremeDescription);
+        }
+
         if (existing.isPresent()) {
             store.updateNode(existing.get().id(),
-                    NodeUpdate.empty().withPropertiesToSet(Map.of("description", description)),
+                    NodeUpdate.empty().withPropertiesToSet(props),
                     tenantId);
         } else {
+            props.put("agent-id", agentId);
             store.addNode(
                     NodeInput.of("search-budget-" + agentId, SubgraphTypes.COGNITIVE)
                             .withTraits(Set.of(GENERATED_TRAIT))
-                            .withProperties(Map.of(
-                                    "agent-id", agentId,
-                                    "description", description)),
+                            .withProperties(props),
                     tenantId);
         }
     }
@@ -187,6 +226,15 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
                     mod.lowComprehensionLateralityBoost(),
                     mod.highComprehensionConvergenceBoost()));
         }
+        if (config.extremeInteraction() != null || config.fatigue() != null) {
+            sb.append(String.format("\nExtreme peak tolerance: %.2f", config.extremePeak()));
+        }
+        if (config.fatigue() != null) {
+            var f = config.fatigue();
+            sb.append(String.format(
+                    "\nFatigue effects: depth=%.2f, breadth=%.2f, laterality=%.2f, convergence=%.2f, maxTicks=%d",
+                    f.depthEffect(), f.breadthEffect(), f.lateralityEffect(), f.convergenceEffect(), f.maxTicks()));
+        }
         return sb.toString();
     }
 
@@ -198,6 +246,36 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
         if (valueEnd > valueStart) return response.substring(valueStart, valueEnd);
         return null;
     }
+
+    private static @Nullable String extractField(String response, String field) {
+        if (response == null || !response.contains("\"" + field + "\"")) {return null;}
+        int start      = response.indexOf("\"" + field + "\"");
+        int valueStart = response.indexOf("\"", start + field.length() + 2) + 1;
+        int valueEnd   = response.indexOf("\"", valueStart);
+        if (valueEnd > valueStart) {return response.substring(valueStart, valueEnd);}
+        return null;
+    }
+
+    static String generateExtremeFallback(SearchBudgetConfig config) {
+        var sb = new StringBuilder();
+        if (config.fatigue() != null) {
+            var f = config.fatigue();
+            if (f.depthEffect() > -0.05) {
+                sb.append("Pressure sharpens you. Your focus narrows to essential threads and holds there. ");
+            } else {
+                sb.append("High pressure overwhelms your capacity to sustain threads. ");
+            }
+            if (f.convergenceEffect() > 0) {
+                sb.append("Fatigue, when it comes, takes breadth first — you stop scanning for alternatives and commit to the line you're on.");
+            } else {
+                sb.append("Your convergence stutters — you know you should synthesise, but uncertainty prevents commitment.");
+            }
+        } else {
+            sb.append("Under extreme motivation, your exploration narrows. What held your attention broadens or contracts depending on what you can sustain.");
+        }
+        return sb.toString().trim();
+    }
+
 
     static String generateFallback(SearchBudgetConfig config) {
         boolean broadExplorer = config.breadthSteepness() > 6.0 || config.breadthMidpoint() < 0.45;

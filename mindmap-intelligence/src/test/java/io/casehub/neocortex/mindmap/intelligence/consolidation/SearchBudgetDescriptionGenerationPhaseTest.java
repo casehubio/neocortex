@@ -133,4 +133,59 @@ class SearchBudgetDescriptionGenerationPhaseTest {
         assertFalse(fallback.contains("gaps"), "Null channel modulation should not mention gap pressure");
     }
 
+    @Test
+    void extreme_config_generates_extreme_description_property() {
+        var store = newStore();
+        var config = SearchBudgetConfig.defaults()
+                                       .withExtremeInteraction(io.casehub.neocortex.cognitive.ExtremeInteractionConfig.defaults())
+                                       .withFatigue(io.casehub.neocortex.cognitive.FatigueConfig.defaults());
+        var defaults = CognitiveDefaults.empty("agent1")
+                                        .withTenantId("tenant1")
+                                        .withSearchBudgetConfig(config);
+        var registry = CognitiveDefaultsRegistry.forTesting(defaults);
+
+        var phase = new SearchBudgetDescriptionGenerationPhase(store, registry, (io.casehub.platform.agent.session.SessionPipeline) null);
+        phase.run("tenant1", List.of());
+
+        var nodes = store.search(MindMapQuery.of("tenant1", 100));
+        var generated = nodes.stream()
+                             .filter(n -> n.traits().contains(SearchBudgetDescriptionGenerationPhase.GENERATED_TRAIT))
+                             .findFirst()
+                             .orElseThrow();
+        assertTrue(generated.property("description").isPresent(), "Should have normal description");
+        assertTrue(generated.property("extreme-description").isPresent(), "Should have extreme description");
+        assertFalse(generated.property("extreme-description").get().isBlank());
+    }
+
+    @Test
+    void no_extreme_config_omits_extreme_description() {
+        var store = newStore();
+        var defaults = CognitiveDefaults.empty("agent1")
+                                        .withTenantId("tenant1")
+                                        .withSearchBudgetConfig(SearchBudgetConfig.defaults());
+        var registry = CognitiveDefaultsRegistry.forTesting(defaults);
+
+        var phase = new SearchBudgetDescriptionGenerationPhase(store, registry, (io.casehub.platform.agent.session.SessionPipeline) null);
+        phase.run("tenant1", List.of());
+
+        var nodes = store.search(MindMapQuery.of("tenant1", 100));
+        var generated = nodes.stream()
+                             .filter(n -> n.traits().contains(SearchBudgetDescriptionGenerationPhase.GENERATED_TRAIT))
+                             .findFirst()
+                             .orElseThrow();
+        assertTrue(generated.property("description").isPresent());
+        assertFalse(generated.property("extreme-description").isPresent(),
+                    "Default config should not generate extreme-description");
+    }
+
+    @Test
+    void extreme_fallback_generates_coherent_prose() {
+        var config = SearchBudgetConfig.defaults()
+                                       .withFatigue(io.casehub.neocortex.cognitive.FatigueConfig.defaults());
+        String fallback = SearchBudgetDescriptionGenerationPhase.generateExtremeFallback(config);
+        assertNotNull(fallback);
+        assertFalse(fallback.isBlank());
+    }
+
+
 }

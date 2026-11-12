@@ -57,13 +57,20 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
         if (budgetOpt.isEmpty()) {return null;}
         var budget = budgetOpt.get();
 
-        String crystallised = readCrystallisedProse(context.agentId(), context.tenantId());
+        String propertyKey = budget.extremeActivation() ? "extreme-description" : "description";
+        String crystallised = readCrystallisedProse(context.agentId(), context.tenantId(), propertyKey);
         if (crystallised != null) {return modulateByContinuum(crystallised);}
 
+        if (budget.extremeActivation()) {
+            String extremeFallback = readCrystallisedProse(context.agentId(), context.tenantId(), "description");
+            if (extremeFallback != null) {
+                return modulateByContinuum("Under pressure: " + extremeFallback);
+            }
+        }
         return modulateByContinuum(renderFromParameters(budget));
     }
 
-    private @Nullable String readCrystallisedProse(String agentId, String tenantId) {
+    private @Nullable String readCrystallisedProse(String agentId, String tenantId, String propertyKey) {
         if (mindMapStore == null) return null;
         return mindMapStore.search(MindMapQuery.of(tenantId, 10)
                                                .withType(SubgraphTypes.COGNITIVE))
@@ -71,7 +78,7 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
                            .filter(n -> n.traits().contains(GENERATED_TRAIT))
                            .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                            .findFirst()
-                           .flatMap(n -> n.property("description"))
+                           .flatMap(n -> n.property(propertyKey))
                            .filter(d -> !d.isBlank())
                            .orElse(null);
     }
