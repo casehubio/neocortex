@@ -216,14 +216,14 @@ public interface CbrCaseMemoryStore {
 
     void registerSchema(CbrFeatureSchema schema);
 
-    String store(CbrCase cbrCase, String caseType, String entityId,
-                 MemoryDomain domain, String tenantId, String caseId);
+    String store(CbrCase cbrCase, String entityId, MemoryDomain domain,
+                 String tenantId, String caseId);
 
     <C extends CbrCase> List<C> retrieveSimilar(CbrQuery query, Class<C> caseType);
 
-    Integer erase(EraseRequest request);
+    int erase(EraseRequest request);
 
-    Integer eraseEntity(String entityId, String tenantId);
+    int eraseEntity(String entityId, String tenantId);
 }
 
 // memory-api (io.casehub.memory.cbr)
@@ -231,8 +231,8 @@ public interface ReactiveCbrCaseMemoryStore {
 
     Uni<Void> registerSchema(CbrFeatureSchema schema);
 
-    Uni<String> store(CbrCase cbrCase, String caseType, String entityId,
-                      MemoryDomain domain, String tenantId, String caseId);
+    Uni<String> store(CbrCase cbrCase, String entityId, MemoryDomain domain,
+                      String tenantId, String caseId);
 
     <C extends CbrCase> Uni<List<C>> retrieveSimilar(CbrQuery query, Class<C> caseType);
 
@@ -265,7 +265,7 @@ Throws `IllegalArgumentException` with a descriptive message on type mismatch. E
 
 `BlockingToReactiveCbrBridge @DefaultBean` in `neural-text/memory` wraps blocking `CbrCaseMemoryStore` as `ReactiveCbrCaseMemoryStore`, following the same `runSubscriptionOn(workerPool)` pattern as `BlockingToReactiveBridge` in platform.
 
-`NoOpCbrCaseMemoryStore @DefaultBean` in `neural-text/memory` — pure no-op. `store()` returns `""`, `retrieveSimilar()` returns `List.of()`, `erase*()` returns `0`. Does NOT delegate to `CaseMemoryStore` — no hard dependency on platform having an active bean. No CDI conflict with `NoOpCaseMemoryStore` in platform — they are independent types.
+`NoOpCbrCaseMemoryStore @DefaultBean` in `neural-text/memory` — `store()` delegates to injected `CaseMemoryStore` only (no CBR indexing), `retrieveSimilar()` returns `List.of()`. No CDI conflict with `NoOpCaseMemoryStore` in platform — they are independent types.
 
 ### 6.5 Erasure Cascade
 
