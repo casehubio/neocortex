@@ -29,6 +29,7 @@ public interface CorpusEntryStore {
         return Optional.empty();
     }
 
+
     default String addAnnotation(CorpusRef corpus, String entryId,
                                  String note, String annotationType, String annotatedBy) {
         throw new UnsupportedOperationException("Annotations not supported by this store");
@@ -54,6 +55,7 @@ public interface CorpusEntryStore {
     default java.util.Map<String, Integer> relationshipCounts(CorpusRef corpus, java.util.List<String> entryIds) {
         return java.util.Map.of();
     }
+
 
 
 }
