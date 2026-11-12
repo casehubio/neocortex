@@ -16,6 +16,9 @@
 package io.casehub.neocortex.cognitive.index;
 
 import io.casehub.neocortex.cognitive.HabituationConfig;
+import io.casehub.neocortex.cognitive.RecurringThoughtConfig;
+import io.casehub.neocortex.cognitive.ChannelModulationConfig;
+import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.cbr.RetrievalMode;
 import io.casehub.neocortex.memory.mood.MoodBaseline;
@@ -149,6 +152,8 @@ public final class CognitiveDerivationEngine {
         ExtractionBiasDefaults  extractionBias   = deriveExtractionBias(descriptor.dispositionProfile());
         AppraisalWeights        appraisal        = deriveAppraisalWeights(descriptor.dispositionProfile(), descriptor.disposition());
         HabituationConfig       habituation      = deriveHabituationConfig(descriptor.disposition(), descriptor.goals());
+        SearchBudgetConfig      searchBudget     = deriveSearchBudgetDefaults(descriptor.personalityFacets(), descriptor.disposition(), graphStructure != null ? graphStructure.connectiveBias() : 0.5);
+        RecurringThoughtConfig  recurringThought = deriveRecurringThoughtConfig(descriptor.personalityFacets(), descriptor.disposition());
         double                  personalityDom   = derivePersonalityDominance(descriptor.formationPadSummary());
         ExpressionStyleDefaults expressionStyles = deriveExpressionStyles(descriptor.personalityFacets());
         PersonalityProfile      personalityProf  = new PersonalityProfile(personality, personalityDom, expressionStyles, null, descriptor.personalityFacets());
@@ -163,7 +168,9 @@ public final class CognitiveDerivationEngine {
                                 .withGraphStructure(graphStructure)
                                 .withExtractionBias(extractionBias)
                                 .withAppraisalWeights(appraisal)
-                                .withHabituationConfig(habituation);
+                                .withHabituationConfig(habituation)
+                                .withSearchBudgetConfig(searchBudget)
+                                .withRecurringThoughtConfig(recurringThought);
     }
 
     public static CognitiveDefaults deriveAndMerge(CognitiveDefaults explicit) {
@@ -184,6 +191,8 @@ public final class CognitiveDerivationEngine {
                                 .withExtractionBias(explicit.extractionBias() != null ? explicit.extractionBias() : derived.extractionBias())
                                 .withAppraisalWeights(explicit.appraisalWeights() != null ? explicit.appraisalWeights() : derived.appraisalWeights())
                                 .withHabituationConfig(explicit.habituationConfig() != null ? explicit.habituationConfig() : derived.habituationConfig())
+                                .withSearchBudgetConfig(explicit.searchBudgetConfig() != null ? explicit.searchBudgetConfig() : derived.searchBudgetConfig())
+                                .withRecurringThoughtConfig(explicit.recurringThoughtConfig() != null ? explicit.recurringThoughtConfig() : derived.recurringThoughtConfig())
                                 .withVocabulary(explicit.vocabulary())
                                 .withServices(explicit.services())
                                 .withTraitRules(explicit.traitRules())
@@ -463,6 +472,66 @@ public final class CognitiveDerivationEngine {
         return new HabituationConfig(habRate, novelty, Math.max(2.0, repTol), domainMod);
     }
 
+    static RecurringThoughtConfig deriveRecurringThoughtConfig(List<PersonalityFacet> facets, DispositionAxes axes) {
+        if (facets == null || facets.isEmpty()) { return null; }
+
+        var defaults = RecurringThoughtConfig.defaults();
+
+        double anxiousness = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+        double emotionalLability = facetScore(facets, PersonalityFacet.EMOTIONAL_LABILITY, 0.5);
+        double withdrawal = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
+        double impulsivity = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+        double riskTaking = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+        double suspiciousness = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);
+        double intimacyAvoidance = facetScore(facets, PersonalityFacet.INTIMACY_AVOIDANCE, 0.5);
+
+        double ruleFollowingNumeric = axes != null
+                ? RULE_FOLLOWING_NUMERIC.getOrDefault(lower(axes.ruleFollowing()), 0.5) : 0.5;
+
+        // Neuroticism (Anxiousness + Emotional Lability) -> lower fixation threshold
+        // Eysenck (1967): neuroticism amplifies negative affect sensitivity
+        // Continuous modulation: high anxiousness (0.9) lowers by 0.08, moderate (0.5) by 0.0
+        double fixation = defaults.fixationThreshold()
+                - (anxiousness - 0.5) * 0.2
+                - (emotionalLability - 0.5) * 0.1;
+
+        // Conscientiousness (ruleFollowing + low Impulsivity) -> higher obsession threshold
+        // Roberts et al. (2014): self-regulation buffers against loss of control
+        double conscientiousness = (ruleFollowingNumeric + 1.0 - impulsivity) / 2.0;
+        double obsession = defaults.obsessionThreshold()
+                + (conscientiousness - 0.5) * 0.15;
+
+        // Withdrawal + Intimacy Avoidance -> lower rumination threshold
+        // Nolen-Hoeksema (1991): social isolation amplifies circular thinking
+        double isolation = (withdrawal + intimacyAvoidance) / 2.0;
+        double rumination = defaults.ruminationThreshold()
+                - (isolation - 0.5) * 0.15;
+
+        // Openness proxy (low Withdrawal + low Suspiciousness + Risk Taking) -> broader window
+        // DeYoung (2015): open individuals shift attention more fluidly
+        double openness = (1.0 - withdrawal + 1.0 - suspiciousness + riskTaking) / 3.0;
+        int recurrenceDays = (int) Math.round(7.0 + (openness - 0.5) * 4.0);
+
+        // Symptom weights modulated by personality
+        Map<String, Double> weights = new HashMap<>();
+        if (anxiousness > 0.6) {
+            weights.put("arousalTrajectory", 1.0 + (anxiousness - 0.5));
+            weights.put("valence", 1.0 + (emotionalLability - 0.5));
+        }
+        if (conscientiousness > 0.6) {
+            weights.put("attentionalCapture", 1.0 - (conscientiousness - 0.5) * 0.5);
+        }
+
+        return new RecurringThoughtConfig(
+                weights,
+                Math.max(0.1, fixation),
+                Math.max(fixation + 0.1, obsession),
+                Math.max(obsession + 0.05, rumination),
+                java.time.Duration.ofDays(Math.max(3, recurrenceDays)),
+                3);
+    }
+
+
     static double derivePersonalityDominance(FormationPadSummary summary) {
         if (summary == null || summary.memoryCount() == 0 || summary.totalPositivePleasure() == 0.0) {
             return 0.5;
@@ -554,6 +623,108 @@ public final class CognitiveDerivationEngine {
         }
 
         return styles.isEmpty() ? null : new ExpressionStyleDefaults(styles);
+    }
+
+    private static final Map<String, Double> RULE_FOLLOWING_NUMERIC = Map.of(
+            "strict", 0.8, "moderate", 0.5, "flexible", 0.2
+    );
+
+    /**
+     * Derives personality-shaped search budget defaults from PID-5 facets and
+     * disposition axes. Each parameter mapping traces to published findings.
+     * <p>
+     * Breadth ← connectiveBias + Risk Taking (DeYoung 2015, Grajzel et al. 2023 r=0.20 DT).
+     * Laterality ← low Withdrawal + low Intimacy Avoidance + low Suspiciousness (DeYoung 2015).
+     * Depth ← ruleFollowing + low Impulsivity (Krueger et al. 2012 PID-5 dimensional alignment).
+     * Convergence ← ruleFollowing modulated by Anxiousness + Emotional Lability (Davis & Nolen-Hoeksema 1998).
+     *
+     * @param facets         PID-5 personality facets with scores in [0,1]
+     * @param axes           disposition axes (String values: strict/moderate/flexible etc.)
+     * @param connectiveBias from GraphStructureDefaults (0-1), higher = broader associative network
+     * @return personality-derived SearchBudgetConfig, or null if insufficient data
+     */
+    static SearchBudgetConfig deriveSearchBudgetDefaults(
+            List<PersonalityFacet> facets, DispositionAxes axes, double connectiveBias) {
+        if (facets == null || facets.isEmpty()) return null;
+
+        var defaults = SearchBudgetConfig.defaults();
+
+        double riskTaking = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
+        double impulsivity = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+        double withdrawal = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
+        double intimacyAvoidance = facetScore(facets, PersonalityFacet.INTIMACY_AVOIDANCE, 0.5);
+        double suspiciousness = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);
+        double anxiousness = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+        double emotionalLability = facetScore(facets, PersonalityFacet.EMOTIONAL_LABILITY, 0.5);
+
+        double ruleFollowingNumeric = axes != null
+                ? RULE_FOLLOWING_NUMERIC.getOrDefault(lower(axes.ruleFollowing()), 0.5) : 0.5;
+
+        double breadthSteepness = defaults.breadthSteepness() + (connectiveBias - 0.5) * 4.0 + (riskTaking - 0.5) * 2.0;
+        double breadthMidpoint = defaults.breadthMidpoint() - (connectiveBias - 0.5) * 0.2;
+
+        double openness = (1.0 - withdrawal + 1.0 - intimacyAvoidance + 1.0 - suspiciousness) / 3.0;
+        double lateralityMidpoint = defaults.lateralityMidpoint() - (openness - 0.5) * 0.3;
+
+        double conscientiousness = (ruleFollowingNumeric + 1.0 - impulsivity) / 2.0;
+        double depthMidpoint = defaults.depthMidpoint() - (conscientiousness - 0.5) * 0.3;
+
+        double convergenceMidpoint = defaults.convergenceMidpoint() - (conscientiousness - 0.5) * 0.2;
+
+        double pathologicalThreshold = defaults.pathologicalThreshold()
+                - (anxiousness - 0.5) * 0.6
+                - (emotionalLability - 0.5) * 0.4;
+        pathologicalThreshold = Math.max(0.5, pathologicalThreshold);
+
+        var channelModulation = deriveChannelModulationDefaults(facets, axes);
+
+        return new SearchBudgetConfig(
+                Math.max(1.0, breadthSteepness),
+                clamp01(breadthMidpoint),
+                defaults.lateralitySteepness(),
+                clamp01(lateralityMidpoint),
+                defaults.lateralityThreatFloor(),
+                defaults.depthSteepness(),
+                clamp01(depthMidpoint),
+                defaults.convergenceSteepness(),
+                clamp01(convergenceMidpoint),
+                pathologicalThreshold,
+                channelModulation);
+    }
+
+    private static ChannelModulationConfig deriveChannelModulationDefaults(
+            List<PersonalityFacet> facets, DispositionAxes axes) {
+        double withdrawal = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
+        double intimacyAvoidance = facetScore(facets, PersonalityFacet.INTIMACY_AVOIDANCE, 0.5);
+        double suspiciousness = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);
+        double impulsivity = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+        double anxiousness = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+
+        double ruleFollowingNumeric = axes != null
+                ? RULE_FOLLOWING_NUMERIC.getOrDefault(lower(axes.ruleFollowing()), 0.5) : 0.5;
+
+        double openness = (1.0 - withdrawal + 1.0 - intimacyAvoidance + 1.0 - suspiciousness) / 3.0;
+        double conscientiousness = (ruleFollowingNumeric + 1.0 - impulsivity) / 2.0;
+
+        var d = ChannelModulationConfig.defaults();
+        return new ChannelModulationConfig(
+                d.specificDepthBoost() + (conscientiousness - 0.5) * 0.08,
+                d.specificBreadthPenalty() + (conscientiousness - 0.5) * 0.06,
+                d.diversiveBreadthBoost() + (openness - 0.5) * 0.10,
+                d.diversiveLateralityBoost() + (openness - 0.5) * 0.08,
+                d.diversiveConvergencePenalty() + (openness - 0.5) * 0.06,
+                d.deprivationConvergenceBoost() + (anxiousness - 0.5) * 0.08,
+                d.lowComprehensionLateralityBoost() + (openness - 0.5) * 0.08,
+                d.highComprehensionConvergenceBoost() + (conscientiousness - 0.5) * 0.08);
+    }
+
+    private static double facetScore(List<PersonalityFacet> facets, String name, double defaultValue) {
+        return facets.stream().filter(f -> name.equals(f.facet())).findFirst()
+                .map(PersonalityFacet::score).orElse(defaultValue);
+    }
+
+    private static double clamp01(double value) {
+        return Math.max(0.0, Math.min(1.0, value));
     }
 
     private static boolean isHigh(List<PersonalityFacet> facets, String name) {

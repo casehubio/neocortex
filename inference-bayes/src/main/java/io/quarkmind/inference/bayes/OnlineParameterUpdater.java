@@ -2,7 +2,6 @@ package io.quarkmind.inference.bayes;
 
 import io.quarkmind.inference.bayes.graph.GraphNode;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,7 +10,7 @@ import java.util.Map;
 public class OnlineParameterUpdater {
 
     private final BayesNetwork network;
-    private final JunctionTree tree;
+    private volatile JunctionTree tree;
     private final Map<String, VarStats> stats;
     private final double decayFactor;
     private long observationCount;
@@ -94,6 +93,22 @@ public class OnlineParameterUpdater {
         return new BayesInstance<>(tree);
     }
 
+    /**
+     * Creates a BayesInstance from the current junction tree without acquiring
+     * the updater lock. Safe for concurrent use from scoring threads because
+     * the volatile tree field is only assigned after a fully-built replacement
+     * tree is ready — callers always read a consistent, complete tree snapshot.
+     *
+     * <p>Use this from hot scoring paths where lock contention matters.
+     * Use {@link #getInstance()} when you need a happens-before guarantee
+     * with a concurrent {@link #update} call (e.g. verifying CPT state
+     * immediately after learning).
+     */
+    public BayesInstance<?> getInstanceSnapshot() {
+        return new BayesInstance<>(tree);
+    }
+
+
     public synchronized double[][] getCpt(String variableName) {
         for (GraphNode<BayesVariable> node : network) {
             if (variableName.equals(node.getContent().getName())) {
@@ -130,11 +145,7 @@ public class OnlineParameterUpdater {
     }
 
     private void reinitializeCliquePotentials() {
-        for (JunctionTreeClique clique : tree.getJunctionTreeNodes()) {
-            if (clique == null) continue;
-            Arrays.fill(clique.getPotentials(), 0.0);
-        }
-        tree.recurseJTNodesAndInitialisePotentials(network, tree.getRoot());
+        tree = new JunctionTreeBuilder(network).build();
     }
 
     private int parentConfigIndex(BayesVariable<?> var, Map<String, String> observation) {
@@ -193,9 +204,12 @@ public class OnlineParameterUpdater {
                 }
             }
 
+            double[][] cpt = var.getProbabilityTable();
             double[][] counts = new double[parentCombinations][numOutcomes];
-            for (double[] row : counts) {
-                Arrays.fill(row, alpha);
+            for (int row = 0; row < parentCombinations; row++) {
+                for (int col = 0; col < numOutcomes; col++) {
+                    counts[row][col] = cpt[row][col] * alpha + alpha;
+                }
             }
             stats.put(var.getName(), new VarStats(counts));
         }
