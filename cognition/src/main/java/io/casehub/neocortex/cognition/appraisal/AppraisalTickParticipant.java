@@ -24,6 +24,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * DERIVED-phase tick participant implementing the CARMA appraisal pipeline.
+ * Runs Scherer SEC evaluations, bridges emotions to mood via intensity-weighted
+ * PAD averaging, maintains per-agent habituation state.
+ *
+ * <p>Theoretical basis: Scherer (2001) Component Process Model, Ortony et al. (1988) OCC
+ * emotion taxonomy, Barrett (2017) constructionist appraisal theory.
+ */
 public class AppraisalTickParticipant implements CognitionTickParticipant {
 
     private final SalienceStrategy salienceStrategy;
@@ -250,7 +258,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         var concerns = new ArrayList<io.casehub.neocortex.memory.Memory>();
         var now = java.time.Instant.now();
         var conf = new io.casehub.neocortex.cognitive.Confidence(
-                io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED, 0.8, now);
+                io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED, 0.8, now); // Drive concern confidence. Calibrated empirically.
 
         for (var node : driveNodes) {
             String desc = node.properties().get("description");
@@ -301,6 +309,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                 context.agentId(), context.tenantId());
     }
 
+    // PAD bounds — exceeds Russell & Mehrabian (1977) [-1,1] to allow transient extremes.
     private static double clamp(double value) {
         return Math.max(-2.0, Math.min(2.0, value));
     }

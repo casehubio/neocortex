@@ -407,7 +407,7 @@ public class EmotionRegulationGenerationPhase {
 
         if ((pinnedStrategy == null || pinnedStrategy == EmotionRegulationStrategy.COGNITIVE_CHANGE)
                 && isControllableNeg && regulationDefaults != null
-                && regulationDefaults.reappraisalCapacity() >= 0.40) {
+                && regulationDefaults.reappraisalCapacity() >= 0.40) { // Phase 2 calibration — Barańczuk (2019) reappraisal capacity threshold.
             String impulseStrategy = regulationDefaults.redirectTendency() > regulationDefaults.suppressionCapacity()
                     ? "avoidance/withdrawal (redirect)" : "suppression (response modulation)";
             sb.append("Temporal staging (Gross 2015 extended process model): This personality's ")
@@ -513,6 +513,7 @@ public class EmotionRegulationGenerationPhase {
     }
 
 
+    // Capacity rendering thresholds. Calibrated empirically.
     private static String capacityLabel(double capacity) {
         if (capacity >= 0.75) return "strong";
         if (capacity >= 0.5) return "moderate";
