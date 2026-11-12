@@ -106,7 +106,7 @@ class ContinuumRenderingTest {
         var participant = mock(SearchBudgetTickParticipant.class);
         when(participant.currentBudget(AGENT, TENANT)).thenReturn(
                 Optional.of(new SearchBudget(0.5, 0.3, 0.6, 0.4,
-                        SearchMotivation.CURIOSITY, Instant.now())));
+                        SearchMotivation.CURIOSITY, false, Instant.now())));
         return new SearchBudgetPromptSection(participant, null, continuum);
     }
 

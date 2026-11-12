@@ -127,7 +127,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 
         results.put(key, new SearchBudget(
                 clamp01(breadth), clamp01(laterality), clamp01(depth), clamp01(convergence),
-                source, Instant.now()));
+                source, false, Instant.now()));
     }
 
     public Optional<SearchBudget> currentBudget(String agentId, String tenantId) {

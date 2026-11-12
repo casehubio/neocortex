@@ -689,7 +689,10 @@ public final class CognitiveDerivationEngine {
                 defaults.convergenceSteepness(),
                 clamp01(convergenceMidpoint),
                 pathologicalThreshold,
-                channelModulation);
+                channelModulation,
+                defaults.extremePeak(),
+                null,
+                null);
     }
 
     private static ChannelModulationConfig deriveChannelModulationDefaults(

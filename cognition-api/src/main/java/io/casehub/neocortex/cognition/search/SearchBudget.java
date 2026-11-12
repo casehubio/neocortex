@@ -23,8 +23,10 @@ import java.util.Objects;
  *                     Conscientiousness → systematic search)
  * @param convergence  [0,1] synthesis pressure; 0 = fixation/rumination
  *                     (Pirolli & Card 1999 MVT; Davis & Nolen-Hoeksema 1998)
- * @param source       dominant motivation shaping search character
- * @param evaluatedAt  when this budget was computed
+ * @param source             dominant motivation shaping search character
+ * @param extremeActivation  true when extreme-intensity features are active
+ *                           (intensity exceeds personality-specific peak)
+ * @param evaluatedAt        when this budget was computed
  */
 public record SearchBudget(
         double breadth,
@@ -32,6 +34,7 @@ public record SearchBudget(
         double depth,
         double convergence,
         SearchMotivation source,
+        boolean extremeActivation,
         Instant evaluatedAt) {
 
     public SearchBudget {

@@ -118,7 +118,7 @@ class SearchBudgetDescriptionGenerationPhaseTest {
     void fallback_includes_channel_tendencies_for_high_specific_depth() {
         var channelMod = new io.casehub.neocortex.cognitive.ChannelModulationConfig(
                 0.18, 0.12, 0.08, 0.06, 0.04, 0.08, 0.06, 0.14);
-        var    config   = new SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 1.4, channelMod);
+        var    config   = new SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 1.4, channelMod, 0.85, null, null);
         String fallback = SearchBudgetDescriptionGenerationPhase.generateFallback(config);
         assertTrue(fallback.contains("narrows") || fallback.contains("depth"),
                    "High specificDepthBoost should produce depth-related description: " + fallback);

@@ -45,9 +45,9 @@ class CognitiveExplorationScenarioTest {
         store.addEdge(EdgeInput.of(node1, node3, "relates-to"), TENANT);
 
         // Anxious: low convergence midpoint → converges easily, high breadth midpoint → narrow search
-        var anxiousConfig = new SearchBudgetConfig(6.0, 0.7, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.3, 1.4, null);
+        var anxiousConfig = new SearchBudgetConfig(6.0, 0.7, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.3, 1.4, null, 0.85, null, null);
         // Steady: high convergence midpoint → resists convergence, low breadth midpoint → broad search
-        var steadyConfig = new SearchBudgetConfig(6.0, 0.3, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.7, 1.4, null);
+        var steadyConfig = new SearchBudgetConfig(6.0, 0.3, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.7, 1.4, null, 0.85, null, null);
 
         var harness = CognitionTestHarness.builder()
             .withMindMapStore(store)
@@ -139,7 +139,7 @@ class CognitiveExplorationScenarioTest {
     @Test
     void s5_convergenceCollapse() {
         var anxiousConfig = new SearchBudgetConfig(
-            6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 0.8, null);
+            6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 0.8, null, 0.85, null, null);
         var habConfig = new HabituationConfig(0.1, 0.3, 0.8, Map.of());
 
         var habState = new HabituationState(Map.of("topic", 5), Map.of("topic", 0.5));
