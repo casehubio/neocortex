@@ -3,12 +3,11 @@ package io.casehub.memory.cbr.qdrant;
 import io.casehub.memory.cbr.CbrFeatureSchema;
 import io.casehub.memory.cbr.CbrQuery;
 import io.casehub.memory.cbr.FeatureField;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.MemoryDomain;
 import io.qdrant.client.grpc.Common.Condition;
 import io.qdrant.client.grpc.Common.Filter;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;

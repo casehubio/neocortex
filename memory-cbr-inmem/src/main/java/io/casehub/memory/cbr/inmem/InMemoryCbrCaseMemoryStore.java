@@ -1,8 +1,8 @@
 package io.casehub.memory.cbr.inmem;
 
 import io.casehub.memory.cbr.*;
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.EraseRequest;
+import io.casehub.memory.MemoryDomain;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Alternative;

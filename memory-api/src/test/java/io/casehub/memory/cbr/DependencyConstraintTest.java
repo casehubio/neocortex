@@ -29,5 +29,5 @@ class DependencyConstraintTest {
             DescribedPredicate.describe("casehub classes outside platform-api and memory-cbr",
                 (JavaClass cls) -> cls.getPackageName().startsWith("io.casehub.")
                     && !cls.getPackageName().startsWith("io.casehub.memory.cbr")
-                    && !cls.getPackageName().startsWith("io.casehub.platform.api.memory")));
+                    && !cls.getPackageName().startsWith("io.casehub.memory")));
 }

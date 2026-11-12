@@ -1,8 +1,8 @@
 package io.casehub.memory.cbr.testing;
 
 import io.casehub.memory.cbr.*;
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.memory.EraseRequest;
+import io.casehub.memory.MemoryDomain;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.Map;
