@@ -394,11 +394,11 @@ The design review (12 findings) caught that CognitionRenderContext doesn't carry
 ## What's Next
 
 ### Epic #841 — remaining layers
-- **#839 Personality at extreme intensity**: Search budget behaviour at maximal motivation. Situational Strength Theory vs trait-specific dynamics — conscientiousness sustains depth, neuroticism amplifies convergence failure, openness narrows (Yerkes-Dodson). Literature-heavy research + implementation.
 - **#840 Intelligence capacity layer**: Separates motivation to explore from capacity to explore. Three dimensions: relational reasoning → depth ceiling, associative reach → laterality ceiling, working memory → breadth ceiling. DeYoung's Openness/Intellect split, Halford RC theory, Mednick RAT.
 - **#866 Empirical quality testing**: LLM-judged evaluation of the full exploration pipeline across all layers. Deferred until #841 complete. Covers curiosity channels, search budget differentiation, recurring thought continuum, pathological boundary, intelligence capacity. Follows `CognitiveInfluenceEvalTest` pattern (4/4 at 5/5 verified 2026-11-08).
 
 ### Completed since last update
+- **#839 Personality at extreme intensity** ✅: Inverted-U activation (Yerkes-Dodson), modulation scaling (situational strength), fatigue reallocation (Hockey 1997). Three mechanisms: activationWithDecay, per-parameter amplification/decay rates, FatigueState per-agent accumulator. Deferred: #878 per-parameter peaks, #879 separate amplification threshold, #880 shared fatigue substrate.
 - **#846 integration wiring** ✅: Curiosity→search budget coupling (#847), goal-directed curiosity (#848), CognitionTestHarness + 5 structural scenarios (#849). Wiring verified structurally (Tier 2). Empirical quality proof deferred to #866.
 - **#596 Information-gap curiosity** ✅: Full Loewenstein model, four-channel rendering.
 - **#826 Recurring thought continuum** ✅: Seven-symptom composite, HEALTHY→FIXATION→OBSESSION→RUMINATION, prompt modulation.
