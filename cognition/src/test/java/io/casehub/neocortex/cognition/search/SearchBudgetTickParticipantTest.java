@@ -21,8 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -221,6 +220,100 @@ class SearchBudgetTickParticipantTest {
         assertEquals(baseline.breadth(), budget.breadth(), 0.001);
         assertEquals(baseline.depth(), budget.depth(), 0.001);
     }
+// --- activation decay tests ---
+
+    @Test
+    void activation_with_decay_below_peak_equals_logistic() {
+        double k        = 6.0, mid = 0.5, decay = 2.0, peak = 0.8;
+        double x        = 0.6;
+        double expected = SearchBudgetTickParticipant.logistic(x, k, mid);
+        double actual   = SearchBudgetTickParticipant.activationWithDecay(x, k, mid, decay, peak);
+        assertEquals(expected, actual, 1e-10);
+    }
+
+    @Test
+    void activation_with_decay_past_peak_is_lower() {
+        double k        = 6.0, mid = 0.5, decay = 2.0, peak = 0.7;
+        double atPeak   = SearchBudgetTickParticipant.activationWithDecay(0.7, k, mid, decay, peak);
+        double pastPeak = SearchBudgetTickParticipant.activationWithDecay(0.9, k, mid, decay, peak);
+        assertTrue(pastPeak < atPeak, "Past-peak activation should be lower: at=" + atPeak + " past=" + pastPeak);
+    }
+
+    @Test
+    void activation_with_zero_decay_equals_logistic() {
+        double k        = 6.0, mid = 0.5, decay = 0.0, peak = 0.5;
+        double x        = 0.9;
+        double expected = SearchBudgetTickParticipant.logistic(x, k, mid);
+        double actual   = SearchBudgetTickParticipant.activationWithDecay(x, k, mid, decay, peak);
+        assertEquals(expected, actual, 1e-10);
+    }
+
+// --- extreme interaction tests ---
+
+    @Test
+    void extreme_interaction_narrows_breadth_past_peak() {
+        var extreme = io.casehub.neocortex.cognitive.ExtremeInteractionConfig.defaults();
+        var config = SearchBudgetConfig.defaults()
+                                       .withExtremePeak(0.7)
+                                       .withExtremeInteraction(extreme);
+        var participant = withDriveAndConfig(DriveAxis.CURIOSITY, 0.9, config);
+        participant.tick(context());
+
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertTrue(budget.extremeActivation(), "Should be extreme past peak");
+
+        var defaultParticipant = withDrive(DriveAxis.CURIOSITY, 0.9);
+        defaultParticipant.tick(context());
+        var defaultBudget = defaultParticipant.currentBudget(AGENT, TENANT).orElseThrow();
+
+        assertTrue(budget.breadth() < defaultBudget.breadth(),
+                   "Extreme breadth should be narrower: " + budget.breadth() + " vs " + defaultBudget.breadth());
+        assertFalse(defaultBudget.extremeActivation(), "Default config should not be extreme");
+    }
+
+    @Test
+    void default_config_does_not_set_extreme_activation() {
+        var participant = withDrive(DriveAxis.CURIOSITY, 0.95);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertFalse(budget.extremeActivation(), "Default config (null sub-records) should never set extremeActivation");
+    }
+
+// --- fatigue tests ---
+
+    @Test
+    void fatigue_accumulates_and_degrades_breadth() {
+        var config = SearchBudgetConfig.defaults()
+                                       .withExtremePeak(0.6)
+                                       .withFatigue(io.casehub.neocortex.cognitive.FatigueConfig.defaults());
+        var participant = withDriveAndConfig(DriveAxis.CURIOSITY, 0.8, config);
+
+        participant.tick(context());
+        var budget1 = participant.currentBudget(AGENT, TENANT).orElseThrow();
+
+        for (int i = 0; i < 4; i++) {participant.tick(context());}
+        var budget5 = participant.currentBudget(AGENT, TENANT).orElseThrow();
+
+        assertTrue(budget5.breadth() < budget1.breadth(),
+                   "Fatigue should reduce breadth over time: tick1=" + budget1.breadth() + " tick5=" + budget5.breadth());
+    }
+
+    @Test
+    void fatigue_does_not_accumulate_below_peak() {
+        var config = SearchBudgetConfig.defaults()
+                                       .withExtremePeak(0.9)
+                                       .withFatigue(io.casehub.neocortex.cognitive.FatigueConfig.defaults());
+        var participant = withDriveAndConfig(DriveAxis.CURIOSITY, 0.5, config);
+
+        participant.tick(context());
+        var budget1 = participant.currentBudget(AGENT, TENANT).orElseThrow();
+
+        for (int i = 0; i < 4; i++) {participant.tick(context());}
+        var budget5 = participant.currentBudget(AGENT, TENANT).orElseThrow();
+
+        assertEquals(budget1.breadth(), budget5.breadth(), 0.001,
+                     "Below peak, breadth should not change from fatigue");
+    }
 
 
     // --- helpers ---
@@ -276,7 +369,7 @@ class SearchBudgetTickParticipantTest {
         var curiosityDrive = mock(io.casehub.neocortex.cognition.drive.CuriosityDrive.class);
         when(curiosityDrive.lastChannel()).thenReturn(channel);
         var config = channelMod != null
-                     ? new io.casehub.neocortex.cognitive.SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 1.4, channelMod)
+                     ? new io.casehub.neocortex.cognitive.SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 1.4, channelMod, 0.85, null, null)
                      : io.casehub.neocortex.cognitive.SearchBudgetConfig.defaults();
         var reg = mock(CognitiveDefaultsRegistry.class);
         when(reg.forAgentOrDefaults(anyString())).thenReturn(
@@ -291,5 +384,14 @@ class SearchBudgetTickParticipantTest {
         participant.tick(context());
         return participant.currentBudget(AGENT, TENANT).orElseThrow();
     }
+
+    private SearchBudgetTickParticipant withDriveAndConfig(DriveAxis axis, double intensity, SearchBudgetConfig config) {
+        var reg = mock(CognitiveDefaultsRegistry.class);
+        when(reg.forAgentOrDefaults(anyString())).thenReturn(
+                CognitiveDefaults.empty(AGENT).withSearchBudgetConfig(config));
+        return new SearchBudgetTickParticipant(
+                mockDriveOrch(axis, intensity), null, null, null, reg, null, null);
+    }
+
 
 }

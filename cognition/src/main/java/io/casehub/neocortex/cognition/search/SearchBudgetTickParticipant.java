@@ -15,6 +15,8 @@ import io.casehub.neocortex.cognition.drive.DriveProfile;
 import io.casehub.neocortex.cognition.gut.GutFeelingParticipant;
 import io.casehub.neocortex.cognition.gut.GutValence;
 import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
+import io.casehub.neocortex.cognitive.ExtremeInteractionConfig;
+import io.casehub.neocortex.cognitive.FatigueConfig;
 import io.casehub.neocortex.cognitive.HabituationConfig;
 import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
@@ -48,6 +50,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
     private final @Nullable CuriosityDrive curiosityDrive;
 
     private final ConcurrentHashMap<String, SearchBudget> results = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, FatigueState> fatigueStates = new ConcurrentHashMap<>();
 
     public SearchBudgetTickParticipant(
             DriveOrchestrator driveOrchestrator,
@@ -123,11 +126,39 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
             }
         }
 
+        // Fatigue reallocation — per-parameter signed effects (Hockey 1997)
+        FatigueConfig fatigueConfig = config.fatigue();
+        if (fatigueConfig != null) {
+            fatigueStates.compute(key, (k, v) -> {
+                if (v == null) v = new FatigueState(0.0);
+                if (compositeIntensity > config.extremePeak()) {
+                    v.setAccumulator(v.accumulator() + 1.0);
+                } else {
+                    v.setAccumulator(Math.max(0.0, v.accumulator() - fatigueConfig.recoveryRate()));
+                }
+                return v;
+            });
+            FatigueState fs = fatigueStates.get(key);
+            if (fs != null && fs.accumulator() > 0.0) {
+                double fatigueLevel = Math.min(1.0, Math.log(1 + fs.accumulator()) / Math.log(1 + fatigueConfig.maxTicks()));
+                depth += fatigueLevel * fatigueConfig.depthEffect();
+                breadth += fatigueLevel * fatigueConfig.breadthEffect();
+                laterality += fatigueLevel * fatigueConfig.lateralityEffect();
+                convergence += fatigueLevel * fatigueConfig.convergenceEffect();
+            }
+            if (fs != null && fs.accumulator() == 0.0) {
+                fatigueStates.remove(key);
+            }
+        }
+
+        boolean extremeActivation = (config.extremeInteraction() != null || config.fatigue() != null)
+                && compositeIntensity > config.extremePeak();
+
         SearchMotivation source = determineSource(profile, threatIntensity);
 
         results.put(key, new SearchBudget(
                 clamp01(breadth), clamp01(laterality), clamp01(depth), clamp01(convergence),
-                source, false, Instant.now()));
+                source, extremeActivation, Instant.now()));
     }
 
     public Optional<SearchBudget> currentBudget(String agentId, String tenantId) {
@@ -139,9 +170,13 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
     private double computeBreadth(double intensity, DriveAxis dominant,
                                   SearchBudgetConfig config, double moodPleasure,
                                   @Nullable GutValence gut) {
-        double base = logistic(intensity, config.breadthSteepness(), config.breadthMidpoint());
-        if (dominant == DriveAxis.CURIOSITY) base += 0.15;
-        if (dominant == DriveAxis.AFFILIATION) base += 0.08;
+        ExtremeInteractionConfig ext = config.extremeInteraction();
+        double base = ext != null
+                ? activationWithDecay(intensity, config.breadthSteepness(), config.breadthMidpoint(), ext.breadthDecay(), config.extremePeak())
+                : logistic(intensity, config.breadthSteepness(), config.breadthMidpoint());
+        double scale = modulationScale(ext != null ? ext.breadthAmplification() : 0.0, intensity, config.extremePeak());
+        if (dominant == DriveAxis.CURIOSITY) base += 0.15 * scale;
+        if (dominant == DriveAxis.AFFILIATION) base += 0.08 * scale;
         if (moodPleasure > 0.1) base += moodPleasure * 0.1;
         if (gut == GutValence.APPROACH) base += 0.05;
         return base;
@@ -150,17 +185,25 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
     private double computeLaterality(double intensity, DriveAxis dominant,
                                      SearchBudgetConfig config, double threatIntensity) {
         if (threatIntensity > config.lateralityThreatFloor()) return 0.0;
-        double base = logistic(intensity, config.lateralitySteepness(), config.lateralityMidpoint());
-        if (dominant == DriveAxis.CURIOSITY) base += 0.1;
-        if (dominant == DriveAxis.AUTONOMY) base += 0.08;
+        ExtremeInteractionConfig ext = config.extremeInteraction();
+        double base = ext != null
+                ? activationWithDecay(intensity, config.lateralitySteepness(), config.lateralityMidpoint(), ext.lateralityDecay(), config.extremePeak())
+                : logistic(intensity, config.lateralitySteepness(), config.lateralityMidpoint());
+        double scale = modulationScale(ext != null ? ext.lateralityAmplification() : 0.0, intensity, config.extremePeak());
+        if (dominant == DriveAxis.CURIOSITY) base += 0.1 * scale;
+        if (dominant == DriveAxis.AUTONOMY) base += 0.08 * scale;
         return base;
     }
 
     private double computeDepth(double intensity, DriveAxis dominant, SearchBudgetConfig config) {
-        double base = logistic(intensity, config.depthSteepness(), config.depthMidpoint());
-        if (dominant == DriveAxis.COMPETENCE) base += 0.15;
-        if (dominant == DriveAxis.AUTONOMY) base += 0.1;
-        if (dominant == DriveAxis.AFFILIATION) base -= 0.1;
+        ExtremeInteractionConfig ext = config.extremeInteraction();
+        double base = ext != null
+                ? activationWithDecay(intensity, config.depthSteepness(), config.depthMidpoint(), ext.depthDecay(), config.extremePeak())
+                : logistic(intensity, config.depthSteepness(), config.depthMidpoint());
+        double scale = modulationScale(ext != null ? ext.depthAmplification() : 0.0, intensity, config.extremePeak());
+        if (dominant == DriveAxis.COMPETENCE) base += 0.15 * scale;
+        if (dominant == DriveAxis.AUTONOMY) base += 0.1 * scale;
+        if (dominant == DriveAxis.AFFILIATION) base -= 0.1 * scale;
         return base;
     }
 
@@ -169,11 +212,15 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
                                       @Nullable HabituationState habituation,
                                       @Nullable HabituationConfig habConfig,
                                       double arousalScore) {
-        double base = logistic(intensity, config.convergenceSteepness(), config.convergenceMidpoint());
-        if (dominant == DriveAxis.CURIOSITY) {base -= 0.1;}
-        if (dominant == DriveAxis.COMPETENCE) {base += 0.1;}
-        if (dominant == DriveAxis.AFFILIATION) {base += 0.1;}
-        if (dominant == DriveAxis.AUTONOMY) {base -= 0.08;}
+        ExtremeInteractionConfig ext = config.extremeInteraction();
+        double base = ext != null
+                ? activationWithDecay(intensity, config.convergenceSteepness(), config.convergenceMidpoint(), ext.convergenceDecay(), config.extremePeak())
+                : logistic(intensity, config.convergenceSteepness(), config.convergenceMidpoint());
+        double scale = modulationScale(ext != null ? ext.convergenceAmplification() : 0.0, intensity, config.extremePeak());
+        if (dominant == DriveAxis.CURIOSITY) {base -= 0.1 * scale;}
+        if (dominant == DriveAxis.COMPETENCE) {base += 0.1 * scale;}
+        if (dominant == DriveAxis.AFFILIATION) {base += 0.1 * scale;}
+        if (dominant == DriveAxis.AUTONOMY) {base -= 0.08 * scale;}
         if (gut == GutValence.AVOID) {base += 0.1;}
 
         if (habituation != null && habConfig != null) {
@@ -244,6 +291,17 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 
     static double logistic(double x, double k, double midpoint) {
         return 1.0 / (1.0 + Math.exp(-k * (x - midpoint)));
+    }
+
+    static double activationWithDecay(double x, double k, double midpoint, double decay, double peak) {
+        double base = logistic(x, k, midpoint);
+        double penalty = Math.exp(-decay * Math.max(0.0, x - peak));
+        return base * penalty;
+    }
+
+    private static double modulationScale(double amplificationRate, double intensity, double peak) {
+        double scale = 1.0 + amplificationRate * Math.max(0.0, intensity - peak);
+        return Math.max(-1.0, scale);
     }
 
     private static double clamp01(double value) {
