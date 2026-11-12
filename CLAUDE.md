@@ -144,9 +144,9 @@ Tracks `casehubio/parent#164`.
 
 ### 3. CBR Memory (`memory-*` modules)
 
-Case-Based Reasoning retrieval SPI and implementations. `CbrCaseMemoryStore` (standalone SPI — does not extend `CaseMemoryStore`) provides structured feature-vector similarity search over past cases. Open `CbrCase` type hierarchy supports Textual, Feature-Vector, and Plan-Based CBR paradigms. Qdrant-backed implementation uses payload filters (categorical exact-match, numeric range) + optional dense vector for `problem()` text similarity. In-memory implementation for testing. Delegates durable storage to platform's `CaseMemoryStore` via composition.
+Agent memory SPI and all backend implementations. `CaseMemoryStore` SPI (queryable, permission-aware, persistent memory — migrated from platform in #56) + `ReactiveCaseMemoryStore` + `GraphCaseMemoryStore`. Backends: in-memory, JPA (PostgreSQL + FTS), SQLite (FTS5), Mem0 (vector embeddings), Graphiti (temporal knowledge graph). `CbrCaseMemoryStore` (standalone SPI) provides structured feature-vector similarity search over past cases via CBR. Open `CbrCase` type hierarchy with `cbrType()` discriminator supports Textual, Feature-Vector, and Plan-Based CBR paradigms. Qdrant-backed CBR implementation uses payload filters + optional dense vector. All backends coexist via three-tier CDI priority ladder.
 
-Tracks `casehubio/neural-text#20`, `casehubio/parent#227`. Design spec: `specs/issue-20-cbr-retrieval-architecture/`.
+Tracks `casehubio/neural-text#20`, `casehubio/neural-text#56`, `casehubio/parent#227`.
 
 ---
 
@@ -172,6 +172,11 @@ memory/             — NoOpCbrCaseMemoryStore @DefaultBean, BlockingToReactiveC
 memory-testing/     — CbrCaseMemoryStoreContractTest abstract base (12 tests)
 memory-cbr-inmem/   — InMemoryCbrCaseMemoryStore @Alternative @Priority(2) — in-memory stub for tests
 memory-qdrant/      — QdrantCbrCaseMemoryStore — Qdrant-backed CBR with payload filters (categorical/numeric/text) + optional dense vector, Testcontainers integration tests
+memory-inmem/       — InMemoryMemoryStore @Alternative @Priority(10) — volatile ConcurrentHashMap, test + ephemeral
+memory-jpa/         — JpaMemoryStore @ApplicationScoped — PostgreSQL + Flyway V1000 + FTS via websearch_to_tsquery
+memory-sqlite/      — SqliteMemoryStore @Alternative @Priority(1) — SQLite + HikariCP WAL + FTS5
+memory-mem0/        — Mem0CaseMemoryStore @Alternative @Priority(1) — Mem0 REST + vector embeddings
+memory-graphiti/    — GraphitiCaseMemoryStore @Alternative @Priority(2) — Graphiti REST temporal knowledge graph
 examples/
   example-text-analysis/  — standalone demos: NLI, zero-shot classification, scoring, reranking, SPLADE — no Quarkus
   example-rag-pipeline/   — Quarkus demos: corpus ingestion (flat + zip), hybrid search, CDI wiring — requires Qdrant
@@ -205,6 +210,11 @@ Examples are excluded from the default build. Activate with `-Pexamples-smoke` (
 | Memory testing | `casehub-memory-testing` |
 | Memory CBR in-memory | `casehub-memory-cbr-inmem` |
 | Memory CBR Qdrant | `casehub-memory-qdrant` |
+| Memory In-Memory | `casehub-memory-inmem` |
+| Memory JPA | `casehub-memory-jpa` |
+| Memory SQLite | `casehub-memory-sqlite` |
+| Memory Mem0 | `casehub-memory-mem0` |
+| Memory Graphiti | `casehub-memory-graphiti` |
 | Example Text Analysis | `casehub-example-text-analysis` |
 | Example RAG Pipeline | `casehub-example-rag-pipeline` |
 | Root Java package (inference) | `io.casehub.inference` |
@@ -212,7 +222,8 @@ Examples are excluded from the default build. Activate with `-Pexamples-smoke` (
 | Root Java package (examples) | `io.casehub.examples.analysis`, `io.casehub.examples.rag` |
 | Root Java package (rag-expansion) | `io.casehub.rag.expansion` |
 | Root Java package (corpus) | `io.casehub.corpus` |
-| Root Java package (memory) | `io.casehub.memory.cbr` |
+| Root Java package (memory) | `io.casehub.memory` |
+| Root Java package (memory-cbr) | `io.casehub.memory.cbr` |
 | Root Java package (memory-qdrant) | `io.casehub.memory.cbr.qdrant` |
 
 ## Build Commands
