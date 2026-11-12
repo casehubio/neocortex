@@ -70,35 +70,32 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
             .toList());
 
         boolean expanded = false;
-        if (surviving.isEmpty()) {
+        if (surviving.size() < maxResults && incorrect > 0) {
             expanded = true;
             int expandedLimit = maxResults * config.expansionMultiplier();
             List<RetrievedChunk> expandedChunks = delegate.retrieve(
                 query, corpus, expandedLimit, filter);
 
-            List<String> allExpandedContents = expandedChunks.stream()
-                .map(RetrievedChunk::content).toList();
+            List<RetrievedChunk> newChunks = expandedChunks.stream()
+                .filter(c -> !seen.contains(dedupKey(c)))
+                .toList();
 
-            if (!expandedChunks.isEmpty()) {
-                List<RelevanceGrade> expandedGrades = evaluator.evaluateBatch(query, allExpandedContents);
+            if (!newChunks.isEmpty()) {
+                List<String> newContents = newChunks.stream()
+                    .map(RetrievedChunk::content).toList();
+                List<RelevanceGrade> newGrades = evaluator.evaluateBatch(query, newContents);
 
-                for (int i = 0; i < expandedChunks.size(); i++) {
-                    RetrievedChunk ec = expandedChunks.get(i);
-                    RelevanceGrade grade = expandedGrades.get(i);
-                    // Count all evaluations in grade totals (including duplicates)
+                totalRetrieved += newChunks.size();
+                for (int i = 0; i < newChunks.size(); i++) {
+                    RelevanceGrade grade = newGrades.get(i);
                     switch (grade) {
                         case CORRECT   -> correct++;
                         case AMBIGUOUS -> ambiguous++;
                         case INCORRECT -> incorrect++;
                         default -> {}
                     }
-                    boolean isNew = !seen.contains(dedupKey(ec));
-                    if (isNew) {
-                        totalRetrieved++;
-                        seen.add(dedupKey(ec));
-                        if (grade != RelevanceGrade.INCORRECT) {
-                            surviving.add(ec.withGrade(grade));
-                        }
+                    if (grade != RelevanceGrade.INCORRECT) {
+                        surviving.add(newChunks.get(i).withGrade(grade));
                     }
                 }
             }

@@ -113,7 +113,7 @@ class CorrectiveCaseRetrieverTest {
     }
 
     @Test
-    void emptyInitialRetrieval_triggersExpansion() {
+    void emptyInitialRetrieval_noExpansion_noIncorrectChunksToCorrect() {
         var delegate = InMemoryCaseRetriever.returning(List.of());
         var quality = new AtomicReference<RetrievalQuality>();
 
@@ -121,8 +121,21 @@ class CorrectiveCaseRetrieverTest {
         var results = retriever.retrieve("query", CORPUS, 5, null);
 
         assertThat(results).isEmpty();
-        assertThat(quality.get().expandedSearch()).isTrue();
+        assertThat(quality.get().expandedSearch()).isFalse();
         assertThat(quality.get().totalRetrieved()).isEqualTo(0);
+    }
+
+    @Test
+    void smallCorpus_allCorrect_noExpansion() {
+        var delegate = fixedRetriever(chunk("only", "doc1", 0.9));
+        var quality = new AtomicReference<RetrievalQuality>();
+
+        var retriever = corrective(delegate, RelevanceGrade.CORRECT, quality);
+        var results = retriever.retrieve("query", CORPUS, 5, null);
+
+        assertThat(results).hasSize(1);
+        assertThat(quality.get().expandedSearch()).isFalse();
+        assertThat(quality.get().totalCorrect()).isEqualTo(1);
     }
 
     @Test
@@ -152,7 +165,7 @@ class CorrectiveCaseRetrieverTest {
         assertThat(results.get(0).content()).isEqualTo("good");
         assertThat(quality.get().totalRetrieved()).isEqualTo(2);
         assertThat(quality.get().totalCorrect()).isEqualTo(1);
-        assertThat(quality.get().totalIncorrect()).isEqualTo(2);
+        assertThat(quality.get().totalIncorrect()).isEqualTo(1);
         assertThat(quality.get().expandedSearch()).isTrue();
     }
 
