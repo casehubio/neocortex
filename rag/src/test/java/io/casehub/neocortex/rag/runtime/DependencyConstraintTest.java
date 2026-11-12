@@ -22,6 +22,7 @@ class DependencyConstraintTest {
                         && !pkg.startsWith("io.casehub.neocortex.rag")
                         && !pkg.startsWith("io.casehub.neocortex.inference")
                         && !pkg.startsWith("io.casehub.neocortex.corpus")
+                        && !pkg.startsWith("io.casehub.neocortex.memory")
                         && !pkg.startsWith("io.casehub.platform.api");
                 }));
 }
