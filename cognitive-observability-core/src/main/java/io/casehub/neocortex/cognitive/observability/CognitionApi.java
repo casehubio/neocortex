@@ -3,8 +3,6 @@ package io.casehub.neocortex.cognitive.observability;
 import io.casehub.neocortex.cognitive.index.EntityKnowledge;
 import io.casehub.platform.api.mcp.ContextParam;
 import io.casehub.platform.api.mcp.McpDomain;
-import io.casehub.platform.api.mcp.McpExclude;
-import io.casehub.platform.api.mcp.McpOnly;
 import io.casehub.platform.api.mcp.PlatformQuery;
 
 @McpDomain(value = "neocortex/cognition", app = "neocortex", summary = "Cognitive observability — reasoning traces and decision transparency")
@@ -13,8 +11,7 @@ public interface CognitionApi {
     @PlatformQuery("Aggregate stats: node/edge counts per subgraph, confidence distribution, trait summary")
     CognitionInspectResult inspect(@ContextParam("tenancyId") String tenancyId, String subgraphId);
 
-    @PlatformQuery("Entity deep dive: node, edges, traits, PAD, confidence, affect trajectory, related memories. "
-            + "Provide entityName for human-friendly lookup or nodeId for precise UUID lookup — either is sufficient")
+    @PlatformQuery("Entity deep dive: node, edges, traits, PAD, confidence, affect trajectory, related memories")
     EntityKnowledge entity(@ContextParam("tenancyId") String tenancyId, String entityName, String nodeId,
                            String subgraphId, Boolean includeMemories, Integer memoryLimit);
 
@@ -22,13 +19,11 @@ public interface CognitionApi {
     GraphHealthReport health(@ContextParam("tenancyId") String tenancyId, String subgraphId,
                              Integer staleThresholdDays, Double lowConfidenceThreshold);
 
-    @PlatformQuery("Structured delta: what changed between two points in time. "
-            + "from/to are ISO-8601 timestamps (e.g. 2026-01-01T00:00:00Z). source filters by mutation source")
+    @PlatformQuery("Structured delta: what changed between two points in time")
     GraphDiffResult diff(@ContextParam("tenancyId") String tenancyId, String subgraphId,
                          String from, String to, String source);
 
-    @PlatformQuery("Entity audit trail: creation, updates, merges, supersessions over time. "
-            + "from/to are ISO-8601 timestamps to bound the time range. entityName or nodeId — either is sufficient")
+    @PlatformQuery("Entity audit trail: creation, updates, merges, supersessions over time")
     EntityTrace trace(@ContextParam("tenancyId") String tenancyId, String entityName, String nodeId,
                       String subgraphId, String from, String to);
 
@@ -43,8 +38,7 @@ public interface CognitionApi {
     @PlatformQuery("Ranked attention signals for an agent")
     io.casehub.neocortex.mindmap.AttentionBriefing attention(@ContextParam("tenancyId") String tenancyId, String principalId, Integer topN);
 
-    @PlatformQuery("Cross-subgraph DTW correlation between affect trajectories. "
-            + "from/to are ISO-8601 timestamps bounding the correlation window")
+    @PlatformQuery("Cross-subgraph DTW correlation between affect trajectories")
     io.casehub.neocortex.cognitive.index.DomainActivationResult domainActivation(
             @ContextParam("tenancyId") String tenancyId, String principalId, String subgraph1, String subgraph2,
             String from, String to);
@@ -53,32 +47,7 @@ public interface CognitionApi {
     GraphAnalyticsResult analytics(@ContextParam("tenancyId") String tenancyId, String subgraphId,
                                    Integer kCoreK, Integer staleThresholdDays, Double lowConfidenceThreshold);
 
-    @McpExclude
-    @PlatformQuery("Activity queries — internal dispatch method")
+    @PlatformQuery("Activity queries: interactions with people, visits to places")
     java.util.List<io.casehub.neocortex.mindmap.intelligence.ActivitySummary> activities(
             @ContextParam("tenancyId") String tenancyId, String queryType, String personName, String placeName, Integer limit);
-
-    @McpOnly("When was a person last seen — returns the most recent activity involving them")
-    default java.util.List<io.casehub.neocortex.mindmap.intelligence.ActivitySummary> lastSeenWith(
-            @ContextParam("tenancyId") String tenancyId, String personName, Integer limit) {
-        return activities(tenancyId, "lastSeenWith", personName, null, limit);
-    }
-
-    @McpOnly("All recorded activities involving a specific person")
-    default java.util.List<io.casehub.neocortex.mindmap.intelligence.ActivitySummary> activitiesWithPerson(
-            @ContextParam("tenancyId") String tenancyId, String personName, Integer limit) {
-        return activities(tenancyId, "activitiesWithPerson", personName, null, limit);
-    }
-
-    @McpOnly("All places a person has visited")
-    default java.util.List<io.casehub.neocortex.mindmap.intelligence.ActivitySummary> placesVisited(
-            @ContextParam("tenancyId") String tenancyId, String personName, Integer limit) {
-        return activities(tenancyId, "placesVisited", personName, null, limit);
-    }
-
-    @McpOnly("All recorded activities at a specific place")
-    default java.util.List<io.casehub.neocortex.mindmap.intelligence.ActivitySummary> activitiesAtPlace(
-            @ContextParam("tenancyId") String tenancyId, String placeName, Integer limit) {
-        return activities(tenancyId, "activitiesAtPlace", null, placeName, limit);
-    }
 }
