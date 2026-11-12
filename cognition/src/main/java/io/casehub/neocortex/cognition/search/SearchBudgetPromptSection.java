@@ -56,13 +56,27 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
         var budgetOpt = participant.currentBudget(context.agentId(), context.tenantId());
         if (budgetOpt.isEmpty()) {return null;}
         var budget = budgetOpt.get();
+        String agentId = context.agentId();
+        String tenantId = context.tenantId();
 
-        String propertyKey = budget.extremeActivation() ? "extreme-description" : "description";
-        String crystallised = readCrystallisedProse(context.agentId(), context.tenantId(), propertyKey);
-        if (crystallised != null) {return modulateByContinuum(crystallised);}
+        String base = budget.extremeActivation()
+                ? readCrystallisedProse(agentId, tenantId, "extreme-description")
+                : readCrystallisedProse(agentId, tenantId, "description");
+        if (budget.capacityConstrained()) {
+            String constrained = readCrystallisedProse(agentId, tenantId, "constrained-description");
+            if (constrained != null && base != null) {
+                return modulateByContinuum(constrained + " " + base);
+            }
+            if (constrained != null) {
+                return modulateByContinuum(constrained);
+            }
+        }
+        if (base != null) {
+            return modulateByContinuum(base);
+        }
 
         if (budget.extremeActivation()) {
-            String extremeFallback = readCrystallisedProse(context.agentId(), context.tenantId(), "description");
+            String extremeFallback = readCrystallisedProse(agentId, tenantId, "description");
             if (extremeFallback != null) {
                 return modulateByContinuum("Under pressure: " + extremeFallback);
             }

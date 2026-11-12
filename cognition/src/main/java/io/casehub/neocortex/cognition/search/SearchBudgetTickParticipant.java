@@ -151,6 +151,27 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
             }
         }
 
+        // Capacity ceiling — bounds parameters by cognitive capacity (Halford/Mednick/Engle)
+        double depthGap = 0.0, breadthGap = 0.0, lateralityGap = 0.0;
+        boolean capacityConstrained = false;
+        var capacity = defaults.capacityConfig();
+        if (capacity != null) {
+            double rc = capacity.relationalComplexityOrDefault();
+            double wm = capacity.workingMemorySpanOrDefault();
+            double ar = capacity.associativeReachOrDefault();
+
+            depthGap = Math.max(0.0, depth - rc);
+            breadthGap = Math.max(0.0, breadth - wm);
+            lateralityGap = Math.max(0.0, laterality - ar);
+
+            depth = Math.min(rc, depth);
+            breadth = Math.min(wm, breadth);
+            laterality = Math.min(ar, laterality);
+
+            double maxGap = Math.max(depthGap, Math.max(breadthGap, lateralityGap));
+            capacityConstrained = maxGap > 0.05;
+        }
+
         boolean extremeActivation = (config.extremeInteraction() != null || config.fatigue() != null)
                 && compositeIntensity > config.extremePeak();
 
@@ -158,7 +179,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 
         results.put(key, new SearchBudget(
                 clamp01(breadth), clamp01(laterality), clamp01(depth), clamp01(convergence),
-                source, extremeActivation, Instant.now()));
+                source, extremeActivation, capacityConstrained, depthGap, breadthGap, lateralityGap, Instant.now()));
     }
 
     public Optional<SearchBudget> currentBudget(String agentId, String tenantId) {

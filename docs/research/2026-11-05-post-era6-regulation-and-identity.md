@@ -390,14 +390,18 @@ The design review (12 findings) caught that CognitionRenderContext doesn't carry
 | 2026-11-08 | Three Systems, One Exploration | Integration wiring: curiosity→search budget coupling, goal-directed curiosity |
 | 2026-11-08 | Curiosity That Knows Where It's Going | Goal-directed curiosity: BFS proximity, goalRelevance scoring |
 | 2026-11-08 | You Can't Unit-Test Emergence | Five-tier testing strategy, Tier 2 structural scenarios, Tier 3-5 gap |
+| 2026-11-09 | When Personality Disappears Under Pressure | Extreme interaction: Yerkes-Dodson, situational strength, fatigue reallocation |
+| 2026-11-09 | The Gap Between Wanting to Think and Being Able To | Intelligence capacity layer: Openness/Intellect split, capacity as ceiling |
 
 ## What's Next
 
 ### Epic #841 — remaining layers
-- **#840 Intelligence capacity layer**: Separates motivation to explore from capacity to explore. Three dimensions: relational reasoning → depth ceiling, associative reach → laterality ceiling, working memory → breadth ceiling. DeYoung's Openness/Intellect split, Halford RC theory, Mednick RAT.
+- **#840 Intelligence capacity layer** 🔧 IN PROGRESS (Batches 1-3 of 4 complete): Separates motivation to explore from capacity to explore. Three dimensions: relational reasoning → depth ceiling (Halford 1998), associative reach → laterality ceiling (Mednick 1962), working memory span → breadth ceiling (Engle & Kane 2004). First-principles design: capacity is orthogonal to personality (Nusbaum & Silvia 2011 double dissociation — Openness predicts creativity, Intellect predicts Gf). CognitiveCapacityConfig record with boxed Double fields for per-field YAML merge. CDE derives from Jungian functions with compressed range [0.55, 0.95]. Hard ceiling after fatigue in tick pipeline (step 7). Capacity gap signal drives prose generation. Remaining: prose generation unified prompt + CognitionTestHarness scenario (Batch 4). Deferred: #890 learning rate modulation (Cattell Investment Theory), #891 convergence ceiling, #892 capacity→appraisal frustration pathway.
+- **#865 Migrate cognitive tests to CognitionTestHarness**: Systematic migration of scattered tests to the Tier 2 harness pattern established in #849.
 - **#866 Empirical quality testing**: LLM-judged evaluation of the full exploration pipeline across all layers. Deferred until #841 complete. Covers curiosity channels, search budget differentiation, recurring thought continuum, pathological boundary, intelligence capacity. Follows `CognitiveInfluenceEvalTest` pattern (4/4 at 5/5 verified 2026-11-08).
 
 ### Completed since last update
+- **#840 Intelligence capacity layer** (Batches 1-3): CognitiveCapacityConfig record, CognitiveDefaults field 21, SearchBudget fields 8-11 (gap values), CDE Jungian→capacity derivation pathway, capacity ceiling + gap signal in SearchBudgetTickParticipant. 23 new tests (8 config, 8 derivation, 7 pipeline). Design spec reviewed (standard, 3 rounds, 16 issues — 13 fixed, 2 accepted, 1 deferred). Blog: "The Gap Between Wanting to Think and Being Able To" (2026-11-09).
 - **#839 Personality at extreme intensity** ✅: Inverted-U activation (Yerkes-Dodson), modulation scaling (situational strength), fatigue reallocation (Hockey 1997). Three mechanisms: activationWithDecay, per-parameter amplification/decay rates, FatigueState per-agent accumulator. Deferred: #878 per-parameter peaks, #879 separate amplification threshold, #880 shared fatigue substrate.
 - **#846 integration wiring** ✅: Curiosity→search budget coupling (#847), goal-directed curiosity (#848), CognitionTestHarness + 5 structural scenarios (#849). Wiring verified structurally (Tier 2). Empirical quality proof deferred to #866.
 - **#596 Information-gap curiosity** ✅: Full Loewenstein model, four-channel rendering.

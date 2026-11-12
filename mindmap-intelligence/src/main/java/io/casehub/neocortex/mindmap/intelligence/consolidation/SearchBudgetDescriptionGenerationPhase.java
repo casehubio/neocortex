@@ -1,5 +1,6 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
+import io.casehub.neocortex.cognitive.CognitiveCapacityConfig;
 import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.CognitiveDefaultsRegistry;
@@ -45,36 +46,30 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
 
     static final String GENERATED_TRAIT = "SearchBudgetGenerated";
 
-    private static final String SYSTEM_PROMPT = """
-            You describe an agent's default cognitive search disposition — how they \
-            naturally approach exploration and problem-solving, shaped by their personality.
-
-            Given the search budget parameters (breadth, laterality, depth, convergence) \
-            and personality context, write a 2-3 sentence description of what this agent's \
-            default exploration style FEELS LIKE from the inside. Use second person ("you").
-
-            Do not name the parameters. Do not give instructions. Describe the felt \
-            cognitive state — what naturally draws attention, what satisfies, what feels \
-            incomplete, how quickly synthesis arrives.
-
-            Respond with JSON only: {"description": "..."}""";
-
-    private static final String SYSTEM_PROMPT_WITH_EXTREME = """
+    private static final String SYSTEM_PROMPT_UNIFIED = """
             You describe an agent's cognitive search disposition — how they \
             naturally approach exploration and problem-solving, shaped by their personality.
 
-            Given the search budget parameters, write TWO descriptions of 2-3 sentences \
-            each, both in second person ("you"):
+            Generate descriptions based on what information is provided:
 
-            1. **Normal range** — how they naturally explore under moderate motivation.
-            2. **Extreme intensity** — how their exploration changes under extreme \
-            motivation pressure (past their tolerance peak). What degrades first and \
-            what holds? Does pressure sharpen their focus or scatter it?
+            1. **Normal range** (always) — how they naturally explore under moderate \
+            motivation. Write 2-3 sentences in second person ("you").
 
-            Do not name the parameters. Do not give instructions. Describe the felt \
-            cognitive state.
+            2. **Extreme intensity** (only when extreme parameters are provided) — how \
+            their exploration changes under extreme motivation pressure. 2-3 sentences.
 
-            Respond with JSON only: {"normal": "...", "extreme": "..."}""";
+            3. **Capacity constrained** (only when capacity parameters are provided) — \
+            what happens when motivation pushes past cognitive capacity limits. \
+            Where does their reach exceed their grasp? 2-3 sentences.
+
+            Describe felt cognitive state, not parameters. Do not name parameters.
+
+            Respond with JSON containing only the requested fields. Always use \
+            "normal" as the key for the normal-range description:
+            - Base only: {"normal": "..."}
+            - With extreme: {"normal": "...", "extreme": "..."}
+            - With capacity: {"normal": "...", "constrained": "..."}
+            - With both: {"normal": "...", "extreme": "...", "constrained": "..."}""";
 
     private final MindMapStore store;
     private final CognitiveDefaultsRegistry defaultsRegistry;
@@ -108,7 +103,7 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         var tasks = new ArrayList<java.util.function.Consumer<AgentSession>>();
-        var agentConfigs = new ArrayList<Map.Entry<String, SearchBudgetConfig>>();
+        var agentConfigs = new ArrayList<Map.Entry<String, CognitiveDefaults>>();
 
         for (CognitiveDefaults defaults : defaultsRegistry.allProfiles()) {
             if (defaults.tenantId() != null && !tenantId.equals(defaults.tenantId())) continue;
@@ -116,61 +111,56 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
 
             String agentId = defaults.agentId();
             SearchBudgetConfig config = defaults.searchBudgetConfig();
-
             boolean hasExtremeFeatures = config.extremeInteraction() != null || config.fatigue() != null;
 
             if (sessionPipeline != null) {
-                agentConfigs.add(Map.entry(agentId, config));
+                agentConfigs.add(Map.entry(agentId, defaults));
                 tasks.add(session -> {
-                    String userPrompt = buildUserPrompt(agentId, config);
+                    String userPrompt = buildUserPrompt(agentId, config, defaults.capacityConfig());
                     try {
                         var responseText = new StringBuilder();
                         session.query(userPrompt).subscribe().asStream()
                                .filter(e -> e instanceof AgentEvent.TextDelta)
                                .map(e -> ((AgentEvent.TextDelta) e).text())
                                .forEach(responseText::append);
-                        if (hasExtremeFeatures) {
-                            String normal = extractField(responseText.toString(), "normal");
-                            String extreme = extractField(responseText.toString(), "extreme");
-                            if (normal == null) normal = generateFallback(config);
-                            if (extreme == null) extreme = generateExtremeFallback(config);
-                            crystallise(agentId, tenantId, normal, extreme);
-                        } else {
-                            String description = extractDescription(responseText.toString());
-                            if (description == null) description = generateFallback(config);
-                            crystallise(agentId, tenantId, description, null);
-                        }
+                        String normal = extractField(responseText.toString(), "normal");
+                        if (normal == null) normal = extractField(responseText.toString(), "description");
+                        if (normal == null) normal = generateFallback(config);
+                        String extreme = hasExtremeFeatures ? extractField(responseText.toString(), "extreme") : null;
+                        if (hasExtremeFeatures && extreme == null) extreme = generateExtremeFallback(config);
+                        String constrained = defaults.capacityConfig() != null
+                                ? extractField(responseText.toString(), "constrained") : null;
+                        crystallise(agentId, tenantId, normal, extreme, constrained);
                     } catch (Exception e) {
                         LOG.log(Level.FINE, "LLM call failed for " + agentId, e);
                         crystallise(agentId, tenantId, generateFallback(config),
-                                hasExtremeFeatures ? generateExtremeFallback(config) : null);
+                                hasExtremeFeatures ? generateExtremeFallback(config) : null, null);
                     }
                 });
             } else {
                 crystallise(agentId, tenantId, generateFallback(config),
-                        hasExtremeFeatures ? generateExtremeFallback(config) : null);
+                        hasExtremeFeatures ? generateExtremeFallback(config) : null, null);
             }
         }
 
         if (!tasks.isEmpty() && sessionPipeline != null) {
-            boolean anyExtreme = agentConfigs.stream()
-                    .anyMatch(e -> e.getValue().extremeInteraction() != null || e.getValue().fatigue() != null);
             try {
                 ParallelLlmExecutor.execute(sessionPipeline, "consolidation", 6,
-                        anyExtreme ? SYSTEM_PROMPT_WITH_EXTREME : SYSTEM_PROMPT,
-                        "search-budget-description", tasks);
+                        SYSTEM_PROMPT_UNIFIED, "search-budget-description", tasks);
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "LLM search budget description generation failed", e);
                 for (var entry : agentConfigs) {
-                    boolean extreme = entry.getValue().extremeInteraction() != null || entry.getValue().fatigue() != null;
-                    crystallise(entry.getKey(), tenantId, generateFallback(entry.getValue()),
-                            extreme ? generateExtremeFallback(entry.getValue()) : null);
+                    var config = entry.getValue().searchBudgetConfig();
+                    boolean extreme = config.extremeInteraction() != null || config.fatigue() != null;
+                    crystallise(entry.getKey(), tenantId, generateFallback(config),
+                            extreme ? generateExtremeFallback(config) : null, null);
                 }
             }
         }
     }
 
-    private void crystallise(String agentId, String tenantId, String description, @Nullable String extremeDescription) {
+    private void crystallise(String agentId, String tenantId, String description,
+                             @Nullable String extremeDescription, @Nullable String constrainedDescription) {
         var existing = store.search(MindMapQuery.of(tenantId, 10)
                         .withTraits(Set.of(GENERATED_TRAIT)))
                 .stream()
@@ -182,6 +172,9 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
         props.put("description", description);
         if (extremeDescription != null) {
             props.put("extreme-description", extremeDescription);
+        }
+        if (constrainedDescription != null) {
+            props.put("constrained-description", constrainedDescription);
         }
 
         if (existing.isPresent()) {
@@ -198,7 +191,8 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
         }
     }
 
-    private String buildUserPrompt(String agentId, SearchBudgetConfig config) {
+    private String buildUserPrompt(String agentId, SearchBudgetConfig config,
+                                    @Nullable CognitiveCapacityConfig capacityConfig) {
         var sb = new StringBuilder();
         sb.append(String.format(
                 "Agent: %s\nBreadth steepness: %.1f, midpoint: %.2f\n"
@@ -235,16 +229,14 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
                     "\nFatigue effects: depth=%.2f, breadth=%.2f, laterality=%.2f, convergence=%.2f, maxTicks=%d",
                     f.depthEffect(), f.breadthEffect(), f.lateralityEffect(), f.convergenceEffect(), f.maxTicks()));
         }
+        if (capacityConfig != null) {
+            sb.append(String.format(
+                    "\nCapacity ceilings: relational complexity=%.2f, associative reach=%.2f, working memory span=%.2f",
+                    capacityConfig.relationalComplexityOrDefault(),
+                    capacityConfig.associativeReachOrDefault(),
+                    capacityConfig.workingMemorySpanOrDefault()));
+        }
         return sb.toString();
-    }
-
-    private static @Nullable String extractDescription(String response) {
-        if (response == null || !response.contains("\"description\"")) return null;
-        int start = response.indexOf("\"description\"");
-        int valueStart = response.indexOf("\"", start + 14) + 1;
-        int valueEnd = response.indexOf("\"", valueStart);
-        if (valueEnd > valueStart) return response.substring(valueStart, valueEnd);
-        return null;
     }
 
     private static @Nullable String extractField(String response, String field) {

@@ -325,7 +325,7 @@ class EmotionRegulationGenerationPhaseTest {
         var emotion = new CognitiveEmotion(EmotionType.SHAME, 0.6, "self",
                                            Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        var axes      = new DispositionAxes("cooperative", "moderate", "conservative", "low", "collaborative");
+        var axes      = new DispositionAxes("cooperative", "moderate", "conservative", "low", "confronting");
 
         var message = EmotionRegulationGenerationPhase.buildUserMessage(
                 context, appraisal, List.of(), 0.5, null, 0.0, null, null, axes, EmotionType.SHAME);
@@ -337,7 +337,7 @@ class EmotionRegulationGenerationPhaseTest {
     }
 
     @Test
-    void userMessageIncludesAvoidantShameGuidance() {
+    void userMessageIncludesAvoidantShameResponseForAvoidantAxes() {
         var emotion = new CognitiveEmotion(EmotionType.SHAME, 0.6, "self",
                                            Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
@@ -349,8 +349,8 @@ class EmotionRegulationGenerationPhaseTest {
         assertThat(message).contains("Avoidant shame response");
         assertThat(message).contains("Nathanson 1992");
         assertThat(message).contains("SITUATION_SELECTION");
+        assertThat(message).contains("self-evaluative");
     }
-
 
     @Test
     void userMessageIncludesSelfConsciousGuidanceForRemorse() {

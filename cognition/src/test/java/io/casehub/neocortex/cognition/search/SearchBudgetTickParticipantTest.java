@@ -21,7 +21,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -389,6 +391,92 @@ class SearchBudgetTickParticipantTest {
         var reg = mock(CognitiveDefaultsRegistry.class);
         when(reg.forAgentOrDefaults(anyString())).thenReturn(
                 CognitiveDefaults.empty(AGENT).withSearchBudgetConfig(config));
+        return new SearchBudgetTickParticipant(
+                mockDriveOrch(axis, intensity), null, null, null, reg, null, null);
+    }
+// --- capacity ceiling tests ---
+
+    @Test
+    void capacity_ceiling_bounds_depth() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.4, 1.0, 1.0);
+        var participant = withDriveAndCapacity(DriveAxis.COMPETENCE, 0.8, capacity);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertTrue(budget.depth() <= 0.4, "Depth should be capped at 0.4, got " + budget.depth());
+    }
+
+    @Test
+    void capacity_below_activation_has_no_effect() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.95, 0.95, 0.95);
+        var participant = withDriveAndCapacity(DriveAxis.CURIOSITY, 0.5, capacity);
+        participant.tick(context());
+        var budget   = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        var baseline = baselineBudget(DriveAxis.CURIOSITY, 0.5);
+        assertEquals(baseline.depth(), budget.depth(), 0.001, "High ceiling should not change depth");
+        assertEquals(baseline.breadth(), budget.breadth(), 0.001, "High ceiling should not change breadth");
+    }
+
+    @Test
+    void capacity_gap_signal_fires_above_threshold() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.4, 1.0, 1.0);
+        var participant = withDriveAndCapacity(DriveAxis.COMPETENCE, 0.8, capacity);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertTrue(budget.capacityConstrained(), "Should be capacity constrained with depth ceiling 0.4");
+        assertTrue(budget.depthGap() > 0.05, "Depth gap should be > 0.05, got " + budget.depthGap());
+    }
+
+    @Test
+    void capacity_gap_below_threshold_does_not_fire() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.95, 0.95, 0.95);
+        var participant = withDriveAndCapacity(DriveAxis.CURIOSITY, 0.5, capacity);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertFalse(budget.capacityConstrained(), "Should not be constrained when ceiling is high");
+    }
+
+    @Test
+    void null_capacity_preserves_existing_behaviour() {
+        var participant = withDrive(DriveAxis.CURIOSITY, 0.8);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertFalse(budget.capacityConstrained());
+        assertEquals(0.0, budget.depthGap());
+        assertEquals(0.0, budget.breadthGap());
+        assertEquals(0.0, budget.lateralityGap());
+    }
+
+    @Test
+    void convergence_never_capped_by_capacity() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.1, 0.1, 0.1);
+        var participant = withDriveAndCapacity(DriveAxis.COMPETENCE, 0.8, capacity);
+        participant.tick(context());
+        var budget   = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        var baseline = baselineBudget(DriveAxis.COMPETENCE, 0.8);
+        assertEquals(baseline.convergence(), budget.convergence(), 0.001,
+                     "Convergence should be unaffected by capacity ceiling");
+    }
+
+    @Test
+    void per_parameter_gap_values_are_correct() {
+        var capacity    = new io.casehub.neocortex.cognitive.CognitiveCapacityConfig(0.3, 0.3, 0.3);
+        var participant = withDriveAndCapacity(DriveAxis.CURIOSITY, 0.8, capacity);
+        participant.tick(context());
+        var budget = participant.currentBudget(AGENT, TENANT).orElseThrow();
+        assertTrue(budget.depthGap() >= 0.0, "depthGap should be non-negative");
+        assertTrue(budget.breadthGap() >= 0.0, "breadthGap should be non-negative");
+        assertTrue(budget.lateralityGap() >= 0.0, "lateralityGap should be non-negative");
+        double totalGap = budget.depthGap() + budget.breadthGap() + budget.lateralityGap();
+        assertTrue(totalGap > 0.0, "At least one gap should be non-zero with ceiling 0.3 and intensity 0.8");
+    }
+
+    private SearchBudgetTickParticipant withDriveAndCapacity(DriveAxis axis, double intensity,
+                                                             io.casehub.neocortex.cognitive.CognitiveCapacityConfig capacity) {
+        var reg = mock(CognitiveDefaultsRegistry.class);
+        when(reg.forAgentOrDefaults(anyString())).thenReturn(
+                CognitiveDefaults.empty(AGENT)
+                                 .withSearchBudgetConfig(SearchBudgetConfig.defaults())
+                                 .withCapacityConfig(capacity));
         return new SearchBudgetTickParticipant(
                 mockDriveOrch(axis, intensity), null, null, null, reg, null, null);
     }
