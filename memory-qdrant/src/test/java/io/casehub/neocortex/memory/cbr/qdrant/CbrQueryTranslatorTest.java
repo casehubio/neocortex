@@ -3,7 +3,7 @@ package io.casehub.neocortex.memory.cbr.qdrant;
 import io.casehub.neocortex.memory.cbr.CbrFeatureSchema;
 import io.casehub.neocortex.memory.cbr.CbrQuery;
 import io.casehub.neocortex.memory.cbr.FeatureField;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryDomain;
 import io.qdrant.client.grpc.Common.Condition;
 import io.qdrant.client.grpc.Common.Filter;
 import org.junit.jupiter.api.Test;

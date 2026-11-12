@@ -1,8 +1,8 @@
 package io.casehub.neocortex.memory.cbr.runtime;
 
 import io.casehub.neocortex.memory.cbr.*;
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.neocortex.memory.EraseRequest;
+import io.casehub.neocortex.memory.MemoryDomain;
 import io.quarkus.arc.DefaultBean;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.infrastructure.Infrastructure;

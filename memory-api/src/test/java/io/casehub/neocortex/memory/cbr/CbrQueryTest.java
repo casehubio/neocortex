@@ -1,6 +1,6 @@
 package io.casehub.neocortex.memory.cbr;
 
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.neocortex.memory.MemoryDomain;
 import org.junit.jupiter.api.Test;
 import java.util.Map;
 import static org.assertj.core.api.Assertions.*;

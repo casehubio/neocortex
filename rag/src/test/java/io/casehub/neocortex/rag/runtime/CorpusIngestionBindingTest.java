@@ -46,7 +46,7 @@ class CorpusIngestionBindingTest {
         }
 
         @Override
-        public List<io.casehub.corpus.VersionInfo> versions(String path) {
+        public List<io.casehub.neocortex.corpus.VersionInfo> versions(String path) {
             return List.of();
         }
 

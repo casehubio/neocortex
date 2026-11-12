@@ -7,7 +7,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
-@AnalyzeClasses(packages = "io.casehub.memory.cbr")
+@AnalyzeClasses(packages = "io.casehub.neocortex.memory.cbr")
 class DependencyConstraintTest {
 
     @ArchTest
@@ -24,10 +24,10 @@ class DependencyConstraintTest {
 
     @ArchTest
     static final ArchRule onlyAllowedCasehubDeps = noClasses()
-        .that().resideInAPackage("io.casehub.memory.cbr..")
+        .that().resideInAPackage("io.casehub.neocortex.memory.cbr..")
         .should().dependOnClassesThat(
             DescribedPredicate.describe("casehub classes outside platform-api and memory-cbr",
                 (JavaClass cls) -> cls.getPackageName().startsWith("io.casehub.")
-                    && !cls.getPackageName().startsWith("io.casehub.memory.cbr")
-                    && !cls.getPackageName().startsWith("io.casehub.platform.api.memory")));
+                    && !cls.getPackageName().startsWith("io.casehub.neocortex.memory.cbr")
+                    && !cls.getPackageName().startsWith("io.casehub.neocortex.memory")));
 }

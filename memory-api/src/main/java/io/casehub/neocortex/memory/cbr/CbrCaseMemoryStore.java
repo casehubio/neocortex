@@ -1,7 +1,7 @@
 package io.casehub.neocortex.memory.cbr;
 
-import io.casehub.platform.api.memory.EraseRequest;
-import io.casehub.platform.api.memory.MemoryDomain;
+import io.casehub.neocortex.memory.EraseRequest;
+import io.casehub.neocortex.memory.MemoryDomain;
 import java.util.List;
 
 public interface CbrCaseMemoryStore {

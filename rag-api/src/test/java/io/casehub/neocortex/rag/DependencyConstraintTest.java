@@ -8,7 +8,7 @@ import com.tngtech.archunit.lang.ArchRule;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
-@AnalyzeClasses(packages = "io.casehub.rag")
+@AnalyzeClasses(packages = "io.casehub.neocortex.rag")
 class DependencyConstraintTest {
 
     @ArchTest
@@ -25,9 +25,9 @@ class DependencyConstraintTest {
 
     @ArchTest
     static final ArchRule noCasehubDomain = noClasses()
-        .that().resideInAPackage("io.casehub.rag..")
+        .that().resideInAPackage("io.casehub.neocortex.rag..")
         .should().dependOnClassesThat(
             DescribedPredicate.describe("casehub domain classes",
                 (JavaClass cls) -> cls.getPackageName().startsWith("io.casehub.")
-                    && !cls.getPackageName().startsWith("io.casehub.rag")));
+                    && !cls.getPackageName().startsWith("io.casehub.neocortex.rag")));
 }

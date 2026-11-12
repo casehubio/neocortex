@@ -2,9 +2,9 @@ package io.casehub.neocortex.inference.tasks;
 
 import java.util.Map;
 
-import static io.casehub.inference.tasks.NliLabel.CONTRADICTION;
-import static io.casehub.inference.tasks.NliLabel.ENTAILMENT;
-import static io.casehub.inference.tasks.NliLabel.NEUTRAL;
+import static io.casehub.neocortex.inference.tasks.NliLabel.CONTRADICTION;
+import static io.casehub.neocortex.inference.tasks.NliLabel.ENTAILMENT;
+import static io.casehub.neocortex.inference.tasks.NliLabel.NEUTRAL;
 
 public record NliResult(float entailment, float neutral, float contradiction) {
 
