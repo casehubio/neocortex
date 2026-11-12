@@ -69,28 +69,28 @@ final class CbrPointBuilder {
             payload.put("confidence", ValueFactory.value(cbrCase.confidence()));
         }
 
-        // Feature fields: store individually as payload for filtering,
-        // and as JSON blob for reconstruction
-        if (cbrCase instanceof FeatureVectorCbrCase fv && !fv.features().isEmpty()) {
-            for (Map.Entry<String, Object> entry : fv.features().entrySet()) {
-                String key = "f_" + entry.getKey();
-                Object val = entry.getValue();
-                if (val instanceof String s) {
-                    payload.put(key, ValueFactory.value(s));
-                } else if (val instanceof Number n) {
-                    payload.put(key, ValueFactory.value(n.doubleValue()));
-                }
-            }
-            // Store full features as JSON for deserialization
+        if (cbrCase instanceof FeatureVectorCbrCase fv) {
+            // Always store features JSON for reconstruction (even empty)
             try {
                 payload.put("_features_json", ValueFactory.value(MAPPER.writeValueAsString(fv.features())));
             } catch (JsonProcessingException e) {
                 throw new RuntimeException("Failed to serialize features", e);
             }
+            // Individual fields for Qdrant filtering — only when non-empty
+            if (!fv.features().isEmpty()) {
+                for (Map.Entry<String, Object> entry : fv.features().entrySet()) {
+                    String key = "f_" + entry.getKey();
+                    Object val = entry.getValue();
+                    if (val instanceof String s) {
+                        payload.put(key, ValueFactory.value(s));
+                    } else if (val instanceof Number n) {
+                        payload.put(key, ValueFactory.value(n.doubleValue()));
+                    }
+                }
+            }
         }
 
-        // Store full case class name for deserialization
-        payload.put("_case_class", ValueFactory.value(cbrCase.getClass().getName()));
+        payload.put("_cbr_type", ValueFactory.value(cbrCase.cbrType()));
 
         // Build point — always include a named vector (real or placeholder)
         Map<String, Vector> namedVectors = new HashMap<>();
