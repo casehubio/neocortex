@@ -12,7 +12,7 @@
 
     <artifactId>casehub-neocortex-memory-inmem</artifactId>
     <packaging>jar</packaging>
-    <name>CaseHub Memory In-Memory</name>
+    <name>CaseHub Neocortex - Memory In-Memory</name>
     <description>Volatile in-memory CaseMemoryStore adapter. @Alternative @Priority(1) — displaces JPA
         and no-op when on the classpath. Add as test scope for @QuarkusTest isolation; compile scope
         for ephemeral installs. Do not combine with memory-jpa in production scope.</description>

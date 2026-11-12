@@ -12,7 +12,7 @@
 
     <artifactId>casehub-neocortex-memory-graphiti</artifactId>
     <packaging>jar</packaging>
-    <name>CaseHub Memory Graphiti</name>
+    <name>CaseHub Neocortex - Memory Graphiti</name>
     <description>Graphiti REST-backed GraphCaseMemoryStore. @Alternative @Priority(2) — temporal
         knowledge graph via Graphiti OSS (Neo4j/FalkorDB/Kuzu). LLM entity extraction (async).
         group_id = "{tenantId}::{entityId}". RELEVANCE/graphQuery → POST /search;

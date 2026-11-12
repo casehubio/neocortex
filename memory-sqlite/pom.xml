@@ -12,7 +12,7 @@
 
     <artifactId>casehub-neocortex-memory-sqlite</artifactId>
     <packaging>jar</packaging>
-    <name>CaseHub Memory SQLite</name>
+    <name>CaseHub Neocortex - Memory SQLite</name>
     <description>SQLite-backed CaseMemoryStore. @Alternative @Priority(1) — displaces JPA and
         no-op when on the classpath. Manages its own HikariCP DataSource and runs Flyway
         programmatically at startup. Configure casehub.memory.sqlite.path in application.properties.

@@ -12,7 +12,7 @@
 
     <artifactId>casehub-neocortex-memory-jpa</artifactId>
     <packaging>jar</packaging>
-    <name>CaseHub Memory JPA</name>
+    <name>CaseHub Neocortex - Memory JPA</name>
     <description>JPA-backed CaseMemoryStore. @ApplicationScoped — displaces @DefaultBean no-op.
         Add as compile dep; add classpath:db/memory/migration to quarkus.flyway.locations.
         Do NOT add casehub-platform-memory-inmem alongside this in test scope.</description>

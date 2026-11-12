@@ -12,7 +12,7 @@
 
     <artifactId>casehub-neocortex-memory-mem0</artifactId>
     <packaging>jar</packaging>
-    <name>CaseHub Memory Mem0</name>
+    <name>CaseHub Neocortex - Memory Mem0</name>
     <description>Mem0 REST-backed CaseMemoryStore. @Alternative @Priority(1) — displaces JPA and
         no-op when on the classpath. Uses infer:false (verbatim storage + vector embeddings).
         Tenant isolation via compound user_id="{tenantId}::{entityId}" (Mem0 OSS has no app_id).

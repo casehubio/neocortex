@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>casehub-neocortex-inference-bge-m3</artifactId>
-    <name>CaseHub Inference BGE-M3</name>
+    <name>CaseHub Neocortex - Inference BGE-M3</name>
 
     <dependencies>
         <dependency>
