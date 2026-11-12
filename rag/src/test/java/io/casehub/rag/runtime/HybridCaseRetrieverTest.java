@@ -1,14 +1,11 @@
 package io.casehub.rag.runtime;
 
-import dev.langchain4j.data.embedding.Embedding;
-import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.model.embedding.EmbeddingModel;
-import dev.langchain4j.model.output.Response;
 import io.casehub.inference.inmem.InMemoryInferenceModel;
 import io.casehub.inference.splade.SparseEmbedder;
-import io.casehub.platform.api.identity.CurrentPrincipal;
 import io.casehub.rag.ChunkInput;
 import io.casehub.rag.CorpusRef;
+import io.casehub.rag.PayloadFilter;
 import io.casehub.rag.RetrievedChunk;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
@@ -18,10 +15,8 @@ import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,10 +37,9 @@ class HybridCaseRetrieverTest {
 
     private static final AtomicInteger corpusCounter = new AtomicInteger();
 
-    private QdrantClient client;
-    private QdrantCorpusStore store;
-    private HybridCaseRetriever retriever;
-    private CurrentPrincipal principal;
+    private QdrantClient            client;
+    private QdrantEmbeddingIngestor store;
+    private HybridCaseRetriever     retriever;
 
     @BeforeEach
     void setUp() {
@@ -57,7 +51,7 @@ class HybridCaseRetrieverTest {
             ).build()
         );
 
-        EmbeddingModel embeddingModel = new StubEmbeddingModel(DENSE_DIM);
+        EmbeddingModel embeddingModel = new RagTestFixtures.StubEmbeddingModel(DENSE_DIM);
 
         // SPLADE stub: 8-element output, some above threshold (0.01), some not.
         InMemoryInferenceModel spladeModel = InMemoryInferenceModel.returning(
@@ -65,13 +59,13 @@ class HybridCaseRetrieverTest {
         );
         SparseEmbedder sparseEmbedder = new SparseEmbedder(spladeModel);
 
-        principal = stubPrincipal(TENANT);
+        TenantGuard guard = TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT));
 
-        store = new QdrantCorpusStore(
+        store = new QdrantEmbeddingIngestor(
             client, embeddingModel, sparseEmbedder,
             TenancyStrategy.SEPARATE_COLLECTIONS,
             DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
-            principal
+            guard
         );
 
         retriever = new HybridCaseRetriever(
@@ -80,7 +74,7 @@ class HybridCaseRetrieverTest {
             DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
             64, 64, 60,
             false, 10, null,
-            principal
+            guard
         );
     }
 
@@ -94,7 +88,7 @@ class HybridCaseRetrieverTest {
                 Map.of("category", "tech"))
         ));
 
-        List<RetrievedChunk> results = retriever.retrieve("brown fox", corpus, 10);
+        List<RetrievedChunk> results = retriever.retrieve("brown fox", corpus, 10, null);
 
         assertThat(results).isNotEmpty();
         assertThat(results).allSatisfy(chunk -> {
@@ -116,7 +110,7 @@ class HybridCaseRetrieverTest {
             new ChunkInput("chunk three about birds", "doc-3", Map.of())
         ));
 
-        List<RetrievedChunk> results = retriever.retrieve("animals", corpus, 1);
+        List<RetrievedChunk> results = retriever.retrieve("animals", corpus, 1, null);
 
         assertThat(results).hasSizeLessThanOrEqualTo(1);
     }
@@ -125,7 +119,7 @@ class HybridCaseRetrieverTest {
     void retrieveEmptyCorpus() {
         CorpusRef corpus = uniqueCorpus(); // never ingested — collection does not exist
 
-        List<RetrievedChunk> results = retriever.retrieve("anything", corpus, 10);
+        List<RetrievedChunk> results = retriever.retrieve("anything", corpus, 10, null);
 
         assertThat(results).isEmpty();
     }
@@ -134,51 +128,104 @@ class HybridCaseRetrieverTest {
     void tenancyMismatchThrows() {
         CorpusRef wrongTenant = new CorpusRef("other-tenant", "corpus");
 
-        assertThatThrownBy(() -> retriever.retrieve("query", wrongTenant, 10))
+        assertThatThrownBy(() -> retriever.retrieve("query", wrongTenant, 10, null))
             .isInstanceOf(SecurityException.class);
+    }
+
+    @Test
+    void denseOnlyModeIngestAndRetrieve() {
+        // Create ingestor and retriever with null SparseEmbedder — dense-only mode
+        EmbeddingModel denseOnlyModel = new RagTestFixtures.StubEmbeddingModel(DENSE_DIM);
+
+        TenantGuard denseOnlyGuard = TenantGuard.of(RagTestFixtures.stubPrincipal(TENANT));
+
+        QdrantEmbeddingIngestor denseOnlyStore = new QdrantEmbeddingIngestor(
+            client, denseOnlyModel, null, // no sparse embedder
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            denseOnlyGuard
+        );
+
+        HybridCaseRetriever denseOnlyRetriever = new HybridCaseRetriever(
+            client, denseOnlyModel, null, // no sparse embedder
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            64, 64, 60,
+            false, 10, null,
+            denseOnlyGuard
+        );
+
+        CorpusRef corpus = uniqueCorpus();
+        denseOnlyStore.ingest(corpus, List.of(
+            new ChunkInput("Dense-only retrieval works", "doc-1",
+                Map.of("category", "test")),
+            new ChunkInput("Another chunk for dense search", "doc-2",
+                Map.of("category", "test"))
+        ));
+
+        List<RetrievedChunk> results = denseOnlyRetriever.retrieve(
+            "dense retrieval", corpus, 10, null);
+
+        assertThat(results).isNotEmpty();
+        assertThat(results).allSatisfy(chunk -> {
+            assertThat(chunk.content()).isNotBlank();
+            assertThat(chunk.sourceDocumentId()).isNotBlank();
+            assertThat(chunk.relevanceScore()).isGreaterThan(0.0);
+        });
+    }
+
+    @Test
+    void retrieveWithPayloadFilterNarrowsResults() {
+        CorpusRef corpus = uniqueCorpus();
+        store.ingest(corpus, List.of(
+            new ChunkInput("Java CDI injection", "doc-1", Map.of("domain", "jvm")),
+            new ChunkInput("Python pip install", "doc-2", Map.of("domain", "python")),
+            new ChunkInput("Java Spring Boot", "doc-3", Map.of("domain", "jvm"))
+        ));
+
+        List<RetrievedChunk> allResults = retriever.retrieve("programming", corpus, 10, null);
+        List<RetrievedChunk> jvmOnly = retriever.retrieve("programming", corpus, 10,
+            PayloadFilter.eq("domain", "jvm"));
+
+        assertThat(allResults.size()).isGreaterThanOrEqualTo(jvmOnly.size());
+        assertThat(jvmOnly).allSatisfy(chunk ->
+            assertThat(chunk.metadata().get("domain")).isEqualTo("jvm"));
+    }
+
+    @Test
+    void retrieveWorksWithoutCurrentPrincipal() {
+        TenantGuard noTenantGuard = TenantGuard.of(null);
+        EmbeddingModel model = new RagTestFixtures.StubEmbeddingModel(DENSE_DIM);
+
+        QdrantEmbeddingIngestor noTenantStore = new QdrantEmbeddingIngestor(
+            client, model, null,
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            noTenantGuard
+        );
+
+        HybridCaseRetriever noTenantRetriever = new HybridCaseRetriever(
+            client, model, null,
+            TenancyStrategy.SEPARATE_COLLECTIONS,
+            DENSE_VECTOR_NAME, SPARSE_VECTOR_NAME,
+            64, 64, 60,
+            false, 10, null,
+            noTenantGuard
+        );
+
+        CorpusRef corpus = uniqueCorpus();
+        noTenantStore.ingest(corpus, List.of(
+            new ChunkInput("searchable content", "doc-1", Map.of())
+        ));
+
+        List<RetrievedChunk> results = noTenantRetriever.retrieve(
+            "searchable", corpus, 10, null);
+        assertThat(results).isNotEmpty();
     }
 
     // --- helpers ---
 
     private CorpusRef uniqueCorpus() {
         return new CorpusRef(TENANT, "retriever-corpus" + corpusCounter.incrementAndGet());
-    }
-
-    private static CurrentPrincipal stubPrincipal(String tenantId) {
-        return new CurrentPrincipal() {
-            @Override public String actorId() { return "test-actor"; }
-            @Override public Set<String> groups() { return Set.of(); }
-            @Override public String tenancyId() { return tenantId; }
-            @Override public boolean isCrossTenantAdmin() { return false; }
-        };
-    }
-
-    /**
-     * Deterministic embedding model that produces fixed-value vectors.
-     * Returns vectors of the given dimension with all components set to 0.1f.
-     */
-    private static final class StubEmbeddingModel implements EmbeddingModel {
-
-        private final int dim;
-
-        StubEmbeddingModel(int dim) {
-            this.dim = dim;
-        }
-
-        @Override
-        public Response<List<Embedding>> embedAll(List<TextSegment> segments) {
-            List<Embedding> embeddings = new ArrayList<>(segments.size());
-            float[] vec = new float[dim];
-            for (int i = 0; i < dim; i++) vec[i] = 0.1f;
-            for (int i = 0; i < segments.size(); i++) {
-                embeddings.add(Embedding.from(vec));
-            }
-            return Response.from(embeddings);
-        }
-
-        @Override
-        public int dimension() {
-            return dim;
-        }
     }
 }

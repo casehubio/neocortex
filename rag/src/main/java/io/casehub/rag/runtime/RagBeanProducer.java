@@ -16,28 +16,38 @@ public class RagBeanProducer {
     @Inject RagConfig config;
     @Inject QdrantClient client;
     @Inject EmbeddingModel embeddingModel;
-    @Inject SparseEmbedder sparseEmbedder;
+    @Inject Instance<SparseEmbedder> sparseEmbedderInstance;
     @Inject Instance<CrossEncoderReranker> rerankerInstance;
-    @Inject CurrentPrincipal currentPrincipal;
+    @Inject Instance<CurrentPrincipal> currentPrincipalInstance;
 
     @Produces
     @ApplicationScoped
-    QdrantCorpusStore corpusStore() {
-        return new QdrantCorpusStore(
+    QdrantEmbeddingIngestor corpusStore() {
+        SparseEmbedder sparseEmbedder = sparseEmbedderInstance.isResolvable()
+            ? sparseEmbedderInstance.get() : null;
+        CurrentPrincipal principal = currentPrincipalInstance.isResolvable()
+            ? currentPrincipalInstance.get() : null;
+        TenantGuard tenantGuard = TenantGuard.of(principal);
+        return new QdrantEmbeddingIngestor(
             client,
             embeddingModel,
             sparseEmbedder,
             config.tenancyStrategy(),
             config.denseVectorName(),
             config.sparseVectorName(),
-            currentPrincipal);
+            tenantGuard);
     }
 
     @Produces
     @ApplicationScoped
     HybridCaseRetriever caseRetriever() {
+        SparseEmbedder sparseEmbedder = sparseEmbedderInstance.isResolvable()
+            ? sparseEmbedderInstance.get() : null;
         CrossEncoderReranker reranker = rerankerInstance.isResolvable()
             ? rerankerInstance.get() : null;
+        CurrentPrincipal principal = currentPrincipalInstance.isResolvable()
+            ? currentPrincipalInstance.get() : null;
+        TenantGuard tenantGuard = TenantGuard.of(principal);
         return new HybridCaseRetriever(
             client,
             embeddingModel,
@@ -51,6 +61,6 @@ public class RagBeanProducer {
             config.retrieval().rerankEnabled(),
             config.retrieval().rerankTopN(),
             reranker,
-            currentPrincipal);
+            tenantGuard);
     }
 }

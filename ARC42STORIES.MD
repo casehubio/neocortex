@@ -1,9 +1,9 @@
 # ARC42STORIES — casehub-neural-text
 
-**Version:** 0.1  
-**Status:** All chapters complete (C1–C7) — J1 + J2 ✅  
+**Version:** 0.2  
+**Status:** All chapters complete (C1–C9) — J1 + J2 + J3 ✅  
 **Spec:** [arc42stories-spec.md](https://raw.githubusercontent.com/casehubio/parent/main/docs/arc42stories-spec.md)  
-**Last updated:** 2026-06-08
+**Last updated:** 2026-06-15
 
 ---
 
@@ -13,7 +13,7 @@
 
 **Neural Text Inference** — a standalone, general-purpose ONNX model execution layer for JVM projects. Fills the gap LangChain4j leaves: NLI (hallucination detection), classification (action risk), regression (epistemic confidence), SPLADE sparse embeddings, and cross-encoder reranking. Zero casehub domain dependencies in the core modules. Shared with Hortora.
 
-**RAG Integration** — casehub-specific LangChain4j RAG pipeline wiring with tenancy-isolated Qdrant corpus storage, hybrid dense+sparse search via RRF fusion, and `CorpusStore`/`CaseRetriever` SPIs for use by engine case steps and the typed fact space.
+**RAG Integration** — casehub-specific LangChain4j RAG pipeline wiring with tenancy-isolated Qdrant corpus storage, hybrid dense+sparse search via RRF fusion, and `EmbeddingIngestor`/`CaseRetriever` SPIs for use by engine case steps and the typed fact space.
 
 ### Stakeholders
 
@@ -22,7 +22,7 @@
 | casehub-engine | Hallucination detection hook, fact space prompt compiler via CaseRetriever |
 | casehub-openclaw | ActionRiskClassifier SPI implementation via TextClassifier |
 | casehub-eidos | Dynamic epistemic domain confidence estimation via ScalarRegressor |
-| Hortora | SPLADE sparse embeddings + CrossEncoderReranker — takes inference-* only |
+| Hortora | SPLADE, CrossEncoderReranker (inference-*) + EmbeddingIngestor, CaseRetriever, CorpusIngestionService (rag-*) |
 | Application repos (aml, clinical) | Corpus-grounded LLM reasoning via CaseRetriever |
 
 ### Top Quality Goals
@@ -32,7 +32,7 @@
 | 1 | **Domain isolation** | `inference-api`, `inference-runtime`, `inference-tasks`, `inference-splade` pass ArchUnit: zero casehub/Quarkus/Spring/LangChain4j deps |
 | 2 | **Local inference** | No API call required for any `InferenceModel.run()` — all models run in-process via ONNX Runtime JVM |
 | 3 | **Testability without JNI** | `inference-inmem` stubs allow complete unit testing of all task adapters and rag pipeline without loading ONNX Runtime |
-| 4 | **Tenancy isolation** | Every `CaseRetriever.retrieve()` is tenancy-scoped; cross-tenant retrieval is blocked at the SPI boundary |
+| 4 | **Tenancy isolation** | Every `CaseRetriever.retrieve()` is tenancy-scoped; cross-tenant retrieval is blocked when `CurrentPrincipal` is provided. Single-tenant consumers opt out via `TenantGuard` |
 
 ### Artifact Schema
 
@@ -54,7 +54,7 @@
 
 **LangChain4j for dense RAG** — dense embeddings and the RAG pipeline use LangChain4j (`OnnxEmbeddingModel`, `DocumentSplitter`, Qdrant `EmbeddingStore`). This is not negotiable — casehub already uses LangChain4j (eidos uses langchain4j-core) and rebuilding the dense pipeline would be duplication.
 
-**Hortora shares inference-* only** — `rag-*` modules are casehub-specific. Hortora wires their own LangChain4j RAG stack independently. No code is shared between the two RAG wiring layers.
+**Hortora shares inference-* and rag-*** — `rag-*` modules support optional tenancy for non-casehub consumers (#36). Hortora depends on `rag-api` (SPIs), `rag` (Qdrant implementation), and `rag-testing` (in-memory stubs). Tenancy enforcement is active when a `CurrentPrincipal` bean is provided (all casehub deployments); single-tenant consumers opt out by not providing the bean. `casehub-platform-api` remains a transitive dependency of `rag/` — version coordination required.
 
 **casehub-platform version** — rag/* modules depend on casehub-platform-api for tenancy primitives. Must stay in sync with the platform version pinned in casehub-parent BOM.
 
@@ -66,7 +66,7 @@
 C4Context
   title casehub-neural-text — System Context
 
-  Person(hortora, "Hortora", "Takes inference-* modules; wires own RAG stack")
+  Person(hortora, "Hortora", "Takes inference-* and rag-* modules")
   Person(casehub_eng, "casehub-engine", "Hallucination detection; fact space prompt compiler")
   Person(casehub_oc, "casehub-openclaw", "ActionRiskClassifier via TextClassifier")
   Person(casehub_ei, "casehub-eidos", "Epistemic confidence via ScalarRegressor")
@@ -83,6 +83,7 @@ C4Context
   System_Ext(qdrant, "Qdrant", "Vector store — dense + sparse named vector spaces")
 
   Rel(hortora, inference, "Takes inference-* as dependency")
+  Rel(hortora, rag, "Takes rag-* as dependency")
   Rel(casehub_eng, inference, "NliClassifier for hallucination detection")
   Rel(casehub_eng, rag, "CaseRetriever for prompt compilation")
   Rel(casehub_oc, inference, "TextClassifier for ActionRiskClassifier")
@@ -119,7 +120,7 @@ C4Context
 
 **Hybrid RAG** — two vector representations per document: dense (LangChain4j `OnnxEmbeddingModel`) and sparse (SPLADE via `inference-splade`). Both stored in Qdrant named vector spaces. Retrieval uses either or both, fused via RRF. Dense handles semantic similarity; sparse handles lexical precision for regulatory/clinical text.
 
-**Tenancy isolation at the SPI boundary** — `CaseRetriever.retrieve()` and `CorpusStore.ingest()` require a `CorpusRef` carrying the tenant ID. No cross-tenant retrieval is possible through the SPI. Qdrant payload filtering enforces isolation at the storage layer.
+**Tenancy isolation at the SPI boundary** — `CaseRetriever.retrieve()` and `EmbeddingIngestor.ingest()` require a `CorpusRef` carrying the tenant ID. No cross-tenant retrieval is possible through the SPI when `CurrentPrincipal` is provided. Single-tenant consumers that do not provide a `CurrentPrincipal` opt out of tenant enforcement by design. Qdrant payload filtering enforces isolation at the storage layer.
 
 ### Relationship to LangChain4j
 
@@ -140,6 +141,8 @@ This module sits **below** LangChain4j for inference and **above** LangChain4j f
 - C4 before C6: **soft** — `inference-splade` follows the same adapter pattern as `inference-tasks`; C4 establishes it.
 - C6 before C7: **hard** — `casehub-rag` uses `SparseEmbedder` from `inference-splade` for the sparse search leg.
 - C3 and C5 independent: C5 (Quarkus CDI wiring) wraps C3 (runtime), but C3 ships first as a usable JVM-only artifact; C5 adds the Quarkus layer separately.
+- C7 before C8: **hard** — corpus storage feeds the RAG pipeline; the pipeline must exist first.
+- C8 before C9: **hard** — `CorpusIngestionService` reads `ChangeSource` + `CorpusReader` from `corpus-api`; corpus modules must exist before the bridge.
 
 ---
 
@@ -168,12 +171,20 @@ C4Container
   }
 
   Container_Boundary(b_rag_spi, "Layer: RAG SPI") {
-    Container(rag_api, "rag-api", "Pure Java", "CorpusStore SPI, CaseRetriever SPI, RetrievedChunk, CorpusRef")
-    Container(rag_testing, "rag-testing", "Pure Java", "In-memory CorpusStore + CaseRetriever stubs")
+    Container(rag_api, "rag-api", "Pure Java", "EmbeddingIngestor SPI, CaseRetriever SPI, RetrievedChunk, CorpusRef")
+    Container(rag_testing, "rag-testing", "Pure Java", "In-memory EmbeddingIngestor + CaseRetriever stubs")
   }
 
   Container_Boundary(b_rag_rt, "Layer: RAG Runtime") {
-    Container(rag, "rag", "Quarkus + LangChain4j", "LangChain4j pipeline, Qdrant, hybrid RRF fusion, tenancy isolation")
+    Container(rag, "rag", "Quarkus + LangChain4j", "LangChain4j pipeline, Qdrant, hybrid RRF fusion, tenancy isolation, CorpusIngestionService")
+  }
+
+  Container_Boundary(b_corpus_spi, "Layer: Corpus SPI") {
+    Container(corpus_api, "corpus-api", "Pure Java, zero deps", "CorpusStore, CorpusReader, ChangeSource, CorpusIntegrity SPIs")
+  }
+
+  Container_Boundary(b_corpus_rt, "Layer: Corpus Runtime") {
+    Container(corpus, "corpus", "Zip4j", "ZipCorpusStore, FlatCorpusStore, CompositeCorpusStore, compaction, migration")
   }
 
   Rel(inference_tasks, inference_api, "wraps InferenceModel")
@@ -181,9 +192,11 @@ C4Container
   Rel(inference_rt, inference_api, "implements InferenceModel")
   Rel(inference_inmem, inference_api, "implements InferenceModel (stub)")
   Rel(inference_quarkus, inference_rt, "CDI wires")
-  Rel(rag, rag_api, "implements CorpusStore + CaseRetriever")
+  Rel(rag, rag_api, "implements EmbeddingIngestor + CaseRetriever")
   Rel(rag, inference_splade, "SparseEmbedder for sparse search leg")
+  Rel(rag, corpus_api, "CorpusIngestionService reads ChangeSource + CorpusReader")
   Rel(rag_testing, rag_api, "implements stubs")
+  Rel(corpus, corpus_api, "implements CorpusStore, CorpusReader, ChangeSource")
 ```
 
 ### Layers
@@ -195,8 +208,10 @@ C4Container
 | L3 Task Adapters | `inference-tasks` | Pure Java | ✅ yes |
 | L4 Sparse Embeddings | `inference-splade` | Pure Java | ✅ yes |
 | L5 Quarkus Integration | `inference-quarkus` | Quarkus extension | casehub only |
-| L6 RAG SPI | `rag-api`, `rag-testing` | Pure Java, zero deps | casehub only |
-| L7 RAG Runtime | `rag` | Quarkus + LangChain4j | casehub only |
+| L6 RAG SPI | `rag-api`, `rag-testing` | Pure Java, zero deps | ✅ yes |
+| L7 RAG Runtime | `rag` | Quarkus + LangChain4j | ✅ yes |
+| L8 Corpus SPI | `corpus-api` | Pure Java, zero deps | ✅ yes |
+| L9 Corpus Runtime | `corpus` | Zip4j | ✅ yes |
 
 ---
 
@@ -248,7 +263,7 @@ C4Dynamic
 
 ```mermaid
 C4Deployment
-  title casehub-neural-text — Deployment (JVM mode, pending native image gate)
+  title casehub-neural-text — Deployment (native image gate passed)
 
   Deployment_Node(jvm, "JVM (Java 21+)", "hosting process") {
     Deployment_Node(quarkus, "Quarkus application", "consuming app") {
@@ -296,7 +311,7 @@ noClasses().that().resideInAPackage("io.casehub.inference..")
 
 ### Tenancy isolation
 
-`CorpusRef` carries `tenantId`. `CaseRetriever.retrieve()` passes tenant ID as a Qdrant payload filter on every query. No cross-tenant retrieval is possible through the SPI. Cross-tenant access requires a separate `@CrossTenant`-qualified bean (not yet defined — file issue when needed).
+`CorpusRef` carries `tenantId`. `CaseRetriever.retrieve()` passes tenant ID as a Qdrant payload filter on every query. No cross-tenant retrieval is possible through the SPI when `CurrentPrincipal` is provided (all casehub deployments). Single-tenant consumers that do not provide a `CurrentPrincipal` opt out of tenant enforcement by design — `TenantGuard` no-ops. Cross-tenant access requires a separate `@CrossTenant`-qualified bean (not yet defined — file issue when needed).
 
 ### Testing without JNI
 
@@ -324,6 +339,7 @@ noClasses().that().resideInAPackage("io.casehub.inference..")
 |---|---|---|---|
 | J1 Neural Inference | Deliver the standalone ONNX inference layer — SPI, runtime, adapters, SPLADE, Quarkus wiring | C1–C6 | ✅ Complete |
 | J2 RAG Integration | Deliver casehub-specific LangChain4j RAG pipeline with hybrid search | C7 | ✅ Complete |
+| J3 Corpus Storage | ZIP-backed document storage and ingestion bridge to RAG pipeline | C8–C9 | ✅ Complete |
 
 ### §9.2 Chapter Index
 
@@ -337,6 +353,8 @@ flowchart LR
   C4 --> C5
   C4 --> C6
   C6 --> C7["C7: RAG\n+ L6, L7"]
+  C7 --> C8["C8: Corpus Storage\n+ L8, L9"]
+  C8 --> C9["C9: Ingestion Bridge\n+ L7 (extended)"]
 
   style C1 fill:#90EE90,color:#000
   style C2 fill:#90EE90,color:#000
@@ -345,6 +363,8 @@ flowchart LR
   style C5 fill:#90EE90,color:#000
   style C6 fill:#90EE90,color:#000
   style C7 fill:#90EE90,color:#000
+  style C8 fill:#90EE90,color:#000
+  style C9 fill:#90EE90,color:#000
 ```
 
 | # | Chapter | Journey | Layers touched | Delta summary | Status |
@@ -356,18 +376,22 @@ flowchart LR
 | 5 | Quarkus Integration | J1 | L5 | High | ✅ |
 | 6 | Sparse Embeddings (SPLADE) | J1 | L4 | High | ✅ |
 | 7 | RAG Pipeline | J2 | L6, L7 | High, High | ✅ |
+| 8 | Corpus Storage | J3 | L8, L9 | High, High | ✅ |
+| 9 | Ingestion Bridge | J3 | L6, L7 | Low, Med | ✅ |
 
 **Layer × Chapter matrix**
 
-| Layer | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
-|---|---|---|---|---|---|---|---|
-| L1 SPI Foundation | — | — | High | — | — | — | — |
-| L2 Runtime Core | — | Low* | High | — | — | — | — |
-| L3 Task Adapters | — | — | — | High | — | — | — |
-| L4 Sparse Embeddings | — | — | — | — | — | High | Low |
-| L5 Quarkus Integration | — | — | — | — | High | — | — |
-| L6 RAG SPI | — | — | — | — | — | — | High |
-| L7 RAG Runtime | — | — | — | — | — | — | High |
+| Layer | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
+|---|---|---|---|---|---|---|---|---|---|
+| L1 SPI Foundation | — | — | High | — | — | — | — | — | — |
+| L2 Runtime Core | — | Low* | High | — | — | — | — | — | — |
+| L3 Task Adapters | — | — | — | High | — | — | — | — | — |
+| L4 Sparse Embeddings | — | — | — | — | — | High | Low | — | — |
+| L5 Quarkus Integration | — | — | — | — | High | — | — | — | — |
+| L6 RAG SPI | — | — | — | — | — | — | High | — | Low |
+| L7 RAG Runtime | — | — | — | — | — | — | High | — | Med |
+| L8 Corpus SPI | — | — | — | — | — | — | — | High | — |
+| L9 Corpus Runtime | — | — | — | — | — | — | — | High | — |
 
 *C2 validates L2's JNI stack in native image; L2 itself is not built until C3.
 
@@ -411,7 +435,7 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 |---|---|
 | L2 Runtime Core | Low (validation only — no production code) |
 
-**Note:** If prototype fails, C5 (Quarkus CDI wiring) proceeds in JVM-only mode. Hortora's distributable native binary goal is deferred pending alternative options (JVM + CDS, sidecar process).
+**Note:** Native image gate passed (C2 complete). Both ONNX Runtime JNI and HuggingFace Tokenizers JNI work in Quarkus native image on macOS ARM.
 
 ---
 
@@ -499,7 +523,7 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 **Issues:** #7 | **Blocked by:** C6 (SparseEmbedder for sparse search leg)
 
 **What this delivers**  
-`rag-api`, `rag`, `rag-tika`, and `rag-testing` published. casehub application repos can define named corpora in configuration, ingest documents via `CorpusStore`, and retrieve grounded context via `CaseRetriever`. Hybrid dense+sparse search operates across tenancy-isolated Qdrant collections. `rag-tika` provides optional Apache Tika document parsing → chunked `ChunkInput`. The fact space prompt compiler in casehub-engine can inject retrieved context into LLM worker prompts.
+`rag-api`, `rag`, `rag-tika`, and `rag-testing` published. casehub application repos can define named corpora in configuration, ingest documents via `EmbeddingIngestor`, and retrieve grounded context via `CaseRetriever`. Hybrid dense+sparse search operates across tenancy-isolated Qdrant collections. `rag-tika` provides optional Apache Tika document parsing → chunked `ChunkInput`. The fact space prompt compiler in casehub-engine can inject retrieved context into LLM worker prompts.
 
 **Accountability gaps closed**  
 - Knowledge-grounded LLM reasoning → CaseRetriever available for engine case steps
@@ -511,6 +535,48 @@ A passing prototype: ONNX Runtime JNI + HuggingFace Tokenizers JNI both load and
 | L4 Sparse Embeddings | Low (consumed, not extended) |
 | L6 RAG SPI | High |
 | L7 RAG Runtime | High |
+
+---
+
+#### Chapter 8 — Corpus Storage
+
+**Journey:** J3 | **Sequence:** 8 of 9 | **Status:** ✅ Complete  
+**Issues:** #18 | **Blocked by:** C7 (RAG pipeline must exist before corpus storage can feed it)
+
+**What this delivers**  
+`corpus-api` and `corpus` published. Application repos and Hortora can store, read, and track changes to document corpora via ZIP-backed rolling archives with chain integrity. `CorpusStore` handles writes (append, delete). `CorpusReader` handles reads (read, readVersion, versions, list, exists). `ChangeSource` provides delta tracking (changes since a cursor). `CorpusIntegrity` validates archive chain health. `FlatCorpusStore` provides a filesystem-based alternative. `CompositeCorpusStore` combines ZIP + flat sources. Zero casehub domain dependencies — Hortora-eligible.
+
+**Accountability gaps closed**  
+- Document storage for RAG corpora → CorpusStore + CorpusReader available
+- Change tracking for incremental ingestion → ChangeSource available
+
+**Layer Impact**
+
+| Layer | Delta |
+|---|---|
+| L8 Corpus SPI | High |
+| L9 Corpus Runtime | High |
+
+---
+
+#### Chapter 9 — Ingestion Bridge
+
+**Journey:** J3 | **Sequence:** 9 of 9 | **Status:** ✅ Complete  
+**Issues:** #19 | **Blocked by:** C8 (corpus modules provide ChangeSource + CorpusReader)
+
+**What this delivers**  
+`CorpusIngestionService` in `rag/` bridges corpus storage to the RAG pipeline. Polls `ChangeSource.changesSince()`, reads document content via `CorpusReader`, extracts metadata (`MetadataExtractor` SPI with YAML frontmatter default), chunks, embeds (dense + sparse), and pushes to Qdrant via `EmbeddingIngestor`. Handles deletion sync. `CursorStore` SPI persists polling cursors (`FileCursorStore` default, `InMemoryCursorStore` in `rag-testing`). Admin-triggered reconciliation mode compares `ChangeSource.fullScan()` against Qdrant and resyncs. Configuration-driven via `casehub.rag.ingestion.*`.
+
+**Accountability gaps closed**  
+- Automated corpus-to-RAG pipeline → documents flow from CorpusStore to Qdrant without manual embedding calls
+- Metadata extraction → MetadataExtractor SPI available for custom extractors
+
+**Layer Impact**
+
+| Layer | Delta |
+|---|---|
+| L6 RAG SPI | Low (MetadataExtractor + CursorStore SPIs added) |
+| L7 RAG Runtime | Med (CorpusIngestionService + FileCursorStore + IngestionConfig added) |
 
 ---
 
@@ -672,7 +738,7 @@ SPLADE output is not an adapter in `inference-tasks` — it is a separate module
 
 - Adapter null-arg validation must precede `InferenceInput.of()`/`.pair()` construction — otherwise callers get `NullPointerException` from `Objects.requireNonNull` in the factory instead of `IllegalArgumentException` with an adapter-specific message
 - `ClassificationResult` compact constructor must use `Map.copyOf()` — records with Map fields need defensive copies to maintain immutability
-- ArchUnit casehub domain exclusion requires `DescribedPredicate.describe()` with a lambda checking `getPackageName()` — the existing `resideInAnyPackage()` pattern cannot express "allow io.casehub.inference but block all other io.casehub" (backport tracked as #10)
+- ArchUnit casehub domain exclusion requires `DescribedPredicate.describe()` with a lambda checking `getPackageName()` — the existing `resideInAnyPackage()` pattern cannot express "allow io.casehub.inference but block all other io.casehub" (backported in #10)
 
 #### Pattern to replicate
 
@@ -698,7 +764,7 @@ SPLADE output is `Map<Integer, Float>` not `float[]`. Qdrant named vector spaces
 
 Log-saturation applied before threshold: `log(1 + relu(w))` for each raw weight w. This compresses high-weight terms and prevents dominance by single high-attention tokens. Threshold 0.01 removes noise — empirically established in the SPLADE paper.
 
-Candidate for upstream LangChain4j contribution (issue #1600) once stable.
+Candidate for upstream LangChain4j contribution once stable (langchain4j#1600 was metadata filtering, now closed — a SPLADE-specific upstream issue has not been filed yet).
 
 #### Gotchas
 
@@ -753,20 +819,20 @@ For new inference model consumers: inject `@Inference("name") InferenceModel mod
 
 #### Layer L6 — RAG SPI
 
-**Participates in chapters:** C7  
+**Participates in chapters:** C7, C9  
 **Architectural patterns:** Hexagonal (Ports and Adapters)  
-**Issues:** #7, #11 | parent#164  
+**Issues:** #7, #11, #19 | parent#164  
 **Completed:** ✅
 
 #### What it adds
 
-Defines the contract for knowledge corpus management and retrieval within casehub. `CorpusStore` allows application repos to ingest and manage documents scoped to a tenant corpus. `CaseRetriever` provides the retrieval interface for engine case steps and the typed fact space prompt compiler. Reactive variants (`ReactiveCorpusStore`, `ReactiveCaseRetriever`) enable consumers on the Vert.x event loop (e.g. casehub-engine's `CaseContextChangedEventHandler`). Mutiny is `provided` scope — same pattern as casehub-ledger-api and casehub-eidos-api. `rag-testing` stubs make both blocking and reactive interfaces usable in `@QuarkusTest` without Qdrant.
+Defines the contract for knowledge corpus management and retrieval within casehub. `EmbeddingIngestor` allows application repos to ingest and manage documents scoped to a tenant corpus. `CaseRetriever` provides the retrieval interface for engine case steps and the typed fact space prompt compiler. Reactive variants (`ReactiveEmbeddingIngestor`, `ReactiveCaseRetriever`) enable consumers on the Vert.x event loop (e.g. casehub-engine's `CaseContextChangedEventHandler`). Mutiny is `provided` scope — same pattern as casehub-ledger-api and casehub-eidos-api. `rag-testing` stubs make both blocking and reactive interfaces usable in `@QuarkusTest` without Qdrant.
 
 #### Architectural decisions
 
 `CorpusRef` (tenantId + corpusName) is mandatory on all SPI calls — no implicit ambient tenancy. This enforces tenancy isolation at the type level, not just the runtime level.
 
-`CorpusStore` and `CaseRetriever` are separate SPIs. `CorpusStore` is write-oriented (ingest, delete, list). `CaseRetriever` is read-oriented (retrieve). This separation allows different implementations and different CDI beans for admin vs. runtime contexts.
+`EmbeddingIngestor` and `CaseRetriever` are separate SPIs. `EmbeddingIngestor` is write-oriented (ingest, delete, list). `CaseRetriever` is read-oriented (retrieve). This separation allows different implementations and different CDI beans for admin vs. runtime contexts.
 
 `RetrievedChunk` carries `sourceDocumentId`, `content`, `relevanceScore`, and `metadata`. No per-chunk `embeddingStrategy` field — after RRF fusion, every result is hybrid. The fused score is what matters for ranking; per-leg provenance is not recoverable from the fused result and would be architecturally misleading.
 
@@ -782,15 +848,15 @@ Reactive SPI co-location in Tier 1 api modules with Mutiny `provided` scope — 
 
 #### Layer L7 — RAG Runtime
 
-**Participates in chapters:** C7  
+**Participates in chapters:** C7, C9  
 **Architectural patterns:** Pipeline (ingest → chunk → embed → store; query → embed → retrieve → rerank → assemble)  
 **Key protocols:** `flyway-extension-migration-registration.md` (no migrations — Qdrant managed externally)  
-**Issues:** #7, #11, #13 | parent#164  
+**Issues:** #7, #11, #13, #19 | parent#164  
 **Completed:** ✅
 
 #### What it adds
 
-Implements `CorpusStore` and `CaseRetriever` using LangChain4j `EmbeddingModel` (dense embeddings) + `inference-splade` `SparseEmbedder` (sparse) + Qdrant Java client (gRPC) for hybrid search with RRF fusion. Optional `CrossEncoderReranker` for precision-mode top-N. Configurable tenancy isolation — separate collections per tenant (default) or shared collection with payload filtering. `@DefaultBean` bridges (`BlockingToReactiveCorpusStore`, `BlockingToReactiveCaseRetriever`) wrap blocking implementations with `runSubscriptionOn(workerPool)` for consumers that inject reactive SPIs without native reactive Qdrant impls (#13).
+Implements `EmbeddingIngestor` and `CaseRetriever` using LangChain4j `EmbeddingModel` (dense embeddings) + `inference-splade` `SparseEmbedder` (sparse) + Qdrant Java client (gRPC) for hybrid search with RRF fusion. Optional `CrossEncoderReranker` for precision-mode top-N. Configurable tenancy isolation — separate collections per tenant (default) or shared collection with payload filtering. `@DefaultBean` bridges (`BlockingToReactiveEmbeddingIngestor`, `BlockingToReactiveCaseRetriever`) wrap blocking implementations with `runSubscriptionOn(workerPool)` as the default reactive path. Native reactive Qdrant implementations (`ReactiveQdrantEmbeddingIngestor`, `ReactiveHybridCaseRetriever`) activate via `casehub.rag.reactive.enabled=true` — use `QdrantFutures.toUni()` (`ListenableFuture` → Mutiny `Uni` via `Futures.addCallback` + `directExecutor`) for natively async Qdrant I/O, with blocking ONNX embedding offloaded to the worker pool. `ReactiveRagBeanProducer` (`@IfBuildProperty` + `@Startup`) produces both; `@DefaultBean` bridges are removed from the bean graph when active (#13).
 
 `langchain4j-qdrant` not used — LangChain4j does not support Qdrant named vector spaces or hybrid search ([langchain4j#4994](https://github.com/langchain4j/langchain4j/issues/4994), open, no timeline). Both dense and sparse legs use the Qdrant Java gRPC client directly for unified architecture. LangChain4j used only for `EmbeddingModel`, `DocumentSplitter`, and Tika parser (in `rag-tika`).
 
@@ -804,11 +870,97 @@ RRF (Reciprocal Rank Fusion) used to merge dense and sparse result lists. Scores
 
 #### Gotchas
 
-`langchain4j-qdrant` does not support named vector spaces or hybrid search (langchain4j#4994). Must use the Qdrant Java gRPC client directly for both legs. Qdrant client 1.18.1 returns `ListenableFuture`, not `CompletionStage` — needs Guava bridge or `Uni.createFrom().emitter()` for native reactive impls (#13).
+`langchain4j-qdrant` does not support named vector spaces or hybrid search (langchain4j#4994). Must use the Qdrant Java gRPC client directly for both legs. Qdrant client 1.18.1 returns `ListenableFuture`, not `CompletionStage` — bridged via `QdrantFutures.toUni()` using `Futures.addCallback` + `directExecutor()` (#13 resolved). `memoize().indefinitely()` caches failures (verified from Mutiny `UniMemoizeOp` source) — `ensureCollection` evicts from the memoization map on failure to allow retry.
 
 #### Pattern to replicate
 
-Unified Qdrant gRPC client for both dense and sparse legs — one client, one code path. `TenancyStrategy` enum for configurable collection isolation. `@DefaultBean` bridges for reactive SPIs that wrap blocking delegates on the worker pool.
+Unified Qdrant gRPC client for both dense and sparse legs — one client, one code path. `TenancyStrategy` enum for configurable collection isolation. `@DefaultBean` bridges for reactive SPIs that wrap blocking delegates on the worker pool. `QdrantFutures.toUni()` for `ListenableFuture` → `Uni` bridging with cancellation propagation. `@IfBuildProperty` on a dedicated producer class gates all produced beans behind a single property. `ConcurrentHashMap<String, Uni<Void>>` + `computeIfAbsent` + `.memoize().indefinitely()` for concurrent-safe lazy collection creation with failure eviction.
+
+---
+
+#### Layer L8 — Corpus SPI
+
+**Participates in chapters:** C8  
+**Architectural patterns:** Hexagonal (Ports and Adapters), Three-plane separation (data, delta, ops)  
+**Issues:** #18  
+**Completed:** ✅
+
+#### What it adds
+
+Defines the contract for document corpus management independent of storage backend. Three-plane separation: `CorpusStore` (data plane — append, delete), `ChangeSource` (delta plane — changes since cursor for incremental sync), `CorpusIntegrity` (ops plane — validate archive health). `CorpusReader` provides read-only access (read, readVersion, versions, list, exists). Reactive variants (`ReactiveCorpusStore`, `ReactiveCorpusReader`, `ReactiveChangeSource`) follow the same Mutiny `provided` scope pattern as `rag-api`. Zero casehub domain dependencies — Hortora-eligible.
+
+#### Accountability gaps closed
+
+| Gap | What breaks without it | Closed by |
+|---|---|---|
+| No document storage abstraction | Corpus ingestion coupled to filesystem layout | `CorpusStore` + `CorpusReader` SPIs |
+| No change tracking for incremental ingestion | Full re-ingestion on every sync | `ChangeSource` with cursor-based delta tracking |
+| No integrity verification | Corrupted archives silently return wrong content | `CorpusIntegrity` + `IntegrityReport` |
+
+#### Key files
+
+| File | Role |
+|---|---|
+| `corpus-api/.../CorpusStore.java` | SPI — append, delete (write-only) |
+| `corpus-api/.../CorpusReader.java` | SPI — read, readVersion, versions, list, exists (read-only) |
+| `corpus-api/.../ChangeSource.java` | SPI — changesSince(cursor), fullScan() |
+| `corpus-api/.../CorpusIntegrity.java` | SPI — check() → IntegrityReport |
+| `corpus-api/.../ChangedEntry.java` | Record — path, type |
+| `corpus-api/.../ChangeSet.java` | Record — List<ChangedEntry> entries, newCursor |
+| `corpus-api/.../VersionInfo.java` | Record — version, timestamp, zipFile |
+
+#### Architectural decisions
+
+Three-plane separation (data/delta/ops) keeps concerns independent — a consumer that only needs change tracking depends on `ChangeSource` alone, not the full `CorpusStore`. `CorpusReader` is separated from `CorpusStore` to enforce read-write separation — the ingestion bridge reads via `CorpusReader` and never writes to the corpus.
+
+`ChangeType` enum (ADDED, MODIFIED, DELETED) — three states, no UPDATE alias. MODIFIED covers content changes; ADDED is first version only.
+
+#### Pattern to replicate
+
+Three-plane SPI separation for any storage module. Reactive variants co-located in the same api module with Mutiny `provided` scope.
+
+---
+
+#### Layer L9 — Corpus Runtime
+
+**Participates in chapters:** C8  
+**Architectural patterns:** Rolling Archive (size-threshold rollover), Chain Manifest (ordered archive list)  
+**Issues:** #18  
+**Completed:** ✅
+
+#### What it adds
+
+Implements all corpus SPIs using Zip4j for ZIP-backed storage. `ZipCorpusStore` manages rolling ZIP archives with size-threshold rollover, chain manifest (`chain.json`), tombstone-based deletion, and compaction (TOMBSTONES_ONLY default, FULL explicit). `FlatCorpusStore` provides filesystem-based storage for development and migration. `CompositeCorpusStore` combines ZIP + flat sources. `ZipChangeSource` tracks changes via central directory scanning; `CompositeChangeSource` merges changes from multiple sources. `ZipIntegrityChecker` validates chain integrity. `CorpusMigrator` enables onboarding existing document collections.
+
+#### Key files
+
+| File | Role |
+|---|---|
+| `corpus/.../ZipCorpusStore.java` | Rolling ZIP archives, chain manifest, compaction |
+| `corpus/.../FlatCorpusStore.java` | Filesystem-based alternative |
+| `corpus/.../CompositeCorpusStore.java` | ZIP + flat combined view |
+| `corpus/.../ZipChangeSource.java` | Delta tracking from ZIP central directories |
+| `corpus/.../CompositeChangeSource.java` | Merged changes from multiple sources |
+| `corpus/.../ZipIntegrityChecker.java` | Chain integrity validation |
+| `corpus/.../ChainManifest.java` | Ordered archive list with UUIDs |
+| `corpus/.../Compactor.java` | Tombstone removal and full compaction |
+| `corpus/.../CorpusMigrator.java` | Onboarding existing document collections |
+
+#### Architectural decisions
+
+Rolling archives with size threshold — a single ZIP grows until the threshold, then a new archive is created. Chain manifest (`chain.json`) records the ordered list of archives with UUIDs. Compaction replaces archive UUIDs to invalidate stale references.
+
+Tombstone-based deletion — deleted entries are marked, not physically removed. This preserves change history for `ChangeSource` until compaction runs. TOMBSTONES_ONLY compaction removes tombstones; FULL compaction rebuilds archives without gaps.
+
+`_` prefix reserved for internal paths (`_chain/meta.json`) — user paths starting with `_` are rejected.
+
+#### Gotchas
+
+Zip4j does not support in-place entry removal — compaction must rewrite the entire archive. This is acceptable for the expected corpus sizes (hundreds to low thousands of documents per archive).
+
+#### Pattern to replicate
+
+Rolling archive pattern with chain manifest for any append-heavy storage where individual files are small relative to the archive. Tombstone + compaction for soft-delete semantics with change tracking.
 
 ---
 
@@ -817,7 +969,7 @@ Unified Qdrant gRPC client for both dense and sparse legs — one client, one co
 *(decisions not captured inline in layer or chapter entries)*
 
 **AD-001 — Single repo for inference-* and rag-*** (2026-06-04)  
-inference-* and rag-* are in the same repo (`casehubio/neural-text`). Rationale: rag-* uses `inference-splade` and `CrossEncoderReranker` — they are commonly deployed together in casehub. Hortora ignores `rag-*` by depending only on `inference-*` artifacts. Can be split into separate repos later if Hortora's dependency footprint becomes a concern. Cost of splitting: low (Maven multi-module → separate projects). Cost of premature splitting: one more repo to maintain before any code ships.
+inference-* and rag-* are in the same repo (`casehubio/neural-text`). Rationale: rag-* uses `inference-splade` and `CrossEncoderReranker` — they are commonly deployed together in casehub. Hortora takes both `inference-*` and `rag-*` artifacts (#35). Tenancy enforcement is optional for single-tenant consumers (#36). Can be split into separate repos later if Hortora's dependency footprint becomes a concern. Cost of splitting: low (Maven multi-module → separate projects). Cost of premature splitting: one more repo to maintain before any code ships.
 
 **AD-002 — LangChain4j for dense RAG, not a custom implementation** (2026-06-04)  
 LangChain4j provides Tika document parsing, chunking, `OnnxEmbeddingModel` (dense ONNX embeddings), and 30+ vector store integrations including Qdrant. Building a parallel implementation would duplicate ~80% of what LangChain4j already does. casehub already uses langchain4j-core (in casehub-eidos). The remaining gap (SPLADE, NLI, classification) is precisely what `casehub-neural-text` adds.
@@ -831,7 +983,7 @@ LangChain4j provides Tika document parsing, chunking, `OnnxEmbeddingModel` (dens
 | Domain isolation | Hortora builds against `inference-*` without casehub on classpath | ArchUnit: zero casehub/Quarkus/LangChain4j deps in inference-api, runtime, tasks, splade |
 | Testability | All task adapters and rag pipeline unit-testable | 100% test coverage possible without ONNX Runtime native libs via `inference-inmem` |
 | Local inference | Hallucination detection runs without API call | `NliClassifier.classify()` returns in <100ms for standard NLI model |
-| Tenancy isolation | Tenant A cannot retrieve Tenant B's corpus | Configurable TenancyStrategy: separate Qdrant collections per tenant (default, hard isolation) or shared collection with payload filter on tenantId; enforced by CorpusRef type |
+| Tenancy isolation | Tenant A cannot retrieve Tenant B's corpus when `CurrentPrincipal` is provided | Configurable TenancyStrategy + `TenantGuard`; enforced when `CurrentPrincipal` bean is present |
 
 ---
 
@@ -839,10 +991,10 @@ LangChain4j provides Tika document parsing, chunking, `OnnxEmbeddingModel` (dens
 
 | Risk | Probability | Impact | Mitigation |
 |---|---|---|---|
-| ONNX Runtime JNI fails in Quarkus native image | Medium | High | C2 prototype is mandatory first deliverable; fallback to JVM-only mode documented |
-| HuggingFace Tokenizers JNI fails in native image | Medium | High | Same — C2 validates both JNI layers together |
+| ~~ONNX Runtime JNI fails in Quarkus native image~~ | ~~Medium~~ | ~~High~~ | ✅ Resolved — C2 prototype passed; both JNI layers work in native image on macOS ARM |
+| ~~HuggingFace Tokenizers JNI fails in native image~~ | ~~Medium~~ | ~~High~~ | ✅ Resolved — validated together with ONNX Runtime in C2 |
 | LangChain4j #4994 (Qdrant hybrid) ships | Low | Low | Unified Qdrant gRPC client used for both legs — no migration needed; evaluate langchain4j-qdrant adoption opportunistically if it simplifies code |
-| Hortora's usage pattern conflicts with SPI design | Medium | Medium | Hortora/spec#15 validation required before C3 implementation begins |
+| Hortora's usage pattern conflicts with SPI design | Low | Medium | rag-* consumption enabled (#35); tenancy optionality shipped (#36); Hortora adoption pending |
 | ArchUnit rule drift | Low | High | ArchUnit tests run in CI on every build; fail-fast |
 
 **Technical debt:**

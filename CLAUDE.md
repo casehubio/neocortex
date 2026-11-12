@@ -94,6 +94,9 @@ https://raw.githubusercontent.com/casehubio/parent/main/docs/repos/casehub-neura
 - AI Fusion brief: `https://raw.githubusercontent.com/casehubio/parent/main/docs/specs/2026-06-03-ai-fusion-hybrid-fact-space.md`
 - ONNX inference brief: `https://raw.githubusercontent.com/casehubio/parent/main/docs/specs/2026-06-03-standalone-rag-retrieval-brief.md`
 
+**Upstream work in progress:**
+- quarkus-langchain4j #2572: `@RagPipeline`, `@HybridSearch`, `@DocumentIngestion` composition annotations — simplifies RAG wiring. Also `@RegisterAiService` supplier→bean migration. When shipped, adopt these in `rag/` module to replace manual CDI wiring. Track at `https://github.com/quarkiverse/quarkus-langchain4j/issues/2572`
+
 ---
 
 ## Reference Documents
@@ -127,7 +130,7 @@ Tracks `casehubio/parent#158`. Authoritative design: `Hortora/spec: docs/superpo
 
 ### 2. RAG Integration (`rag-*` modules)
 
-casehub-specific LangChain4j RAG pipeline wiring. Exposes `CorpusStore` SPI (ingest documents) and `CaseRetriever` SPI (retrieve context for case steps), with reactive variants (`ReactiveCorpusStore`, `ReactiveCaseRetriever`) for consumers on the Vert.x event loop. Tenancy-isolated Qdrant collections. Hybrid dense (LangChain4j) + sparse (inference-splade) search via RRF fusion.
+casehub-specific LangChain4j RAG pipeline wiring. Exposes `EmbeddingIngestor` SPI (ingest documents) and `CaseRetriever` SPI (retrieve context for case steps), with reactive variants (`ReactiveEmbeddingIngestor`, `ReactiveCaseRetriever`) for consumers on the Vert.x event loop. Tenancy-isolated Qdrant collections. Hybrid dense (LangChain4j) + sparse (inference-splade) search via RRF fusion. `CorpusIngestionService` bridges corpus modules to RAG — polls `ChangeSource`, reads via `CorpusReader`, extracts metadata (`MetadataExtractor` SPI), chunks, and pushes to Qdrant via `EmbeddingIngestor`. Config-driven with cursor persistence (`CursorStore` SPI) and admin-triggered reconciliation.
 
 Tracks `casehubio/parent#164`.
 
@@ -142,10 +145,18 @@ inference-tasks/    — NliClassifier, TextClassifier, ScalarRegressor, CrossEnc
 inference-splade/   — sparse SPLADE embeddings (Map<Integer, Float>)
 inference-inmem/    — deterministic stubs; no JNI; safe in all test contexts
 inference-quarkus/  — CDI wiring, @InferenceModel qualifier, Dev Services, @QuarkusTest
-rag-api/            — CorpusStore + ReactiveCorpusStore SPIs, CaseRetriever + ReactiveCaseRetriever SPIs, value types — Mutiny provided
-rag/                — LangChain4j wiring, Qdrant, hybrid RRF fusion, @DefaultBean blocking-to-reactive bridges
-rag-testing/        — in-memory stubs for both blocking and reactive SPIs (@Alternative @Priority(1) @ApplicationScoped)
+rag-api/            — EmbeddingIngestor + ReactiveEmbeddingIngestor SPIs, CaseRetriever + ReactiveCaseRetriever SPIs, MetadataExtractor + CursorStore SPIs, value types — Mutiny provided
+rag/                — LangChain4j wiring, Qdrant, hybrid RRF fusion, @DefaultBean blocking-to-reactive bridges, CorpusIngestionService (event-driven via directory-watcher for filesystem corpora, @Scheduled polling fallback for ZIP-based corpora)
+rag-tika/           — optional Apache Tika document parsing → chunked ChunkInput
+rag-testing/        — in-memory stubs for both blocking and reactive SPIs + InMemoryCursorStore (@Alternative @Priority(1) @ApplicationScoped)
+corpus-api/         — CorpusStore + CorpusReader + ChangeSource + WatchableChangeSource + CorpusIntegrity SPIs, reactive variants, value types — zero deps, Hortora-eligible
+corpus/             — Zip4j implementation: ZipCorpusStore (rolling archives, chain manifest), FlatCorpusStore, CompositeCorpusStore, compaction, migration — Hortora-eligible
+examples/
+  example-text-analysis/  — standalone demos: NLI, zero-shot classification, scoring, reranking, SPLADE — no Quarkus
+  example-rag-pipeline/   — Quarkus demos: corpus ingestion (flat + zip), hybrid search, CDI wiring — requires Qdrant
 ```
+
+Examples are excluded from the default build. Activate with `-Pexamples-smoke` (in-memory stubs) or `-Pexamples` (real ONNX models + Testcontainers Qdrant).
 
 ## Maven Coordinates
 
@@ -162,9 +173,16 @@ rag-testing/        — in-memory stubs for both blocking and reactive SPIs (@Al
 | Inference Quarkus | `casehub-inference-quarkus` |
 | RAG API | `casehub-rag-api` |
 | RAG | `casehub-rag` |
+| RAG Tika | `casehub-rag-tika` |
 | RAG testing | `casehub-rag-testing` |
+| Corpus API | `casehub-corpus-api` |
+| Corpus | `casehub-corpus` |
+| Example Text Analysis | `casehub-example-text-analysis` |
+| Example RAG Pipeline | `casehub-example-rag-pipeline` |
 | Root Java package (inference) | `io.casehub.inference` |
 | Root Java package (rag) | `io.casehub.rag` |
+| Root Java package (examples) | `io.casehub.examples.analysis`, `io.casehub.examples.rag` |
+| Root Java package (corpus) | `io.casehub.corpus` |
 
 ## Build Commands
 
@@ -177,6 +195,12 @@ JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install -DskipTests
 
 # Build specific module
 JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean install -pl inference-api
+
+# Examples — smoke tests (no models, no Docker, seconds)
+JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean test -Pexamples-smoke
+
+# Examples — full tests (downloads ONNX models, Testcontainers Qdrant)
+JAVA_HOME=$(/usr/libexec/java_home -v 26) mvn clean test -Pexamples
 ```
 
 **Use `mvn` not `./mvnw`** — maven wrapper not configured on this machine.
