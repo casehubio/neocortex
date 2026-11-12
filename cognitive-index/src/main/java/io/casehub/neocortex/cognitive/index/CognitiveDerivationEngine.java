@@ -18,6 +18,8 @@ package io.casehub.neocortex.cognitive.index;
 import io.casehub.neocortex.cognitive.HabituationConfig;
 import io.casehub.neocortex.cognitive.RecurringThoughtConfig;
 import io.casehub.neocortex.cognitive.ChannelModulationConfig;
+import io.casehub.neocortex.cognitive.ExtremeInteractionConfig;
+import io.casehub.neocortex.cognitive.FatigueConfig;
 import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import io.casehub.neocortex.memory.MemoryDomain;
 import io.casehub.neocortex.memory.cbr.RetrievalMode;
@@ -678,6 +680,30 @@ public final class CognitiveDerivationEngine {
 
         var channelModulation = deriveChannelModulationDefaults(facets, axes);
 
+        double extremePeak = 0.85 - (anxiousness - 0.5) * 0.3 - (emotionalLability - 0.5) * 0.2;
+        extremePeak = Math.max(0.5, Math.min(0.95, extremePeak));
+
+        double depthDecay = Math.max(0, (anxiousness - 0.3) * 2.0 - conscientiousness * 1.5);
+        double breadthDecay = 1.0 + (1.0 - openness) * 2.0;
+        double lateralityDecay = 1.5 + (1.0 - openness) * 1.5 + impulsivity * 1.0;
+        double convergenceDecay = Math.max(0, anxiousness * 1.5 - conscientiousness * 1.0);
+        double depthAmplification = conscientiousness * 1.0 - anxiousness * 0.5;
+        double breadthAmplification = -(1.0 - openness) * 1.5;
+        double lateralityAmplification = -(1.0 - openness) * 1.2;
+        double convergenceAmplification = -(anxiousness * 2.0 - conscientiousness * 0.8);
+        var extremeInteraction = new ExtremeInteractionConfig(depthDecay, breadthDecay,
+                lateralityDecay, convergenceDecay, depthAmplification, breadthAmplification,
+                lateralityAmplification, convergenceAmplification);
+
+        int fatigueMaxTicks = (int) (6 + conscientiousness * 8);
+        double fatigueRecovery = 0.3 + conscientiousness * 0.4;
+        double fatigueDepth = Math.min(0.0, -0.08 * (1.0 - conscientiousness));
+        double fatigueBreadth = -(0.15 + (1.0 - openness) * 0.15);
+        double fatigueLat = -(0.1 + (1.0 - openness) * 0.1) + impulsivity * 0.15;
+        double fatigueConv = conscientiousness * 0.2 - anxiousness * 0.15;
+        var fatigue = new FatigueConfig(fatigueMaxTicks, fatigueRecovery,
+                fatigueDepth, fatigueBreadth, fatigueLat, fatigueConv);
+
         return new SearchBudgetConfig(
                 Math.max(1.0, breadthSteepness),
                 clamp01(breadthMidpoint),
@@ -690,9 +716,9 @@ public final class CognitiveDerivationEngine {
                 clamp01(convergenceMidpoint),
                 pathologicalThreshold,
                 channelModulation,
-                defaults.extremePeak(),
-                null,
-                null);
+                extremePeak,
+                extremeInteraction,
+                fatigue);
     }
 
     private static ChannelModulationConfig deriveChannelModulationDefaults(
