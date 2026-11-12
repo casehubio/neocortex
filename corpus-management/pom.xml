@@ -20,10 +20,6 @@
       <artifactId>casehub-neocortex-corpus-management-api</artifactId>
     </dependency>
     <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-arc</artifactId>
-    </dependency>
-    <dependency>
       <groupId>io.casehub</groupId>
       <artifactId>casehub-neocortex-sqlite-support</artifactId>
       <version>${project.version}</version>
@@ -53,11 +49,6 @@
     <dependency>
       <groupId>io.casehub</groupId>
       <artifactId>casehub-neocortex-rag</artifactId>
-      <optional>true</optional>
-    </dependency>
-    <dependency>
-      <groupId>io.casehub</groupId>
-      <artifactId>casehub-neocortex-rag-core</artifactId>
       <optional>true</optional>
     </dependency>
     <dependency>

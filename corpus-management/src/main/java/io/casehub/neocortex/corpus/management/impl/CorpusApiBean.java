@@ -1,9 +1,5 @@
 package io.casehub.neocortex.corpus.management.impl;
 
-import io.casehub.neocortex.corpus.VersionInfo;
-import io.casehub.neocortex.corpus.management.ChangeResult;
-import io.casehub.neocortex.corpus.management.CorpusEntry;
-import io.casehub.neocortex.corpus.management.CorpusEntryStore;
 import io.casehub.neocortex.rag.CorpusRef;
 import io.casehub.neocortex.rag.ProvenanceRecord;
 import io.casehub.neocortex.rag.ProvenanceStats;
@@ -22,17 +18,15 @@ public class CorpusApiBean implements CorpusApi {
     private final CorpusOutcomeService outcomeService;
     private final CorpusRef corpusRef;
     private final Path      corpusRoot;
-    private final CorpusEntryStore entryStore;
 
     public CorpusApiBean(SearchResource searchResource,
-                         CorpusIndexService indexService,
-                         GardenReindexService reindexService,
-                         SearchProfileStore profileStore,
-                         ProvenanceStore provenanceStore,
-                         CorpusOutcomeService outcomeService,
-                         CorpusRef corpusRef,
-                         Path corpusRoot,
-                         CorpusEntryStore entryStore) {
+                          CorpusIndexService indexService,
+                          GardenReindexService reindexService,
+                          SearchProfileStore profileStore,
+                          ProvenanceStore provenanceStore,
+                          CorpusOutcomeService outcomeService,
+                          CorpusRef corpusRef,
+                          Path corpusRoot) {
         this.searchResource  = searchResource;
         this.indexService    = indexService;
         this.reindexService  = reindexService;
@@ -41,62 +35,34 @@ public class CorpusApiBean implements CorpusApi {
         this.outcomeService  = outcomeService;
         this.corpusRef       = corpusRef;
         this.corpusRoot      = corpusRoot;
-        this.entryStore      = entryStore;
     }
 
     @Override
     public List<SearchResult> search(String corpusId, String query,
             List<String> domains, String type, String tags,
-            Integer limit, String profile, String stack, Integer previewLength) {
-        List<SearchResult> results;
+            Integer limit, String profile, String stack) {
         if (profile != null || stack != null) {
-            results = searchResource.searchAdaptive(query, null, domains, type, tags,
+            return searchResource.searchAdaptive(query, null, domains, type, tags,
                     limit, profile, stack).results();
-        } else {
-            results = searchResource.search(query, domains, type, tags, limit, null);
         }
-        return applyPreview(results, previewLength);
+        return searchResource.search(query, domains, type, tags, limit, null);
     }
 
     @Override
     public AdaptiveResult adaptiveSearch(String corpusId, String query,
             String keywords, List<String> domains, String type,
-            String tags, Integer limit, String profile, String stack, Integer previewLength) {
+            String tags, Integer limit, String profile, String stack) {
         String expandedKeywords = keywords != null && !keywords.isBlank()
                 ? keywords.replace("|", " ") : null;
-        AdaptiveResult result = searchResource.searchAdaptive(query, expandedKeywords,
+        return searchResource.searchAdaptive(query, expandedKeywords,
                 domains, type, tags, limit, profile, stack);
-        if (previewLength == null) {return result;}
-        return result.withResults(applyPreview(result.results(), previewLength));
-    }
-
-    private static List<SearchResult> applyPreview(List<SearchResult> results, Integer previewLength) {
-        if (previewLength == null || results.isEmpty()) {return results;}
-        return results.stream().map(r -> r.withPreview(previewLength)).toList();
     }
 
     @Override
-    public SearchResult entry(String corpusId, String entryId) {
+    public EntryDetail entry(String corpusId, String entryId) {
         if (corpusRoot == null) return null;
         return indexService.entry(corpusRoot, entryId);
     }
-
-    @Override
-    public ChangeResult changes(String corpusId, java.time.Instant since) {
-        var records = entryStore.recentChanges(corpusRef, since);
-        return new ChangeResult(records);
-    }
-
-    @Override
-    public List<VersionInfo> versions(String corpusId, String entryId) {
-        return entryStore.versions(corpusRef, entryId);
-    }
-
-    @Override
-    public CorpusEntry version(String corpusId, String entryId, int version) {
-        return entryStore.getVersion(corpusRef, entryId, version).orElse(null);
-    }
-
 
     @Override
     public CorpusStatus status(String corpusId) {
@@ -174,8 +140,8 @@ public class CorpusApiBean implements CorpusApi {
     }
 
     @Override
-    public List<OutcomeEntry> outcomeEntries() {
-        return outcomeService.outcomeEntries();
+    public String outcomeReport() {
+        return outcomeService.outcomeReport();
     }
 
     @Override
@@ -195,57 +161,5 @@ public class CorpusApiBean implements CorpusApi {
                 .filter(s -> !s.isEmpty())
                 .toList();
         return indexService.recordFeedback(corpusRef, ids, outcome, stack, issueRepo, issueNumber);
-    }
-
-    @Override
-    public String recordFinding(String corpusId, String topic, String insight,
-            String sourceIssue, String tags, String domain, String type) {
-        if (topic == null || topic.isBlank()) {return "Error: topic is required.";}
-        if (insight == null || insight.isBlank()) {return "Error: insight is required.";}
-
-        String entryId = generateEntryId();
-
-        var metadata = new java.util.LinkedHashMap<String, Object>();
-        metadata.put("title", topic);
-        if (domain != null && !domain.isBlank()) {metadata.put("domain", domain);}
-        if (type != null && !type.isBlank()) {metadata.put("type", type);}
-        if (tags != null && !tags.isBlank()) {
-            metadata.put("tags", Arrays.stream(tags.split("[|,]"))
-                    .map(String::trim).filter(s -> !s.isEmpty()).toList());
-        }
-
-        var entry = new CorpusEntry(entryId, java.util.Map.copyOf(metadata), insight, null);
-        entryStore.add(corpusRef, entry);
-
-        if (sourceIssue != null && !sourceIssue.isBlank()) {
-            var parts = parseIssueRef(sourceIssue);
-            if (parts != null) {
-                provenanceStore.record(parts[0], Integer.parseInt(parts[1]),
-                        "", List.of(entryId), "recordFinding");
-            }
-        }
-
-        return entryId;
-    }
-
-    private static String generateEntryId() {
-        String date = java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
-        byte[] bytes = new byte[3];
-        java.util.concurrent.ThreadLocalRandom.current().nextBytes(bytes);
-        String hex = String.format("%02x%02x%02x", bytes[0] & 0xFF, bytes[1] & 0xFF, bytes[2] & 0xFF);
-        return "GE-" + date + "-" + hex;
-    }
-
-    private static String[] parseIssueRef(String issueRef) {
-        int hashIndex = issueRef.lastIndexOf('#');
-        if (hashIndex <= 0) {return null;}
-        String repo = issueRef.substring(0, hashIndex);
-        String number = issueRef.substring(hashIndex + 1);
-        try {
-            Integer.parseInt(number);
-            return new String[]{repo, number};
-        } catch (NumberFormatException e) {
-            return null;
-        }
     }
 }
