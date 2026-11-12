@@ -58,7 +58,7 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
                 case CORRECT   -> correct++;
                 case AMBIGUOUS -> ambiguous++;
                 case INCORRECT -> incorrect++;
-                default -> {}
+                default -> throw new IllegalStateException("Evaluator returned " + grade + " — implementations must return CORRECT, AMBIGUOUS, or INCORRECT");
             }
             RetrievedChunk c = chunks.get(i);
             seen.add(dedupKey(c));
@@ -92,7 +92,7 @@ public class CorrectiveCaseRetriever implements CaseRetriever {
                         case CORRECT   -> correct++;
                         case AMBIGUOUS -> ambiguous++;
                         case INCORRECT -> incorrect++;
-                        default -> {}
+                        default -> throw new IllegalStateException("Evaluator returned " + grade + " — implementations must return CORRECT, AMBIGUOUS, or INCORRECT");
                     }
                     if (grade != RelevanceGrade.INCORRECT) {
                         surviving.add(newChunks.get(i).withGrade(grade));
