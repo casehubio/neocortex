@@ -27,6 +27,7 @@ public class SituationalStateService {
     private final Set<String> facetNames;
     private final ConcurrentHashMap<String, String> subgraphIds = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, PersonalityState> stateCache = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, Instant> lastAccess = new ConcurrentHashMap<>();
 
     public SituationalStateService(MindMapStore store, Set<String> facetNames) {
         this.store = store;
@@ -53,6 +54,7 @@ public class SituationalStateService {
                 .withProperties(props)
                 .withTraits(Set.of("situational-personality")), tenantId);
         stateCache.put(key, state);
+        lastAccess.put(key, Instant.now());
         return state;
     }
 
@@ -70,6 +72,7 @@ public class SituationalStateService {
                     .withTraits(Set.of("situational-personality")), tenantId);
         }
         stateCache.put(key, state);
+        lastAccess.put(key, Instant.now());
     }
 
     public PersonalityState currentState(String tenantId, String agentId) {
@@ -97,6 +100,19 @@ public class SituationalStateService {
         return Set.copyOf(ids);
     }
 
+
+    public int evictIdle(java.time.Duration maxIdle) {
+        var cutoff = Instant.now().minus(maxIdle);
+        var stale = new java.util.ArrayList<String>();
+        lastAccess.forEach((key, time) -> {
+            if (time.isBefore(cutoff)) stale.add(key);
+        });
+        for (var key : stale) {
+            stateCache.remove(key);
+            lastAccess.remove(key);
+        }
+        return stale.size();
+    }
 
     private String resolveSubgraph(String tenantId) {
         return subgraphIds.computeIfAbsent(tenantId, t -> {

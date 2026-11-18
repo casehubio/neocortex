@@ -29,6 +29,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
     private final Clock clock;
 
     private final java.util.concurrent.ConcurrentHashMap<String, DetectionResult> lastResults = new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.concurrent.ConcurrentHashMap<String, java.time.Instant> lastResultAccess = new java.util.concurrent.ConcurrentHashMap<>();
 
     public SituationalPersonalityParticipant(
             SituationalStateService stateService,
@@ -71,6 +72,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         var previousResult = lastResults.getOrDefault(agentKey, DetectionResult.initial());
         var detection = detector.detect(evidence, previousResult, dtSeconds);
         lastResults.put(agentKey, detection);
+        lastResultAccess.put(agentKey, clock.instant());
 
         state = state.withDetection(detection);
 
@@ -107,6 +109,19 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
                 compositeDelta,
                 dirty ? countPublishedFacets(snapshot) : 0,
                 provenance));
+    }
+
+    public int evictIdle(java.time.Duration maxIdle) {
+        var cutoff = clock.instant().minus(maxIdle);
+        var stale = new java.util.ArrayList<String>();
+        lastResultAccess.forEach((key, time) -> {
+            if (time.isBefore(cutoff)) stale.add(key);
+        });
+        for (var key : stale) {
+            lastResults.remove(key);
+            lastResultAccess.remove(key);
+        }
+        return stale.size();
     }
 
     private SituationalEvidence buildEvidence(String agentId, String tenantId, CognitionTickContext context) {

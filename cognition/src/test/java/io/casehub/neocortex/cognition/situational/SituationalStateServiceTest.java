@@ -131,4 +131,27 @@ class SituationalStateServiceTest {
         assertThat(loaded.cursorTime()).isEqualTo(NOW);
         assertThat(loaded.exposedUntil()).isEqualTo(NOW.plusSeconds(3600));
     }
+
+    @Test
+    void evictIdleRemovesStaleEntries() {
+        service.loadOrCreate("t1", "agent1", NOW);
+        service.loadOrCreate("t1", "agent2", NOW);
+
+        assertThat(service.currentState("t1", "agent1")).isNotNull();
+        assertThat(service.currentState("t1", "agent2")).isNotNull();
+
+        int evicted = service.evictIdle(java.time.Duration.ofMillis(0));
+        assertThat(evicted).isEqualTo(2);
+        assertThat(service.currentState("t1", "agent1")).isNull();
+        assertThat(service.currentState("t1", "agent2")).isNull();
+    }
+
+    @Test
+    void evictIdleKeepsRecentEntries() {
+        service.loadOrCreate("t1", "agent1", NOW);
+
+        int evicted = service.evictIdle(java.time.Duration.ofHours(1));
+        assertThat(evicted).isEqualTo(0);
+        assertThat(service.currentState("t1", "agent1")).isNotNull();
+    }
 }
