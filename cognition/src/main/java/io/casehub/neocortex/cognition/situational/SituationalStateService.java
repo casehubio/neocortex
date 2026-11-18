@@ -37,7 +37,10 @@ public class SituationalStateService {
     public PersonalityState loadOrCreate(String tenantId, String agentId, Instant now) {
         var key = slotKey(agentId, tenantId);
         var cached = stateCache.get(key);
-        if (cached != null) return cached;
+        if (cached != null) {
+            lastAccess.put(key, Instant.now());
+            return cached;
+        }
 
         var sgId = resolveSubgraph(tenantId);
         var nodeName = nodeName(agentId);
