@@ -287,6 +287,25 @@ class PersonalityDifferentiationTest {
                 .as("behavioral attractor strengths should differ — " +
                     "open=%s vs cautious=%s", openByCategory, cautiousByCategory)
                 .isTrue();
+
+        // Trajectory dimensions (iterations, convergence, saturation) are identical
+        // for freshly-initialised CAPS state — differentiation requires evolved
+        // per-agent weights built over many consolidation cycles. These assertions
+        // serve as a regression guard: if the settler changes behaviour, they catch it.
+        var openSettle = openResult.get();
+        var cautiousSettle = cautiousResult.get();
+
+        assertThat(openSettle.convergence())
+                .as("both agents converge with fresh CAPS state")
+                .isEqualTo(io.casehub.neocortex.caps.ConvergenceType.CONVERGED);
+        assertThat(cautiousSettle.convergence())
+                .isEqualTo(io.casehub.neocortex.caps.ConvergenceType.CONVERGED);
+        assertThat(openSettle.iterations())
+                .as("both agents settle in same iteration count with uninitialised weights")
+                .isEqualTo(cautiousSettle.iterations());
+        assertThat(openSettle.saturationRatio())
+                .as("saturation ratio identical for uninitialised weights")
+                .isEqualTo(cautiousSettle.saturationRatio());
     }
 
 
