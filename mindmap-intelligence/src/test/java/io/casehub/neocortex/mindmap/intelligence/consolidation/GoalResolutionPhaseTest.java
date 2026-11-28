@@ -404,6 +404,24 @@ class GoalResolutionPhaseTest {
     }
 
     @Test
+    void merge_keepsGoalsThatDifferInWhatTheyAreAbout() {
+        String parent = store.addNode(NodeInput.of("Run errands", goalSubgraphId)
+                                               .withProperties(Map.of("description", "errands", "status", "active")), TENANT);
+        String milk = store.addNode(NodeInput.of("Go to the shop to buy the milk", goalSubgraphId)
+                                             .withProperties(Map.of("description", "milk", "status", "active")), TENANT);
+        String bread = store.addNode(NodeInput.of("Go to the shop to buy the bread", goalSubgraphId)
+                                              .withProperties(Map.of("description", "bread", "status", "active")), TENANT);
+        store.addEdge(EdgeInput.of(parent, milk, "decomposes-into"), TENANT);
+        store.addEdge(EdgeInput.of(parent, bread, "decomposes-into"), TENANT);
+
+        noOpPhase().run(TENANT, List.of());
+
+        // The names share every word except the one that says what the goal is for.
+        assertThat(store.getNode(milk, TENANT)).isNotNull();
+        assertThat(store.getNode(bread, TENANT)).isNotNull();
+    }
+
+    @Test
     void merge_blocksWhenOneDomainNullOtherSet() {
         String parent = store.addNode(NodeInput.of("Learn skills", goalSubgraphId)
                                                .withProperties(Map.of("description", "learn", "status", "active")), TENANT);

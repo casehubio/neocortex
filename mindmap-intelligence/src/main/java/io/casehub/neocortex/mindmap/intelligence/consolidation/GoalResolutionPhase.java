@@ -212,10 +212,12 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 double similarity = JaroWinkler.similarity(a.name(), b.name());
                 if (similarity < 0.90) continue;
 
-                Set<String> wordsA = new HashSet<>(List.of(a.name().toLowerCase().split("\\s+")));
-                Set<String> wordsB = new HashSet<>(List.of(b.name().toLowerCase().split("\\s+")));
-                double wordJaccard = jaccard(wordsA, wordsB);
-                if (wordJaccard < 0.67) continue;
+                Set<String> wordsA = contentWords(a.name());
+                Set<String> wordsB = contentWords(b.name());
+                if (jaccard(wordsA, wordsB) < 0.67) continue;
+                // Two names that each carry a word the other lacks ("buy the milk" /
+                // "buy the bread") are about different things, however much else they share.
+                if (!wordsB.containsAll(wordsA) && !wordsA.containsAll(wordsB)) continue;
 
                 String domainA = a.property("contentDomain").orElse(null);
                 String domainB = b.property("contentDomain").orElse(null);
@@ -242,6 +244,18 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 }
             }
         }
+    }
+
+    private static final Set<String> FUNCTION_WORDS = Set.of(
+            "a", "an", "the", "to", "of", "for", "in", "on", "at", "and", "or", "with", "by", "from", "my", "our");
+
+    /** Lower-cased words of a goal name, without the function words that say nothing about it. */
+    private static Set<String> contentWords(String name) {
+        Set<String> words = new HashSet<>();
+        for (String word : name.toLowerCase(java.util.Locale.ROOT).split("[^\\p{L}\\p{N}]+")) {
+            if (!word.isEmpty() && !FUNCTION_WORDS.contains(word)) {words.add(word);}
+        }
+        return words;
     }
 
     private static double jaccard(Set<String> a, Set<String> b) {
