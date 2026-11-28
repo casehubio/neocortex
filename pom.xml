@@ -30,6 +30,7 @@
     <module>inference-quarkus</module>
     <module>inference-bayes</module>
     <module>inference-bayes-llm</module>
+    <module>social-inference</module>
     <module>fusion-api</module>
     <module>entity-token</module>
     <module>entity-token-cdi</module>

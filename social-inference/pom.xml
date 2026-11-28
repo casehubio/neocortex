@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.casehub</groupId>
+    <artifactId>casehub-neocortex-parent</artifactId>
+    <version>0.4-SNAPSHOT</version>
+  </parent>
+  <artifactId>casehub-neocortex-social-inference</artifactId>
+  <name>CaseHub Neocortex - Social Inference</name>
+  <description>Observer-relative Bayesian inference over hidden roles for social-deduction play: exact joint
+    over role assignments, perceived evidence and testimony, second-order beliefs, bounded human biases,
+    trust and alliance structure, deception bookkeeping, explanations, deterministic snapshot/replay.
+    Plain Java: no CDI, no LLM.</description>
+  <dependencies>
+    <!-- Test only: the exact enumeration is cross-checked against a junction tree on a small game.
+         The constrained joint itself is enumerated directly (see the rationale document, rule 1). -->
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-neocortex-inference-bayes</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>
