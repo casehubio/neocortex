@@ -37,9 +37,18 @@ public class EffectiveCognitiveDefaultsProducer {
     public static EffectiveCognitiveDefaults create(CognitiveDefaultsRegistry registry,
                                                     DescriptorViewSource viewSource,
                                                     PersonalityStateSource stateSource) {
+        return create(registry, viewSource, stateSource, java.time.Clock.systemUTC());
+    }
+
+    /** As {@link #create(CognitiveDefaultsRegistry, DescriptorViewSource, PersonalityStateSource)} on {@code clock}. */
+    public static EffectiveCognitiveDefaults create(CognitiveDefaultsRegistry registry,
+                                                    DescriptorViewSource viewSource,
+                                                    PersonalityStateSource stateSource,
+                                                    java.time.Clock clock) {
         return new EffectiveCognitiveDefaults(registry,
                                               viewSource != null ? viewSource : registryBacked(registry),
-                                              stateSource != null ? stateSource : (t, a, now) -> Optional.empty());
+                                              stateSource != null ? stateSource : (t, a, now) -> Optional.empty(),
+                                              clock);
     }
 
     private static DescriptorViewSource registryBacked(CognitiveDefaultsRegistry registry) {

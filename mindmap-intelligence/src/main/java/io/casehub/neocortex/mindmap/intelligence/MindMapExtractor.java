@@ -110,6 +110,7 @@ public class MindMapExtractor {
     private final FuzzyNodeResolver                fuzzyResolver;
     /** Per-principal extraction bias; null when no cognitive profiles are deployed. */
     private final EffectiveCognitiveDefaults       effectiveDefaults;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
 
     @Inject
@@ -140,6 +141,11 @@ public class MindMapExtractor {
         this.typeRegistry          = typeRegistry;
         this.fuzzyResolver         = null;
         this.effectiveDefaults     = effectiveDefaults;
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     /**
@@ -372,7 +378,7 @@ public class MindMapExtractor {
         List<NodeInput> newNodeInputs    = new ArrayList<>();
         List<Integer>   newEntityIndices = new ArrayList<>();
         ExtractionBiasDefaults bias      = extractionBiasFor(tenantId, principalId);
-        Instant                now       = Instant.now();
+        Instant                now       = clock.instant();
 
         for (int i = 0; i < parsed.entities().size(); i++) {
             ParsedEntity pe             = parsed.entities().get(i);
@@ -395,7 +401,7 @@ public class MindMapExtractor {
                 // A re-mention is a re-observation: it refreshes the node's decay reference and
                 // adds to its storage strength (see NodeActivity / UseDependentConfidenceDecay).
                 Map<String, String> updateProps = new HashMap<>(nodeProps);
-                updateProps.putAll(NodeActivity.observed(existing, Instant.now()).propertiesToSet());
+                updateProps.putAll(NodeActivity.observed(existing, now).propertiesToSet());
                 store.updateNode(existing.id(),
                                  new NodeUpdate(null, null,
                                                 null, null, null, null, null, null,

@@ -65,6 +65,14 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
         this.attention = attention;
     }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() { return "recurring-thought"; }
 
@@ -78,7 +86,7 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
     public void run(String tenantId, List<String> subgraphPriority) {
         if (memoryStore == null || mindMapStore == null) return;
 
-        var scorer = new RecurringThoughtScorer(mindMapStore, memoryStore);
+        var scorer = new RecurringThoughtScorer(mindMapStore, memoryStore, clock);
 
         RecurringThoughtConfig defaultConfig = RecurringThoughtConfig.defaults();
 
@@ -188,6 +196,6 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
 
     private void emitArtifact(String agentId, String tenantId, RecurringThoughtAssessment assessment) {
         pendingArtifacts.add(new ConsolidationArtifact.RecurringThoughtDetected(
-                tenantId, agentId, assessment, Instant.now()));
+                tenantId, agentId, assessment, clock.instant()));
     }
 }

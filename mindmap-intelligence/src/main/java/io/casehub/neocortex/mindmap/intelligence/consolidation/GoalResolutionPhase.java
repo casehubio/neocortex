@@ -67,6 +67,14 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         }
     }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "goal-resolution";
@@ -373,7 +381,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 propsToSet.put("status", newStatus);
                 if (!newStatus.equals(node.property("status").orElse(null))) {
                     // A lifecycle change reported by the goal's owner is activity on the goal.
-                    propsToSet.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(node, java.time.Instant.now()).propertiesToSet());
+                    propsToSet.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(node, clock.instant()).propertiesToSet());
                 }
 
                 Set<String> propsToRemove = new HashSet<>();
@@ -428,7 +436,7 @@ public class GoalResolutionPhase implements ConsolidationPhase {
             props.put("progress", formatted);
             // Progress is work on the goal: a re-observation that refreshes its confidence decay.
             if (parent != null && progress > previous + 1e-9) {
-                props.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(parent, java.time.Instant.now()).propertiesToSet());
+                props.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(parent, clock.instant()).propertiesToSet());
             }
             store.updateNode(parentId, NodeUpdate.empty().withPropertiesToSet(props), tenantId);
         }

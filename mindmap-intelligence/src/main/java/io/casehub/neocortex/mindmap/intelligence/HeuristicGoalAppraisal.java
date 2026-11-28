@@ -19,6 +19,20 @@ import java.util.Optional;
 @DefaultBean
 @ApplicationScoped
 public class HeuristicGoalAppraisal implements GoalAppraisal {
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    public HeuristicGoalAppraisal() {
+    }
+
+    /** Stamps appraised emotions from {@code clock} instead of the system clock. */
+    public HeuristicGoalAppraisal(java.time.Clock clock) {
+        setClock(clock);
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
 
     @Override
     public List<CognitiveEmotion> appraise(MindMapNode goal, AppraisalContext context) {
@@ -29,7 +43,7 @@ public class HeuristicGoalAppraisal implements GoalAppraisal {
         double  urgency        = doubleProperty(goal, "urgency", 0.0);
         double  feasibility    = doubleProperty(goal, "feasibility", 0.5);
         int     surfacingCount = context.surfacingCount();
-        Instant now            = Instant.now();
+        Instant now            = clock.instant();
 
         var emotions = new ArrayList<CognitiveEmotion>();
 

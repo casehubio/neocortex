@@ -37,6 +37,18 @@ class RelationshipProcessorTest {
         assertEquals("neutral", store.stored.getFirst().attributes().get(RelationshipAttributeKeys.QUALITY_SIGNAL));
     }
 
+    @Test void relationshipTimestampComesFromInjectedClock() {
+        var at = java.time.Instant.parse("2026-03-01T12:00:00Z");
+        var fixed = new RelationshipProcessor(store, recorded::add,
+                java.time.Clock.fixed(at, java.time.ZoneOffset.UTC));
+        var action = new Action("a1", "t1", null, null, null, "did work", null,
+                                Map.of(ExperienceAttributeKeys.TARGET_AGENT, "b1"), null);
+        fixed.onExperienceRecorded(new ExperienceRecorded(action, "exp-1"));
+        fixed.onExperienceRecorded(new ExperienceRecorded(action, "exp-2"));
+        assertEquals(at, recorded.get(0).event().timestamp());
+        assertEquals(at, recorded.get(1).event().timestamp());
+    }
+
     @Test void firesRelationshipRecordedCallback() {
         var action = new Action("a1", "t1", null, null, null, "did work", null,
                                 Map.of(ExperienceAttributeKeys.TARGET_AGENT, "b1"), null);

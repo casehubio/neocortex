@@ -40,6 +40,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     final TemporalFocusConfig temporalFocusConfig;
     /** Per-agent derived curiosity and temporal-focus weights; null when not deployed. */
     private final EffectiveCognitiveDefaults effectiveDefaults;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
     @Inject
     public CuriositySignalGenerator(MindMapStore store,
@@ -71,6 +72,20 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
         this.config = config != null ? config : CuriosityConfig.defaults();
         this.temporalFocusConfig = temporalFocusConfig;
         this.effectiveDefaults = effectiveDefaults;
+    }
+
+    /** As the five-argument constructor, reading time from {@code clock}. */
+    public CuriositySignalGenerator(MindMapStore store, CaseMemoryStore memoryStore, CuriosityConfig config,
+                                    TemporalFocusConfig temporalFocusConfig,
+                                    EffectiveCognitiveDefaults effectiveDefaults,
+                                    java.time.Clock clock) {
+        this(store, memoryStore, config, temporalFocusConfig, effectiveDefaults);
+        setClock(clock);
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     /** Agents with a cognitive profile in {@code tenantId}; empty when no profiles are deployed. */
@@ -191,7 +206,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
 
     private void collectTemporalSignals(MindMapSubgraph sg, String tenantId,
                                          List<CuriositySignal> signals, CuriosityConfig config) {
-        Instant now = Instant.now();
+        Instant now = clock.instant();
         for (var stale : MindMapAnalyzer.staleNodes(store, sg.id(), tenantId, Duration.ofDays(config.staleDaysThreshold()), now)) {
             double staleDays = stale.age().toDays();
             double score = Math.min(1.0, staleDays / config.stalenessDivisor());
@@ -236,7 +251,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
                                           List<CuriositySignal> signals, CuriosityConfig config,
                                           TemporalFocusConfig temporalFocusConfig) {
         double sgWeight = temporalFocusConfig != null ? temporalFocusConfig.subgraphProximityWeight(sg.type()) : 1.0;
-        Instant now = Instant.now();
+        Instant now = clock.instant();
         for (MindMapNode node : store.nodesIn(sg.id(), tenantId)) {
             if (node.validFrom() != null && node.validFrom().isAfter(now)) {
                 double daysUntil = Duration.between(now, node.validFrom()).toHours() / 24.0;

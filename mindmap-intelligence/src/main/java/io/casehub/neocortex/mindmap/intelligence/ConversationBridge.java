@@ -25,6 +25,7 @@ public class ConversationBridge {
     private final MindMapStore store;
     private final RetrievalAccessTracker accessTracker;
     private final Consumer<ExtractionRequested> eventSink;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
     @Inject
     public ConversationBridge(MindMapStore store,
@@ -41,6 +42,19 @@ public class ConversationBridge {
         this.store = store;
         this.accessTracker = accessTracker;
         this.eventSink = eventSink;
+    }
+
+    ConversationBridge(MindMapStore store,
+                       RetrievalAccessTracker accessTracker,
+                       Consumer<ExtractionRequested> eventSink,
+                       java.time.Clock clock) {
+        this(store, accessTracker, eventSink);
+        setClock(clock);
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     public SegmentationResult process(String cleanedText, String tenantId,
@@ -65,7 +79,7 @@ public class ConversationBridge {
             for (TextSegment seg : segments) {
                 String nodeId = store.addNode(
                         NodeInput.of(seg.title(), subgraphId)
-                                 .withConfidence(MindMapConfidenceDefaults.forOrigin(origin, Instant.now()))
+                                 .withConfidence(MindMapConfidenceDefaults.forOrigin(origin, clock.instant()))
                                  .withProvenance("conversation-bridge")
                                  .withPrincipalId(principalId)
                                  .withProperties(Map.of(

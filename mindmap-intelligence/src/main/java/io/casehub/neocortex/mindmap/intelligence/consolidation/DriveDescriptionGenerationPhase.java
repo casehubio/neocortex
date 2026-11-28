@@ -117,6 +117,14 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
     }
 
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "drive-description-generation";
@@ -689,10 +697,11 @@ public class DriveDescriptionGenerationPhase implements ConsolidationPhase {
                                    .collect(java.util.stream.Collectors.toSet());
 
         try {
+            var now   = clock.instant();
             var query = new DomainActivationQuery(
                     PrincipalId.agent(agentId), subgraphIds, tenantId,
-                    java.time.Instant.now().minus(java.time.Duration.ofDays(7)),
-                    java.time.Instant.now(), null, Set.of(), null);
+                    now.minus(java.time.Duration.ofDays(7)),
+                    now, null, Set.of(), null);
 
             var result = domainActivation.correlate(query);
             if (result.isEmpty()) {return "";}

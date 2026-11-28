@@ -17,9 +17,11 @@ package io.casehub.neocortex.cognitive.index;
 
 import io.casehub.neocortex.cognitive.TenantAgentKey;
 
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -33,13 +35,35 @@ public class EffectiveCognitiveDefaults {
     private final ConcurrentHashMap<TenantAgentKey, AtomicLong> baseVersions = new ConcurrentHashMap<>();
     private volatile java.util.function.Function<String, io.casehub.neocortex.cognitive.observability.DerivationObserver> derivationObserverFactory =
             tenantId -> io.casehub.neocortex.cognitive.observability.DerivationObserver.NOOP;
+    private volatile Clock clock;
 
     public EffectiveCognitiveDefaults(CognitiveDefaultsRegistry explicitLayer,
                                        DescriptorViewSource viewSource,
                                        PersonalityStateSource stateSource) {
+        this(explicitLayer, viewSource, stateSource, Clock.systemUTC());
+    }
+
+    /**
+     * As the three-argument constructor, reading time (personality state lookup, slot access
+     * times, idle eviction and stale refresh cut-offs) from {@code clock}.
+     */
+    public EffectiveCognitiveDefaults(CognitiveDefaultsRegistry explicitLayer,
+                                       DescriptorViewSource viewSource,
+                                       PersonalityStateSource stateSource,
+                                       Clock clock) {
         this.explicitLayer = explicitLayer;
         this.viewSource = viewSource;
         this.stateSource = stateSource;
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
+
+    /** Replaces the clock (e.g. a producer-built instance moved onto a simulation clock). */
+    public void setClock(Clock clock) {
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
+
+    public Clock clock() {
+        return clock;
     }
 
     public void setDerivationObserverFactory(java.util.function.Function<String, io.casehub.neocortex.cognitive.observability.DerivationObserver> factory) {
@@ -49,7 +73,7 @@ public class EffectiveCognitiveDefaults {
     public CognitiveDefaults forAgent(String tenantId, String agentId) {
         var key = new TenantAgentKey(tenantId, agentId);
         var slot = slots.get(key);
-        if (slot != null && !slot.isStale(currentBaseVersion(key), currentCompositionVersion(key))) {
+        if (slot != null && !slot.isStale(currentBaseVersion(key), currentCompositionVersion(key), clock.instant())) {
             return slot.effective;
         }
         return ensureSlot(key).effective;
@@ -63,7 +87,7 @@ public class EffectiveCognitiveDefaults {
     public LearningProfile restingFor(String tenantId, String agentId) {
         var key = new TenantAgentKey(tenantId, agentId);
         var slot = slots.get(key);
-        if (slot != null && !slot.isStale(currentBaseVersion(key), currentCompositionVersion(key))) {
+        if (slot != null && !slot.isStale(currentBaseVersion(key), currentCompositionVersion(key), clock.instant())) {
             return slot.resting;
         }
         return ensureSlot(key).resting;
@@ -82,12 +106,12 @@ public class EffectiveCognitiveDefaults {
     }
 
     public void evictIdle(Duration maxIdle) {
-        var cutoff = Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         slots.entrySet().removeIf(e -> e.getValue().lastAccess.isBefore(cutoff));
     }
 
     public void refreshStale(Duration maxAge) {
-        var cutoff = Instant.now().minus(maxAge);
+        var cutoff = clock.instant().minus(maxAge);
         for (var entry : slots.entrySet()) {
             if (entry.getValue().lastAccess.isBefore(cutoff)) {
                 incrementBaseVersion(entry.getKey());
@@ -110,6 +134,11 @@ public class EffectiveCognitiveDefaults {
 
 
     public static EffectiveCognitiveDefaults forTesting(CognitiveDefaults... profiles) {
+        return forTesting(Clock.systemUTC(), profiles);
+    }
+
+    /** As {@link #forTesting(CognitiveDefaults...)}, on {@code clock}. */
+    public static EffectiveCognitiveDefaults forTesting(Clock clock, CognitiveDefaults... profiles) {
         var registry = CognitiveDefaultsRegistry.forTesting(profiles);
         var viewSource = new DescriptorViewSource() {
             @Override public java.util.Optional<DescriptorView> find(String t, String a) {
@@ -124,14 +153,14 @@ public class EffectiveCognitiveDefaults {
                 return java.util.Optional.empty();
             }
         };
-        return new EffectiveCognitiveDefaults(registry, viewSource, stateSource);
+        return new EffectiveCognitiveDefaults(registry, viewSource, stateSource, clock);
     }
 
     // --- internals ---
 
     private Slot ensureSlot(TenantAgentKey key) {
         var baseView = viewSource.find(key.tenantId(), key.agentId()).orElse(null);
-        var stateSnap = stateSource.find(key.tenantId(), key.agentId(), Instant.now()).orElse(null);
+        var stateSnap = stateSource.find(key.tenantId(), key.agentId(), clock.instant()).orElse(null);
         long bv = currentBaseVersion(key);
         long sv = stateSnap != null ? stateSnap.stateVersion() : 0;
         long cv = currentCompositionVersion(key);
@@ -156,7 +185,7 @@ public class EffectiveCognitiveDefaults {
             baseView = viewSource.find(key.tenantId(), key.agentId()).orElse(null);
         }
 
-        var stateSnap = stateSource.find(key.tenantId(), key.agentId(), Instant.now()).orElse(null);
+        var stateSnap = stateSource.find(key.tenantId(), key.agentId(), clock.instant()).orElse(null);
 
         long bv = currentBaseVersion(key);
         long sv = stateSnap != null ? stateSnap.stateVersion() : 0;
@@ -195,7 +224,7 @@ public class EffectiveCognitiveDefaults {
 
         return new Slot(baseView, state,
                 LearningProfile.from(restingDefaults),
-                effectiveDefaults, bv, sv, cv, Instant.now());
+                effectiveDefaults, bv, sv, cv, clock.instant());
     }
 
     public static CognitiveDefaults merge(CognitiveDefaults explicit, CognitiveDefaults derived) {
@@ -266,8 +295,8 @@ public class EffectiveCognitiveDefaults {
             this.lastAccess = lastAccess;
         }
 
-        boolean isStale(long currentBaseVersion, long currentCompositionVersion) {
-            lastAccess = Instant.now();
+        boolean isStale(long currentBaseVersion, long currentCompositionVersion, Instant now) {
+            lastAccess = now;
             return baseVersion < currentBaseVersion || compositionVersion < currentCompositionVersion;
         }
     }

@@ -151,6 +151,14 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     }
 
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "experience-consolidation";
@@ -348,7 +356,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
         NodeInput nodeInput = NodeInput.of(propositionName(result, memory), subgraphId)
                                        .withConfidence(MindMapConfidenceDefaults.forOrigin(
-                                               result.confidenceOrigin(), Instant.now()))
+                                               result.confidenceOrigin(), clock.instant()))
                                        .withProvenance("experience-consolidation")
                                        .withProperties(properties);
 

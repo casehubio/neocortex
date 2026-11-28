@@ -14,11 +14,19 @@ public class AccessFrequencyPhase implements ConsolidationPhase {
 
     private final MindMapStore store;
     private final RetrievalAccessTracker tracker;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
     @Inject
     public AccessFrequencyPhase(MindMapStore store, RetrievalAccessTracker tracker) {
         this.store = store;
         this.tracker = tracker;
+    }
+
+    /** Also passes {@code clock} to the access tracker, so access times and fallbacks agree. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+        if (tracker != null) {tracker.setClock(clock);}
     }
 
     @Override
@@ -56,7 +64,7 @@ public class AccessFrequencyPhase implements ConsolidationPhase {
                 String lastAccessed = snapshot.lastAccessTimes()
                     .containsKey(nodeId)
                     ? snapshot.lastAccessTimes().get(nodeId).toString()
-                    : java.time.Instant.now().toString();
+                    : clock.instant().toString();
                 store.updateNode(nodeId,
                     NodeUpdate.empty().withPropertiesToSet(Map.of(
                         "storageStrength", String.valueOf(newStrength),

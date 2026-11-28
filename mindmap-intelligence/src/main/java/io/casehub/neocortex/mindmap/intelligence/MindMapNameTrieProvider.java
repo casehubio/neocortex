@@ -47,7 +47,7 @@ public class MindMapNameTrieProvider implements SurfaceFormTrieProvider {
 
     private final MindMapStore store;
     private final Duration ttl;
-    private final Clock clock;
+    private volatile Clock clock;
     private final ConcurrentHashMap<String, Cached> tries = new ConcurrentHashMap<>();
 
     @Inject
@@ -59,6 +59,11 @@ public class MindMapNameTrieProvider implements SurfaceFormTrieProvider {
         this.store = store;
         this.ttl = ttl;
         this.clock = clock;
+    }
+
+    /** Replaces the clock that times the rebuild TTL (the CDI constructor starts on the system clock). */
+    public void setClock(Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     @Override

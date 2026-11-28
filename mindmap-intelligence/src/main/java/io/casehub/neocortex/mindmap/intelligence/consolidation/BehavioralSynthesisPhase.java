@@ -147,6 +147,14 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
     }
 
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "behavioral-synthesis";
@@ -291,7 +299,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
 
                 if (cbrRecordStore != null && !classificationCaseIds.isEmpty()) {
                     CbrOutcome outcome = ClassificationOutcomeEvaluator.evaluate(
-                        result, java.time.Instant.now());
+                        result, clock.instant());
                     Double effectiveLR = resolveEffectiveCbrLearningRate(tenantId, agentId);
                     for (String caseId : classificationCaseIds.keySet()) {
                         try {

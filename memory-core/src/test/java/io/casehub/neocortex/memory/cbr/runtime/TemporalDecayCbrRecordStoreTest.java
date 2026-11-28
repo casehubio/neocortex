@@ -101,6 +101,33 @@ class TemporalDecayCbrRecordStoreTest {
         assertThat(results.getFirst().score()).isEqualTo(0.8);
     }
 
+    @Test void injectedClock_decayMovesOnlyWithClock() {
+        var c = testCase("p1");
+        Instant storedAt = Instant.parse("2026-01-01T00:00:00Z");
+        var delegate = stubDelegate(List.of(new CbrMatch<>(c, "c1", "test-type", 0.8, false, Map.of(), storedAt, Path.root(), null)));
+        var clock = new MutableClock(storedAt.plus(Duration.ofHours(1)));
+        var decorator = new TemporalDecayCbrRecordStore(delegate, clock);
+        var query = testQuery().withMinSimilarity(0.0).withTemporalDecay(new TemporalDecay.HalfLife(Duration.ofHours(1)));
+
+        double first  = decorator.retrieveSimilar(query, CbrFeatureRecord.class).getFirst().score();
+        double second = decorator.retrieveSimilar(query, CbrFeatureRecord.class).getFirst().score();
+        assertThat(first).isCloseTo(0.4, within(1e-9));
+        assertThat(second).isEqualTo(first);
+
+        clock.advance(Duration.ofHours(1));
+        assertThat(decorator.retrieveSimilar(query, CbrFeatureRecord.class).getFirst().score())
+                .isCloseTo(0.2, within(1e-9));
+    }
+
+    private static final class MutableClock extends java.time.Clock {
+        private Instant now;
+        MutableClock(Instant now) { this.now = now; }
+        void advance(Duration d) { now = now.plus(d); }
+        @Override public java.time.ZoneId getZone() { return java.time.ZoneOffset.UTC; }
+        @Override public java.time.Clock withZone(java.time.ZoneId zone) { return this; }
+        @Override public Instant instant() { return now; }
+    }
+
     private CbrFeatureRecord testCase(String problem) {
         return new CbrFeatureRecord(problem, "sol", null, null, Map.of(), null, null);
     }

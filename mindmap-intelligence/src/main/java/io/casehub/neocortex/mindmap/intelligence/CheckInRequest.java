@@ -31,8 +31,13 @@ public record CheckInRequest(
     }
 
     public static CheckInRequest of(String activityName, String placeName) {
+        return of(activityName, placeName, java.time.Clock.systemUTC().instant());
+    }
+
+    /** As {@link #of(String, String)}, dated {@code date} (e.g. a simulation clock's instant). */
+    public static CheckInRequest of(String activityName, String placeName, Instant date) {
         return new CheckInRequest(activityName, placeName, List.of(),
-                                  Instant.now(), null, null, Map.of());
+                                  date, null, null, Map.of());
     }
 
     public CheckInRequest withParticipants(List<Participant> participants) {

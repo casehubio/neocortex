@@ -38,7 +38,7 @@ public class CognitiveAttentionAccumulator {
     private final EffectiveCognitiveDefaults registry;
     private final MindMapStore mindMapStore;
     private final Consumer<CognitiveAttentionRequired> eventSink;
-    private final Clock clock;
+    private volatile Clock clock;
     private final double baseThreshold;
     private final long minIntervalSeconds;
     private final long padCacheExpirySeconds;
@@ -107,6 +107,11 @@ public class CognitiveAttentionAccumulator {
         this.baseThreshold = baseThreshold;
         this.minIntervalSeconds = minIntervalSeconds;
         this.padCacheExpirySeconds = padCacheExpirySeconds;
+    }
+
+    /** Replaces the clock (the CDI constructor starts on the system clock). */
+    public void setClock(Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     public void addSignals(List<AttentionSignal> signals) {

@@ -39,6 +39,23 @@ class SubThoughtExtractionObserverTest {
     }
 
     @Test
+    void cooldownIsMeasuredOnTheInjectedClock() {
+        var clock = new InjectedClockIntelligenceTest.MutableClock(Instant.parse("2020-01-01T00:00:00Z"));
+        observer.setClock(clock);
+        var obs = new Observation("agent1", "t1", null, null, Instant.now(),
+                "Sarah seemed happy", null, Map.of(), "world");
+
+        observer.onExperienceRecorded(new ExperienceRecorded(obs, "mem-1"));
+        observer.onExperienceRecorded(new ExperienceRecorded(obs, "mem-2")); // same instant: cooled down
+        assertThat(event.asyncFired).hasSize(1);
+
+        clock.advance(java.time.Duration.ofSeconds(6));
+        observer.onExperienceRecorded(new ExperienceRecorded(obs, "mem-3"));
+        assertThat(event.asyncFired).extracting(SubThoughtExtractionRequested::memoryId)
+                                    .containsExactly("mem-1", "mem-3");
+    }
+
+    @Test
     void firesAsyncForFormativeExperience() {
         var fe = new FormativeExperience("agent1", "t1", null, null, Instant.now(),
                 "Childhood memory", null, Map.of(), "cat-1", List.of("social_threat"),

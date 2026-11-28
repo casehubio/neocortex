@@ -13,7 +13,9 @@ import io.casehub.neocortex.memory.relationship.RelationshipEvent;
 import io.casehub.neocortex.memory.relationship.RelationshipEvents;
 import io.casehub.neocortex.memory.relationship.RelationshipRecorded;
 
+import java.time.Clock;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -24,10 +26,17 @@ public class RelationshipProcessor {
 
     private final CaseMemoryStore store;
     private final Consumer<RelationshipRecorded> recorded;
+    private final Clock clock;
 
     public RelationshipProcessor(CaseMemoryStore store, Consumer<RelationshipRecorded> recorded) {
+        this(store, recorded, Clock.systemUTC());
+    }
+
+    /** Stamps relationship events from {@code clock} instead of the system clock. */
+    public RelationshipProcessor(CaseMemoryStore store, Consumer<RelationshipRecorded> recorded, Clock clock) {
         this.store = store;
         this.recorded = recorded;
+        this.clock = Objects.requireNonNull(clock, "clock");
     }
 
     public void onExperienceRecorded(ExperienceRecorded event) {
@@ -41,7 +50,7 @@ public class RelationshipProcessor {
 
         var relEvent = new RelationshipEvent(
                 exp.agentId(), otherAgent, exp.tenantId(), exp.caseId(),
-                exp.turnId(), null, sourceEventType(exp), QualitySignal.NEUTRAL,
+                exp.turnId(), clock.instant(), sourceEventType(exp), QualitySignal.NEUTRAL,
                 exp.description(), exp.confidence(), Map.of());
 
         try {

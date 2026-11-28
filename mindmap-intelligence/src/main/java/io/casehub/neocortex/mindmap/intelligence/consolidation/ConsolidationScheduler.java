@@ -53,6 +53,7 @@ public class ConsolidationScheduler {
     private final java.util.Set<String> knownTenants = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final java.util.concurrent.ConcurrentHashMap<String, Integer> lastRunTick = new java.util.concurrent.ConcurrentHashMap<>();
     private volatile ScheduledExecutorService executor;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
     private volatile io.casehub.platform.agent.session.SessionPipeline sessionPipeline;
     private volatile io.casehub.neocortex.cognition.journal.CognitiveJournal cognitiveJournal = io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP;
 
@@ -241,6 +242,22 @@ public class ConsolidationScheduler {
         }
     }
 
+    /**
+     * Puts consolidation on {@code clock}: recorded phase times and journal timestamps come from
+     * it, and it is passed to every phase ({@link ConsolidationPhase#setClock}), the curiosity
+     * generator and the attention accumulator, so one call moves the whole consolidation
+     * pipeline onto one clock. The idle check still asks {@link IdleTracker}, which reads the
+     * system clock (module mindmap).
+     */
+    public void setClock(java.time.Clock clock) {
+        this.clock = Objects.requireNonNull(clock, "clock");
+        for (ConsolidationPhase phase : phases) {
+            phase.setClock(clock);
+        }
+        if (curiosityGenerator != null) {curiosityGenerator.setClock(clock);}
+        if (attentionAccumulator != null) {attentionAccumulator.setClock(clock);}
+    }
+
     public void setSessionPipeline(io.casehub.platform.agent.session.SessionPipeline pipeline) {
         this.sessionPipeline = pipeline;
     }
@@ -291,13 +308,15 @@ public List<MissingCapability> validateCapabilities(String tenantId,
         List<AttentionSignal>       allSignals   = new ArrayList<>();
         List<ConsolidationArtifact> allArtifacts = new ArrayList<>();
         LOG.info("Consolidation tick: " + phases.size() + " phases for tenant " + tenantId);
-        Instant tickStart = Instant.now();
+        long    tickStartNanos = System.nanoTime();
+        var     clock     = this.clock;
         var     pipeline  = this.sessionPipeline;
         var     journal   = this.cognitiveJournal;
         for (ConsolidationPhase phase : phases) {
             phase.setSessionPipeline(pipeline);
             phase.setCognitiveJournal(journal);
-            Instant phaseStart = Instant.now();
+            Instant phaseStart = clock.instant();
+            long    phaseStartNanos = System.nanoTime();
             MutationContext.set("consolidation:" + phase.name());
             MutationContext.setAgent("_system");
             try {
@@ -307,28 +326,28 @@ public List<MissingCapability> validateCapabilities(String tenantId,
                 var phaseArtifacts = phase.artifacts();
                 allSignals.addAll(phaseSignals);
                 allArtifacts.addAll(phaseArtifacts);
-                long elapsed = Duration.between(phaseStart, Instant.now()).toMillis();
-                phaseResults.add(new PhaseResult(phase.name(), phaseStart, Instant.now(), true, null));
+                long elapsed = (System.nanoTime() - phaseStartNanos) / 1_000_000L;
+                phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), true, null));
                 try {
                     journal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.Consolidated(
                             tenantId, "_system",
                             io.casehub.neocortex.cognition.journal.EventRef.consolidation(
                                     io.casehub.neocortex.cognition.journal.EventRef.tick(tickCount)),
-                            Instant.now(), phase.inputNodeCount(), phase.outputNodeCount(),
+                            clock.instant(), phase.inputNodeCount(), phase.outputNodeCount(),
                             elapsed, phase.name()));
                 } catch (Exception je) {
                     LOG.log(Level.WARNING, "Journal record failed for phase " + phase.name(), je);
                 }
                 LOG.info("Phase END: " + phase.name() + " [" + elapsed + "ms, tenant=" + tenantId + "]");
             } catch (Exception e) {
-                phaseResults.add(new PhaseResult(phase.name(), phaseStart, Instant.now(), false, e.getMessage()));
+                phaseResults.add(new PhaseResult(phase.name(), phaseStart, clock.instant(), false, e.getMessage()));
                 LOG.log(Level.WARNING, "Phase " + phase.name()
                                        + " failed for tenant " + tenantId, e);
             } finally {
                 MutationContext.clear();
             }
         }
-        long tickElapsed = Duration.between(tickStart, Instant.now()).toMillis();
+        long tickElapsed = (System.nanoTime() - tickStartNanos) / 1_000_000L;
         LOG.info("Consolidation tick complete: " + tickElapsed + "ms total [tenant=" + tenantId + "]");
         if (attentionAccumulator != null && !allSignals.isEmpty()) {
             refreshUrgencyP75(allSignals);

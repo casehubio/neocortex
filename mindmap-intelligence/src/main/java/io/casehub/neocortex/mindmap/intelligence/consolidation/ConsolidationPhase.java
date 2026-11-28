@@ -17,6 +17,12 @@ public interface ConsolidationPhase {
 
     default void setCognitiveJournal(CognitiveJournal journal) {}
 
+    /**
+     * Gives the phase the clock it reads time from. {@link ConsolidationScheduler#setClock}
+     * passes its clock to every phase; phases that read no time ignore it.
+     */
+    default void setClock(java.time.Clock clock) {}
+
 
     default List<AttentionSignal> signals() {return List.of();}
 

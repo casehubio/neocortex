@@ -66,6 +66,14 @@ public class MergeDetectionPhase implements ConsolidationPhase {
     private int    maxPerPass()         {return config != null ? config.maxPerPass()         : 10;  }
     private double candidateMinScore()  {return config != null ? config.candidateMinScore()  : 0.6; }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "merge-detection";
@@ -164,7 +172,7 @@ public class MergeDetectionPhase implements ConsolidationPhase {
                                         ? "name-similarity (insufficient neighbors for auto-merge)"
                                         : neighborOverlap > 0 ? "name+neighbors" : "name-similarity";
                         candidates.add(new MergeCandidate(
-                                a.id(), b.id(), combined, reason, Instant.now()));
+                                a.id(), b.id(), combined, reason, clock.instant()));
                     }
                 }
             }

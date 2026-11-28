@@ -75,6 +75,14 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         this.concernThreshold = DEFAULT_CONCERN_THRESHOLD;
     }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() { return "sub-thought-graduation"; }
 
@@ -236,7 +244,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
 
         String nodeId = mindMapStore.addNode(
             NodeInput.of(entityDisplayName(pair.entity(), tenantId) + " — " + pair.type(), subgraphId)
-                .withConfidence(Confidence.inferred(0.7, Instant.now()))
+                .withConfidence(Confidence.inferred(0.7, clock.instant()))
                 .withProvenance("sub-thought-graduation")
                 .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))
                 .withRefs(refs)

@@ -31,7 +31,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
     private static final Set<String> IMPORTANCE_EDGE_TYPES = Set.of("contributes-to", "enables");
 
     private final MindMapStore          store;
-    private final Clock                 clock;
+    private volatile Clock              clock;
     private final GoalLifecycleConfig   config;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     /** Per-pass guard: one signal per goal and category within a consolidation pass. */
@@ -63,6 +63,11 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
 
     public GoalPrioritizationPhase(MindMapStore store) {
         this(store, Clock.systemUTC(), null);
+    }
+
+    @Override
+    public void setClock(Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     private double urgencyWeight()              {return config != null ? config.urgencyWeight() : 0.3;}

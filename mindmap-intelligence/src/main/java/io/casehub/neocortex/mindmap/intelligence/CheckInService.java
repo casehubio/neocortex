@@ -29,6 +29,7 @@ public class CheckInService {
     private final MindMapStore                         store;
     private final ExperienceRecorder                   recorder;
     private final Event<SubThoughtExtractionRequested> extractionEvent;
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
     @Inject
     public CheckInService(MindMapStore store,
@@ -50,6 +51,11 @@ public class CheckInService {
         this.store           = store;
         this.recorder        = recorder;
         this.extractionEvent = extractionEvent;
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     public CheckInResult checkIn(CheckInRequest request, String tenantId) {
@@ -79,7 +85,7 @@ public class CheckInService {
             String description = buildDescription(request);
             var observation = new Observation(
                     principalId.id(), tenantId, null, null,
-                    Instant.now(), description, null,
+                    clock.instant(), description, null,
                     Map.of("event-type", "observation", "provenance", "check-in"),
                     request.placeName());
             return recorder.record(observation);

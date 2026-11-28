@@ -21,6 +21,12 @@ public class SubThoughtExtractionObserver {
 
     private final ConcurrentHashMap<String, Instant> lastExtraction = new ConcurrentHashMap<>();
     private static final Duration COOLDOWN = Duration.ofSeconds(5);
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
 
     void onExperienceRecorded(@Observes ExperienceRecorded event) {
         if (!(event.event() instanceof Observation)
@@ -29,7 +35,7 @@ public class SubThoughtExtractionObserver {
         }
 
         var key = event.event().agentId() + ":" + event.event().tenantId();
-        var now = Instant.now();
+        var now = clock.instant();
         var last = lastExtraction.get(key);
         if (last != null && Duration.between(last, now).compareTo(COOLDOWN) < 0) {
             return;

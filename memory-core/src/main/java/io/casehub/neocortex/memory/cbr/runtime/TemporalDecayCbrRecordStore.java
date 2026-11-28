@@ -7,15 +7,30 @@ import io.casehub.neocortex.memory.cbr.CbrRecordStore;
 import io.casehub.neocortex.memory.cbr.DelegatingCbrRecordStore;
 import io.casehub.neocortex.memory.cbr.TemporalDecay;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class TemporalDecayCbrRecordStore extends DelegatingCbrRecordStore {
 
+    private volatile Clock clock;
+
     public TemporalDecayCbrRecordStore(CbrRecordStore delegate) {
+        this(delegate, Clock.systemUTC());
+    }
+
+    /** Decays scores against {@code clock} instead of the system clock (deterministic replay). */
+    public TemporalDecayCbrRecordStore(CbrRecordStore delegate, Clock clock) {
         super(delegate);
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
+
+    /** Replaces the clock; for CDI subclasses that cannot take it through the constructor. */
+    public void setClock(Clock clock) {
+        this.clock = Objects.requireNonNull(clock, "clock");
     }
 
     @Override
@@ -25,7 +40,7 @@ public class TemporalDecayCbrRecordStore extends DelegatingCbrRecordStore {
         if (query.temporalDecay() == null) {
             return results;
         }
-        Instant           now     = Instant.now();
+        Instant           now     = clock.instant();
         TemporalDecay     decay   = query.temporalDecay();
         List<CbrMatch<C>> decayed = new ArrayList<>(results.size());
         for (var scored : results) {

@@ -37,7 +37,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
     private static final double EXPERIENCE_CHANGE_THRESHOLD = 0.1;
 
     private final MindMapStore          store;
-    private final Clock                 clock;
+    private volatile Clock              clock;
     private final GoalAppraisal         appraisal;
     private final GoalLifecycleConfig   config;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
@@ -62,6 +62,7 @@ public class GoalAffectPhase implements ConsolidationPhase {
         this.memoryStore = memoryStore;
         this.config      = config;
         this.clock       = clock;
+        passClockToAppraisal(clock);
     }
 
     public GoalAffectPhase(MindMapStore store, GoalAppraisal appraisal, CaseMemoryStore memoryStore, Clock clock) {
@@ -74,6 +75,18 @@ public class GoalAffectPhase implements ConsolidationPhase {
 
     public GoalAffectPhase(MindMapStore store) {
         this(store, null, null, Clock.systemUTC(), null);
+    }
+
+    @Override
+    public void setClock(Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+        passClockToAppraisal(clock);
+    }
+
+    private void passClockToAppraisal(Clock clock) {
+        if (clock != null && appraisal instanceof io.casehub.neocortex.mindmap.intelligence.HeuristicGoalAppraisal h) {
+            h.setClock(clock);
+        }
     }
 
     private double legacyAffectDeltaThreshold() {return config != null ? config.legacyAffectDeltaThreshold() : 0.3;}

@@ -47,6 +47,14 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
         this.requiredThreshold = requiredThreshold;
     }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "schema-discovery";
@@ -101,7 +109,7 @@ public class SchemaDiscoveryPhase implements ConsolidationPhase {
         if (typeNode == null) return;
 
         Map<String, String> updates = new LinkedHashMap<>();
-        String epochStr = String.valueOf(Instant.now().getEpochSecond());
+        String epochStr = String.valueOf(clock.instant().getEpochSecond());
 
         for (var prop : propertyValues.entrySet()) {
             String fieldName = prop.getKey();

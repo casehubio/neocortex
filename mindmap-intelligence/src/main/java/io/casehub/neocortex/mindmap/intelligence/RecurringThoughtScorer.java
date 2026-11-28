@@ -34,10 +34,17 @@ public class RecurringThoughtScorer {
 
     private final MindMapStore mindMapStore;
     private final CaseMemoryStore memoryStore;
+    private final java.time.Clock clock;
 
     public RecurringThoughtScorer(MindMapStore mindMapStore, CaseMemoryStore memoryStore) {
+        this(mindMapStore, memoryStore, java.time.Clock.systemUTC());
+    }
+
+    /** As the two-argument constructor; the recurrence window ends at {@code clock}'s instant. */
+    public RecurringThoughtScorer(MindMapStore mindMapStore, CaseMemoryStore memoryStore, java.time.Clock clock) {
         this.mindMapStore = mindMapStore;
         this.memoryStore = memoryStore;
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     public RecurringThoughtAssessment score(String topicNodeId, String tenantId,
@@ -109,7 +116,7 @@ public class RecurringThoughtScorer {
      */
     private List<Memory> queryExperienceMemories(String topicName, @Nullable String agentId,
                                                  String tenantId, RecurringThoughtConfig config) {
-        Instant cutoff = Instant.now().minus(config.recurrenceWindow());
+        Instant cutoff = clock.instant().minus(config.recurrenceWindow());
         var request = new MemoryScanRequest(tenantId, ExperienceEvents.DOMAIN.name(),
                                             ExperienceAttributeKeys.SUBJECT, topicName, 200, null,
                                             agentId != null ? PrincipalId.agent(agentId) : null,
@@ -147,7 +154,7 @@ public class RecurringThoughtScorer {
                                     java.time.Duration window) {
         double crossSession = 0.0;
         if (memories.size() >= 4) {
-            Instant midpoint = Instant.now().minus(window.dividedBy(2));
+            Instant midpoint = clock.instant().minus(window.dividedBy(2));
             long olderCount = memories.stream()
                     .filter(m -> m.createdAt() != null && m.createdAt().isBefore(midpoint)).count();
             long recentCount = memories.size() - olderCount;
@@ -284,9 +291,9 @@ public class RecurringThoughtScorer {
         return weightSum > 0.0 ? Math.min(1.0, sum / weightSum) : 0.0;
     }
 
-    private static boolean hasOlderHalf(List<Memory> memories, java.time.Duration window) {
+    private boolean hasOlderHalf(List<Memory> memories, java.time.Duration window) {
         if (memories.size() < 4) {return false;}
-        Instant midpoint = Instant.now().minus(window.dividedBy(2));
+        Instant midpoint = clock.instant().minus(window.dividedBy(2));
         return memories.stream().anyMatch(m -> m.createdAt() != null && m.createdAt().isBefore(midpoint));
     }
 

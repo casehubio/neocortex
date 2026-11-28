@@ -65,6 +65,14 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
     }
 
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() {
         return "community-summary";
@@ -130,7 +138,7 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
                                      NodeUpdate.empty().withName(title).withPropertiesToSet(Map.of(
                                              "memberHash", memberHash,
                                              "memberCount", String.valueOf(core.nodeIds().size()),
-                                             "generatedAt", Instant.now().toString())),
+                                             "generatedAt", clock.instant().toString())),
                                      tenantId);
                     generated++;
                 } else {
@@ -142,7 +150,7 @@ public class CommunitySummaryPhase implements ConsolidationPhase {
                                              "coreHash", coreHash,
                                              "memberHash", memberHash,
                                              "memberCount", String.valueOf(core.nodeIds().size()),
-                                             "generatedAt", Instant.now().toString())));
+                                             "generatedAt", clock.instant().toString())));
                     newSummaryMemberIds.add(new ArrayList<>(core.nodeIds()));
                     generated++;
                 }

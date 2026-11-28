@@ -16,11 +16,25 @@ public class RetrievalAccessTracker {
     }
 
     private volatile State state = new State();
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    public RetrievalAccessTracker() {
+    }
+
+    /** Stamps access times from {@code clock} instead of the system clock. */
+    public RetrievalAccessTracker(java.time.Clock clock) {
+        setClock(clock);
+    }
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
 
     public void recordAccess(String nodeId) {
         State s = state;
         s.counts.computeIfAbsent(nodeId, k -> new AtomicLong()).incrementAndGet();
-        s.lastAccess.put(nodeId, Instant.now());
+        s.lastAccess.put(nodeId, clock.instant());
     }
 
     public AccessSnapshot swapAndReset() {

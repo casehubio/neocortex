@@ -114,6 +114,14 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         this.embeddingSimilarityThreshold = embeddingSimilarityThreshold;
     }
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     @Override
     public String name() { return "edge-inference"; }
 
@@ -449,7 +457,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
             edgeInputs.add(new EdgeInput(
                 source.id(), target.id(), pr.type(),
-                MindMapConfidenceDefaults.forOrigin(pr.origin(), Instant.now()),
+                MindMapConfidenceDefaults.forOrigin(pr.origin(), clock.instant()),
                 "edge-inference-consolidation",
                 null, null, null, null, null, Map.of(), null));
         }
