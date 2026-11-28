@@ -18,7 +18,19 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
-// Personality → CAPS weight initialization — Read & Miller (2002) stable social information processing
+/**
+ * Personality → CAPS weight initialization — Read & Miller (2002) stable social information processing.
+ *
+ * <p>Modifier keys under {@code disposition_modifiers} are resolved in this order:
+ * <ol>
+ *   <li>{@code <from>_to_<to>} — scales one connection by id</li>
+ *   <li>{@code <tag>_connections} / {@code <tag>_pathways} — scales every connection carrying the tag</li>
+ *   <li>{@code <nodeId>_gain} — scales every connection whose target is the node, i.e. how strongly the node
+ *       responds to its inputs, without moving its zero point (zero input still gives zero output)</li>
+ *   <li>{@code <nodeId>_threshold} — scales the node's activation threshold (see caveat on the handler)</li>
+ *   <li>{@code <nodeId>} — scales the connections feeding an OUTPUT node or leaving an INPUT node</li>
+ * </ol>
+ */
 public class DispositionWeightMapper {
 
     private static final Logger LOG = Logger.getLogger(DispositionWeightMapper.class.getName());
@@ -110,6 +122,20 @@ public class DispositionWeightMapper {
             }
         }
 
+        if (name.endsWith("_gain")) {
+            String nodeId = name.substring(0, name.length() - "_gain".length());
+            if (topology.nodes().containsKey(nodeId)) {
+                for (CapsConnection conn : topology.connections()) {
+                    if (conn.to().equals(nodeId)) {
+                        multiplyWeight(conn.id(), multiplier, weights);
+                    }
+                }
+                return;
+            }
+        }
+
+        // NOTE: a larger threshold makes the node LESS responsive (and base * multiplier is applied even
+        // when no threshold was set). Do not use "_threshold" to express heightened sensitivity; use "_gain".
         if (name.endsWith("_threshold")) {
             String nodeId = name.replace("_threshold", "");
             if (topology.nodes().containsKey(nodeId)) {
@@ -141,6 +167,54 @@ public class DispositionWeightMapper {
             " (multiplier=" + multiplier + "). Expected for topology extensions.");
     }
 
+    private static boolean isAny(String value, String... terms) {
+        if (value == null) {return false;}
+        for (String term : terms) {
+            if (term.equalsIgnoreCase(value)) {return true;}
+        }
+        return false;
+    }
+
+    private static boolean isHighAutonomy(String v) {
+        return isAny(v, "autonomous", "high", "independent");
+    }
+
+    private static boolean isLowAutonomy(String v) {
+        return isAny(v, "directed", "low", "dependent");
+    }
+
+    private static boolean isCollaborative(String v) {
+        return isAny(v, "collaborative", "cooperative");
+    }
+
+    private static boolean isConservative(String v) {
+        return isAny(v, "conservative", "cautious");
+    }
+
+    private static boolean isBold(String v) {
+        return isAny(v, "bold");
+    }
+
+    private static boolean isStrict(String v) {
+        return isAny(v, "strict");
+    }
+
+    private static boolean isFlexible(String v) {
+        return isAny(v, "flexible");
+    }
+
+    private static boolean isCompeting(String v) {
+        return isAny(v, "competing", "competitive");
+    }
+
+    private static boolean isAvoiding(String v) {
+        return isAny(v, "avoiding", "avoidant");
+    }
+
+    private static boolean isCollaborating(String v) {
+        return isAny(v, "collaborating", "cooperative");
+    }
+
     private void multiplyWeight(String connId, double multiplier,
                                  Map<String, ConnectionWeight> weights) {
         ConnectionWeight cw = weights.get(connId);
@@ -155,10 +229,10 @@ public class DispositionWeightMapper {
 // settling unstable — small input perturbations flip the dominant attractor. (#831)
     static Set<String> detectApproachAvoidanceConflict(DispositionAxes disposition) {
         var     conflicts = new HashSet<String>();
-        boolean avoidant  = "avoiding".equals(disposition.conflictMode());
+        boolean avoidant  = isAvoiding(disposition.conflictMode());
         if (!avoidant) {return conflicts;}
 
-        if ("bold".equals(disposition.riskAppetite())) {
+        if (isBold(disposition.riskAppetite())) {
             conflicts.add("riskAppetite");
             conflicts.add("conflictMode");
         }
@@ -172,35 +246,35 @@ public class DispositionWeightMapper {
                                        Map<String, NodeState> nodeStates,
                                        Set<String> conflicting) {
         // MEDIATING nodes — tonic sensitivity (Gray 1982), always applied
-        if ("collaborative".equals(disposition.socialOrient())) {
+        if (isCollaborative(disposition.socialOrient())) {
             addResting(nodeStates, "other_reliability", 0.3);
             addResting(nodeStates, "self_worth", 0.2);
         }
-        if ("bold".equals(disposition.riskAppetite())) {
+        if (isBold(disposition.riskAppetite())) {
             addResting(nodeStates, "BAS_activation", 0.3);
-        } else if ("conservative".equals(disposition.riskAppetite())) {
+        } else if (isConservative(disposition.riskAppetite())) {
             addResting(nodeStates, "BIS_activation", 0.3);
         }
-        if ("strict".equals(disposition.ruleFollowing())) {
+        if (isStrict(disposition.ruleFollowing())) {
             addResting(nodeStates, "reinforcement_expectation", 0.2);
-        } else if ("flexible".equals(disposition.ruleFollowing())) {
+        } else if (isFlexible(disposition.ruleFollowing())) {
             addResting(nodeStates, "self_efficacy", 0.15);
         }
-        if ("independent".equals(disposition.autonomy())) {
+        if (isHighAutonomy(disposition.autonomy())) {
             addResting(nodeStates, "self_efficacy", 0.2);
-        } else if ("dependent".equals(disposition.autonomy())) {
+        } else if (isLowAutonomy(disposition.autonomy())) {
             addResting(nodeStates, "other_reliability", 0.15);
         }
-        if ("competing".equals(disposition.conflictMode())) {
+        if (isCompeting(disposition.conflictMode())) {
             addResting(nodeStates, "threat_sensitivity", 0.15);
-        } else if ("avoiding".equals(disposition.conflictMode())) {
+        } else if (isAvoiding(disposition.conflictMode())) {
             addResting(nodeStates, "escape_assessment", 0.2);
         }
 
         // OUTPUT nodes — behavioral attractor baselines (Read et al. 2010)
         // Skipped for conflicting axes to prevent unstable settling (#831)
         if (!conflicting.contains("socialOrient")) {
-            if ("collaborative".equals(disposition.socialOrient())) {
+            if (isCollaborative(disposition.socialOrient())) {
                 addResting(nodeStates, "cautious_approach", 0.2);
                 addResting(nodeStates, "trust", 0.15);
                 addResting(nodeStates, "proximity_seek", 0.15);
@@ -208,44 +282,44 @@ public class DispositionWeightMapper {
             }
         }
         if (!conflicting.contains("riskAppetite")) {
-            if ("bold".equals(disposition.riskAppetite())) {
+            if (isBold(disposition.riskAppetite())) {
                 addResting(nodeStates, "approach", 0.15);
                 addResting(nodeStates, "risk_take", 0.15);
                 addResting(nodeStates, "explore", 0.1);
-            } else if ("conservative".equals(disposition.riskAppetite())) {
+            } else if (isConservative(disposition.riskAppetite())) {
                 addResting(nodeStates, "withdraw", 0.15);
                 addResting(nodeStates, "cautious_approach", 0.15);
                 addResting(nodeStates, "consolidate", 0.1);
             }
         }
         if (!conflicting.contains("conflictMode")) {
-            if ("competing".equals(disposition.conflictMode())) {
+            if (isCompeting(disposition.conflictMode())) {
                 addResting(nodeStates, "fight", 0.15);
                 addResting(nodeStates, "assert", 0.1);
-            } else if ("avoiding".equals(disposition.conflictMode())) {
+            } else if (isAvoiding(disposition.conflictMode())) {
                 addResting(nodeStates, "flight", 0.15);
                 addResting(nodeStates, "withdraw", 0.1);
             }
         }
-        if ("independent".equals(disposition.autonomy())) {
+        if (isHighAutonomy(disposition.autonomy())) {
             addResting(nodeStates, "self_direct", 0.15);
             addResting(nodeStates, "rebel", 0.1);
-        } else if ("dependent".equals(disposition.autonomy())) {
+        } else if (isLowAutonomy(disposition.autonomy())) {
             addResting(nodeStates, "depend", 0.15);
             addResting(nodeStates, "comply", 0.1);
         }
 
         // OUTPUT nodes — regulation attractor baselines (#806, #906, Gross 1998, Zaki & Williams 2013)
         if (!conflicting.contains("conflictMode")) {
-            if ("avoiding".equals(disposition.conflictMode())) {
+            if (isAvoiding(disposition.conflictMode())) {
                 addResting(nodeStates, "situation_selection", 0.3);
                 addResting(nodeStates, "social_withdrawal", 0.2);
             } else if ("compromising".equals(disposition.conflictMode())) {
                 addResting(nodeStates, "cognitive_change", 0.3);
-            } else if ("collaborating".equals(disposition.conflictMode())) {
+            } else if (isCollaborating(disposition.conflictMode())) {
                 addResting(nodeStates, "co_regulation", 0.25);
                 addResting(nodeStates, "social_sharing", 0.15);
-            } else if ("competing".equals(disposition.conflictMode())) {
+            } else if (isCompeting(disposition.conflictMode())) {
                 addResting(nodeStates, "response_modulation", 0.25);
                 addResting(nodeStates, "deliberate_provocation", 0.15);
                 addResting(nodeStates, "situation_modification", 0.10);
@@ -259,16 +333,16 @@ public class DispositionWeightMapper {
             }
         }
         if (!conflicting.contains("riskAppetite")) {
-            if ("conservative".equals(disposition.riskAppetite())) {
+            if (isConservative(disposition.riskAppetite())) {
                 addResting(nodeStates, "situation_selection", 0.2);
                 addResting(nodeStates, "attentional_deployment", 0.15);
-            } else if ("bold".equals(disposition.riskAppetite())) {
+            } else if (isBold(disposition.riskAppetite())) {
                 addResting(nodeStates, "situation_modification", 0.3);
                 addResting(nodeStates, "cognitive_change", 0.15);
             }
         }
         if (!conflicting.contains("socialOrient")) {
-            if ("collaborative".equals(disposition.socialOrient())) {
+            if (isCollaborative(disposition.socialOrient())) {
                 addResting(nodeStates, "social_support_seeking", 0.25);
                 addResting(nodeStates, "co_regulation", 0.15);
             } else if ("independent".equals(disposition.socialOrient())) {
@@ -276,7 +350,7 @@ public class DispositionWeightMapper {
                 addResting(nodeStates, "attentional_deployment", 0.15);
             }
         }
-        if ("strict".equals(disposition.ruleFollowing())) {
+        if (isStrict(disposition.ruleFollowing())) {
             addResting(nodeStates, "response_modulation", 0.15);
         }
     }
