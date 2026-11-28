@@ -36,7 +36,10 @@ class InteractionDynamicsSequenceTest {
         for (int i = 1; i < anger.size(); i++) {
             assertThat(anger.get(i)).as("provocation %d", i + 1).isGreaterThanOrEqualTo(anger.get(i - 1));
         }
-        assertThat(anger.get(9)).isGreaterThan(anger.get(0) * 2);
+        // Was "more than twice the first". The amplifiers now share one bounded extra gain and
+        // scale an emotion relative to its own intensity (at most 1 - (1 - i)^2), so ten
+        // provocations raise 0.30 to about 0.55: still a clear rise, no longer toward the ceiling.
+        assertThat(anger.get(9)).isGreaterThan(anger.get(0) * 1.5);
         var p = h.pattern("alice", "bob");
         assertThat(p.patience()).isLessThan(0.25);
         assertThat(p.timesAsked()).isEqualTo(10);

@@ -26,9 +26,11 @@ import java.util.List;
  *       emotions are re-derived from the shifted checks and any negative emotion the shift
  *       strengthens or creates is merged in.</li>
  *   <li>{@link #amplify} — after habituation. The anger family is raised by sensitisation, by
- *       accumulated irritation and, under provocation, by depletion; when a provoking act meets
- *       standing irritation and the appraisal produced no anger-family emotion, irritation itself
- *       is expressed as anger. Interest and joy are damped by boredom.</li>
+ *       accumulated irritation and, under provocation, by depletion, sharing one bounded extra
+ *       gain and scaled relative to each emotion's own intensity, so a faint emotion stays
+ *       faint; when a provoking act meets standing irritation and the appraisal produced no
+ *       anger-family emotion, irritation itself is expressed as anger, at most as strong as the
+ *       act's provocation. Interest and joy are damped by boredom.</li>
  * </ol>
  */
 public final class InteractionModulation {
@@ -84,14 +86,42 @@ public final class InteractionModulation {
                                    result.updatedHabituation(), result.narrative(), shifted);
     }
 
-    /** Multiplier on the anger family: sensitisation × irritation × (depletion under provocation). */
+    /**
+     * Largest extra gain the three amplifiers together may add to the anger family: the gain is
+     * at most {@code 1 + AMPLIFICATION_HEADROOM}. Design choice (one, so that with the raise form
+     * an emotion of intensity {@code i} becomes at most {@code 1 - (1 - i)^2}: a 0.56 reproach at
+     * most 0.81, a 0.1 one at most 0.19).
+     */
+    static final double AMPLIFICATION_HEADROOM = 1.0;
+
+    /**
+     * Gain on the anger family from sensitisation, irritation and (under provocation) depletion.
+     *
+     * <p>The three do not multiply. Each contributes an extra gain no larger than its configured
+     * maximum, and the extras share one headroom: {@code extra = H·(1 − Π(1 − e_k/H))} with
+     * {@code H = AMPLIFICATION_HEADROOM}. One source alone gives its own extra; several together
+     * approach {@code H} without passing it. Multiplying them (the earlier form) let three moderate
+     * states compound to a gain near six, which turned any anger-family emotion into one near the
+     * ceiling. The composition rule is a design choice.
+     */
     public static double angerGain(InteractionDynamics.Assessment a, InteractionDynamics.Provocation p,
                                    InteractionDynamicsConfig config) {
-        double sens = 1.0 + config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
-        double irr = 1.0 + config.irritationAngerGain() * a.effectiveIrritation();
-        double dep = 1.0 + config.depletionAngerGain() * a.depletion() * p.sensitisingWeight();
-        double g = sens * irr * dep;
+        double sens = config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
+        double irr = config.irritationAngerGain() * a.effectiveIrritation();
+        double dep = config.depletionAngerGain() * a.depletion() * p.provocation();
+        double g = 1.0 + sharedExtra(sens, irr, dep);
         return Double.isFinite(g) ? g : 1.0;
+    }
+
+    /** Combines extra gains so that together they approach, but never pass, {@link #AMPLIFICATION_HEADROOM}. */
+    static double sharedExtra(double... extras) {
+        double h = AMPLIFICATION_HEADROOM;
+        double untouched = 1.0;
+        for (double e : extras) {
+            double share = Double.isFinite(e) ? Math.max(0.0, Math.min(1.0, e / h)) : 0.0;
+            untouched *= 1.0 - share;
+        }
+        return h * (1.0 - untouched);
     }
 
     public static AppraisalResult amplify(AppraisalResult result, InteractionDynamics.Assessment a,
@@ -111,10 +141,13 @@ public final class InteractionModulation {
                 out.add(e);
             }
         }
-        if (!anyAnger && p.sensitisingWeight() >= INJECT_PROVOCATION
+        if (!anyAnger && p.provocation() >= INJECT_PROVOCATION
             && a.effectiveIrritation() >= INJECT_IRRITATION) {
-            double sens = 1.0 + config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
-            double intensity = Math.min(1.0, a.effectiveIrritation() * p.sensitisingWeight() * sens);
+            // Irritation voiced as anger is no stronger than the act that provoked it: the
+            // provocation sets the scale and irritation (raised by sensitisation) the share of it.
+            double sens = 1.0 + sharedExtra(config.sensitisationCeiling()
+                                            * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation())));
+            double intensity = p.provocation() * raise(a.effectiveIrritation(), sens);
             if (intensity > 0.01) {
                 out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
                                              EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));

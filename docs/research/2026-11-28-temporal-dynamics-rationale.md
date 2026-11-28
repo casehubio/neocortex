@@ -76,7 +76,12 @@ supplied, otherwise 1: a partner's act is someone's doing). The turn's provocati
                   + 0.10·min(3, tangentRun)·m_t·[off topic, m_t > 0] + 0.25·[interrupted])
                  · (1 + 0.5·(1 − P)) )
 
-and 0 for a repair. `m_t` is the tangent multiplier (section 6). Basis: published finding for the
+and 0 for a repair. `m_t` is the tangent multiplier (section 6). `v` is read from the appraisal as
+made, before patience reshapes it (section 5): impatience already raises `p` through its own boost,
+and reading the reshaped appraisal counted it twice, so that a neutral remark heard by an impatient
+agent counted as an aversive provocation and fed irritation and patience in a loop (the long-run
+audit: a neutral weather remark repeated after 50 insults was ANGER 1.000 on all 50 repetitions).
+Basis: published finding for the
 direction: frustration, i.e. obstruction of a goal, and aversive events instigate anger and
 aggression (Berkowitz 1989, reformulated frustration–aggression); repeated unwanted demands are
 treated as repeated obstruction. All weights, the cap of three and the impatience boost are design
@@ -95,25 +100,30 @@ The code keeps the existing habituation rule (`HabituationResponse`, `remaining 
 intensity))^repetitions`) and adds two things.
 
 1. **Weakened decrement for provoking acts.** For a partner turn, the effective repetition count
-   is multiplied by `1 − w`, with `w = p` (the sensitising weight). A neutral turn (`w ≈ 0`)
-   habituates as before; a fully provoking one does not habituate. With the subsystem live, the
+   is multiplied by `1 − w`, with the sensitising weight `w = 1 − (1 − p)(1 − σ·p)` and
+   `σ = 1 − exp(−0.5·S)` the bounded sensitisation state below: a provoking act resists
+   habituation by its own provocation and, the more the partner's earlier provocations have
+   sensitised the agent, by more. A neutral turn (`p = 0`) habituates as before whatever the
+   state; a fully provoking one does not habituate. With the subsystem live, the
    habituation key includes who the turn came from, so the same words from a second person are
    not a repetition of the first person's act.
 2. **Sensitisation state.** Before a turn,
 
-       S = Σ_k w_k · (0.5 + 0.5·sim_k) · exp(−Δt_k / 15 min)
+       S = Σ_k p_k · (0.5 + 0.5·sim_k) · exp(−Δt_k / 15 min)
 
-   over the partner's earlier turns. The similarity term makes it generalise: a dissimilar act
+   over the partner's earlier turns (their provocations, not their sensitising weights, so the
+   state does not feed itself). The similarity term makes it generalise: a dissimilar act
    from the same source still receives half. It decays with time away (spontaneous recovery).
    It enters the anger-family gain (section 4).
 
 Basis: published model for the two processes and their properties (Groves & Thompson 1970;
 Thompson & Spencer 1966 and Rankin et al. 2009 for habituation). Using `1 − w` to weaken the
-decrement, the half-weight generalisation, the 15-minute time constant and keying habituation by
-source are design choices.
+decrement, the form of `w`, the half-weight generalisation, the 15-minute time constant and keying
+habituation by source are design choices.
 
-Neutral background (no partner) and neutral small talk from a partner still habituate; tests pin
-both.
+Neutral background (no partner) and neutral small talk from a partner still habituate, and so does
+a neutral remark repeated straight after a run of provocations (at most a mild distress, 0.065 in
+the long-run scenario, fading to nothing within ten repetitions); tests pin all three.
 
 ## 4. Irritation: accumulation, spill-over, recovery
 
@@ -127,8 +137,8 @@ Between turns, `I ← I·exp(−Δt/τ_I)` with `τ_I = 30 min × leak`, and `G 
 On a partner turn:
 
     g = clamp(0.30 · gain · (1 + 0.8·depletion) / slack, 0, 0.95)
-    I ← I + g·p·(1 − I)
-    G ← G + g·0.35·p·(1 − G)
+    I ← I + g·p·(1 − I)²
+    G ← G + g·0.35·p·(1 − G)²
     I ← I·(1 − 0.30·q),  G ← G·(1 − 0.15·q)       q = max(0, valence)
     repair: I ← 0.5·I,  G ← 0.75·G
 
@@ -136,7 +146,12 @@ Effective irritation toward partner X: `E_X = 1 − (1 − I_X)(1 − 0.5·G)`. 
 provoked is affected most; a third party only through `G` (displaced irritation); after a break
 `G` has gone (10-minute time constant), so a third party is unaffected.
 
-- Saturating updates keep `I, G` in [0, 1] for any number of provocations.
+- Saturating updates keep `I, G` in [0, 1] for any number of provocations. Each provocation adds a
+  share of the remaining headroom, and that share shrinks with what has built up (the square): a
+  single provocation's effect is unchanged, later ones add less and less. With the earlier
+  `(1 − I)` form, one moderate insult a minute against the 30-minute constant settled near 0.95
+  within ten insults; now effective irritation goes 0.18 (1st), 0.60 (5th), 0.74 (10th), 0.81 (50th)
+  in the long-run scenario. The exponent 2 is a design choice.
 - **Repair releases a good part, not all.** Half of partner irritation and a quarter of general
   irritability. Basis: published finding that apology reduces the victim's anger and aggression
   (Ohbuchi, Kameda & Agarie 1989); the fractions are design choices.
@@ -175,10 +190,15 @@ constant. On a partner turn:
 
     cost = 0.08·min(3, asked − 1)·[request] + 0.10·[already answered]
          + 0.06·min(3, tangentRun)·m_t·[off topic] + 0.12·[interrupted] + 0.08·v·c
-    P ← P − cost · gain · (1 + 0.6d) / slack              (cost > 0)
+    P ← P − min(0.9, cost · gain · (1 + 0.6d) / slack) · P   (cost > 0)
     P ← P − cost                                          (cost < 0: a welcome tangent)
     P ← P + 0.10·(1 + q)·(1 − P)                          (fair turn: no cost, on the point, first ask, non-negative, unprovoking)
     repair: P ← P + 0.30·(1 − P)
+
+Each cost takes a share of the patience that is left, so patience approaches zero with
+diminishing steps instead of being clamped there (the long-run audit: 0 from the 15th insult on;
+now 0.76 at the 5th, 0.59 at the 10th, 0.31 at the 50th). The share form and its cap of 0.9 are
+design choices.
 
 **Patience changes the appraisal, not only its strength.** When the appraisal carries its check
 vector, with impatience `u = 1 − P`:
@@ -258,12 +278,18 @@ Design choice for every threshold.
 
 After habituation, for anger, reproach, hate and resentment:
 
-    gain = (1 + 1.0·(1 − exp(−0.5·S))) · (1 + 1.0·E) · (1 + 0.5·d·w)
+    e_S = 1.0·(1 − exp(−0.5·S)),  e_E = 1.0·E,  e_d = 0.5·d·p
+    gain = 1 + H·(1 − (1 − e_S/H)(1 − e_E/H)(1 − e_d/H)),   H = 1
     intensity ← 1 − (1 − intensity)^gain
 
-The form raises an intensity toward 1 without reaching it. When a provoking act (`w ≥ 0.1`) meets
-standing irritation (`E ≥ 0.15`) and the appraisal produced no anger-family emotion, irritation is
-voiced as anger at `E·w·(1 + sensitisation term)`. Basis: published finding for the direction
+The three sources share one extra gain of at most `H`: one alone gives its own extra, several
+together approach `H` without passing it. The earlier form multiplied them,
+`(1 + e_S)(1 + e_E)(1 + e_d)`, which three moderate states compounded to a gain near six and which
+took a 0.56 reproach to 0.99. The raise form scales an emotion relative to its own intensity, so at
+the largest gain a 0.56 emotion becomes at most 0.81 and a faint one stays faint. When a provoking
+act (`p ≥ 0.1`) meets standing irritation (`E ≥ 0.15`) and the appraisal produced no anger-family
+emotion, irritation is voiced as anger at `p · (1 − (1 − E)^(1 + e_S))`: never stronger than the
+act's own provocation. The headroom `H = 1` and the composition rule are design choices. Basis: published finding for the direction
 (an angry internal state makes aggressive responding more likely, Anderson & Bushman 2002;
 residual arousal intensifies the next reaction, Zillmann 1971; sensitisation raises the response
 to later stimuli, Groves & Thompson 1970); the form and constants are design choices.
@@ -294,7 +320,13 @@ choices.
   strongest current effective irritation or `0.5·G`; refreshed every tick by a foundation-phase
   participant and after every partner turn, cleared below 0.05. Replaced, not added, like the
   existing goal and dissonance biases.
-- **A fix in `MoodOrchestrator`.** When a standing bias has moved the settling point, the
+- **Biases share the range.** Several standing biases (irritation, anticipation, social suspicion,
+  goals, dissonance) combine on each side of the baseline as `span·(1 − Π(1 − b_i/span))` instead
+  of adding and being clamped; and each appraised event moves mood toward a position of its own
+  rather than by a share of the headroom to the cube edge (cognitive-model rationale §3). Under 50
+  insults a minute with the subsystem wired arousal peaked at 0.99 before and 0.89 now; pleasure
+  stayed between −0.45 and −0.63 over the insults instead of the earlier −0.59 to −0.80.
+- **An earlier fix in `MoodOrchestrator`.** When a standing bias has moved the settling point, the
   asymptotic dampening measured its headroom to a point `maxDisplacement` beyond the shifted
   settling point, which can lie outside the PAD cube, so repeated pushes reached the clamp and mood
   pinned at ±1. With a bias present, headroom is now measured to the actual clamp limit. With no

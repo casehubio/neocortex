@@ -620,6 +620,126 @@ suggested change: give it its own block tag or a temporal one.
 13. S03 positivity bias: ADMIRATION intensity is relevance x external standards (`EmotionMapper.java:114-116`),
     0.55 for a mild good event against 0.22 for each negative emotion of the mirror event.
 
+## Since this audit: saturation and unbounded growth
+
+The measurements above are left as they were. This section records what changed for the findings
+about values pinning at a bound (A1, A2, the regulation-effort part of H) and about state that grows
+without limit (D1, D2), with numbers from the same scenarios, scripted models only. "Before" is a run
+of this module on the working tree just before these changes (it already had the fading appraisal and
+the clock-driven resource pool, so a few values differ from the tables above); "after" is the run with
+them. The rationale for every rule is in the cognitive-model rationale (§2.4, §3, §5.1, §5.4) and the
+temporal-dynamics rationale (§2–§5, §9, §11); every constant added is labelled there and in its Javadoc.
+
+**A2 / H (interaction dynamics saturates; finding 19): fixed.** Mechanisms found: (1) provocation was
+read from the appraisal after impatience had reshaped it, so impatience counted twice, and a neutral
+remark heard by an impatient agent (conduciveness 0 shifted to −0.4) became an aversive provocation that
+in turn kept patience at zero and irritation high, a closed loop; (2) the three anger amplifiers
+multiplied (gain up to about six), so any anger-family emotion was raised near 1; (3) patience lost a
+fixed amount per provocation and was clamped at 0; (4) irritation added a share of the headroom per
+provocation, and with one provocation a minute against a 30-minute decay it settled near the ceiling
+within ten. Changes: provocation is read from the act as appraised; the amplifiers share one extra
+gain of at most 1 and raise an emotion relative to its own intensity; irritation voiced as anger is no
+stronger than the act's provocation; patience loses a share of what is left; irritation's share of the
+headroom shrinks with what has built up (`(1 − I)²`); how far a provoking act resists habituation now
+grows with the bounded sensitisation state. S05b-C (50 insults a minute, then 50 neutral remarks):
+
+| | before | after |
+|---|---|---|
+| insult felt, 1st / 5th / 10th / 50th | 0.560 / 0.842 / 0.936 / 0.981 | 0.560 / 0.725 / 0.733 / 0.614 |
+| effective irritation, 1st / 5th / 10th / 50th | 0.182 / 0.758 / 0.952 / 0.977 | 0.182 / 0.599 / 0.738 / 0.810 |
+| patience, 5th / 10th / 20th / 50th | 0.718 / 0.370 / 0.000 / 0.000 | 0.764 / 0.587 / 0.409 / 0.310 |
+| neutral remark, 50 repetitions | ANGER 0.979-1.000 on every one, all regulated | DISTRESS 0.065 on the first, nothing from the 10th |
+| negative relationship signals at the end | 100 | 51 |
+| highest arousal over the run | 0.994 | 0.888 |
+| pleasure during the insults / the neutral remarks | −0.59 to −0.80 / −0.77 to −0.83 | −0.45 to −0.63 / −0.44 to −0.09 |
+
+Repeated provocation still raises irritation (0.60 at the 5th insult, 0.81 at the 50th, room left)
+and lowers patience, and the insult is still felt more strongly at the 10th than the 1st; in the unit
+sequence (`InteractionDynamicsSequenceTest`) ten demands still make the agent short-tempered. Recovery
+is unchanged: over the 60 quiet minutes after the last neutral remark irritation falls from 0.139 to
+0.018 and patience returns from 0.87 to 0.98. Constants added (all design choices): `InteractionModulation.AMPLIFICATION_HEADROOM`
+1.0, `InteractionDynamics.IRRITATION_HEADROOM_EXPONENT` 2, `InteractionDynamics.MAX_PATIENCE_SHARE`
+0.9. `S05bRepetitionWithInteractionDynamicsTest.wiredTheRepeatedNeutralEventStillHabituates` is enabled
+with its assertion restated as the property the rationale gives (a repeated neutral remark habituates:
+below 0.1, never anger-family, falling, nothing in the last 30 repetitions; "no emotion at all on any
+repetition" was stricter than that); `wiredIrritationKeepsRisingWithoutReachingTheCeiling` is new.
+
+**A1 (mild input drives mood near the PAD boundary; finding 4): fixed.** Mechanisms found: each event
+added a share of the headroom to the cube edge with no position of its own, so a mild event every
+minute against a 20-minute decay integrated to 0.85 of the way to the edge; the headroom was measured
+to `baseline ± maxDisplacement`, which for a profile resting near an edge lay outside the cube, so mood
+reached the clamp; and a regulation shift (the regulated emotion's whole PAD change, applied
+undamped) and the appraisal's push (damped) were on different scales, so under repeated regulated
+insults pleasure moved up. Changes: each event has its own position, about twice its step from rest
+for a mild event and short of the edge for any event, and mood moves toward it but never past it; the
+limit is where the axis is actually clamped; one tick's signals are summed and applied once; a
+regulation shift is the change it makes to the appraisal's emotion centre (`EmotionCentre`);
+standing biases share the room on each side of the baseline instead of adding. Constant added:
+`MoodOrchestrator.EVENT_REACH` 0.5 (design choice).
+
+| mood | before | after |
+|---|---|---|
+| mild positive stream settled P / A / D (neutral) | +0.854 / 0.914 / −0.615 | +0.347 / 0.382 / −0.129 |
+| mild negative stream settled P / A / D (neutral) | −0.401 / 0.601 / +0.287 | −0.194 / 0.349 / +0.100 |
+| positive stream, anxious-cautious highest A / lowest D | 1.000 / −1.000 | 0.539 / −0.509 |
+| positive stream, bold-calm highest P | 1.000 | 0.745 |
+| insult repetition, anxious-cautious highest A | 1.000 | 0.645 |
+| one attack from rest, change in P / A (neutral) | −0.304 / +0.715 | −0.304 / +0.500 |
+
+The attack's arousal step is smaller because regulation now takes back its share of the appraisal's
+emotion centre (the fear is regulated on the same tick); the pleasure step is unchanged. Side effects
+on findings outside this work, not fixed by it: S03's mean pleasure under alternating events is
++0.213 (was +0.477), so the positivity bias (finding 3) remains but is smaller; S10's pleasure at
+the end of the friendly run is +0.334 (was +0.746); in S12-A the bad news one hour after the exam now
+lowers pleasure (−0.252 to −0.543) where it raised it before (−0.252 to −0.179, the open question J2;
+the cause was the regulation shift's scale).
+
+**H (regulation effort rises as the emotion fades; finding 8): fixed.** Mechanism: the discrepancy
+was `|intensity − 0.3|`, so an emotion that had habituated below the target counted as a discrepancy
+too. Change: only the excess above the target counts (`EmotionRegulationTickParticipant.discrepancy`;
+counting one side only is a design choice; the 0.3 and the effort law are Bosse et al. 2010). S05 (the
+insult habituating, interaction dynamics off): effort 0.186 / 0.064 / 0.083 / 0.168 / 0.210 at
+repetitions 1 / 5 / 10 / 20 / 50 before, 0.186 / 0.064 / 0 / 0 / 0 after; repetitions regulated 50
+before, 7 after. One consequence: the mild negative stream of S02 (emotions near 0.22) is no longer
+regulated at all, so it no longer teaches CAPS; `S02SteadyStreamTest.capsWeightsConverge` (finding 6)
+now passes for that reason, and is left disabled because finding 6 was not part of this work.
+
+**D1 (mood history grows for ever; finding 18): fixed.** Change: the mood persister is handed a mood
+only when it has moved at least 0.02 (PAD distance) from the last one handed to it
+(`CognitionCore.MOOD_HISTORY_STEP`, design choice); the last recorded mood is part of the agent
+snapshot (`CoreSnapshot.lastPersistedMood`). Memories after one attack at +0 / +70 / +300 / +600
+minutes: 2 / 37 / 152 / 302 before, 2 / 20 / 21 / 21 after. S02 over 600 ticks: 451 before, 21 (mild
+positive) and 17 (mild negative) after; S12-A over 384 hourly ticks: 398 before, 34 after.
+
+**D2 (per-stimulus habituation grows with every distinct observation): fixed.** Change: an entry whose
+remaining repetitions have recovered below 0.01 is dropped, and past 512 stimuli per agent the least
+recently seen are dropped (`AppraisalTickParticipant.RECOVERED_REPETITIONS`, `MAX_TRACKED_STIMULI`,
+design choices). S02 negative run: `lastSeen` 301 entries after 300 exchanges before, 201 after (about
+3.3 hours of stimuli at one a minute, then steady); 10,000 distinct stimuli twenty seconds apart (unit
+test): 512 at most.
+
+**D3 (one regulation-history node per regulated exchange; every experience graduating to its own
+node; one CBR case per exchange): not fixed, needs a design decision.** Fewer exchanges are regulated
+now (S02 negative run: MindMap nodes 301 before, 1 after, because the mild emotions are below the
+target), but each regulated exchange still writes one history node for ever. Options for regulation
+history: keep the most recent N per agent (the participant already reads only the last 5), or fold
+older outcomes into one running record per (strategy, emotion family) holding counts and mean
+effectiveness, or let memory hygiene supersede outcomes older than a horizon. For graduation: merge a
+graduating experience into an existing node of the same subject and kind (raising its confidence and
+corroboration instead of adding a node), or graduate only when an experience adds something a node of
+that subject does not already hold. The CBR cases (299 over 300 exchanges in S02, unchanged) were not
+traced to their writer here; `StrategyMemory` stores engagement evidence per exchange and is the likely
+one.
+
+Test status after these changes: 58 tests in the module, 42 pass, 16 disabled. Enabled: finding 4
+(`S02SteadyStreamTest.positiveStreamMoodSettlesShortOfTheBoundary`), finding 8
+(`S05RepetitionTest.regulationEffortFollowsTheEmotion`), finding 18
+(`S04ShockRecoveryTest.moodHistoryStopsGrowingOnceMoodIsBack`), finding 19 (as described above).
+Existing assertions changed, each with a comment: `S02SteadyStreamTest.resourcePoolReachesEquilibriumAndRecovers`
+(`isLessThanOrEqualTo`, since the pool can now stay at 0) and `S05RepetitionTest.theNeutralEventRaisesNothing`
+(the regulation log counts the insults still above the target, not all 50); the harness's copy of the
+effort formula now calls the participant's.
+
 ## 5. Reproducing
 
 ```bash

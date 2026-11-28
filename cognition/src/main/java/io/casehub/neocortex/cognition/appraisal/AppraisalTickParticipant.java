@@ -299,9 +299,13 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
         io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;
         if (assessment != null) {
+            // Provocation is read from the act as appraised, before impatience reshapes the
+            // appraisal: impatience already raises provocation through its own boost, and
+            // reading the reshaped appraisal counted it twice and made a neutral remark heard
+            // by an impatient agent count as an aversive provocation.
+            provocation = dynamics.provocation(assessment, result);
             result = io.casehub.neocortex.cognition.interaction.InteractionModulation.shiftAppraisal(
                     result, assessment, dynamics.config(), partner, clock.instant());
-            provocation = dynamics.provocation(assessment, result);
         }
 
         // Habituation: the same stimulus met again draws a weaker response, unless it is strong
@@ -348,6 +352,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         freshThisTick.add(agentKey);
         contexts.put(agentKey, appraisalContext);
         habituationStates.put(agentKey, result.updatedHabituation());
+        boundHabituation(agentKey, clock.instant());
         lastTickTimes.put(agentKey, clock.instant());
         if (context.tickEventRef() != null) {
             resultEventRefs.put(agentKey, context.tickEventRef());
@@ -372,6 +377,60 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         }
 
         generateCapacityFrustration(context);
+    }
+
+    /**
+     * A stimulus whose remaining repetitions have recovered below this carries no habituation:
+     * the response to it is at least 99% of the unhabituated response at any rate and intensity
+     * short of the extremes. Its entry is dropped. Design choice; the recovery itself is
+     * {@link HabituationResponse#RECOVERY_HALF_LIFE}.
+     */
+    static final double RECOVERED_REPETITIONS = 0.01;
+    /**
+     * Most stimuli whose habituation is kept per agent; beyond it the least recently seen are
+     * dropped. Design choice: far more distinct stimuli than recover within a few hours at the
+     * rate one agent is appraised.
+     */
+    public static final int MAX_TRACKED_STIMULI = 512;
+
+    /**
+     * Keeps the agent's habituation bounded by what it is for. An entry whose repetitions have
+     * recovered carries no information and is dropped; past {@link #MAX_TRACKED_STIMULI} the
+     * least recently seen are dropped. A count with no time of its own (added by the strategy
+     * under its own key) is timed from now.
+     */
+    void boundHabituation(String agentKey, java.time.Instant now) {
+        var hab = habituationStates.get(agentKey);
+        if (hab == null) {return;}
+        var seen = lastSeen.computeIfAbsent(agentKey, k -> new ConcurrentHashMap<>());
+        for (var hash : hab.observationCounts().keySet()) {seen.putIfAbsent(hash, now);}
+        seen.entrySet().removeIf(e -> {
+            int count = hab.observationCounts().getOrDefault(e.getKey(), 0);
+            return HabituationResponse.effectiveRepetitions(count, java.time.Duration.between(e.getValue(), now))
+                   < RECOVERED_REPETITIONS;
+        });
+        if (seen.size() > MAX_TRACKED_STIMULI) {
+            var oldest = new ArrayList<>(seen.entrySet());
+            oldest.sort(Map.Entry.comparingByValue());
+            for (int i = 0; i < oldest.size() - MAX_TRACKED_STIMULI; i++) {seen.remove(oldest.get(i).getKey());}
+        }
+        if (seen.size() == hab.observationCounts().size() && seen.keySet().containsAll(hab.observationCounts().keySet())) {return;}
+        var counts = new java.util.HashMap<String, Integer>();
+        var novelty = new java.util.HashMap<String, Double>();
+        for (var hash : seen.keySet()) {
+            Integer c = hab.observationCounts().get(hash);
+            if (c != null) {counts.put(hash, c);}
+            Double n = hab.noveltyScores().get(hash);
+            if (n != null) {novelty.put(hash, n);}
+        }
+        seen.keySet().retainAll(counts.keySet());
+        habituationStates.put(agentKey, new HabituationState(counts, novelty));
+    }
+
+    /** Stimuli whose habituation is currently kept for the agent. */
+    public int trackedStimuli(String agentId, String tenantId) {
+        var seen = lastSeen.get(agentId + ":" + tenantId);
+        return seen == null ? 0 : seen.size();
     }
 
     public Optional<ChannelWeightProfile> currentChannelWeights(String agentId, String tenantId) {

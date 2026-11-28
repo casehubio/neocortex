@@ -98,6 +98,8 @@ Basis: published findings. Thompson & Spencer (1966) set out these properties of
 
 Limit: a stimulus is "the same" only if its normalised text matches. Two descriptions of one event do not habituate each other.
 
+**Bounded by what it is for.** A stimulus whose remaining repetitions have recovered below 0.01 carries no habituation (the response to it is within about one per cent of the unhabituated one) and its entry is dropped; past 512 stimuli per agent the least recently seen are dropped (`AppraisalTickParticipant.boundHabituation`, `RECOVERED_REPETITIONS`, `MAX_TRACKED_STIMULI`). With the 30-minute half-life a stimulus seen once is dropped after about 3.3 hours. Both values are design choices. The long-run audit found one entry per distinct observation text kept for ever (301 after 300 exchanges); at one new stimulus a minute the map now holds about 200, and never more than 512.
+
 ### 2.5 Anticipation
 
 An agent feels something now about dated events that have not happened. `Anticipation` derives a prospect from each upcoming event the agent knows about.
@@ -156,11 +158,16 @@ Status: that emotion is the short-lived state and mood the longer one is the ALM
 Mood is a point in pleasure–arousal–dominance space (Mehrabian 1996). Emotions project to PAD through the ALMA table (Gebhard 2005).
 
 - **Decay.** Mood decays exponentially toward the agent's baseline in wall-clock time, before new signals are applied.
-- **Signals.** An appraised emotion moves mood once (`DirectShift`). A regulated emotion moves it back by the change in that emotion's intensity (`RegulatedShift`).
-- **Standing biases.** A condition that persists moves the point mood settles toward for as long as it lasts. Each source (goal emotions, dissonance) has one bias that is replaced, not added, each time it reports, and removed when the condition ends. The settling point is clamped to the PAD cube.
+- **Signals.** An appraised emotion moves mood once (`DirectShift`), by the intensity-weighted centre of its emotions' PAD projections (`EmotionCentre`). A regulated emotion moves it back by the change regulation makes to that same centre (`RegulatedShift`), so regulation takes back at most what the appraisal added. (The earlier signal was the regulated emotion's whole PAD change; for one emotion among several that removed more than the appraisal had added, and a run of regulated insults moved pleasure up.)
+- **One tick, one push.** The signals of a tick are summed and applied once, so a regulation that undoes part of an appraisal is netted against it before any bound applies.
+- **Each event has a position of its own.** A push away from the settling point moves mood toward the event's own position, `room·(1 − exp(−δ / (0.5·room)))` beyond the settling point, where `δ` is the step the event takes from rest and `room` the distance to the edge of the axis (the PAD cube and the baseline's maximum displacement): about `2δ` for a mild event, approaching but never reaching the edge for a strong one. From rest an event moves mood by exactly `δ`; mood never passes the event's position, and mood already beyond it is left alone. A steady stream therefore settles at a point set by the strength of its events and the decay between them. A push toward the settling point is applied in full. (`MoodOrchestrator.push`, `EVENT_REACH = 0.5`.)
+- **Standing biases.** A condition that persists moves the point mood settles toward for as long as it lasts. Each source (goal emotions, dissonance, anticipation, irritation, social suspicion) has one bias that is replaced, not added, each time it reports, and removed when the condition ends. Several biases share the room on each side of the baseline: pulls in one direction combine as `span·(1 − Π(1 − b_i/span))`, so one bias is applied as it is and several approach the edge together without reaching it.
 - **One input per event.** When appraisal is live, the separate post-turn mood appraisal does not run.
+- **History.** The factory's mood persister is handed a mood only when it has moved at least 0.02 (Euclidean, in PAD) from the last mood handed to it (`CognitionCore.MOOD_HISTORY_STEP`); exponential decay never lands exactly on the baseline, and the earlier rule wrote one memory a tick for ever after a single event.
 
-Basis: published model for the PAD space and the ALMA projection. Treating persistent conditions as a shift of the settling point follows the reading of dissonance as an aversive state that lasts until resolved (Festinger 1957; Elliot & Devine 1994). The decay rate and bias caps are design choices.
+Basis: published model for the PAD space and the ALMA projection. Treating persistent conditions as a shift of the settling point follows the reading of dissonance as an aversive state that lasts until resolved (Festinger 1957; Elliot & Devine 1994). ALMA (Gebhard 2005) also moves mood toward the centre of the active emotions; it additionally pushes mood further when mood is already beyond that centre, which this model deliberately does not do. The decay rate, `EVENT_REACH`, the exponential form, the composition rule for biases, the summing of one tick's signals and the 0.02 history step are design choices.
+
+Measured (long-run audit, scripted appraisals, one mild positive exchange a minute for 300 minutes): mood settled at P +0.854, A 0.914, D −0.615 before, and settles at P +0.347, A 0.382, D −0.129 now; the anxious-cautious profile reached A 1.000 and D −1.000 before and peaks at A 0.539, D −0.509 now; the bold-calm profile reached P 1.000 before and 0.745 now. A single attack still moves a rested mood by P −0.304. The mood memories written over 600 minutes after one attack went from 302 to 21.
 
 **Interaction quality.** An exchange is positive or negative by the sign of its valence; arousal says how strongly it was felt. A hostile exchange is unpleasant and arousing, and is negative. Basis: the circumplex reading of affect (Russell 1980). The 0.05 neutral band is a design choice.
 
@@ -268,9 +275,9 @@ Basis: design choice for every modifier size. The direction of each follows the 
 
 ### 5.1 When regulation happens
 
-Regulation effort is proportional to how far the strongest non-positive emotion is from baseline, reduced by fatigue.
+Regulation effort is proportional to how far the strongest non-positive emotion is above the intensity regulation aims for (0.3), reduced by fatigue: `effort = 0.5·(1 − depletion)·max(0, intensity − 0.3) / 0.7`. An emotion at or below 0.3 needs no effort and is not regulated.
 
-Basis: published model. Bosse, Pontier & Treur (2010), a computational form of Gross's process model.
+Basis: published model. Bosse, Pontier & Treur (2010), a computational form of Gross's process model, gives effort proportional to the discrepancy from a desired level, and the 0.3 level. In that model the discrepancy is signed and the desired level is pursued from both sides; counting only the excess above it (regulation turns a felt emotion down; up-regulating a faint negative emotion is not modelled) is a design choice. The long-run audit found that with the absolute discrepancy effort rose as a repeated insult habituated (0.064 at intensity 0.39, 0.210 at 0.007) and every faint repetition was regulated and charged the pool; now effort is 0.186 at 0.56, 0.064 at 0.39 and zero once the emotion has faded to 0.3 or below (all 50 repetitions regulated before, 7 now).
 
 ### 5.2 Choosing a strategy
 
@@ -295,7 +302,7 @@ Basis: published model. Lazarus & Folkman (1984): coping is a cycle of appraisal
 
 ### 5.4 Effects of regulation
 
-A successful regulation records the outcome, replaces the felt-state wording, charges the shared resource pool, writes history, shifts mood by the change in the regulated emotion, and teaches the CAPS network.
+A successful regulation records the outcome, replaces the felt-state wording, charges the shared resource pool, writes history, shifts mood by the change it makes to the appraisal's emotion centre (§3), and teaches the CAPS network.
 
 Basis: published model for effort drawing on a limited resource (Hockey 1997, compensatory control). That regulation changes the emotion itself, and therefore mood, is Gross (1998).
 

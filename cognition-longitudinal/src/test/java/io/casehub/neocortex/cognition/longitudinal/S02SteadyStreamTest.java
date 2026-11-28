@@ -47,9 +47,7 @@ class S02SteadyStreamTest {
         assertThat(neg.max("P", STREAM - 50, STREAM) - neg.min("P", STREAM - 50, STREAM)).isLessThan(0.01);
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 4: a mild positive stream (relevance 0.55, conduciveness +0.40) settles mood at "
-            + "P=+0.854 A=+0.914 D=-0.615 within 25 exchanges, near the PAD boundary; the matching mild negative stream "
-            + "settles at P=-0.401 A=+0.601 D=+0.287. See S03 for the cause (ADMIRATION at relevance x external-standards).")
+    // Was finding 4 of the audit; fixed by letting an event carry mood at most to its own position.
     @Test
     void positiveStreamMoodSettlesShortOfTheBoundary() {
         for (var c : Scenarios.moodColumns()) {
@@ -92,7 +90,10 @@ class S02SteadyStreamTest {
     void resourcePoolReachesEquilibriumAndRecovers() {
         double slope = (neg.d(STREAM - 1, "pool") - neg.d(STREAM - 51, "pool")) / 50;
         assertThat(slope).as("pool slope over the last 50 exchanges").isLessThan(1e-4);
-        assertThat(neg.lastD("pool")).as("pool 300 minutes after the stream").isLessThan(neg.d(STREAM - 1, "pool") / 2);
+        // isLessThanOrEqualTo (was isLessThan): with regulation effort counted only above the
+        // target intensity the mild negative stream (emotions near 0.22) no longer draws on the
+        // pool at all, so both values can be 0.
+        assertThat(neg.lastD("pool")).as("pool 300 minutes after the stream").isLessThanOrEqualTo(neg.d(STREAM - 1, "pool") / 2);
     }
 
     @org.junit.jupiter.api.Disabled("FINDING 6: CAPS weights do not converge under a steady stream. Regulation teaches "

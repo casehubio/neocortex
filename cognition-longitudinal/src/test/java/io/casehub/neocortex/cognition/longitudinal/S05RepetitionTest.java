@@ -45,10 +45,11 @@ class S05RepetitionTest {
     static double regulationEffort(LongRunPipeline p, double depletion) {
         var fresh = p.appraisal().freshResult(AGENT, LongRunPipeline.TENANT);
         if (fresh.isEmpty()) {return 0.0;}
-        double maxDiscrepancy = fresh.get().emotions().stream()
+        // The participant's own formula (was a copy of the old |intensity - 0.3| form).
+        double peak = fresh.get().emotions().stream()
                 .filter(e -> e.pad().pleasure() <= 0 || e.intensity() > 0.75)
-                .mapToDouble(e -> Math.abs(e.intensity() - 0.3)).max().orElse(0.0);
-        return 0.5 * (1.0 - depletion) * maxDiscrepancy / 0.7;
+                .mapToDouble(e -> e.intensity()).max().orElse(0.0);
+        return io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.effort(peak, depletion);
     }
 
     @Test
@@ -67,13 +68,15 @@ class S05RepetitionTest {
             assertThat(rec.d(i, "n_emotions")).isZero();
             assertThat(rec.d(i, "reg_effort")).isZero();
         }
-        assertThat(p.model.regulationLog).hasSize(N);
+        // Was hasSize(N): every habituated insult was regulated. Now only the insults still
+        // felt above regulation's target intensity are, so fewer than N; none of the neutral ones.
+        int regulated = 0;
+        for (int i = 0; i < N; i++) {if (rec.d(i, "reg_effort") >= 0.01) {regulated++;}}
+        assertThat(regulated).isLessThan(N);
+        assertThat(p.model.regulationLog).hasSize(regulated);
     }
 
-    @Disabled("FINDING 8: regulation effort grows as the emotion fades. Effort is alpha x |intensity - 0.3| / 0.7, so an "
-            + "emotion below the 0.3 'baseline' counts as a discrepancy too: reproach at 0.56 gets effort 0.186, at 0.294 "
-            + "effort 0.053, habituated to 0.006 effort 0.150 (with depletion 0.30 by then; 0.210 at depletion 0). "
-            + "All 50 habituated repetitions were regulated (50 model calls) and charged the pool, to 0.298.")
+    // Was finding 8 of the audit; fixed by counting only the excess above regulation's target intensity.
     @Test
     void regulationEffortFollowsTheEmotion() {
         assertThat(rec.d(N - 1, "reg_effort")).isLessThan(rec.d(0, "reg_effort") / 4);

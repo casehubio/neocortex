@@ -147,19 +147,26 @@ public class MoodOrchestrator {
             }
         }
 
-        // Then apply fresh signals with direction-aware asymptotic dampening
+        // Then the tick's signals. They are summed first and applied once, so that a regulation
+        // shift undoing part of an appraisal is netted against that appraisal before the bound
+        // applies (applied one by one, the push away was damped and the undo was not, and mood
+        // drifted the wrong way under a run of regulated events).
         var eb = effectiveBaseline(state);
-        double maxDisp = config.maxDisplacement();
+        double dp = 0.0, da = 0.0, dd = 0.0;
         for (var signal : drained) {
-            p = dampenedAdd(p, signal.pleasureDelta(), eb.pleasure(), maxDisp, state.baseline.pleasure());
-            a = dampenedAdd(a, signal.arousalDelta(), eb.arousal(), maxDisp, state.baseline.arousal());
-            d = dampenedAdd(d, signal.dominanceDelta(), eb.dominance(), maxDisp, state.baseline.dominance());
+            dp += signal.pleasureDelta();
+            da += signal.arousalDelta();
+            dd += signal.dominanceDelta();
             if (signal instanceof MoodSignal.DirectShift ds) {
                 cause = ds.cause();
             } else if (signal instanceof MoodSignal.InteractionAppraisal ia && ia.cause() != null) {
                 cause = ia.cause();
             }
         }
+        double maxDisp = config.maxDisplacement();
+        p = push(p, dp, eb.pleasure(), lower(state.baseline.pleasure(), maxDisp), upper(state.baseline.pleasure(), maxDisp));
+        a = push(a, da, eb.arousal(), lower(state.baseline.arousal(), maxDisp), upper(state.baseline.arousal(), maxDisp));
+        d = push(d, dd, eb.dominance(), lower(state.baseline.dominance(), maxDisp), upper(state.baseline.dominance(), maxDisp));
 
         p = clampAxis(p, state.baseline.pleasure(), config.maxDisplacement());
         a = clampAxis(a, state.baseline.arousal(), config.maxDisplacement());
@@ -195,44 +202,96 @@ public class MoodOrchestrator {
     }
 
     /**
-     * Adds a signal with asymptotic dampening: a push away from the settling point is scaled by
-     * the share of headroom left before the limit in that direction. The limit is where the axis
-     * is clamped (the PAD cube, and the baseline's maximum displacement). When a standing bias
-     * has moved the settling point, the headroom is measured to that same limit, not to a point
-     * {@code maxDisplacement} beyond the shifted settling point, which can lie outside the cube;
-     * otherwise repeated pushes reach the clamp and mood pins at the boundary.
+     * How far beyond the settling point an event can carry mood, relative to the step it takes
+     * from rest. An event that moves a rested mood by {@code δ} has its own position at
+     * {@code room·(1 − exp(−δ / (EVENT_REACH·room)))} from the settling point, {@code room} being
+     * the distance to the edge of the axis in the push's direction: about {@code δ / EVENT_REACH}
+     * for a mild event, approaching but never reaching the edge for a strong one. Design choice
+     * (0.5: a steady stream of mild events settles near one and a half to two times the step of
+     * one, well inside the PAD cube; the exponential is the same saturating shape as the other
+     * bounded accumulators here).
      */
-    private static double dampenedAdd(double current, double delta,
-                                      double effectiveBaseline, double maxDisplacement, double baseline) {
-        double  displacement = current - effectiveBaseline;
-        boolean pushingAway  = (delta > 0 && displacement >= 0) || (delta < 0 && displacement <= 0);
-        if (!pushingAway) {return current + delta;}
-        if (effectiveBaseline == baseline) {
-            // No standing bias: headroom relative to the settling point, as always.
-            double headroom = Math.max(0.0, (maxDisplacement - Math.abs(displacement)) / maxDisplacement);
-            return current + delta * headroom;
-        }
-        double limit = delta > 0 ? Math.min(1.0, baseline + maxDisplacement)
-                                 : Math.max(-1.0, baseline - maxDisplacement);
-        double span = Math.abs(limit - effectiveBaseline);
-        if (span < 1e-9) {return current;}
-        double headroom = Math.max(0.0, Math.abs(limit - current) / span);
-        return current + delta * Math.min(1.0, headroom);
+    static final double EVENT_REACH = 0.5;
+
+    /**
+     * Applies one tick's net delta on one axis.
+     *
+     * <p>A push away from the settling point moves mood toward the event's own position (see
+     * {@link #EVENT_REACH}), closing the share of the distance that takes a rested mood exactly
+     * {@code δ} (all of it, for an event so strong that its position is less than {@code δ}).
+     * Mood never passes that position: a mild event repeated does not carry mood further than a
+     * mild event can, and mood already beyond it (after a stronger event) is left where it is.
+     * A steady stream therefore settles at a point set by the strength of its events and by the
+     * decay between them, not at the edge of the cube. ALMA (Gebhard 2005) also moves mood
+     * toward the centre of the active emotions; it additionally pushes mood further when mood is
+     * already beyond that centre, which this rule deliberately does not do. A push toward the
+     * settling point is applied in full, as before.
+     *
+     * <p>The limits are where the axis is clamped: the PAD cube and the baseline's maximum
+     * displacement. The earlier form measured headroom to {@code baseline ± maxDisplacement},
+     * which for a profile resting near an edge (an anxious resting arousal of 0.27) lay beyond
+     * the cube, so mood reached the clamp and pinned at ±1; and it let each event add a share of
+     * the remaining headroom with no position of its own, so a mild event every minute against a
+     * 20-minute decay settled at 0.85 of the way to the edge.
+     */
+    static double push(double current, double delta, double settling, double lower, double upper) {
+        if (delta == 0.0 || !Double.isFinite(delta)) {return current;}
+        double displacement = current - settling;
+        boolean towardSettling = (delta > 0 && displacement < 0) || (delta < 0 && displacement > 0);
+        if (towardSettling) {return current + delta;}
+        double room = delta > 0 ? upper - settling : settling - lower;
+        if (room < 1e-9) {return current;}
+        double reach = room * (1.0 - Math.exp(-Math.abs(delta) / (EVENT_REACH * room)));
+        if (reach < 1e-12) {return current;}
+        double target = settling + Math.signum(delta) * reach;
+        double remaining = (target - current) * Math.signum(delta);
+        if (remaining <= 0.0) {return current;}
+        double share = Math.min(1.0, Math.abs(delta) / reach);
+        return current + Math.signum(delta) * share * remaining;
     }
 
+    private static double lower(double baseline, double maxDisplacement) {
+        return Math.max(-1.0, baseline - maxDisplacement);
+    }
 
+    private static double upper(double baseline, double maxDisplacement) {
+        return Math.min(1.0, baseline + maxDisplacement);
+    }
+
+    /**
+     * The point mood settles toward: the baseline moved by every standing bias. The biases share
+     * the room on each side of the baseline instead of adding and being clamped: on each axis
+     * the pulls in one direction combine as {@code span·(1 − Π(1 − b_i/span))}, {@code span}
+     * being the distance from the baseline to the limit on that side. One bias is applied as it
+     * is; several approach the limit together without reaching it, and opposite pulls offset.
+     * The composition rule is a design choice.
+     */
     private io.casehub.neocortex.memory.mood.MoodBaseline effectiveBaseline(AgentMoodState state) {
         var base = state.baseline;
         if (state.standingBiases.isEmpty()) {return base;}
-        double p = base.pleasure(), a = base.arousal(), d = base.dominance();
+        double maxDisp = config.maxDisplacement();
+        double[] up = {1.0, 1.0, 1.0};
+        double[] down = {1.0, 1.0, 1.0};
+        double[] b0 = {base.pleasure(), base.arousal(), base.dominance()};
         for (double[] bias : state.standingBiases.values()) {
-            p += bias[0];
-            a += bias[1];
-            d += bias[2];
+            for (int i = 0; i < 3; i++) {
+                double v = bias[i];
+                if (!Double.isFinite(v) || v == 0.0) {continue;}
+                double span = v > 0 ? upper(b0[i], maxDisp) - b0[i] : b0[i] - lower(b0[i], maxDisp);
+                if (span <= 1e-9) {continue;}
+                double share = Math.min(1.0, Math.abs(v) / span);
+                if (v > 0) {up[i] *= 1.0 - share;} else {down[i] *= 1.0 - share;}
+            }
         }
-        // The settling point must stay inside the PAD cube however many sources pull on it.
+        double[] out = new double[3];
+        for (int i = 0; i < 3; i++) {
+            double spanUp = upper(b0[i], maxDisp) - b0[i];
+            double spanDown = b0[i] - lower(b0[i], maxDisp);
+            out[i] = b0[i] + spanUp * (1.0 - up[i]) - spanDown * (1.0 - down[i]);
+        }
         return new io.casehub.neocortex.memory.mood.MoodBaseline(
-                Math.max(-1.0, Math.min(1.0, p)), Math.max(-1.0, Math.min(1.0, a)), Math.max(-1.0, Math.min(1.0, d)));
+                Math.max(-1.0, Math.min(1.0, out[0])), Math.max(-1.0, Math.min(1.0, out[1])),
+                Math.max(-1.0, Math.min(1.0, out[2])));
     }
 
 

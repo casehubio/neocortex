@@ -59,7 +59,9 @@ class MoodOrchestratorTest {
         assertThat(result).isInstanceOf(MoodTick.Updated.class);
         var updated = (MoodTick.Updated) result;
         assertThat(updated.signalsApplied()).isEqualTo(2);
-        assertThat(updated.moodState().pleasure()).isCloseTo(0.44, within(0.01));
+        // The tick's signals are summed (0.5) and applied once from rest, so the full sum is
+        // applied. Was 0.44 when each was damped separately against the headroom the previous left.
+        assertThat(updated.moodState().pleasure()).isCloseTo(0.5, within(0.01));
         assertThat(updated.moodState().arousal()).isCloseTo(0.0, within(0.01));
         assertThat(updated.moodState().dominance()).isCloseTo(0.1, within(0.01));
     }
@@ -82,7 +84,9 @@ class MoodOrchestratorTest {
         var result = orchestrator.tick("agent-1", "tenant-1");
         assertThat(result).isInstanceOf(MoodTick.Updated.class);
         var updated = (MoodTick.Updated) result;
-        assertThat(updated.moodState().pleasure()).isEqualTo(1.0);
+        // An event's own position approaches the edge of the cube without reaching it:
+        // 1 - exp(-1.5 / 0.5) = 0.950. Mood goes there, not onto the edge (was 1.0).
+        assertThat(updated.moodState().pleasure()).isCloseTo(0.950, within(0.001)).isLessThan(1.0);
     }
 
     @Test void tick_clampsNegativeToMaxDisplacement() {
@@ -92,7 +96,8 @@ class MoodOrchestratorTest {
 
         var result = orchestrator.tick("agent-1", "tenant-1");
         var updated = (MoodTick.Updated) result;
-        assertThat(updated.moodState().pleasure()).isEqualTo(-1.0);
+        // As above, on the negative side (was -1.0).
+        assertThat(updated.moodState().pleasure()).isCloseTo(-0.950, within(0.001)).isGreaterThan(-1.0);
     }
 
     @Test void tick_clampsRelativeToBaseline() {
@@ -106,7 +111,9 @@ class MoodOrchestratorTest {
 
         var result = orch.tick("agent-1", "tenant-1");
         var updated = (MoodTick.Updated) result;
-        assertThat(updated.moodState().pleasure()).isCloseTo(0.8, within(0.01));
+        // The limit is baseline + maxDisplacement = 0.8; the event's position is
+        // 0.3 * (1 - exp(-0.5 / 0.15)) = 0.289 beyond the baseline, short of the limit (was 0.8).
+        assertThat(updated.moodState().pleasure()).isCloseTo(0.789, within(0.01)).isLessThan(0.8);
     }
 
     @Test void tick_decaysTowardBaseline() {

@@ -124,6 +124,23 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     static final double D_MAX = 1.0 - BASELINE_INTENSITY;
     // Default willingness to regulate (α_n in Bosse). Personality-dependent: high neuroticism → higher α.
     static final double DEFAULT_ALPHA = 0.5;
+    /**
+     * How far an emotion is above the intensity regulation is trying to bring it to. In Bosse,
+     * Pontier & Treur (2010) the discrepancy is signed (the desired level is pursued from both
+     * sides); here only the excess counts: regulation turns a felt emotion down, and an emotion
+     * that has already faded below the target needs no effort. Using the absolute value made a
+     * habituated, nearly gone emotion count as a discrepancy, so effort rose as the emotion
+     * faded. One-sided discrepancy is a design choice; the baseline 0.3 is from Bosse et al.
+     */
+    public static double discrepancy(double intensity) {
+        return Double.isFinite(intensity) ? Math.max(0.0, intensity - BASELINE_INTENSITY) : 0.0;
+    }
+
+    /** Regulation effort for an emotion of this intensity at this depletion: α·d/d_max, α = 0.5(1 − depletion). */
+    public static double effort(double intensity, double depletion) {
+        return DEFAULT_ALPHA * (1.0 - depletion) * discrepancy(intensity) / D_MAX;
+    }
+
     // Noise floor: skip regulation when effort is negligible (cost optimization, not a theoretical gate)
     static final double EFFORT_NOISE_FLOOR = 0.01;
     static final double SAFETY_FATIGUE_THRESHOLD = 0.7;
@@ -283,7 +300,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         double maxDiscrepancy = appraisal.get().emotions().stream()
                                          .filter(e -> e.pad().pleasure() <= 0
                                                       || e.intensity() > SAFETY_INTENSITY_THRESHOLD)
-                                         .mapToDouble(e -> Math.abs(e.intensity() - BASELINE_INTENSITY))
+                                         .mapToDouble(e -> discrepancy(e.intensity()))
                                          .max().orElse(0.0);
         if (maxDiscrepancy == 0.0) {return;}
 
@@ -489,7 +506,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         } else {
             LOG.fine(() -> String.format("coping → direct effect: agent=%s coping=%s (no regulation)",
                                          context.agentId(), copingStrategy));
-            applyDirectCopingOutcome(context, copingState, peakEmotion, copingStrategy.name(), regulationEffort);
+            applyDirectCopingOutcome(context, appraisal, copingState, peakEmotion, copingStrategy.name(), regulationEffort);
         }
         copingStates.put(context.agentId() + ":" + context.tenantId(), copingState);
 
@@ -556,11 +573,15 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         context.regulationContext(), strategySource, clock.instant());
             }
             if (moodOrchestrator != null && dominantType != null) {
-                double intensityDelta = result.regulatedIntensity() - result.peakOriginalIntensity();
-                var pad = io.casehub.neocortex.cognitive.AlmaPadTable.project(dominantType, intensityDelta);
-                moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
-                        pad.pleasure(), pad.arousal(), pad.dominance(),
-                        result.strategy().name(), dominantType), context.agentId(), context.tenantId());
+                // The change regulation makes to the appraisal's own mood signal (the centre of
+                // its emotions), so that it is on the scale of what the appraisal added.
+                var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(
+                        appraisal.emotions(), dominantType, result.regulatedIntensity());
+                if (shift[0] != 0.0 || shift[1] != 0.0 || shift[2] != 0.0) {
+                    moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
+                            shift[0], shift[1], shift[2],
+                            result.strategy().name(), dominantType), context.agentId(), context.tenantId());
+                }
             }
         } else {
         }
@@ -859,7 +880,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
      * emotions are therefore the agent's current state. This carries them to the two places
      * that state is read: the felt-state wording and mood.
      */
-    private void applyDirectCopingOutcome(CognitionTickContext context, CopingState copingState,
+    private void applyDirectCopingOutcome(CognitionTickContext context, AppraisalResult appraisal, CopingState copingState,
                                           @Nullable CognitiveEmotion peakEmotion, String strategyName,
                                           double regulationEffort) {
         String narrative = copingState.interpretationNarrative();
@@ -877,9 +898,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                   .max().orElse(0.0);
         double intensityDelta = after - peakEmotion.intensity();
         if (Math.abs(intensityDelta) < 1e-6) {return;}
-        var pad = io.casehub.neocortex.cognitive.AlmaPadTable.project(peakEmotion.type(), intensityDelta);
+        var shift = io.casehub.neocortex.cognition.mood.EmotionCentre.shiftWhenRegulated(
+                appraisal.emotions(), peakEmotion.type(), after);
+        if (shift[0] == 0.0 && shift[1] == 0.0 && shift[2] == 0.0) {return;}
         moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
-                pad.pleasure(), pad.arousal(), pad.dominance(), strategyName, peakEmotion.type()),
+                shift[0], shift[1], shift[2], strategyName, peakEmotion.type()),
                                 context.agentId(), context.tenantId());
     }
 

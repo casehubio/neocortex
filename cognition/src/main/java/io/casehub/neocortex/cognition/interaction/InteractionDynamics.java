@@ -87,6 +87,18 @@ public final class InteractionDynamics {
     static final double URGENCY_TANGENT_BOOST        = 0.5;
     /** Depletion's share in drawing patience faster. */
     static final double DEPLETION_PATIENCE_GAIN = 0.6;
+    /**
+     * Exponent on the remaining headroom in the irritation update {@code I += g·p·(1 − I)^k}.
+     * Design choice: {@code k = 2} leaves a single provocation's effect unchanged and slows the
+     * approach to the ceiling (with one moderate insult a minute and the 30-minute time
+     * constant irritation settles near 0.7 instead of 0.95).
+     */
+    static final double IRRITATION_HEADROOM_EXPONENT = 2.0;
+    /**
+     * Largest share of the remaining patience one turn can take. Design choice: even the most
+     * trying turn leaves a tenth of what patience was left.
+     */
+    static final double MAX_PATIENCE_SHARE = 0.9;
     /** Below this patience a moderately irritated agent is already short-tempered. */
     static final double LOW_PATIENCE = 0.2;
 
@@ -235,7 +247,7 @@ public final class InteractionDynamics {
                 }
                 if (runOpen && sim >= config.repeatThreshold()) {run++;} else {runOpen = false;}
                 if (tangentRunOpen && r.offTopic()) {consecutiveTangents++;} else {tangentRunOpen = false;}
-                sensitisation += r.sensitisingWeight() * (0.5 + 0.5 * sim)
+                sensitisation += r.provocation() * (0.5 + 0.5 * sim)
                                  * decayFactor(r.at(), now, config.sensitisationTimeConstant());
             }
             if (act != ExchangeAct.REQUEST) {asked = 0;}
@@ -291,7 +303,14 @@ public final class InteractionDynamics {
         if (a.act() == ExchangeAct.REPAIR) {p = 0.0;}
         p *= 1.0 + IMPATIENCE_PROVOCATION_BOOST * a.impatience();
         p = clamp01(p);
-        return new Provocation(aversive, agentCaused, p, p);
+        // How far the act resists habituation. Its own provocation, and, for a provoking act,
+        // the sensitisation the partner's earlier provocations have built (the state process
+        // of dual-process theory adds to the response to strong stimuli, Groves & Thompson
+        // 1970): w = 1 − (1 − p)(1 − σ·p), σ the bounded sensitisation state. A neutral act
+        // (p = 0) habituates as before whatever the state. The form is a design choice.
+        double sigma = 1.0 - Math.exp(-InteractionModulation.SENSITISATION_RATE * Math.max(0.0, a.sensitisation()));
+        double w = clamp01(1.0 - (1.0 - p) * (1.0 - sigma * p));
+        return new Provocation(aversive, agentCaused, p, w);
     }
 
     /**
@@ -324,8 +343,13 @@ public final class InteractionDynamics {
             double gain = config.irritationGain() * a.personalityGain()
                           * (1.0 + config.depletionIrritationGain() * a.depletion()) / a.slack();
             gain = Math.min(0.95, Math.max(0.0, gain));
-            irr += gain * prov.provocation() * (1.0 - irr);
-            gen += gain * config.spillFraction() * prov.provocation() * (1.0 - gen);
+            // Each provocation adds a share of the remaining headroom, and that share shrinks
+            // with what has already built up ((1 − I)^2 rather than (1 − I)): the first few
+            // provocations raise irritation much as before, later ones by less and less, so a
+            // long run is still rising after fifty provocations and stays clear of the ceiling.
+            // The exponent is a design choice.
+            irr += gain * prov.provocation() * Math.pow(1.0 - irr, IRRITATION_HEADROOM_EXPONENT);
+            gen += gain * config.spillFraction() * prov.provocation() * Math.pow(1.0 - gen, IRRITATION_HEADROOM_EXPONENT);
             if (positive > 0) {
                 irr *= 1.0 - config.positiveDrain() * positive;
                 gen *= 1.0 - 0.5 * config.positiveDrain() * positive;
@@ -338,8 +362,11 @@ public final class InteractionDynamics {
             if (a.interrupted()) {cost += config.interruptionCost();}
             cost += config.aversiveCost() * prov.aversiveness() * prov.agentCaused();
             if (cost > 0) {
+                // Each cost takes a share of the patience that is left, so patience approaches
+                // zero with diminishing steps instead of being clamped there after a run of
+                // provocations. Design choice.
                 double scale = a.personalityGain() * (1.0 + DEPLETION_PATIENCE_GAIN * a.depletion()) / a.slack();
-                patience -= cost * scale;
+                patience -= Math.min(MAX_PATIENCE_SHARE, cost * scale) * patience;
             } else if (cost < 0) {
                 patience -= cost;          // a welcome tangent restores a little
             }
@@ -732,7 +759,7 @@ public final class InteractionDynamics {
 
         double sensitisation = 0.0;
         for (var r : partnerTurns) {
-            sensitisation += r.sensitisingWeight() * decayFactor(r.at(), now, config.sensitisationTimeConstant());
+            sensitisation += r.provocation() * decayFactor(r.at(), now, config.sensitisationTimeConstant());
         }
 
         int sameActRun = 0;

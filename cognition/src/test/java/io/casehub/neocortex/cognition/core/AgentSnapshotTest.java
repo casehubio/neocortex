@@ -616,7 +616,7 @@ class AgentSnapshotTest {
                 DomainActivationParticipant.class, CognitiveProfileParticipant.class);
 
         Set<String> saved = Set.of(
-                "CognitionCore.lastMoodDelta", "CognitionCore.observedTom",
+                "CognitionCore.lastMoodDelta", "CognitionCore.observedTom", "CognitionCore.lastPersistedMood",
                 "MoodOrchestrator.states", "MoodOrchestrator.lastTickTimes",
                 "DriveOrchestrator.profiles", "DriveOrchestrator.lastEvaluations",
                 "DriveOrchestrator.pendingAppraisalModulations", "DriveOrchestrator.pendingAppraisalDescriptions",

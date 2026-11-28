@@ -51,6 +51,7 @@ final class InteractionHarness {
     static final String BACKGROUND = "The fridge hums in the corner.";
     static final String SMALL_TALK = "The weather is mild today.";
     static final String APOLOGY = "Sorry, I was wrong to keep pushing you.";
+    static final String NEUTRAL_REMARK = "A neutral remark about the canteen menu.";
 
     final MutableClock clock = new MutableClock(Instant.parse("2026-11-28T10:00:00Z"));
     final MoodOrchestrator mood = MoodTestClocks.create(MoodConfig.defaults(), clock);
@@ -123,6 +124,13 @@ final class InteractionHarness {
             }
             if (text.contains("fridge")) {
                 return new AppraisalResult(List.of(emotion(EmotionType.DISTRESS, 0.3)), List.of(), null);
+            }
+            if (text.contains("remark")) {
+                // A neutral remark that carries its check vector, so impatience can reshape it.
+                return new AppraisalResult(List.of(), List.of(), null, null,
+                        Map.of(SecDimensions.RELEVANCE, 0.3, SecDimensions.CONDUCIVENESS, 0.0,
+                               SecDimensions.CONTROLLABILITY, 0.6, SecDimensions.OTHER_AGENCY, 0.5,
+                               SecDimensions.URGENCY, 0.0, SecDimensions.NOVELTY, 0.2));
             }
             if (text.contains("weather")) {
                 return new AppraisalResult(List.of(emotion(EmotionType.INTEREST, 0.3)), List.of(), null);

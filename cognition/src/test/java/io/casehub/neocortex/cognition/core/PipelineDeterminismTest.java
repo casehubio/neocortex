@@ -292,7 +292,11 @@ class PipelineDeterminismTest {
             }
         }
         // The script reached the parts that tell time: felt emotion, mood and a drive profile.
-        assertThat(String.join("", first)).contains("ANGER").contains("mood=MoodState");
+        // Was contains("ANGER"). The anger this script produced came out of the interaction
+        // amplification and injection, which are now bounded and read provocation from the act
+        // as appraised; the script now feels fear, shame and reproach. Any felt emotion shows
+        // the parts that tell time were reached.
+        assertThat(String.join("", first)).contains("REPROACH").contains("mood=MoodState");
     }
 
     /**

@@ -142,11 +142,7 @@ class S04ShockRecoveryTest {
         assertThat(types).noneMatch(t -> t.startsWith("RELIEF"));
     }
 
-    @Disabled("FINDING 18: mood history grows for ever after one event. The factory's mood persister (installed here "
-            + "as CognitionCoreFactory installs it) stores a mood memory on every mood tick that changed anything; "
-            + "exponential decay never lands exactly on the baseline, so after the attack one mood memory is written "
-            + "every two minutes for the rest of the run: 1 before the event, 144 at +285 minutes, 302 at +600, while "
-            + "|P| has been below 0.0001 since about +190 minutes.")
+    // Was finding 18 of the audit; fixed by recording mood history only when mood has moved.
     @Test
     void moodHistoryStopsGrowingOnceMoodIsBack() {
         assertThat(rec.lastD("memories") - rec.d(SHOCK + 300, "memories")).isLessThan(5);

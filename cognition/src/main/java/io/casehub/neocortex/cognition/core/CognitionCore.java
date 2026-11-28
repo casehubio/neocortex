@@ -190,6 +190,16 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     private final java.util.concurrent.atomic.AtomicLong bdiSkipped = new java.util.concurrent.atomic.AtomicLong();
     private static final double MOOD_FALLBACK_DECAY = 0.5;
     private final java.util.concurrent.ConcurrentHashMap<String, double[]> lastMoodDelta = new java.util.concurrent.ConcurrentHashMap<>();
+    /** The mood last handed to the mood persister, per agent and tenant, [pleasure, arousal, dominance]. */
+    private final java.util.concurrent.ConcurrentHashMap<String, double[]> lastPersistedMood = new java.util.concurrent.ConcurrentHashMap<>();
+    /**
+     * Mood history records a mood only when it has moved at least this far (Euclidean distance
+     * in PAD) from the last mood recorded. Exponential decay never lands exactly on the
+     * baseline, so recording every changed tick wrote one memory a tick for ever after a single
+     * event while the mood itself had long since recovered. Design choice: 0.02 is one per cent
+     * of an axis's full range, below anything a prompt or a consumer distinguishes.
+     */
+    static final double MOOD_HISTORY_STEP = 0.02;
 
     private record AgentKey(String agentId, String tenantId) {}
 
@@ -2122,21 +2132,29 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 observed.add(key.substring(prefix.length(), key.length() - suffix.length()));
             }
         }
-        if (scoped == null && seeded == null && observed.isEmpty()) {return null;}
+        var persisted = lastPersistedMood.get(moodDeltaKey(agentId, tenantId));
+        if (scoped == null && seeded == null && observed.isEmpty() && persisted == null) {return null;}
         return new io.casehub.neocortex.cognition.snapshot.CoreSnapshot(
                 scoped != null ? List.of(scoped[0], scoped[1], scoped[2]) : null,
                 seeded != null ? List.of(seeded[0], seeded[1], seeded[2]) : null,
-                observed);
+                observed,
+                persisted != null ? List.of(persisted[0], persisted[1], persisted[2]) : null);
     }
 
     private void restoreCore(String agentId, String tenantId,
                              io.casehub.neocortex.cognition.snapshot.@Nullable CoreSnapshot saved) {
         agentState.remove(new AgentKey(agentId, tenantId));
         lastMoodDelta.remove(moodDeltaKey(agentId, tenantId));
+        lastPersistedMood.remove(moodDeltaKey(agentId, tenantId));
         String prefix = agentId + "\u0000";
         String suffix = "\u0000" + tenantId;
         observedTom.removeIf(k -> k.startsWith(prefix) && k.endsWith(suffix));
         if (saved == null) {return;}
+        var persisted = saved.lastPersistedMood();
+        if (persisted != null) {
+            lastPersistedMood.put(moodDeltaKey(agentId, tenantId),
+                                  new double[]{persisted.get(0), persisted.get(1), persisted.get(2)});
+        }
         var scoped = saved.lastMoodDelta();
         if (scoped != null) {
             lastMoodDelta.put(moodDeltaKey(agentId, tenantId), new double[]{scoped.get(0), scoped.get(1), scoped.get(2)});
@@ -2288,8 +2306,23 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         }
         var result = mood.tick(agentId, tenantId);
         if (result instanceof MoodTick.Updated updated && moodPersister != null) {
-            moodPersister.accept(updated.moodState());
+            var m = updated.moodState();
+            String key = moodDeltaKey(agentId, tenantId);
+            double[] last = lastPersistedMood.get(key);
+            if (movedEnough(last, m)) {
+                moodPersister.accept(m);
+                lastPersistedMood.put(key, new double[]{m.pleasure(), m.arousal(), m.dominance()});
+            }
         }
+    }
+
+    /** Whether a mood is far enough from the one last recorded to be worth recording. */
+    static boolean movedEnough(double @Nullable [] last, io.casehub.neocortex.memory.mood.MoodState m) {
+        if (last == null) {return true;}
+        double dp = m.pleasure() - last[0];
+        double da = m.arousal() - last[1];
+        double dd = m.dominance() - last[2];
+        return Math.sqrt(dp * dp + da * da + dd * dd) >= MOOD_HISTORY_STEP;
     }
 
     private void safeRun(Runnable action) {

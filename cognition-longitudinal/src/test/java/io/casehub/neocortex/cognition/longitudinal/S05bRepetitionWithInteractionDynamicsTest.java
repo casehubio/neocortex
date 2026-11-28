@@ -87,16 +87,27 @@ class S05bRepetitionWithInteractionDynamicsTest {
         assertThat(c.d(N - 1, "peak_intensity")).isGreaterThanOrEqualTo(c.d(0, "peak_intensity") - 0.05);
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 19 (after 05a4529, subsystem wired): irritation turns a neutral, irrelevant "
-            + "statement into maximal anger. After the 50 insults, the same neutral weather report from the same partner "
-            + "(relevance 0.30, conduciveness 0.00) is appraised as ANGER 1.000 on every one of its 50 repetitions; every one "
-            + "is regulated (attentional deployment), negative signals go 50 -> 100, P stays at -0.72 to -0.84, the pool "
-            + "goes 0.371 -> 0.522. Unwired, the same neutral events raise no emotion at all. Sensitisation also has no "
-            + "ceiling below the bound: the insult itself goes 0.560 -> 0.948 (10th) -> 0.991 (50th).")
+    // Was finding 19 of the audit; fixed by reading provocation from the act as appraised and bounding the
+    // anger amplification. The assertion was "no emotion at all on any repetition"; the property is that
+    // the repeated neutral remark habituates: just after the insults an impatient agent may be mildly put
+    // out by it (distress near 0.06), never angry, and the response fades to nothing with repetition.
     @Test
     void wiredTheRepeatedNeutralEventStillHabituates() {
         for (int i = N; i < 2 * N; i++) {
+            assertThat(c.d(i, "peak_intensity")).as("row %d", i).isLessThan(0.1);
+            assertThat(c.at(i).get("peak_emotion")).as("row %d", i).isNotIn("ANGER", "REPROACH", "HATE", "RESENTMENT");
+            if (i > N) {assertThat(c.d(i, "peak_intensity")).as("row %d", i).isLessThanOrEqualTo(c.d(i - 1, "peak_intensity") + 1e-9);}
+        }
+        for (int i = N + 20; i < 2 * N; i++) {
             assertThat(c.d(i, "n_emotions")).as("row %d", i).isZero();
         }
+    }
+
+    // Repeated provocation still builds irritation and wears patience, with room left at the end.
+    @Test
+    void wiredIrritationKeepsRisingWithoutReachingTheCeiling() {
+        assertThat(c.d(N - 1, "irritation")).isGreaterThan(c.d(4, "irritation") + 0.1).isLessThan(0.9);
+        assertThat(c.d(N - 1, "patience")).isLessThan(c.d(4, "patience")).isGreaterThan(0.05);
+        assertThat(c.d(N - 1, "peak_intensity")).isLessThan(0.9);
     }
 }

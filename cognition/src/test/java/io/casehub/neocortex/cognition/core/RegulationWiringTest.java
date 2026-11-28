@@ -78,8 +78,12 @@ class RegulationWiringTest {
         var sessionPipeline = mock(SessionPipeline.class);
         when(sessionPipeline.openSession(any(), any(AgentSessionInit.class))).thenReturn(session);
 
+        // Anger with its own PAD projection (was PadProjection.NEUTRAL). Regulation now moves
+        // mood by the change it makes to the appraisal's mood signal, so an emotion that carried
+        // no PAD has nothing for regulation to take back.
         var angry = new CognitiveEmotion(EmotionType.ANGER, 0.9, "subject1",
-                                         Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+                                         Instant.now(), EmotionSource.INTRINSIC,
+                                         io.casehub.neocortex.cognitive.AlmaPadTable.project(EmotionType.ANGER, 0.9));
         AppraisalStrategy strongNegative = ctx -> new AppraisalResult(List.of(angry), List.of(), null);
 
         var noOpHygiene = new MemoryHygieneOrchestrator() {
