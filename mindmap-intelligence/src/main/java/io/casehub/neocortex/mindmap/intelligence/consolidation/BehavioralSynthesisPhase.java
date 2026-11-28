@@ -245,38 +245,31 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                     .filter(n -> n.property("emotion-type").isEmpty())
                     .toList();
 
-                if (!emotionNodes.isEmpty()) {
-                    Map<String, Set<String>> tagIndex = buildTagSourceIndex();
-                    for (MindMapNode eNode : emotionNodes) {
-                        EmotionType eType = EmotionType.valueOf(
-                            eNode.property("emotion-type").orElseThrow());
-                        var signal = EmotionReinforcementMapper.forEmotion(eType);
-                        double intensity = Double.parseDouble(
-                            eNode.property("emotion-intensity").orElse("0.5"));
-                        double arousal = eNode.arousal() != null
-                            ? Math.abs(eNode.arousal()) : 0.0;
-                        double salienceMultiplier = 1.0 + 0.3 * arousal;
+                // Learning uses the activations the network actually settled on in this
+                // episode, so only cues that were present are credited.
+                Map<String, Double> episodeActivations = result.activations();
 
-                        Map<String, Double> emotionActivations = new HashMap<>();
-                        for (String tag : signal.pathwayTags()) {
-                            Set<String> sources = tagIndex.getOrDefault(tag, Set.of());
-                            for (String src : sources) {
-                                emotionActivations.put(src, 1.0);
-                            }
-                        }
+                for (MindMapNode eNode : emotionNodes) {
+                    EmotionType eType = EmotionType.valueOf(
+                        eNode.property("emotion-type").orElseThrow());
+                    double intensity = Double.parseDouble(
+                        eNode.property("emotion-intensity").orElse("0.5"));
+                    double arousal = eNode.arousal() != null
+                        ? Math.abs(eNode.arousal()) : 0.0;
+                    double salienceMultiplier = 1.0 + 0.3 * arousal;
 
-                        if (!emotionActivations.isEmpty()) {
-                            updated = capsEngine.updateWeights(updated,
-                                new WeightUpdateContext(emotionActivations, intensity,
-                                    signal.lambdaSign(), salienceMultiplier, "continuous",
-                                    resolveAssociativeReach(tenantId, agentId)));
-                        }
-                    }
+                    // The felt emotion is the teaching signal: which systems were engaged, and how strongly.
+                    updated = capsEngine.updateWeights(updated,
+                        WeightUpdateContext.forTargets(episodeActivations,
+                            EmotionReinforcementMapper.targetsFor(eType, intensity),
+                            intensity, salienceMultiplier, "continuous",
+                            resolveAssociativeReach(tenantId, agentId)));
                 }
 
                 if (!regularNodes.isEmpty()) {
+                    // Only the outcome is known: the engine derives what the cues should have predicted.
                     updated = capsEngine.updateWeights(updated,
-                        new WeightUpdateContext(combinedActivations,
+                        new WeightUpdateContext(episodeActivations,
                             averageIntensity(regularNodes),
                             averageValence(regularNodes),
                             1.0, "continuous",
@@ -478,15 +471,6 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
             .average().orElse(0.0);
     }
 
-    private Map<String, Set<String>> buildTagSourceIndex() {
-        var index = new HashMap<String, Set<String>>();
-        for (CapsConnection conn : capsEngine.topology().connections()) {
-            for (String tag : conn.tags()) {
-                index.computeIfAbsent(tag, k -> new HashSet<>()).add(conn.from());
-            }
-        }
-        return Map.copyOf(index);
-    }
 
 
     private Set<String> loadExistingAttractorNodeIds(String tenantId) {

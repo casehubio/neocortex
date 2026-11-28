@@ -1,174 +1,84 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
+import io.casehub.neocortex.caps.CapsTopology;
+import io.casehub.neocortex.caps.TeachingSignals;
+import io.casehub.neocortex.caps.engine.CapsTopologyLoader;
 import io.casehub.neocortex.cognitive.EmotionType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 class EmotionReinforcementMapperTest {
 
+    private static final CapsTopology TOPOLOGY = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
+    private static final Set<String> LEARNABLE_NODES = TOPOLOGY.connections().stream()
+            .map(c -> c.to()).collect(Collectors.toSet());
+
     @ParameterizedTest
     @EnumSource(EmotionType.class)
-    void everyEmotionTypeHasMapping(EmotionType type) {
-        var signal = EmotionReinforcementMapper.forEmotion(type);
-        assertThat(signal).isNotNull();
-        assertThat(signal.lambdaSign()).isIn(-1.0, 1.0);
-        assertThat(signal.pathwayTags()).isNotEmpty();
+    void everyEmotionTeachesNodesThatExistAndCanLearn(EmotionType type) {
+        var targets = EmotionReinforcementMapper.targetsFor(type, 1.0);
+        assertThat(targets).isNotEmpty();
+        assertThat(LEARNABLE_NODES)
+                .as("a target with no incoming connection can never be learned")
+                .containsAll(targets.keySet());
+        targets.values().forEach(v -> assertThat(v).isBetween(-1.0, 1.0));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = EmotionType.class, names = {"FEAR", "FEARS_CONFIRMED"})
+    void fearEngagesTheThreatSystems(EmotionType type) {
+        var targets = EmotionReinforcementMapper.targetsFor(type, 0.8);
+        assertThat(targets.get(TeachingSignals.BIS_ACTIVATION)).isEqualTo(0.8);
+        assertThat(targets.get(TeachingSignals.FFFS_ACTIVATION)).isEqualTo(0.8);
+        assertThat(targets.get(TeachingSignals.PUNISHMENT_EXPECTATION)).isEqualTo(0.8);
+        assertThat(targets).doesNotContainKey(TeachingSignals.BAS_ACTIVATION);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = EmotionType.class, names = {"HOPE", "JOY", "SATISFACTION", "GRATIFICATION", "INTEREST"})
+    void rewardEmotionsEngageApproachAndNotInhibition(EmotionType type) {
+        var targets = EmotionReinforcementMapper.targetsFor(type, 1.0);
+        assertThat(targets.get(TeachingSignals.BAS_ACTIVATION)).isEqualTo(1.0);
+        assertThat(targets.get(TeachingSignals.REINFORCEMENT_EXPECTATION)).isEqualTo(1.0);
+        assertThat(targets).doesNotContainKey(TeachingSignals.BIS_ACTIVATION);
     }
 
     @Test
-    void fearMapsToNegativeBisAndThreat() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.FEAR);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bis", "threat");
+    void lossLowersExpectedReward() {
+        var targets = EmotionReinforcementMapper.targetsFor(EmotionType.DISAPPOINTMENT, 0.5);
+        assertThat(targets.get(TeachingSignals.REINFORCEMENT_EXPECTATION)).isEqualTo(-0.5);
+        assertThat(targets.get(TeachingSignals.BIS_ACTIVATION)).isEqualTo(0.5);
     }
 
     @Test
-    void fearsConfirmedMapsToNegativeBisAndThreat() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.FEARS_CONFIRMED);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bis", "threat");
+    void reliefTeachesThatTheThreatDidNotArrive() {
+        var targets = EmotionReinforcementMapper.targetsFor(EmotionType.RELIEF, 0.9);
+        assertThat(targets.get(TeachingSignals.BIS_ACTIVATION)).isZero();
+        assertThat(targets.get(TeachingSignals.PUNISHMENT_EXPECTATION)).isZero();
+        assertThat(targets.get(TeachingSignals.BAS_ACTIVATION)).isEqualTo(0.9);
     }
 
     @Test
-    void hopeMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.HOPE);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
+    void selfAndOtherDirectedEmotionsMoveTheMatchingModel() {
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.SHAME, 1.0).get("self_worth")).isEqualTo(-1.0);
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.PRIDE, 1.0).get("self_worth")).isEqualTo(1.0);
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.ANGER, 1.0).get("other_reliability")).isEqualTo(-1.0);
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.GRATITUDE, 1.0).get("other_reliability")).isEqualTo(1.0);
     }
 
     @Test
-    void reliefMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.RELIEF);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void joyMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.JOY);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void satisfactionMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.SATISFACTION);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void gratificationMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.GRATIFICATION);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void distressMapsToNegativeBis() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.DISTRESS);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bis");
-    }
-
-    @Test
-    void disappointmentMapsToNegativeBis() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.DISAPPOINTMENT);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bis");
-    }
-
-    @Test
-    void prideMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.PRIDE);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void admirationMapsToPositiveBas() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.ADMIRATION);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas");
-    }
-
-    @Test
-    void shameMapsToNegativeCompliance() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.SHAME);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("compliance");
-    }
-
-    @Test
-    void reproachMapsToNegativeCompliance() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.REPROACH);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("compliance");
-    }
-
-    @Test
-    void angerMapsToNegativeFightAssert() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.ANGER);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("fight_assert");
-    }
-
-    @Test
-    void resentmentMapsToNegativeFightAssert() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.RESENTMENT);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("fight_assert");
-    }
-
-    @Test
-    void loveMapsToPositiveBasAndFawn() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.LOVE);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas", "fawn_accommodate");
-    }
-
-    @Test
-    void happyForMapsToPositiveBasAndFawn() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.HAPPY_FOR);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas", "fawn_accommodate");
-    }
-
-    @Test
-    void gratitudeMapsToPositiveBasAndFawn() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.GRATITUDE);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("bas", "fawn_accommodate");
-    }
-
-    @Test
-    void hateMapsToNegativeThreat() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.HATE);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("threat");
-    }
-
-    @Test
-    void gloatingMapsToNegativeThreat() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.GLOATING);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("threat");
-    }
-
-    @Test
-    void pityMapsToPositiveFawn() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.PITY);
-        assertThat(signal.lambdaSign()).isEqualTo(1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("fawn_accommodate");
-    }
-
-    @Test
-    void remorseMapsToNegativeCompliance() {
-        var signal = EmotionReinforcementMapper.forEmotion(EmotionType.REMORSE);
-        assertThat(signal.lambdaSign()).isEqualTo(-1.0);
-        assertThat(signal.pathwayTags()).containsExactlyInAnyOrder("compliance");
+    void teachingValueScalesWithIntensityAndIsClamped() {
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.FEAR, 0.25).get(TeachingSignals.BIS_ACTIVATION))
+                .isEqualTo(0.25);
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.FEAR, 3.0).get(TeachingSignals.BIS_ACTIVATION))
+                .isEqualTo(1.0);
+        assertThat(EmotionReinforcementMapper.targetsFor(EmotionType.FEAR, -1.0).get(TeachingSignals.BIS_ACTIVATION))
+                .isZero();
     }
 }

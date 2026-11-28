@@ -1,5 +1,8 @@
 package io.casehub.neocortex.cognition.regulation;
 
+import java.util.Locale;
+import io.casehub.neocortex.caps.TeachingSignals;
+import io.casehub.neocortex.caps.WeightUpdateContext;
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsEngine;
@@ -380,14 +383,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         context.regulationContext(), strategySource);
             }
 
-            // CAPS weight update with regulation effectiveness (Rescorla-Wagner)
+            // CAPS learning: in this social context, the strategy that was used worked to this degree.
             if (capsEngine != null && capsState != null && capsInputActivations != null) {
-                double outcomeIntensity   = Math.abs(result.peakOriginalIntensity() - result.regulatedIntensity());
-                double outcomeValence     = result.effectiveness() > 0.5 ? 1.0 : -1.0;
-                double salienceMultiplier = result.peakOriginalIntensity();
-                capsState = capsEngine.updateWeights(capsState, new io.casehub.neocortex.caps.WeightUpdateContext(
-                                         capsInputActivations, outcomeIntensity, outcomeValence,
-                                         salienceMultiplier, "variable_ratio"));
+                capsState = learnActionOutcome(capsState, capsInputActivations,
+                                               result.strategy().name(), result);
                 capsEngine.saveState(capsState);
             }
         } else {
@@ -476,16 +475,14 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                          context.agentId(), copingStrategy));
         }
 
-        // CAPS weight update on coping attractor (not regulation attractor)
+        // CAPS learning on the coping strategy that was used (not the regulation attractor)
         if (capsEngine != null && result != null) {
-            var    capsState          = capsEngine.loadState(context.tenantId(), context.agentId());
-            double outcomeIntensity   = Math.abs(result.peakOriginalIntensity() - result.regulatedIntensity());
-            double outcomeValence     = result.effectiveness() > 0.5 ? 1.0 : -1.0;
-            double salienceMultiplier = result.peakOriginalIntensity();
-            capsState = capsEngine.updateWeights(capsState, new io.casehub.neocortex.caps.WeightUpdateContext(
-                    capsInputActivations, outcomeIntensity, outcomeValence,
-                    salienceMultiplier, "variable_ratio"));
-            capsEngine.saveState(capsState);
+            var capsState = capsEngine.loadState(context.tenantId(), context.agentId());
+            if (capsState != null) {
+                capsState = learnActionOutcome(capsState, capsInputActivations,
+                                               copingStrategy.name(), result);
+                capsEngine.saveState(capsState);
+            }
         }
 
         // Dispatch accumulated effects from CopingState
@@ -757,5 +754,24 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
     public Optional<EmotionRegulationResult> currentResult(String agentId, String tenantId) {
         return Optional.ofNullable(results.get(agentId + ":" + tenantId));
+    }
+
+    /**
+     * Teaches the CAPS network how well an action worked in the current social context. The
+     * teaching value is the reported effectiveness, applied to the action's own output node,
+     * so each strategy learns its own outcome instead of one good/bad signal reaching every node.
+     *
+     * <p>Effectiveness is still self-reported by the model that chose the strategy; it is the
+     * weakest part of this loop and should be replaced by an observed outcome when one exists.
+     */
+    private AgentCapsState learnActionOutcome(AgentCapsState capsState, Map<String, Double> inputActivations,
+                                              String actionName, EmotionRegulationResult result) {
+        var settled = capsEngine.settle(capsState, inputActivations).activations();
+        double outcomeIntensity = Math.abs(result.peakOriginalIntensity() - result.regulatedIntensity());
+        return capsEngine.updateWeights(capsState, WeightUpdateContext.forTargets(
+                settled,
+                TeachingSignals.forActionOutcome(
+                        actionName.toLowerCase(Locale.ROOT), result.effectiveness()),
+                outcomeIntensity, result.peakOriginalIntensity(), "variable_ratio", 1.0));
     }
 }

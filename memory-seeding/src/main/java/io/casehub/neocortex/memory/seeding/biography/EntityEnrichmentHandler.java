@@ -1,7 +1,6 @@
 package io.casehub.neocortex.memory.seeding.biography;
 
 import io.casehub.neocortex.caps.CapsEngine;
-import io.casehub.neocortex.caps.WeightUpdateContext;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.MemoryInput;
@@ -257,22 +256,12 @@ public class EntityEnrichmentHandler implements BiographyHandler {
                                         .anyMatch(p -> p.inputActivations() != null && !p.inputActivations().isEmpty());
         if (!hasActivations) {return;}
 
-        DispositionAxes disposition = resolveDisposition(profile);
-        var             state       = capsEngine.initializeAgent(tenantId, agentId, disposition);
-
-        for (var entry : profile.entityEnrichments()) {
-            if (entry.capsPatterns() == null) {continue;}
-            for (var pattern : entry.capsPatterns()) {
-                if (pattern.inputActivations() == null || pattern.inputActivations().isEmpty()) {continue;}
-                double intensity = pattern.frequency() != null ? pattern.frequency() / 5.0 : 0.5;
-                double salience  = pattern.confidence() != null ? pattern.confidence() : 1.0;
-                state = capsEngine.updateWeights(state,
-                    new WeightUpdateContext(pattern.inputActivations(),
-                                            intensity, 1.0, salience, "variable_ratio"));
-            }
+        // A biographical pattern records which situations recurred, not what followed them, so
+        // it carries no teaching signal. Seeding therefore only makes sure the agent has CAPS
+        // state; it must not overwrite state the agent has already learned.
+        if (capsEngine.loadState(tenantId, agentId) == null) {
+            capsEngine.saveState(capsEngine.initializeAgent(tenantId, agentId, resolveDisposition(profile)));
         }
-
-        capsEngine.saveState(state);
     }
 
     private DispositionAxes resolveDisposition(BiographyProfile profile) {

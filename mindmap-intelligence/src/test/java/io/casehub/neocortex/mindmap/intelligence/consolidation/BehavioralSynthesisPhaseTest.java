@@ -177,10 +177,14 @@ class BehavioralSynthesisPhaseTest {
         emotionPhase.run(TENANT, List.of());
 
         assertThat(emotionEngine.lastEmotionUpdate).isNotNull();
-        assertThat(emotionEngine.lastEmotionUpdate.valence).isEqualTo(-1.0);
         assertThat(emotionEngine.lastEmotionUpdate.intensity).isEqualTo(0.7);
         assertThat(emotionEngine.lastEmotionUpdate.salienceMultiplier).isGreaterThan(1.0);
-        assertThat(emotionEngine.lastEmotionUpdate.activations).containsKey("punishment");
+        // Fear teaches the threat systems that they were engaged, at the felt intensity.
+        assertThat(emotionEngine.lastEmotionTargets)
+                .containsEntry("BIS_activation", 0.7)
+                .containsEntry("FFFS_activation", 0.7);
+        // Credit goes to the cues that were actually present, not to an invented one.
+        assertThat(emotionEngine.lastEmotionUpdate.activations).doesNotContainKey("punishment");
     }
 
     @Test
@@ -662,6 +666,7 @@ class BehavioralSynthesisPhaseTest {
     static class EmotionAwareStubCapsEngine extends StubCapsEngine {
         WeightUpdate lastEmotionUpdate;
         WeightUpdate lastRegularUpdate;
+        Map<String, Double> lastEmotionTargets;
 
         @Override
         public CapsTopology topology() {
@@ -685,8 +690,9 @@ class BehavioralSynthesisPhaseTest {
         public AgentCapsState updateWeights(AgentCapsState state, WeightUpdateContext context) {
             var update = new WeightUpdate(context.inputActivations(), context.outcomeIntensity(),
                                           context.outcomeValence(), context.salienceMultiplier());
-            if (context.salienceMultiplier() != 1.0) {
+            if (!context.targets().isEmpty()) {
                 lastEmotionUpdate = update;
+                lastEmotionTargets = context.targets();
             } else {
                 lastRegularUpdate = update;
             }
