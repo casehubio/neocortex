@@ -59,10 +59,10 @@ public class NeedsCapability implements CognitiveCapability {
         @Override
         public @Nullable String render(CognitionRenderContext ctx) {
             if (tenantId == null) return null;
-            var nodes = mindMapStore.nodesIn(SubgraphTypes.COGNITIVE, tenantId);
+            var nodes = SubgraphNodes.nodesOfType(mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
             var needNodes = nodes.stream()
                 .filter(n -> "need-satisfaction".equals(n.property("cognitiveKind").orElse(null)))
-                .filter(n -> agentId == null || agentId.equals(n.property("agent-id").orElse(null)))
+                .filter(n -> SubgraphNodes.visibleTo(n, agentId))
                 .toList();
             if (needNodes.isEmpty()) return null;
 

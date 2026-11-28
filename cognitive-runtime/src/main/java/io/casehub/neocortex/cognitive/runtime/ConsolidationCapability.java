@@ -33,6 +33,7 @@ public class ConsolidationCapability implements CognitiveCapability {
     private final MindMapStore mindMapStore;
     private final boolean cognitionActive;
     private String tenantId;
+    private String agentId;
 
     public ConsolidationCapability(MindMapStore mindMapStore, boolean cognitionActive) {
         this.mindMapStore = mindMapStore;
@@ -45,6 +46,7 @@ public class ConsolidationCapability implements CognitiveCapability {
     @Override
     public void initialize(CognitiveAvatarContext context) {
         this.tenantId = context.tenantId();
+        this.agentId = context.agentId();
     }
 
     @Override
@@ -60,13 +62,14 @@ public class ConsolidationCapability implements CognitiveCapability {
         @Override
         public @Nullable String render(CognitionRenderContext ctx) {
             if (tenantId == null) return null;
-            var allNodes = mindMapStore.nodesIn(SubgraphTypes.COGNITIVE, tenantId);
+            var allNodes = SubgraphNodes.nodesOfType(mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
 
             var graduated = new ArrayList<MindMapNode>();
             var summaries = new ArrayList<MindMapNode>();
             var curiosity = new ArrayList<MindMapNode>();
 
             for (var node : allNodes) {
+                if (!SubgraphNodes.visibleTo(node, agentId)) continue;
                 var traits = node.traits();
                 if (traits.contains(ConsolidationTraits.GRADUATED_SUB_THOUGHT)) graduated.add(node);
                 else if (traits.contains(ConsolidationTraits.SUMMARY)) summaries.add(node);

@@ -22,6 +22,7 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.CognitivePromptSource;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.Test;
@@ -70,7 +71,7 @@ class CognitiveAvatarIntegrationTest {
     void endToEnd_briefingPlusGoals() throws IOException {
         var profile = loadProfile("stoic-mentor");
         var store = new InMemoryMindMapStore();
-        store.addNode(NodeInput.of("Learn philosophy", SubgraphTypes.GOAL)
+        store.addNode(NodeInput.of("Learn philosophy", goalSubgraph(store))
             .withProperties(Map.of("priority", "0.8")), TENANT);
 
         var capabilities = List.<CognitiveCapability>of(
@@ -114,7 +115,7 @@ class CognitiveAvatarIntegrationTest {
     void sortOrderMatchesBlockTagOrdinals() throws IOException {
         var profile = loadProfile("stoic-mentor");
         var store = new InMemoryMindMapStore();
-        store.addNode(NodeInput.of("Goal A", SubgraphTypes.GOAL), TENANT);
+        store.addNode(NodeInput.of("Goal A", goalSubgraph(store)), TENANT);
 
         var capabilities = List.<CognitiveCapability>of(
             new GoalCapability(store),
@@ -134,5 +135,9 @@ class CognitiveAvatarIntegrationTest {
                 prevOrdinal = section.blockTag().sortOrdinal();
             }
         }
+    }
+
+    private static String goalSubgraph(InMemoryMindMapStore store) {
+        return store.createSubgraph(new SubgraphInput("Goals", SubgraphTypes.GOAL, null), TENANT);
     }
 }

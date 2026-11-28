@@ -26,6 +26,8 @@ import java.util.List;
 
 public class EntityKnowledgeCapability implements CognitiveCapability {
 
+    private static final System.Logger LOG = System.getLogger(EntityKnowledgeCapability.class.getName());
+
     private final CognitiveProfile cognitiveProfile;
 
     public EntityKnowledgeCapability(CognitiveProfile cognitiveProfile) {
@@ -69,6 +71,8 @@ public class EntityKnowledgeCapability implements CognitiveCapability {
                 return result.length() > ("About " + ctx.subjectId() + ":").length()
                     ? result : null;
             } catch (Exception e) {
+                LOG.log(System.Logger.Level.WARNING,
+                    "Capability '" + EntityKnowledgeCapability.this.name() + "': entity knowledge render failed", e);
                 return null;
             }
         }

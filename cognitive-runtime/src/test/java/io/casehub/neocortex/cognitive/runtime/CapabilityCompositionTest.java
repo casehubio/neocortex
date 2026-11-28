@@ -28,6 +28,7 @@ import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
@@ -103,18 +104,30 @@ class CapabilityCompositionTest {
         return avatar;
     }
 
+    private String subgraph(String type) {
+        return mindMapStore.createSubgraph(new SubgraphInput("test-" + type, type, null), TENANT);
+    }
+
     private void seedStores() {
-        mindMapStore.addNode(NodeInput.of("Master Bayesian inference", SubgraphTypes.GOAL)
+        var goals = subgraph(SubgraphTypes.GOAL);
+        var activities = subgraph(SubgraphTypes.ACTIVITY);
+        var people = subgraph(SubgraphTypes.PERSON);
+        mindMapStore.addNode(NodeInput.of("Master Bayesian inference", goals)
             .withProperties(Map.of("priority", "0.9", "horizon", "medium")), TENANT);
-        mindMapStore.addNode(NodeInput.of("Publish research paper", SubgraphTypes.GOAL)
+        mindMapStore.addNode(NodeInput.of("Publish research paper", goals)
             .withProperties(Map.of("priority", "0.6")), TENANT);
 
-        mindMapStore.addNode(NodeInput.of("Weekly review", SubgraphTypes.ACTIVITY)
+        mindMapStore.addNode(NodeInput.of("Weekly review", activities)
             .withValidFrom(Instant.now().minusSeconds(3600)), TENANT);
 
-        mindMapStore.addNode(NodeInput.of("Alice", SubgraphTypes.PERSON)
+        mindMapStore.addNode(NodeInput.of("Alice", people)
             .withProperties(Map.of("description", "Research collaborator")), TENANT);
 
+        for (var agent : List.of("stoic-mentor", "bold-strategist")) {
+            memoryStore.store(MemoryInput.of(
+                Subject.of("agent", agent), new MemoryDomain("experience"),
+                TENANT, "Discussed Bayesian networks with Alice"));
+        }
         memoryStore.store(MemoryInput.of(
             Subject.of("person", "Alice"), new MemoryDomain("experience"),
             TENANT, "Discussed Bayesian networks with Alice"));

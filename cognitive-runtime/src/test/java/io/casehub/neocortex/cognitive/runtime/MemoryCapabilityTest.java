@@ -53,9 +53,9 @@ class MemoryCapabilityTest {
 
     @Test
     void rendersRecentMemories() {
-        store.store(MemoryInput.of(Subject.of("person", "user-1"), new MemoryDomain("experience"), TENANT,
+        store.store(MemoryInput.of(Subject.of("agent", AGENT), new MemoryDomain("experience"), TENANT,
             "Had a productive meeting about the roadmap"));
-        store.store(MemoryInput.of(Subject.of("person", "user-1"), new MemoryDomain("experience"), TENANT,
+        store.store(MemoryInput.of(Subject.of("agent", AGENT), new MemoryDomain("experience"), TENANT,
             "Completed the API review"));
 
         var ctx = new CognitionRenderContext(AGENT, TENANT, null);
@@ -64,6 +64,39 @@ class MemoryCapabilityTest {
         assertTrue(content.contains("Recent context:"));
         assertTrue(content.contains("Had a productive meeting about the roadmap"));
         assertTrue(content.contains("Completed the API review"));
+    }
+
+    private void storeFor(String agentId, String domain, String text) throws InterruptedException {
+        store.store(MemoryInput.of(Subject.of("agent", agentId), new MemoryDomain(domain), TENANT, text));
+        Thread.sleep(3); // distinct createdAt
+    }
+
+    @Test
+    void rendersOnlyThisAgentsNewestExperiencesNewestFirst() throws Exception {
+        storeFor(AGENT, "experience", "mine-old-0");
+        for (int i = 1; i <= 10; i++) {
+            storeFor("agent-2", "experience", "theirs-" + i);
+        }
+        for (int i = 1; i <= 11; i++) {
+            storeFor(AGENT, "experience", "mine-" + i);
+        }
+
+        var ctx = new CognitionRenderContext(AGENT, TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertFalse(content.contains("theirs"), content);
+        assertFalse(content.contains("mine-old-0"), content);
+        assertFalse(content.contains("mine-1\n") || content.endsWith("mine-1"), content);
+        assertTrue(content.indexOf("mine-11") < content.indexOf("mine-10"), content);
+        assertTrue(content.indexOf("mine-10") < content.indexOf("mine-2"), content);
+        assertEquals(10, content.lines().filter(l -> l.startsWith("- ")).count(), content);
+    }
+
+    @Test
+    void returnsNullWhenOnlyOtherAgentsHaveMemories() throws Exception {
+        storeFor("agent-2", "experience", "theirs");
+        var ctx = new CognitionRenderContext(AGENT, TENANT, null);
+        assertNull(capability.promptSections().getFirst().render(ctx));
     }
 
     @Test
@@ -83,9 +116,9 @@ class MemoryCapabilityTest {
 
     @Test
     void filtersToExperienceDomain() {
-        store.store(MemoryInput.of(Subject.of("person", "user-1"), new MemoryDomain("experience"), TENANT,
+        store.store(MemoryInput.of(Subject.of("agent", AGENT), new MemoryDomain("experience"), TENANT,
             "An experience memory"));
-        store.store(MemoryInput.of(Subject.of("person", "user-1"), new MemoryDomain("reflection"), TENANT,
+        store.store(MemoryInput.of(Subject.of("agent", AGENT), new MemoryDomain("reflection"), TENANT,
             "A reflection memory"));
 
         var ctx = new CognitionRenderContext(AGENT, TENANT, null);

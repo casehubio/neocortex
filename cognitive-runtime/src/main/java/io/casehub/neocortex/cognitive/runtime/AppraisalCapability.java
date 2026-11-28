@@ -21,7 +21,6 @@ import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.SectionTier;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
-import io.casehub.neocortex.memory.MemoryScanRequest;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -31,6 +30,7 @@ public class AppraisalCapability implements CognitiveCapability {
     private final CaseMemoryStore memoryStore;
     private final boolean cognitionActive;
     private String tenantId;
+    private String agentId;
 
     public AppraisalCapability(CaseMemoryStore memoryStore, boolean cognitionActive) {
         this.memoryStore = memoryStore;
@@ -43,6 +43,7 @@ public class AppraisalCapability implements CognitiveCapability {
     @Override
     public void initialize(CognitiveAvatarContext context) {
         this.tenantId = context.tenantId();
+        this.agentId = context.agentId();
     }
 
     @Override
@@ -58,8 +59,7 @@ public class AppraisalCapability implements CognitiveCapability {
         @Override
         public @Nullable String render(CognitionRenderContext ctx) {
             if (tenantId == null) return null;
-            var request = new MemoryScanRequest(tenantId, "mood", null, null, 1, null);
-            var memories = memoryStore.scan(request);
+            var memories = AgentMemories.newest(memoryStore, tenantId, agentId, "mood", 1);
             if (memories.isEmpty()) return null;
 
             var mood = memories.getFirst();

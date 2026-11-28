@@ -52,6 +52,30 @@ class InnerThoughtsCapabilityTest {
     }
 
     @Test
+    void rendersOnlyThisAgentsNewestReflectionsNewestFirst() throws Exception {
+        var reflection = new MemoryDomain("reflection");
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-1"), reflection, TENANT, "mine-old-0"));
+        Thread.sleep(3);
+        for (int i = 1; i <= 5; i++) {
+            memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-2"), reflection, TENANT, "theirs-" + i));
+            Thread.sleep(3);
+        }
+        for (int i = 1; i <= 6; i++) {
+            memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-1"), reflection, TENANT, "mine-" + i));
+            Thread.sleep(3);
+        }
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertFalse(content.contains("theirs"), content);
+        assertFalse(content.contains("mine-old-0"), content);
+        assertFalse(content.contains("mine-1\n") || content.endsWith("mine-1"), content);
+        assertTrue(content.indexOf("mine-6") < content.indexOf("mine-2"), content);
+        assertEquals(5, content.lines().filter(l -> l.startsWith("- ")).count(), content);
+    }
+
+    @Test
     void rendersRecentReflections() {
         memoryStore.store(MemoryInput.of(
             Subject.of("agent", "agent-1"), new MemoryDomain("reflection"),

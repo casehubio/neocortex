@@ -31,6 +31,7 @@ public class GoalCapability implements CognitiveCapability {
 
     private final MindMapStore mindMapStore;
     private String tenantId;
+    private String agentId;
 
     public GoalCapability(MindMapStore mindMapStore) {
         this.mindMapStore = mindMapStore;
@@ -42,6 +43,7 @@ public class GoalCapability implements CognitiveCapability {
     @Override
     public void initialize(CognitiveAvatarContext context) {
         this.tenantId = context.tenantId();
+        this.agentId = context.agentId();
     }
 
     @Override
@@ -54,8 +56,9 @@ public class GoalCapability implements CognitiveCapability {
         @Override
         public @Nullable String render(CognitionRenderContext ctx) {
             if (tenantId == null) return null;
-            var goals = mindMapStore.nodesIn(SubgraphTypes.GOAL, tenantId);
+            var goals = SubgraphNodes.nodesOfType(mindMapStore, SubgraphTypes.GOAL, tenantId);
             var active = goals.stream()
+                .filter(n -> SubgraphNodes.visibleTo(n, agentId))
                 .filter(n -> !"abandoned".equals(n.property("status").orElse(null)))
                 .filter(n -> !"dormant".equals(n.property("status").orElse(null)))
                 .sorted(Comparator.comparingDouble(GoalCapability::priorityOf).reversed())

@@ -20,7 +20,6 @@ import io.casehub.neocortex.cognition.prompt.CognitionPromptRenderer;
 import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.SectionTier;
 import io.casehub.neocortex.memory.CaseMemoryStore;
-import io.casehub.neocortex.memory.MemoryScanRequest;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -30,6 +29,7 @@ public class InnerThoughtsCapability implements CognitiveCapability {
     private final CaseMemoryStore memoryStore;
     private final boolean cognitionActive;
     private String tenantId;
+    private String agentId;
 
     public InnerThoughtsCapability(CaseMemoryStore memoryStore, boolean cognitionActive) {
         this.memoryStore = memoryStore;
@@ -42,6 +42,7 @@ public class InnerThoughtsCapability implements CognitiveCapability {
     @Override
     public void initialize(CognitiveAvatarContext context) {
         this.tenantId = context.tenantId();
+        this.agentId = context.agentId();
     }
 
     @Override
@@ -57,8 +58,7 @@ public class InnerThoughtsCapability implements CognitiveCapability {
         @Override
         public @Nullable String render(CognitionRenderContext ctx) {
             if (tenantId == null) return null;
-            var request = new MemoryScanRequest(tenantId, "reflection", null, null, 5, null);
-            var memories = memoryStore.scan(request);
+            var memories = AgentMemories.newest(memoryStore, tenantId, agentId, "reflection", 5);
             if (memories.isEmpty()) return null;
 
             var sb = new StringBuilder("Recent reflections:\n");

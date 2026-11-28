@@ -20,11 +20,13 @@ import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.SectionTier;
 import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -35,10 +37,13 @@ class ConsolidationCapabilityTest {
 
     private InMemoryMindMapStore mindMapStore;
     private ConsolidationCapability capability;
+    private String cognitiveSubgraph;
 
     @BeforeEach
     void setUp() {
         mindMapStore = new InMemoryMindMapStore();
+        cognitiveSubgraph = mindMapStore.createSubgraph(
+            new SubgraphInput("Cognitive", SubgraphTypes.COGNITIVE, null), TENANT);
         capability = new ConsolidationCapability(mindMapStore, false);
         capability.initialize(new CognitiveAvatarContext("agent-1", TENANT,
             io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("agent-1")));
@@ -46,7 +51,7 @@ class ConsolidationCapabilityTest {
 
     @Test
     void rendersGraduatedNodes() {
-        mindMapStore.addNode(NodeInput.of("Pattern recognition", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("Pattern recognition", cognitiveSubgraph)
             .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -57,7 +62,7 @@ class ConsolidationCapabilityTest {
 
     @Test
     void rendersSummaryNodes() {
-        mindMapStore.addNode(NodeInput.of("Community overview", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("Community overview", cognitiveSubgraph)
             .withTraits(Set.of(ConsolidationTraits.SUMMARY)), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -68,7 +73,7 @@ class ConsolidationCapabilityTest {
 
     @Test
     void rendersCuriosityNodes() {
-        mindMapStore.addNode(NodeInput.of("Information gap about topology", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("Information gap about topology", cognitiveSubgraph)
             .withTraits(Set.of(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED)), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -79,9 +84,9 @@ class ConsolidationCapabilityTest {
 
     @Test
     void groupsByTraitType() {
-        mindMapStore.addNode(NodeInput.of("Graduated entity", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("Graduated entity", cognitiveSubgraph)
             .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)), TENANT);
-        mindMapStore.addNode(NodeInput.of("Summary node", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("Summary node", cognitiveSubgraph)
             .withTraits(Set.of(ConsolidationTraits.SUMMARY)), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -100,11 +105,30 @@ class ConsolidationCapabilityTest {
 
     @Test
     void skipsNodesWithoutConsolidationTraits() {
-        mindMapStore.addNode(NodeInput.of("Plain node", SubgraphTypes.COGNITIVE), TENANT);
+        mindMapStore.addNode(NodeInput.of("Plain node", cognitiveSubgraph), TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
         assertNull(content);
+    }
+
+    @Test
+    void rendersOnlyOwnAndUnownedNodes() {
+        mindMapStore.addNode(NodeInput.of("Mine", cognitiveSubgraph)
+            .withTraits(Set.of(ConsolidationTraits.SUMMARY))
+            .withProperties(Map.of("agent-id", "agent-1")), TENANT);
+        mindMapStore.addNode(NodeInput.of("Theirs", cognitiveSubgraph)
+            .withTraits(Set.of(ConsolidationTraits.SUMMARY))
+            .withProperties(Map.of("agent-id", "agent-2")), TENANT);
+        mindMapStore.addNode(NodeInput.of("Shared", cognitiveSubgraph)
+            .withTraits(Set.of(ConsolidationTraits.SUMMARY)), TENANT);
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertTrue(content.contains("Mine"));
+        assertTrue(content.contains("Shared"));
+        assertFalse(content.contains("Theirs"));
     }
 
     @Test

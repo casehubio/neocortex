@@ -19,6 +19,7 @@ import io.casehub.neocortex.cognition.prompt.BlockTag;
 import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.SectionTier;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,10 +35,13 @@ class NeedsCapabilityTest {
 
     private InMemoryMindMapStore mindMapStore;
     private NeedsCapability capability;
+    private String cognitiveSubgraph;
 
     @BeforeEach
     void setUp() {
         mindMapStore = new InMemoryMindMapStore();
+        cognitiveSubgraph = mindMapStore.createSubgraph(
+            new SubgraphInput("Cognitive", SubgraphTypes.COGNITIVE, null), TENANT);
         capability = new NeedsCapability(mindMapStore, false);
         capability.initialize(new CognitiveAvatarContext("agent-1", TENANT,
             io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("agent-1")));
@@ -45,7 +49,7 @@ class NeedsCapabilityTest {
 
     @Test
     void rendersNeedSatisfactionNodes() {
-        mindMapStore.addNode(NodeInput.of("safety-need", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("safety-need", cognitiveSubgraph)
             .withProperties(Map.of(
                 "cognitiveKind", "need-satisfaction",
                 "tier", "SAFETY",
@@ -60,13 +64,13 @@ class NeedsCapabilityTest {
 
     @Test
     void rendersMultipleTiers() {
-        mindMapStore.addNode(NodeInput.of("safety-need", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("safety-need", cognitiveSubgraph)
             .withProperties(Map.of(
                 "cognitiveKind", "need-satisfaction",
                 "tier", "SAFETY",
                 "satisfaction", "0.8",
                 "agent-id", "agent-1")), TENANT);
-        mindMapStore.addNode(NodeInput.of("social-need", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("social-need", cognitiveSubgraph)
             .withProperties(Map.of(
                 "cognitiveKind", "need-satisfaction",
                 "tier", "SOCIAL",
@@ -91,7 +95,7 @@ class NeedsCapabilityTest {
 
     @Test
     void filtersToAgentId() {
-        mindMapStore.addNode(NodeInput.of("other-agent-need", SubgraphTypes.COGNITIVE)
+        mindMapStore.addNode(NodeInput.of("other-agent-need", cognitiveSubgraph)
             .withProperties(Map.of(
                 "cognitiveKind", "need-satisfaction",
                 "tier", "TASKS",
@@ -101,6 +105,26 @@ class NeedsCapabilityTest {
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
         assertNull(content, "Should not render needs for other agents");
+    }
+
+    @Test
+    void rendersOwnAndUnownedButNotOtherAgentsNeeds() {
+        mindMapStore.addNode(NodeInput.of("mine", cognitiveSubgraph)
+            .withProperties(Map.of("cognitiveKind", "need-satisfaction",
+                "tier", "SAFETY", "satisfaction", "0.8", "agent-id", "agent-1")), TENANT);
+        mindMapStore.addNode(NodeInput.of("theirs", cognitiveSubgraph)
+            .withProperties(Map.of("cognitiveKind", "need-satisfaction",
+                "tier", "ESTEEM", "satisfaction", "0.8", "agent-id", "agent-2")), TENANT);
+        mindMapStore.addNode(NodeInput.of("shared", cognitiveSubgraph)
+            .withProperties(Map.of("cognitiveKind", "need-satisfaction",
+                "tier", "SOCIAL", "satisfaction", "0.8")), TENANT);
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertTrue(content.contains("safety"));
+        assertTrue(content.contains("social"));
+        assertFalse(content.contains("esteem"));
     }
 
     @Test

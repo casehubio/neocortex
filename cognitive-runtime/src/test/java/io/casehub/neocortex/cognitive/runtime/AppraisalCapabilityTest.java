@@ -89,6 +89,39 @@ class AppraisalCapabilityTest {
     }
 
     @Test
+    void usesThisAgentsMostRecentMoodRow() throws Exception {
+        var mood = new MemoryDomain("mood");
+        // other agent's rows (oldest overall) and this agent's older row are all strongly negative
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-2"), mood, TENANT, "b")
+            .withPad(-0.9, 0.9, -0.9));
+        Thread.sleep(3);
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-1"), mood, TENANT, "a-old")
+            .withPad(-0.9, -0.9, -0.9));
+        Thread.sleep(3);
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-1"), mood, TENANT, "a-new")
+            .withPad(0.9, 0.9, 0.9));
+        Thread.sleep(3);
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-2"), mood, TENANT, "b-new")
+            .withPad(-0.9, 0.9, -0.9));
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertTrue(content.contains("Valence: positive"), content);
+        assertTrue(content.contains("Arousal: elevated"), content);
+        assertTrue(content.contains("Sense of control: strong"), content);
+    }
+
+    @Test
+    void returnsNullWhenOnlyOtherAgentsHaveMood() {
+        memoryStore.store(MemoryInput.of(Subject.of("agent", "agent-2"), new MemoryDomain("mood"),
+            TENANT, "b").withPad(0.9, 0.9, 0.9));
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        assertNull(capability.promptSections().getFirst().render(ctx));
+    }
+
+    @Test
     void returnsNullWhenNoMoodData() {
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);

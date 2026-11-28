@@ -20,6 +20,7 @@ import io.casehub.neocortex.cognition.prompt.BlockTag;
 import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.SectionTier;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,11 +34,13 @@ class GoalCapabilityTest {
 
     private InMemoryMindMapStore store;
     private GoalCapability capability;
+    private String goalSubgraph;
     private static final String TENANT = "test-tenant";
 
     @BeforeEach
     void setUp() {
         store = new InMemoryMindMapStore();
+        goalSubgraph = store.createSubgraph(new SubgraphInput("Goals", SubgraphTypes.GOAL, null), TENANT);
         capability = new GoalCapability(store);
         capability.initialize(new CognitiveAvatarContext(
             "agent-1", TENANT, CognitiveDefaults.empty("agent-1")));
@@ -45,7 +48,7 @@ class GoalCapabilityTest {
 
     @Test
     void rendersActiveGoals() {
-        var input = NodeInput.of("Learn Spanish", SubgraphTypes.GOAL);
+        var input = NodeInput.of("Learn Spanish", goalSubgraph);
         store.addNode(input, TENANT);
 
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
@@ -57,7 +60,7 @@ class GoalCapabilityTest {
 
     @Test
     void excludesAbandonedGoals() {
-        var input = NodeInput.of("Old goal", SubgraphTypes.GOAL)
+        var input = NodeInput.of("Old goal", goalSubgraph)
             .withProperties(Map.of("status", "abandoned"));
         store.addNode(input, TENANT);
 
@@ -68,7 +71,7 @@ class GoalCapabilityTest {
 
     @Test
     void excludesDormantGoals() {
-        var input = NodeInput.of("Dormant goal", SubgraphTypes.GOAL)
+        var input = NodeInput.of("Dormant goal", goalSubgraph)
             .withProperties(Map.of("status", "dormant"));
         store.addNode(input, TENANT);
 
@@ -79,7 +82,7 @@ class GoalCapabilityTest {
 
     @Test
     void rendersPriorityAndHorizon() {
-        var input = NodeInput.of("Ship v2", SubgraphTypes.GOAL)
+        var input = NodeInput.of("Ship v2", goalSubgraph)
             .withProperties(Map.of("priority", "0.9", "horizon", "short"));
         store.addNode(input, TENANT);
 
@@ -94,6 +97,31 @@ class GoalCapabilityTest {
         var ctx = new CognitionRenderContext("agent-1", TENANT, null);
         var content = capability.promptSections().getFirst().render(ctx);
         assertNull(content);
+    }
+
+    @Test
+    void rendersOnlyOwnAndUnownedGoals() {
+        store.addNode(NodeInput.of("Mine", goalSubgraph)
+            .withProperties(Map.of("agent-id", "agent-1")), TENANT);
+        store.addNode(NodeInput.of("Theirs", goalSubgraph)
+            .withProperties(Map.of("agent-id", "agent-2")), TENANT);
+        store.addNode(NodeInput.of("Shared", goalSubgraph), TENANT);
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        var content = capability.promptSections().getFirst().render(ctx);
+        assertNotNull(content);
+        assertTrue(content.contains("Mine"));
+        assertTrue(content.contains("Shared"));
+        assertFalse(content.contains("Theirs"));
+    }
+
+    @Test
+    void ignoresNodesInSubgraphsOfOtherTypes() {
+        var other = store.createSubgraph(new SubgraphInput("People", SubgraphTypes.PERSON, null), TENANT);
+        store.addNode(NodeInput.of("Not a goal", other), TENANT);
+
+        var ctx = new CognitionRenderContext("agent-1", TENANT, null);
+        assertNull(capability.promptSections().getFirst().render(ctx));
     }
 
     @Test

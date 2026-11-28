@@ -36,8 +36,11 @@ import java.util.Map;
 
 public class TemporalCapability implements CognitiveCapability {
 
+    private static final System.Logger LOG = System.getLogger(TemporalCapability.class.getName());
+
     private final MindMapStore mindMapStore;
     private String tenantId;
+    private String agentId;
     private TemporalFocusConfig config;
 
     public TemporalCapability(MindMapStore mindMapStore) {
@@ -50,6 +53,7 @@ public class TemporalCapability implements CognitiveCapability {
     @Override
     public void initialize(CognitiveAvatarContext context) {
         this.tenantId = context.tenantId();
+        this.agentId = context.agentId();
         this.config = context.profile().temporalFocus() != null
             ? context.profile().temporalFocus()
             : TemporalFocusConfig.defaults();
@@ -89,8 +93,8 @@ public class TemporalCapability implements CognitiveCapability {
         for (var subgraph : List.of(SubgraphTypes.GOAL, SubgraphTypes.PERSON,
                 SubgraphTypes.PROJECT, SubgraphTypes.ACTIVITY)) {
             try {
-                for (MindMapNode node : mindMapStore.nodesIn(subgraph, tenantId)) {
-                    if (node.validFrom() != null) {
+                for (MindMapNode node : SubgraphNodes.nodesOfType(mindMapStore, subgraph, tenantId)) {
+                    if (node.validFrom() != null && SubgraphNodes.visibleTo(node, agentId)) {
                         entries.add(new TemporalEntry(
                             node.validFrom(),
                             new TemporalSource.FromMindMap(node),
@@ -99,7 +103,8 @@ public class TemporalCapability implements CognitiveCapability {
                     }
                 }
             } catch (Exception e) {
-                // skip — subgraph may not exist
+                LOG.log(System.Logger.Level.WARNING,
+                    "Capability '" + name() + "': skipping subgraph type '" + subgraph + "' after error", e);
             }
         }
         return entries;
