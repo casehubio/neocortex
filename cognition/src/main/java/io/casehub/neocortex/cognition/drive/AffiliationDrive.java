@@ -13,14 +13,27 @@ public class AffiliationDrive implements DriveSource {
     private final UserModelOrchestrator userModelOrchestrator;
     private final double decayThreshold;
     private final Duration staleDuration;
+    private volatile java.time.Clock clock;
     private final java.util.concurrent.ConcurrentHashMap<String, List<UserProfile>> lastProfilesByAgent = new java.util.concurrent.ConcurrentHashMap<>();
 
 
     public AffiliationDrive(UserModelOrchestrator userModelOrchestrator,
                             double decayThreshold, Duration staleDuration) {
+        this(userModelOrchestrator, decayThreshold, staleDuration, java.time.Clock.systemUTC());
+    }
+
+    /** As the three-argument constructor, with staleness measured against {@code clock}. */
+    public AffiliationDrive(UserModelOrchestrator userModelOrchestrator,
+                            double decayThreshold, Duration staleDuration, java.time.Clock clock) {
         this.userModelOrchestrator = userModelOrchestrator;
         this.decayThreshold = decayThreshold;
         this.staleDuration = staleDuration;
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    /** Replaces the clock staleness is measured against. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     @Override
@@ -32,7 +45,7 @@ public class AffiliationDrive implements DriveSource {
             return new DriveIntensity(DriveAxis.AFFILIATION, 0.0, "no tracked subjects");
         }
 
-        var now       = Instant.now();
+        var now       = clock.instant();
         int neglected = 0;
         for (var profile : profiles) {
             boolean lowFamiliarity = profile.familiarityScore() < decayThreshold;

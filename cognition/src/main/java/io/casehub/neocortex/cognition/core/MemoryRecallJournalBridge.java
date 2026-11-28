@@ -9,6 +9,17 @@ import java.time.Instant;
 
 public class MemoryRecallJournalBridge implements MemoryRecallObserver {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final CognitiveJournal journal;
 
     public MemoryRecallJournalBridge(CognitiveJournal journal) {
@@ -18,7 +29,7 @@ public class MemoryRecallJournalBridge implements MemoryRecallObserver {
     @Override
     public void onRecall(String agentId, String tenantId, int resultCount) {
         journal.record(new CognitiveEntry.MemoryRecalled(
-                tenantId, agentId, EventRef.event("recall"), Instant.now(),
+                tenantId, agentId, EventRef.event("recall"), clock.instant(),
                 "memory", resultCount));
     }
 }

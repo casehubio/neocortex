@@ -100,10 +100,17 @@ public class CognitionCoreFactory {
     Instance<io.casehub.neocortex.mindmap.intelligence.CuriosityChannelComputer>     curiosityChannelComputer;
     @Inject
     Instance<CognitiveResourcePool>                                                   cognitiveResourcePool;
+    @Inject
+    Instance<java.time.Clock>                                                         clock;
 
 
     public CognitionCore create(CognitionConfig config) {
+        // One clock for everything the factory and the core construct: the host's Clock bean
+        // when it produces one, otherwise the system clock (CognitionDefaultBeans' default).
+        java.time.Clock pipelineClock = clock != null && clock.isResolvable() ? clock.get()
+                                                                              : java.time.Clock.systemUTC();
         var builder = CognitivePipelineBuilder.create(resolve(mood), resolve(drives))
+                                              .clock(pipelineClock)
                                               .userModel(resolve(userModel))
                                               .mentalModel(resolve(mentalModel))
                                               .strategy(resolve(strategy))
@@ -126,7 +133,11 @@ public class CognitionCoreFactory {
             if (cognitiveJournal.isResolvable()) {
                 var journal = cognitiveJournal.get();
                 defaults.setDerivationObserverFactory(
-                        tenantId -> new DerivationJournalBridge(journal, tenantId));
+                        tenantId -> {
+                            var bridge = new DerivationJournalBridge(journal, tenantId);
+                            bridge.setClock(pipelineClock);
+                            return bridge;
+                        });
             }
             builder.effectiveDefaults(defaults);
         }
@@ -192,9 +203,9 @@ public class CognitionCoreFactory {
 
         // Per-agent caches are evicted when idle; without a scheduler they grow for the life of
         // the process.
-        builder.cacheEviction(new CacheEvictionScheduler());
+        builder.cacheEviction(new CacheEvictionScheduler(pipelineClock));
         if (config.anticipationEnabled() && mindMapStore != null && mindMapStore.isResolvable()) {
-            var anticipationClock = java.time.Clock.systemUTC();
+            var anticipationClock = pipelineClock;
             builder.anticipation(new io.casehub.neocortex.cognitive.index.prospect.StandingProspects(
                     mindMapStore.get(), resolve(memoryStore), anticipationClock,
                     io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), anticipationClock);
@@ -202,7 +213,7 @@ public class CognitionCoreFactory {
         if (config.interactionDynamicsEnabled()) {
             builder.interactionDynamics(new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                     io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(),
-                    java.time.Clock.systemUTC()));
+                    pipelineClock));
         }
 
         var core = builder.build();

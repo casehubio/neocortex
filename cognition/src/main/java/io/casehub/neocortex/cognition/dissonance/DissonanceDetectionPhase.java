@@ -30,6 +30,19 @@ import java.util.logging.Logger;
 @Priority(17)
 public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceActivationSource {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Gives the phase the clock it reads time from. */
+    @Override
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG                  = Logger.getLogger(DissonanceDetectionPhase.class.getName());
     private static final String TENSION_TRAIT        = "DissonanceTension";
     private static final String BELIEF_TRAIT         = "Belieflike";
@@ -228,7 +241,7 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
 
     private void createTension(DetectedContradiction c, String agentId,
                                String tenantId, String cognitiveSubgraphId) {
-        var now   = Instant.now().toString();
+        var now   = clock.instant().toString();
         var props = new HashMap<String, String>();
         props.put("tension-type", c.tensionType());
         props.put("element-a-id", c.elementAId());
@@ -256,7 +269,7 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
                                 String tenantId) {
         store.updateNode(existing.id(),
                          NodeUpdate.empty().withPropertiesToSet(Map.of(
-                                 "last-confirmed", Instant.now().toString(),
+                                 "last-confirmed", clock.instant().toString(),
                                  "decay-count", "0",
                                  "strength", String.valueOf(c.strength()))),
                          tenantId);

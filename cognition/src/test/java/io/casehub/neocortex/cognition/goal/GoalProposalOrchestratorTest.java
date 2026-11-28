@@ -660,6 +660,19 @@ class GoalProposalOrchestratorTest {
 
     @Test
     void evictIdleRemovesStaleEntries() {
+        // Idle time is measured on the orchestrator's clock, so the clock has to move.
+        var now = new java.util.concurrent.atomic.AtomicReference<>(Instant.parse("2026-08-23T12:00:00Z"));
+        var movingClock = new Clock() {
+            @Override public ZoneId getZone() {return ZoneId.of("UTC");}
+            @Override public Clock withZone(ZoneId zone) {return this;}
+            @Override public Instant instant() {return now.get();}
+        };
+        var orchestrator = new GoalProposalOrchestrator(
+                driveOrchestrator,
+                List.of(curiosityMapper, competenceMapper),
+                Optional.empty(),
+                GoalProposalConfig.defaults(),
+                movingClock);
         var goal = new DriveGoalProposal(DriveAxis.CURIOSITY, "test-goal", "desc", "reason", 0.5);
         orchestrator.registerGoals("a1", "t1", List.of(goal));
         setupDrives("a1", "t1", DriveAxis.CURIOSITY, 0.5);
@@ -667,6 +680,7 @@ class GoalProposalOrchestratorTest {
 
         assertThat(orchestrator.registeredGoals("a1", "t1")).isNotEmpty();
 
+        now.set(now.get().plusMillis(1));
         orchestrator.evictIdle(Duration.ZERO);
 
         assertThat(orchestrator.registeredGoals("a1", "t1")).isEmpty();

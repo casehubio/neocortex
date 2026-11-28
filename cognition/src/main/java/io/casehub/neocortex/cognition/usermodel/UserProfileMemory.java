@@ -15,6 +15,13 @@ import java.util.Optional;
 
 public class UserProfileMemory {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock read when a stored record carries no {@code storedAt}. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final CbrRecordStore cbrStore;
     private final MemoryDomain domain;
     private final String caseType;
@@ -44,7 +51,7 @@ public class UserProfileMemory {
         return results.stream()
                 .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                 .findFirst()
-                .map(s -> UserProfileSchema.fromCase(s, agentId, tenantId));
+                .map(s -> UserProfileSchema.fromCase(s, agentId, tenantId, clock.instant()));
     }
 
     public List<UserProfile> findByAgent(String agentId, String tenantId) {
@@ -56,7 +63,7 @@ public class UserProfileMemory {
         var profiles = new ArrayList<UserProfile>();
         for (var scored : results) {
             if (agentId.equals(scored.cbrRecord().producerAgentId())) {
-                profiles.add(UserProfileSchema.fromCase(scored, agentId, tenantId));
+                profiles.add(UserProfileSchema.fromCase(scored, agentId, tenantId, clock.instant()));
             }
         }
         return List.copyOf(profiles);

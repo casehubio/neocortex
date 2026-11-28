@@ -23,7 +23,12 @@ public final class CacheEvictionScheduler {
     private Instant lastEvictionTime;
 
     public CacheEvictionScheduler() {
-        this(DEFAULT_TICK_THRESHOLD, DEFAULT_TIME_THRESHOLD, DEFAULT_MAX_IDLE, Clock.systemUTC());
+        this(Clock.systemUTC());
+    }
+
+    /** Default thresholds, with time since the last eviction measured on {@code clock}. */
+    public CacheEvictionScheduler(Clock clock) {
+        this(DEFAULT_TICK_THRESHOLD, DEFAULT_TIME_THRESHOLD, DEFAULT_MAX_IDLE, clock);
     }
 
     public CacheEvictionScheduler(int tickThreshold, Duration timeThreshold, Duration maxIdle, Clock clock) {

@@ -12,12 +12,24 @@ import java.util.concurrent.ConcurrentHashMap;
 @ApplicationScoped
 public class ConsolidationMediator {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final ConcurrentHashMap<String, Snapshot> snapshots = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Instant> agentLastSeen = new ConcurrentHashMap<>();
 
     void onConsolidation(@Observes ConsolidationCompleted event) {
         if (event.artifacts() == null || event.artifacts().isEmpty()) return;
-        snapshots.put(event.tenantId(), new Snapshot(event.artifacts(), Instant.now()));
+        snapshots.put(event.tenantId(), new Snapshot(event.artifacts(), clock.instant()));
     }
 
     public List<ConsolidationArtifact> drainForAgent(String agentId, String tenantId) {

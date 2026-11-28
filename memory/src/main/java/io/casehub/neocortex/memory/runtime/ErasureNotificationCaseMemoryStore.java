@@ -31,6 +31,16 @@ public class ErasureNotificationCaseMemoryStore extends DelegatingCaseMemoryStor
             @Delegate @Any CaseMemoryStore delegate,
             Event<MemoryEntityErased.ByRequest> byRequestEvent,
             Event<MemoryEntityErased.ByEntity> byEntityEvent,
+            Event<MemoryEntityErased.CrossTenant> crossTenantEvent,
+            jakarta.enterprise.inject.Instance<Clock> clocks) {
+        this(delegate, byRequestEvent, byEntityEvent, crossTenantEvent, clocks != null && clocks.isResolvable() ? clocks.get() : Clock.systemUTC());
+    }
+
+    /** On the system clock. */
+    public ErasureNotificationCaseMemoryStore(
+            CaseMemoryStore delegate,
+            Event<MemoryEntityErased.ByRequest> byRequestEvent,
+            Event<MemoryEntityErased.ByEntity> byEntityEvent,
             Event<MemoryEntityErased.CrossTenant> crossTenantEvent) {
         this(delegate, byRequestEvent, byEntityEvent, crossTenantEvent, Clock.systemUTC());
     }

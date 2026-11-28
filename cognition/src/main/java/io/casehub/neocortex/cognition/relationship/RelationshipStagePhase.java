@@ -27,6 +27,19 @@ import java.util.logging.Logger;
 @Priority(18)
 public class RelationshipStagePhase implements ConsolidationPhase {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Gives the phase the clock it reads time from. */
+    @Override
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(RelationshipStagePhase.class.getName());
     private static final double POSITIVE_THRESHOLD = 0.1;
     private static final double NEGATIVE_THRESHOLD = -0.1;
@@ -137,7 +150,7 @@ public class RelationshipStagePhase implements ConsolidationPhase {
 
         long ticksSinceLastInteraction = 0;
         if (latestTimestamp != null && consolidationIntervalMs > 0) {
-            long elapsedMs = Duration.between(latestTimestamp, Instant.now()).toMillis();
+            long elapsedMs = Duration.between(latestTimestamp, clock.instant()).toMillis();
             ticksSinceLastInteraction = Math.max(0, elapsedMs / consolidationIntervalMs);
         }
 

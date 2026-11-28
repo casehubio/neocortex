@@ -17,6 +17,17 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class GutFeelingParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final io.casehub.neocortex.cognitive.index.@Nullable CognitiveMemoryRetriever memoryRetriever;
     private final @Nullable CaseMemoryStore memoryStore;
     private final @Nullable MoodOrchestrator moodOrchestrator;
@@ -52,7 +63,7 @@ public class GutFeelingParticipant implements CognitionTickParticipant {
     public void tick(CognitionTickContext context) {
         if (config != null && !config.behavioralEnabled()) return;
         var agentKey = context.agentId() + ":" + context.tenantId();
-        lastTickTimes.put(agentKey, java.time.Instant.now());
+        lastTickTimes.put(agentKey, clock.instant());
         results.remove(agentKey);
 
         if (memoryRetriever == null && memoryStore == null) return;
@@ -141,7 +152,7 @@ public class GutFeelingParticipant implements CognitionTickParticipant {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 results.remove(e.getKey());

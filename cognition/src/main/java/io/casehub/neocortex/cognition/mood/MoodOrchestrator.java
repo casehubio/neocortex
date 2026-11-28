@@ -28,14 +28,15 @@ public class MoodOrchestrator {
     private final ConcurrentHashMap<String, Instant> lastTickTimes = new ConcurrentHashMap<>();
     private volatile java.util.function.BiFunction<String, String, MoodBaseline> baselineSupplier;
 
-    @Inject
     public MoodOrchestrator(MoodConfig config) {
         this(config, Clock.systemUTC());
     }
 
-    MoodOrchestrator(MoodConfig config, Clock clock) {
+    /** As {@link #MoodOrchestrator(MoodConfig)}, with decay, idle eviction and mood timestamps on {@code clock}. */
+    @Inject
+    public MoodOrchestrator(MoodConfig config, Clock clock) {
         this.config = config;
-        this.clock = clock;
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     public void setBaselineSupplier(java.util.function.BiFunction<String, String, MoodBaseline> supplier) {
@@ -53,14 +54,14 @@ public class MoodOrchestrator {
 
     public void record(MoodSignal signal, String agentId, String tenantId) {
         var state = states.computeIfAbsent(stateKey(agentId, tenantId),
-                k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId)));
+                k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId), clock.instant()));
         state.pendingSignals.addLast(signal);
         state.lastActivityTimestamp = clock.instant();
     }
 
     public MoodTick tick(String agentId, String tenantId) {
         var key = stateKey(agentId, tenantId);
-        lastTickTimes.put(key, Instant.now());
+        lastTickTimes.put(key, clock.instant());
         var state = states.get(key);
         if (state == null) {
             return new MoodTick.NoChange("no mood state");
@@ -91,7 +92,7 @@ public class MoodOrchestrator {
     public void setStandingBias(String source, String agentId, String tenantId,
                                 double pleasure, double arousal, double dominance) {
         var state = states.computeIfAbsent(stateKey(agentId, tenantId),
-                                           k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId)));
+                                           k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId), clock.instant()));
         if (pleasure == 0.0 && arousal == 0.0 && dominance == 0.0) {
             state.standingBiases.remove(source);
         } else {
@@ -131,7 +132,7 @@ public class MoodOrchestrator {
         if (state.lastTickTimestamp != null) {
             Duration elapsed = Duration.between(state.lastTickTimestamp, now);
             var preMood = new MoodState(state.agentId, state.tenantId,
-                                        null, p, a, d, cause != null ? cause : "tick",
+                                        now, p, a, d, cause != null ? cause : "tick",
                                         null, Set.of(), Map.of());
             var effectiveBaseline = effectiveBaseline(state);
             var decayedMood = MoodDecay.decay(preMood, state.baseline,
@@ -165,7 +166,7 @@ public class MoodOrchestrator {
         d = clampAxis(d, state.baseline.dominance(), config.maxDisplacement());
 
         var shifted = new MoodState(state.agentId, state.tenantId,
-                                    null, p, a, d, cause != null ? cause : "tick",
+                                    now, p, a, d, cause != null ? cause : "tick",
                                     null, Set.of(), Map.of());
 
         state.currentMood       = shifted;
@@ -236,7 +237,7 @@ public class MoodOrchestrator {
 
 
     public void evictIdle(Duration maxIdle) {
-        var cutoff = Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();
@@ -263,12 +264,12 @@ public class MoodOrchestrator {
         final java.util.Map<String, double[]> standingBiases = new java.util.concurrent.ConcurrentHashMap<>();
 
 
-        AgentMoodState(String agentId, String tenantId, MoodBaseline baseline) {
+        AgentMoodState(String agentId, String tenantId, MoodBaseline baseline, Instant createdAt) {
             this.agentId = agentId;
             this.tenantId = tenantId;
             this.baseline = baseline;
             this.currentMood = new MoodState(agentId, tenantId,
-                                             null, baseline.pleasure(), baseline.arousal(), baseline.dominance(),
+                                             createdAt, baseline.pleasure(), baseline.arousal(), baseline.dominance(),
                                              "initial", null, Set.of(), Map.of());
         }
     }

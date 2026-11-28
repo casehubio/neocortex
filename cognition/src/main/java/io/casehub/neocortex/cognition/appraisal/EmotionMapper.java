@@ -17,9 +17,13 @@ public final class EmotionMapper {
     private EmotionMapper() {}
 
     public static List<CognitiveEmotion> mapEmotions(List<SecResult> results, String subjectId) {
+        return mapEmotions(results, subjectId, Instant.now());
+    }
+
+    /** As {@link #mapEmotions(List, String)}, with {@code now} as the onset of every emotion produced. */
+    public static List<CognitiveEmotion> mapEmotions(List<SecResult> results, String subjectId, Instant now) {
         var dims     = mergeDimensions(results);
         var emotions = new ArrayList<CognitiveEmotion>();
-        var now      = Instant.now();
 
         double relevance       = dims.getOrDefault(SecDimensions.RELEVANCE, 0.0);
         double novelty         = dims.getOrDefault(SecDimensions.NOVELTY, 0.0);

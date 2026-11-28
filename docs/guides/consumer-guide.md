@@ -592,6 +592,8 @@ core.tick(agentId, tenantId, descriptor, subjectResolver,
 
 **Prompts with several agents.** Use `promptSections(agentId, tenantId)`. Each agent's tick state is kept separately; the no-argument `promptSections()` and the other no-argument accessors answer for whichever agent ticked last.
 
+**Time.** The pipeline reads time only from a `java.time.Clock`. `CognitivePipelineBuilder.clock(clock)` puts everything the builder and core construct on it; `CognitionCoreFactory` uses the application's `Clock` bean (`CognitionDefaultBeans` supplies a system-UTC `@DefaultBean`, so producing your own moves the whole CDI pipeline). Orchestrators you build yourself take a clock through a constructor overload or `setClock` (`MoodOrchestrator(config, clock)`, `UserModelOrchestrator(..., clock)`, `AffiliationDrive(..., clock)`, `NarrativeOrchestrator(memory, clock)`, `InnerLifeOrchestrator(..., clock)`, `InMemoryMemoryStore(principal, clock)`, `IdleTracker(clock)`). Two pipelines on clocks that start at the same instant and advance alike end every tick in the same state, so a run can be replayed or run on a simulated clock. Store-generated ids (`MonotonicId`, random UUIDs) and the in-memory MindMap and CBR stores' own timestamps are not on the clock.
+
 **Mood.** When appraisal is live, the exchange has already moved mood, so the separate post-turn mood appraisal does not run. An explicit mood signal from the host still applies.
 
 **CAPS state.** `CapsEngine.saveState` is a compare-and-set on the state's generation and throws `StaleCapsStateException` if another writer saved since you loaded. Use `updateAndSave(tenantId, agentId, state -> ...)` to apply a change atomically.

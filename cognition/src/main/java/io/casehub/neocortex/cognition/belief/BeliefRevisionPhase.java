@@ -29,6 +29,19 @@ import java.util.logging.Logger;
 @Priority(14)
 public class BeliefRevisionPhase implements ConsolidationPhase {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Gives the phase the clock it reads time from. */
+    @Override
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(BeliefRevisionPhase.class.getName());
     private static final String CURSOR_NODE_NAME = "belief-revision-cursor";
     private static final String BELIEF_TRAIT = "Belieflike";
@@ -167,7 +180,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
                 var newNodeId = mindMapStore.addNode(
                         NodeInput.of(c.revisedBelief, beliefNode.subgraphId())
                                  .withConfidence(Confidence.inferred(
-                                         config.revisedBeliefInitialConfidence(), Instant.now()))
+                                         config.revisedBeliefInitialConfidence(), clock.instant()))
                                  .withProvenance(REVISION_PROVENANCE)
                                  .withTraits(Set.of(BELIEF_TRAIT))
                                  .withProperties(Map.of("subject", subjectKey))
@@ -177,7 +190,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
             } else {
                 mindMapStore.updateNode(beliefNode.id(),
                                         NodeUpdate.empty().withConfidence(
-                                                new Confidence(ConfidenceOrigin.INFERRED, newConfidence, Instant.now())),
+                                                new Confidence(ConfidenceOrigin.INFERRED, newConfidence, clock.instant())),
                                         tenantId);
             }
         }
@@ -195,7 +208,7 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
                 double reinforced = Math.min(currentConfidence + config.beliefReinforcementStep(), 1.0);
                 mindMapStore.updateNode(beliefNode.id(),
                                         NodeUpdate.empty().withConfidence(
-                                                new Confidence(ConfidenceOrigin.INFERRED, reinforced, Instant.now())),
+                                                new Confidence(ConfidenceOrigin.INFERRED, reinforced, clock.instant())),
                                         tenantId);
             }
         }

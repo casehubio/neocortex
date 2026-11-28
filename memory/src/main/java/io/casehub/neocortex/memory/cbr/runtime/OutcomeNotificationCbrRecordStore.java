@@ -29,6 +29,14 @@ public class OutcomeNotificationCbrRecordStore extends DelegatingCbrRecordStore 
     @Inject
     public OutcomeNotificationCbrRecordStore(
             @Delegate @Any CbrRecordStore delegate,
+            Event<CbrOutcomeRecorded> event,
+            jakarta.enterprise.inject.Instance<Clock> clocks) {
+        this(delegate, event, clocks != null && clocks.isResolvable() ? clocks.get() : Clock.systemUTC());
+    }
+
+    /** On the system clock. */
+    public OutcomeNotificationCbrRecordStore(
+            CbrRecordStore delegate,
             Event<CbrOutcomeRecorded> event) {
         this(delegate, event, Clock.systemUTC());
     }

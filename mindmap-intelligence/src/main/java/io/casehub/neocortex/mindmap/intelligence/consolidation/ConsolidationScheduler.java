@@ -256,6 +256,7 @@ public class ConsolidationScheduler {
         }
         if (curiosityGenerator != null) {curiosityGenerator.setClock(clock);}
         if (attentionAccumulator != null) {attentionAccumulator.setClock(clock);}
+        if (idleTracker != null) {idleTracker.setClock(clock);}
     }
 
     public void setSessionPipeline(io.casehub.platform.agent.session.SessionPipeline pipeline) {

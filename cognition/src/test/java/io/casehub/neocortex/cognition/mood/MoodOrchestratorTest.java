@@ -215,12 +215,16 @@ class MoodOrchestratorTest {
     }
 
     @Test void evictIdleRemovesStaleEntries() {
+        // Idle time is measured on the orchestrator's clock, so the clock has to move.
+        var mutableClock = new MutableClock(Instant.parse("2026-08-21T00:00:00Z"));
+        var orchestrator = new MoodOrchestrator(MoodConfig.defaults(), mutableClock);
         orchestrator.record(
                 new MoodSignal.InteractionAppraisal(0.3, 0.1, 0.0, "test"),
                 "agent-1", "tenant-1");
         orchestrator.tick("agent-1", "tenant-1");
         assertThat(orchestrator.currentMood("agent-1", "tenant-1")).isPresent();
 
+        mutableClock.advance(Duration.ofMillis(1));
         orchestrator.evictIdle(Duration.ZERO);
 
         assertThat(orchestrator.currentMood("agent-1", "tenant-1")).isEmpty();

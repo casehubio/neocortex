@@ -41,10 +41,21 @@ public final class EmotionRegulationMindMapAdapter {
                              @org.jspecify.annotations.Nullable String dominantEmotionType,
                              @org.jspecify.annotations.Nullable RegulationContext regulationContext,
                              @org.jspecify.annotations.Nullable String strategySource) {
+        write(store, agentId, tenantId, cognitiveSubgraphId, result, dominantEmotionType, regulationContext,
+              strategySource, Instant.now());
+    }
+
+    /** As the eight-argument form, with the record's {@code timestamp} given by the caller's clock. */
+    public static void write(MindMapStore store, String agentId, String tenantId,
+                             String cognitiveSubgraphId, EmotionRegulationResult result,
+                             @org.jspecify.annotations.Nullable String dominantEmotionType,
+                             @org.jspecify.annotations.Nullable RegulationContext regulationContext,
+                             @org.jspecify.annotations.Nullable String strategySource,
+                             Instant timestamp) {
         var props = new HashMap<String, String>();
         props.put("cognitiveKind", COGNITIVE_KIND);
         props.put("agent-id", agentId);
-        props.put("timestamp", Instant.now().toString());
+        props.put("timestamp", timestamp.toString());
         props.put("strategy", result.strategy().name());
         props.put("targetEmotions", String.join(",", result.targetEmotions()));
         props.put("targetDrives", String.join(",", result.targetDrives()));
@@ -128,6 +139,14 @@ public final class EmotionRegulationMindMapAdapter {
                                                        String agentId, String tenantId,
                                                        io.casehub.neocortex.cognitive.EmotionType emotionType,
                                                        int limit) {
+        return loadOutcomes(store, agentId, tenantId, emotionType, limit, java.time.Instant.now());
+    }
+
+    /** {@code fallbackNow} dates a stored outcome that carries no timestamp. */
+    public static List<RegulationOutcome> loadOutcomes(MindMapStore store,
+                                                       String agentId, String tenantId,
+                                                       io.casehub.neocortex.cognitive.EmotionType emotionType,
+                                                       int limit, Instant fallbackNow) {
         String emotionName = emotionType.name();
         return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
                     .stream()
@@ -141,7 +160,7 @@ public final class EmotionRegulationMindMapAdapter {
                     .map(n -> {
                         var result = fromNode(n);
                         var ts = n.properties().get("timestamp");
-                        var instant = ts != null ? java.time.Instant.parse(ts) : java.time.Instant.now();
+                        var instant = ts != null ? java.time.Instant.parse(ts) : fallbackNow;
                         return RegulationOutcome.of(result, instant);
                     })
                     .toList();

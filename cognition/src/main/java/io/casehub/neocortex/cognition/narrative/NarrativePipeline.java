@@ -9,6 +9,17 @@ import io.casehub.neocortex.summarisation.SummarisationPipelineFactory;
 
 public class NarrativePipeline {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     static final EventLevel REFLECTIONS = new EventLevel("reflections", 0);
 
     private final LevelEventBus<ReflectionEntry> reflectionBus;
@@ -50,6 +61,6 @@ public class NarrativePipeline {
 
     public void tick(String agentId, String tenantId) {
         adapter.publishNewReflections(agentId, tenantId);
-        pipeline.tick(System.currentTimeMillis());
+        pipeline.tick(clock.millis());
     }
 }

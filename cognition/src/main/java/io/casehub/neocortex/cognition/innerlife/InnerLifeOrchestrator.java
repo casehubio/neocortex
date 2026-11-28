@@ -31,6 +31,17 @@ import java.util.stream.Collectors;
 
 public class InnerLifeOrchestrator {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(InnerLifeOrchestrator.class.getName());
 
     private static final String SYSTEM_PROMPT = """
@@ -61,6 +72,19 @@ public class InnerLifeOrchestrator {
             final InnerLifeConfig config,
             final DriveOrchestrator driveOrchestrator,
             @Nullable SessionPipeline sessionPipeline) {
+        this(reflectionOrchestrator, civilityConstraints, config, driveOrchestrator, sessionPipeline,
+             java.time.Clock.systemUTC());
+    }
+
+    /** As the five-argument constructor, with silence, initiation pacing and idle eviction on {@code clock}. */
+    public InnerLifeOrchestrator(
+            final ReflectionOrchestrator reflectionOrchestrator,
+            final List<CivilityConstraint> civilityConstraints,
+            final InnerLifeConfig config,
+            final DriveOrchestrator driveOrchestrator,
+            @Nullable SessionPipeline sessionPipeline,
+            java.time.Clock clock) {
+        setClock(clock);
         this.reflectionOrchestrator = reflectionOrchestrator;
         this.civilityConstraints = civilityConstraints;
         this.config = config;
@@ -69,12 +93,12 @@ public class InnerLifeOrchestrator {
     }
 
     public void observe(final LevelEvent<?> event, final AgentDescriptor descriptor) {
-        var state = agentStates.computeIfAbsent(agentKey(descriptor), k -> new AgentState());
+        var state = agentStates.computeIfAbsent(agentKey(descriptor), k -> new AgentState(clock.instant()));
         synchronized (state) {
             state.eventBuffer.add(event);
             state.rawObservationText.append(event.payload().toString()).append('\n');
             state.observationCountSinceLastInitiation++;
-            state.lastActivityTimestamp = Instant.now();
+            state.lastActivityTimestamp = clock.instant();
         }
     }
 
@@ -115,7 +139,7 @@ public class InnerLifeOrchestrator {
     public InnerLifeTick tick(final AgentDescriptor descriptor, final String channelContext,
                               final List<CognitionPromptRenderer> additionalSections) {
         var agentKey = agentKey(descriptor);
-        lastTickTimes.put(agentKey, java.time.Instant.now());
+        lastTickTimes.put(agentKey, clock.instant());
         var lock     = tickLocks.computeIfAbsent(agentKey, k -> new ReentrantLock());
         lock.lock();
         try {
@@ -141,7 +165,7 @@ public class InnerLifeOrchestrator {
         }
 
         var driveProfile = drivesOpt.get();
-        var state        = agentStates.computeIfAbsent(agentKey, k -> new AgentState());
+        var state        = agentStates.computeIfAbsent(agentKey, k -> new AgentState(clock.instant()));
 
         List<LevelEvent<?>> eventSnapshot;
         String              rawTextSnapshot;
@@ -166,14 +190,14 @@ public class InnerLifeOrchestrator {
 
         var nonVerbalTick = evaluateNonVerbal(driveProfile, state);
         if (nonVerbalTick != null) {
-            state.lastActivityTimestamp = Instant.now();
+            state.lastActivityTimestamp = clock.instant();
             return nonVerbalTick;
         }
 
-        state.lastActivityTimestamp = Instant.now();
+        state.lastActivityTimestamp = clock.instant();
 
         var gate = config.contentQualityGate();
-        var now  = Instant.now();
+        var now  = clock.instant();
         var timeSinceLastEval = state.lastLlmEvaluationTimestamp.equals(Instant.EPOCH)
                                 ? Duration.ofDays(365)
                                 : Duration.between(state.lastLlmEvaluationTimestamp, now);
@@ -241,7 +265,7 @@ public class InnerLifeOrchestrator {
             return null;
         }
 
-        var silenceDuration = Duration.between(state.lastActivityTimestamp, Instant.now());
+        var silenceDuration = Duration.between(state.lastActivityTimestamp, clock.instant());
         if (silenceDuration.compareTo(nvConfig.silenceThreshold()) < 0) {
             return null;
         }
@@ -285,7 +309,7 @@ public class InnerLifeOrchestrator {
     }
 
     private InitiationContext buildInitiationContext(AgentState state, AgentDescriptor descriptor) {
-        var now = Instant.now();
+        var now = clock.instant();
         var windowStart = now.minus(config.windowDuration());
         state.initiationTimestamps.removeIf(ts -> ts.isBefore(windowStart));
         int initiationsInWindow = state.initiationTimestamps.size();
@@ -385,7 +409,7 @@ public class InnerLifeOrchestrator {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();
@@ -407,9 +431,13 @@ public class InnerLifeOrchestrator {
         final Deque<Instant> initiationTimestamps = new ArrayDeque<>();
         Instant lastInitiationTimestamp = Instant.EPOCH;
         Instant lastLlmEvaluationTimestamp = Instant.EPOCH;
-        Instant lastActivityTimestamp = Instant.now();
+        Instant lastActivityTimestamp;
         int consecutiveInitiationsWithoutResponse = 0;
         int observationCountSinceLastInitiation = 0;
         String previousObservationText = "";
+
+        AgentState(Instant createdAt) {
+            this.lastActivityTimestamp = createdAt;
+        }
     }
 }

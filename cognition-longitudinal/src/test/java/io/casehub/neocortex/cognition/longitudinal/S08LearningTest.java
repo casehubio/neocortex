@@ -126,13 +126,8 @@ class S08LearningTest {
                 .as("FFFS change over the last 50 harm episodes").isLessThan(0.01);
     }
 
-    @Disabled("FINDING 12: the fear system does not extinguish. 300 harm episodes take FFFS_activation from 0.510 to "
-            + "0.799 and physical_threat->FFFS from 0.55 to 0.917; 300 safety episodes leave FFFS at 0.751 and that weight "
-            + "exactly where it was (0.9169), while BIS drops 0.799 -> 0.010. The safety teaching signal "
-            + "(TeachingSignals.fromOutcome) names reward/punishment expectation and BIS/BAS, never FFFS; and precision on "
-            + "the weight rises by 0.1 every well-predicted episode with no ceiling (10.0 -> 0.42 during acquisition -> "
-            + "26.6 after 300), so the learning rate on an over-trained weight keeps shrinking. punishment_expectation, "
-            + "a teaching target of every FEAR episode, settles at 0.000 throughout: no active input reaches it.")
+    // Was finding 12 of the audit; fixed by teaching the fear system zero on a good outcome,
+    // capping precision, and connecting threat cues to punishment expectation.
     @Test
     void safetyExtinguishesWithoutInversion() {
         double first = caps.d(0, "FFFS_activation");

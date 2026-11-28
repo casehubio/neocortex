@@ -27,6 +27,17 @@ import java.util.logging.Logger;
 
 public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(MemoryHygieneOrchestratorImpl.class.getName());
     static final double LOW_RETENTION_THRESHOLD = 0.3;
     static final String EVICTION_REASON = "hygiene-retention";
@@ -120,7 +131,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
 
     private HygieneTick doTickInternal(String agentId, String tenantId) {
         var retentionConfig = configSupplier.current(tenantId, agentId);
-        var now = Instant.now();
+        var now = clock.instant();
         var allScores = new ArrayList<RetentionScore>();
         int totalEvicted = 0;
         int totalConsolidated = 0;

@@ -48,7 +48,7 @@ public class DriveOrchestrator {
                 composer, config, Clock.systemUTC(), null);
     }
 
-    DriveOrchestrator(DriveSource curiosity, DriveSource competence,
+    public DriveOrchestrator(DriveSource curiosity, DriveSource competence,
                       DriveSource affiliation, DriveSource autonomy,
                       MoodOrchestrator moodOrchestrator, DriveComposer composer,
                       DriveConfig config, Clock clock) {
@@ -74,7 +74,7 @@ public class DriveOrchestrator {
 
     public DriveTick tick(String agentId, String tenantId, AgentDescriptor descriptor) {
         var key = agentId + ":" + tenantId;
-        lastTickTimes.put(key, Instant.now());
+        lastTickTimes.put(key, clock.instant());
         return withLock(key, () -> {
             var previous = profiles.get(key);
             if (previous != null) {
@@ -227,7 +227,7 @@ public class DriveOrchestrator {
 
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();

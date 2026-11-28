@@ -47,6 +47,13 @@ public final class InteractionModulation {
 
     public static AppraisalResult shiftAppraisal(AppraisalResult result, InteractionDynamics.Assessment a,
                                                  InteractionDynamicsConfig config, String subjectId) {
+        return shiftAppraisal(result, a, config, subjectId, java.time.Instant.now());
+    }
+
+    /** As the four-argument form, with {@code now} as the onset of the remapped emotions. */
+    public static AppraisalResult shiftAppraisal(AppraisalResult result, InteractionDynamics.Assessment a,
+                                                 InteractionDynamicsConfig config, String subjectId,
+                                                 java.time.Instant now) {
         var dims = result.secDimensions();
         if (dims.isEmpty()) {return result;}
         double u = a.impatience();
@@ -65,7 +72,7 @@ public final class InteractionModulation {
             shifted.put(SecDimensions.RELEVANCE,
                         clamp(dims.get(SecDimensions.RELEVANCE) * (1.0 - BOREDOM_RELEVANCE_DROP * boredom), 0, 1));
         }
-        var remapped = EmotionMapper.mapEmotions(List.of(new SecResult("interaction-dynamics", shifted)), subjectId);
+        var remapped = EmotionMapper.mapEmotions(List.of(new SecResult("interaction-dynamics", shifted)), subjectId, now);
         var byType = new EnumMap<EmotionType, CognitiveEmotion>(EmotionType.class);
         for (var e : result.emotions()) {byType.merge(e.type(), e, (x, y) -> x.intensity() >= y.intensity() ? x : y);}
         for (var e : remapped) {

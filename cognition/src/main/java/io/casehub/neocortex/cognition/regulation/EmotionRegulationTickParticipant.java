@@ -47,6 +47,17 @@ import java.util.logging.Logger;
 
 public class EmotionRegulationTickParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(EmotionRegulationTickParticipant.class.getName());
 
     private final           AppraisalTickParticipant         appraisalParticipant;
@@ -542,7 +553,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         mindMapStore, context.agentId(), context.tenantId(),
                         historySubgraphId, result,
                         dominantType != null ? dominantType.name() : null,
-                        context.regulationContext(), strategySource);
+                        context.regulationContext(), strategySource, clock.instant());
             }
             if (moodOrchestrator != null && dominantType != null) {
                 double intensityDelta = result.regulatedIntensity() - result.peakOriginalIntensity();
@@ -622,7 +633,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         dir.target(), dir.target(), 0.8, dir.reason()));
             }
             var briefing = new AttentionBriefing(
-                    context.agentId(), context.tenantId(), signals, 0.0, java.time.Instant.now());
+                    context.agentId(), context.tenantId(), signals, 0.0, clock.instant());
             attentionMediator.queueBriefing(briefing);
         }
     }
@@ -646,8 +657,9 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         if (rd != null && mindMapStore != null) {
             var emotionOutcomes = EmotionRegulationMindMapAdapter.loadOutcomes(
-                    mindMapStore, context.agentId(), context.tenantId(), peakEmotion.type(), HISTORY_LIMIT);
-            rd = RegulationCapacityModulator.modulate(rd, emotionOutcomes);
+                    mindMapStore, context.agentId(), context.tenantId(), peakEmotion.type(), HISTORY_LIMIT,
+                    clock.instant());
+            rd = RegulationCapacityModulator.modulate(rd, emotionOutcomes, clock.instant());
         }
         if (rd != null && temper > 0 && interactionDynamics != null) {
             rd = new RegulationDefaults(rd.reappraisalCapacity(),
@@ -757,13 +769,13 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             List<EmotionRegulationResult> history) {
         int               shameCount = 0;
         java.time.Instant mostRecent = null;
-        var               cutoff     = java.time.Instant.now().minus(java.time.Duration.ofMinutes(30));
+        var               cutoff     = clock.instant().minus(java.time.Duration.ofMinutes(30));
         for (var entry : history) {
             boolean isSelfConscious = entry.targetEmotions().stream()
                                            .anyMatch(e -> "SHAME".equals(e) || "REMORSE".equals(e));
             if (!isSelfConscious) {continue;}
             shameCount++;
-            if (mostRecent == null) {mostRecent = java.time.Instant.now();}
+            if (mostRecent == null) {mostRecent = clock.instant();}
         }
 
         double closeness = 0.0;

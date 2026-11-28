@@ -16,6 +16,17 @@ import java.util.logging.Logger;
 
 public class LlmAppraisalStrategy implements AppraisalStrategy {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(LlmAppraisalStrategy.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
@@ -132,7 +143,7 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
         var secResults = List.of(new SecResult("llm-appraisal", dims));
 
         String subjectId = context.situation().narrative();
-        var emotions = EmotionMapper.mapEmotions(secResults, subjectId);
+        var emotions = EmotionMapper.mapEmotions(secResults, subjectId, clock.instant());
         var tendencies = EmotionMapper.mapTendencies(secResults);
         tendencies = applyTargets(tendencies, root.path("action_targets"));
 

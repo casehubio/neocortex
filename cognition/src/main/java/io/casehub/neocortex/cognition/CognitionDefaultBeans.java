@@ -59,8 +59,8 @@ public class CognitionDefaultBeans {
     @Produces
     @DefaultBean
     @Singleton
-    CognitiveResourcePool cognitiveResourcePool(EffectiveCognitiveDefaults effectiveDefaults) {
-        return new DefaultCognitiveResourcePool(effectiveDefaults);
+    CognitiveResourcePool cognitiveResourcePool(EffectiveCognitiveDefaults effectiveDefaults, java.time.Clock clock) {
+        return new DefaultCognitiveResourcePool(effectiveDefaults, clock);
     }
 
 
@@ -228,13 +228,15 @@ public class CognitionDefaultBeans {
     @Produces
     @DefaultBean
     @Singleton
-    io.casehub.neocortex.cognition.appraisal.AppraisalStrategy appraisalStrategy() {
+    io.casehub.neocortex.cognition.appraisal.AppraisalStrategy appraisalStrategy(java.time.Clock clock) {
         if (sessionPipelineInstance == null || !sessionPipelineInstance.isResolvable()) {
             throw new IllegalStateException(
                     "SessionPipeline is required for cognitive appraisal — " +
                     "you cannot run a cognitive neocortex without an LLM");
         }
-        return new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get());
+        var strategy = new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get());
+        strategy.setClock(clock);
+        return strategy;
     }
 
     @Produces
@@ -253,12 +255,15 @@ public class CognitionDefaultBeans {
     io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant subThoughtTickParticipant(
             io.casehub.neocortex.cognition.subthought.RuleBasedSubThoughtExtractor extractor,
             jakarta.enterprise.inject.Instance<io.casehub.neocortex.cognition.mentalmodel.MentalModelOrchestrator> mentalModel,
-            jakarta.enterprise.inject.Instance<io.casehub.neocortex.cognition.core.SubjectResolver> resolver) {
-        return new io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant(
+            jakarta.enterprise.inject.Instance<io.casehub.neocortex.cognition.core.SubjectResolver> resolver,
+            java.time.Clock clock) {
+        var participant = new io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant(
                 extractor,
                 mentalModel.isResolvable() ? mentalModel.get() : null,
                 resolver.isResolvable() ? resolver.get() : null
         );
+        participant.setClock(clock);
+        return participant;
     }
 
     @jakarta.enterprise.inject.Produces
@@ -313,12 +318,13 @@ public class CognitionDefaultBeans {
             Instance<io.casehub.neocortex.memory.CaseMemoryStore> memoryStore,
             io.casehub.neocortex.cognitive.index.RetrievalModulationConfig config,
             Instance<io.casehub.neocortex.mindmap.MindMapStore> mindMapStore,
-            Instance<io.casehub.neocortex.cognition.journal.CognitiveJournal> cognitiveJournal) {
+            Instance<io.casehub.neocortex.cognition.journal.CognitiveJournal> cognitiveJournal,
+            java.time.Clock clock) {
         if (!memoryStore.isResolvable()) {return null;}
         var staticFactors = new java.util.ArrayList<io.casehub.neocortex.cognitive.ModulationFactor<io.casehub.neocortex.memory.Memory>>();
         if (config.recencyEnabled()) {
             staticFactors.add(io.casehub.neocortex.cognitive.index.ModulationFactors.recencyDecay(
-                    java.time.Duration.ofDays(config.recencyHalfLifeDays()), java.time.Clock.systemUTC()));
+                    java.time.Duration.ofDays(config.recencyHalfLifeDays()), clock));
         }
         if (config.confidenceEnabled()) {
             staticFactors.add(io.casehub.neocortex.cognitive.index.ModulationFactors.confidenceWeight());
@@ -475,14 +481,15 @@ public class CognitionDefaultBeans {
     @Singleton
     io.casehub.neocortex.cognition.temporal.TemporalFocusOrchestrator temporalFocusOrchestrator(
             Instance<io.casehub.neocortex.cognitive.index.TemporalIndex> temporalIndex,
-            Instance<io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults> effectiveDefaults) {
+            Instance<io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults> effectiveDefaults,
+            java.time.Clock clock) {
         java.util.function.Function<io.casehub.neocortex.cognitive.index.TemporalQuery,
                 java.util.List<io.casehub.neocortex.cognitive.index.TemporalEntry>> index =
                 query -> temporalIndex.isResolvable() ? temporalIndex.get().query(query) : java.util.List.of();
         return new io.casehub.neocortex.cognition.temporal.DefaultTemporalFocusOrchestrator(
                 index,
                 effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null,
-                java.time.Clock.systemUTC());
+                clock);
     }
 
     /**

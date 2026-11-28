@@ -52,6 +52,11 @@ public final class ProspectEmotions {
      * what the prior prospect warrants.
      */
     public static AppraisalResult resolve(AppraisalResult result, Prior prior) {
+        return resolve(result, prior, Instant.now());
+    }
+
+    /** As {@link #resolve(AppraisalResult, Prior)}, with {@code now} as the onset of any prospect emotion added. */
+    public static AppraisalResult resolve(AppraisalResult result, Prior prior, Instant now) {
         var dims = result.secDimensions();
         if (dims.isEmpty()) {return result;}
         double conduciveness = dims.getOrDefault(SecDimensions.CONDUCIVENESS, 0.0);
@@ -73,7 +78,6 @@ public final class ProspectEmotions {
             return emotions.size() == result.emotions().size() ? result : withEmotions(result, emotions);
         }
 
-        var now = Instant.now();
         if (prior.fear() > HELD) {
             if (conduciveness > GOOD) {
                 add(emotions, EmotionType.RELIEF, prior.fear() * relevance, subjectId, now, arousalBoost);

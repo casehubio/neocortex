@@ -60,10 +60,22 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     private final ConcurrentHashMap<BucketKey, CopyOnWriteArrayList<Memory>> store
         = new ConcurrentHashMap<>();
     private final CurrentPrincipal principal;
+    private volatile java.time.Clock clock;
 
     @Inject
     public InMemoryMemoryStore(CurrentPrincipal principal) {
+        this(principal, java.time.Clock.systemUTC());
+    }
+
+    /** As {@link #InMemoryMemoryStore(CurrentPrincipal)}, with {@code createdAt}, salience and purge cut-offs read from {@code clock}. */
+    public InMemoryMemoryStore(CurrentPrincipal principal, java.time.Clock clock) {
         this.principal = principal;
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    /** Replaces the clock that stamps {@code createdAt} and drives salience and purge cut-offs. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
     private boolean requestContextActive() {
@@ -78,7 +90,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
         String memoryId = io.casehub.neocortex.memory.MonotonicId.generate();
         Memory memory = new Memory(
                 memoryId, input.subject(), input.domain(), input.tenantId(),
-                input.caseId(), input.text(), input.attributes(), Instant.now(),
+                input.caseId(), input.text(), input.attributes(), clock.instant(),
                 input.confidence(), input.pleasure(), input.arousal(), input.dominance(),
                 input.principalId(), input.sharedWith());
 
@@ -114,7 +126,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
                             .filter(m -> PrincipalVisibility.isVisible(query.callerPrincipalId() != null ? query.callerPrincipalId().value() : null, m.principalId() != null ? m.principalId().value() : null, m.sharedWith()));
 
         if (query.order() == MemoryOrder.SALIENCE) {
-            Instant now = Instant.now();
+            Instant now = clock.instant();
             return filtered
                            .sorted((a, b) -> Double.compare(salience(b, now), salience(a, now)))
                            .limit(query.limit())
@@ -259,7 +271,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     public int purge(MemoryRetentionPolicy policy) {
         int removed = 0;
         Instant cutoff = policy.maxAgeDays() != null
-                         ? Instant.now().minus(java.time.Duration.ofDays(policy.maxAgeDays())) : null;
+                         ? clock.instant().minus(java.time.Duration.ofDays(policy.maxAgeDays())) : null;
         for (var entry : store.entrySet()) {
             BucketKey key = entry.getKey();
             if (!key.tenantId().equals(policy.tenantId())) {continue;}

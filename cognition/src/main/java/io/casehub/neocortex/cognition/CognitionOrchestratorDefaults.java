@@ -103,25 +103,31 @@ public class CognitionOrchestratorDefaults {
     }
 
     @Produces @DefaultBean @Singleton
-    UserProfileMemory userProfileMemory(CbrRecordStore cbrStore, UserModelConfig config) {
-        return new UserProfileMemory(cbrStore, config);
+    UserProfileMemory userProfileMemory(CbrRecordStore cbrStore, UserModelConfig config, Clock clock) {
+        var memory = new UserProfileMemory(cbrStore, config);
+        memory.setClock(clock);
+        return memory;
     }
 
     @Produces @DefaultBean @Singleton
-    MentalModelMemory mentalModelMemory(CbrRecordStore cbrStore, MentalModelConfig config) {
-        return new MentalModelMemory(cbrStore, config);
+    MentalModelMemory mentalModelMemory(CbrRecordStore cbrStore, MentalModelConfig config, Clock clock) {
+        var memory = new MentalModelMemory(cbrStore, config);
+        memory.setClock(clock);
+        return memory;
     }
 
     @Produces @DefaultBean @Singleton
-    StrategyMemory strategyMemory(CbrRecordStore cbrStore, StrategyLearningConfig config) {
-        return new StrategyMemory(cbrStore, config);
+    StrategyMemory strategyMemory(CbrRecordStore cbrStore, StrategyLearningConfig config, Clock clock) {
+        var memory = new StrategyMemory(cbrStore, config);
+        memory.setClock(clock);
+        return memory;
     }
 
     // ── Orchestrators ──
 
     @Produces @DefaultBean @Singleton
-    NarrativeOrchestrator narrativeOrchestrator(NarrativeMemory memory) {
-        return new NarrativeOrchestrator(memory);
+    NarrativeOrchestrator narrativeOrchestrator(NarrativeMemory memory, Clock clock) {
+        return new NarrativeOrchestrator(memory, clock);
     }
 
     @Produces @DefaultBean @Singleton
@@ -130,8 +136,8 @@ public class CognitionOrchestratorDefaults {
     }
 
     @Produces @DefaultBean @Singleton
-    UserModelOrchestrator userModelOrchestrator(UserProfileMemory memory, UserModelConfig config) {
-        return new UserModelOrchestrator(memory, config, orNull(sessionPipeline), orNull(memoryRetriever));
+    UserModelOrchestrator userModelOrchestrator(UserProfileMemory memory, UserModelConfig config, Clock clock) {
+        return new UserModelOrchestrator(memory, config, orNull(sessionPipeline), orNull(memoryRetriever), clock);
     }
 
     @Produces @DefaultBean @Singleton
@@ -180,7 +186,7 @@ public class CognitionOrchestratorDefaults {
         return new DriveOrchestrator(
                 curiosity,
                 new CompetenceDrive(strategy),
-                new AffiliationDrive(userModel, config.affiliationDecayThreshold(), config.affiliationStaleDuration()),
+                new AffiliationDrive(userModel, config.affiliationDecayThreshold(), config.affiliationStaleDuration(), clock),
                 new AutonomyDrive(mentalModel, config.autonomyConfidenceFloor()),
                 mood, composer, config, clock, orNull(narrativeOrchestrator));
     }
@@ -206,9 +212,10 @@ public class CognitionOrchestratorDefaults {
 
     @Produces @DefaultBean @Singleton
     InnerLifeOrchestrator innerLifeOrchestrator(ReflectionOrchestrator reflectionOrchestrator,
-                                                InnerLifeConfig config, DriveOrchestrator drives) {
+                                                InnerLifeConfig config, DriveOrchestrator drives, Clock clock) {
         List<CivilityConstraint> constraints = civilityConstraints.stream().toList();
-        return new InnerLifeOrchestrator(reflectionOrchestrator, constraints, config, drives, orNull(sessionPipeline));
+        return new InnerLifeOrchestrator(reflectionOrchestrator, constraints, config, drives, orNull(sessionPipeline),
+                                         clock);
     }
 
     private static <T> T orNull(Instance<T> instance) {

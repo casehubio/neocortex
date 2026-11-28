@@ -32,7 +32,6 @@ import io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestrator;
 import io.casehub.neocortex.cognition.mentalmodel.MentalModelConfig;
 import io.casehub.neocortex.cognition.mentalmodel.MentalModelMemory;
 import io.casehub.neocortex.cognition.mentalmodel.MentalModelOrchestrator;
-import io.casehub.neocortex.cognition.mood.LongitudinalMoodAccess;
 import io.casehub.neocortex.cognition.mood.MoodConfig;
 import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
 import io.casehub.neocortex.cognition.narrative.NarrativeConfig;
@@ -86,12 +85,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * The full cognitive pipeline assembled by hand, the way {@code CognitionCoreFactory} assembles it from the
  * default beans, over in-memory stores and a {@link ScriptedModel}.
  *
- * <p>Clock control. Every component whose constructor accepts a {@link Clock} gets the {@link SimClock}.
- * Three need more: the mood orchestrator (its public constructor hard-codes the system clock; the
- * package-private one is used), and the situational-personality participant (the core constructs it with
- * {@code Clock.systemUTC()} at {@code CognitionCore.configureSituationalPersonality}; its final clock field
- * is replaced by reflection after construction). Everything that calls {@code Instant.now()} directly still
- * reads the wall clock: see the report for the list.
+ * <p>Clock control. Every component is built on the {@link SimClock}, through its clock constructor or
+ * setter, and the builder's {@code clock(clock)} puts everything the core constructs on it. What still
+ * reads the wall clock is outside the cognition modules: the in-memory MindMap and CBR stores
+ * ({@code InMemoryMindMapStore}, {@code InMemoryCbrRecordStore}) stamp their own times, and memory ids
+ * ({@code MonotonicId}) carry wall-clock milliseconds.
  */
 public final class LongRunPipeline {
 
@@ -101,10 +99,10 @@ public final class LongRunPipeline {
     public final SimClock clock = new SimClock(START);
     public final ScriptedModel model;
     public final InMemoryMindMapStore mindMap = new InMemoryMindMapStore();
-    public final InMemoryMemoryStore memory = new InMemoryMemoryStore(principal());
+    public final InMemoryMemoryStore memory = new InMemoryMemoryStore(principal(), clock);
     public final InMemoryCbrRecordStore cbr = new InMemoryCbrRecordStore();
     public final InMemoryCapsEngine caps = new InMemoryCapsEngine();
-    public final EffectiveCognitiveDefaults defaults = EffectiveCognitiveDefaults.forTesting();
+    public final EffectiveCognitiveDefaults defaults = EffectiveCognitiveDefaults.forTesting(clock);
     public final DefaultCognitiveResourcePool pool = new DefaultCognitiveResourcePool(defaults, clock);
     public final MoodOrchestrator mood;
     public final DriveOrchestrator drives;
@@ -135,13 +133,17 @@ public final class LongRunPipeline {
         var pipeline = model.pipeline();
         ReflectionOrchestrator noReflections = (agentId, tenantId, since, max) -> List.of();
 
-        mood = LongitudinalMoodAccess.create(MoodConfig.defaults(), clock);
-        narrative = new NarrativeOrchestrator(new NarrativeMemory(cbr, NarrativeConfig.defaults()));
-        userModel = new UserModelOrchestrator(new UserProfileMemory(cbr, UserModelConfig.defaults()),
-                                              UserModelConfig.defaults(), pipeline);
-        mentalModel = new MentalModelOrchestrator(new MentalModelMemory(cbr, MentalModelConfig.defaults()),
-                                                  MentalModelConfig.defaults(), clock, pipeline);
-        strategy = new StrategyLearningOrchestrator(new StrategyMemory(cbr, StrategyLearningConfig.defaults()),
+        mood = new MoodOrchestrator(MoodConfig.defaults(), clock);
+        narrative = new NarrativeOrchestrator(new NarrativeMemory(cbr, NarrativeConfig.defaults()), clock);
+        var userMemory = new UserProfileMemory(cbr, UserModelConfig.defaults());
+        userMemory.setClock(clock);
+        userModel = new UserModelOrchestrator(userMemory, UserModelConfig.defaults(), pipeline, null, clock);
+        var mentalMemory = new MentalModelMemory(cbr, MentalModelConfig.defaults());
+        mentalMemory.setClock(clock);
+        mentalModel = new MentalModelOrchestrator(mentalMemory, MentalModelConfig.defaults(), clock, pipeline);
+        var strategyMemory = new StrategyMemory(cbr, StrategyLearningConfig.defaults());
+        strategyMemory.setClock(clock);
+        strategy = new StrategyLearningOrchestrator(strategyMemory,
                                                     noReflections, StrategyLearningConfig.defaults(), clock,
                                                     pipeline, null, defaults);
         var channelComputer = new CuriosityChannelComputer();
@@ -149,14 +151,16 @@ public final class LongRunPipeline {
         var driveConfig = DriveConfig.defaults();
         drives = new DriveOrchestrator(curiosity, new CompetenceDrive(strategy),
                                        new AffiliationDrive(userModel, driveConfig.affiliationDecayThreshold(),
-                                                            driveConfig.affiliationStaleDuration()),
+                                                            driveConfig.affiliationStaleDuration(), clock),
                                        new AutonomyDrive(mentalModel, driveConfig.autonomyConfidenceFloor()),
                                        mood, new DriveComposer(), driveConfig, clock, narrative);
         goals = new GoalProposalOrchestrator(drives, List.of(), null, null, Optional.empty(), narrative,
                                              null, null, GoalProposalConfig.defaults(),
                                              GoalEscalationConfig.defaults(), clock, null, mood, memory);
         var innerLife = new InnerLifeOrchestrator(noReflections, List.of(), InnerLifeConfig.defaults(),
-                                                  drives, pipeline);
+                                                  drives, pipeline, clock);
+        var consolidationMediator = new ConsolidationMediator();
+        consolidationMediator.setClock(clock);
         MemoryHygieneOrchestrator noHygiene = new MemoryHygieneOrchestrator() {
             @Override public void tick(String agentId, String tenantId) {}
 
@@ -183,7 +187,7 @@ public final class LongRunPipeline {
                 .attentionMediator(new CognitiveAttentionMediator())
                 .temporalFocus(new DefaultTemporalFocusOrchestrator(q -> List.of(), defaults, clock))
                 .reflectionOrchestrator(new DefaultReflectionRetrievalOrchestrator(memory))
-                .consolidationMediator(new ConsolidationMediator())
+                .consolidationMediator(consolidationMediator)
                 .sessionPipeline(pipeline)
                 .effectiveDefaults(defaults)
                 .appraisal(new LlmAppraisalStrategy(pipeline),
@@ -207,10 +211,6 @@ public final class LongRunPipeline {
         // As CognitionCoreFactory does: mood history is what affect correlation and the gut-feeling
         // fallback read.
         core.setMoodPersister(state -> memory.store(io.casehub.neocortex.memory.mood.MoodEvents.toMemoryInput(state)));
-        var sit = situational();
-        if (sit != null) {
-            setField(sit, "clock", clock);
-        }
     }
 
     // ------------------------------------------------------------------ agents

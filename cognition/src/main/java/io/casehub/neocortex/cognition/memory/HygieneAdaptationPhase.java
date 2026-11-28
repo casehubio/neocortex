@@ -36,6 +36,19 @@ import java.util.logging.Logger;
                  stringValue = "true", enableIfMissing = false)
 public class HygieneAdaptationPhase implements ConsolidationPhase {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Gives the phase the clock it reads time from. */
+    @Override
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(HygieneAdaptationPhase.class.getName());
     static final String CASE_TYPE = "retention-config";
     static final MemoryDomain DOMAIN = new MemoryDomain("hygiene");
@@ -179,7 +192,7 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
         adaptiveConfig.update(tenantId, newConfig);
 
         eventSink.accept(new HygieneAdaptationEvent(
-                tenantId, currentConfig, newConfig, pressure, direction, Instant.now()));
+                tenantId, currentConfig, newConfig, pressure, direction, clock.instant()));
 
         stabilityCounters.put(tenantId, 0);
         previousSummaries.put(tenantId, currentSummary);
@@ -237,7 +250,7 @@ public class HygieneAdaptationPhase implements ConsolidationPhase {
             try {
                 cbrRecordStore.recordOutcome(newCaseId,
                         CbrOutcome.of(1.0, "stable for " + config.stabilityThreshold() + " ticks",
-                                Instant.now()),
+                                clock.instant()),
                         tenantId);
             } catch (Exception e) {
                 LOG.log(Level.FINE, "Failed to record outcome for retention case", e);

@@ -52,7 +52,7 @@ class CognitionDefaultBeansTest {
     @Test
     void temporalFocusIsEmptyWithoutATemporalIndex() {
         var beans        = new CognitionDefaultBeans();
-        var orchestrator = beans.temporalFocusOrchestrator(unresolvable(), unresolvable());
+        var orchestrator = beans.temporalFocusOrchestrator(unresolvable(), unresolvable(), java.time.Clock.systemUTC());
         orchestrator.tick("agent", "tenant", Set.of());
         assertThat(orchestrator.lastFocus("agent", "tenant")).isEmpty();
     }

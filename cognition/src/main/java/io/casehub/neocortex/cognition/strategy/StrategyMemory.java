@@ -16,6 +16,13 @@ import java.util.Optional;
 
 public class StrategyMemory {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock read when a stored record carries no {@code storedAt}. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final CbrRecordStore cbrStore;
     private final MemoryDomain domain;
     private final String profileCaseType;
@@ -46,7 +53,7 @@ public class StrategyMemory {
         return results.stream()
                 .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                 .findFirst()
-                .map(s -> StrategyProfileSchema.fromCase(s, agentId, tenantId));
+                .map(s -> StrategyProfileSchema.fromCase(s, agentId, tenantId, clock.instant()));
     }
 
     public List<String> subjectInsights(String agentId, String subjectId,

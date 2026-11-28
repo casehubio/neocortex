@@ -45,10 +45,10 @@ final class StrategyProfileSchema {
         return GUIDELINES_PREFIX + String.join(GUIDELINES_SEPARATOR, profile.guidelines());
     }
 
-    static StrategyProfile fromCase(CbrMatch<CbrRecord> scored,
-                                     String agentId, String tenantId) {
+    /** {@code fallbackNow} stands in for {@code storedAt} when the store did not record one. */
+    static StrategyProfile fromCase(CbrMatch<CbrRecord> scored, String agentId, String tenantId, Instant fallbackNow) {
         var features = scored.cbrRecord().features();
-        var storedAt = scored.storedAt() != null ? scored.storedAt() : Instant.now();
+        var storedAt = scored.storedAt() != null ? scored.storedAt() : fallbackNow;
 
         var dimensions = new LinkedHashMap<String, Double>();
         for (String dim : DIMENSION_KEYS) {

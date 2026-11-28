@@ -60,7 +60,7 @@ public class PersonalityStateIntegrator {
             cursor = segEnd;
 
             if (segEnd.equals(nextHourBoundary)) {
-                facets = closeHour(facets);
+                facets = closeHour(facets, to);
                 hourCursor = nextHourBoundary;
 
                 if (allSmall) {
@@ -139,7 +139,7 @@ public class PersonalityStateIntegrator {
     }
 
 
-    private LinkedHashMap<String, FacetState> closeHour(LinkedHashMap<String, FacetState> facets) {
+    private LinkedHashMap<String, FacetState> closeHour(LinkedHashMap<String, FacetState> facets, Instant now) {
         var    result    = new LinkedHashMap<String, FacetState>();
         double threshold = config.promoteFraction() * config.dMax();
         for (var entry : facets.entrySet()) {
@@ -161,7 +161,7 @@ public class PersonalityStateIntegrator {
 
             Instant saturatedSince = fs.saturatedSince();
             if (Math.abs(o) >= threshold && saturatedSince == null) {
-                saturatedSince = Instant.now();
+                saturatedSince = now;
             } else if (Math.abs(o) < threshold) {
                 saturatedSince = null;
             }

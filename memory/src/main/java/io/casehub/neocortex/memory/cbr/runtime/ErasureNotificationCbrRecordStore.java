@@ -31,6 +31,16 @@ public class ErasureNotificationCbrRecordStore extends DelegatingCbrRecordStore 
             @Delegate @Any CbrRecordStore delegate,
             Event<CbrRecordErased.ByRequest> byRequestEvent,
             Event<CbrRecordErased.ByEntity> byEntityEvent,
+            Event<CbrRecordErased.ByScope> byScopeEvent,
+            jakarta.enterprise.inject.Instance<Clock> clocks) {
+        this(delegate, byRequestEvent, byEntityEvent, byScopeEvent, clocks != null && clocks.isResolvable() ? clocks.get() : Clock.systemUTC());
+    }
+
+    /** On the system clock. */
+    public ErasureNotificationCbrRecordStore(
+            CbrRecordStore delegate,
+            Event<CbrRecordErased.ByRequest> byRequestEvent,
+            Event<CbrRecordErased.ByEntity> byEntityEvent,
             Event<CbrRecordErased.ByScope> byScopeEvent) {
         this(delegate, byRequestEvent, byEntityEvent, byScopeEvent, Clock.systemUTC());
     }

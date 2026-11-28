@@ -12,13 +12,26 @@ public class NarrativeOrchestrator {
     private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, java.time.Instant> lastTickTimes = new ConcurrentHashMap<>();
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
     public NarrativeOrchestrator(NarrativeMemory store) {
         this.store = store;
     }
 
+    /** As {@link #NarrativeOrchestrator(NarrativeMemory)}, with idle eviction measured on {@code clock}. */
+    public NarrativeOrchestrator(NarrativeMemory store, java.time.Clock clock) {
+        this.store = store;
+        setClock(clock);
+    }
+
+    /** Replaces the clock idle eviction is measured on. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     public NarrativeTick tick(String agentId, String tenantId) {
         var key = agentId + ":" + tenantId;
-        lastTickTimes.put(key, java.time.Instant.now());
+        lastTickTimes.put(key, clock.instant());
         return withLock(key, () -> {
             var loaded = store.load(agentId, tenantId);
             var previous = cache.get(key);
@@ -60,7 +73,7 @@ public class NarrativeOrchestrator {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();

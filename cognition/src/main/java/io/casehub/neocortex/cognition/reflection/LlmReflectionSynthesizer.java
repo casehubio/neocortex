@@ -42,6 +42,18 @@ import java.util.stream.Collectors;
 @ApplicationScoped
 public class LlmReflectionSynthesizer implements ReflectionSynthesizer {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(LlmReflectionSynthesizer.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final int MAX_EXISTING_REFLECTIONS = 20;
@@ -310,7 +322,7 @@ public class LlmReflectionSynthesizer implements ReflectionSynthesizer {
         var    attrs   = new HashMap<>(Map.of("derivation", derivation));
         if (unlinked) {attrs.put("unlinked", "true");}
 
-        return new ReflectionEvent(agentId, tenantId, null, Instant.now(), insight,
+        return new ReflectionEvent(agentId, tenantId, null, clock.instant(), insight,
                                    targetLevel, List.copyOf(sourceMemoryIds),
                                    unlinked ? 0.3 : null,
                                    Map.copyOf(attrs));

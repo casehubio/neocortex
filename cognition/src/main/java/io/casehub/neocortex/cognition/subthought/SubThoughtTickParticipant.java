@@ -16,6 +16,17 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class SubThoughtTickParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Duration ASYNC_CACHE_TTL = Duration.ofMinutes(5);
 
     private final RuleBasedSubThoughtExtractor extractor;
@@ -46,7 +57,7 @@ public class SubThoughtTickParticipant implements CognitionTickParticipant {
         List<SubThought> sync = extractor.extract(observation, agentId, tenantId);
 
         var asyncEntry = asyncCache.get(key);
-        List<SubThought> async = (asyncEntry != null && !asyncEntry.isExpired())
+        List<SubThought> async = (asyncEntry != null && !asyncEntry.isExpired(clock.instant()))
                                  ? asyncEntry.subThoughts : List.of();
 
         List<SubThought> merged = SubThoughts.merge(sync, async);
@@ -65,7 +76,7 @@ public class SubThoughtTickParticipant implements CognitionTickParticipant {
                         p.confidence(), SubThought.Source.ASYNC))
                 .toList();
         asyncCache.put(event.agentId() + ":" + event.tenantId(),
-                new AsyncCacheEntry(enriched, Instant.now()));
+                new AsyncCacheEntry(enriched, clock.instant()));
     }
 
     private void pushToMentalModel(List<SubThought> subThoughts, String agentId,
@@ -88,8 +99,8 @@ public class SubThoughtTickParticipant implements CognitionTickParticipant {
     }
 
     private record AsyncCacheEntry(List<SubThought> subThoughts, Instant cachedAt) {
-        boolean isExpired() {
-            return Duration.between(cachedAt, Instant.now()).compareTo(ASYNC_CACHE_TTL) > 0;
+        boolean isExpired(Instant now) {
+            return Duration.between(cachedAt, now).compareTo(ASYNC_CACHE_TTL) > 0;
         }
     }
 }

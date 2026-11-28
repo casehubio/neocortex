@@ -17,6 +17,17 @@ import java.util.List;
 
 public final class ProactiveRegulationParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final MindMapStore mindMapStore;
     private final GoalProposalOrchestrator goalOrchestrator;
     private final EffectiveCognitiveDefaults defaultsRegistry;
@@ -53,7 +64,7 @@ public final class ProactiveRegulationParticipant implements CognitionTickPartic
         if (rd == null) return;
 
         double threshold = 1.0 - rd.redirectTendency();
-        var now = Instant.now();
+        var now = clock.instant();
 
         var nodes = mindMapStore.search(
                 MindMapQuery.of(context.tenantId(), 200)

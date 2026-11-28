@@ -18,6 +18,18 @@ import java.util.logging.Logger;
 @ApplicationScoped
 public class DispositionSignalRecorder {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    @jakarta.inject.Inject
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(DispositionSignalRecorder.class.getName());
 
     private final Map<Class<?>, TraitPressureSource<?>> sources;
@@ -57,7 +69,7 @@ public class DispositionSignalRecorder {
             var source = (TraitPressureSource<E>) sources.get(ev.getClass());
             if (source == null || !source.relevant(ev)) {return;}
 
-            var now   = java.time.Instant.now();
+            var now   = clock.instant();
             var state = stateService.read(tenantId, agentId, now);
             if (state.reflection() != null && state.reflection().disabled()) {return;}
 

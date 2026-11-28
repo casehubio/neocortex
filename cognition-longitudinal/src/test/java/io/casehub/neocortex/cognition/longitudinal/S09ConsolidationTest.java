@@ -47,6 +47,9 @@ class S09ConsolidationTest {
         var experience = LongitudinalConsolidationAccess.experienceConsolidation(p.memory, p.mindMap);
         var behavioural = new BehavioralSynthesisPhase(p.mindMap, p.caps,
                 new RuleBasedSituationClassifier(p.caps.topology()), 20, p.cbr, p.defaults);
+        // As ConsolidationScheduler.setClock does for the phases it runs.
+        experience.setClock(p.clock);
+        behavioural.setClock(p.clock);
         rec = new Recorder("s09-consolidation");
         int n = 0;
         for (int day = 0; day < DAYS; day++) {

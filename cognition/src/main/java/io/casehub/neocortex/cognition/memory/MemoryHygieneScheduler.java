@@ -10,6 +10,17 @@ import java.util.logging.Logger;
 
 public class MemoryHygieneScheduler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(MemoryHygieneScheduler.class.getName());
 
     private final MemoryHygieneOrchestratorImpl orchestrator;
@@ -43,7 +54,7 @@ public class MemoryHygieneScheduler {
 
         int reflectionsGenerated;
         try {
-            var since = Instant.now().minusSeconds(86400);
+            var since = clock.instant().minusSeconds(86400);
             var reflections = reflectionOrchestrator.reflect(
                     agentId, tenantId, since, maxReflectionSources);
             reflectionsGenerated = reflections.size();

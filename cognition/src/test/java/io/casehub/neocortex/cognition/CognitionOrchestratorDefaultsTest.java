@@ -76,21 +76,21 @@ class CognitionOrchestratorDefaultsTest {
         beans.escalationPolicy = none();
         beans.crossAxisEnricher = none();
 
-        var narrative = beans.narrativeOrchestrator(beans.narrativeMemory(cbr, configs.narrativeConfig()));
+        var narrative = beans.narrativeOrchestrator(beans.narrativeMemory(cbr, configs.narrativeConfig()), clock);
         beans.narrativeOrchestrator = of(narrative);
         var mentalModel = beans.mentalModelOrchestrator(
-                beans.mentalModelMemory(cbr, configs.mentalModelConfig()), configs.mentalModelConfig(), clock);
+                beans.mentalModelMemory(cbr, configs.mentalModelConfig(), clock), configs.mentalModelConfig(), clock);
         var userModel = beans.userModelOrchestrator(
-                beans.userProfileMemory(cbr, configs.userModelConfig()), configs.userModelConfig());
+                beans.userProfileMemory(cbr, configs.userModelConfig(), clock), configs.userModelConfig(), clock);
         var reflection = mock(ReflectionOrchestrator.class);
         var strategy = beans.strategyLearningOrchestrator(
-                beans.strategyMemory(cbr, configs.strategyLearningConfig()), reflection,
+                beans.strategyMemory(cbr, configs.strategyLearningConfig(), clock), reflection,
                 configs.strategyLearningConfig(), clock);
         var drives = beans.driveOrchestrator(strategy, userModel, mentalModel, mood,
                                              beans.driveComposer(), configs.driveConfig(), clock);
         var goals = beans.goalProposalOrchestrator(drives, mood, configs.goalProposalConfig(),
                                                    configs.goalEscalationConfig(), clock);
-        var innerLife = beans.innerLifeOrchestrator(reflection, configs.innerLifeConfig(), drives);
+        var innerLife = beans.innerLifeOrchestrator(reflection, configs.innerLifeConfig(), drives, clock);
 
         assertThat(Stream.of(narrative, mentalModel, userModel, strategy, drives, goals, innerLife)).doesNotContainNull();
 

@@ -313,7 +313,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             if (config.attentionEnabled()) {
                 tickBriefing = briefing.orElse(null);
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.AttentionBriefed(
-                        tenantId, agentId, tickEventRef, java.time.Instant.now(),
+                        tenantId, agentId, tickEventRef, clock.instant(),
                         tickBriefing != null ? tickBriefing.toString() : null));
             }
         }
@@ -346,7 +346,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             var subjects = resolver.relevantSubjects(agentId, tenantId);
             safeRun(() -> temporalFocus.tick(agentId, tenantId, subjects));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TemporalFocusTicked(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now(), subjects.size()));
+                    tenantId, agentId, tickEventRef, clock.instant(), subjects.size()));
         }
         var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, tickBriefing, targetAgentId, regulationContext, tickEventRef);
 
@@ -361,14 +361,14 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             safeRun(() -> tickMood(agentId, tenantId));
             mood.currentMood(agentId, tenantId).ifPresent(m -> cognitiveJournal.record(
                     new io.casehub.neocortex.cognition.journal.CognitiveEntry.MoodShifted(
-                            tenantId, agentId, tickEventRef, java.time.Instant.now(),
+                            tenantId, agentId, tickEventRef, clock.instant(),
                             null, new io.casehub.neocortex.memory.mood.MoodBaseline(m.pleasure(), m.arousal(), m.dominance()),
                             "pre-appraisal")));
         }
         if (config.memoryHygieneEnabled() && memoryHygiene != null) {
             safeRun(() -> memoryHygiene.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.MemoryHygieneTicked(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now()));
+                    tenantId, agentId, tickEventRef, clock.instant()));
         }
         runCustomParticipants(CognitionPhase.FOUNDATION, context);
 
@@ -385,17 +385,17 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (config.narrativeEnabled() && narrative != null) {
             safeRun(() -> narrative.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.NarrativeUpdated(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now()));
+                    tenantId, agentId, tickEventRef, clock.instant()));
         }
         if (config.strategyEnabled() && strategy != null) {
             safeRun(() -> strategy.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.StrategyUpdated(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now()));
+                    tenantId, agentId, tickEventRef, clock.instant()));
         }
         if (config.reflectionEnabled() && reflectionOrchestrator != null) {
             safeRun(() -> reflectionOrchestrator.tick(agentId, tenantId));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.ReflectionRetrieved(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now()));
+                    tenantId, agentId, tickEventRef, clock.instant()));
         }
         runCustomParticipants(CognitionPhase.SOURCE, context);
 
@@ -403,19 +403,19 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             if (config.userModelEnabled() && userModel != null) {
                 safeRun(() -> userModel.tick(agentId, subjectId, tenantId));
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.UserModelUpdated(
-                        tenantId, agentId, tickEventRef, java.time.Instant.now(), subjectId));
+                        tenantId, agentId, tickEventRef, clock.instant(), subjectId));
             }
             if (config.mentalModelEnabled() && mentalModel != null) {
                 safeRun(() -> mentalModel.tick(agentId, subjectId, tenantId));
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.MentalModelUpdated(
-                        tenantId, agentId, tickEventRef, java.time.Instant.now(), subjectId));
+                        tenantId, agentId, tickEventRef, clock.instant(), subjectId));
             }
         }
 
         if (config.drivesEnabled() && descriptor != null) {
             safeRun(() -> drives.tick(agentId, tenantId, descriptor));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.DriveActivated(
-                    tenantId, agentId, tickEventRef, java.time.Instant.now(),
+                    tenantId, agentId, tickEventRef, clock.instant(),
                     activatedDriveCategories(), driveIntensities()));
         }
         runCustomParticipants(CognitionPhase.DERIVED, context);
@@ -434,7 +434,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                         var posterior = theoryOfMindBridge.infer(appraisalResult, mod);
                         mentalModel.recordTomPosterior(agentId, targetAgentId, tenantId, posterior);
                         cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TheoryOfMindInferred(
-                                tenantId, agentId, tickEventRef, java.time.Instant.now(), targetAgentId,
+                                tenantId, agentId, tickEventRef, clock.instant(), targetAgentId,
                                 posterior.dominantValence(), posterior.dominantProbability()));
                     }));
         }
@@ -442,13 +442,13 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (config.appraisalEnabled() && appraisalParticipant != null) {
             appraisalParticipant.currentResult(agentId, tenantId).ifPresent(appraisalResult ->
                     cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.AppraisalRecorded(
-                            tenantId, agentId, tickEventRef, java.time.Instant.now(),
+                            tenantId, agentId, tickEventRef, clock.instant(),
                             appraisalResult, appraisalParticipant.currentConcernSalience(agentId, tenantId))));
         }
         if (regulationParticipant != null) {
             regulationParticipant.currentResult(agentId, tenantId).ifPresent(regResult ->
                     cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.RegulationDecided(
-                            tenantId, agentId, tickEventRef, java.time.Instant.now(), regResult)));
+                            tenantId, agentId, tickEventRef, clock.instant(), regResult)));
         }
 
         if (config.appraisalEnabled() && appraisalParticipant != null && observation != null) {
@@ -466,7 +466,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 safeRun(() -> tickMood(agentId, tenantId));
                 mood.currentMood(agentId, tenantId).ifPresent(m -> cognitiveJournal.record(
                         new io.casehub.neocortex.cognition.journal.CognitiveEntry.MoodShifted(
-                                tenantId, agentId, tickEventRef, java.time.Instant.now(),
+                                tenantId, agentId, tickEventRef, clock.instant(),
                                 null, new io.casehub.neocortex.memory.mood.MoodBaseline(m.pleasure(), m.arousal(), m.dominance()),
                                 "post-appraisal")));
             }
@@ -492,7 +492,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
         if (pipelineSnapshotStore != null) {
             currentTrace(agentId, tenantId).ifPresent(trace ->
-                    pipelineSnapshotStore.store(tenantId, agentId, tickNumber, java.time.Instant.now(), trace));
+                    pipelineSnapshotStore.store(tenantId, agentId, tickNumber, clock.instant(), trace));
         }
 
         if (cacheEvictionScheduler != null) {
@@ -556,7 +556,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                                     new EngagementEvent(agentId, subjectId,
                                                         tenantId, caseId,
                                                         UUID.randomUUID().toString(),
-                                                        Instant.now(),
+                                                        clock.instant(),
                                                         userMessage.isBlank()
                                                         ? "[interaction]"
                                                         : userMessage,
@@ -575,7 +575,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                                               (impact != null && impact.conversationId() != null)
                                                   ? impact.conversationId() : null,
                                               UUID.randomUUID().toString(),
-                                              Instant.now(),
+                                              clock.instant(),
                                               userMessage.isBlank() ? "[interaction]" : userMessage,
                                               null, Map.of(), true, null,
                                               (int) response.length(),
@@ -588,7 +588,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                           ? impact.userModelSignal().quality()
                           : deriveQualitySignal(agentId, tenantId, userMessage).quality();
             var appraised = new io.casehub.neocortex.cognition.personality.InteractionAppraised(
-                    tenantId, agentId, subjectId, quality, Instant.now());
+                    tenantId, agentId, subjectId, quality, clock.instant());
             safeRun(() -> dispositionSignalRecorder.onInteractionAppraised(appraised));
         }
     }
@@ -1105,7 +1105,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         }
         if (config.anticipationEnabled() && anticipationParticipant != null) {
             sections.add(new io.casehub.neocortex.cognition.anticipation.AnticipationPromptSection(
-                    anticipationParticipant, anticipationClock));
+                    anticipationParticipant, anticipationClock != null ? anticipationClock : clock));
         }
         if (config.attentionEnabled() && lastBriefing != null) {
             sections.add(new AttentionPromptSection(lastBriefing));
@@ -1182,6 +1182,10 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
         this.appraisalParticipant.setClock(clock);
+        if (appraisalStrategy instanceof io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy llm) {
+            // The onset it stamps on each emotion is read by fading and prospect settling.
+            llm.setClock(clock);
+        }
         if (interactionDynamics != null) {
             this.appraisalParticipant.setClock(interactionDynamics.clock());
             this.appraisalParticipant.setInteractionDynamics(interactionDynamics);
@@ -1201,6 +1205,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.dissonancePhase       = phase;
         this.dissonanceParticipant = new io.casehub.neocortex.cognition.dissonance.DissonanceTickParticipant(
                 phase, dissonanceConfig, mood, attentionMediator);
+        this.dissonanceParticipant.setClock(clock);
         addParticipant(CognitionPhase.DERIVED, this.dissonanceParticipant);
     }
 
@@ -1292,6 +1297,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
                 effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, regulationTracker,
                 copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood);
+        this.regulationParticipant.setClock(clock);
         if (interactionDynamics != null) {
             this.regulationParticipant.setInteractionDynamics(interactionDynamics);
         }
@@ -1319,6 +1325,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.proactiveRegulationParticipant = new io.casehub.neocortex.cognition.regulation.ProactiveRegulationParticipant(
                 mindMapStore, goalOrchestrator, effectiveDefaults,
                 cognitiveSubgraphId, mode, decayTimeConstant, tickIntervalSeconds);
+        this.proactiveRegulationParticipant.setClock(clock);
         addParticipant(CognitionPhase.FOUNDATION, this.proactiveRegulationParticipant);
     }
 
@@ -1344,6 +1351,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             @Nullable MoodOrchestrator moodOrchestrator) {
         if (memoryStore == null) {return;}
         this.gutFeelingParticipant = new GutFeelingParticipant(cognitiveMemoryRetriever, memoryStore, moodOrchestrator, config);
+        this.gutFeelingParticipant.setClock(clock);
         addParticipant(CognitionPhase.DERIVED, this.gutFeelingParticipant);
     }
 
@@ -1451,6 +1459,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 config,
                 curiosityDrive,
                 cognitiveResourcePool);
+        participant.setClock(clock);
         // Configuring twice replaces the participant. It used to add a second one, so the budget
         // was computed twice per tick and its section rendered twice in every prompt.
         var previous = this.searchBudgetParticipant;
@@ -1545,6 +1554,8 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.domainActivationConfigured = true;
         var participant = new DomainActivationParticipant(
                 domainActivation, mindMapStore, consolidationMediator, config);
+        participant.setClock(clock);
+        this.domainActivationParticipant = participant;
         addParticipant(CognitionPhase.TERMINAL, participant);
         chainSectionCustomizer(sections -> {
             var result   = new ArrayList<>(sections);
@@ -1671,7 +1682,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     }
 
     private volatile io.casehub.neocortex.cognition.anticipation.@Nullable AnticipationTickParticipant anticipationParticipant;
-    private volatile java.time.Clock anticipationClock = java.time.Clock.systemUTC();
+    private volatile java.time.@Nullable Clock anticipationClock;
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 
@@ -1686,7 +1697,25 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (appraisalParticipant != null && interactionDynamics == null) {
             appraisalParticipant.setClock(clock);
         }
+        // Participants the core built before the clock was set move to it as well.
+        if (regulationAppraisalStrategy instanceof io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy llm) {
+            llm.setClock(clock);
+        }
+        var d = dissonanceParticipant;
+        if (d != null) {d.setClock(clock);}
+        var r = regulationParticipant;
+        if (r != null) {r.setClock(clock);}
+        var pr = proactiveRegulationParticipant;
+        if (pr != null) {pr.setClock(clock);}
+        var g = gutFeelingParticipant;
+        if (g != null) {g.setClock(clock);}
+        var sb = searchBudgetParticipant;
+        if (sb != null) {sb.setClock(clock);}
+        var da = domainActivationParticipant;
+        if (da != null) {da.setClock(clock);}
     }
+
+    private volatile @Nullable DomainActivationParticipant domainActivationParticipant;
 
     public java.time.Clock clock() {
         return clock;

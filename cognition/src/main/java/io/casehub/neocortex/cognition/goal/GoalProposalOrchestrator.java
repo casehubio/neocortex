@@ -151,7 +151,7 @@ public class GoalProposalOrchestrator {
 
     public GoalProposalTick tick(String agentId, String tenantId, AgentDescriptor descriptor) {
         String key = agentId + ":" + tenantId;
-        lastTickTimes.put(key, java.time.Instant.now());
+        lastTickTimes.put(key, clock.instant());
         return withLock(key, () -> doTick(agentId, tenantId, descriptor, key));
     }
 
@@ -699,7 +699,7 @@ public class GoalProposalOrchestrator {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();

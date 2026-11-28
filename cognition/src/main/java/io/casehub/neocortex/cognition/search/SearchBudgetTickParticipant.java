@@ -42,6 +42,17 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final DriveOrchestrator driveOrchestrator;
     private final @Nullable AppraisalTickParticipant appraisalParticipant;
     private final @Nullable GutFeelingParticipant gutFeelingParticipant;
@@ -79,7 +90,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
         String agentId  = context.agentId();
         String tenantId = context.tenantId();
         String key      = agentId + ":" + tenantId;
-        lastTickTimes.put(key, java.time.Instant.now());
+        lastTickTimes.put(key, clock.instant());
         results.remove(key);
 
         var driveOpt = driveOrchestrator.currentDrives(agentId, tenantId);
@@ -192,7 +203,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
         results.put(key, new SearchBudget(
                 clamp01(breadth), clamp01(laterality), clamp01(depth), clamp01(convergence),
                 source, extremeActivation, capacityConstrained, depthGap, breadthGap, lateralityGap,
-                rc, ar, wm, Instant.now()));
+                rc, ar, wm, clock.instant()));
     }
 
     public Optional<SearchBudget> currentBudget(String agentId, String tenantId) {
@@ -347,7 +358,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 results.remove(e.getKey());

@@ -51,9 +51,10 @@ final class UserProfileSchema {
                 + ", interactions=" + profile.totalInteractions() + "]";
     }
 
-    static UserProfile fromCase(CbrMatch<CbrRecord> scored, String agentId, String tenantId) {
+    /** {@code fallbackNow} stands in for {@code storedAt} when the store did not record one. */
+    static UserProfile fromCase(CbrMatch<CbrRecord> scored, String agentId, String tenantId, Instant fallbackNow) {
         var features = scored.cbrRecord().features();
-        var storedAt = scored.storedAt() != null ? scored.storedAt() : Instant.now();
+        var storedAt = scored.storedAt() != null ? scored.storedAt() : fallbackNow;
 
         return new UserProfile(
                 agentId,

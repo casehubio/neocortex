@@ -349,7 +349,7 @@ public final class CognitivePipelineBuilder {
     }
 
     private io.casehub.neocortex.cognitive.index.prospect.@Nullable StandingProspects standingProspects;
-    private java.time.Clock anticipationClock = java.time.Clock.systemUTC();
+    private java.time.@Nullable Clock anticipationClock;
 
     /**
      * What the agent is looking ahead to: held fears and hopes about dated events, growing as
@@ -453,7 +453,8 @@ public final class CognitivePipelineBuilder {
                     curiosityDeprivationBias, curiosityBaselineIntensity);
         }
         if (standingProspects != null) {
-            core.configureAnticipation(standingProspects, anticipationClock);
+            core.configureAnticipation(standingProspects,
+                                       anticipationClock != null ? anticipationClock : core.clock());
         }
         if (socialInference != null) {
             core.configureSocialInference(socialInference);

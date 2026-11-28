@@ -28,6 +28,17 @@ import java.util.stream.Collectors;
 
 public class DomainActivationParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final int MAX_PAIRS = 5;
     private static final Duration DEFAULT_WINDOW = Duration.ofDays(7);
 
@@ -74,7 +85,7 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
         }
 
         lastSnapshot = computeCascade(context, cognitiveSubgraphs);
-        lastComputedAt.put(context.agentId(), Instant.now());
+        lastComputedAt.put(context.agentId(), clock.instant());
     }
 
     public @Nullable DomainActivationSnapshot lastSnapshot() {
@@ -85,8 +96,8 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
                                                      List<MindMapSubgraph> subgraphs) {
         var principal = PrincipalId.agent(context.agentId());
         var tenantId = context.tenantId();
-        var from = Instant.now().minus(DEFAULT_WINDOW);
-        var to = Instant.now();
+        var from = clock.instant().minus(DEFAULT_WINDOW);
+        var to = clock.instant();
 
         var pairCorrelations = new LinkedHashMap<DomainPair, DomainCorrelation>();
         var domainSignals = new LinkedHashMap<String, DomainSignal>();
@@ -137,6 +148,6 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
 
         return new DomainActivationSnapshot(
                 pairCorrelations, moodCorrelations, experienceImpacts,
-                domainSignals, subgraphNames, Instant.now());
+                domainSignals, subgraphNames, clock.instant());
     }
 }

@@ -285,7 +285,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             prior = new ProspectEmotions.Prior(Math.max(prior.fear(), heldPrior.fear()),
                                                Math.max(prior.hope(), heldPrior.hope()));
         }
-        result = ProspectEmotions.resolve(result, prior);
+        result = ProspectEmotions.resolve(result, prior, clock.instant());
         if (standing != null) {
             var outcomes = java.util.EnumSet.noneOf(io.casehub.neocortex.cognitive.EmotionType.class);
             for (var e : result.emotions()) {
@@ -300,7 +300,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;
         if (assessment != null) {
             result = io.casehub.neocortex.cognition.interaction.InteractionModulation.shiftAppraisal(
-                    result, assessment, dynamics.config(), partner);
+                    result, assessment, dynamics.config(), partner, clock.instant());
             provocation = dynamics.provocation(assessment, result);
         }
 

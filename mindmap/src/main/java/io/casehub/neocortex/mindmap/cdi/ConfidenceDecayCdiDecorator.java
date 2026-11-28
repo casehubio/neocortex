@@ -17,7 +17,8 @@ import java.time.Clock;
  *
  * <p>{@code half-life-days} is the base half-life of an inferred, never-reused node. The
  * origin factors scale it (stated facts last longer than speculation); their defaults are
- * design heuristics.
+ * design heuristics. Decay reads the application's {@link Clock} bean when there is one,
+ * otherwise the system clock.
  */
 @Decorator
 @Priority(55)
@@ -34,8 +35,11 @@ public class ConfidenceDecayCdiDecorator extends UseDependentDecayStore {
                                        @ConfigProperty(name = "casehub.mindmap.confidence.origin-factor.speculated",
                                                         defaultValue = "0.5") double speculatedFactor,
                                        @ConfigProperty(name = "casehub.mindmap.confidence.origin-factor.unknown",
-                                                        defaultValue = "1.0") double unknownFactor) {
+                                                        defaultValue = "1.0") double unknownFactor,
+                                       jakarta.enterprise.inject.Instance<Clock> clocks) {
         super(delegate, new UseDependentConfidenceDecay(halfLifeDays, statedFactor, inferredFactor,
-                                                        speculatedFactor, unknownFactor, Clock.systemUTC()));
+                                                        speculatedFactor, unknownFactor,
+                                                        clocks != null && clocks.isResolvable() ? clocks.get()
+                                                                                                : Clock.systemUTC()));
     }
 }

@@ -148,7 +148,7 @@ public class StrategyLearningOrchestrator {
     }
 
     public StrategyLearningTick tick(String agentId, String tenantId) {
-        lastTickTimes.put(stateKey(agentId, tenantId), java.time.Instant.now());
+        lastTickTimes.put(stateKey(agentId, tenantId), clock.instant());
         var state = states.get(stateKey(agentId, tenantId));
         if (state == null || (state.pendingTurns.isEmpty() && state.pendingConversations.isEmpty())) {
             return new StrategyLearningTick.NoChange("no pending signals");
@@ -737,7 +737,7 @@ public class StrategyLearningOrchestrator {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();

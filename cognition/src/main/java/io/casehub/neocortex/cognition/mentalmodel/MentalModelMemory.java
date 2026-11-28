@@ -16,6 +16,13 @@ import java.util.Optional;
 
 public class MentalModelMemory implements MentalModelLookup {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock read when a stored record carries no {@code storedAt}. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final CbrRecordStore cbrStore;
     private final MemoryDomain domain;
     private final String caseType;
@@ -45,7 +52,7 @@ public class MentalModelMemory implements MentalModelLookup {
         return results.stream()
                 .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
                 .findFirst()
-                .map(s -> MentalModelSchema.fromCase(s, agentId, tenantId));
+                .map(s -> MentalModelSchema.fromCase(s, agentId, tenantId, clock.instant()));
     }
 
     public List<MentalModelSnapshot> findByAgent(String agentId, String tenantId) {
@@ -57,7 +64,7 @@ public class MentalModelMemory implements MentalModelLookup {
         var snapshots = new ArrayList<MentalModelSnapshot>();
         for (var scored : results) {
             if (agentId.equals(scored.cbrRecord().producerAgentId())) {
-                snapshots.add(MentalModelSchema.fromCase(scored, agentId, tenantId));
+                snapshots.add(MentalModelSchema.fromCase(scored, agentId, tenantId, clock.instant()));
             }
         }
         return List.copyOf(snapshots);

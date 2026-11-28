@@ -9,6 +9,17 @@ import java.util.List;
 
 public class DissonanceTickParticipant implements CognitionTickParticipant {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Replaces the clock this component reads time from (system UTC by default). */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private final DissonanceDetectionPhase phase;
     private final DissonanceDetectionConfig config;
     private final MoodOrchestrator moodOrchestrator;
@@ -56,7 +67,7 @@ public class DissonanceTickParticipant implements CognitionTickParticipant {
         }
         if (!signals.isEmpty()) {
             attentionMediator.queueBriefing(new io.casehub.neocortex.mindmap.AttentionBriefing(
-                    context.agentId(), context.tenantId(), signals, 0.0, java.time.Instant.now()));
+                    context.agentId(), context.tenantId(), signals, 0.0, clock.instant()));
         }
     }
 

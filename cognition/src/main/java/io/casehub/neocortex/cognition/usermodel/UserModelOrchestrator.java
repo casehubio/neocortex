@@ -38,6 +38,8 @@ public class UserModelOrchestrator {
     private final @Nullable SessionPipeline sessionPipeline;
     private final io.casehub.neocortex.cognitive.index.@Nullable CognitiveMemoryRetriever memoryRetriever;
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
     private final ConcurrentHashMap<String, SubjectState> states = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
 
@@ -57,11 +59,30 @@ public class UserModelOrchestrator {
         this(profileMemory, config, sessionPipeline, null);
     }
 
+    /** As the four-argument constructor, with interaction times, familiarity decay and eviction on {@code clock}. */
+    public UserModelOrchestrator(UserProfileMemory profileMemory,
+                                 UserModelConfig config,
+                                 @Nullable SessionPipeline sessionPipeline,
+                                 io.casehub.neocortex.cognitive.index.@Nullable CognitiveMemoryRetriever memoryRetriever,
+                                 java.time.Clock clock) {
+        this(profileMemory, config, sessionPipeline, memoryRetriever);
+        setClock(clock);
+    }
+
+    /** Replaces the clock interaction times, familiarity decay, synthesis cooldown and eviction read. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     public void record(InteractionSignal signal,
                        String agentId, String subjectId, String tenantId) {
         var key = stateKey(agentId, subjectId, tenantId);
         var state = states.computeIfAbsent(key,
-                k -> new SubjectState(agentId, subjectId, tenantId));
+                k -> new SubjectState(agentId, subjectId, tenantId, clock.instant()));
         synchronized (state) {
             switch (signal.quality()) {
                 case POSITIVE -> state.pendingPositive++;
@@ -72,8 +93,9 @@ public class UserModelOrchestrator {
                     .append("] ").append(signal.description()).append("\n");
             state.bufferedSignals++;
             state.pendingInteractions++;
-            state.lastInteractionTimestamp = Instant.now();
-            state.lastActivityTimestamp = Instant.now();
+            var now = clock.instant();
+            state.lastInteractionTimestamp = now;
+            state.lastActivityTimestamp = now;
         }
     }
 
@@ -85,7 +107,7 @@ public class UserModelOrchestrator {
             var existing = profileMemory.lookup(agentId, subjectId, tenantId).orElse(null);
             if (existing != null) {
                 state = states.computeIfAbsent(key,
-                        k -> SubjectState.fromProfile(existing));
+                        k -> SubjectState.fromProfile(existing, clock.instant()));
             } else {
                 return new UserModelTick.Unchanged("no signals");
             }
@@ -114,7 +136,7 @@ public class UserModelOrchestrator {
 
     public void seedProfile(UserProfile profile) {
         String key   = profile.agentId() + ":" + profile.subjectId() + ":" + profile.tenantId();
-        var    state = new SubjectState(profile.agentId(), profile.subjectId(), profile.tenantId());
+        var    state = new SubjectState(profile.agentId(), profile.subjectId(), profile.tenantId(), clock.instant());
         state.currentProfile           = profile;
         state.totalInteractions        = profile.totalInteractions();
         state.cumulativePositive       = profile.positiveSignals();
@@ -202,7 +224,7 @@ public class UserModelOrchestrator {
         state.cumulativeNeutral += snapNeutral;
         state.totalInteractions += snapInteractions;
 
-        var now = Instant.now();
+        var now = clock.instant();
         long ticksSinceInteraction = 0;
         if (state.lastInteractionTimestamp != null) {
             long elapsed = Duration.between(state.lastInteractionTimestamp, now).toMillis();
@@ -286,7 +308,7 @@ public class UserModelOrchestrator {
         if (accumulated >= MAX_BUFFER_SIZE) return true;
         if (accumulated < config.minSignalsForSynthesis()) return false;
         if (state.lastSynthesisTimestamp != null) {
-            var elapsed = Duration.between(state.lastSynthesisTimestamp, Instant.now());
+            var elapsed = Duration.between(state.lastSynthesisTimestamp, clock.instant());
             if (elapsed.compareTo(config.synthesisCooldown()) < 0) return false;
         }
         return true;
@@ -433,7 +455,7 @@ public class UserModelOrchestrator {
     }
 
     private void evictStale() {
-        var now = Instant.now();
+        var now = clock.instant();
         var timeout = config.evictionTimeout();
         states.entrySet().removeIf(entry -> {
             var st = entry.getValue();
@@ -483,15 +505,15 @@ public class UserModelOrchestrator {
         @Nullable Instant lastActivityTimestamp;
         @Nullable UserProfile currentProfile;
 
-        SubjectState(String agentId, String subjectId, String tenantId) {
+        SubjectState(String agentId, String subjectId, String tenantId, Instant createdAt) {
             this.agentId = agentId;
             this.subjectId = subjectId;
             this.tenantId = tenantId;
-            this.lastActivityTimestamp = Instant.now();
+            this.lastActivityTimestamp = createdAt;
         }
 
-        static SubjectState fromProfile(UserProfile profile) {
-            var state = new SubjectState(profile.agentId(), profile.subjectId(), profile.tenantId());
+        static SubjectState fromProfile(UserProfile profile, Instant now) {
+            var state = new SubjectState(profile.agentId(), profile.subjectId(), profile.tenantId(), now);
             state.cumulativePositive = profile.positiveSignals();
             state.cumulativeNegative = profile.negativeSignals();
             state.cumulativeNeutral = profile.neutralSignals();

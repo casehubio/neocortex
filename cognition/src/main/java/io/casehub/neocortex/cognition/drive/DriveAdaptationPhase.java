@@ -21,6 +21,18 @@ import java.util.logging.Logger;
 @Priority(17)
 public class DriveAdaptationPhase implements ConsolidationPhase {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** Gives the phase the clock it reads time from. */
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
+
     private static final Logger LOG = Logger.getLogger(DriveAdaptationPhase.class.getName());
     private static final String CURSOR_NODE_NAME = "drive-adaptation-cursor";
     private static final String DRIVE_KIND = "drive-intensity";
@@ -157,7 +169,7 @@ public class DriveAdaptationPhase implements ConsolidationPhase {
         saveSatisfaction(needSatisfactionNodes, currentSatisfaction, tenantId);
 
         var lastNode = newExperiences.get(newExperiences.size() - 1);
-        var lastTimestamp = lastNode.validFrom() != null ? lastNode.validFrom() : Instant.now();
+        var lastTimestamp = lastNode.validFrom() != null ? lastNode.validFrom() : clock.instant();
         saveCursor(subgraph.id(), cursorNodeId, lastTimestamp, tenantId);
     }
 

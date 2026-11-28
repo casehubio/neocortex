@@ -32,6 +32,15 @@ public class SupersessionNotificationCbrRecordStore extends DelegatingCbrRecordS
     public SupersessionNotificationCbrRecordStore(
             @Delegate @Any CbrRecordStore delegate,
             Event<CbrRecordSuperseded> supersededEvent,
+            Event<CbrRecordReinstated> reinstatedEvent,
+            jakarta.enterprise.inject.Instance<Clock> clocks) {
+        this(delegate, supersededEvent, reinstatedEvent, clocks != null && clocks.isResolvable() ? clocks.get() : Clock.systemUTC());
+    }
+
+    /** On the system clock. */
+    public SupersessionNotificationCbrRecordStore(
+            CbrRecordStore delegate,
+            Event<CbrRecordSuperseded> supersededEvent,
             Event<CbrRecordReinstated> reinstatedEvent) {
         this(delegate, supersededEvent, reinstatedEvent, Clock.systemUTC());
     }
