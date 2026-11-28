@@ -177,6 +177,8 @@ private volatile           io.casehub.neocortex.cognition.journal.CognitiveJourn
 private volatile           io.casehub.neocortex.cognition.personality.@org.jspecify.annotations.Nullable DispositionSignalRecorder             dispositionSignalRecorder;
 private volatile @org.jspecify.annotations.Nullable CacheEvictionScheduler                                                                     cacheEvictionScheduler;
 private volatile @org.jspecify.annotations.Nullable Consumer<String>                                                                           tenantRegistrar;
+private volatile io.casehub.neocortex.cognition.interaction.@org.jspecify.annotations.Nullable InteractionDynamics                   interactionDynamics;
+private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                                curiosityDriveForDynamics;
 
 
     private final java.util.concurrent.atomic.AtomicLong moodSuccess = new java.util.concurrent.atomic.AtomicLong();
@@ -346,7 +348,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TemporalFocusTicked(
                     tenantId, agentId, tickEventRef, java.time.Instant.now(), subjects.size()));
         }
-        var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, tickBriefing, targetAgentId, regulationContext);
+        var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, tickBriefing, targetAgentId, regulationContext, tickEventRef);
 
         if (effectiveDefaults != null && descriptor != null && descriptor.disposition() != null) {
             if (previousDescriptor == null || !descriptor.disposition().equals(previousDescriptor.disposition())) {
@@ -524,6 +526,11 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             }
         }
 
+        var dynamics = this.interactionDynamics;
+        if (subjectId != null && dynamics != null && config.interactionDynamicsEnabled()
+            && response != null && !response.isBlank() && !subjectId.equals(agentId)) {
+            safeRun(() -> dynamics.recordOwnTurn(agentId, tenantId, subjectId, response));
+        }
         if (subjectId != null) {
             if (config.userModelEnabled() && userModel != null) {
                 var signal = (impact != null && impact.userModelSignal() != null)
@@ -856,6 +863,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 case DISSONANCE -> CapabilityStatus.flagged(subsystem, enabled,
                         dissonanceParticipant != null && dissonancePhase != null && dissonancePhase.config().enabled(),
                         "dissonance participant and an enabled detection phase (casehub.cognition.dissonance.enabled)");
+                case INTERACTION_DYNAMICS -> CapabilityStatus.flagged(subsystem, enabled,
+                        interactionDynamics != null && appraisal,
+                        "interaction dynamics + appraisal; acts on ticks that carry an observation and a target");
             });
         }
         out.add(CapabilityStatus.unflagged("search-budget", searchBudgetConfigured, "search-budget participant"));
@@ -1081,6 +1091,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         if (config.otherModelEnabled() && mindMapStore != null) {
             sections.add(new OtherModelPromptSection(mindMapStore));
         }
+        if (config.interactionDynamicsEnabled() && interactionDynamics != null) {
+            sections.add(new io.casehub.neocortex.cognition.interaction.InteractionDynamicsPromptSection(interactionDynamics));
+        }
         if (config.attentionEnabled() && lastBriefing != null) {
             sections.add(new AttentionPromptSection(lastBriefing));
         }
@@ -1155,6 +1168,10 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         this.appraisalParticipant = new io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant(
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
+        if (interactionDynamics != null) {
+            this.appraisalParticipant.setClock(interactionDynamics.clock());
+            this.appraisalParticipant.setInteractionDynamics(interactionDynamics);
+        }
         addParticipant(CognitionPhase.DERIVED, this.appraisalParticipant);
     }
 
@@ -1176,6 +1193,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     /** Sets the shared resource pool handed to regulation (and search budget). Call before configureRegulation. */
     public void setCognitiveResourcePool(@Nullable CognitiveResourcePool cognitiveResourcePool) {
         this.cognitiveResourcePool = cognitiveResourcePool;
+        if (interactionDynamics != null) {
+            interactionDynamics.setResourcePool(cognitiveResourcePool);
+        }
     }
 
     private io.casehub.neocortex.cognition.appraisal.@Nullable AppraisalStrategy regulationAppraisalStrategy;
@@ -1258,6 +1278,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
                 effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, regulationTracker,
                 copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood);
+        if (interactionDynamics != null) {
+            this.regulationParticipant.setInteractionDynamics(interactionDynamics);
+        }
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
 
@@ -1451,6 +1474,10 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             double deprivationBias,
             double baselineIntensity) {
         this.curiosityConfigured = true;
+        this.curiosityDriveForDynamics = curiosityDrive;
+        if (interactionDynamics != null) {
+            interactionDynamics.setCuriosity(curiosityDrive::lastChannel);
+        }
         chainSectionCustomizer(sections -> {
             var result = new java.util.ArrayList<>(sections);
             result.add(new io.casehub.neocortex.cognition.prompt.CuriosityPromptSection(
@@ -1576,6 +1603,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         if (strategy != null) {
             scheduler.register(strategy::evictIdle);
         }
+        if (interactionDynamics != null) {
+            scheduler.register(interactionDynamics::evictIdle);
+        }
         for (var participants : customParticipants.values()) {
             for (var participant : participants) {
                 if (participant instanceof io.casehub.neocortex.cognition.search.SearchBudgetTickParticipant sbp) {
@@ -1588,6 +1618,84 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
 
     public void configureTenantRegistrar(Consumer<String> registrar) {
         this.tenantRegistrar = registrar;
+    }
+
+    /**
+     * Turns on the interaction dynamics: history per partner, sensitisation alongside
+     * habituation, accumulating irritation, patience, tangents, the agent's own repetition and
+     * boredom. Needs the {@code interactionDynamics} subsystem flag and an appraisal participant;
+     * call after {@link #configureAppraisal} and {@link #configureRegulation()} (the builder does).
+     * The appraisal participant adopts the dynamics' clock.
+     */
+    public void configureInteractionDynamics(io.casehub.neocortex.cognition.interaction.InteractionDynamics dynamics) {
+        this.interactionDynamics = dynamics;
+        if (effectiveDefaults != null) {
+            dynamics.setEffectiveDefaults(effectiveDefaults);
+        }
+        dynamics.setResourcePool(cognitiveResourcePool);
+        dynamics.setMoodOrchestrator(config.moodEnabled() ? mood : null);
+        dynamics.setJournal(() -> cognitiveJournal);
+        if (curiosityDriveForDynamics != null) {
+            dynamics.setCuriosity(curiosityDriveForDynamics::lastChannel);
+        }
+        if (userModel != null && config.userModelEnabled()) {
+            var um = userModel;
+            dynamics.setRelationshipSink((agentId, partnerId, tenantId, quality, description) ->
+                    um.record(new io.casehub.neocortex.cognition.usermodel.InteractionSignal.CustomSignal(description, quality),
+                              agentId, partnerId, tenantId));
+            dynamics.setStandingSource((agentId, partnerId, tenantId) -> {
+                var profile = um.currentProfile(agentId, partnerId, tenantId);
+                if (profile == null) {return null;}
+                int total = profile.positiveSignals() + profile.negativeSignals() + profile.neutralSignals();
+                double balance = total == 0 ? 0.0
+                        : (double) (profile.positiveSignals() - profile.negativeSignals()) / (total + 1);
+                return new io.casehub.neocortex.cognition.interaction.InteractionDynamics.Standing(0.0, 0.0, balance);
+            });
+        }
+        var appraisal = this.appraisalParticipant;
+        if (appraisal != null) {
+            appraisal.setClock(dynamics.clock());
+            appraisal.setInteractionDynamics(dynamics);
+        }
+        var regulation = this.regulationParticipant;
+        if (regulation != null) {
+            regulation.setInteractionDynamics(dynamics);
+        }
+        addParticipant(CognitionPhase.FOUNDATION,
+                       new io.casehub.neocortex.cognition.interaction.InteractionDynamicsTickParticipant(dynamics, config));
+        var scheduler = this.cacheEvictionScheduler;
+        if (scheduler != null) {
+            scheduler.register(dynamics::evictIdle);
+        }
+    }
+
+    public io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics() {
+        return interactionDynamics;
+    }
+
+    /** The partner interrupted the agent; counted against patience on the partner's next turn. */
+    public void noteInterruption(String agentId, String tenantId, String partnerId) {
+        var dynamics = this.interactionDynamics;
+        if (dynamics != null && config.interactionDynamicsEnabled()) {
+            dynamics.noteInterruption(agentId, tenantId, partnerId);
+        }
+    }
+
+    /** What the agent is trying to get done with this partner; turns far from it count as tangents. */
+    public void setConversationTopic(String agentId, String tenantId, String partnerId, @Nullable String topic) {
+        var dynamics = this.interactionDynamics;
+        if (dynamics != null) {
+            dynamics.setConversationTopic(agentId, tenantId, partnerId, topic);
+        }
+    }
+
+    /** What the agent has already said to this partner that matches a draft, before it says it. */
+    public io.casehub.neocortex.cognition.interaction.OwnRepetition ownRepetition(
+            String agentId, String tenantId, String partnerId, String draft) {
+        var dynamics = this.interactionDynamics;
+        return dynamics != null && config.interactionDynamicsEnabled()
+               ? dynamics.ownRepetition(agentId, tenantId, partnerId, draft)
+               : io.casehub.neocortex.cognition.interaction.OwnRepetition.none(partnerId);
     }
 
     public void configureTheoryOfMind() {
@@ -1711,6 +1819,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
 
     public void setEffectiveDefaults(io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults effectiveDefaults) {
         this.effectiveDefaults = effectiveDefaults;
+        if (interactionDynamics != null) {
+            interactionDynamics.setEffectiveDefaults(effectiveDefaults);
+        }
         if (mood != null) {
             mood.setBaselineSupplier((agentId, tenantId) ->
                     effectiveDefaults.forAgentOrDefaults(tenantId, agentId).moodBaseline());

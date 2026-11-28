@@ -22,7 +22,28 @@ public record AppraisalContext(
         @Nullable DispositionAxes dispositionAxes,
         @Nullable RelationalSchema targetSchema,
         @Nullable List<PersonalityFacet> personalityFacets,
-        @Nullable SituationalModeContext situationalMode) {
+        @Nullable SituationalModeContext situationalMode,
+        @Nullable String interactionContext) {
+
+    /**
+     * Without interaction context: what has been building up with the interaction partner
+     * (repeated asks, patience, irritation) is not described to the appraisal.
+     */
+    public AppraisalContext(
+            String agentId,
+            PerceivedSituation situation,
+            List<Drive> drives,
+            AppraisalWeights weights,
+            HabituationConfig habituationConfig,
+            HabituationState habituation,
+            MoodState currentMood,
+            @Nullable DispositionAxes dispositionAxes,
+            @Nullable RelationalSchema targetSchema,
+            @Nullable List<PersonalityFacet> personalityFacets,
+            @Nullable SituationalModeContext situationalMode) {
+        this(agentId, situation, drives, weights, habituationConfig, habituation, currentMood,
+             dispositionAxes, targetSchema, personalityFacets, situationalMode, null);
+    }
 
     public AppraisalContext(
             String agentId,

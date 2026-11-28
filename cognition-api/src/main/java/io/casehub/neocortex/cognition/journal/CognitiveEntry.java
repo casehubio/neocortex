@@ -53,6 +53,15 @@ public sealed interface CognitiveEntry {
                              @Nullable AppraisalResult result,
                              Map<String, Double> concernSalience) implements CognitiveEntry {}
 
+    /**
+     * The state of an agent's exchanges with one partner after an appraised turn: accumulated
+     * irritation, remaining patience, the shape of the recent exchanges, and how many times in a
+     * row the same act has come from that partner.
+     */
+    record InteractionDynamicsUpdated(String tenantId, String agentId, EventRef eventRef, Instant timestamp,
+                                      String partnerId, double irritation, double patience,
+                                      String trajectory, int sameActRun, boolean shortTempered) implements CognitiveEntry {}
+
     record RegulationDecided(String tenantId, String agentId, EventRef eventRef, Instant timestamp,
                              @Nullable EmotionRegulationResult result) implements CognitiveEntry {}
 

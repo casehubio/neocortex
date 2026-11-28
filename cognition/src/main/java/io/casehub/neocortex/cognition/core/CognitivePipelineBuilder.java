@@ -95,6 +95,17 @@ public final class CognitivePipelineBuilder {
 
 
     private io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine;
+    private io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics;
+
+    /**
+     * Interaction dynamics (history per partner, sensitisation, irritation, patience, tangents,
+     * own repetition, boredom). Acts only while the {@code interactionDynamics} flag is on.
+     */
+    public CognitivePipelineBuilder interactionDynamics(
+            io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics) {
+        this.interactionDynamics = interactionDynamics;
+        return this;
+    }
 
     private CognitivePipelineBuilder(MoodOrchestrator mood, DriveOrchestrator drives) {
         this.mood = mood;
@@ -396,6 +407,9 @@ public final class CognitivePipelineBuilder {
         if (curiosityDrive != null && curiosityChannelComputer != null && mindMapStore != null) {
             core.configureCuriosity(curiosityDrive, curiosityChannelComputer, mindMapStore,
                     curiosityDeprivationBias, curiosityBaselineIntensity);
+        }
+        if (interactionDynamics != null) {
+            core.configureInteractionDynamics(interactionDynamics);
         }
         core.configureTheoryOfMind();
 

@@ -70,6 +70,31 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
 
     private final ConcurrentHashMap<String, StrategyFailureSignal> failureSignals = new ConcurrentHashMap<>();
+    private volatile io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics;
+
+    /**
+     * Accumulated irritation loads regulation: it takes part of the resource regulation would
+     * use (less effort, earlier safety gate), lowers suppression capacity, and lets more of a
+     * suppressed emotion through. Off unless the interaction-dynamics flag is on.
+     */
+    public void setInteractionDynamics(io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics dynamics) {
+        this.interactionDynamics = dynamics;
+    }
+
+    /** Effective irritation toward the current partner, 0 when the dynamics are off. */
+    double temper(CognitionTickContext context) {
+        var dynamics = this.interactionDynamics;
+        if (dynamics == null || !config.interactionDynamicsEnabled()) {return 0.0;}
+        double t = dynamics.temper(context.agentId(), context.tenantId(), context.targetAgentId());
+        return Double.isFinite(t) ? Math.max(0.0, Math.min(1.0, t)) : 0.0;
+    }
+
+    /** Depletion as regulation feels it: the pool's depletion with irritation taking part of what is left. */
+    public double effectiveDepletion(double depletion, double temper) {
+        var dynamics = this.interactionDynamics;
+        if (dynamics == null || temper <= 0) {return depletion;}
+        return 1.0 - (1.0 - depletion) * (1.0 - dynamics.config().regulationTemperLoad() * temper);
+    }
 
     // Bosse et al. 2010 — homeostatic baseline intensity (ERL_norm = 0.25 on [0,2], normalized to 0.3 on [0,1])
     static final double BASELINE_INTENSITY = 0.3;
@@ -241,8 +266,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         if (maxDiscrepancy == 0.0) {return;}
 
         // Bosse et al. 2010: regulation effort v_n = α_n × d / d_max (proportional to discrepancy)
-        double depletion = cognitiveResourcePool != null
+        double poolDepletion = cognitiveResourcePool != null
                 ? cognitiveResourcePool.currentDepletion(context.agentId(), context.tenantId()) : 0.0;
+        double temper = temper(context);
+        double depletion = effectiveDepletion(poolDepletion, temper);
         double alpha = DEFAULT_ALPHA * (1.0 - depletion);
         double regulationEffort = alpha * maxDiscrepancy / D_MAX;
 
@@ -315,7 +342,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         // Layer 3: Predictor fallback
         if (pinnedStrategy == null && strategyPredictor != null && effectiveDefaults != null && pendingSignal == null) {
-            pinnedStrategy = tryPredictStrategy(context, appraisal.get(), currentFatigue);
+            pinnedStrategy = tryPredictStrategy(context, appraisal.get(), currentFatigue, temper);
             if (pinnedStrategy != null) {
                 strategySource = "PREDICTOR";
                 var pinned = pinnedStrategy;
@@ -486,6 +513,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             }
         }
         if (result != null) {
+            result = leakThroughSuppression(context, result);
             String key = context.agentId() + ":" + context.tenantId();
             results.put(key, result);
             if (result.narrative() != null && !result.narrative().isBlank()) {
@@ -524,6 +552,28 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             }
         }
         return result;
+    }
+
+    /**
+     * Holding an emotion in works less well when irritation has built up: response modulation
+     * loses part of its effectiveness in proportion to the irritation, and the regulated
+     * intensity is recomputed from what is left. Other strategies are unchanged.
+     */
+    EmotionRegulationResult leakThroughSuppression(CognitionTickContext context, EmotionRegulationResult result) {
+        if (result.strategy() != EmotionRegulationStrategy.RESPONSE_MODULATION || interactionDynamics == null) {
+            return result;
+        }
+        double temper = temper(context);
+        if (temper <= 0) {return result;}
+        double factor = 1.0 - interactionDynamics.config().suppressionLeak() * temper;
+        double effectiveness = result.effectiveness() * factor;
+        double peak = result.peakOriginalIntensity();
+        double reduced = peak - result.regulatedIntensity();
+        double regulated = Math.max(0.0, Math.min(1.0, peak - reduced * factor));
+        return new EmotionRegulationResult(result.strategy(), result.targetEmotions(), result.targetDrives(),
+                                           peak, regulated, effectiveness, result.narrative(),
+                                           result.regulationAxis(), result.environmentalDirective(),
+                                           result.targetAgentId());
     }
 
     private void dispatchCopingEffects(CognitionTickContext context, CopingState copingState,
@@ -579,7 +629,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private @Nullable EmotionRegulationStrategy tryPredictStrategy(
             CognitionTickContext context,
             AppraisalResult appraisal,
-            double currentFatigue) {
+            double currentFatigue,
+            double temper) {
         var defaults = effectiveDefaults.forAgent(context.tenantId(), context.agentId());
         if (defaults == null || defaults.descriptor() == null) {return null;}
         var axes = defaults.descriptor().disposition();
@@ -595,6 +646,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             var emotionOutcomes = EmotionRegulationMindMapAdapter.loadOutcomes(
                     mindMapStore, context.agentId(), context.tenantId(), peakEmotion.type(), HISTORY_LIMIT);
             rd = RegulationCapacityModulator.modulate(rd, emotionOutcomes);
+        }
+        if (rd != null && temper > 0 && interactionDynamics != null) {
+            rd = new RegulationDefaults(rd.reappraisalCapacity(),
+                                        rd.suppressionCapacity() * (1.0 - interactionDynamics.config().suppressionLeak() * temper),
+                                        rd.redirectTendency(), rd.socialRegulationTendency());
         }
 
         CognitiveLoadLevel loadLevel = (loadEstimator != null)
@@ -661,6 +717,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 appraisalParticipant.currentInputActivations(context.agentId(), context.tenantId()));
         SocialContextInputComputer.computeFromReadings(regCtx, maxTrust, worstTrajectory, targetDistress, ownDominance)
                                   .forEach((node, value) -> inputs.merge(node, value, Math::max));
+        var dynamics = this.interactionDynamics;
+        if (dynamics != null && config.interactionDynamicsEnabled()) {
+            dynamics.capsInputs(context.agentId(), context.tenantId(), context.targetAgentId())
+                    .forEach((node, value) -> inputs.merge(node, value, Math::max));
+        }
         return Map.copyOf(inputs);
     }
 

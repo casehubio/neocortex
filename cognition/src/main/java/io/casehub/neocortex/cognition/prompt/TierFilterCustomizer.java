@@ -81,9 +81,9 @@ public class TierFilterCustomizer implements UnaryOperator<List<CognitionPromptR
     }
 
     public static SectionTier tierOf(CognitionPromptRenderer section) {
-        var clazz = section instanceof DirectiveSection ds
-                ? ds.delegate().getClass()
-                : section.getClass();
-        return TIER_MAP.getOrDefault(clazz, SectionTier.CONTEXTUAL);
+        var delegate = section instanceof DirectiveSection ds ? ds.delegate() : section;
+        var declared = delegate.sectionTier();
+        if (declared != null) {return declared;}
+        return TIER_MAP.getOrDefault(delegate.getClass(), SectionTier.CONTEXTUAL);
     }
 }

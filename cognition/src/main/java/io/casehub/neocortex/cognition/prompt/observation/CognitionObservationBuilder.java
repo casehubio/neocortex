@@ -335,14 +335,13 @@ public class CognitionObservationBuilder {
 
 
     // Russell (1980) circumplex distance-from-origin
-    private String renderAttractorAsFelt(MindMapNode node) {
+    String renderAttractorAsFelt(MindMapNode node) {
         var strengthStr = node.properties().get("strength");
         double strength = strengthStr != null ? Double.parseDouble(strengthStr) : 0.0;
         var prevStr = node.properties().get("previous-strength");
         var sources = node.properties().get("source-names");
-        var personalityLabel = node.properties().get("personality-label");
-
-        String name = personalityLabel != null ? personalityLabel : node.name();
+        // The attractor is named by its node; no producer sets a separate personality label.
+        String name = node.name();
 
         String label = strength > 0.7 ? "Something deep-rooted"
                 : strength > 0.4 ? "Something"

@@ -88,7 +88,8 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
             sourceContext = " — rooted in " + sourceNames.get();
         }
 
-        String attractorName = node.property("personality-label").orElse(node.name());
+        // The attractor is named by its node; no producer sets a separate personality label.
+        String attractorName = node.name();
 
         if (oscillating) {
             return String.format(

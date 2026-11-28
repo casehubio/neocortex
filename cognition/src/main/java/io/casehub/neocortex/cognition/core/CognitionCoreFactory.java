@@ -193,6 +193,11 @@ public class CognitionCoreFactory {
         // Per-agent caches are evicted when idle; without a scheduler they grow for the life of
         // the process.
         builder.cacheEviction(new CacheEvictionScheduler());
+        if (config.interactionDynamicsEnabled()) {
+            builder.interactionDynamics(new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
+                    io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(),
+                    java.time.Clock.systemUTC()));
+        }
 
         var core = builder.build();
 

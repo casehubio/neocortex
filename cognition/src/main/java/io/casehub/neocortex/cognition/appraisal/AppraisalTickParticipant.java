@@ -54,6 +54,22 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private final ConcurrentHashMap<String, io.casehub.neocortex.cognition.journal.EventRef> resultEventRefs = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Map<String, Double>>                             inputActivations = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, java.time.Instant>                               lastTickTimes    = new ConcurrentHashMap<>();
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+    private volatile io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics;
+
+    /** The clock used for habituation recovery and idle eviction. Defaults to the system clock. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    /**
+     * Interaction dynamics: when set and the subsystem flag is on, a turn from an interaction
+     * partner is assessed against the history with that partner, its appraisal is shifted and
+     * amplified accordingly, and sensitisation weakens the habituation decrement for provoking acts.
+     */
+    public void setInteractionDynamics(io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics dynamics) {
+        this.interactionDynamics = dynamics;
+    }
 
 
     public Map<String, Double> currentConcernSalience(String agentId, String tenantId) {
@@ -187,20 +203,53 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             sitMode = sitAccessor.apply(context.agentId(), context.tenantId());
         }
 
+        // Interaction dynamics: what this turn meets in the history with the partner who made it.
+        var dynamics = this.interactionDynamics;
+        io.casehub.neocortex.cognition.interaction.InteractionDynamics.Assessment assessment = null;
+        String interactionContext = null;
+        String partner = context.targetAgentId();
+        if (dynamics != null && config.interactionDynamicsEnabled() && observation != null
+            && partner != null && !partner.equals(context.agentId())) {
+            var concernTexts = new ArrayList<String>();
+            for (var concern : activeConcerns) {concernTexts.add(concern.text());}
+            var previous = results.get(agentKey);
+            double priorUrgency = previous != null
+                                  ? previous.secDimensions().getOrDefault(SecDimensions.URGENCY, 0.0) : 0.0;
+            assessment = dynamics.assess(context.agentId(), context.tenantId(), partner, observation,
+                                         targetSchema, concernTexts, situation.salience(), priorUrgency);
+            var priorPattern = dynamics.pattern(context.agentId(), context.tenantId(), partner).orElse(null);
+            if (priorPattern != null) {
+                var described = io.casehub.neocortex.cognition.interaction.InteractionDynamicsPromptSection.describe(priorPattern);
+                if (!described.isEmpty()) {interactionContext = String.join(" ", described);}
+            }
+        }
+
         var appraisalContext = new AppraisalContext(context.agentId(), situation, drives, weights, habConfig, habituation, mood,
-                        disposition, targetSchema, personalityFacets, sitMode);
+                        disposition, targetSchema, personalityFacets, sitMode, interactionContext);
         var result = appraisalStrategy.appraise(appraisalContext);
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was
         // already fearing or hoping for, which only its previous appraisal knows.
         result = ProspectEmotions.resolve(result, ProspectEmotions.Prior.from(results.get(agentKey)));
 
+        io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;
+        if (assessment != null) {
+            result = io.casehub.neocortex.cognition.interaction.InteractionModulation.shiftAppraisal(
+                    result, assessment, dynamics.config(), partner);
+            provocation = dynamics.provocation(assessment, result);
+        }
+
         // Habituation: the same stimulus met again draws a weaker response, unless it is strong
         // or enough time has passed. The count is kept here so it works for every strategy.
+        // A provoking act from another agent recruits sensitisation instead (Groves & Thompson
+        // 1970): the decrement is weakened in proportion to how provoking the act is.
         String stimulusText = situation.narrative() != null ? situation.narrative() : observation;
         if (stimulusText != null && !stimulusText.isBlank()) {
-            String stimulus   = LlmAppraisalStrategy.normalizedHash(stimulusText);
-            var    now        = java.time.Instant.now();
+            // With interaction dynamics live, who it came from is part of the stimulus: the same
+            // words from a second person are not a repetition of the first person's act.
+            String stimulus   = LlmAppraisalStrategy.normalizedHash(
+                    assessment != null ? partner + "\u0000" + stimulusText : stimulusText);
+            var    now        = clock.instant();
             int    priorCount = habituation.observationCounts().getOrDefault(stimulus, 0);
             var    seenByStimulus = lastSeen.computeIfAbsent(agentKey, k -> new ConcurrentHashMap<>());
             var    previously = seenByStimulus.put(stimulus, now);
@@ -208,6 +257,9 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                     priorCount, previously != null ? java.time.Duration.between(previously, now) : null);
             double rate = habConfig != null ? habConfig.habituationRate()
                                             : io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate();
+            if (provocation != null) {
+                repetitions *= 1.0 - provocation.sensitisingWeight();
+            }
             result = HabituationResponse.apply(result, repetitions, rate);
             if (result.updatedHabituation().observationCounts().getOrDefault(stimulus, 0) <= priorCount) {
                 double novelty = result.secDimensions().getOrDefault(SecDimensions.NOVELTY, 1.0);
@@ -217,6 +269,12 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             }
         }
 
+        if (assessment != null) {
+            result = io.casehub.neocortex.cognition.interaction.InteractionModulation.amplify(
+                    result, assessment, provocation, dynamics.config(), partner, clock.instant());
+            dynamics.commit(assessment, provocation, result, context.tickEventRef());
+        }
+
         results.put(agentKey, result);
         // The regulated wording belongs to the appraisal it regulated; drop it only now that
         // there is a new appraisal, so an idle tick keeps showing the regulated state.
@@ -224,7 +282,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         freshThisTick.add(agentKey);
         contexts.put(agentKey, appraisalContext);
         habituationStates.put(agentKey, result.updatedHabituation());
-        lastTickTimes.put(agentKey, java.time.Instant.now());
+        lastTickTimes.put(agentKey, clock.instant());
         if (context.tickEventRef() != null) {
             resultEventRefs.put(agentKey, context.tickEventRef());
         }
@@ -310,7 +368,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
     public void evictIdle(java.time.Duration maxIdle) {
-        var cutoff = java.time.Instant.now().minus(maxIdle);
+        var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();
@@ -375,7 +433,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private List<io.casehub.neocortex.memory.Memory> buildActiveConcerns(
             List<MindMapNode> driveNodes, String agentId, String tenantId) {
         var concerns = new ArrayList<io.casehub.neocortex.memory.Memory>();
-        var now = java.time.Instant.now();
+        var now = clock.instant();
         var conf = new io.casehub.neocortex.cognitive.Confidence(
                 io.casehub.neocortex.cognitive.ConfidenceOrigin.STATED, 0.8, now);
 
@@ -417,7 +475,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
         var budget       = budgetOpt.get();
         var frustrations = new ArrayList<CognitiveEmotion>();
-        var now          = java.time.Instant.now();
+        var now          = clock.instant();
 
         if (budget.depthGap() > 0.05) {
             double intensity = Math.min(1.0, budget.depthGap());

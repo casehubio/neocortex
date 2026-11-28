@@ -8,7 +8,9 @@ public final class CognitionConfig {
         NEEDS_PYRAMID, ATTENTION, TEMPORAL_FOCUS, REFLECTION, CONSOLIDATION,
         ENTITY_KNOWLEDGE, PERSPECTIVE_COMPARISON, DOMAIN_ACTIVATION,
         APPRAISAL, SALIENCE, BEHAVIORAL, SUB_THOUGHTS, OTHER_MODEL,
-        REGULATION, COPING, SITUATIONAL_PERSONALITY, DISSONANCE
+        REGULATION, COPING, SITUATIONAL_PERSONALITY, DISSONANCE,
+        /** Interaction history, sensitisation, irritation, patience and own-repetition (temporal dynamics). */
+        INTERACTION_DYNAMICS
     }
 
     private static final java.util.Map<String, Subsystem> NAME_TO_SUBSYSTEM = java.util.Map.ofEntries(
@@ -39,7 +41,8 @@ public final class CognitionConfig {
             java.util.Map.entry("regulation", Subsystem.REGULATION),
             java.util.Map.entry("coping", Subsystem.COPING),
             java.util.Map.entry("situationalPersonality", Subsystem.SITUATIONAL_PERSONALITY),
-            java.util.Map.entry("dissonance", Subsystem.DISSONANCE)
+            java.util.Map.entry("dissonance", Subsystem.DISSONANCE),
+            java.util.Map.entry("interactionDynamics", Subsystem.INTERACTION_DYNAMICS)
                                                                                                      );
 
     private final java.util.EnumSet<Subsystem> enabled;
@@ -116,6 +119,8 @@ public final class CognitionConfig {
     public boolean situationalPersonalityEnabled() {return isEnabled(Subsystem.SITUATIONAL_PERSONALITY);}
 
     public boolean dissonanceEnabled()             {return isEnabled(Subsystem.DISSONANCE);}
+
+    public boolean interactionDynamicsEnabled()    {return isEnabled(Subsystem.INTERACTION_DYNAMICS);}
 
     // --- Factory methods ---
 

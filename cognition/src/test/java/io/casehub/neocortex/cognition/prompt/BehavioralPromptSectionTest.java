@@ -58,6 +58,23 @@ class BehavioralPromptSectionTest {
     }
 
     @Test
+    void attractorIsNamedByItsNodeNotByAStrayLabelProperty() {
+        // No producer sets "personality-label" (CapsSettler never fills it); the node name is the name.
+        var sgId = store.createSubgraph(
+            new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("cautious_approach", sgId)
+            .withTraits(Set.of("CapsGenerated"))
+            .withProperties(Map.of(
+                "caps-node-id", "cautious_approach", "category", "approach_avoidance", "strength", "0.82",
+                "agent-id", "agent1", "source-count", "3", "source-names", "new places",
+                "personality-label", "stale label nobody writes")),
+            "t1");
+
+        var rendered = section.render(context);
+        assertThat(rendered).contains("cautious_approach").doesNotContain("stale label");
+    }
+
+    @Test
     void anAttractorConsolidationExcludedIsNotShown() {
         var sgId = store.createSubgraph(
             new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");

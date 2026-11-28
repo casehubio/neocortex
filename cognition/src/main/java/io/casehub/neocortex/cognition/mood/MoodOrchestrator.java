@@ -148,10 +148,11 @@ public class MoodOrchestrator {
 
         // Then apply fresh signals with direction-aware asymptotic dampening
         var eb = effectiveBaseline(state);
+        double maxDisp = config.maxDisplacement();
         for (var signal : drained) {
-            p = dampenedAdd(p, signal.pleasureDelta(), eb.pleasure(), config.maxDisplacement());
-            a = dampenedAdd(a, signal.arousalDelta(), eb.arousal(), config.maxDisplacement());
-            d = dampenedAdd(d, signal.dominanceDelta(), eb.dominance(), config.maxDisplacement());
+            p = dampenedAdd(p, signal.pleasureDelta(), eb.pleasure(), maxDisp, state.baseline.pleasure());
+            a = dampenedAdd(a, signal.arousalDelta(), eb.arousal(), maxDisp, state.baseline.arousal());
+            d = dampenedAdd(d, signal.dominanceDelta(), eb.dominance(), maxDisp, state.baseline.dominance());
             if (signal instanceof MoodSignal.DirectShift ds) {
                 cause = ds.cause();
             } else if (signal instanceof MoodSignal.InteractionAppraisal ia && ia.cause() != null) {
@@ -192,13 +193,30 @@ public class MoodOrchestrator {
         return Math.max(lower, Math.min(upper, value));
     }
 
+    /**
+     * Adds a signal with asymptotic dampening: a push away from the settling point is scaled by
+     * the share of headroom left before the limit in that direction. The limit is where the axis
+     * is clamped (the PAD cube, and the baseline's maximum displacement). When a standing bias
+     * has moved the settling point, the headroom is measured to that same limit, not to a point
+     * {@code maxDisplacement} beyond the shifted settling point, which can lie outside the cube;
+     * otherwise repeated pushes reach the clamp and mood pins at the boundary.
+     */
     private static double dampenedAdd(double current, double delta,
-                                      double effectiveBaseline, double maxDisplacement) {
+                                      double effectiveBaseline, double maxDisplacement, double baseline) {
         double  displacement = current - effectiveBaseline;
-        double  remaining    = maxDisplacement - Math.abs(displacement);
-        double  headroom     = Math.max(0.0, remaining / maxDisplacement);
         boolean pushingAway  = (delta > 0 && displacement >= 0) || (delta < 0 && displacement <= 0);
-        return current + (pushingAway ? delta * headroom : delta);
+        if (!pushingAway) {return current + delta;}
+        if (effectiveBaseline == baseline) {
+            // No standing bias: headroom relative to the settling point, as always.
+            double headroom = Math.max(0.0, (maxDisplacement - Math.abs(displacement)) / maxDisplacement);
+            return current + delta * headroom;
+        }
+        double limit = delta > 0 ? Math.min(1.0, baseline + maxDisplacement)
+                                 : Math.max(-1.0, baseline - maxDisplacement);
+        double span = Math.abs(limit - effectiveBaseline);
+        if (span < 1e-9) {return current;}
+        double headroom = Math.max(0.0, Math.abs(limit - current) / span);
+        return current + delta * Math.min(1.0, headroom);
     }
 
 

@@ -1,0 +1,144 @@
+package io.casehub.neocortex.cognition.interaction;
+
+import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
+import io.casehub.neocortex.cognition.appraisal.EmotionMapper;
+import io.casehub.neocortex.cognition.appraisal.SecDimensions;
+import io.casehub.neocortex.cognition.appraisal.SecResult;
+import io.casehub.neocortex.cognitive.AlmaPadTable;
+import io.casehub.neocortex.cognitive.CognitiveEmotion;
+import io.casehub.neocortex.cognitive.EmotionSource;
+import io.casehub.neocortex.cognitive.EmotionType;
+import io.casehub.neocortex.cognitive.PadProjection;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+
+/**
+ * How the state an exchange meets changes its appraisal. Two steps, around habituation:
+ *
+ * <ol>
+ *   <li>{@link #shiftAppraisal} — before habituation. Low patience changes the appraisal itself,
+ *       not only its strength: the act is seen as less conducive, more someone else's doing and
+ *       more pressing. Boredom lowers relevance. When the appraisal carries its check vector, the
+ *       emotions are re-derived from the shifted checks and any negative emotion the shift
+ *       strengthens or creates is merged in.</li>
+ *   <li>{@link #amplify} — after habituation. The anger family is raised by sensitisation, by
+ *       accumulated irritation and, under provocation, by depletion; when a provoking act meets
+ *       standing irritation and the appraisal produced no anger-family emotion, irritation itself
+ *       is expressed as anger. Interest and joy are damped by boredom.</li>
+ * </ol>
+ */
+public final class InteractionModulation {
+
+    /** Sensitisation scale: half the ceiling is reached at S = 2 ln 2 / this rate. */
+    static final double SENSITISATION_RATE = 0.5;
+    /** Interest and joy lost at full boredom. */
+    static final double BOREDOM_DAMPING = 0.5;
+    /** Relevance lost at full boredom. */
+    static final double BOREDOM_RELEVANCE_DROP = 0.4;
+    /** Smallest provocation and irritation at which irritation is voiced as anger when appraisal gave none. */
+    static final double INJECT_PROVOCATION = 0.1;
+    static final double INJECT_IRRITATION = 0.15;
+
+    private InteractionModulation() {}
+
+    public static AppraisalResult shiftAppraisal(AppraisalResult result, InteractionDynamics.Assessment a,
+                                                 InteractionDynamicsConfig config, String subjectId) {
+        var dims = result.secDimensions();
+        if (dims.isEmpty()) {return result;}
+        double u = a.impatience();
+        double boredom = a.boredom();
+        if (u < 1e-6 && boredom < 1e-6) {return result;}
+        var shifted = new HashMap<String, Double>(dims);
+        if (u > 0) {
+            double c = dims.getOrDefault(SecDimensions.CONDUCIVENESS, 0.0);
+            shifted.put(SecDimensions.CONDUCIVENESS, clamp(c - config.impatienceConducivenessShift() * u, -1, 1));
+            double oa = dims.getOrDefault(SecDimensions.OTHER_AGENCY, 0.5);
+            shifted.put(SecDimensions.OTHER_AGENCY, clamp(Math.max(oa, 0.5 + 0.5 * u), 0, 1));
+            double urg = dims.getOrDefault(SecDimensions.URGENCY, 0.0);
+            shifted.put(SecDimensions.URGENCY, clamp(urg + config.impatienceUrgencyShift() * u, 0, 1));
+        }
+        if (boredom > 0 && dims.containsKey(SecDimensions.RELEVANCE)) {
+            shifted.put(SecDimensions.RELEVANCE,
+                        clamp(dims.get(SecDimensions.RELEVANCE) * (1.0 - BOREDOM_RELEVANCE_DROP * boredom), 0, 1));
+        }
+        var remapped = EmotionMapper.mapEmotions(List.of(new SecResult("interaction-dynamics", shifted)), subjectId);
+        var byType = new EnumMap<EmotionType, CognitiveEmotion>(EmotionType.class);
+        for (var e : result.emotions()) {byType.merge(e.type(), e, (x, y) -> x.intensity() >= y.intensity() ? x : y);}
+        for (var e : remapped) {
+            if (!InteractionDynamics.ANGER_FAMILY.contains(e.type()) && e.type() != EmotionType.DISTRESS) {continue;}
+            var existing = byType.get(e.type());
+            if (existing == null || existing.intensity() < e.intensity()) {byType.put(e.type(), e);}
+        }
+        return new AppraisalResult(new ArrayList<>(byType.values()), result.actionTendencies(),
+                                   result.updatedHabituation(), result.narrative(), shifted);
+    }
+
+    /** Multiplier on the anger family: sensitisation × irritation × (depletion under provocation). */
+    public static double angerGain(InteractionDynamics.Assessment a, InteractionDynamics.Provocation p,
+                                   InteractionDynamicsConfig config) {
+        double sens = 1.0 + config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
+        double irr = 1.0 + config.irritationAngerGain() * a.effectiveIrritation();
+        double dep = 1.0 + config.depletionAngerGain() * a.depletion() * p.sensitisingWeight();
+        double g = sens * irr * dep;
+        return Double.isFinite(g) ? g : 1.0;
+    }
+
+    public static AppraisalResult amplify(AppraisalResult result, InteractionDynamics.Assessment a,
+                                          InteractionDynamics.Provocation p, InteractionDynamicsConfig config,
+                                          String subjectId, Instant now) {
+        double gain = angerGain(a, p, config);
+        double damp = 1.0 - BOREDOM_DAMPING * a.boredom();
+        var out = new ArrayList<CognitiveEmotion>(result.emotions().size() + 1);
+        boolean anyAnger = false;
+        for (var e : result.emotions()) {
+            if (InteractionDynamics.ANGER_FAMILY.contains(e.type())) {
+                anyAnger = true;
+                out.add(scaled(e, raise(e.intensity(), gain)));
+            } else if ((e.type() == EmotionType.INTEREST || e.type() == EmotionType.JOY) && damp < 1.0) {
+                out.add(scaled(e, e.intensity() * damp));
+            } else {
+                out.add(e);
+            }
+        }
+        if (!anyAnger && p.sensitisingWeight() >= INJECT_PROVOCATION
+            && a.effectiveIrritation() >= INJECT_IRRITATION) {
+            double sens = 1.0 + config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
+            double intensity = Math.min(1.0, a.effectiveIrritation() * p.sensitisingWeight() * sens);
+            if (intensity > 0.01) {
+                out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
+                                             EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));
+            }
+        }
+        return new AppraisalResult(out, result.actionTendencies(), result.updatedHabituation(),
+                                   result.narrative(), result.secDimensions());
+    }
+
+    /**
+     * Raises an intensity by a gain while staying below 1: {@code 1 - (1 - i)^gain}. A gain of 1
+     * leaves it unchanged; the result approaches but never reaches the ceiling.
+     */
+    static double raise(double intensity, double gain) {
+        double i = Math.max(0.0, Math.min(1.0, intensity));
+        if (gain <= 1.0) {return i;}
+        double raised = 1.0 - Math.pow(1.0 - i, gain);
+        return Double.isFinite(raised) ? Math.min(0.999, raised) : i;
+    }
+
+    private static CognitiveEmotion scaled(CognitiveEmotion e, double intensity) {
+        double f = e.intensity() > 0 ? intensity / e.intensity() : 1.0;
+        var pad = e.pad();
+        var scaledPad = pad != null
+                        ? new PadProjection(clamp(pad.pleasure() * f, -1, 1), clamp(pad.arousal() * f, -1, 1),
+                                            clamp(pad.dominance() * f, -1, 1))
+                        : null;
+        return new CognitiveEmotion(e.type(), intensity, e.subjectId(), e.onset(), e.source(), scaledPad);
+    }
+
+    private static double clamp(double v, double lo, double hi) {
+        return Double.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : 0.0;
+    }
+}
