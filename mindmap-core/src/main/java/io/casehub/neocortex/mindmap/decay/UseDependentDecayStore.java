@@ -22,10 +22,11 @@ import java.util.stream.Collectors;
 /**
  * Read-side confidence decay with use-dependent forgetting ({@link UseDependentConfidenceDecay}).
  *
- * <p>Replaces mindmap-core's {@code ConfidenceDecayDecorator} for CDI deployments. That one
- * measured age from {@code decayReference} alone with one 30-day half-life for every node,
- * so re-observation and retrieval never refreshed a node and goal dormancy was a function of
- * age. Edges keep their per-type half-lives ({@link EdgeTypeDefinition#defaultDecayHalfLifeDays()}).
+ * <p>Used by both the CDI decorator ({@code ConfidenceDecayCdiDecorator} in mindmap) and the
+ * plain {@code ConfidenceDecayDecorator} for non-CDI compositions, so both forget the same way.
+ * The earlier plain decorator measured age from {@code decayReference} alone with one half-life
+ * for every node, so re-observation and retrieval never refreshed a node and goal dormancy was a
+ * function of age. Edges keep their per-type half-lives ({@link EdgeTypeDefinition#defaultDecayHalfLifeDays()}).
  */
 public class UseDependentDecayStore extends AbstractForwardingMindMapStore {
 

@@ -380,6 +380,26 @@ class CuriositySignalGeneratorTest {
         assertThat(proximityWithWeight.score() / proximityNoWeight.score()).isCloseTo(1.5, org.assertj.core.data.Offset.offset(0.01));
     }
 
+    @Test
+    void perAgentTemporalFocusWeightsComeFromTheAgentsProfile() {
+        var focused = io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("planner")
+                .withTemporalFocus(TemporalFocusConfig.defaults().withSubgraphProximityWeights(Map.of("person", 2.0)));
+        var defaults = io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(focused);
+        var gen = new CuriositySignalGenerator(store, null, CuriosityConfig.defaults(), null, defaults);
+
+        String sgId = store.createSubgraph(new SubgraphInput("People", SubgraphTypes.PERSON, null), TENANT);
+        Instant tomorrow = Instant.now().plus(1, ChronoUnit.DAYS);
+        store.addNode(new NodeInput("Meeting", sgId, null, "test",
+            null, null, tomorrow, null, null, null, null, Map.of()), TENANT);
+
+        double planner = gen.computeSignals(TENANT, "planner", Set.of()).stream()
+                .filter(s -> s.category() == SignalCategory.PROXIMITY).findFirst().orElseThrow().score();
+        double tenantWide = gen.computeSignals(TENANT, Set.of()).stream()
+                .filter(s -> s.category() == SignalCategory.PROXIMITY).findFirst().orElseThrow().score();
+        assertThat(planner / tenantWide).isCloseTo(2.0, org.assertj.core.data.Offset.offset(0.01));
+        assertThat(gen.profiledAgents(TENANT)).contains("planner");
+    }
+
     private static CaseMemoryStore stubMemoryStore(List<Memory> memories) {
         return new CaseMemoryStore() {
             @Override

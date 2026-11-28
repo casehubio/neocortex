@@ -3,6 +3,7 @@ package io.casehub.neocortex.caps.engine;
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsTopology;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
+import io.casehub.neocortex.cognitive.index.DispositionVocabulary;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -79,14 +80,50 @@ class DispositionVocabularyContractTest {
         }
     }
 
+    /**
+     * Synonyms come from cognitive-index's DispositionVocabulary, which does not expose its synonym
+     * table; this is a sample of eidos aliases and legacy host terms from every axis.
+     */
+    private static final List<String[]> SYNONYM_SAMPLE = List.of(
+            new String[]{CapsDispositionTerms.SOCIAL_ORIENT, "cooperative", "collaborative"},
+            new String[]{CapsDispositionTerms.SOCIAL_ORIENT, "reserved", "independent"},
+            new String[]{CapsDispositionTerms.SOCIAL_ORIENT, "supportive", "facilitative"},
+            new String[]{CapsDispositionTerms.RULE_FOLLOWING, "rule-bound", "strict"},
+            new String[]{CapsDispositionTerms.RULE_FOLLOWING, "pragmatic", "flexible"},
+            new String[]{CapsDispositionTerms.RISK_APPETITE, "cautious", "conservative"},
+            new String[]{CapsDispositionTerms.RISK_APPETITE, "calculated", "measured"},
+            new String[]{CapsDispositionTerms.RISK_APPETITE, "adventurous", "bold"},
+            new String[]{CapsDispositionTerms.AUTONOMY, "low", "directed"},
+            new String[]{CapsDispositionTerms.AUTONOMY, "dependent", "directed"},
+            new String[]{CapsDispositionTerms.AUTONOMY, "high", "autonomous"},
+            new String[]{CapsDispositionTerms.CONFLICT_MODE, "competitive", "competing"},
+            new String[]{CapsDispositionTerms.CONFLICT_MODE, "compromise", "compromising"},
+            new String[]{CapsDispositionTerms.CONFLICT_MODE, "avoidant", "avoiding"},
+            new String[]{CapsDispositionTerms.CONFLICT_MODE, "deferring", "accommodating"});
+
     @Test
     void synonymsReachTheSameModifiersAsTheirCanonicalTerm() {
-        for (String axis : CapsDispositionTerms.AXES) {
-            for (var synonym : CapsDispositionTerms.synonyms(axis).entrySet()) {
-                assertThat(sameState(only(axis, synonym.getKey()), only(axis, synonym.getValue())))
-                        .as("%s: %s -> %s", axis, synonym.getKey(), synonym.getValue()).isTrue();
-            }
+        for (String[] s : SYNONYM_SAMPLE) {
+            assertThat(CapsDispositionTerms.canonical(s[0], s[1])).as("%s: %s", s[0], s[1]).contains(s[2]);
+            assertThat(sameState(only(s[0], s[1]), only(s[0], s[2])))
+                    .as("%s: %s -> %s", s[0], s[1], s[2]).isTrue();
         }
+    }
+
+    @Test
+    void capsAndDerivationShareOneVocabulary() {
+        for (var axis : DispositionVocabulary.Axis.values()) {
+            assertThat(CapsDispositionTerms.canonicalTerms(axis.field()))
+                    .isEqualTo(DispositionVocabulary.canonicalTerms(axis));
+            assertThat(CapsDispositionTerms.midpoint(axis.field())).isEqualTo(DispositionVocabulary.midpoint(axis));
+        }
+    }
+
+    @Test
+    void compromisingIsTheConflictModeMidpoint() {
+        // Thomas & Kilmann 1974 / Thomas 1992: moderate on both assertiveness and cooperativeness.
+        assertThat(CapsDispositionTerms.midpoint(CapsDispositionTerms.CONFLICT_MODE)).contains("compromising");
+        assertThat(sameState(only(CapsDispositionTerms.CONFLICT_MODE, "compromising"), neutral())).isTrue();
     }
 
     @Test
@@ -113,7 +150,8 @@ class DispositionVocabularyContractTest {
     @Test
     void socialOrientationTermsAreNotAutonomyTerms() {
         assertThat(CapsDispositionTerms.canonical(CapsDispositionTerms.AUTONOMY, "independent")).isEmpty();
-        assertThat(CapsDispositionTerms.canonical(CapsDispositionTerms.AUTONOMY, "dependent")).isEmpty();
+        // "dependent" is accepted only as a legacy synonym for "directed" (as in DispositionVocabulary).
+        assertThat(CapsDispositionTerms.canonical(CapsDispositionTerms.AUTONOMY, "dependent")).contains("directed");
         assertThat(CapsDispositionTerms.canonical(CapsDispositionTerms.AUTONOMY, "guided")).contains("directed");
     }
 }

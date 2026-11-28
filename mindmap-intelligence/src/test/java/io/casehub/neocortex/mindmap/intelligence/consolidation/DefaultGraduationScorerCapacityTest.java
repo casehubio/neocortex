@@ -35,7 +35,8 @@ class DefaultGraduationScorerCapacityTest {
 
         double score = scorer.score(memoryWithConfidence(0.8, AGENT), context);
 
-        assertThat(score).isCloseTo(0.8 * 0.55, offset(0.01));
+        assertThat(score).isCloseTo(DefaultGraduationScorer.expected(0.8, 5, 0.55), offset(1e-9));
+        assertThat(score).isLessThan(scorerWithCapacity(1.0).score(memoryWithConfidence(0.8, AGENT), context));
     }
 
     @Test
@@ -45,7 +46,7 @@ class DefaultGraduationScorerCapacityTest {
 
         double score = scorer.score(memoryWithConfidence(0.8, AGENT), context);
 
-        assertThat(score).isCloseTo(0.8, offset(0.01));
+        assertThat(score).isCloseTo(DefaultGraduationScorer.expected(0.8, 5, 1.0), offset(1e-9));
     }
 
     @Test
@@ -55,7 +56,7 @@ class DefaultGraduationScorerCapacityTest {
 
         double score = scorer.score(memoryWithConfidence(0.8, null), context);
 
-        assertThat(score).isCloseTo(0.8, offset(0.01));
+        assertThat(score).isCloseTo(DefaultGraduationScorer.expected(0.8, 5, 1.0), offset(1e-9));
     }
 
     @Test
@@ -65,7 +66,7 @@ class DefaultGraduationScorerCapacityTest {
 
         double score = scorer.score(memoryWithConfidence(0.8, AGENT), context);
 
-        assertThat(score).isCloseTo(0.8, offset(0.01));
+        assertThat(score).isCloseTo(DefaultGraduationScorer.expected(0.8, 5, 1.0), offset(1e-9));
     }
 
     @Test
@@ -87,6 +88,60 @@ class DefaultGraduationScorerCapacityTest {
         double score = scorer.score(memoryWithConfidence(0.8, AGENT), context);
 
         assertThat(score).isEqualTo(0.0);
+    }
+
+    // --- Calibration (review 2): an ordinary corroborated observation graduates at threshold 0.5 ---
+
+    private static final double THRESHOLD = 0.5; // ExperienceConsolidationConfig.threshold() default
+
+    private static Memory observationWithoutConfidence() {
+        return new Memory("m2", new Subject("agent", AGENT), new MemoryDomain("experience"), TENANT, null,
+                          "saw the courier again", Map.of(), Instant.now(), null, null, null, null, null, Set.of());
+    }
+
+    @Test
+    void ordinaryCorroboratedObservationGraduatesAtTheLowestDerivedCapacity() {
+        // 0.55 is the floor of derived relational complexity (CognitiveDerivationEngine.compressCapacity).
+        var scorer = scorerWithCapacity(0.55);
+        double atGate = scorer.score(observationWithoutConfidence(), new GraduationContext(3, 0, TENANT, AGENT));
+        assertThat(atGate).isGreaterThanOrEqualTo(THRESHOLD);
+    }
+
+    @Test
+    void ordinaryObservationAtTheDefaultGateOfTwoGraduatesAtTheLowestDerivedCapacity() {
+        var capacity = new CognitiveCapacityConfig(0.55, null, null);
+        var registry = EffectiveCognitiveDefaults.forTesting(CognitiveDefaults.empty(AGENT).withCapacityConfig(capacity));
+        var scorer = new DefaultGraduationScorer(2, stubInstance(registry));
+        assertThat(scorer.score(observationWithoutConfidence(), new GraduationContext(2, 0, TENANT, AGENT)))
+                .isGreaterThanOrEqualTo(THRESHOLD);
+        assertThat(scorer.score(observationWithoutConfidence(), new GraduationContext(1, 0, TENANT, AGENT)))
+                .isLessThan(THRESHOLD);
+    }
+
+    @Test
+    void ordinaryObservationOneShortOfTheGateDoesNotGraduate() {
+        var scorer = scorerWithCapacity(1.0);
+        double belowGate = scorer.score(observationWithoutConfidence(), new GraduationContext(2, 0, TENANT, AGENT));
+        assertThat(belowGate).isLessThan(THRESHOLD);
+    }
+
+    @Test
+    void moreCorroborationNeverLowersTheScore() {
+        var scorer = scorerWithCapacity(0.7);
+        double previous = 0.0;
+        for (int n = 3; n < 10; n++) {
+            double s = scorer.score(observationWithoutConfidence(), new GraduationContext(n, 0, TENANT, AGENT));
+            assertThat(s).isGreaterThanOrEqualTo(previous).isLessThanOrEqualTo(1.0);
+            previous = s;
+        }
+    }
+
+    @Test
+    void gateExemptMemoriesGetNoCorroborationBonus() {
+        // Integer.MAX_VALUE marks a memory with no entity to corroborate (ExperienceConsolidationPhase).
+        var scorer = new DefaultGraduationScorer(3, null);
+        assertThat(scorer.score(memoryWithConfidence(0.3, AGENT), new GraduationContext(Integer.MAX_VALUE, 0, TENANT, AGENT)))
+                .isCloseTo(0.3, offset(1e-9));
     }
 
     private DefaultGraduationScorer scorerWithCapacity(double relationalComplexity) {

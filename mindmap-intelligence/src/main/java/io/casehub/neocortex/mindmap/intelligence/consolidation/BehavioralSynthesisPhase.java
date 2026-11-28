@@ -227,29 +227,18 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                 List<String> nodeNames = agentNodes.stream()
                     .map(MindMapNode::name).toList();
 
-                io.casehub.neocortex.cognitive.index.ExpressionStyleDefaults expressionStyles = null;
-                if (effectiveDefaults != null) {
-                    var profile = effectiveDefaults.restingFor(tenantId, agentId);
-                    expressionStyles = profile.expressionStyles();
-                }
-
+                // No expression-style lookup here: ExpressionStyleDefaults is keyed by character-drive
+                // categories (triumph, gloating, scheming, proving-worth, gallantry, distrust,
+                // territorial; CognitiveDerivationEngine.deriveExpressionStyles), not by CAPS output
+                // categories, so a lookup by attractor category never matched. Those labels belong to
+                // the character-drive prompt, not to CAPS attractors.
                 for (CapsAttractor attractor : result.attractors()) {
                     CapsAttractor enriched = attractor;
-                    if (expressionStyles != null) {
-                        String label = expressionStyles.expressionFor(attractor.category());
-                        if (label != null) {
-                            enriched = new CapsAttractor(attractor.category(),
-                                                         attractor.nodeId(), attractor.strength(),
-                                                         attractor.highSaturation(), attractor.sourceGeneration(), label);
-                        }
-                    }
                     createOrStrengthenAttractor(
                         tenantId, behavioralSgId, agentId, enriched,
                         existingAttractors, nodeNames, dominantInput,
                         result.convergence());
                 }
-
-                AgentCapsState updated = state;
 
                 List<MindMapNode> emotionNodes = agentNodes.stream()
                     .filter(n -> n.property("emotion-type").isPresent())
@@ -261,6 +250,8 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                 // Learning uses the activations the network actually settled on in this
                 // episode, so only cues that were present are credited.
                 Map<String, Double> episodeActivations = result.activations();
+                double associativeReach = resolveAssociativeReach(tenantId, agentId);
+                List<WeightUpdateContext> learning = new ArrayList<>();
 
                 for (MindMapNode eNode : emotionNodes) {
                     EmotionType eType = EmotionType.valueOf(
@@ -272,24 +263,31 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                     double salienceMultiplier = 1.0 + 0.3 * arousal;
 
                     // The felt emotion is the teaching signal: which systems were engaged, and how strongly.
-                    updated = capsEngine.updateWeights(updated,
-                        WeightUpdateContext.forTargets(episodeActivations,
+                    learning.add(WeightUpdateContext.forTargets(episodeActivations,
                             EmotionReinforcementMapper.targetsFor(eType, intensity),
-                            intensity, salienceMultiplier, "continuous",
-                            resolveAssociativeReach(tenantId, agentId)));
+                            intensity, salienceMultiplier, "continuous", associativeReach));
                 }
 
                 if (!regularNodes.isEmpty()) {
                     // Only the outcome is known: the engine derives what the cues should have predicted.
-                    updated = capsEngine.updateWeights(updated,
-                        new WeightUpdateContext(episodeActivations,
+                    learning.add(new WeightUpdateContext(episodeActivations,
                             averageIntensity(regularNodes),
                             averageValence(regularNodes),
-                            1.0, "continuous",
-                            resolveAssociativeReach(tenantId, agentId)));
+                            1.0, "continuous", associativeReach));
                 }
 
-                capsEngine.saveState(updated);
+                // Applied to the stored state at save time, so a writer that saved since this
+                // episode was settled (per-tick regulation, for example) is not overwritten and
+                // this learning is not lost to a stale-state rejection.
+                if (!learning.isEmpty()) {
+                    capsEngine.updateAndSave(tenantId, agentId, current -> {
+                        AgentCapsState next = current;
+                        for (WeightUpdateContext ctx : learning) {
+                            next = capsEngine.updateWeights(next, ctx);
+                        }
+                        return next;
+                    });
+                }
 
                 if (cbrRecordStore != null && !classificationCaseIds.isEmpty()) {
                     CbrOutcome outcome = ClassificationOutcomeEvaluator.evaluate(

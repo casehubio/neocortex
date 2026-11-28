@@ -171,12 +171,14 @@ class RegulationTopologyTest {
 
     @Test
     void topologyNodeCountIsCorrect() {
-        assertThat(topology.nodes()).hasSize(107);
+        assertThat(topology.nodes()).hasSize(109); // +observed_success, observed_failure (review 2)
         assertThat(topology.nodes().values())
                 .filteredOn(node -> "coping".equals(node.category()))
                 .hasSize(16);
     }
 
     @Test
-    void topologyConnectionCountIsCorrect() {assertThat(topology.connections()).hasSize(163);}
+    void topologyConnectionCountIsCorrect() {
+        assertThat(topology.connections()).hasSize(187); // +24 wiring the dead mediating nodes (review 2)
+    }
 }

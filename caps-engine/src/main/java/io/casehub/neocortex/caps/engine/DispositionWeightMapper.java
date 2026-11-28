@@ -188,7 +188,7 @@ public class DispositionWeightMapper {
 
     private static boolean isCollaborating(String v) {return "collaborating".equals(v);}
 
-    private static boolean isCompromising(String v) {return "compromising".equals(v);}
+    // compromising is the conflict-mode midpoint (Thomas 1992) and has no rule: it is neutral.
 
     private static boolean isAccommodating(String v) {return "accommodating".equals(v);}
 
@@ -297,8 +297,6 @@ public class DispositionWeightMapper {
             if (isAvoiding(disposition.conflictMode())) {
                 addResting(nodeStates, "situation_selection", 0.3);
                 addResting(nodeStates, "social_withdrawal", 0.2);
-            } else if (isCompromising(disposition.conflictMode())) {
-                addResting(nodeStates, "cognitive_change", 0.3);
             } else if (isCollaborating(disposition.conflictMode())) {
                 addResting(nodeStates, "co_regulation", 0.25);
                 addResting(nodeStates, "social_sharing", 0.15);

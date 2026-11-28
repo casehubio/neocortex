@@ -20,6 +20,11 @@ import java.time.Instant;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
+/**
+ * Half-life arithmetic of the plain decorator. Inferred confidence is used throughout because its
+ * origin factor is 1, so the configured half-life applies unscaled (stated content lasts 4x longer
+ * under use-dependent decay; see UseDependentDecayParityTest).
+ */
 class ConfidenceDecayDecoratorTest {
 
     private InMemoryMindMapStore delegate;
@@ -48,7 +53,7 @@ class ConfidenceDecayDecoratorTest {
     @Test
     void getNode_appliesDecay() {
         String id = delegate.addNode(new NodeInput("Alice", subgraphId,
-            Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(180))), "test",
+            Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(180))), "test",
             null, null, null, null, null, null, null, null), "t1");
 
         MindMapNode decayed = decorator.getNode(id, "t1");
@@ -62,7 +67,7 @@ class ConfidenceDecayDecoratorTest {
             null, null, null, null, null, null, null, null), "t1");
 
         String stale = delegate.addNode(new NodeInput("Stale", subgraphId,
-            Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(360))), "test",
+            Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(360))), "test",
             null, null, null, null, null, null, null, null), "t1");
 
         var results = decorator.search(MindMapQuery.of("t1", 10).withMinConfidence(0.4));
@@ -83,7 +88,7 @@ class ConfidenceDecayDecoratorTest {
                                                   null, "test", null, null, null, null, null, null, null, null), "t1");
 
         delegate.addEdge(EdgeInput.of(a, b, "trusts")
-                                  .withConfidence(Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
+                                  .withConfidence(Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
 
         List<MindMapEdge> edges = decorator.neighbors(a, "t1");
         // 30-day half-life, 30 days elapsed → ~0.5
@@ -104,7 +109,7 @@ class ConfidenceDecayDecoratorTest {
 
         // Edge uses alias "trust" instead of canonical "trusts"
         delegate.addEdge(EdgeInput.of(a, b, "trust")
-                                  .withConfidence(Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
+                                  .withConfidence(Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
 
         List<MindMapEdge> edges = decorator.neighbors(a, "t1");
         assertThat(edges).hasSize(1);
@@ -124,7 +129,7 @@ class ConfidenceDecayDecoratorTest {
 
         // "knows" is not in vocabulary — should use default 180-day half-life
         delegate.addEdge(EdgeInput.of(a, b, "knows")
-                                  .withConfidence(Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
+                                  .withConfidence(Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
 
         List<MindMapEdge> edges = decorator.neighbors(a, "t1");
         assertThat(edges).hasSize(1);
@@ -144,7 +149,7 @@ class ConfidenceDecayDecoratorTest {
                                                   null, "test", null, null, null, null, null, null, null, null), "t1");
 
         delegate.addEdge(EdgeInput.of(a, b, "knows")
-                                  .withConfidence(Confidence.stated(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
+                                  .withConfidence(Confidence.inferred(1.0, Instant.now().minus(Duration.ofDays(30)))), "t1");
 
         List<MindMapEdge> edges = decorator.neighbors(a, "t1");
         assertThat(edges).hasSize(1);

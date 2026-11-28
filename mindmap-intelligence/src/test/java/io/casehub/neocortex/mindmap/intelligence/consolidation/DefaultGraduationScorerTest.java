@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DefaultGraduationScorerTest {
 
@@ -31,15 +32,18 @@ class DefaultGraduationScorerTest {
     }
 
     @Test
-    void atCorroborationThreshold_returnsConfidence() {
-        assertEquals(0.9, scorer.score(memory(0.9),
-            new GraduationContext(3, "t1")));
+    void atCorroborationThreshold_combinesConfidenceWithCorroboration() {
+        // Noisy-OR of the memory's confidence and three corroborations (review 2 calibration).
+        assertEquals(DefaultGraduationScorer.expected(0.9, 3, 1.0), scorer.score(memory(0.9),
+            new GraduationContext(3, "t1")), 1e-12);
     }
 
     @Test
-    void aboveCorroborationThreshold_returnsConfidence() {
-        assertEquals(0.8, scorer.score(memory(0.8),
-            new GraduationContext(5, "t1")));
+    void aboveCorroborationThreshold_moreCorroborationRaisesTheScore() {
+        assertEquals(DefaultGraduationScorer.expected(0.8, 5, 1.0), scorer.score(memory(0.8),
+            new GraduationContext(5, "t1")), 1e-12);
+        assertTrue(scorer.score(memory(0.8), new GraduationContext(5, "t1"))
+                   > scorer.score(memory(0.8), new GraduationContext(3, "t1")));
     }
 
     @Test
@@ -48,7 +52,7 @@ class DefaultGraduationScorerTest {
             new MemoryDomain("experience"), "t1", null,
             "text", Map.of(), Instant.now(),
             null, null, null, null, null, Set.of());
-        assertEquals(0.5, scorer.score(mem, new GraduationContext(3, "t1")));
+        assertEquals(DefaultGraduationScorer.expected(0.5, 3, 1.0), scorer.score(mem, new GraduationContext(3, "t1")), 1e-12);
     }
 
     @Test
@@ -58,9 +62,9 @@ class DefaultGraduationScorerTest {
     }
 
     @Test
-    void textSimilarityAboveThreshold_returnsConfidence() {
-        assertEquals(0.9, scorer.score(memory(0.9),
-                                       new GraduationContext(1, 4, "t1")));
+    void textSimilarityAboveThreshold_countsAsCorroboration() {
+        assertEquals(DefaultGraduationScorer.expected(0.9, 4, 1.0), scorer.score(memory(0.9),
+                                       new GraduationContext(1, 4, "t1")), 1e-12);
     }
 
     @Test
@@ -77,10 +81,10 @@ class DefaultGraduationScorerTest {
 
     @Test
     void eitherAboveThreshold_passes() {
-        assertEquals(0.7, scorer.score(memory(0.7),
-                                       new GraduationContext(3, 0, "t1")));
-        assertEquals(0.7, scorer.score(memory(0.7),
-                                       new GraduationContext(0, 3, "t1")));
+        assertEquals(DefaultGraduationScorer.expected(0.7, 3, 1.0), scorer.score(memory(0.7),
+                                       new GraduationContext(3, 0, "t1")), 1e-12);
+        assertEquals(DefaultGraduationScorer.expected(0.7, 3, 1.0), scorer.score(memory(0.7),
+                                       new GraduationContext(0, 3, "t1")), 1e-12);
     }
 
     private Memory formativeMemory(Double confidence, double salience) {

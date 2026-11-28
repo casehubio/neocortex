@@ -139,7 +139,16 @@ public final class MindMapAnalyzer {
         requireAnalysis(store);
         List<StaleNode> stale = new ArrayList<>();
         for (MindMapNode node : store.nodesIn(subgraphId, tenantId)) {
-            Instant lastUpdated = node.confidence().decayReference() != null ? node.confidence().decayReference() : node.updatedAt();
+            // Staleness runs from the last use (NodeActivity: re-observation, retrieval, progress),
+            // the same reference use-dependent confidence decay uses; creation or the confidence
+            // reference alone would call a node stale while it is still being used.
+            Instant reference = node.confidence() != null ? node.confidence().decayReference() : null;
+            Instant activity = io.casehub.neocortex.mindmap.NodeActivity.lastActivity(node.properties());
+            Instant lastUpdated = reference == null ? activity
+                    : activity == null ? reference
+                    : activity.isAfter(reference) ? activity : reference;
+            if (lastUpdated == null) {lastUpdated = node.updatedAt();}
+            if (lastUpdated == null) {continue;}
             Duration age = Duration.between(lastUpdated, now);
             if (age.compareTo(staleThreshold) > 0) {
                 stale.add(new StaleNode(node.id(), node.name(), lastUpdated, age));

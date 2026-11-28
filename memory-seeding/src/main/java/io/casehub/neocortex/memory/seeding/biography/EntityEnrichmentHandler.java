@@ -260,7 +260,9 @@ public class EntityEnrichmentHandler implements BiographyHandler {
         // it carries no teaching signal. Seeding therefore only makes sure the agent has CAPS
         // state; it must not overwrite state the agent has already learned.
         if (capsEngine.loadState(tenantId, agentId) == null) {
-            capsEngine.saveState(capsEngine.initializeAgent(tenantId, agentId, resolveDisposition(profile)));
+            // initializeAgent saves; a second saveState of the returned state would be a stale
+            // write if anything saved in between.
+            capsEngine.initializeAgent(tenantId, agentId, resolveDisposition(profile));
         }
     }
 

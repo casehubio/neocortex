@@ -119,6 +119,57 @@ class EdgeInferencePhaseTest {
         assertThat(candidates.getFirst().coOccurrenceCount()).isGreaterThanOrEqualTo(1);
     }
 
+    // --- GraphStructureDefaults.inferenceStyle (tenant mean connectiveBias) ---
+
+    private static io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults agentsWithBias(double... biases) {
+        var profiles = new io.casehub.neocortex.cognitive.index.CognitiveDefaults[biases.length];
+        for (int i = 0; i < biases.length; i++) {
+            var style = biases[i] > 0.6 ? io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.CONNECTIVE
+                    : biases[i] < 0.4 ? io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.CATEGORICAL
+                    : io.casehub.neocortex.cognitive.index.GraphStructureDefaults.InferenceStyle.BALANCED;
+            profiles[i] = io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("a" + i)
+                    .withGraphStructure(new io.casehub.neocortex.cognitive.index.GraphStructureDefaults(style, biases[i]));
+        }
+        return io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(profiles);
+    }
+
+    @Test
+    void connectiveAgentsConsiderBetterConnectedNodesAndSingleCoOccurrences() {
+        String sgId = mindMapStore.createSubgraph(
+            new SubgraphInput(SubgraphTypes.PERSON, SubgraphTypes.PERSON, null), TENANT);
+        String hub = mindMapStore.addNode(NodeInput.of("Hub", sgId), TENANT);
+        String x = mindMapStore.addNode(NodeInput.of("X", sgId), TENANT);
+        String y = mindMapStore.addNode(NodeInput.of("Y", sgId), TENANT);
+        mindMapStore.addEdge(EdgeInput.of(hub, x, "knows"), TENANT);
+        mindMapStore.addEdge(EdgeInput.of(hub, y, "knows"), TENANT);
+        mindMapStore.addNode(NodeInput.of("Alice", sgId), TENANT);
+        mindMapStore.addNode(NodeInput.of("Bob", sgId), TENANT);
+        storeExperienceMemory("Alice", "Bob", "Alice and Bob met once");
+
+        var connective = phase(1, 30);
+        connective.setEffectiveDefaults(agentsWithBias(0.9, 0.8));
+        var categorical = phase(1, 30);
+        categorical.setEffectiveDefaults(agentsWithBias(0.1, 0.2));
+        var none = phase(1, 30);
+
+        assertThat(connective.findUnderConnectedNodes(TENANT)).extracting(MindMapNode::name).contains("Hub");
+        assertThat(categorical.findUnderConnectedNodes(TENANT)).extracting(MindMapNode::name).doesNotContain("Hub");
+        assertThat(none.findUnderConnectedNodes(TENANT)).extracting(MindMapNode::name).doesNotContain("Hub");
+
+        // One co-occurrence is enough evidence to propose a link for connective agents, not for categorical ones.
+        assertThat(connective.buildCandidates(connective.findUnderConnectedNodes(TENANT), TENANT)).hasSize(1);
+        assertThat(categorical.buildCandidates(categorical.findUnderConnectedNodes(TENANT), TENANT)).isEmpty();
+        assertThat(none.buildCandidates(none.findUnderConnectedNodes(TENANT), TENANT)).hasSize(1);
+    }
+
+    @Test
+    void tenantConnectiveBiasIsTheMeanOverItsAgents() {
+        var phase = phase(1, 30);
+        phase.setEffectiveDefaults(agentsWithBias(0.9, 0.1, 0.5));
+        assertThat(phase.connectiveBias(TENANT)).isCloseTo(0.5, org.assertj.core.data.Offset.offset(1e-9));
+        assertThat(phase(1, 30).connectiveBias(TENANT)).isEqualTo(0.5);
+    }
+
     @Test
     void excludesPairsWithExistingEdge() {
         var phase = phase(0, 30);

@@ -2,6 +2,8 @@ package io.casehub.neocortex.mindmap.intelligence;
 
 import io.casehub.neocortex.cognitive.index.AffectTrajectory;
 import io.casehub.neocortex.cognitive.index.AffectTrajectoryAnalyzer;
+import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
+import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.TemporalFocusConfig;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
@@ -36,16 +38,20 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     final CaseMemoryStore memoryStore;
     final CuriosityConfig config;
     final TemporalFocusConfig temporalFocusConfig;
+    /** Per-agent derived curiosity and temporal-focus weights; null when not deployed. */
+    private final EffectiveCognitiveDefaults effectiveDefaults;
 
     @Inject
     public CuriositySignalGenerator(MindMapStore store,
                                      Instance<CaseMemoryStore> memoryStore,
                                      Instance<CuriosityConfig> config,
-                                     Instance<TemporalFocusConfig> temporalFocusConfig) {
+                                     Instance<TemporalFocusConfig> temporalFocusConfig,
+                                     Instance<EffectiveCognitiveDefaults> effectiveDefaults) {
         this.store = store;
         this.memoryStore = memoryStore.isResolvable() ? memoryStore.get() : null;
         this.config = config.isResolvable() ? config.get() : CuriosityConfig.defaults();
         this.temporalFocusConfig = temporalFocusConfig.isResolvable() ? temporalFocusConfig.get() : null;
+        this.effectiveDefaults = effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null;
     }
 
     CuriositySignalGenerator(MindMapStore store, CaseMemoryStore memoryStore, CuriosityConfig config) {
@@ -54,37 +60,81 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
 
     CuriositySignalGenerator(MindMapStore store, CaseMemoryStore memoryStore, CuriosityConfig config,
                               TemporalFocusConfig temporalFocusConfig) {
+        this(store, memoryStore, config, temporalFocusConfig, null);
+    }
+
+    public CuriositySignalGenerator(MindMapStore store, CaseMemoryStore memoryStore, CuriosityConfig config,
+                                    TemporalFocusConfig temporalFocusConfig,
+                                    EffectiveCognitiveDefaults effectiveDefaults) {
         this.store = store;
         this.memoryStore = memoryStore;
         this.config = config != null ? config : CuriosityConfig.defaults();
         this.temporalFocusConfig = temporalFocusConfig;
+        this.effectiveDefaults = effectiveDefaults;
     }
 
+    /** Agents with a cognitive profile in {@code tenantId}; empty when no profiles are deployed. */
+    public Set<String> profiledAgents(String tenantId) {
+        if (effectiveDefaults == null) {return Set.of();}
+        try {
+            return effectiveDefaults.agentIds(tenantId);
+        } catch (RuntimeException e) {
+            return Set.of();
+        }
+    }
+
+    /** Tenant-wide signals with the configured (or default) weights. */
     @Override
     public List<CuriositySignal> computeSignals(String tenantId, Set<String> recentEntityIds) {
+        return compute(tenantId, recentEntityIds, config, temporalFocusConfig);
+    }
+
+    /**
+     * Signals ranked by one agent's derived curiosity category weights and temporal-focus subgraph
+     * weights ({@link io.casehub.neocortex.cognitive.index.CognitiveDerivationEngine}), falling back
+     * to the configured weights when the agent has none.
+     */
+    @Override
+    public List<CuriositySignal> computeSignals(String tenantId, String agentId, Set<String> recentEntityIds) {
+        CuriosityConfig c = config;
+        TemporalFocusConfig tf = temporalFocusConfig;
+        if (effectiveDefaults != null && agentId != null) {
+            try {
+                CognitiveDefaults d = effectiveDefaults.forAgentOrDefaults(tenantId, agentId);
+                if (d.curiosity() != null) {c = d.curiosity();}
+                if (d.temporalFocus() != null) {tf = d.temporalFocus();}
+            } catch (RuntimeException e) {
+                // fall back to the configured weights
+            }
+        }
+        return compute(tenantId, recentEntityIds, c, tf);
+    }
+
+    private List<CuriositySignal> compute(String tenantId, Set<String> recentEntityIds,
+                                          CuriosityConfig config, TemporalFocusConfig temporalFocusConfig) {
         List<MindMapSubgraph> subgraphs = store.listSubgraphs(tenantId);
         if (subgraphs.isEmpty()) {return List.of();}
 
         List<CuriositySignal> signals = new ArrayList<>();
 
         for (MindMapSubgraph sg : subgraphs) {
-            collectStructuralSignals(sg, tenantId, signals);
-            collectQualitySignals(sg, tenantId, signals);
-            collectTemporalSignals(sg, tenantId, signals);
-            collectCentralitySignals(sg, tenantId, signals);
-            collectProximitySignals(sg, tenantId, signals);
+            collectStructuralSignals(sg, tenantId, signals, config);
+            collectQualitySignals(sg, tenantId, signals, config);
+            collectTemporalSignals(sg, tenantId, signals, config);
+            collectCentralitySignals(sg, tenantId, signals, config);
+            collectProximitySignals(sg, tenantId, signals, config, temporalFocusConfig);
         }
 
-        applyCategoryWeights(signals);
-        applyAffectDampening(signals, tenantId);
-        applyTopicalDistanceDampening(signals, recentEntityIds, tenantId);
+        applyCategoryWeights(signals, config);
+        applyAffectDampening(signals, tenantId, config);
+        applyTopicalDistanceDampening(signals, recentEntityIds, tenantId, config);
 
         signals.sort(Comparator.comparingDouble(CuriositySignal::score).reversed());
         return signals;
     }
 
     private void collectStructuralSignals(MindMapSubgraph sg, String tenantId,
-                                           List<CuriositySignal> signals) {
+                                           List<CuriositySignal> signals, CuriosityConfig config) {
         for (var orphan : MindMapAnalyzer.orphanNodes(store, sg.id(), tenantId)) {
             signals.add(new CuriositySignal(
                 SignalCategory.STRUCTURAL, 1.0,
@@ -105,7 +155,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     }
 
     private void collectQualitySignals(MindMapSubgraph sg, String tenantId,
-                                        List<CuriositySignal> signals) {
+                                        List<CuriositySignal> signals, CuriosityConfig config) {
         for (var contradiction : MindMapAnalyzer.contradictions(store, sg.id(), tenantId)) {
             String targets = String.join(" vs ", contradiction.conflictingTargets());
             signals.add(new CuriositySignal(
@@ -140,7 +190,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     }
 
     private void collectTemporalSignals(MindMapSubgraph sg, String tenantId,
-                                         List<CuriositySignal> signals) {
+                                         List<CuriositySignal> signals, CuriosityConfig config) {
         Instant now = Instant.now();
         for (var stale : MindMapAnalyzer.staleNodes(store, sg.id(), tenantId, Duration.ofDays(config.staleDaysThreshold()), now)) {
             double staleDays = stale.age().toDays();
@@ -155,7 +205,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     }
 
     private void collectCentralitySignals(MindMapSubgraph sg, String tenantId,
-                                          List<CuriositySignal> signals) {
+                                          List<CuriositySignal> signals, CuriosityConfig config) {
         var betweenness = MindMapAnalyzer.approximateBetweennessCentrality(
                 store, sg.id(), tenantId, 100);
         int count = 0;
@@ -183,7 +233,8 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     }
 
     private void collectProximitySignals(MindMapSubgraph sg, String tenantId,
-                                          List<CuriositySignal> signals) {
+                                          List<CuriositySignal> signals, CuriosityConfig config,
+                                          TemporalFocusConfig temporalFocusConfig) {
         double sgWeight = temporalFocusConfig != null ? temporalFocusConfig.subgraphProximityWeight(sg.type()) : 1.0;
         Instant now = Instant.now();
         for (MindMapNode node : store.nodesIn(sg.id(), tenantId)) {
@@ -208,7 +259,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
     }
 
 
-    private void applyCategoryWeights(List<CuriositySignal> signals) {
+    private void applyCategoryWeights(List<CuriositySignal> signals, CuriosityConfig config) {
         if (config.categoryWeights().isEmpty()) {return;}
         for (int i = 0; i < signals.size(); i++) {
             CuriositySignal signal = signals.get(i);
@@ -222,7 +273,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
         }
     }
 
-    private void applyAffectDampening(List<CuriositySignal> signals, String tenantId) {
+    private void applyAffectDampening(List<CuriositySignal> signals, String tenantId, CuriosityConfig config) {
         Map<String, AffectTrajectory> trajectoryCache = new HashMap<>();
 
         for (int i = 0; i < signals.size(); i++) {
@@ -232,7 +283,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
             MindMapNode node = store.getNode(signal.targetNodeId(), tenantId);
             if (node == null) {continue;}
 
-            double factor = computeTrajectoryFactor(signal.targetNodeId(), node, tenantId, trajectoryCache);
+            double factor = computeTrajectoryFactor(signal.targetNodeId(), node, tenantId, trajectoryCache, config);
             if (factor != 1.0) {
                 signals.set(i, new CuriositySignal(
                         signal.category(), signal.score() * factor,
@@ -243,13 +294,14 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
 
     private double computeTrajectoryFactor(String nodeId, MindMapNode node,
                                            String tenantId,
-                                           Map<String, AffectTrajectory> cache) {
-        if (memoryStore == null) {return snapshotFactor(node);}
+                                           Map<String, AffectTrajectory> cache,
+                                           CuriosityConfig config) {
+        if (memoryStore == null) {return snapshotFactor(node, config);}
 
         AffectTrajectory trajectory = cache.computeIfAbsent(nodeId,
-                                                            id -> computeTrajectory(id, tenantId));
+                                                            id -> computeTrajectory(id, tenantId, config));
 
-        if (trajectory.sampleCount() < 2) {return snapshotFactor(node);}
+        if (trajectory.sampleCount() < 2) {return snapshotFactor(node, config);}
 
         double factor = switch (trajectory.trend()) {
             case WORSENING -> 1.0 + Math.min(config.maxBoostFactor(), Math.abs(trajectory.pleasureSlope()));
@@ -268,14 +320,14 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
         return factor;
     }
 
-    private double snapshotFactor(MindMapNode node) {
+    private double snapshotFactor(MindMapNode node, CuriosityConfig config) {
         if (node.pleasure() != null && node.pleasure() < 0) {
             return Math.max(config.minDampenFactor(), 1.0 + node.pleasure());
         }
         return 1.0;
     }
 
-    private AffectTrajectory computeTrajectory(String nodeId, String tenantId) {
+    private AffectTrajectory computeTrajectory(String nodeId, String tenantId, CuriosityConfig config) {
         var query = MemoryQuery.forSubject(io.casehub.neocortex.memory.Subject.of("node", nodeId), AffectEvents.DOMAIN, tenantId)
                                .withLimit(config.trajectoryLimit());
         List<Memory> memories = memoryStore.query(query);
@@ -285,7 +337,8 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
 
     private void applyTopicalDistanceDampening(List<CuriositySignal> signals,
                                                 Set<String> recentEntityIds,
-                                                String tenantId) {
+                                                String tenantId,
+                                                CuriosityConfig config) {
         if (recentEntityIds == null || recentEntityIds.isEmpty()) return;
 
         Map<String, Integer> distanceCache = new HashMap<>();
@@ -295,7 +348,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
             if (recentEntityIds.contains(signal.targetNodeId())) continue;
 
             int distance = distanceCache.computeIfAbsent(signal.targetNodeId(),
-                nodeId -> bfsDistance(nodeId, recentEntityIds, tenantId));
+                nodeId -> bfsDistance(nodeId, recentEntityIds, tenantId, config));
             if (distance > 0 && distance <= config.maxBfsDepth()) {
                 double factor = 1.0 / (1.0 + distance);
                 signals.set(i, new CuriositySignal(
@@ -306,7 +359,7 @@ public class CuriositySignalGenerator implements CuriositySignalProvider {
         }
     }
 
-    private int bfsDistance(String fromNodeId, Set<String> targetIds, String tenantId) {
+    private int bfsDistance(String fromNodeId, Set<String> targetIds, String tenantId, CuriosityConfig config) {
         Set<String> visited = new HashSet<>();
         Queue<String> queue = new LinkedList<>();
         Queue<Integer> depths = new LinkedList<>();

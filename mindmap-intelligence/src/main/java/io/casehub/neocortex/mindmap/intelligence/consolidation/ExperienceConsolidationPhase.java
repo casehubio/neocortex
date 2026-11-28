@@ -319,8 +319,13 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
     /** True when the memory fails only for lack of corroboration (so new evidence can change it). */
     private boolean wouldGraduateWithCorroboration(Memory memory, String tenantId, String agentId) {
-        return scorer.score(memory, new GraduationContext(Integer.MAX_VALUE, 0, tenantId, agentId)) >= threshold;
+        // Integer.MAX_VALUE means "no entity to corroborate" (gate-exempt, no corroboration
+        // evidence); this question is about ample corroboration, so use a large finite count.
+        return scorer.score(memory, new GraduationContext(AMPLE_CORROBORATION, 0, tenantId, agentId)) >= threshold;
     }
+
+    /** A corroboration count above any configured gate. */
+    static final int AMPLE_CORROBORATION = 1_000;
 
     private NodeInput graduatedNode(Memory memory, double score, String tenantId,
                                     Map<String, String> agentSubgraphs) {

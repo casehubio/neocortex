@@ -59,6 +59,14 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         this.lifecycleProvider = lifecycleProvider;
     }
 
+    /** Forwards the scheduler's pipeline to an LLM-backed decomposer. */
+    @Override
+    public void setSessionPipeline(io.casehub.platform.agent.session.SessionPipeline pipeline) {
+        if (decomposer instanceof io.casehub.neocortex.mindmap.intelligence.goal.SessionPipelineAware aware) {
+            aware.setSessionPipeline(pipeline);
+        }
+    }
+
     @Override
     public String name() {
         return "goal-resolution";

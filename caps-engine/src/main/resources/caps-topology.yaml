@@ -261,6 +261,27 @@ nodes:
           witnessed: 0.5
           watched: 0.3
           saw: 0.2
+      # Source: Bandura (1965) vicarious reinforcement; Bandura (1977) vicarious experience as a
+      # source of self-efficacy. Separate success and failure inputs carry the valence that the
+      # valence-neutral modeling_observed node cannot. Vocabulary is a design heuristic.
+      - id: observed_success
+        description: "Seeing someone else rewarded or succeed for what they did"
+        vocabulary:
+          watched them succeed: 0.8
+          saw them succeed: 0.8
+          it worked for them: 0.7
+          followed their example: 0.7
+          their success: 0.6
+          role model: 0.5
+      - id: observed_failure
+        description: "Seeing someone else punished or fail for what they did"
+        vocabulary:
+          watched them fail: 0.8
+          saw them fail: 0.8
+          cautionary tale: 0.8
+          made an example of: 0.8
+          their mistake: 0.6
+          their failure: 0.6
 
     # Source: evolutionary resource competition, Hobfoll (1989) COR theory
     resource:
@@ -760,9 +781,13 @@ connections:
     provenance: consensus
     source: "defensive distance: distant/uncertain"
     tags: [threat, flight_freeze_withdraw]
+  # 0.35 -> 0.20 (review 2): this edge was never exercised while escape_assessment had no input.
+  # At 0.35 an open option with no threat at all settled to a flight attractor (0.053), which
+  # defensive distance does not allow; at 0.20 approach out-competes it unless a threat is present,
+  # so escape availability raises flight only under threat (via the defensive_direction group).
   - from: escape_assessment
     to: flight
-    weight: 0.35
+    weight: 0.20
     provenance: consensus
     source: "escapability modulates FFFS response"
     tags: [flight_freeze_withdraw]
@@ -772,6 +797,63 @@ connections:
     provenance: consensus
     source: "inescapable → freeze over flight"
     tags: [flight_freeze_withdraw]
+  # Escape appraisal (#review-2 dead node). Blanchard & Blanchard (1988) defensive distance and
+  # Gray & McNaughton (2000): flight when an escape route exists, freeze when it does not. The
+  # inputs are theoretical; the weights are a design heuristic sized like the neighbouring edges.
+  - from: choice_available
+    to: escape_assessment
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Gray & McNaughton 2000, an available alternative is an escape route; weight heuristic"
+    tags: [flight_freeze_withdraw]
+  - from: aversive_removal
+    to: escape_assessment
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Blanchard & Blanchard 1988, escape that has worked is appraised as available; weight heuristic"
+    tags: [flight_freeze_withdraw]
+  - from: powerlessness
+    to: escape_assessment
+    weight: -0.40
+    provenance: estimated
+    source: "theoretical: entrapment (Gilbert & Allan 1998) removes the escape route; weight heuristic"
+    tags: [flight_freeze_withdraw]
+  - from: controlled
+    to: escape_assessment
+    weight: -0.20
+    provenance: estimated
+    source: "theoretical: confinement narrows escape options; weight heuristic"
+    tags: [flight_freeze_withdraw]
+
+  # Autonomic activation (#review-2 dead node). Sympathetic arousal under acute threat (Cannon 1915;
+  # Porges 2011 neuroception of danger). Weights are a design heuristic.
+  - from: physical_threat
+    to: autonomic_activation
+    weight: 0.40
+    provenance: estimated
+    source: "theoretical: Cannon 1915 fight-or-flight sympathetic response; weight heuristic"
+    tags: [threat]
+  - from: unpredictable_danger
+    to: autonomic_activation
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Porges 2011, ambient danger cues sustain sympathetic tone; weight heuristic"
+    tags: [threat]
+  - from: punishment
+    to: autonomic_activation
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: aversive stimulation raises autonomic arousal; weight heuristic"
+    tags: [threat]
+  # No autonomic -> arousal_level edge: felt arousal already receives the same threat through
+  # threat_sensitivity, and a second path double-counts it (fear learning then lets risk assessment
+  # overtake flight under a pure physical threat, against Gray & McNaughton's defensive distance).
+  - from: autonomic_activation
+    to: response_modulation
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Gross 1998, response modulation acts on the physiological response; weight heuristic"
+    tags: []
 
   # CBT chains
   - from: self_worth
@@ -792,6 +874,53 @@ connections:
     provenance: consensus
     source: "dangerous world → heightened threat detection"
     tags: [threat]
+  # World assumptions (#review-2 dead node). Janoff-Bulman (1992): the world is assumed benevolent
+  # and predictable; trauma and betrayal shatter that assumption, secure early care builds it.
+  - from: unpredictable_danger
+    to: world_predictability
+    weight: -0.35
+    provenance: estimated
+    source: "theoretical: Janoff-Bulman 1992 shattered assumptions; weight heuristic"
+    tags: [threat]
+  - from: physical_threat
+    to: world_predictability
+    weight: -0.20
+    provenance: estimated
+    source: "theoretical: Janoff-Bulman 1992, victimisation undermines a benevolent world; weight heuristic"
+    tags: [threat]
+  - from: betrayal
+    to: world_predictability
+    weight: -0.20
+    provenance: estimated
+    source: "theoretical: Janoff-Bulman 1992, betrayal undermines benevolence of people; weight heuristic"
+    tags: []
+  - from: secure_attachment
+    to: world_predictability
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Janoff-Bulman 1992 / Bowlby 1969, world assumptions grow from responsive care; weight heuristic"
+    tags: []
+  # Future outlook (#review-2 dead node). Learned helplessness (Seligman 1975) and hopelessness
+  # theory (Abramson, Metalsky & Alloy 1989): uncontrollable failure lowers expectations of the
+  # future; mastery restores them (Snyder 2002, hope as agency).
+  - from: powerlessness
+    to: future_outlook
+    weight: -0.35
+    provenance: estimated
+    source: "theoretical: Seligman 1975 learned helplessness; weight heuristic"
+    tags: []
+  - from: failure
+    to: future_outlook
+    weight: -0.25
+    provenance: estimated
+    source: "theoretical: Abramson et al. 1989 hopelessness theory; weight heuristic"
+    tags: []
+  - from: mastery
+    to: future_outlook
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Snyder 2002, agency thinking sustains hope; weight heuristic"
+    tags: []
 
   # Trauma chains
   - from: physical_threat
@@ -857,6 +986,66 @@ connections:
     weight: 0.40
     provenance: consensus
     source: "model salience factors"
+    tags: []
+  # Vicarious learning (#review-2 dead node). Bandura (1965, 1977): attention to a model and the
+  # model's observed consequences drive vicarious learning; vicarious reinforcement shifts outcome
+  # expectations, and vicarious experience is a source of self-efficacy. Weights heuristic.
+  - from: modeling_observed
+    to: vicarious_learning
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Bandura 1977 observational learning; weight heuristic"
+    tags: [schema]
+  - from: model_attention
+    to: vicarious_learning
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Bandura 1977, attention is the first sub-process; weight heuristic"
+    tags: [schema]
+  - from: observed_success
+    to: vicarious_learning
+    weight: 0.35
+    provenance: estimated
+    source: "theoretical: Bandura 1965 vicarious reinforcement; weight heuristic"
+    tags: [schema]
+  - from: observed_failure
+    to: vicarious_learning
+    weight: 0.35
+    provenance: estimated
+    source: "theoretical: Bandura 1965 vicarious punishment; weight heuristic"
+    tags: [schema]
+  - from: observed_success
+    to: reinforcement_expectation
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Bandura 1965, a rewarded model raises the observer's outcome expectancy; weight heuristic"
+    tags: []
+  - from: observed_success
+    to: self_efficacy
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Bandura 1977, vicarious experience is a source of self-efficacy; weight heuristic"
+    tags: []
+  - from: observed_failure
+    to: punishment_expectation
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Bandura 1965, a punished model raises the observer's punishment expectancy; weight heuristic"
+    tags: []
+  - from: vicarious_learning
+    to: behavior_schema
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Bandura 1977, retention of the modelled behaviour as a schema; weight heuristic"
+    tags: [schema]
+  # Social comparison had inputs but fed nothing. Its inputs (dominance, competition, power
+  # asymmetry) do not fix the comparison direction, so it is not wired to self-worth. Comparison
+  # intensifies competitive striving whatever the direction (Garcia, Tor & Schiff 2013).
+  - from: social_comparison
+    to: assert
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Garcia, Tor & Schiff 2013, comparison concerns raise competitive behaviour; weight heuristic"
     tags: []
   - from: model_attention
     to: behavior_schema
@@ -1692,9 +1881,10 @@ connections:
 
 # Disposition modulation — how DispositionAxes scale connection weights.
 # Keys are canonical eidos terms (CapsDispositionTerms canonicalises synonyms first).
-# Midpoints principled / measured / semi-autonomous are neutral by definition and carry no
-# modifiers; social orientation and conflict mode are nominal, so every term has an effect
-# (here or as a resting-activation rule in DispositionWeightMapper).
+# Terms come from cognitive-index DispositionVocabulary. Midpoints principled / measured /
+# semi-autonomous / compromising (Thomas-Kilmann midpoint) are neutral by definition and carry no
+# modifiers; social orientation is nominal, so every term has an effect (here or as a
+# resting-activation rule in DispositionWeightMapper).
 disposition_modifiers:
   socialOrient:
     independent:
@@ -1751,9 +1941,8 @@ disposition_modifiers:
       compliance_connections: 1.2
     competing:
       fight_assert_pathways: 1.3
-    compromising:
-      cautious_approach: 1.3
-      BIS_activation_to_cautious_approach: 1.2
+    # compromising is the Thomas-Kilmann midpoint and carries no modifiers (review 2). It used to
+    # boost cautious_approach and BIS -> cautious_approach; no cited source supports that.
     avoiding:
       flight_freeze_withdraw_pathways: 1.3
 

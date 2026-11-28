@@ -1,6 +1,8 @@
 package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
+import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
+import io.casehub.neocortex.cognitive.index.GraphStructureDefaults;
 import io.casehub.neocortex.inference.DenseEmbedder;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
@@ -68,8 +70,18 @@ public class EdgeInferencePhase implements ConsolidationPhase {
     final boolean embeddingEnabled;
     final double embeddingSimilarityThreshold;
     private volatile SessionPipeline sessionPipeline;
+    private volatile EffectiveCognitiveDefaults effectiveDefaults;
 
     @Inject
+    public EdgeInferencePhase(MindMapStore mindMapStore,
+                              Instance<CaseMemoryStore> memoryStoreInstance,
+                              Instance<DenseEmbedder> denseEmbedderInstance,
+                              Instance<EdgeInferenceConfig> configInstance,
+                              Instance<EffectiveCognitiveDefaults> effectiveDefaultsInstance) {
+        this(mindMapStore, memoryStoreInstance, denseEmbedderInstance, configInstance);
+        this.effectiveDefaults = effectiveDefaultsInstance.isResolvable() ? effectiveDefaultsInstance.get() : null;
+    }
+
     public EdgeInferencePhase(MindMapStore mindMapStore,
                               Instance<CaseMemoryStore> memoryStoreInstance,
                               Instance<DenseEmbedder> denseEmbedderInstance,
@@ -104,6 +116,57 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
     @Override
     public String name() { return "edge-inference"; }
+
+    void setEffectiveDefaults(EffectiveCognitiveDefaults effectiveDefaults) {
+        this.effectiveDefaults = effectiveDefaults;
+    }
+
+    /**
+     * Mean {@link GraphStructureDefaults#connectiveBias()} over the tenant's profiled agents; 0.5
+     * (balanced) when there are none. The graph and its inferred edges are shared by every agent
+     * in the tenant, so this phase cannot follow one agent's style; the mean is the tenant's style.
+     */
+    double connectiveBias(String tenantId) {
+        EffectiveCognitiveDefaults defaults = effectiveDefaults;
+        if (defaults == null) {return 0.5;}
+        try {
+            double sum = 0.0;
+            int n = 0;
+            for (String agentId : defaults.agentIds(tenantId)) {
+                GraphStructureDefaults g = defaults.forAgentOrDefaults(tenantId, agentId).graphStructure();
+                if (g != null) {
+                    sum += g.connectiveBias();
+                    n++;
+                }
+            }
+            return n == 0 ? 0.5 : sum / n;
+        } catch (RuntimeException e) {
+            return 0.5;
+        }
+    }
+
+    /**
+     * Inference style (holistic attention to relations versus analytic attention to categories,
+     * Nisbett, Peng, Choi &amp; Norenzayan 2001) as candidate selection: a connective tenant looks
+     * for links around nodes with one more edge, and a categorical one only above the configured
+     * threshold minus one. The +-1 step is a design heuristic; at the balanced 0.5 nothing changes.
+     */
+    int effectiveDegreeThreshold(double connectiveBias) {
+        return Math.max(0, degreeThreshold + (int) Math.round(2.0 * (connectiveBias - 0.5)));
+    }
+
+    /**
+     * Co-occurrences required before a pair is proposed: categorical (bias below 0.4, the
+     * derivation's CATEGORICAL cut) asks for two, otherwise one. Design heuristic.
+     */
+    static int minCoOccurrence(double connectiveBias) {
+        return connectiveBias < 0.4 ? 2 : 1;
+    }
+
+    /** Embedding similarity needed for a semantic candidate: lowered by up to 0.1 for connective tenants. Heuristic. */
+    double effectiveEmbeddingThreshold(double connectiveBias) {
+        return Math.max(0.0, Math.min(1.0, embeddingSimilarityThreshold - 0.2 * (connectiveBias - 0.5)));
+    }
 
     @Override
     public void setSessionPipeline(SessionPipeline pipeline) {
@@ -158,11 +221,12 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
     List<MindMapNode> findUnderConnectedNodes(String tenantId) {
         List<MindMapNode> result = new ArrayList<>();
+        int threshold = effectiveDegreeThreshold(connectiveBias(tenantId));
         for (MindMapSubgraph sg : mindMapStore.listSubgraphs(tenantId)) {
             for (MindMapNode node : mindMapStore.nodesIn(sg.id(), tenantId)) {
                 if (node.traits().contains(ConsolidationTraits.SUMMARY) || node.traits().contains("CapsGenerated")) continue;
                 int degree = mindMapStore.neighbors(node.id(), tenantId).size();
-                if (degree <= degreeThreshold) {
+                if (degree <= threshold) {
                     result.add(node);
                 }
             }
@@ -216,7 +280,9 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         }
 
         List<CandidatePair> candidates = new ArrayList<>();
+        int minCount = minCoOccurrence(connectiveBias(tenantId));
         for (var entry : pairCounts.entrySet()) {
+            if (entry.getValue() < minCount) continue;
             String[] parts = entry.getKey().split("\\|");
             if (parts.length != 2) continue;
             String idA = lowerToId.get(parts[0]);
@@ -250,6 +316,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
             texts.add(buildNodeText(node));
         }
         List<float[]> embeddings = denseEmbedder.embedBatch(texts);
+        double similarityThreshold = effectiveEmbeddingThreshold(connectiveBias(tenantId));
 
         record Scored(String idA, String nameA, String idB, String nameB, double similarity) {}
         List<Scored> scored = new ArrayList<>();
@@ -267,7 +334,7 @@ public class EdgeInferencePhase implements ConsolidationPhase {
 
                 double similarity = TextSimilarityCorroborator.cosineSimilarity(
                     embeddings.get(i), embeddings.get(j));
-                if (similarity >= embeddingSimilarityThreshold) {
+                if (similarity >= similarityThreshold) {
                     scored.add(new Scored(a.id(), a.name(), b.id(), b.name(), similarity));
                 }
             }

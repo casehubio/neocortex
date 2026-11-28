@@ -1,5 +1,11 @@
 package io.casehub.neocortex.mindmap.intelligence;
 
+import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.cognitive.ConfidenceOrigin;
+import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
+import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
+import io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults;
+
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.EdgeTypeDefinition;
 import io.casehub.neocortex.mindmap.MindMapConfidenceDefaults;
@@ -102,32 +108,72 @@ public class MindMapExtractor {
     private final TypeRegistry typeRegistry;
     private final Map<String, Map<String, String>> subgraphCache = new ConcurrentHashMap<>();
     private final FuzzyNodeResolver                fuzzyResolver;
+    /** Per-principal extraction bias; null when no cognitive profiles are deployed. */
+    private final EffectiveCognitiveDefaults       effectiveDefaults;
 
 
     @Inject
     public MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
                             Instance<TypeRegistry> typeRegistryInstance,
-                            Instance<FuzzyNodeResolver> fuzzyResolverInstance) {
+                            Instance<FuzzyNodeResolver> fuzzyResolverInstance,
+                            Instance<EffectiveCognitiveDefaults> effectiveDefaultsInstance) {
         this.store                 = store;
         this.agentProviderInstance = agentProviderInstance;
         this.typeRegistry          = typeRegistryInstance.isResolvable() ? typeRegistryInstance.get() : null;
         this.fuzzyResolver         = fuzzyResolverInstance.isResolvable() ? fuzzyResolverInstance.get() : null;
+        this.effectiveDefaults     = effectiveDefaultsInstance.isResolvable() ? effectiveDefaultsInstance.get() : null;
     }
 
     MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance) {
-        this.store                 = store;
-        this.agentProviderInstance = agentProviderInstance;
-        this.typeRegistry          = null;
-        this.fuzzyResolver         = null;
+        this(store, agentProviderInstance, (TypeRegistry) null, (EffectiveCognitiveDefaults) null);
     }
 
     MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
                      TypeRegistry typeRegistry) {
+        this(store, agentProviderInstance, typeRegistry, (EffectiveCognitiveDefaults) null);
+    }
+
+    MindMapExtractor(MindMapStore store, Instance<AgentProvider> agentProviderInstance,
+                     TypeRegistry typeRegistry, EffectiveCognitiveDefaults effectiveDefaults) {
         this.store                 = store;
         this.agentProviderInstance = agentProviderInstance;
         this.typeRegistry          = typeRegistry;
         this.fuzzyResolver         = null;
+        this.effectiveDefaults     = effectiveDefaults;
     }
+
+    /**
+     * The principal's {@link ExtractionBiasDefaults} (derived from its cognitive-function profile by
+     * {@code CognitiveDerivationEngine.deriveExtractionBias}), or neutral 1.0 / 1.0.
+     */
+    ExtractionBiasDefaults extractionBiasFor(String tenantId, PrincipalId principalId) {
+        if (effectiveDefaults == null || principalId == null) {return ExtractionBiasDefaults.defaults();}
+        try {
+            CognitiveDefaults d = effectiveDefaults.forAgentOrDefaults(tenantId, principalId.id());
+            return d.extractionBias() != null ? d.extractionBias() : ExtractionBiasDefaults.defaults();
+        } catch (RuntimeException e) {
+            return ExtractionBiasDefaults.defaults();
+        }
+    }
+
+    /**
+     * Encoding weight for content the source did not state outright. Explicit (STATED) content and
+     * UNKNOWN origins keep their origin default; INFERRED and SPECULATED content is scaled by the
+     * principal's bias and capped at 1. This follows the idea that what an observer attends to
+     * shapes what it encodes and how firmly (schema-driven encoding, Bartlett 1932; selective
+     * attention, Broadbent 1958). Applying the bias as a multiplier on the origin default is a
+     * design heuristic.
+     */
+    static Confidence biasedConfidence(ConfidenceOrigin origin, double bias, Instant now) {
+        if (origin != ConfidenceOrigin.INFERRED && origin != ConfidenceOrigin.SPECULATED) {
+            return MindMapConfidenceDefaults.forOrigin(origin, now);
+        }
+        double value = Math.max(0.0, Math.min(1.0, MindMapConfidenceDefaults.defaultValue(origin) * bias));
+        return origin == ConfidenceOrigin.INFERRED ? Confidence.inferred(value, now) : Confidence.speculated(value, now);
+    }
+
+    /** Cognitive kinds whose content is affect: weighted by affect sensitivity. */
+    private static final Set<String> AFFECTIVE_KINDS = Set.of("fear", "desire");
 
 
     public ParsedExtraction parse(String conversationText, String tenantId,
@@ -325,6 +371,8 @@ public class MindMapExtractor {
 
         List<NodeInput> newNodeInputs    = new ArrayList<>();
         List<Integer>   newEntityIndices = new ArrayList<>();
+        ExtractionBiasDefaults bias      = extractionBiasFor(tenantId, principalId);
+        Instant                now       = Instant.now();
 
         for (int i = 0; i < parsed.entities().size(); i++) {
             ParsedEntity pe             = parsed.entities().get(i);
@@ -354,9 +402,10 @@ public class MindMapExtractor {
                                                 null, null, null,
                                                 updateProps, null), tenantId);
             } else {
+                double nodeBias = AFFECTIVE_KINDS.contains(normalizedType) ? bias.affectSensitivity() : 1.0;
                 newNodeInputs.add(new NodeInput(
                         pe.name(), sgId,
-                        MindMapConfidenceDefaults.forOrigin(pe.origin(), Instant.now()),
+                        biasedConfidence(pe.origin(), nodeBias, now),
                         "llm-extraction", null, null, null, null,
                         null, null, null,
                         nodeProps, principalId, null));
@@ -388,7 +437,7 @@ public class MindMapExtractor {
             if (sourceId != null && targetId != null) {
                 edgeInputs.add(new EdgeInput(
                         sourceId, targetId, pr.type(),
-                        MindMapConfidenceDefaults.forOrigin(pr.origin(), Instant.now()),
+                        biasedConfidence(pr.origin(), bias.relationshipBias(), now),
                         "llm-extraction", null, null, null, null, null, Map.of(),
                         principalId));
                 validRelationships.add(pr);

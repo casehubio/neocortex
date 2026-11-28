@@ -63,6 +63,14 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
         this.subThoughtPhase = null;
     }
 
+    /** Forwards the scheduler's pipeline to an LLM-backed recognizer. */
+    @Override
+    public void setSessionPipeline(io.casehub.platform.agent.session.SessionPipeline pipeline) {
+        if (recognizer instanceof io.casehub.neocortex.mindmap.intelligence.goal.SessionPipelineAware aware) {
+            aware.setSessionPipeline(pipeline);
+        }
+    }
+
     @Override
     public String name() {
         return "goal-recognition";

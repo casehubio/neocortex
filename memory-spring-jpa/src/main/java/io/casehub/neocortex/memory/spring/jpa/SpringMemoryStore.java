@@ -232,8 +232,14 @@ public class SpringMemoryStore implements CaseMemoryStore {
                 sql.append(" AND attributes LIKE :attrPattern ESCAPE '\\'");
             }
         }
-        if (request.afterMemoryId() != null) sql.append(" AND memory_id > :cursor");
-        sql.append(" ORDER BY memory_id ASC");
+        if (request.callerPrincipalId() != null) {
+            // Same visibility rule as query() and the SQLite store: unowned, own, or shared with the caller.
+            sql.append(" AND (principal_id IS NULL OR principal_id = :callerPid OR shared_with LIKE :sharedPattern)");
+        }
+        // Memory ids are MonotonicId, so id order is insertion order (see MemoryScanRequest).
+        boolean newestFirst = request.newestFirst();
+        if (request.afterMemoryId() != null) sql.append(newestFirst ? " AND memory_id < :cursor" : " AND memory_id > :cursor");
+        sql.append(newestFirst ? " ORDER BY memory_id DESC" : " ORDER BY memory_id ASC");
 
         @SuppressWarnings("unchecked")
         var nq = em.createNativeQuery(sql.toString(), MemoryEntry.class)
@@ -251,6 +257,10 @@ public class SpringMemoryStore implements CaseMemoryStore {
                 String pattern = "%\"" + escapedKey + "\":\"" + escapedValue + "\"%";
                 nq.setParameter("attrPattern", pattern);
             }
+        }
+        if (request.callerPrincipalId() != null) {
+            nq.setParameter("callerPid", request.callerPrincipalId().value());
+            nq.setParameter("sharedPattern", "%\"" + request.callerPrincipalId().value() + "\"%");
         }
         if (request.afterMemoryId() != null) nq.setParameter("cursor", request.afterMemoryId());
 

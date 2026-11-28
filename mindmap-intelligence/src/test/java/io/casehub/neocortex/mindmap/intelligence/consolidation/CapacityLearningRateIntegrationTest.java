@@ -43,7 +43,9 @@ class CapacityLearningRateIntegrationTest {
         var memory = memoryWithConfidence(0.8);
         var context = new GraduationContext(5, 0, TENANT, AGENT);
         double score = scorer.score(memory, context);
-        assertThat(score).isCloseTo(0.8, offset(0.001));
+        // Full capacity leaves the evidence score unscaled (noisy-OR of confidence and corroboration).
+        assertThat(score).isCloseTo(DefaultGraduationScorer.expected(0.8, 5, 1.0), offset(0.001));
+        assertThat(score).isCloseTo(new DefaultGraduationScorer(3).score(memory, context), offset(1e-12));
 
         var ctx = new WeightUpdateContext(Map.of("reward", 0.8), 0.8, 1.0, 0.5, "continuous", 1.0);
         assertThat(ctx.capacityMultiplier()).isEqualTo(1.0);
@@ -64,7 +66,8 @@ class CapacityLearningRateIntegrationTest {
         var memory = memoryWithConfidence(0.8);
         var context = new GraduationContext(5, 0, TENANT, AGENT);
         double graduationScore = scorer.score(memory, context);
-        assertThat(graduationScore).isCloseTo(0.8 * 0.55, offset(0.01));
+        double evidence = DefaultGraduationScorer.expected(0.8, 5, 1.0);
+        assertThat(graduationScore).isCloseTo(evidence * (0.5 + 0.5 * 0.55), offset(0.01));
 
         // CAPS uses associativeReach = 0.9
         double capsCapacity = asymmetric.associativeReachOrDefault();
@@ -76,8 +79,8 @@ class CapacityLearningRateIntegrationTest {
 
         // The compound effect is 0.55 * 0.9 ≈ 0.495, NOT 0.55^2 = 0.3025
         double compound = graduationScore * capsCapacity;
-        assertThat(compound).isCloseTo(0.8 * 0.55 * 0.9, offset(0.01));
-        assertThat(compound).isNotCloseTo(0.8 * 0.55 * 0.55, offset(0.05));
+        assertThat(compound).isCloseTo(evidence * (0.5 + 0.5 * 0.55) * 0.9, offset(0.01));
+        assertThat(compound).isNotCloseTo(evidence * (0.5 + 0.5 * 0.55) * 0.55, offset(0.05));
     }
 
     @Test

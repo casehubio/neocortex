@@ -40,12 +40,27 @@ public class CuriosityRefreshPhase implements ConsolidationPhase {
         return result;
     }
 
+    /**
+     * One signal set per profiled agent, ranked by that agent's derived curiosity category weights
+     * and temporal-focus subgraph weights, addressed to that agent. Without profiles the signals are
+     * tenant-wide with the configured weights and addressed to every agent (null principal).
+     */
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
-        List<CuriositySignal> computed = generator.computeSignals(tenantId, Set.of());
+        Set<String> agents = generator.profiledAgents(tenantId);
+        if (agents.isEmpty()) {
+            addSignals(null, tenantId, generator.computeSignals(tenantId, Set.of()));
+            return;
+        }
+        for (String agentId : agents) {
+            addSignals(agentId, tenantId, generator.computeSignals(tenantId, agentId, Set.of()));
+        }
+    }
+
+    private void addSignals(String principalId, String tenantId, List<CuriositySignal> computed) {
         for (CuriositySignal cs : computed) {
             pendingSignals.add(new AttentionSignal(
-                    null, tenantId, SignalCategory.DRIVE_SHIFT,
+                    principalId, tenantId, SignalCategory.DRIVE_SHIFT,
                     cs.targetNodeId(), cs.targetSubgraphType(),
                     cs.score(), cs.question()));
         }

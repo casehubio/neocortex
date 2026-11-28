@@ -83,4 +83,33 @@ class TokenisingEnrichmentStepTest {
     void priorityIs100() {
         assertThat(step.priority()).isEqualTo(100);
     }
+
+    @Test
+    void disabledStepLeavesStoredTextUntouched() {
+        var disabled = new TokenisingEnrichmentStep(trieManager, false);
+        var input = MemoryInput.of(Subject.of("person", "p1"),
+            new MemoryDomain("experience"), TENANT, "Jane Doe walked home");
+        assertThat(disabled.appliesTo(input)).isFalse();
+        assertThat(disabled.enrich(input)).isSameAs(input);
+    }
+
+    @Test
+    void cdiConstructionIsOffUnlessConfigured() throws Exception {
+        var ctor = TokenisingEnrichmentStep.class.getConstructor(SurfaceFormTrieManager.class, boolean.class);
+        assertThat(ctor.isAnnotationPresent(jakarta.inject.Inject.class)).isTrue();
+        var property = (org.eclipse.microprofile.config.inject.ConfigProperty) ctor.getParameterAnnotations()[1][0];
+        assertThat(property.name()).isEqualTo(TokenisingEnrichmentStep.ENABLED_PROPERTY);
+        assertThat(property.defaultValue()).isEqualTo("false");
+    }
+
+    @Test
+    void moduleShipsAJandexIndexSoQuarkusDiscoversItsBeans() throws Exception {
+        var urls = java.util.Collections.list(getClass().getClassLoader().getResources("META-INF/jandex.idx"));
+        var own = urls.stream().filter(u -> u.toString().contains("entity-token-cdi")).findFirst();
+        assertThat(own).as("entity-token-cdi jandex.idx").isPresent();
+        try (var in = own.get().openStream()) {
+            String content = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.ISO_8859_1);
+            assertThat(content).contains("TokenisingEnrichmentStep").contains("EntityTokenBeans");
+        }
+    }
 }

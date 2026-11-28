@@ -357,6 +357,73 @@ class MindMapExtractorTest {
     }
 
 
+    // --- Extraction bias (CognitiveDerivationEngine.deriveExtractionBias), no LLM involved ---
+
+    private static ParsedExtraction biasProbe() {
+        return new ParsedExtraction(
+                List.of(new ParsedEntity("Dana", "PERSON", Map.of(), ConfidenceOrigin.STATED),
+                        new ParsedEntity("Lab", "ORGANISATION", Map.of(), ConfidenceOrigin.STATED),
+                        new ParsedEntity("Losing the lab", "FEAR", Map.of(), ConfidenceOrigin.INFERRED)),
+                List.of(new ParsedRelationship("Dana", "Lab", "works-at", ConfidenceOrigin.STATED),
+                        new ParsedRelationship("Dana", "Losing the lab", "worries-about", ConfidenceOrigin.INFERRED)),
+                List.of());
+    }
+
+    private double edgeConfidence(String type) {
+        return store.search(MindMapQuery.of(TENANT, 50)).stream()
+                .flatMap(n -> store.neighbors(n.id(), TENANT).stream())
+                .filter(e -> e.edgeType().equals(type)).findFirst().orElseThrow().confidence().value();
+    }
+
+    private double nodeConfidence(String name) {
+        return store.resolveNode(name, null, TENANT).confidence().value();
+    }
+
+    private ExtractionResult applyWithBias(String agent, double relationshipBias, double affectSensitivity) {
+        var profile = io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty(agent)
+                .withExtractionBias(new io.casehub.neocortex.cognitive.index.ExtractionBiasDefaults(relationshipBias, affectSensitivity));
+        var extractor = new MindMapExtractor(store, null, null,
+                io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(profile));
+        return extractor.apply(biasProbe(), TENANT, PrincipalId.agent(agent));
+    }
+
+    @Test
+    void relationshipBiasWeightsInferredRelationshipsPerPrincipal() {
+        applyWithBias("analyst", 1.3, 1.0);
+        double analyst = edgeConfidence("worries-about");
+        // Explicit (stated) relationships are not reweighted.
+        assertThat(edgeConfidence("works-at")).isEqualTo(1.0);
+
+        store = new InMemoryMindMapStore();
+        applyWithBias("intuitive", 0.7, 1.0);
+        double intuitive = edgeConfidence("worries-about");
+
+        assertThat(analyst).isCloseTo(0.91, org.assertj.core.data.Offset.offset(1e-9));
+        assertThat(intuitive).isCloseTo(0.49, org.assertj.core.data.Offset.offset(1e-9));
+    }
+
+    @Test
+    void affectSensitivityWeightsInferredAffectiveContent() {
+        applyWithBias("feeler", 1.0, 1.4);
+        double feeler = nodeConfidence("Losing the lab");
+        assertThat(nodeConfidence("Dana")).isEqualTo(1.0);
+
+        store = new InMemoryMindMapStore();
+        applyWithBias("flat", 1.0, 0.6);
+        double flat = nodeConfidence("Losing the lab");
+
+        assertThat(feeler).isCloseTo(0.98, org.assertj.core.data.Offset.offset(1e-9));
+        assertThat(flat).isCloseTo(0.42, org.assertj.core.data.Offset.offset(1e-9));
+    }
+
+    @Test
+    void withoutAProfileOrPrincipalTheOriginDefaultsApply() {
+        var extractor = new MindMapExtractor(store, null);
+        extractor.apply(biasProbe(), TENANT, null);
+        assertThat(edgeConfidence("worries-about")).isEqualTo(0.7);
+        assertThat(nodeConfidence("Losing the lab")).isEqualTo(0.7);
+    }
+
     // --- Test helpers ---
 
     private MindMapExtractor createExtractor(String cannedResponse) {

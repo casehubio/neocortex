@@ -99,4 +99,38 @@ class SpringMemoryStoreTest {
         assertEquals(2, result.stored().size());
         assertTrue(result.failures().isEmpty());
     }
+
+    @Test
+    void scanNewestFirstReturnsTheMostRecentAndContinuesBackwards() {
+        var domain = new MemoryDomain("scan-order");
+        var ids = new java.util.ArrayList<String>();
+        for (int i = 0; i < 5; i++) {
+            ids.add(store.store(MemoryInput.of(Subject.of("user", "u1"), domain, TENANT, "m" + i)));
+        }
+        var newest = store.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, "scan-order", null, null, 2,
+                null, null, io.casehub.neocortex.memory.MemoryScanRequest.Order.NEWEST_FIRST));
+        assertEquals(List.of("m4", "m3"), newest.stream().map(io.casehub.neocortex.memory.Memory::text).toList());
+        var next = store.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, "scan-order", null, null, 2,
+                newest.getLast().memoryId(), null, io.casehub.neocortex.memory.MemoryScanRequest.Order.NEWEST_FIRST));
+        assertEquals(List.of("m2", "m1"), next.stream().map(io.casehub.neocortex.memory.Memory::text).toList());
+        var oldest = store.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, "scan-order", null, null, 2, null));
+        assertEquals(List.of("m0", "m1"), oldest.stream().map(io.casehub.neocortex.memory.Memory::text).toList());
+    }
+
+    @Test
+    void scanAppliesThePrincipalVisibilityFilter() {
+        var domain = new MemoryDomain("scan-visibility");
+        var alice = io.casehub.platform.api.identity.PrincipalId.agent("alice");
+        var bob = io.casehub.platform.api.identity.PrincipalId.agent("bob");
+        store.store(MemoryInput.of(Subject.of("user", "u1"), domain, TENANT, "unowned"));
+        store.store(MemoryInput.of(Subject.of("user", "u1"), domain, TENANT, "alice-own").withPrincipalId(alice));
+        store.store(MemoryInput.of(Subject.of("user", "u1"), domain, TENANT, "bob-private").withPrincipalId(bob));
+        store.store(MemoryInput.of(Subject.of("user", "u1"), domain, TENANT, "bob-shared")
+                .withPrincipalId(bob).withSharedWith(java.util.Set.of(alice.value())));
+
+        var seen = store.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, "scan-visibility", null, null, 10,
+                null, alice)).stream().map(io.casehub.neocortex.memory.Memory::text).toList();
+        assertEquals(List.of("unowned", "alice-own", "bob-shared"), seen);
+        assertEquals(4, store.scan(new io.casehub.neocortex.memory.MemoryScanRequest(TENANT, "scan-visibility", null, null, 10, null)).size());
+    }
 }

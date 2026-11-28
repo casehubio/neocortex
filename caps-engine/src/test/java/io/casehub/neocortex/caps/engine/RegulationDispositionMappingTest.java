@@ -23,13 +23,15 @@ class RegulationDispositionMappingTest {
     }
 
     @Test
-    void analyticalConflictModeBoostsCognitiveChange() {
+    void compromisingConflictModeIsNeutral() {
+        // Compromising is the Thomas-Kilmann midpoint; the earlier cognitive_change 0.3 had no source.
         var axes = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
         var mapper = new DispositionWeightMapper(topology);
         var state = mapper.initializeWeights("t1", "a1", axes);
-        var cognitiveChange = state.nodeStates().get("cognitive_change");
-        assertThat(cognitiveChange).isNotNull();
-        assertThat(cognitiveChange.restingActivation()).isCloseTo(0.3, within(0.01));
+        var withoutMode = mapper.initializeWeights("t1", "a1",
+                new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", null));
+        assertThat(state.nodeStates()).isEqualTo(withoutMode.nodeStates());
+        assertThat(state.weights()).isEqualTo(withoutMode.weights());
     }
 
     @Test

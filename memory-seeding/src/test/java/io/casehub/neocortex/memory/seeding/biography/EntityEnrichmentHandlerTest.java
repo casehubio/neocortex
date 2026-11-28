@@ -182,6 +182,36 @@ class EntityEnrichmentHandlerTest {
     }
 
     @Test
+    void capsSeedingDoesNotOverwriteAWriteThatFollowsInitialisation() {
+        var store       = new InMemoryMindMapStore();
+        var memoryStore = new InMemoryMemoryStore(principal);
+        // Another writer (e.g. per-tick regulation) saves right after the agent is initialised.
+        var capsEngine  = new InMemoryCapsEngine() {
+            @Override
+            public io.casehub.neocortex.caps.AgentCapsState initializeAgent(String t, String a,
+                    io.casehub.neocortex.cognitive.index.DispositionAxes d) {
+                var init = super.initializeAgent(t, a, d);
+                saveState(init);
+                return init;
+            }
+        };
+        var handler     = new EntityEnrichmentHandler(store, memoryStore, capsEngine, true);
+        var subgraph = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, TENANT);
+        store.addNode(NodeInput.of("Frida Kahlo", subgraph).withProvenance("test"), TENANT);
+        var patterns = List.of(new EntityEnrichmentEntry.CapsPattern(
+                "betrayal → trust_violation", 3.0, 0.87, Map.of("betrayal", 0.9)));
+        var entry = new EntityEnrichmentEntry("enrich-caps", "Frida Kahlo", null, patterns, null, null, null, null);
+        var profile = new BiographyProfile("agent-1", TENANT,
+                                           List.of(), List.of(), List.of(), List.of(), List.of(),
+                                           List.of(), List.of(), List.of(), List.of(), List.of(),
+                                           List.of(entry), List.of(), List.of(), List.of());
+
+        handler.handle(profile, "agent-1", TENANT);
+
+        assertThat(capsEngine.loadState(TENANT, "agent-1").generation()).isEqualTo(1);
+    }
+
+    @Test
     void skipsCapsSeedingWhenNoInputActivations() {
         var store       = new InMemoryMindMapStore();
         var memoryStore = new InMemoryMemoryStore(principal);
