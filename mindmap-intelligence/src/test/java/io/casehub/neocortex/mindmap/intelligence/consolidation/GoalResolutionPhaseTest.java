@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 class GoalResolutionPhaseTest {
 
@@ -383,6 +384,23 @@ class GoalResolutionPhaseTest {
 
         assertThat(store.getNode(ch1, TENANT)).as("Chapter 1 should survive").isNotNull();
         assertThat(store.getNode(ch2, TENANT)).as("Chapter 2 should survive").isNotNull();
+    }
+
+    @Test
+    void merge_handlesGoalNamesWithRepeatedWords() {
+        String parent = store.addNode(NodeInput.of("Run errands", goalSubgraphId)
+                                               .withProperties(Map.of("description", "errands", "status", "active")), TENANT);
+        String milk = store.addNode(NodeInput.of("Go to the shop to buy the milk", goalSubgraphId)
+                                             .withProperties(Map.of("description", "milk", "status", "active")), TENANT);
+        String bread = store.addNode(NodeInput.of("Go to the shop to buy the bread", goalSubgraphId)
+                                              .withProperties(Map.of("description", "bread", "status", "active")), TENANT);
+
+        store.addEdge(EdgeInput.of(parent, milk, "decomposes-into"), TENANT);
+        store.addEdge(EdgeInput.of(parent, bread, "decomposes-into"), TENANT);
+
+        // "to" and "the" each occur twice; building the word set must not reject duplicates.
+        assertThatCode(() -> noOpPhase().run(TENANT, List.of())).doesNotThrowAnyException();
+        assertThat(store.getNode(parent, TENANT)).isNotNull();
     }
 
     @Test

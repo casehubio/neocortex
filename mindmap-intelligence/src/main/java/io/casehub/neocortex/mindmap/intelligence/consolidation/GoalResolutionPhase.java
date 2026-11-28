@@ -212,8 +212,8 @@ public class GoalResolutionPhase implements ConsolidationPhase {
                 double similarity = JaroWinkler.similarity(a.name(), b.name());
                 if (similarity < 0.90) continue;
 
-                Set<String> wordsA = Set.of(a.name().toLowerCase().split("\\s+"));
-                Set<String> wordsB = Set.of(b.name().toLowerCase().split("\\s+"));
+                Set<String> wordsA = new HashSet<>(List.of(a.name().toLowerCase().split("\\s+")));
+                Set<String> wordsB = new HashSet<>(List.of(b.name().toLowerCase().split("\\s+")));
                 double wordJaccard = jaccard(wordsA, wordsB);
                 if (wordJaccard < 0.67) continue;
 
