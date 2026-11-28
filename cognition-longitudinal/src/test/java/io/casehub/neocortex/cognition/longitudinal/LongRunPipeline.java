@@ -100,7 +100,7 @@ public final class LongRunPipeline {
     public final ScriptedModel model;
     public final InMemoryMindMapStore mindMap = new InMemoryMindMapStore();
     public final InMemoryMemoryStore memory = new InMemoryMemoryStore(principal(), clock);
-    public final InMemoryCbrRecordStore cbr = new InMemoryCbrRecordStore();
+    public final CountingCbrRecordStore cbr = new CountingCbrRecordStore();
     public final InMemoryCapsEngine caps = new InMemoryCapsEngine();
     public final EffectiveCognitiveDefaults defaults = EffectiveCognitiveDefaults.forTesting(clock);
     public final DefaultCognitiveResourcePool pool = new DefaultCognitiveResourcePool(defaults, clock);

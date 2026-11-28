@@ -238,7 +238,7 @@ public class StrategyLearningOrchestrator {
 
             var evidence = buildEvidence(accumulated, convEntry.subjectId, state.agentId,
                                          state.tenantId, conv.conversationId(), conv.conversationSummary());
-            strategyMemory.storeEvidence(evidence);
+            strategyMemory.storeEvidence(evidence, evidenceHorizon(state.agentId, state.tenantId), clock.instant());
             storedConversations.add(conv.conversationId());
             casesStored++;
         }
@@ -252,7 +252,7 @@ public class StrategyLearningOrchestrator {
                 if (group.getValue().size() >= config.minSignalsForConversationCase()) {
                     var evidence = buildEvidence(group.getValue(), group.getKey(), state.agentId,
                                                  state.tenantId, null, null);
-                    strategyMemory.storeEvidence(evidence);
+                    strategyMemory.storeEvidence(evidence, evidenceHorizon(state.agentId, state.tenantId), clock.instant());
                     storedConversations.add(group.getKey());
                     casesStored++;
                 }

@@ -33,26 +33,25 @@ public class StrategyMemory {
         this.domain = config.memoryDomain();
         this.profileCaseType = config.profileCaseType();
         this.engagementCaseType = config.engagementCaseType();
+        this.profiles = new io.casehub.neocortex.cognition.memory.StateRecords(cbrStore, domain, profileCaseType);
     }
+
+    /** One current strategy profile per agent; a new one supersedes the previous. */
+    private final io.casehub.neocortex.cognition.memory.StateRecords profiles;
 
     public void store(StrategyProfile profile) {
         var features = StrategyProfileSchema.toFeatures(profile);
         var summary = StrategyProfileSchema.toSummary(profile);
         var cbrCase = new CbrFeatureRecord(
                 summary, "-", null, null, features, null, profile.agentId());
-        cbrStore.store(cbrCase, profileCaseType, profile.agentId(), domain,
-                profile.tenantId(), null, Path.root());
+        profiles.store(cbrCase, io.casehub.neocortex.cognition.memory.StateRecords.identity(profile.agentId()),
+                       profile.agentId(), profile.tenantId());
     }
 
     public Optional<StrategyProfile> lookup(String agentId, String tenantId) {
-        var query = CbrQuery.of(tenantId, domain, Path.root(), profileCaseType,
-                        Map.of(StrategyProfileSchema.AGENT_ID,
-                                FeatureValue.string(agentId)), 10)
-                .withMinSimilarity(0.0);
-        var results = cbrStore.retrieveSimilar(query, CbrRecord.class);
-        return results.stream()
-                .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
-                .findFirst()
+        return profiles.current(io.casehub.neocortex.cognition.memory.StateRecords.identity(agentId), tenantId,
+                                Map.of(StrategyProfileSchema.AGENT_ID, FeatureValue.string(agentId)),
+                                s -> agentId.equals(s.cbrRecord().producerAgentId()))
                 .map(s -> StrategyProfileSchema.fromCase(s, agentId, tenantId, clock.instant()));
     }
 
@@ -100,7 +99,54 @@ public class StrategyMemory {
                       : "Interaction with " + evidence.subjectId() + " (" + evidence.turnCount() + " turns)";
         var cbrCase = new CbrFeatureRecord(summary, "-", null, null, Map.copyOf(features), null, evidence.agentId());
         cbrStore.store(cbrCase, engagementCaseType, evidence.agentId(), domain,
-                       evidence.tenantId(), null, Path.root());
+                       evidence.tenantId(), evidenceCaseId(evidence), Path.root());
+    }
+
+    /**
+     * Stores the evidence and retires this agent's evidence recorded before {@code now - horizon}.
+     *
+     * <p>Engagement evidence is a record of something that happened: one record per
+     * conversation, kept for as long as something still reads it. Its only reader, strategy
+     * reflection, reads within the agent's evidence horizon (three of its derived CBR decay
+     * half-lives, {@code StrategyLearningOrchestrator}); evidence older than that is never read
+     * again and is erased. A null horizon (no derived defaults) keeps everything, as the reader
+     * then does.
+     */
+    public void storeEvidence(EngagementEvidence evidence,
+                              java.time.@org.jspecify.annotations.Nullable Duration horizon,
+                              java.time.Instant now) {
+        storeEvidence(evidence);
+        if (horizon != null) {
+            retireEvidenceBefore(evidence.agentId(), evidence.tenantId(), now.minus(horizon));
+        }
+    }
+
+    /** Erases the agent's evidence recorded before {@code cutoff}; returns how many records went. */
+    public int retireEvidenceBefore(String agentId, String tenantId, java.time.Instant cutoff) {
+        var query = CbrQuery.of(tenantId, domain, Path.root(), engagementCaseType,
+                                Map.of(), io.casehub.neocortex.cognition.memory.StateRecords.READ_BOUND)
+                            .withMinSimilarity(0.0);
+        int erased = 0;
+        for (var s : cbrStore.retrieveSimilar(query, CbrRecord.class)) {
+            // A record without a caseId cannot be erased on its own (a null caseId erases all of the agent's).
+            if (s.caseId() == null || !agentId.equals(s.cbrRecord().producerAgentId())) {continue;}
+            double ts = numberVal(s.cbrRecord().features(), "conversationTimestamp", Double.NaN);
+            if (!Double.isNaN(ts) && ts < cutoff.toEpochMilli()) {
+                erased += cbrStore.erase(new EraseRequest(agentId, domain, tenantId, s.caseId()));
+            }
+        }
+        return erased;
+    }
+
+    /** The occurrence: who, about whom, which conversation, when. */
+    private String evidenceCaseId(EngagementEvidence e) {
+        return "evidence/" + enc(engagementCaseType) + "/" + enc(e.agentId()) + "/" + enc(e.subjectId())
+               + "/" + enc(e.conversationId() != null ? e.conversationId() : "")
+               + "/" + e.recordedAt().toEpochMilli();
+    }
+
+    private static String enc(String s) {
+        return java.net.URLEncoder.encode(s, java.nio.charset.StandardCharsets.UTF_8);
     }
 
     public int evidenceCount(String agentId, String tenantId) {
@@ -177,6 +223,10 @@ public class StrategyMemory {
 
 
     public void eraseAgent(String agentId, String tenantId) {
+        profiles.current(io.casehub.neocortex.cognition.memory.StateRecords.identity(agentId), tenantId,
+                         Map.of(StrategyProfileSchema.AGENT_ID, FeatureValue.string(agentId)),
+                         s -> agentId.equals(s.cbrRecord().producerAgentId()))
+                .ifPresent(m -> profiles.eraseVersionsOf(m, agentId, tenantId));
         eraseCases(agentId, tenantId, profileCaseType);
         eraseCases(agentId, tenantId, engagementCaseType);
     }
@@ -199,7 +249,7 @@ public class StrategyMemory {
 
     private void eraseCases(String agentId, String tenantId, String caseType) {
         var query = CbrQuery.of(tenantId, domain, Path.root(), caseType,
-                        Map.of(), 100)
+                        Map.of(), io.casehub.neocortex.cognition.memory.StateRecords.READ_BOUND)
                 .withMinSimilarity(0.0);
         var results = cbrStore.retrieveSimilar(query, CbrRecord.class);
         for (var scored : results) {

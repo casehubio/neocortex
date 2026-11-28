@@ -55,6 +55,14 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
     public static final String PROMPT_RANK = "prompt-rank";
     /** Why an attractor was not selected. */
     public static final String PROMPT_EXCLUDED_REASON = "prompt-excluded-reason";
+    /**
+     * How many of a graduated node's observations CAPS has learned from. A node holds every
+     * observation of its proposition ({@code observationCount}); one learning trial runs per
+     * observation not yet learned from, so learning stays per episode while the graph holds one
+     * node per proposition. A node marked {@code caps-processed=true} without this count has
+     * learned from all the observations it held.
+     */
+    public static final String CAPS_PROCESSED_COUNT = "caps-processed-count";
     private final MindMapStore store;
     private final CapsEngine capsEngine;
     private final SituationClassifier classifier;
@@ -248,40 +256,32 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                         result.convergence());
                 }
 
-                List<MindMapNode> emotionNodes = agentNodes.stream()
-                    .filter(n -> n.property("emotion-type").isPresent())
-                    .toList();
-                List<MindMapNode> regularNodes = agentNodes.stream()
-                    .filter(n -> n.property("emotion-type").isEmpty())
-                    .toList();
-
                 // Learning uses the activations the network actually settled on in this
-                // episode, so only cues that were present are credited.
+                // episode, so only cues that were present are credited. One trial per
+                // observation not yet learned from, with that observation's emotion and
+                // intensity where the node kept them, otherwise the node's own values.
                 Map<String, Double> episodeActivations = result.activations();
                 double associativeReach = resolveAssociativeReach(tenantId, agentId);
                 List<WeightUpdateContext> learning = new ArrayList<>();
+                int newObservations = 0;
 
-                for (MindMapNode eNode : emotionNodes) {
-                    EmotionType eType = EmotionType.valueOf(
-                        eNode.property("emotion-type").orElseThrow());
-                    double intensity = Double.parseDouble(
-                        eNode.property("emotion-intensity").orElse("0.5"));
-                    double arousal = eNode.arousal() != null
-                        ? Math.abs(eNode.arousal()) : 0.0;
-                    double salienceMultiplier = 1.0 + 0.3 * arousal;
-
-                    // The felt emotion is the teaching signal: which systems were engaged, and how strongly.
-                    learning.add(WeightUpdateContext.forTargets(episodeActivations,
-                            EmotionReinforcementMapper.targetsFor(eType, intensity),
-                            intensity, salienceMultiplier, "continuous", associativeReach));
-                }
-
-                if (!regularNodes.isEmpty()) {
-                    // Only the outcome is known: the engine derives what the cues should have predicted.
-                    learning.add(new WeightUpdateContext(episodeActivations,
-                            averageIntensity(regularNodes),
-                            averageValence(regularNodes),
-                            1.0, "continuous", associativeReach));
+                for (MindMapNode node : agentNodes) {
+                    for (Trial trial : pendingTrialsOf(node)) {
+                        newObservations++;
+                        if (trial.emotion() != null) {
+                            double arousal = node.arousal() != null ? Math.abs(node.arousal()) : 0.0;
+                            double salienceMultiplier = 1.0 + 0.3 * arousal;
+                            // The felt emotion is the teaching signal: which systems were engaged, and how strongly.
+                            learning.add(WeightUpdateContext.forTargets(episodeActivations,
+                                    EmotionReinforcementMapper.targetsFor(trial.emotion(), trial.intensity()),
+                                    trial.intensity(), salienceMultiplier, "continuous", associativeReach));
+                        } else {
+                            // Only the outcome is known: the engine derives what the cues should have predicted.
+                            learning.add(new WeightUpdateContext(episodeActivations,
+                                    trial.intensity(), trial.valence(),
+                                    1.0, "continuous", associativeReach));
+                        }
+                    }
                 }
 
                 // Applied to the stored state at save time, so a writer that saved since this
@@ -314,7 +314,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                 for (MindMapNode node : agentNodes) {
                     store.updateNode(node.id(),
                         NodeUpdate.empty().withPropertiesToSet(
-                            Map.of("caps-processed", "true")),
+                            Map.of("caps-processed", "true",
+                                   CAPS_PROCESSED_COUNT, String.valueOf(observationCount(node)),
+                                   ExperienceConsolidationPhase.PENDING_OBSERVATIONS, "")),
                         tenantId);
                 }
 
@@ -334,7 +336,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
 
         return cognitive.stream()
                         .filter(n -> n.property("source-memory-id").isPresent())
-                        .filter(n -> !n.property("caps-processed").isPresent())
+                        .filter(n -> unlearnedObservations(n) > 0)
                         .limit(maxPerPass)
                         .toList();
     }
@@ -573,21 +575,77 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
     }
 
 
-    private double averageIntensity(List<MindMapNode> nodes) {
-        return nodes.stream()
-            .mapToDouble(n -> n.property("graduation-score")
-                .map(Double::parseDouble).orElse(0.5))
-            .average().orElse(0.5);
+    /** One learning trial: an observation's emotion (null when none) and intensity, or its outcome valence. */
+    record Trial(EmotionType emotion, double intensity, double valence) {}
+
+    /** Observations the node holds; a node without a count holds one. */
+    static int observationCount(MindMapNode node) {
+        return Math.max(1, parseInt(node.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse(null), 1));
     }
 
-    private double averageValence(List<MindMapNode> nodes) {
-        return nodes.stream()
-            .filter(n -> n.pleasure() != null)
-            .mapToDouble(n -> n.pleasure())
-            .average().orElse(0.0);
+    /** Observations not yet learned from. */
+    static int unlearnedObservations(MindMapNode node) {
+        int held = observationCount(node);
+        var processed = node.property(CAPS_PROCESSED_COUNT);
+        int done = processed.isPresent() ? parseInt(processed.get(), 0)
+                                         : node.property("caps-processed").isPresent() ? held : 0;
+        return Math.max(0, held - done);
     }
 
+    /** The trials for the node's unlearned observations, the newest recorded observations first used. */
+    static List<Trial> pendingTrialsOf(MindMapNode node) {
+        int k = unlearnedObservations(node);
+        if (k == 0) {return List.of();}
+        List<String> recorded = new ArrayList<>();
+        String raw = node.property(ExperienceConsolidationPhase.PENDING_OBSERVATIONS).orElse("");
+        if (!raw.isBlank()) {recorded.addAll(List.of(raw.split(";")));}
+        List<String> used = recorded.size() > k ? recorded.subList(recorded.size() - k, recorded.size()) : recorded;
 
+        EmotionType nodeEmotion = node.property("emotion-type").map(BehavioralSynthesisPhase::emotion).orElse(null);
+        double nodeIntensity = nodeEmotion != null
+                ? parseDouble(node.property("emotion-intensity").orElse(null), 0.5)
+                : parseDouble(node.property("graduation-score").orElse(null), 0.5);
+        double nodeValence = node.pleasure() != null ? node.pleasure() : 0.0;
+
+        List<Trial> trials = new ArrayList<>();
+        for (String entry : used) {
+            String[] f = entry.split("\\|", -1);
+            EmotionType e = f.length > 0 && !f[0].isBlank() ? emotion(f[0]) : null;
+            if (e == null) {e = nodeEmotion;}
+            double intensity;
+            if (e != null) {
+                intensity = f.length > 1 && !f[1].isBlank() ? parseDouble(f[1], 0.5)
+                          : nodeEmotion != null ? nodeIntensity : 0.5;
+            } else {
+                intensity = f.length > 3 && !f[3].isBlank() ? parseDouble(f[3], nodeIntensity) : nodeIntensity;
+            }
+            double valence = f.length > 2 && !f[2].isBlank() ? parseDouble(f[2], nodeValence) : nodeValence;
+            trials.add(new Trial(e, intensity, valence));
+        }
+        // Observations beyond the recorded ones (bounded list, or a node from before it was kept).
+        while (trials.size() < k) {
+            trials.add(0, new Trial(nodeEmotion, nodeIntensity, nodeValence));
+        }
+        return trials;
+    }
+
+    private static EmotionType emotion(String value) {
+        try {
+            return EmotionType.valueOf(value.strip());
+        } catch (IllegalArgumentException e) {
+            return EmotionType.normalise(value).orElse(null);
+        }
+    }
+
+    private static int parseInt(String v, int fallback) {
+        if (v == null) {return fallback;}
+        try {return Integer.parseInt(v.trim());} catch (NumberFormatException e) {return fallback;}
+    }
+
+    private static double parseDouble(String v, double fallback) {
+        if (v == null) {return fallback;}
+        try {return Double.parseDouble(v.trim());} catch (NumberFormatException e) {return fallback;}
+    }
 
     private Set<String> loadExistingAttractorNodeIds(String tenantId) {
         return store.search(

@@ -111,16 +111,32 @@ null, null, 100_000, null)).size());
         assertThat(rec.lastD("behavioral_nodes")).isLessThanOrEqualTo(outputs * (inputs + 1));
     }
 
-    @Disabled("FINDING 14: consolidation copies instead of consolidating. 210 experiences about 8 recurring subjects "
-            + "over 7 days: all 210 are kept, and all 210 graduate, one COGNITIVE node each (30 a day, 30 -> 210); "
-            + "nothing merges repeated experiences of one subject, nothing supersedes the sources, and no memory "
-            + "hygiene orchestrator is constructed. CAPS weights do not move over the 7 passes (sum 65.715 "
-            + "throughout): graduated plain experiences carry no emotion type and a neutral valence, so "
-            + "BehavioralSynthesisPhase has nothing to teach. Merging graduated experiences into existing nodes is left "
-            + "for a decision.")
+    // Was finding 14 of the audit (all 210 experiences graduated, one COGNITIVE node each, 30 -> 210 over the
+    // seven days). Fixed by storage by kind: a node is a proposition (agent, subject, kind, valence sign), further
+    // evidence strengthens it, and the corroborated cluster becomes one node counting its memories. Eight subjects,
+    // one neutral observation kind each: eight nodes.
+    @Test
+    void consolidationMergesInsteadOfCopying() {
+        var nodes = p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 100_000).withType(SubgraphTypes.COGNITIVE))
+                             .stream().filter(n -> n.property("source-memory-id").isPresent()).toList();
+        Report.println("S09 graduated nodes " + nodes.size() + " for " + rec.lastD("experiences") + " experiences; "
+                       + "observation counts " + nodes.stream()
+                               .map(n -> n.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse("?"))
+                               .toList());
+        assertThat(rec.lastD("cognitive_nodes")).as("graduated nodes").isLessThan(SUBJECTS.length * 4);
+        assertThat(nodes).hasSize(SUBJECTS.length);
+        assertThat(nodes.stream().mapToInt(n -> Integer.parseInt(
+                n.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse("0"))).sum())
+                .as("every experience counted once").isEqualTo(DAYS * PER_DAY);
+    }
+
+    @Disabled("FINDING 14 (remaining part): the experience store itself keeps all 210 episodes. Experiences are "
+            + "evidence: their bound is how far back anything still reads them. Graduation reads them through the "
+            + "cursor and a bounded per-subject evidence window, recurring-thought and gut-feeling probes read them "
+            + "by recency, and no memory hygiene orchestrator is constructed in this pipeline, so nothing retires "
+            + "old episodes. Retiring them needs the horizon of every reader, which is outside storage by kind.")
     @Test
     void theExperienceStoreDoesNotGrowWithoutBound() {
-        assertThat(rec.lastD("cognitive_nodes")).as("graduated nodes").isLessThan(SUBJECTS.length * 4);
         assertThat(rec.lastD("experiences")).as("experiences kept").isLessThan(DAYS * PER_DAY);
     }
 }

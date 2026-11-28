@@ -123,10 +123,13 @@ class ExperienceConsolidationPhaseTest {
             memoryStore, mindMapStore, scorer, classifier, 0.5, 3);
         cappedPhase.run(TENANT, List.of());
 
-        assertEquals(3, cognitiveNodes().size());
+        // One proposition (same agent, subject, kind, valence): one node, counting its evidence.
+        assertEquals(1, cognitiveNodes().size());
+        assertEquals("3", observations(cognitiveNodes().get(0)));
 
         cappedPhase.run(TENANT, List.of());
-        assertEquals(5, cognitiveNodes().size());
+        assertEquals(1, cognitiveNodes().size());
+        assertEquals("5", observations(cognitiveNodes().get(0)));
     }
 
     @Test
@@ -293,7 +296,13 @@ class ExperienceConsolidationPhaseTest {
                 classifier, 0.5, 20, 3);
         corroboratingPhase.run(TENANT, List.of());
 
-        assertEquals(4, cognitiveNodes().size());
+        // The corroborated cluster is one node; its evidence is counted once.
+        assertEquals(1, cognitiveNodes().size());
+        assertEquals("4", observations(cognitiveNodes().get(0)));
+    }
+
+    private static String observations(MindMapNode node) {
+        return node.property(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT).orElse("");
     }
 
     @Test
@@ -311,7 +320,9 @@ class ExperienceConsolidationPhaseTest {
         var other = new InMemoryMindMapStore();
         new ExperienceConsolidationPhase(memoryStore, other, new DefaultGraduationScorer(1),
                                          classifier, 0.5, 20, 1).run(TENANT, List.of());
-        assertEquals(2, other.search(MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.COGNITIVE)).size());
+        var graduated = other.search(MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.COGNITIVE));
+        assertEquals(1, graduated.size());
+        assertEquals("2", observations(graduated.get(0)));
     }
 
     @Test
@@ -327,8 +338,8 @@ class ExperienceConsolidationPhaseTest {
                                          classifier, 0.5, 20, 2).run(TENANT, List.of());
 
         var graduatedAgents = cognitiveNodes().stream().map(n -> n.property("agent-id").orElse("")).toList();
-        assertEquals(5, graduatedAgents.size(), "a2 has 4 others each; a1 has none: " + graduatedAgents);
-        assertTrue(graduatedAgents.stream().allMatch("a2"::equals));
+        assertEquals(List.of("a2"), graduatedAgents, "a2's five form one node; a1 has none");
+        assertEquals("5", observations(cognitiveNodes().get(0)));
     }
 
     @Test
@@ -371,7 +382,8 @@ class ExperienceConsolidationPhaseTest {
                 memoryStore, mindMapStore, new DefaultGraduationScorer(3),
                 classifier, 0.5, 20, 3);
         freshPhase.run(TENANT, List.of());
-        assertEquals(4, cognitiveNodes().size());
+        assertEquals(1, cognitiveNodes().size());
+        assertEquals("4", observations(cognitiveNodes().get(0)));
     }
 
     @Test
@@ -445,8 +457,9 @@ class ExperienceConsolidationPhaseTest {
         corroboratingPhase.run(TENANT, List.of());
         corroboratingPhase.run(TENANT, List.of());
 
-        long common = cognitiveNodes().stream().filter(n -> n.name().contains("common")).count();
-        assertEquals(6, common, "every common observation graduates within three windows");
+        var common = cognitiveNodes().stream().filter(n -> n.name().contains("common")).toList();
+        assertEquals(1, common.size());
+        assertEquals("6", observations(common.get(0)), "every common observation is counted within three windows");
         assertTrue(cognitiveNodes().stream().noneMatch(n -> n.name().contains("rare")));
     }
 
@@ -470,7 +483,9 @@ class ExperienceConsolidationPhaseTest {
         storeExperience("a1", "observation", "rare entity a third time", Map.of("subject", "rare-entity"), 0.8);
         corroboratingPhase.run(TENANT, List.of());
 
-        assertEquals(3, cognitiveNodes().stream().filter(n -> n.name().contains("rare entity")).count());
+        var rare = cognitiveNodes().stream().filter(n -> n.name().contains("rare entity")).toList();
+        assertEquals(1, rare.size());
+        assertEquals("3", observations(rare.get(0)));
     }
 
 
@@ -496,9 +511,9 @@ class ExperienceConsolidationPhaseTest {
         assertEquals(1, nodes.size());
         assertEquals("used persuade ability on target", nodes.get(0).name());
 
-        storeExperience("a1", "action", "talked the guard round", Map.of("capability", "persuade"), 0.9);
+        storeExperience("a1", "action", "talked the guard round", Map.of("capability", "deceive"), 0.9);
         phase.run(TENANT, List.of());
-        assertTrue(cognitiveNodes().stream().anyMatch(n -> n.name().equals("persuade: talked the guard round")),
+        assertTrue(cognitiveNodes().stream().anyMatch(n -> n.name().equals("deceive: talked the guard round")),
                    "anchor prefixed when the sentence does not mention it");
     }
 

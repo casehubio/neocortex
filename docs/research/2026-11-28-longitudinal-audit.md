@@ -842,6 +842,55 @@ tests), 6, 7, 10, 13, 17. New: `S02SteadyStreamTest.regulatedStreamLeavesNoLasti
 (records that the attack now engages stress), `S03AlternatingTest.theEmotionMapperAsymmetryBehindIt` (equal
 totals instead of 0.77 / 0.44), `S10RelationshipArcTest.friendshipBuildsFamiliarityAndWarmMood` (see finding 3).
 
+## Since this audit: storage by kind
+
+Three kinds of thing are stored, and each is now bounded by what it is for (rationale §9.3, §9.3a).
+
+**State** (user profiles, mental models, strategy profiles, narrative states in the CBR store): one current
+record per identity. Before, every `store` appended a new CBR record and `lookup` took `findFirst()` among
+equally scored matches. Measured with `InMemoryCbrRecordStore`: after storing profile v1, v2, v3 for one
+(agent, subject), `lookup` returned **v1**, the oldest (retrieval sorts stably by score, every record of the
+subject scores 1.0, so insertion order decides), and `findByAgent` returned three profiles. `eraseSubject`
+for one subject also erased the agent's profiles of every other subject (the records had no caseId, and an
+erase request with a null caseId means "all of this entity's records"). Now `StateRecords` stores each version
+under a caseId `state/<caseType>/<identity>#v<n>`, supersedes the previous current record with
+`CbrRecordLifecycle.supersede` (every store's default retrieval already leaves superseded records out), and
+erases superseded versions beyond the three newest by caseId. `CbrRetentionPolicy`/`purge` was not used: its
+count bound covers a whole case type (all identities, current records included) and its age bound reads the
+store's wall clock.
+
+**Knowledge** (graduated nodes): one node per (agent, subject, kind, valence sign, proposition), strengthened
+by further evidence. **Evidence**: one record per occurrence; engagement evidence is erased past the agent's
+strategy-reflection horizon; disposition transitions (no reader) keep the newest twenty per agent.
+
+| Long run | Before | After |
+|---|---|---|
+| S02 negative stream, 300 exchanges: CBR records held (user profiles) | 299 (one per `store`) | 4 (1 current + 3 superseded) |
+| S09, 210 experiences about 8 subjects over 7 days: graduated COGNITIVE nodes | 210 (30 a day) | 8 from day 0, observation counts 26-27, summing to 210 |
+| S09: BEHAVIORAL attractor nodes at day 6 | 27-28 (59 in one run) | 27 |
+| S09: all MindMap nodes at day 6 | not recorded (210 graduated + attractors + bookkeeping) | 36 |
+
+The S02 "before" figure is the number of records stored (`CountingCbrRecordStore.stored()`), which is what
+the store held when nothing was superseded or erased; S02 writes no mental-model, strategy-profile or
+narrative records in this harness. Finding 14's node part is now a passing test
+(`S09ConsolidationTest.consolidationMergesInsteadOfCopying`); its remaining part (the experience store keeps
+all 210 episodes) stays disabled with a rewritten reason: episodes are evidence, and retiring them needs the
+horizon of every reader. CAPS weights in S09 still do not move (sum 65.715 throughout): the scripted
+experiences carry no emotion type and neutral valence, so the per-observation trials (210 of them, one per
+observation) have nothing to teach.
+
+Readers of graduated nodes checked with fewer, stronger nodes:
+- `BeliefRevisionPhase` and `DriveAdaptationPhase` took a node as new evidence when it was created after their
+  cursor, so a strengthened node would never be new evidence again; they now use the later of creation and
+  `lastObserved`. `DriveAdaptationPhase` still rewards a node once per pass in which it was observed, not once
+  per episode (a reward that relied on one node per episode).
+- `BehavioralSynthesisPhase` learned once per node; it now runs one trial per unlearned observation.
+  Attractor `source-count` still counts contributing nodes per pass, not observations.
+- `CommunitySummaryPhase`, `MergeDetectionPhase`, `InformationGapDetector`, the derivation phases (which read
+  drive-intensity and formative nodes; formative memories stay one node each) and `DissonanceDetectionPhase`
+  (reads Belieflike nodes and attractors) do not count graduated nodes as episodes; with fewer near-duplicate
+  nodes merge detection simply finds fewer candidates.
+
 ## 5. Reproducing
 
 ```bash

@@ -29,6 +29,8 @@ class S02SteadyStreamTest {
         neg = Scenarios.run(negPipeline, "s02-mildneg", TOTAL, MINUTE, steady(MILD_NEG, T_MILD_NEG, STREAM), "sam");
         var after = StateCensus.take(negPipeline);
         Report.println("S02 neg census grown over 600 ticks " + StateCensus.grown(before, after));
+        Report.println("S02 neg CBR records stored (= held before storage by kind) " + negPipeline.cbr.stored()
+                       + ", held now " + negPipeline.cbr.held());
  // A stream strong enough to be regulated on every exchange (the mild one is below the
         // regulation target since finding 8 was fixed, so it teaches CAPS nothing).
         regulatedPipeline = pipeline(Profiles.NEUTRAL, null);
@@ -147,5 +149,20 @@ class S02SteadyStreamTest {
     void oneAppraisalPerExchangeAndNoneWhenQuiet() {
         assertThat(negPipeline.model.callCounts().get("appraisal")).isEqualTo(STREAM);
         assertThat(neg.d(TOTAL - 1, "model_calls")).isEqualTo(neg.d(STREAM, "model_calls"));
+    }
+
+    /** State records (profiles, models, strategy, narrative) are one current record per identity plus a few superseded versions. */
+    @Test
+    void stateRecordsAreBoundedPerIdentity() {
+        var held = negPipeline.cbr.held();
+        int bound = io.casehub.neocortex.cognition.memory.StateRecords.KEEP_SUPERSEDED_VERSIONS + 1;
+        for (String stateType : java.util.List.of(
+                io.casehub.neocortex.cognition.usermodel.UserModelConfig.defaults().caseType(),
+                io.casehub.neocortex.cognition.mentalmodel.MentalModelConfig.defaults().caseType(),
+                io.casehub.neocortex.cognition.strategy.StrategyLearningConfig.defaults().profileCaseType(),
+                io.casehub.neocortex.cognition.narrative.NarrativeConfig.defaults().caseType())) {
+            // One agent and one interlocutor: one identity per state type.
+            assertThat(held.getOrDefault(stateType, 0)).as(stateType).isLessThanOrEqualTo(bound);
+        }
     }
 }

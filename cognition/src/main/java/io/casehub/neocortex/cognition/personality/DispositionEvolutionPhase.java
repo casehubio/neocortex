@@ -413,6 +413,7 @@ public class DispositionEvolutionPhase implements ConsolidationPhase {
                             features.put(kv.getKey(), io.casehub.neocortex.memory.cbr.FeatureValue.string(kv.getValue()));
                         }
                     }
+                    features.put(RECORDED_AT, io.casehub.neocortex.memory.cbr.FeatureValue.number((double) now.toEpochMilli()));
                     var record = new io.casehub.neocortex.memory.cbr.CbrFeatureRecord(
                             "disposition-transition:" + entry.intentId(),
                             "transition-recorded",
@@ -423,6 +424,7 @@ public class DispositionEvolutionPhase implements ConsolidationPhase {
                     cbrStore.store(record, "disposition-transition", agentId,
                                    new io.casehub.neocortex.memory.MemoryDomain("disposition-transition"),
                                    tenantId, entry.intentId(), io.casehub.platform.api.path.Path.root());
+                    retireTransitions(tenantId, agentId);
                 }
                 changed = true;
             } catch (RuntimeException e) {
@@ -439,6 +441,52 @@ public class DispositionEvolutionPhase implements ConsolidationPhase {
                                 st -> st.withReflection(st.reflection().withAuditOutbox(finalRemaining)));
     }
 
+
+    /** Feature holding when a transition audit record was written (epoch millis, pipeline clock). */
+    static final String RECORDED_AT = "recorded_at";
+
+    /**
+     * Transition audit records kept per agent, newest first. Nothing in this repository reads the
+     * {@code disposition-transition} domain back, so no reader sets a horizon; the bound is a
+     * design choice that keeps the last few transitions for audit.
+     */
+    static final int KEEP_TRANSITIONS = 20;
+
+    private static final io.casehub.neocortex.memory.MemoryDomain TRANSITION_DOMAIN =
+            new io.casehub.neocortex.memory.MemoryDomain("disposition-transition");
+
+    /** Erases this agent's transition audit records beyond the {@link #KEEP_TRANSITIONS} newest. */
+    private void retireTransitions(String tenantId, String agentId) {
+        retireTransitions(cbrStore, tenantId, agentId, KEEP_TRANSITIONS);
+    }
+
+    static int retireTransitions(CbrRecordStore cbrStore, String tenantId, String agentId, int keep) {
+        int erased = 0;
+        try {
+            var query = io.casehub.neocortex.memory.cbr.CbrQuery.of(tenantId, TRANSITION_DOMAIN,
+                                                                     io.casehub.platform.api.path.Path.root(),
+                                                                     "disposition-transition", Map.of(), 10_000)
+                                                                 .withMinSimilarity(0.0);
+            var own = new java.util.ArrayList<>(cbrStore.retrieveSimilar(query, io.casehub.neocortex.memory.cbr.CbrRecord.class)
+                                                         .stream()
+                                                         .filter(m -> m.caseId() != null
+                                                                      && agentId.equals(m.cbrRecord().producerAgentId()))
+                                                         .toList());
+            if (own.size() <= keep) {return 0;}
+            own.sort(java.util.Comparator.comparingDouble(
+                    (io.casehub.neocortex.memory.cbr.CbrMatch<io.casehub.neocortex.memory.cbr.CbrRecord> m) ->
+                            m.cbrRecord().features().get(RECORDED_AT)
+                                    instanceof io.casehub.neocortex.memory.cbr.FeatureValue.NumberVal nv ? nv.value() : 0.0)
+                    .thenComparing(io.casehub.neocortex.memory.cbr.CbrMatch::caseId)
+                    .reversed());
+            for (var old : own.subList(keep, own.size())) {
+                erased += cbrStore.erase(new io.casehub.neocortex.memory.EraseRequest(agentId, TRANSITION_DOMAIN, tenantId, old.caseId()));
+            }
+        } catch (RuntimeException e) {
+            LOG.log(Level.FINE, "Could not retire transition audit records for " + agentId, e);
+        }
+        return erased;
+    }
 
     private void advanceLedger(String tenantId, String agentId, Instant now, long n) {
         var period = config.reflectionPeriod();

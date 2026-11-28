@@ -180,7 +180,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
                                sc.subjectId().equals(request.subject().id())
                                && sc.domain().equals(request.domain())
                                && sc.tenantId().equals(request.tenantId())
-                               && (request.caseId() == null || sc.caseId().equals(request.caseId())));
+                               && (request.caseId() == null || request.caseId().equals(sc.caseId())));
         return before - cases.size();
     }
 

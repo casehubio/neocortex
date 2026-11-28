@@ -232,20 +232,76 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             }
         }
 
-        Map<String, String> agentSubgraphs    = new HashMap<>();
-        Set<String>         existingSourceIds = new java.util.HashSet<>(loadExistingSourceMemoryIds(tenantId));
-        List<NodeInput>     graduatedInputs   = new ArrayList<>();
+        Map<String, String> agentSubgraphs = new HashMap<>();
+        List<MindMapNode>   graduatedNodes = loadGraduatedNodes(tenantId);
+        Set<String>         absorbed       = new java.util.HashSet<>(sourceMemoryIds(graduatedNodes));
+        // Knowledge already in the graph, and knowledge formed in this pass, by identity.
+        Map<Identity, List<MindMapNode>> existing = new HashMap<>();
+        for (MindMapNode node : graduatedNodes) {
+            Identity id = Identity.of(node);
+            if (id != null) {existing.computeIfAbsent(id, k -> new ArrayList<>()).add(node);}
+        }
+        Map<String, List<Memory>> strengthenings = new java.util.LinkedHashMap<>();
+        Map<String, MindMapNode>  strengthened   = new HashMap<>();
+        List<Cluster>             formed         = new ArrayList<>();
 
+        Map<String, GraduationResult> classified = new HashMap<>();
+        java.util.function.Function<Memory, GraduationResult> classify =
+                m -> classified.computeIfAbsent(m.memoryId(), k -> classifier.classify(m));
         for (Memory memory : candidates) {
             try {
-                if (existingSourceIds.contains(memory.memoryId())) {
+                if (absorbed.contains(memory.memoryId())) {
                     pending.remove(memory.memoryId());
                     continue;
+                }
+                GraduationResult result = classify.apply(memory);
+                Identity identity = Identity.of(memory, result);
+
+                // Further evidence for a proposition already held strengthens it.
+                if (identity != null) {
+                    Cluster planned = formed.stream()
+                                            .filter(c -> c.identity.equals(identity) && sameProposition(memory, c.sourceText()))
+                                            .findFirst().orElse(null);
+                    if (planned != null) {
+                        planned.members.add(memory);
+                        absorbed.add(memory.memoryId());
+                        pending.remove(memory.memoryId());
+                        continue;
+                    }
+                    MindMapNode node = existing.getOrDefault(identity, List.of()).stream()
+                                               .filter(n -> sameProposition(memory, n.property("source-text").orElse(n.name())))
+                                               .findFirst().orElse(null);
+                    if (node != null) {
+                        strengthenings.computeIfAbsent(node.id(), k -> new ArrayList<>()).add(memory);
+                        strengthened.put(node.id(), node);
+                        absorbed.add(memory.memoryId());
+                        pending.remove(memory.memoryId());
+                        continue;
+                    }
+                }
+
+                // A new proposition: the corroborated cluster becomes one node.
+                List<Memory> cluster = new ArrayList<>();
+                cluster.add(memory);
+                if (identity != null) {
+                    for (Memory other : candidates) {
+                        if (other == memory || absorbed.contains(other.memoryId())) {continue;}
+                        Identity otherIdentity;
+                        try {
+                            otherIdentity = Identity.of(other, classify.apply(other));
+                        } catch (RuntimeException e) {
+                            continue; // reported when it is the seed
+                        }
+                        if (identity.equals(otherIdentity) && sameProposition(memory, other.text())) {
+                            cluster.add(other);
+                        }
+                    }
                 }
                 PendingKey key = PendingKey.of(memory);
                 String memoryAgentId = memory.subject() != null ? memory.subject().id() : null;
                 GraduationContext context = key != null
-                        ? corroborationContext(memory, evidence.get(key), tenantId, memoryAgentId)
+                        ? new GraduationContext(cluster.size() - 1, textSimilarity != null ? cluster.size() - 1 : 0,
+                                                tenantId, memoryAgentId)
                         : new GraduationContext(Integer.MAX_VALUE, 0, tenantId, memoryAgentId);
                 double score = scorer.score(memory, context);
                 if (score < threshold) {
@@ -256,18 +312,32 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                     }
                     continue;
                 }
-
-                graduatedInputs.add(graduatedNode(memory, score, tenantId, agentSubgraphs));
-                existingSourceIds.add(memory.memoryId());
-                pending.remove(memory.memoryId());
+                formed.add(new Cluster(identity, result, score, cluster));
+                for (Memory m : cluster) {
+                    absorbed.add(m.memoryId());
+                    pending.remove(m.memoryId());
+                }
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "Failed to graduate memory "
                                        + memory.memoryId() + " for tenant " + tenantId, e);
             }
         }
 
-        LOG.fine("Experience consolidation: " + graduatedInputs.size() + " memories graduated for tenant=" + tenantId);
-        if (!graduatedInputs.isEmpty()) {
+        for (var entry : strengthenings.entrySet()) {
+            try {
+                strengthen(strengthened.get(entry.getKey()), entry.getValue(), tenantId);
+            } catch (Exception e) {
+                LOG.log(Level.WARNING, "Failed to strengthen node " + entry.getKey() + " for tenant " + tenantId, e);
+            }
+        }
+
+        LOG.fine("Experience consolidation: " + formed.size() + " nodes formed, " + strengthenings.size()
+                 + " strengthened for tenant=" + tenantId);
+        if (!formed.isEmpty()) {
+            List<NodeInput> graduatedInputs = new ArrayList<>();
+            for (Cluster cluster : formed) {
+                graduatedInputs.add(graduatedNode(cluster, tenantId, agentSubgraphs));
+            }
             mindMapStore.addNodes(graduatedInputs, tenantId);
             for (NodeInput input : graduatedInputs) {
                 pendingSignals.add(new AttentionSignal(
@@ -313,18 +383,6 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                           .toList();
     }
 
-    private GraduationContext corroborationContext(Memory memory, List<Memory> evidence,
-                                                   String tenantId, String agentId) {
-        List<Memory> others = evidence == null ? List.of()
-                : evidence.stream().filter(m -> !m.memoryId().equals(memory.memoryId())).toList();
-        int count = others.size();
-        int textSimCount = 0;
-        if (textSimilarity != null && count < minCorroboration) {
-            textSimCount = textSimilarity.countSimilar(memory, others);
-        }
-        return new GraduationContext(count, textSimCount, tenantId, agentId);
-    }
-
     /** True when the memory fails only for lack of corroboration (so new evidence can change it). */
     private boolean wouldGraduateWithCorroboration(Memory memory, String tenantId, String agentId) {
         // Integer.MAX_VALUE means "no entity to corroborate" (gate-exempt, no corroboration
@@ -335,12 +393,143 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     /** A corroboration count above any configured gate. */
     static final int AMPLE_CORROBORATION = 1_000;
 
-    private NodeInput graduatedNode(Memory memory, double score, String tenantId,
-                                    Map<String, String> agentSubgraphs) {
-        GraduationResult result = classifier.classify(memory);
+    /** Design choice: how many recent source memory ids a node keeps (the count is kept separately). */
+    static final int MAX_RECENT_SOURCES = 10;
+    /** Design choice: how many not-yet-learned observations a node keeps for CAPS learning. */
+    static final int MAX_PENDING_OBSERVATIONS = 20;
+
+    /** Comma-separated ids of the most recent source memories, newest last, at most {@link #MAX_RECENT_SOURCES}. */
+    public static final String RECENT_SOURCES = "recent-source-memory-ids";
+    /** Valence sign class of the proposition: positive, negative or neutral. Part of node identity. */
+    public static final String VALENCE_SIGN = "valence-sign";
+    /** What the proposition is about (observed subject, goal or target). Part of node identity. */
+    public static final String IDENTITY_ANCHOR = "identity-anchor";
+    /**
+     * Observations not yet learned from by behavioural synthesis, newest last, at most
+     * {@link #MAX_PENDING_OBSERVATIONS}: {@code emotionType|intensity|pleasure|score} entries
+     * separated by {@code ;} (empty fields where the observation carried none).
+     */
+    public static final String PENDING_OBSERVATIONS = "pending-observations";
+
+    /** One graduating cluster: memories that are evidence for one proposition. */
+    private record Cluster(Identity identity, GraduationResult result, double score, List<Memory> members) {
+        Cluster {members = new ArrayList<>(members);}
+        Memory seed() {return members.get(0);}
+        String sourceText() {return seed().text() != null ? seed().text() : "";}
+    }
+
+    /**
+     * Node identity: (agent, what it is about, cognitive kind, valence sign). The proposition
+     * itself is compared with {@link #sameProposition}. Null for a memory that can only be its
+     * own node (formative memories, and memories with nothing to say what they are about while
+     * text similarity is off).
+     */
+    record Identity(String agentId, String anchor, String kind, String valence) {
+
+        static Identity of(Memory memory, GraduationResult result) {
+            if (memory.subject() == null || "formative-experience".equals(result.cognitiveKind())) {return null;}
+            String anchor = anchorOf(result.properties(), memory.attributes().get(ExperienceAttributeKeys.SUBJECT));
+            String capability = memory.attributes().get(ExperienceAttributeKeys.CAPABILITY);
+            if ("judgment".equals(result.cognitiveKind()) && capability != null && !capability.isBlank() && anchor != null) {
+                // A judgment is about how something went: the capability and its result.
+                anchor = capability.strip().toLowerCase(java.util.Locale.ROOT) + ":" + anchor;
+            }
+            if (anchor == null) {return null;}
+            return new Identity(memory.subject().id(), anchor, result.cognitiveKind(), valenceOf(memory));
+        }
+
+        static Identity of(MindMapNode node) {
+            String agent = node.property("agent-id").orElse(null);
+            String kind = node.property("cognitiveKind").orElse(null);
+            if (agent == null || kind == null || "formative-experience".equals(kind)) {return null;}
+            String anchor = node.property(IDENTITY_ANCHOR).orElse(anchorOf(node.properties(), null));
+            if (anchor == null) {return null;}
+            String valence = node.property(VALENCE_SIGN).orElse(sign(node.pleasure()));
+            return new Identity(agent, anchor, kind, valence);
+        }
+
+        private static String anchorOf(Map<String, String> props, String subject) {
+            for (String v : new String[]{subject, props.get("subject"), props.get("goal"), props.get("target")}) {
+                if (v != null && !v.isBlank()) {return v.strip().toLowerCase(java.util.Locale.ROOT);}
+            }
+            return null;
+        }
+    }
+
+    /**
+     * The valence sign of a memory from the signals already resolved on it: its PAD pleasure,
+     * else an explicit outcome status (success / failure), else the pleasure of its recorded
+     * emotion type (ALMA PAD table). A memory with none of these is "neutral".
+     */
+    static String valenceOf(Memory memory) {
+        if (memory.pleasure() != null && memory.pleasure() != 0.0) {return sign(memory.pleasure());}
+        String status = memory.attributes().get(ExperienceAttributeKeys.OUTCOME_STATUS);
+        if ("success".equalsIgnoreCase(status)) {return "positive";}
+        if ("failure".equalsIgnoreCase(status)) {return "negative";}
+        var emotion = emotionType(memory.attributes().get("emotion-type"));
+        if (emotion.isPresent()) {
+            return sign(io.casehub.neocortex.cognitive.AlmaPadTable.lookup(emotion.get()).pleasure());
+        }
+        return "neutral";
+    }
+
+    static String sign(Double pleasure) {
+        if (pleasure == null || pleasure == 0.0) {return "neutral";}
+        return pleasure > 0 ? "positive" : "negative";
+    }
+
+    private static Optional<io.casehub.neocortex.cognitive.EmotionType> emotionType(String value) {
+        if (value == null || value.isBlank()) {return Optional.empty();}
+        try {
+            return Optional.of(io.casehub.neocortex.cognitive.EmotionType.valueOf(value.strip().toUpperCase(java.util.Locale.ROOT)));
+        } catch (IllegalArgumentException e) {
+            try {
+                return io.casehub.neocortex.cognitive.EmotionType.normalise(value);
+            } catch (RuntimeException ignored) {
+                return Optional.empty();
+            }
+        }
+    }
+
+    /** Same proposition, by the corroboration test; with text similarity off, identity alone decides. */
+    private boolean sameProposition(Memory memory, String otherText) {
+        return textSimilarity == null || textSimilarity.similar(memory.text(), otherText);
+    }
+
+    /**
+     * Confidence of a node held on {@code n} observations: the scorer's noisy-OR over the
+     * observations after the first, from the origin's default value.
+     */
+    static double knowledgeConfidence(io.casehub.neocortex.cognitive.ConfidenceOrigin origin, int n) {
+        return DefaultGraduationScorer.expected(MindMapConfidenceDefaults.defaultValue(origin), Math.max(0, n - 1), 1.0);
+    }
+
+    private static String observationEntry(Memory m, double score) {
+        String emotion = m.attributes().getOrDefault("emotion-type", "");
+        String intensity = m.attributes().getOrDefault("emotion-intensity", "");
+        String pleasure = m.pleasure() != null ? String.valueOf(m.pleasure()) : "";
+        return emotion.replace("|", "").replace(";", "") + "|" + intensity.replace("|", "").replace(";", "")
+               + "|" + pleasure + "|" + score;
+    }
+
+    private static String appendBounded(String existing, List<String> added, String sep, int max) {
+        List<String> all = new ArrayList<>();
+        if (existing != null && !existing.isBlank()) {all.addAll(List.of(existing.split(java.util.regex.Pattern.quote(sep))));}
+        all.addAll(added);
+        while (all.size() > max) {all.removeFirst();}
+        return String.join(sep, all);
+    }
+
+    private NodeInput graduatedNode(Cluster cluster, String tenantId, Map<String, String> agentSubgraphs) {
+        Memory memory = cluster.seed();
+        GraduationResult result = cluster.result();
+        int n = cluster.members().size();
+        double score = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId)) : cluster.score();
 
         Map<String, String> properties = new HashMap<>(result.properties());
         properties.put("source-memory-id", memory.memoryId());
+        properties.put(RECENT_SOURCES, appendBounded(null,
+                cluster.members().stream().map(Memory::memoryId).toList(), ",", MAX_RECENT_SOURCES));
         properties.put("source-text", memory.text() != null ? memory.text() : "");
         properties.put("graduation-score", String.valueOf(score));
         properties.put("event-type",
@@ -348,15 +537,26 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                                ExperienceAttributeKeys.EVENT_TYPE, "unknown"));
         properties.put("agent-id", memory.subject().id());
         properties.put("cognitiveKind", result.cognitiveKind());
+        properties.put(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT, String.valueOf(n));
+        properties.put(io.casehub.neocortex.mindmap.NodeActivity.LAST_OBSERVED, clock.instant().toString());
+        properties.put(PENDING_OBSERVATIONS, appendBounded(null,
+                cluster.members().stream().map(m -> observationEntry(m, score)).toList(), ";", MAX_PENDING_OBSERVATIONS));
+        if (cluster.identity() != null) {
+            properties.put(VALENCE_SIGN, cluster.identity().valence());
+            properties.put(IDENTITY_ANCHOR, cluster.identity().anchor());
+        } else {
+            properties.put(VALENCE_SIGN, valenceOf(memory));
+        }
 
         String agentId = memory.subject().id();
         String subgraphId = agentSubgraphs.computeIfAbsent(agentId,
                 id -> SubgraphUtils.ensureNamedSubgraph(mindMapStore,
                         "cognitive-" + id, SubgraphTypes.COGNITIVE, tenantId));
 
+        var origin = result.confidenceOrigin();
+        var base = MindMapConfidenceDefaults.forOrigin(origin, clock.instant());
         NodeInput nodeInput = NodeInput.of(propositionName(result, memory), subgraphId)
-                                       .withConfidence(MindMapConfidenceDefaults.forOrigin(
-                                               result.confidenceOrigin(), clock.instant()))
+                                       .withConfidence(base.withValue(knowledgeConfidence(origin, n)))
                                        .withProvenance("experience-consolidation")
                                        .withProperties(properties);
 
@@ -364,6 +564,62 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         if (memory.arousal() != null) {nodeInput = nodeInput.withArousal(memory.arousal());}
         if (memory.dominance() != null) {nodeInput = nodeInput.withDominance(memory.dominance());}
         return nodeInput;
+    }
+
+    /** The scorer's score for a memory backed by {@code n} observations in all; 0 when it fails. */
+    private double safeScore(Memory memory, int n, String tenantId) {
+        try {
+            String agentId = memory.subject() != null ? memory.subject().id() : null;
+            return scorer.score(memory, new GraduationContext(n - 1, textSimilarity != null ? n - 1 : 0, tenantId, agentId));
+        } catch (RuntimeException e) {
+            return 0.0;
+        }
+    }
+
+    /**
+     * Records further observations of an existing node: observation count and last observed
+     * time ({@link io.casehub.neocortex.mindmap.NodeActivity}), the bounded recent-source list,
+     * confidence and graduation score recomputed over the new count, and one pending
+     * observation per memory for behavioural synthesis to learn from.
+     */
+    private void strengthen(MindMapNode node, List<Memory> memories, String tenantId) {
+        var activity = io.casehub.neocortex.mindmap.NodeActivity.observed(node, clock.instant());
+        int previous = Math.max(1, parseCount(node.properties().get(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT)));
+        int n = previous + memories.size();
+        Memory latest = memories.get(memories.size() - 1);
+        double oldScore = node.property("graduation-score").map(ExperienceConsolidationPhase::parseDouble).orElse(0.0);
+        double score = Math.max(oldScore, safeScore(latest, n, tenantId));
+
+        Map<String, String> props = new HashMap<>(activity.propertiesToSet());
+        props.put(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT, String.valueOf(n));
+        props.put("graduation-score", String.valueOf(score));
+        props.put(RECENT_SOURCES, appendBounded(
+                node.property(RECENT_SOURCES).orElse(node.property("source-memory-id").orElse("")),
+                memories.stream().map(Memory::memoryId).toList(), ",", MAX_RECENT_SOURCES));
+        props.put(PENDING_OBSERVATIONS, appendBounded(node.property(PENDING_OBSERVATIONS).orElse(""),
+                memories.stream().map(m -> observationEntry(m, score)).toList(), ";", MAX_PENDING_OBSERVATIONS));
+        if (node.property("caps-processed").isPresent() && node.property(BehavioralSynthesisPhase.CAPS_PROCESSED_COUNT).isEmpty()) {
+            // Processed before counts were kept: it has learned from what it held.
+            props.put(BehavioralSynthesisPhase.CAPS_PROCESSED_COUNT, String.valueOf(previous));
+        }
+
+        NodeUpdate update = NodeUpdate.empty().withPropertiesToSet(props);
+        var origin = node.confidence() != null ? node.confidence().origin()
+                                               : io.casehub.neocortex.cognitive.ConfidenceOrigin.INFERRED;
+        var confidence = node.confidence() != null ? node.confidence()
+                                                   : MindMapConfidenceDefaults.forOrigin(origin, clock.instant());
+        update = update.withConfidence(confidence.withValue(
+                Math.max(confidence.value(), knowledgeConfidence(origin, n))));
+        mindMapStore.updateNode(node.id(), update, tenantId);
+    }
+
+    private static int parseCount(String v) {
+        if (v == null) {return 0;}
+        try {return Integer.parseInt(v.trim());} catch (NumberFormatException e) {return 0;}
+    }
+
+    private static double parseDouble(String v) {
+        try {return Double.parseDouble(v.trim());} catch (RuntimeException e) {return 0.0;}
     }
 
     private String propositionName(GraduationResult result, Memory memory) {
@@ -464,13 +720,23 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         return text.substring(0, cut).replaceAll("[\\s,:;.!?-]+$", "") + "…";
     }
 
-    private Set<String> loadExistingSourceMemoryIds(String tenantId) {
-        return mindMapStore.search(
-                MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
-            .stream()
-            .map(n -> n.property("source-memory-id"))
-            .flatMap(Optional::stream)
-            .collect(Collectors.toSet());
+    private List<MindMapNode> loadGraduatedNodes(String tenantId) {
+        return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+                           .stream()
+                           .filter(n -> n.property("source-memory-id").isPresent())
+                           .toList();
+    }
+
+    /** Every memory already held as evidence by a node (its first source and its recent sources). */
+    private static Set<String> sourceMemoryIds(List<MindMapNode> nodes) {
+        Set<String> ids = new java.util.HashSet<>();
+        for (MindMapNode n : nodes) {
+            n.property("source-memory-id").ifPresent(ids::add);
+            n.property(RECENT_SOURCES).ifPresent(v -> {
+                for (String id : v.split(",")) {if (!id.isBlank()) {ids.add(id);}}
+            });
+        }
+        return ids;
     }
 
     private String loadCursor(String tenantId) {

@@ -168,8 +168,12 @@ public class DriveAdaptationPhase implements ConsolidationPhase {
         applyDecay(currentSatisfaction, needConfig);
         saveSatisfaction(needSatisfactionNodes, currentSatisfaction, tenantId);
 
-        var lastNode = newExperiences.get(newExperiences.size() - 1);
-        var lastTimestamp = lastNode.validFrom() != null ? lastNode.validFrom() : clock.instant();
+        Instant lastTimestamp = null;
+        for (var n : newExperiences) {
+            Instant t = evidenceTime(n, n.validFrom());
+            if (t != null && (lastTimestamp == null || t.isAfter(lastTimestamp))) {lastTimestamp = t;}
+        }
+        if (lastTimestamp == null) {lastTimestamp = clock.instant();}
         saveCursor(subgraph.id(), cursorNodeId, lastTimestamp, tenantId);
     }
 
@@ -185,9 +189,29 @@ public class DriveAdaptationPhase implements ConsolidationPhase {
             List<MindMapNode> experienceNodes, Instant lastProcessedTime) {
         if (lastProcessedTime == null) return experienceNodes;
         return experienceNodes.stream()
-            .filter(n -> n.validFrom() != null && n.validFrom().isAfter(lastProcessedTime))
+            .filter(n -> {
+                Instant t = evidenceTime(n, n.validFrom());
+                return t != null && t.isAfter(lastProcessedTime);
+            })
             .toList();
     }
+
+    /**
+     * When the node last received evidence: its creation, or a later re-observation
+     * ({@code NodeActivity.LAST_OBSERVED}). Graduation strengthens one node per proposition
+     * instead of adding a node per episode, so a re-observed node is new evidence again.
+     */
+    private static Instant evidenceTime(MindMapNode node, Instant base) {
+        String observed = node.properties().get(io.casehub.neocortex.mindmap.NodeActivity.LAST_OBSERVED);
+        if (observed == null || observed.isBlank()) {return base;}
+        try {
+            Instant t = Instant.parse(observed.strip());
+            return base == null || t.isAfter(base) ? t : base;
+        } catch (java.time.format.DateTimeParseException e) {
+            return base;
+        }
+    }
+
 
     record DriveReward(double totalReward, int count) {
         DriveReward add(double reward) {

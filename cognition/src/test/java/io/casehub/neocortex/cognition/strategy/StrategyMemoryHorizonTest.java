@@ -34,4 +34,28 @@ class StrategyMemoryHorizonTest {
                           .containsExactly("yesterday", "last week");
         assertThat(memory.recentEvidence("alice", "tenant", 5, null, NOW)).hasSize(3);
     }
+
+    @Test
+    void evidencePastTheHorizonIsRetiredWhenNewEvidenceIsStored() {
+        var memory = new StrategyMemory(new InMemoryCbrRecordStore(), StrategyLearningConfig.defaults());
+        memory.storeEvidence(evidence("alice", "two years ago", Duration.ofDays(730)));
+        memory.storeEvidence(evidence("alice", "last year", Duration.ofDays(300)));
+        memory.storeEvidence(evidence("carol", "carol old", Duration.ofDays(730)));
+        memory.storeEvidence(evidence("alice", "last week", Duration.ofDays(7)), Duration.ofDays(270), NOW);
+
+        assertThat(memory.recentEvidence("alice", "tenant", 10, null, NOW))
+                .extracting(EngagementEvidence::conversationSummary).containsExactly("last week");
+        // Retirement is per agent: Carol's evidence is hers to retire.
+        assertThat(memory.recentEvidence("carol", "tenant", 10, null, NOW)).hasSize(1);
+        assertThat(memory.evidenceCount("alice", "tenant")).isEqualTo(1);
+    }
+
+    @Test
+    void oneRecordPerOccurrenceAndNoHorizonKeepsEverything() {
+        var memory = new StrategyMemory(new InMemoryCbrRecordStore(), StrategyLearningConfig.defaults());
+        for (int i = 0; i < 5; i++) {
+            memory.storeEvidence(evidence("alice", "c" + i, Duration.ofDays(400 + i)), null, NOW);
+        }
+        assertThat(memory.evidenceCount("alice", "tenant")).isEqualTo(5);
+    }
 }

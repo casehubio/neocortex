@@ -133,8 +133,9 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
                 processAgent(agentId, beliefs, newEvidence, tenantId);
                 Instant latestTimestamp = agentCursor;
                 for (var ev : newEvidence) {
-                    if (ev.createdAt() != null && (latestTimestamp == null || ev.createdAt().isAfter(latestTimestamp))) {
-                        latestTimestamp = ev.createdAt();
+                    Instant t = evidenceTime(ev, ev.createdAt());
+                    if (t != null && (latestTimestamp == null || t.isAfter(latestTimestamp))) {
+                        latestTimestamp = t;
                     }
                 }
                 if (latestTimestamp != null && !latestTimestamp.equals(agentCursor)) {
@@ -156,9 +157,29 @@ public class BeliefRevisionPhase implements ConsolidationPhase {
     private List<MindMapNode> filterNewEvidence(List<MindMapNode> evidence, Instant lastProcessedAt) {
         if (lastProcessedAt == null) return evidence;
         return evidence.stream()
-            .filter(n -> n.createdAt() != null && n.createdAt().isAfter(lastProcessedAt))
+            .filter(n -> {
+                Instant t = evidenceTime(n, n.createdAt());
+                return t != null && t.isAfter(lastProcessedAt);
+            })
             .toList();
     }
+
+    /**
+     * When the node last received evidence: its creation, or a later re-observation
+     * ({@code NodeActivity.LAST_OBSERVED}). Graduation strengthens one node per proposition
+     * instead of adding a node per episode, so a re-observed node is new evidence again.
+     */
+    private static Instant evidenceTime(MindMapNode node, Instant base) {
+        String observed = node.properties().get(io.casehub.neocortex.mindmap.NodeActivity.LAST_OBSERVED);
+        if (observed == null || observed.isBlank()) {return base;}
+        try {
+            Instant t = Instant.parse(observed.strip());
+            return base == null || t.isAfter(base) ? t : base;
+        } catch (java.time.format.DateTimeParseException e) {
+            return base;
+        }
+    }
+
 
     private boolean processAgent(String agentId, List<MindMapNode> beliefs,
                                  List<MindMapNode> evidence, String tenantId) {

@@ -33,6 +33,22 @@ class TextSimilarityCorroborator {
         return countByKeywordOverlap(target, candidates);
     }
 
+    /**
+     * Whether two texts state the same thing, by the same test {@link #countSimilar} uses to
+     * decide that one memory corroborates another: embedding cosine at or above the embedding
+     * threshold when a model is available, keyword Jaccard at or above the keyword threshold
+     * otherwise. Graduation uses it to decide whether a memory and a node are the same
+     * proposition, so "same proposition" and "corroborates" cannot disagree.
+     */
+    boolean similar(String a, String b) {
+        if (a == null || b == null || a.isBlank() || b.isBlank()) {return false;}
+        if (embeddingModel != null) {
+            return cosineSimilarity(embeddingModel.embed(a), embeddingModel.embed(b)) >= embeddingThreshold;
+        }
+        Set<String> ta = tokenize(a);
+        return !ta.isEmpty() && jaccardSimilarity(ta, tokenize(b)) >= keywordThreshold;
+    }
+
     private int countByEmbedding(Memory target, List<Memory> candidates) {
         float[] targetEmbedding = embeddingModel.embed(target.text());
         int count = 0;

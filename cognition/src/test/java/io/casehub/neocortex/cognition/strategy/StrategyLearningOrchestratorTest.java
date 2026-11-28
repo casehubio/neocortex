@@ -108,7 +108,7 @@ class StrategyLearningOrchestratorTest {
         assertThat(learned.signalsProcessed()).isEqualTo(3);
         assertThat(learned.casesStored()).isEqualTo(1);
         assertThat(learned.conversationsStored()).contains("case-1");
-        verify(strategyMemory).storeEvidence(any(EngagementEvidence.class));
+        verify(strategyMemory).storeEvidence(any(EngagementEvidence.class), any(), any());
     }
 
     @Test void tick_conversationCorrelation_matchesByCaseId() {
@@ -125,7 +125,7 @@ class StrategyLearningOrchestratorTest {
         assertThat(((StrategyLearningTick.Learned) result).casesStored()).isEqualTo(1);
 
         var captor = ArgumentCaptor.forClass(EngagementEvidence.class);
-        verify(strategyMemory).storeEvidence(captor.capture());
+        verify(strategyMemory).storeEvidence(captor.capture(), any(), any());
         assertThat(captor.getValue().turnCount()).isEqualTo(2);
     }
 
@@ -139,7 +139,7 @@ class StrategyLearningOrchestratorTest {
         orchestrator.tick("agent-1", "tenant-1");
 
         var captor = ArgumentCaptor.forClass(EngagementEvidence.class);
-        verify(strategyMemory).storeEvidence(captor.capture());
+        verify(strategyMemory).storeEvidence(captor.capture(), any(), any());
         assertThat(captor.getValue().avgResponseLength())
                 .isCloseTo(200.0, within(0.01));
         assertThat(captor.getValue().continuationRate())
@@ -162,7 +162,7 @@ class StrategyLearningOrchestratorTest {
         orchestrator.tick("agent-1", "tenant-1");
 
         var captor = ArgumentCaptor.forClass(EngagementEvidence.class);
-        verify(strategyMemory).storeEvidence(captor.capture());
+        verify(strategyMemory).storeEvidence(captor.capture(), any(), any());
         assertThat(captor.getValue().dimensionSnapshots().get("verbosity"))
                 .isCloseTo(0.4, within(0.01));
         assertThat(captor.getValue().dimensionSnapshots().get("formality"))
@@ -202,7 +202,7 @@ class StrategyLearningOrchestratorTest {
         assertThat(learned.conversationsStored()).contains("conv-1");
 
         var captor = ArgumentCaptor.forClass(EngagementEvidence.class);
-        verify(strategyMemory).storeEvidence(captor.capture());
+        verify(strategyMemory).storeEvidence(captor.capture(), any(), any());
         assertThat(captor.getValue().turnCount()).isEqualTo(4);
     }
 
@@ -221,7 +221,7 @@ class StrategyLearningOrchestratorTest {
 
         assertThat(result).isInstanceOf(StrategyLearningTick.Learned.class);
         var captor = ArgumentCaptor.forClass(EngagementEvidence.class);
-        verify(strategyMemory).storeEvidence(captor.capture());
+        verify(strategyMemory).storeEvidence(captor.capture(), any(), any());
         assertThat(captor.getValue().turnCount()).isEqualTo(2);
     }
 
@@ -261,7 +261,7 @@ class StrategyLearningOrchestratorTest {
             storedEvidence.add(inv.getArgument(0));
             return null;
         })
-                .when(testStrategyMemory).storeEvidence(any(EngagementEvidence.class));
+                .when(testStrategyMemory).storeEvidence(any(EngagementEvidence.class), any(), any());
         when(testStrategyMemory.lookup("agent-1", "tenant-1"))
                 .thenAnswer(inv -> Optional.ofNullable(storedProfile.get()));
         when(testStrategyMemory.evidenceCount("agent-1", "tenant-1"))

@@ -388,15 +388,40 @@ Basis: published model for the two strengths (Bjork & Bjork 1992: retrieval stre
 
 ### 9.3 Graduation of experience into belief
 
-An experience becomes a node in the knowledge graph when it is corroborated by other memories from the same agent about the same subject. The memory does not corroborate itself, and other agents' memories do not count. A memory waiting for corroboration is held in a pending set and re-checked when new evidence about its subject arrives.
+An experience becomes knowledge (a node in the knowledge graph) when it is corroborated by other memories from the same agent about the same proposition. The memory does not corroborate itself, and other agents' memories do not count. A memory waiting for corroboration is held in a pending set and re-checked when new evidence about its subject arrives.
 
-Below the corroboration gate (default 2) the score is zero. At or above it:
+**One node per proposition.** A node's identity is (agent, what it is about, cognitive kind, valence sign, proposition). "What it is about" is the observed subject, else the action's goal, else the outcome's capability and result. The valence sign is taken from signals already resolved on the memory: its PAD pleasure, else an explicit outcome status (success, failure), else the pleasure of its recorded emotion type in the ALMA PAD table; a memory with none of these is "neutral". Valence is part of identity so that "helped me" and "insulted me" about one person stay two nodes; dissonance and belief revision need the tension. "Same proposition" is decided by the same test that decides that two memories corroborate each other (`TextSimilarityCorroborator`: embedding cosine at the configured embedding threshold, keyword Jaccard at the configured keyword threshold when no embedding model is available). No new threshold is introduced. With text similarity off (the default) agent, subject, kind and valence sign alone are the identity. Formative memories, and memories with nothing to say what they are about, remain one node each.
+
+**Graduation.** The corroborated cluster (the memory and the other not-yet-consolidated memories with the same identity, from the current window and the pending set) graduates as one node whose observation count is the number of memories in it. Below the corroboration gate (default 2) the score is zero. At or above it:
 
     score = (1 − (1 − c) × 0.75ⁿ) × (0.5 + 0.5 × capacity)
 
-where `c` is the memory's confidence (0.5 when absent), `n` the number of corroborations, and `capacity` the agent's relational complexity. An ordinary observation with two corroborations graduates; with one it does not. Formative memories, and memories with no entity that could be corroborated, are exempt from the gate.
+where `c` is the memory's confidence (0.5 when absent), `n` the number of corroborations in the cluster, and `capacity` the agent's relational complexity. Formative memories, and memories with no entity that could be corroborated, are exempt from the gate. The same evidence is counted once: previously each memory of a cluster became its own node and counted the others as corroboration, so the graph became a copy of the episode store.
 
-Basis: the combination of independent pieces of evidence is noisy-OR (Pearl 1988). That repeated, consistent experience consolidates into semantic knowledge is complementary learning systems (McClelland, McNaughton & O'Reilly 1995). The gate of 2, the 0.75 retention of doubt per corroboration and the capacity term are design choices.
+**Strengthening.** A graduating memory that matches an existing node strengthens it instead of creating another: `NodeActivity.observed` (observation count, last observed), the node's confidence recomputed as the same noisy-OR over its observation count from the origin's default value, `1 − (1 − c₀) × 0.75^(count − 1)`, the graduation score recomputed with `count − 1` corroborations, and the memory id appended to a bounded list of recent sources. The count, not the list, records how much evidence the node holds. Because the count feeds storage strength (§9.2), knowledge held on more evidence also fades more slowly.
+
+**Learning stays per episode.** Behavioural synthesis runs one CAPS learning trial per observation of a node it has not yet learned from (`caps-processed-count` against `observationCount`), each with that observation's emotion type, intensity and valence where the node kept them, otherwise the node's own values. A node marked `caps-processed=true` before counts were kept is treated as having learned from what it held.
+
+Constants:
+
+| Constant | Value | Label |
+|---|---|---|
+| corroboration gate | 2 | design choice |
+| doubt retained per corroboration | 0.75 | design choice |
+| capacity term `0.5 + 0.5 × capacity` | — | design choice |
+| `ExperienceConsolidationPhase.MAX_RECENT_SOURCES` | 10 | design choice |
+| `ExperienceConsolidationPhase.MAX_PENDING_OBSERVATIONS` (observations kept for CAPS learning) | 20 | design choice |
+| identity rule (anchor, kind, valence sign, proposition) | — | design choice |
+
+Basis: the combination of independent pieces of evidence is noisy-OR (Pearl 1988). That episodes are consolidated into slower-learned regularities is the general principle of complementary learning systems (McClelland, McNaughton & O'Reilly 1995); every specific rule and number here is a design choice.
+
+### 9.3a Storage by kind
+
+Three kinds of thing are stored, each bounded by what it is for.
+
+- **State** (what is currently true: a user profile, a mental model of someone, a strategy profile, a narrative state). Identity: who or what it is about. One current record per identity; storing a new one supersedes the previous through the CBR store's lifecycle API, so retrieval returns only the current one and the audit trail is kept (`StateRecords`). The `KEEP_SUPERSEDED_VERSIONS` = 3 most recent superseded versions per identity are kept; older ones are erased record by record. Label: design choice.
+- **Knowledge** (a graduated node). Identity: what it says, about whom (§9.3). One node per proposition; further evidence strengthens it.
+- **Evidence** (something that happened: an episode memory, engagement evidence for one conversation, a disposition transition). Identity: the occurrence. Kept for as long as something reads it. Engagement evidence is retired past the horizon its only reader uses, three of the agent's derived CBR decay half-lives (§9.5); with no derived defaults there is no horizon and nothing is retired. Disposition transition audit records have no reader in this repository; the newest `DispositionEvolutionPhase.KEEP_TRANSITIONS` = 20 per agent are kept. Label: design choice. Episode memories in the experience store are not retired by this design (see the longitudinal audit, finding 14).
 
 ### 9.4 Reflection and temporal focus
 
