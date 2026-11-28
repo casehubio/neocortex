@@ -90,6 +90,31 @@ public final class AnticipationTickParticipant implements CognitionTickParticipa
         return new ProspectEmotions.Prior(fear, hope);
     }
 
+    /**
+     * News of a held event has been appraised. Whether that ends the prospect depends on when
+     * it came. After the event's time any outcome ends it. Before, only news that removes the
+     * prospect does: relief ends a dread and disappointment ends a hope, while a dread
+     * confirmed or a hope encouraged is still ahead. Design choice.
+     */
+    public void outcome(String agentId, String tenantId, @Nullable String observation,
+                        java.util.Set<EmotionType> outcomeEmotions) {
+        var now = clock.instant();
+        var remaining = new java.util.ArrayList<>(held(agentId, tenantId));
+        for (Prospect p : Anticipation.concerning(held(agentId, tenantId), observation)) {
+            boolean past = !p.dueAt().isAfter(now);
+            boolean lifted = p.kind() == EmotionType.FEAR ? outcomeEmotions.contains(EmotionType.RELIEF)
+                                                          : outcomeEmotions.contains(EmotionType.DISAPPOINTMENT);
+            boolean ofThisKind = p.kind() == EmotionType.FEAR
+                    ? outcomeEmotions.contains(EmotionType.RELIEF) || outcomeEmotions.contains(EmotionType.FEARS_CONFIRMED)
+                    : outcomeEmotions.contains(EmotionType.SATISFACTION) || outcomeEmotions.contains(EmotionType.DISAPPOINTMENT);
+            if (lifted || (past && ofThisKind)) {
+                prospects.settle(agentId, tenantId, p.nodeId());
+                remaining.remove(p);
+            }
+        }
+        held.put(key(agentId, tenantId), List.copyOf(remaining));
+    }
+
     public void evictIdle(Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastSeen.entrySet().removeIf(e -> {

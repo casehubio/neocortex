@@ -66,7 +66,14 @@ class StandingProspectsTest {
         }
 
         now.set(EXAM.plus(Duration.ofHours(1)));
-        assertThat(prospects.current("alice", TENANT)).as("once it has happened it is no longer ahead").isEmpty();
+        assertThat(prospects.current("alice", TENANT)).as("its outcome is not yet known").hasSize(1);
+
+        prospects.settle("alice", TENANT, prospects.current("alice", TENANT).getFirst().nodeId());
+        assertThat(prospects.current("alice", TENANT)).as("once the agent knows how it went").isEmpty();
+        assertThat(prospects.current("bob", TENANT)).as("someone who has not heard still waits").hasSize(1);
+
+        now.set(EXAM.plus(Duration.ofDays(2)));
+        assertThat(prospects.current("bob", TENANT)).as("with no word after a day it is let go").isEmpty();
     }
 
     @Test

@@ -1686,7 +1686,20 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 prospects, config.moodEnabled() ? mood : null, config, clock);
         addParticipant(CognitionPhase.FOUNDATION, this.anticipationParticipant);
         if (appraisalParticipant != null) {
-            appraisalParticipant.setStandingPriorSource(anticipationParticipant::priorFor);
+            var participant = this.anticipationParticipant;
+            appraisalParticipant.setStandingPriorSource(new AppraisalTickParticipant.StandingPriorSource() {
+                @Override
+                public io.casehub.neocortex.cognition.appraisal.ProspectEmotions.Prior priorFor(
+                        String agentId, String tenantId, @Nullable String observation) {
+                    return participant.priorFor(agentId, tenantId, observation);
+                }
+
+                @Override
+                public void outcome(String agentId, String tenantId, @Nullable String observation,
+                                    java.util.Set<io.casehub.neocortex.cognitive.EmotionType> outcomeEmotions) {
+                    participant.outcome(agentId, tenantId, observation, outcomeEmotions);
+                }
+            });
             var anticipationText = new io.casehub.neocortex.cognition.anticipation.AnticipationPromptSection(
                     anticipationParticipant, clock);
             appraisalParticipant.addStandingContextSource((agentId, tenantId) -> config.anticipationEnabled()

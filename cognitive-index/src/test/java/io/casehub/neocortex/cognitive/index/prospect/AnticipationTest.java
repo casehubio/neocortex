@@ -94,6 +94,15 @@ class AnticipationTest {
     }
 
     @Test
+    void anEventWhoseTimeHasJustPassedIsHeldAtFullNearnessUntilItsOutcomeIsKnown() {
+        var justPast = event("this morning's exam", Duration.ofHours(-3), -0.8, 1.0);
+        var held = Anticipation.anticipate(List.of(justPast), NOW, CONFIG);
+        assertThat(held).hasSize(1);
+        assertThat(held.getFirst().proximity()).isEqualTo(1.0);
+        assertThat(held.getFirst().intensity()).isCloseTo(0.8, org.assertj.core.data.Offset.offset(1e-9));
+    }
+
+    @Test
     void prospectsAreOrderedStrongestFirst() {
         var prospects = Anticipation.anticipate(List.of(
                 event("holiday", Duration.ofDays(40), 0.6, 1.0),

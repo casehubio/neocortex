@@ -12,6 +12,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -34,6 +35,7 @@ public final class StandingProspects {
     private final Clock clock;
     private final AnticipationConfig config;
     private final Map<String, Double> lastRecorded = new ConcurrentHashMap<>();
+    private final Map<String, Set<String>> settled = new ConcurrentHashMap<>();
 
     /**
      * @param memoryStore where anticipatory affect is written; may be null, in which case
@@ -51,10 +53,25 @@ public final class StandingProspects {
     public List<Prospect> current(String agentId, String tenantId) {
         Instant now = clock.instant();
         var upcoming = store.search(MindMapQuery.of(tenantId, QUERY_LIMIT)
-                                                .withValidAfter(now)
+                                                .withValidAfter(now.minus(config.awaitingOutcome()))
                                                 .withValidBefore(now.plus(config.horizon()))
                                                 .withCallerPrincipal(PrincipalId.agent(agentId)));
-        return Anticipation.anticipate(upcoming, now, config);
+        var settledHere = settled.getOrDefault(agentId + "\u0000" + tenantId, Set.of());
+        return Anticipation.anticipate(upcoming, now, config).stream()
+                           .filter(p -> !settledHere.contains(p.nodeId())).toList();
+    }
+
+    /**
+     * The agent has learned how this event turned out, or that it will not happen. It is no
+     * longer a prospect for this agent, whatever the clock says.
+     */
+    public void settle(String agentId, String tenantId, String nodeId) {
+        settled.computeIfAbsent(agentId + "\u0000" + tenantId, k -> ConcurrentHashMap.newKeySet()).add(nodeId);
+    }
+
+    /** The events this agent has seen settled. */
+    public Set<String> settled(String agentId, String tenantId) {
+        return Set.copyOf(settled.getOrDefault(agentId + "\u0000" + tenantId, Set.of()));
     }
 
     /**
@@ -87,5 +104,6 @@ public final class StandingProspects {
     public void forget(String agentId, String tenantId) {
         String prefix = agentId + "\u0000" + tenantId + "\u0000";
         lastRecorded.keySet().removeIf(k -> k.startsWith(prefix));
+        settled.remove(agentId + "\u0000" + tenantId);
     }
 }

@@ -186,18 +186,13 @@ class S12AnticipationTest {
     }
 
     @Test
-    void theDreadIsDroppedTheMomentTheEventTimeIsReached() {
-        // index OUTCOME - 1 is the tick whose clock reads exactly EXAM
+    void theDreadIsHeldThroughTheEventTimeUntilTheOutcomeIsKnown() {
+        // index OUTCOME - 1 is the tick whose clock reads exactly EXAM; the news comes a tick later
         assertThat(a.d(OUTCOME - 2, "held")).isGreaterThan(0.75);
-        assertThat(a.d(OUTCOME - 1, "held")).isZero();
+        assertThat(a.d(OUTCOME - 1, "held")).isGreaterThanOrEqualTo(a.d(OUTCOME - 2, "held"));
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 20: news of a dreaded event that arrives after the event's time is not "
-            + "settled against the dread. StandingProspects.current only returns events still ahead (withValidAfter(now)), "
-            + "so the prospect, its mood bias and its prior vanish at the event's own instant, before any outcome is known. "
-            + "An hour later 'the final exam went badly' is appraised as FEAR 0.72, not FEARS_CONFIRMED; 'the final exam has "
-            + "been cancelled' as JOY 0.63, HOPE 0.54, INTEREST 0.43, not RELIEF. The same bad news six hours before the "
-            + "exam gives FEARS_CONFIRMED.")
+    // Was finding 20 of the audit; fixed by holding a prospect until its outcome is known.
     @Test
     void newsJustAfterTheEventSettlesTheDread() {
         assertThat(a.at(OUTCOME).get("emotions").toString()).contains("FEARS_CONFIRMED");

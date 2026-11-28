@@ -165,6 +165,57 @@ class AnticipationSequenceTest {
     }
 
     @Test
+    void newsArrivingJustAfterTheEventIsStillItsOutcome() {
+        clock.now = EXAM.minus(Duration.ofHours(6));
+        tick(null);
+
+        // The exam's time passes with no word: the dread is still held.
+        clock.now = EXAM.plus(Duration.ofHours(1));
+        tick(null);
+        assertThat(core.anticipationParticipant().held(AGENT, TENANT)).hasSize(1);
+        assertThat(prompt()).contains("Final exam has happened and you do not yet know how it went");
+
+        outcomeConduciveness = -0.8;
+        tick("The final exam results are out and you have failed.");
+        assertThat(emotions()).contains(EmotionType.FEARS_CONFIRMED);
+        assertThat(core.anticipationParticipant().held(AGENT, TENANT)).as("the outcome ends the prospect").isEmpty();
+
+        clock.now = clock.now.plus(Duration.ofHours(1));
+        tick(null);
+        assertThat(prompt()).doesNotContain("do not yet know");
+    }
+
+    @Test
+    void reliefEndsADreadAndIsNotFeltTwice() {
+        clock.now = EXAM.minus(Duration.ofHours(6));
+        tick(null);
+        outcomeConduciveness = 0.8;
+        tick("The final exam has been cancelled and everyone passes.");
+        assertThat(emotions()).contains(EmotionType.RELIEF);
+
+        clock.now = clock.now.plus(Duration.ofHours(1));
+        tick(null);
+        assertThat(core.anticipationParticipant().held(AGENT, TENANT)).isEmpty();
+        assertThat(mood.currentMood(AGENT, TENANT).orElseThrow()).isNotNull();
+        clock.now = clock.now.plus(Duration.ofHours(1));
+        tick("Someone mentions the final exam being cancelled again.");
+        assertThat(emotions()).doesNotContain(EmotionType.RELIEF);
+    }
+
+    @Test
+    void badNewsBeforeTheEventLeavesItStillAhead() {
+        clock.now = EXAM.minus(Duration.ofHours(6));
+        tick(null);
+        outcomeConduciveness = -0.8;
+        tick("The final exam will include the chapters nobody revised.");
+        assertThat(emotions()).contains(EmotionType.FEARS_CONFIRMED);
+
+        clock.now = clock.now.plus(Duration.ofHours(1));
+        tick(null);
+        assertThat(core.anticipationParticipant().held(AGENT, TENANT)).as("it is still to come").hasSize(1);
+    }
+
+    @Test
     void onceTheEventHasPassedItNoLongerWeighsOnMood() {
         // Mood moves toward its settling point as time passes, so the hours have to pass.
         clock.now = EXAM.minus(Duration.ofHours(30));

@@ -50,9 +50,15 @@ public final class AnticipationPromptSection implements CognitionPromptRenderer 
         var lines = new ArrayList<String>();
         for (Prospect p : participant.held(context.agentId(), context.tenantId())) {
             if (lines.size() >= MAX_PROSPECTS || p.intensity() < MENTION) {break;}
-            lines.add(capitalise(p.name()) + " is " + distance(p.timeUntil(now)) + ". " + feeling(p));
+            boolean past = !p.dueAt().isAfter(now);
+            lines.add(past ? capitalise(p.name()) + " has happened and you do not yet know how it went. " + awaiting(p)
+                           : capitalise(p.name()) + " is " + distance(p.timeUntil(now)) + ". " + feeling(p));
         }
         return lines.isEmpty() ? null : String.join(" ", lines);
+    }
+
+    static String awaiting(Prospect p) {
+        return p.kind() == EmotionType.FEAR ? "You fear the worst." : "You are hoping it went well.";
     }
 
     static String feeling(Prospect p) {

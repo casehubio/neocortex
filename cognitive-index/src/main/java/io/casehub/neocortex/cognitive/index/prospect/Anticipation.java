@@ -51,13 +51,15 @@ public final class Anticipation {
 
     /**
      * The prospects among the given upcoming events, strongest first. An event is a prospect
-     * when it is still ahead, within the horizon, and expected to be good or bad.
+     * when it is still ahead or its outcome is still awaited, within the horizon, and expected
+     * to be good or bad.
      */
     public static List<Prospect> anticipate(List<? extends MindMapNode> upcoming, Instant now, AnticipationConfig config) {
         var prospects = new ArrayList<Prospect>();
         for (MindMapNode node : upcoming) {
             Instant due = node.validFrom();
-            if (due == null || !due.isAfter(now)) {continue;}
+            // An event whose time has just passed is still a prospect while its outcome is unknown.
+            if (due == null || !due.isAfter(now.minus(config.awaitingOutcome()))) {continue;}
             Duration until = Duration.between(now, due);
             if (until.compareTo(config.horizon()) > 0) {continue;}
 

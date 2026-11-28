@@ -45,6 +45,13 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     @FunctionalInterface
     public interface StandingPriorSource {
         ProspectEmotions.Prior priorFor(String agentId, String tenantId, @org.jspecify.annotations.Nullable String observation);
+
+        /**
+         * The appraisal of this observation produced these outcome emotions from a held prior.
+         * The source decides which of its prospects that settles.
+         */
+        default void outcome(String agentId, String tenantId, @org.jspecify.annotations.Nullable String observation,
+                             java.util.Set<io.casehub.neocortex.cognitive.EmotionType> outcomeEmotions) {}
     }
 
     private volatile @org.jspecify.annotations.Nullable StandingPriorSource standingPriorSource;
@@ -278,6 +285,16 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                                                Math.max(prior.hope(), heldPrior.hope()));
         }
         result = ProspectEmotions.resolve(result, prior);
+        if (standing != null) {
+            var outcomes = java.util.EnumSet.noneOf(io.casehub.neocortex.cognitive.EmotionType.class);
+            for (var e : result.emotions()) {
+                switch (e.type()) {
+                    case RELIEF, FEARS_CONFIRMED, SATISFACTION, DISAPPOINTMENT -> outcomes.add(e.type());
+                    default -> { }
+                }
+            }
+            if (!outcomes.isEmpty()) {standing.outcome(context.agentId(), context.tenantId(), observation, outcomes);}
+        }
 
         io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;
         if (assessment != null) {
