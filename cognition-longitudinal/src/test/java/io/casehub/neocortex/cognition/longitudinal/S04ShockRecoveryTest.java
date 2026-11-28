@@ -90,9 +90,7 @@ class S04ShockRecoveryTest {
         assertThat(recovery("drive_composite").recovered()).isTrue();
     }
 
-    @Disabled("FINDING 2: regulation fatigue never recovers. One safety-gated regulation charges the pool to 0.0281; "
-            + "600 quiet minutes later it is still 0.0281, while mood was back to baseline (|P|<0.01) 70 minutes after "
-            + "the event.")
+    // Was finding 2 of the audit; fixed by letting the pool recover with the clock.
     @Test
     void regulationFatigueRecovers() {
         assertThat(recovery("pool").recovered()).isTrue();

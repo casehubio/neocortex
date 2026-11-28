@@ -149,10 +149,9 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
         SearchFatigueEffects fatigueEffects = config.fatigueEffects();
         if (fatigueEffects != null && cognitiveResourcePool != null) {
             var poolConfig = defaults.cognitiveResourcePoolConfig();
+            // Recovery is the pool's own, by the clock; only effort is charged here.
             if (compositeIntensity > config.extremePeak()) {
                 cognitiveResourcePool.recordEffort(agentId, tenantId, 1.0);
-            } else if (poolConfig != null) {
-                cognitiveResourcePool.recordRecovery(agentId, tenantId, poolConfig.recoveryRate());
             }
             double depletion = cognitiveResourcePool.currentDepletion(agentId, tenantId);
             if (depletion > 0.0) {

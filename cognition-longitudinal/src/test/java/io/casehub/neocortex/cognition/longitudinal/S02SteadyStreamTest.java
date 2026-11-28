@@ -87,11 +87,7 @@ class S02SteadyStreamTest {
         }
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 2: the shared resource pool never recovers for an agent without PID-5 facets (with facets it recovers 0.40-0.56 a tick and can never hold regulation fatigue; see S07). Mild negative stream: depletion 0.0036 "
-            + "after one exchange, 0.2338 at 100, 0.4385 at 300, still rising 0.0007 per exchange; after 300 quiet minutes "
-            + "it is exactly 0.4385. Recovery is only called on a tick that has a fresh appraisal (regulation below its noise "
-            + "floor or a null result) or from the search budget when SearchBudgetConfig.fatigueEffects is set, which the "
-            + "derived defaults leave null.")
+    // Was finding 2 of the audit; fixed by letting the pool recover with the clock.
     @Test
     void resourcePoolReachesEquilibriumAndRecovers() {
         double slope = (neg.d(STREAM - 1, "pool") - neg.d(STREAM - 51, "pool")) / 50;

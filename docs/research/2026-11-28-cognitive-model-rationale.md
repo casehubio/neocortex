@@ -295,6 +295,8 @@ Basis: published model for effort drawing on a limited resource (Hockey 1997, co
 
 ---
 
+**The effort pool recovers with the clock.** Effort spent on regulation and on intense search accumulates in one pool (motivated by Hockey's 1997 compensatory-control framework; the single shared pool is a design choice). The pool restores `recoveryRate` units per minute of clock time, default 0.5, so a fully spent pool of 10 is restored in twenty minutes. Recovery does not depend on how often the host ticks or on which code path a tick takes. The minute as the unit is a design choice. The long-run audit found the earlier per-call recovery never ran for some agents: fatigue of 0.44 was unchanged after 300 quiet minutes.
+
 ## 6. Cognitive dissonance
 
 Consolidation detects contradictions between beliefs, or between beliefs and behavioural patterns, and stores them as tensions.

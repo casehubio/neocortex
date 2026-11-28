@@ -93,7 +93,7 @@ final class InteractionHarness {
         when(drives.currentDrives(anyString(), anyString())).thenAnswer(inv -> Optional.of(
                 new DriveProfile(inv.getArgument(0), inv.getArgument(1), Map.of(), 0.0, DriveAxis.CURIOSITY, Instant.now())));
         defaults = EffectiveCognitiveDefaults.forTesting(o.profiles.toArray(new CognitiveDefaults[0]));
-        pool = new DefaultCognitiveResourcePool(defaults);
+        pool = new DefaultCognitiveResourcePool(defaults, clock);
         dynamics = new InteractionDynamics(InteractionDynamicsConfig.defaults(), clock);
         var b = CognitivePipelineBuilder.create(mood, drives)
                 .config(o.config)

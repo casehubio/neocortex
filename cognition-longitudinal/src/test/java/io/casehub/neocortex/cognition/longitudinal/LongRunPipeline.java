@@ -105,7 +105,7 @@ public final class LongRunPipeline {
     public final InMemoryCbrRecordStore cbr = new InMemoryCbrRecordStore();
     public final InMemoryCapsEngine caps = new InMemoryCapsEngine();
     public final EffectiveCognitiveDefaults defaults = EffectiveCognitiveDefaults.forTesting();
-    public final DefaultCognitiveResourcePool pool = new DefaultCognitiveResourcePool(defaults);
+    public final DefaultCognitiveResourcePool pool = new DefaultCognitiveResourcePool(defaults, clock);
     public final MoodOrchestrator mood;
     public final DriveOrchestrator drives;
     public final CuriosityDrive curiosity;

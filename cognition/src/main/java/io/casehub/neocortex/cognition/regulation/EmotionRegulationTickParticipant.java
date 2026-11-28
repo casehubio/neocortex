@@ -285,10 +285,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         double regulationEffort = alpha * maxDiscrepancy / D_MAX;
 
         if (regulationEffort < EFFORT_NOISE_FLOOR) {
-            if (cognitiveResourcePool != null && effectiveDefaults != null) {
-                var poolConfig = effectiveDefaults.forAgentOrDefaults(context.tenantId(), context.agentId()).cognitiveResourcePoolConfig();
-                if (poolConfig != null) cognitiveResourcePool.recordRecovery(context.agentId(), context.tenantId(), poolConfig.recoveryRate());
-            }
+            // Nothing to regulate. The pool recovers with time by itself.
             return;
         }
 
@@ -555,12 +552,6 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         result.strategy().name(), dominantType), context.agentId(), context.tenantId());
             }
         } else {
-            if (cognitiveResourcePool != null && effectiveDefaults != null) {
-                var poolConfig = effectiveDefaults.forAgentOrDefaults(context.tenantId(), context.agentId()).cognitiveResourcePoolConfig();
-                if (poolConfig != null) {
-                    cognitiveResourcePool.recordRecovery(context.agentId(), context.tenantId(), poolConfig.recoveryRate());
-                }
-            }
         }
         return result;
     }

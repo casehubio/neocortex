@@ -90,4 +90,30 @@ class DefaultCognitiveResourcePoolTest {
         pool.recordEffort("a1", "t1", 0.0);
         assertEquals(0.0, pool.currentDepletion("a1", "t1"));
     }
+
+    @Test
+    void anAgentLeftAloneRecoversWithTheClockHoweverOftenItIsAsked() {
+        var now = new java.util.concurrent.atomic.AtomicReference<>(java.time.Instant.parse("2026-11-28T10:00:00Z"));
+        var clock = new java.time.Clock() {
+            @Override public java.time.ZoneId getZone() {return java.time.ZoneOffset.UTC;}
+            @Override public java.time.Clock withZone(java.time.ZoneId zone) {return this;}
+            @Override public java.time.Instant instant() {return now.get();}
+        };
+        var timed = new DefaultCognitiveResourcePool(io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(), clock);
+        timed.recordEffort("a1", "t1", 5.0);
+        double spent = timed.currentDepletion("a1", "t1");
+        for (int i = 0; i < 100; i++) {timed.currentDepletion("a1", "t1");}
+        assertEquals(spent, timed.currentDepletion("a1", "t1"), 1e-12, "asking does not restore anything");
+
+        now.set(now.get().plus(java.time.Duration.ofMinutes(4)));
+        double partly = timed.currentDepletion("a1", "t1");
+        assertTrue(partly < spent && partly > 0.0);
+
+        now.set(now.get().plus(java.time.Duration.ofMinutes(30)));
+        assertEquals(0.0, timed.currentDepletion("a1", "t1"), 1e-12);
+
+        timed.recordEffort("a1", "t1", 1.0);
+        assertTrue(timed.currentDepletion("a1", "t1") > 0.0, "effort after a rest starts from nothing, not from before");
+        assertTrue(timed.currentDepletion("a1", "t1") < partly);
+    }
 }
