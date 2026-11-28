@@ -86,9 +86,10 @@ choices.
 
 Dual-process theory (Groves & Thompson 1970): a repeated stimulus engages a stimulus-specific
 decremental process (habituation) and a non-specific state process (sensitisation) at once; the
-observed response is their combination. Intense, aversive stimuli recruit the state process;
-mild ones mainly habituate. Sensitisation decays spontaneously and is not specific to the exact
-stimulus.
+observed response is their combination. Strong stimuli recruit the state process; weak ones
+mainly habituate. Sensitisation is transient and, being a general state, not specific to the exact
+stimulus. (The theory speaks of stimulus strength, not of aversiveness; treating a provoking act
+as a "strong" stimulus is this document's reading.)
 
 The code keeps the existing habituation rule (`HabituationResponse`, `remaining = (1 − rate(1 −
 intensity))^repetitions`) and adds two things.
@@ -116,9 +117,11 @@ both.
 
 ## 4. Irritation: accumulation, spill-over, recovery
 
-A leaky integrator per partner and one general store (General Aggression Model: affect and arousal
-from one provocation persist into the next encounter, Anderson & Bushman 2002; residual arousal
-from one source intensifies the reaction to a later one, Zillmann 1971, excitation transfer).
+A leaky integrator per partner and one general store. Motivation: in the General Aggression Model,
+situational inputs such as provocation act on aggression through internal states of affect,
+arousal and cognition (Anderson & Bushman 2002); that review does not itself model how long those
+states carry over. Residual arousal from one source intensifies the reaction to a later one
+(Zillmann 1971, excitation transfer). Holding the state in a leaky integrator is a design choice.
 
 Between turns, `I ← I·exp(−Δt/τ_I)` with `τ_I = 30 min × leak`, and `G ← G·exp(−Δt/10 min)`.
 On a partner turn:
@@ -150,15 +153,17 @@ neutral at 0.5:
 
 Hostile agents gain irritation faster and hold it longer; labile ones gain it faster and lose it
 faster; better reappraisers gain less and lose it faster. Basis: published finding for the
-directions (PID-5 facet definitions, Krueger et al. 2012; reappraisal lowers experienced negative
-emotion, Gross 1998). Coefficients and clamps are design choices. No new derived field was needed.
+directions (PID-5 facet definitions, Krueger et al. 2012; reappraisal lowered reported disgust
+during a disgust-eliciting film, Gross 1998). Coefficients and clamps are design choices. No new derived field was needed.
 
 **Depletion.** The shared `CognitiveResourcePool` depletion `d` raises the gain (`× (1 + 0.8d)`),
 raises the anger-family gain under provocation, draws patience faster, and lowers the
 short-temper threshold. Basis: published finding that depleted self-control increases aggressive
 responding to provocation (DeWall, Baumeister, Stillman & Gailliot 2007), with the caution that
-the general ego-depletion effect failed a multi-lab replication (Hagger et al. 2016); the shared
-pool itself follows Hockey (1997). All sizes are design choices.
+the general ego-depletion effect failed a multi-lab replication (Hagger et al. 2016: d = 0.04,
+confidence interval including zero). The shared pool is a design choice motivated by Hockey's
+(1997) compensatory-control framework, in which keeping performance up under load costs effort;
+Hockey does not specify a single depletable pool. All sizes are design choices.
 
 **Short-tempered.** `E ≥ 0.45·(1 − 0.4d)`, or patience ≤ 0.2 with `E` at half that threshold.
 Design choice.
@@ -192,9 +197,10 @@ and more pressing) is a design choice motivated by the appraisal dimensions of a
 0.4·balance, 0.4, 2.5)` divides both the irritation gain and the patience draw. Trust and intimacy
 come from the agent's relational schema of the partner (MindMap overlay, already resolved by the
 appraisal participant) or from a `StandingSource`; `balance` is (positive − negative) / (total + 1)
-from the user model's counts for that partner. Basis: published finding that people in close,
-satisfying relationships explain a partner's negative act in ways that lessen its impact
-(Bradbury & Fincham 1990); sizes are design choices.
+from the user model's counts for that partner. Basis: published finding, from married couples,
+that satisfied spouses explain a partner's negative behaviour more benignly than dissatisfied
+spouses do (Bradbury & Fincham 1990, a review of mostly correlational studies); extending it to
+trust and intimacy with any partner, and every size, are design choices.
 
 ## 6. Relevance and tangents
 
@@ -258,8 +264,9 @@ After habituation, for anger, reproach, hate and resentment:
 The form raises an intensity toward 1 without reaching it. When a provoking act (`w ≥ 0.1`) meets
 standing irritation (`E ≥ 0.15`) and the appraisal produced no anger-family emotion, irritation is
 voiced as anger at `E·w·(1 + sensitisation term)`. Basis: published finding for the direction
-(residual irritation and sensitisation raise the response to the next provocation: Anderson &
-Bushman 2002; Zillmann 1971; Groves & Thompson 1970); the form and constants are design choices.
+(an angry internal state makes aggressive responding more likely, Anderson & Bushman 2002;
+residual arousal intensifies the next reaction, Zillmann 1971; sensitisation raises the response
+to later stimuli, Groves & Thompson 1970); the form and constants are design choices.
 
 ## 10. Regulation
 
@@ -282,7 +289,8 @@ choices.
 - **Through the existing emotion path.** The amplified anger reaches mood through the core's
   appraisal-to-mood bridge, unchanged.
 - **Standing bias for the persisting condition.** Source `interaction-irritation`; bias
-  `0.4 × M × (−0.51, +0.59, +0.25)` (the ALMA direction of anger, Gebhard 2005), with `M` the
+  `0.4 × M × (−0.51, +0.59, +0.25)` (given as the ALMA direction of anger, Gebhard 2005; these
+  three values were not checked against the paper), with `M` the
   strongest current effective irritation or `0.5·G`; refreshed every tick by a foundation-phase
   participant and after every partner turn, cleared below 0.05. Replaced, not added, like the
   existing goal and dissonance biases.
@@ -337,11 +345,20 @@ table; no existing section declared one.
 | Short-tempered | `pattern` | prompt, journal, NEGATIVE relationship signal |
 | Capability | `CognitionCore.capabilityManifest` | `interaction-dynamics` entry, live only when wired (`manifestListsTheCapability…`) |
 
+## 14a. Situation inputs to the personality network
+
+Three input nodes in the CAPS topology stand for what builds up in an exchange. `InteractionDynamics.capsInputs` sets them; regulation merges them with the appraisal's own situation classification.
+
+| Input | Set to | Connections | Status |
+|---|---|---|---|
+| `goal_obstruction` | 0.2 × min(3, run of unwelcome tangents) × (1 + 0.5 × (1 − patience)) | BAS +0.25, assert +0.30, arousal +0.25, reward expectation −0.20 | Directions: thwarting inclines toward pushing back (Dollard et al. 1939; Berkowitz 1989), anger is approach-related (Carver & Harmon-Jones 2009), an expected reward that does not come is arousing and lowers reward expectation (Amsel 1958). These four citations were given from memory and are not in section 16's checks. All magnitudes are design choices |
+| `monotony` | the agent's boredom, when 0.2 or more | reward expectation −0.25, arousal −0.20, withdraw +0.25 | Directions: boredom as wanting and being unable to engage (Eastwood et al. 2012), and as a push to leave the activity (Bench & Lench 2013); also from memory, not checked. Lower arousal is a design choice: boredom can also be restless, which this does not capture |
+| `interrupted` | 0.6 on the turn the partner cut in | assert +0.25, other's reliability −0.15, arousal +0.15 | Design choice throughout; no source checked |
+
 ## 15. What is not here
 
-- No input node in the CAPS topology stands for goal obstruction by another, monotony or
-  conversational drift. Tangents and boredom therefore reach CAPS only indirectly.
-- History lives in memory only; it is evicted when idle and not persisted across restarts.
+- History lives in memory only. `InteractionDynamics.snapshot` and `restore` give a host a
+  save point for it; nothing writes it anywhere, and it is evicted when idle.
 - Act classification and relevance are lexical. Paraphrase is caught only through an injected
   similarity function.
 - No experiment has measured any of these magnitudes. Section 4's depletion effect rests on a
@@ -357,46 +374,95 @@ Berlyne, D. E. (1960). *Conflict, Arousal, and Curiosity*. McGraw-Hill.
 
 Bradbury, T. N., & Fincham, F. D. (1990). Attributions in marriage: review and critique. *Psychological Bulletin*, 107, 3–33.
 
-Broder, A. Z. (1997). On the resemblance and containment of documents. *Proceedings of Compression and Complexity of Sequences 1997*. IEEE.
+Broder, A. Z. (1997). On the resemblance and containment of documents. *Proceedings of Compression and Complexity of Sequences 1997*, 21–29. IEEE Computer Society.
 
 DeWall, C. N., Baumeister, R. F., Stillman, T. F., & Gailliot, M. T. (2007). Violence restrained: effects of self-regulation and its depletion on aggression. *Journal of Experimental Social Psychology*, 43, 62–76.
 
 Eastwood, J. D., Frischen, A., Fenske, M. J., & Smilek, D. (2012). The unengaged mind: defining boredom in terms of attention. *Perspectives on Psychological Science*, 7, 482–495.
 
-Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*.
+Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*, 29–36. ACM.
 
 Gottman, J. M. (1979). *Marital Interaction: Experimental Investigations*. Academic Press.
 
 Gouldner, A. W. (1960). The norm of reciprocity: a preliminary statement. *American Sociological Review*, 25, 161–178.
 
-Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), *Syntax and Semantics 3: Speech Acts*. Academic Press.
+Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), *Syntax and Semantics 3: Speech Acts* (pp. 41–58). Academic Press.
 
-Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2, 271–299.
+Gross, J. J. (1998). Antecedent- and response-focused emotion regulation: divergent consequences for experience, expression, and physiology. *Journal of Personality and Social Psychology*, 74, 224–237.
 
 Gross, J. J., & Levenson, R. W. (1993). Emotional suppression: physiology, self-report, and expressive behavior. *Journal of Personality and Social Psychology*, 64, 970–986.
 
 Groves, P. M., & Thompson, R. F. (1970). Habituation: a dual-process theory. *Psychological Review*, 77, 419–450.
 
-Hagger, M. S., et al. (2016). A multilab preregistered replication of the ego-depletion effect. *Perspectives on Psychological Science*, 11, 546–573.
+Hagger, M. S., Chatzisarantis, N. L. D., et al. (2016). A multilab preregistered replication of the ego-depletion effect. *Perspectives on Psychological Science*, 11, 546–573.
 
-Hockey, G. R. J. (1997). Compensatory control in the regulation of human performance under stress and high workload. *Biological Psychology*, 45, 73–93.
+Hockey, G. R. J. (1997). Compensatory control in the regulation of human performance under stress and high workload: a cognitive-energetical framework. *Biological Psychology*, 45, 73–93.
 
 Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine*, 42, 1879–1890.
 
 Lazarus, R. S. (1991). *Emotion and Adaptation*. Oxford University Press.
 
-Litman, J. A. (2005). Curiosity and the pleasures of learning. *Cognition and Emotion*, 19, 793–814.
+Litman, J. A. (2005). Curiosity and the pleasures of learning: wanting and liking new information. *Cognition and Emotion*, 19, 793–814.
 
 Marcus-Newhall, A., Pedersen, W. C., Carlson, M., & Miller, N. (2000). Displaced aggression is alive and well: a meta-analytic review. *Journal of Personality and Social Psychology*, 78, 670–689.
 
 Ohbuchi, K., Kameda, M., & Agarie, N. (1989). Apology as aggression control: its role in mediating appraisal of and response to harm. *Journal of Personality and Social Psychology*, 56, 219–227.
 
-Rankin, C. H., et al. (2009). Habituation revisited. *Neurobiology of Learning and Memory*, 92, 135–138.
+Rankin, C. H., et al. (2009). Habituation revisited: an updated and revised description of the behavioral characteristics of habituation. *Neurobiology of Learning and Memory*, 92, 135–138.
 
 Richards, J. M., & Gross, J. J. (2000). Emotion regulation and memory: the cognitive costs of keeping one's cool. *Journal of Personality and Social Psychology*, 79, 410–424.
 
-Roseman, I. J. (1996). Appraisal determinants of emotions. *Cognition and Emotion*, 10, 241–277.
+Roseman, I. J. (1996). Appraisal determinants of emotions: constructing a more accurate and comprehensive theory. *Cognition and Emotion*, 10, 241–277.
 
 Thompson, R. F., & Spencer, W. A. (1966). Habituation: a model phenomenon for the study of neuronal substrates of behavior. *Psychological Review*, 73, 16–43.
 
 Zillmann, D. (1971). Excitation transfer in communication-mediated aggressive behavior. *Journal of Experimental Social Psychology*, 7, 419–434.
+
+## 17. Citation checks
+
+Checked on 2026-11-28 by web search against publisher, PubMed, repository and author records. Direct
+page fetches were not available in the checking environment, so claims were checked against the
+abstracts as returned by those searches; where a work has no abstract (books, Zillmann 1971) the
+claim was checked against consistent secondary descriptions and is marked so. No citation was
+read in full text.
+
+**Confirmed as stated** (bibliographic details and the claim made here): Berkowitz 1989 (aversive
+events and aggression; cognitive-neoassociationistic reformulation); Berlyne 1960 (specific versus
+diversive exploration; book, secondary descriptions); DeWall et al. 2007 (depletion raised
+aggression, and only when participants were insulted); Eastwood et al. 2012 (definition quoted in
+the abstract); Gottman 1979 (negative-affect reciprocity in dissatisfied couples; book, secondary
+descriptions); Gouldner 1960 (includes a negative norm of reciprocity, return of injuries;
+secondary descriptions); Gross & Levenson 1993 (suppression reduced expressive behaviour and raised
+sympathetic activation; no effect on reported disgust per later citing papers); Krueger et al.
+2012; Lazarus 1991 (other-accountability in anger; book, secondary descriptions); Litman 2005
+(interest- and deprivation-type curiosity; secondary descriptions); Marcus-Newhall et al. 2000
+(robust displaced aggression in provoked participants, mean effect about +0.54); Ohbuchi et al.
+1989 (apology reduced aggression via impression and emotional mitigation; weaker for severe harm);
+Rankin et al. 2009; Richards & Gross 2000 (suppression, not reappraisal, impaired memory); Roseman
+1996 (other-person agency differentiates other-directed emotions such as anger); Thompson & Spencer
+1966; Zillmann 1971 (bibliographic details confirmed; the article has no abstract, claim checked
+against secondary descriptions of excitation transfer only).
+
+**Corrected:**
+- Anderson & Bushman 2002: the review does not say affect and arousal "persist into the next
+  encounter"; restated as GAM's mediation by affect, arousal and cognition, with persistence
+  labelled a design choice (sections 4 and 9).
+- Bradbury & Fincham 1990: restated as a finding about satisfied versus dissatisfied spouses,
+  mostly correlational; extension to any partner labelled a design choice.
+- Groves & Thompson 1970: the theory concerns stimulus strength; "intense, aversive" changed to
+  "strong", with the reading of provocation as a strong stimulus marked as ours.
+- Gross 1998: the reference pointed to the *Review of General Psychology* review; the finding
+  that reappraisal lowers reported negative emotion is reported in Gross (1998) *JPSP* 74,
+  224–237 (verified), which now replaces it, and the claim is stated for that study (disgust).
+- Hockey 1997: "the shared pool follows Hockey" overstated it; now a design choice motivated by
+  compensatory control. Full title added.
+- Hagger et al. 2016: second author added; effect size (d = 0.04) stated.
+- Broder 1997: pages 21–29 added.
+- Grice 1975: pages 41–58 added.
+- Gebhard 2005: pages 29–36 added.
+- Litman 2005, Rankin et al. 2009, Roseman 1996: full titles restored (no change to claims).
+
+**Removed:** none.
+
+**Not checked:** the ALMA anger PAD values (−0.51, +0.59, +0.25) attributed to Gebhard 2005 — the
+paper exists as cited, but the table could not be reached.

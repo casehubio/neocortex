@@ -23,7 +23,30 @@ public record AppraisalContext(
         @Nullable RelationalSchema targetSchema,
         @Nullable List<PersonalityFacet> personalityFacets,
         @Nullable SituationalModeContext situationalMode,
-        @Nullable String interactionContext) {
+        @Nullable String interactionContext,
+        @Nullable String standingContext) {
+
+    /**
+     * Without standing context: what the agent is already carrying into the moment (what it
+     * is dreading or hoping for, where it stands with the people around it) is not described
+     * to the appraisal.
+     */
+    public AppraisalContext(
+            String agentId,
+            PerceivedSituation situation,
+            List<Drive> drives,
+            AppraisalWeights weights,
+            HabituationConfig habituationConfig,
+            HabituationState habituation,
+            MoodState currentMood,
+            @Nullable DispositionAxes dispositionAxes,
+            @Nullable RelationalSchema targetSchema,
+            @Nullable List<PersonalityFacet> personalityFacets,
+            @Nullable SituationalModeContext situationalMode,
+            @Nullable String interactionContext) {
+        this(agentId, situation, drives, weights, habituationConfig, habituation, currentMood,
+             dispositionAxes, targetSchema, personalityFacets, situationalMode, interactionContext, null);
+    }
 
     /**
      * Without interaction context: what has been building up with the interaction partner

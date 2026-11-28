@@ -49,6 +49,32 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
     private volatile @org.jspecify.annotations.Nullable StandingPriorSource standingPriorSource;
 
+    /**
+     * Describes something the agent is already carrying into the moment: what it is dreading
+     * or hoping for, where it stands with the people around it. Null or blank for nothing.
+     */
+    @FunctionalInterface
+    public interface StandingContextSource {
+        @org.jspecify.annotations.Nullable String describe(String agentId, String tenantId);
+    }
+
+    private final java.util.List<StandingContextSource> standingContextSources =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Adds a description the appraisal is given alongside each observation. */
+    public void addStandingContextSource(StandingContextSource source) {
+        standingContextSources.add(source);
+    }
+
+    private @org.jspecify.annotations.Nullable String standingContext(String agentId, String tenantId) {
+        var parts = new ArrayList<String>();
+        for (var source : standingContextSources) {
+            String text = source.describe(agentId, tenantId);
+            if (text != null && !text.isBlank()) {parts.add(text);}
+        }
+        return parts.isEmpty() ? null : String.join(" ", parts);
+    }
+
     public void setStandingPriorSource(@org.jspecify.annotations.Nullable StandingPriorSource source) {
         this.standingPriorSource = source;
     }
@@ -237,7 +263,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         }
 
         var appraisalContext = new AppraisalContext(context.agentId(), situation, drives, weights, habConfig, habituation, mood,
-                        disposition, targetSchema, personalityFacets, sitMode, interactionContext);
+                        disposition, targetSchema, personalityFacets, sitMode, interactionContext,
+                        observation != null ? standingContext(context.agentId(), context.tenantId()) : null);
         var result = appraisalStrategy.appraise(appraisalContext);
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was

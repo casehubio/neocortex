@@ -175,7 +175,7 @@ Basis:
 - *Exponent on the likelihood*: published finding for the idea that people weight evidence other than as Bayes's rule prescribes: Edwards (1968) documented conservatism, revising beliefs less than Bayes's rule requires. Grether (1980) tested Bayes's rule as a descriptive model of belief revision; that he did so by weighting the log likelihood ratio and log prior odds with separate coefficients was not checked against the paper. The exponent form, and applying it per factor, are design choices.
 - *Suspicion*: published finding. People higher in paranoia attribute more hostility to others' acts, most consistently in ambiguous situations (Combs et al. 2007, the paper introducing the Ambiguous Intentions Hostility Questionnaire; already used by the existing `TomPersonalityModulation`). Treating that measure of paranoia as "suspicion" is a design choice.
 - *Truth bias*: published finding. People judge others as honest more often than not, and lie-detection accuracy is about 54% (Bond & DePaulo 2006). Truth-default theory explains the default (Levine 2014).
-- *Confirmation*: published finding (Nickerson 1998). The form, in which evidence against the current lean is read more weakly, is the one modelled by Rabin & Schrag (1999), where first impressions persist through confirmatory misreading.
+- *Confirmation*: published finding (Nickerson 1998). Rabin & Schrag (1999) model it as an agent who sometimes misreads a signal against the current hypothesis as a signal for it, so first impressions persist. The form here, in which evidence against the current lean is down-weighted rather than misread, is a design choice motivated by that model, not their model.
 - *Primacy*: published finding (Asch 1946, primacy in impression formation).
 - All gains and the default levels: design choices.
 
@@ -336,7 +336,7 @@ On each tick the agent's position is read once and used in four places.
 
 Not connected:
 
-- Appraisal does not read the position. A betrayal reaches emotion only if the observation text given to the tick leads the appraisal there.
+- The appraisal is given the prompt description of the position alongside each observation (`AppraisalContext.standingContext`), so an appraisal that reads it can take a fresh betrayal or standing suspicion into account. Whether a language model does so has not been measured. Nothing maps the position to emotions by rule.
 - Earned trust does not change the relationship record in the knowledge graph.
 - Belief state is in memory. `SocialBeliefs.snapshot` and `restore` give a save point for one agent's beliefs, and a restored agent can be played on a different way (`aSavedGameCanBePlayedOnTwoWays`). Nothing writes the save anywhere: the host keeps it. The rest of the agent's state (mood, habituation, regulation history) is not part of it.
 - `TrustParameters` are not yet set from personality.
@@ -357,7 +357,7 @@ Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. *Per
 
 Bovens, L., & Hartmann, S. (2003). *Bayesian Epistemology*. Oxford University Press.
 
-Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire. *Cognitive Neuropsychiatry*, 12, 128–143.
+Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire (AIHQ): a new measure for evaluating hostile social-cognitive biases in paranoia. *Cognitive Neuropsychiatry*, 12, 128–143.
 
 Edwards, W. (1968). Conservatism in human information processing. In B. Kleinmuntz (Ed.), *Formal Representation of Human Judgment*. Wiley.
 
@@ -373,8 +373,26 @@ Perner, J., & Wimmer, H. (1985). "John thinks that Mary thinks that…": attribu
 
 Rabin, M., & Schrag, J. L. (1999). First impressions matter: a model of confirmatory bias. *Quarterly Journal of Economics*, 114, 37–82.
 
-Serrino, J., Kleiman-Weiner, M., Parkes, D. C., & Tenenbaum, J. B. (2019). Finding friend and foe in multi-agent games. *Advances in Neural Information Processing Systems 32* (NeurIPS 2019).
+Serrino, J., Kleiman-Weiner, M., Parkes, D. C., & Tenenbaum, J. B. (2019). Finding friend and foe in multi-agent games. *Advances in Neural Information Processing Systems 32* (NeurIPS 2019), 1251–1261.
 
 Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 675–682.
 
-These citations were written from memory and not re-checked against the papers in this pass. They are works I am confident exist and say what they are cited for, at the level of their abstracts.
+---
+
+## Citation checks
+
+Checked on 2026-11-28 by web search against publisher, PubMed, repository and author records. Direct page fetches were not available in the checking environment, so claims were checked against the abstracts as returned by those searches; for books (Bovens & Hartmann, Edwards's chapter) and Asch 1946 the claim was checked against consistent secondary descriptions. No citation was read in full text.
+
+**Confirmed as stated:** Asch 1946 (order of trait lists changed impressions: primacy); Bond & DePaulo 2006 (54% accuracy over 206 documents; truths classified correctly more often than lies, i.e. a truth bias); Bovens & Hartmann 2003 (Bayesian treatment of witness reliability and testimony; Clarendon Press, an Oxford University Press imprint); Edwards 1968 (conservatism); Ibrahim & Chen 2000 (power prior: historical likelihood raised to a power in [0, 1]); Levine 2014; Nickerson 1998; Slovic 1993 (trust easier to destroy than to build; later replications only partly support it).
+
+**Corrected:**
+- Baker et al. 2009 and Baker et al. 2017 (rule 1): these invert a model of rational planning; the module does not, so the "published model" label now covers only exact Bayesian conditioning, and the likelihoods stay design choices.
+- Serrino et al. 2019 (rule 1): described as DeepRole, which combines counterfactual regret minimisation, deep value networks and deductive reasoning about joint role beliefs; pages 1251–1261 added.
+- Perner & Wimmer 1985 (rule 4): the study is about children's attribution of second-order beliefs, not about reading beliefs from acts; claim restated and the act-reading idea attributed to Baker et al. 2017.
+- Rabin & Schrag 1999 (rule 5): their model misreads disconfirming signals as confirming; the module down-weights them instead, so the form is now labelled a design choice motivated by that model.
+- Combs et al. 2007 (rule 5): the finding concerns paranoia as measured by the AIHQ, strongest for ambiguous situations; restated, and mapping it to "suspicion" labelled a design choice.
+- Exponent on the likelihood (rule 5): relabelled from "published model" to "published finding" for the direction, with the form a design choice.
+
+**Removed:** none.
+
+**Not checked:** Grether 1980 — the paper exists as cited (*QJE* 95, 537–557) and tests Bayes's rule against the representativeness heuristic, but the specific claim that it weights log likelihood ratio and log prior odds by separate coefficients is not in the abstract and the full text could not be reached.

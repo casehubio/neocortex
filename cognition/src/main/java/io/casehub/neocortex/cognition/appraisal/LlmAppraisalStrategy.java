@@ -286,6 +286,10 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
             sb.append("\n\nHow the exchange with this person has gone so far:\n").append(context.interactionContext());
         }
 
+        if (context.standingContext() != null && !context.standingContext().isBlank()) {
+            sb.append("\n\nWhat this person was already carrying into this moment:\n").append(context.standingContext());
+        }
+
         appendWeightBiases(sb, context.weights());
 
         return sb.toString();

@@ -177,6 +177,33 @@ class SocialBeliefsSequenceTest {
     }
 
     @Test
+    void theAppraisalIsToldWhereTheAgentStandsWhenSomethingHappens() {
+        var seen = new java.util.concurrent.atomic.AtomicReference<String>();
+        io.casehub.neocortex.cognition.appraisal.AppraisalStrategy strategy = ctx -> {
+            seen.set(ctx.standingContext());
+            return new io.casehub.neocortex.cognition.appraisal.AppraisalResult(List.of(), List.of(), null, null, java.util.Map.of());
+        };
+        var drives = mock(DriveOrchestrator.class);
+        when(drives.currentDrives(any(), any())).thenReturn(Optional.empty());
+        var hygiene = new MemoryHygieneOrchestrator() {
+            @Override public void tick(String a, String t) {}
+            @Override public KnowledgeGapSummary knowledgeGaps(String a, String t) {return KnowledgeGapSummary.empty();}
+        };
+        core = CognitivePipelineBuilder.create(mood, drives).memoryHygiene(hygiene)
+                .config(CognitionConfig.none().with("mood", true).with("appraisal", true).with("socialInference", true))
+                .appraisal(strategy, new io.casehub.neocortex.cognition.appraisal.NoOpSalienceStrategy())
+                .socialInference(new InMemorySocialInference()).build();
+        var social = core.socialBeliefs();
+        social.register("Alice", SETUP, ObserverKnowledge.faithful("Alice"), InferenceParameters.defaults());
+        for (int r = 1; r <= 4; r++) {round("Alice", r);}
+        assertThat(seen.get()).as("no observation, no appraisal").isNull();
+
+        core.tick("Alice", TENANT, null, (a, t) -> Set.of(), "Dan will not meet your eye at breakfast.", "Dan", null);
+        assertThat(seen.get()).contains("Dan had been on your side and has turned on you")
+                              .contains("Carol seems to suspect you");
+    }
+
+    @Test
     void twoPlayersWatchingTheSameEventsHoldTheirOwnPositions() {
         var social = core.socialBeliefs();
         social.register("Alice", SETUP, ObserverKnowledge.faithful("Alice"), InferenceParameters.defaults());

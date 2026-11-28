@@ -1656,6 +1656,12 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (regulationParticipant != null) {
             regulationParticipant.setSocialBeliefs(socialBeliefs);
         }
+        if (appraisalParticipant != null) {
+            var socialText = new io.casehub.neocortex.cognition.social.SocialBeliefsPromptSection(socialBeliefs);
+            appraisalParticipant.addStandingContextSource((agentId, tenantId) -> config.socialInferenceEnabled()
+                    ? socialText.render(new io.casehub.neocortex.cognition.prompt.CognitionRenderContext(agentId, tenantId, null))
+                    : null);
+        }
     }
 
     /** The agent-facing entry point for social events, or null when social inference is not configured. */
@@ -1681,6 +1687,11 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         addParticipant(CognitionPhase.FOUNDATION, this.anticipationParticipant);
         if (appraisalParticipant != null) {
             appraisalParticipant.setStandingPriorSource(anticipationParticipant::priorFor);
+            var anticipationText = new io.casehub.neocortex.cognition.anticipation.AnticipationPromptSection(
+                    anticipationParticipant, clock);
+            appraisalParticipant.addStandingContextSource((agentId, tenantId) -> config.anticipationEnabled()
+                    ? anticipationText.render(new io.casehub.neocortex.cognition.prompt.CognitionRenderContext(agentId, tenantId, null))
+                    : null);
         }
         if (cacheEvictionScheduler != null) {
             cacheEvictionScheduler.register(anticipationParticipant::evictIdle);

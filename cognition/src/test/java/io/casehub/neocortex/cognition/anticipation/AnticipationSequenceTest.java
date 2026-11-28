@@ -65,6 +65,7 @@ class AnticipationSequenceTest {
     private MoodOrchestrator mood;
     private CognitionCore core;
     private volatile double outcomeConduciveness;
+    private volatile String standingContextSeen;
 
     @BeforeEach
     void setUp() {
@@ -82,6 +83,7 @@ class AnticipationSequenceTest {
         };
         // The appraisal knows nothing of the exam: it only says how good or bad the news is.
         AppraisalStrategy strategy = ctx -> {
+            standingContextSeen = ctx.standingContext();
             var dims = Map.of(SecDimensions.RELEVANCE, 0.9, SecDimensions.CONDUCIVENESS, outcomeConduciveness,
                               SecDimensions.CONTROLLABILITY, 0.5);
             return new AppraisalResult(EmotionMapper.mapEmotions(List.of(new SecResult("test", dims)), "subject"),
@@ -148,6 +150,8 @@ class AnticipationSequenceTest {
         clock.now = clock.now.plus(Duration.ofHours(2));
         tick("The final exam has been cancelled and everyone passes.");
         assertThat(emotions()).contains(EmotionType.RELIEF);
+        assertThat(standingContextSeen).as("the appraisal is told what the agent was dreading")
+                .contains("Final exam").contains("dreading");
     }
 
     @Test
