@@ -54,7 +54,7 @@ class RegulationCascadeTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, intensity, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
     }
 
     private void setupCapsSettling(CapsAttractor... attractors) {

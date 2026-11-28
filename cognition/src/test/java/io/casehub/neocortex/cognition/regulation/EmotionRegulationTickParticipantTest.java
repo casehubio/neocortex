@@ -68,7 +68,7 @@ class EmotionRegulationTickParticipantTest {
     @Test
     void noRegulationWhenAppraisalEmpty() {
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(AppraisalResult.empty()));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(AppraisalResult.empty()));
 
         var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config);
         participant.tick(context);
@@ -82,7 +82,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.JOY, 0.3, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config);
@@ -97,7 +97,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.85, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config);
@@ -110,8 +110,28 @@ class EmotionRegulationTickParticipantTest {
     }
 
     @Test
+    void anAppraisalFromAnEarlierTickIsNotRegulatedAgain() {
+        // An idle tick: nothing was appraised, but the last appraisal is still held for display.
+        var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.85, "subject1",
+                Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        var stale = new AppraisalResult(List.of(emotion), List.of(), null);
+        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(stale));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.empty());
+
+        var pool = mock(io.casehub.neocortex.cognition.core.CognitiveResourcePool.class);
+        var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
+        var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config,
+                null, null, null, null, null, null, null, null, null, null, null, null, pool, null);
+
+        participant.tick(context);
+
+        org.mockito.Mockito.verifyNoInteractions(pool);
+        verify(appraisalParticipant, org.mockito.Mockito.never()).currentContext(any(), any());
+    }
+
+    @Test
     void noRegulationWhenAppraisalNotPresent() {
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.empty());
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.empty());
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config);
@@ -135,7 +155,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.65, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         // registry present (predictor active) but no generation phase → no result
@@ -160,7 +180,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.65, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         var participant = new EmotionRegulationTickParticipant(
@@ -175,7 +195,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.65, "subject1",
                 Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
         // No registry, no generation phase → no result
@@ -199,7 +219,7 @@ class EmotionRegulationTickParticipantTest {
         var emotion = new CognitiveEmotion(EmotionType.ANGER, 0.65, "subject1",
                                            Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var generationPhase = mock(EmotionRegulationGenerationPhase.class);
         var config          = CognitionConfig.none().with("regulation", true).with("appraisal", true);
@@ -220,7 +240,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var generationPhase = mock(EmotionRegulationGenerationPhase.class);
         var copingMicroLoop = mock(CopingMicroLoop.class);
@@ -245,7 +265,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var appraisalContext = mock(AppraisalContext.class);
         when(appraisalParticipant.currentContext("a1", "t1")).thenReturn(Optional.of(appraisalContext));
@@ -284,7 +304,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var appraisalContext = mock(AppraisalContext.class);
         when(appraisalParticipant.currentContext("a1", "t1")).thenReturn(Optional.of(appraisalContext));
@@ -319,7 +339,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var appraisalContext = mock(AppraisalContext.class);
         when(appraisalParticipant.currentContext("a1", "t1")).thenReturn(Optional.of(appraisalContext));
@@ -356,7 +376,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
         when(appraisalParticipant.currentContext("a1", "t1")).thenReturn(
                 Optional.of(mock(AppraisalContext.class)));
 
@@ -395,7 +415,7 @@ class EmotionRegulationTickParticipantTest {
                                            Instant.now(), EmotionSource.INTRINSIC,
                                            PadProjection.NEUTRAL);
         var appraisal = new AppraisalResult(List.of(emotion), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var appraisalContext = mock(AppraisalContext.class);
         when(appraisalParticipant.currentContext("a1", "t1")).thenReturn(Optional.of(appraisalContext));
@@ -441,7 +461,7 @@ class EmotionRegulationTickParticipantTest {
                                        Instant.now(), EmotionSource.INTRINSIC,
                                        new PadProjection(0.6, 0.3, 0.2));
         var appraisal = new AppraisalResult(List.of(joy), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config);
         participant.tick(context);
@@ -456,7 +476,7 @@ class EmotionRegulationTickParticipantTest {
                                        Instant.now(), EmotionSource.INTRINSIC,
                                        new PadProjection(0.9, 0.5, 0.4));
         var appraisal = new AppraisalResult(List.of(joy), List.of(), null);
-        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(appraisal));
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(appraisal));
 
         var generationPhase = mock(EmotionRegulationGenerationPhase.class);
         when(generationPhase.generate(any(), any(), any(), anyDouble(), anyDouble(), any(),

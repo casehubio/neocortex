@@ -527,6 +527,9 @@ public class CognitionTestHarness {
                                        .thenReturn(entry.getValue());
                 }
                 for (var entry : appraisalResults.entrySet()) {
+                    org.mockito.Mockito.when(appraisalStub.freshResult(
+                               org.mockito.Mockito.eq(entry.getKey()), org.mockito.Mockito.anyString()))
+                                       .thenReturn(Optional.of(entry.getValue()));
                     org.mockito.Mockito.when(appraisalStub.currentResult(
                                org.mockito.Mockito.eq(entry.getKey()), org.mockito.Mockito.anyString()))
                                        .thenReturn(Optional.of(entry.getValue()));

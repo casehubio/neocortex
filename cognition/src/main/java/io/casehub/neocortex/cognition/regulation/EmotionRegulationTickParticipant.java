@@ -220,7 +220,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     public void tick(CognitionTickContext context) {
         if (!config.regulationEnabled() || !config.appraisalEnabled()) {return;}
 
-        var appraisal = appraisalParticipant.currentResult(
+        // Regulate only what this tick appraised. On a tick with nothing new, the previous
+        // appraisal and its regulation are still held for display; acting on the appraisal
+        // again would spend effort and teach the network a second time for one event.
+        var appraisal = appraisalParticipant.freshResult(
                 context.agentId(), context.tenantId());
         if (appraisal.isEmpty()) {return;}
 

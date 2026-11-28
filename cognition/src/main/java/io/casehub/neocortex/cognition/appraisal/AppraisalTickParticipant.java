@@ -39,6 +39,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private final AppraisalThresholds thresholds;
 
     private final ConcurrentHashMap<String, AppraisalResult> results = new ConcurrentHashMap<>();
+    private final java.util.Set<String> freshThisTick = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<String, HabituationState> habituationStates = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Map<String, Double>> concernSaliences = new ConcurrentHashMap<>();
     private final @Nullable SituationClassifier                  situationClassifier;
@@ -125,7 +126,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         if (!config.appraisalEnabled()) {return;}
 
         var agentKey    = context.agentId() + ":" + context.tenantId();
-        regulatedNarratives.remove(agentKey);
+        freshThisTick.remove(agentKey);
         var observation = context.observation();
 
         var profileOpt = driveOrchestrator.currentDrives(context.agentId(), context.tenantId());
@@ -186,6 +187,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         var result = appraisalStrategy.appraise(appraisalContext);
 
         results.put(agentKey, result);
+        // The regulated wording belongs to the appraisal it regulated; drop it only now that
+        // there is a new appraisal, so an idle tick keeps showing the regulated state.
+        regulatedNarratives.remove(agentKey);
+        freshThisTick.add(agentKey);
         contexts.put(agentKey, appraisalContext);
         habituationStates.put(agentKey, result.updatedHabituation());
         lastTickTimes.put(agentKey, java.time.Instant.now());
@@ -220,6 +225,17 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
     public Optional<AppraisalResult> currentResult(String agentId, String tenantId) {
         return Optional.ofNullable(results.get(agentId + ":" + tenantId));
+    }
+
+    /**
+     * The appraisal produced by this tick, if this tick appraised anything. Empty on a tick
+     * with nothing to appraise, even though {@link #currentResult} still returns the last
+     * appraisal for display. Anything that acts on an appraisal (regulation, learning) must
+     * use this, or one event is acted on again every idle tick.
+     */
+    public Optional<AppraisalResult> freshResult(String agentId, String tenantId) {
+        var agentKey = agentId + ":" + tenantId;
+        return freshThisTick.contains(agentKey) ? Optional.ofNullable(results.get(agentKey)) : Optional.empty();
     }
 
     public Optional<AppraisalResult> currentResultAt(String agentId, String tenantId, io.casehub.neocortex.cognition.journal.EventRef tickEventRef) {
@@ -268,6 +284,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();
                 results.remove(key);
+                freshThisTick.remove(key);
                 contexts.remove(key);
                 habituationStates.remove(key);
                 concernSaliences.remove(key);
