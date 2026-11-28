@@ -1,0 +1,464 @@
+# The cognitive model as built: what each mechanism does and why
+
+Date: 2026-11-28. Describes the code on branch `claude/magical-sagan-5e2uum`.
+
+This document is the current reference for the cognitive model. For each mechanism it states the rule the code implements, the source the rule comes from, and which numbers are design choices. Earlier research and design documents in this tree record how the model was arrived at; where they disagree with this document about what the code does, this document is right and the older one carries a note saying so.
+
+**How to read the "basis" lines.** Three labels are used.
+
+- **Published model**: the rule is a direct implementation of a named model. The citation is one I am confident of.
+- **Published finding**: the direction of an effect is from the literature; its size here is a design choice.
+- **Design choice**: no published value exists, or none was used. These are the parameters the evaluation programme should treat as free.
+
+Some citations in the code were added by earlier work and were not re-checked in this pass. They are listed in section 12 so nobody mistakes them for verified ones.
+
+Nothing in this document has been validated against behaviour. It says why the code is built this way, not that it works.
+
+---
+
+## 1. The tick
+
+`CognitionCore.tick(agentId, tenantId, descriptor, resolver, observation, targetAgentId, regulationContext)` runs one cognitive step for one agent.
+
+| Phase | What runs |
+|---|---|
+| Entry | Drain attention briefing and consolidation artifacts; store them in the agent's own immutable view |
+| Foundation | Temporal focus, mood decay and pending mood signals, memory hygiene, proactive regulation |
+| Source | Drives, reflection retrieval, per-subject user model and mental model |
+| Derived | Appraisal → prospect emotions → habituation → regulation or coping → dissonance → situational personality → search budget → gut feeling |
+| After derived | Theory-of-mind inference for the interaction partner |
+| Terminal | Goals, regulation goals |
+
+Three rules hold across the tick.
+
+- **One event, one effect.** Anything that acts on an appraisal uses `AppraisalTickParticipant.freshResult`, which is present only on the tick that produced it. A tick with no observation appraises nothing, regulates nothing and infers nothing. The last appraisal stays available for display through `currentResult`.
+- **One agent, one state.** Each agent's tick state is an immutable `AgentView`. Prompt assembly for an agent reads that agent's view, whichever agent ticked last and whichever thread asks.
+- **One composition.** `CognitivePipelineBuilder` is the only assembly path. `CognitionCoreFactory` uses it, and `CognitionOrchestratorDefaults` supplies every orchestrator as a default bean, so the module builds a complete pipeline without host wiring.
+
+Basis: design choice. These are engineering invariants, not psychology.
+
+---
+
+## 2. Appraisal
+
+### 2.1 Stimulus evaluation checks
+
+The appraisal strategy scores an observation on Scherer's stimulus evaluation checks: relevance, novelty, urgency, conduciveness, controllability, adjustability, internal standards, external standards. Two causal-attribution checks were added: `self-agency` and `other-agency`, each 0 to 1.
+
+Basis: published model. Scherer (2001), component process model; the causal-attribution check is part of Scherer's implication assessment and of Roseman's (1996) agency dimension.
+
+### 2.2 From checks to emotions
+
+`EmotionMapper` maps the check vector to OCC emotion types (Ortony, Clore & Collins 1988).
+
+| Emotion | Condition | Why |
+|---|---|---|
+| Fear | Obstructive and low control | OCC prospect emotion; low coping potential (Scherer) |
+| Anger | Obstructive, high control, not self-blame, not "nobody caused it" | Other-accountability (Roseman 1996; Lazarus 1991) |
+| Distress | Obstructive with neither fear nor anger | OCC well-being emotion |
+| Joy | Conducive | OCC well-being emotion |
+| Hope, interest | Novel and not obstructive | OCC prospect emotion; interest as a knowledge emotion (Silvia 2006) |
+| Shame, remorse | Internal standards violated; remorse when controllable | OCC attribution emotions |
+| Reproach | External standards violated by someone | OCC attribution emotion |
+| Pride | Standards met, clearly conducive, and self-caused | OCC: approving of one's own praiseworthy act |
+| Gratitude | Clearly conducive and other-caused | OCC compound emotion |
+| Admiration | External standards met, conducive, and other-caused | OCC attribution emotion |
+
+When an appraisal supplies no agency values, the older conditions apply (standards and control stand in for attribution), so existing callers behave as before.
+
+The thresholds on each condition are design choices.
+
+### 2.3 Prospect emotions
+
+Relief, fears-confirmed, satisfaction and disappointment are reactions to an event that confirms or disconfirms something already feared or hoped for. `ProspectEmotions` settles them from the agent's previous appraisal.
+
+| Held before | Outcome good | Outcome bad |
+|---|---|---|
+| Fear | Relief | Fears confirmed |
+| Hope | Satisfaction | Disappointment |
+
+Intensity is the strength of the prospect that was held, times relevance, times the size of the outcome (relief omits the last term). A prospect weaker than 0.2 is not held.
+
+Basis: published model for the structure (OCC 1988, prospect-based emotions). The 0.2 thresholds and the intensity products are design choices.
+
+### 2.4 Habituation
+
+The same stimulus met again draws a weaker response. `HabituationResponse` applies, per emotion:
+
+    remaining = (1 − rate × (1 − intensity)) ^ repetitions
+    repetitions = priorCount × 0.5 ^ (timeSinceLastSeen / 30 min)
+
+- The response falls exponentially with repetition.
+- Weak responses habituate faster than strong ones; a response at full intensity does not habituate.
+- The response recovers when the stimulus is withheld.
+
+`rate` is the agent's derived habituation rate. The appraisal participant keeps the count itself, keyed by a normalised hash of the stimulus text, so it applies to every appraisal strategy.
+
+Basis: published findings. Thompson & Spencer (1966) set out these properties of habituation; Rankin et al. (2009) restate them. The functional form, the rule that a maximal response is immune, and the 30-minute recovery half-life are design choices.
+
+Limit: a stimulus is "the same" only if its normalised text matches. Two descriptions of one event do not habituate each other.
+
+### 2.5 Personality weights on appraisal
+
+`CognitiveDerivationEngine.deriveAppraisalWeights` produces five weights. Each is `1 + Σ coefficient × (facet − 0.5)` plus small disposition-axis terms, clamped to [0.5, 1.5]. A neutral profile gives 1.0 on all five.
+
+| Weight | Leading terms | Basis |
+|---|---|---|
+| Fear threshold (lower fires sooner) | Anxiousness −0.5, Emotional Lability −0.15, Depressivity −0.15, Risk Taking +0.2 | Threat sensitivity belongs to negative affectivity and the behavioural inhibition system (Gray & McNaughton 2000; Krueger et al. 2012 for the PID-5 facets) |
+| Urgency | Emotional Lability +0.4, Impulsivity +0.3, Anxiousness +0.2 | PID-5 facet definitions |
+| Relationship weight | Callousness −0.5, Separation Insecurity +0.2, Withdrawal −0.1 | PID-5 antagonism and detachment |
+| Self-standards strictness | Rigid Perfectionism +0.5, Irresponsibility −0.2 | PID-5 facet definitions |
+| Other-standards strictness | Hostility +0.4, Rigid Perfectionism +0.2, Suspiciousness +0.1 | PID-5 antagonism |
+
+Basis: published finding for the direction and for which trait leads each weight. Every coefficient is a design choice; only their order follows the cited effect sizes. The Jungian cognitive-function terms (±0.05) have no literature basis and are labelled so in the code. Before this pass the fear threshold was led by a Sensing/Intuition term spanning 0.1 to 2.5.
+
+---
+
+## 3. Mood
+
+Mood is a point in pleasure–arousal–dominance space (Mehrabian 1996). Emotions project to PAD through the ALMA table (Gebhard 2005).
+
+- **Decay.** Mood decays exponentially toward the agent's baseline in wall-clock time, before new signals are applied.
+- **Signals.** An appraised emotion moves mood once (`DirectShift`). A regulated emotion moves it back by the change in that emotion's intensity (`RegulatedShift`).
+- **Standing biases.** A condition that persists moves the point mood settles toward for as long as it lasts. Each source (goal emotions, dissonance) has one bias that is replaced, not added, each time it reports, and removed when the condition ends. The settling point is clamped to the PAD cube.
+- **One input per event.** When appraisal is live, the separate post-turn mood appraisal does not run.
+
+Basis: published model for the PAD space and the ALMA projection. Treating persistent conditions as a shift of the settling point follows the reading of dissonance as an aversive state that lasts until resolved (Festinger 1957; Elliot & Devine 1994). The decay rate and bias caps are design choices.
+
+**Interaction quality.** An exchange is positive or negative by the sign of its valence; arousal says how strongly it was felt. A hostile exchange is unpleasant and arousing, and is negative. Basis: the circumplex reading of affect (Russell 1980). The 0.05 neutral band is a design choice.
+
+---
+
+## 4. The CAPS network
+
+CAPS is a network of situation features (inputs), cognitive-affective units (mediators) and behavioural tendencies (outputs). The same situation activates different outputs in different people because their weights differ.
+
+Basis: published model. Mischel & Shoda (1995), cognitive-affective personality system.
+
+### 4.1 Settling
+
+Activation is a rectified tanh of net input, so no input gives no activation. Inputs are clamped; mediators and outputs are updated synchronously until the state stops moving.
+
+- **Resting activation as accessibility.** A node's resting value multiplies its input by (1 + r). Chronically accessible constructs respond more to the same input; they do not fire without one. Basis: published finding (Higgins, King & Mavin 1982, chronic accessibility). The gain form is a design choice.
+- **Distortions.** Cognitive distortions scale a node's activation behind a smooth gate that opens over a width of 0.7 above its threshold. Settled activation is continuous in the input. Basis: the distortions are from Beck's cognitive model; the gate shape and width are design choices, picked by sweep so that no value of the input produces a jump.
+
+### 4.2 Competition
+
+Outputs that cannot be enacted together compete. The topology declares competition groups; within a group each active member inhibits the others by `inhibition × Σ other positive activations`.
+
+| Group | Members | Basis |
+|---|---|---|
+| Defensive direction | approach, cautious approach, withdraw, fight, flight, freeze, fawn | Gray & McNaughton (2000): approach, the defensive responses, and risk assessment are alternative outputs |
+| Motivational conflict | approach system, defence system | Gray & McNaughton (2000); Corr (2004) |
+| Paired opposites | assert/submit, trust/distrust, seek/distance, persist/abandon, comply/rebel, self-direct/depend, explore/consolidate | Design choice; each pair is an opposition named in its own literature |
+
+**Conflict raises inhibition.** Co-activation of the approach and defence systems feeds the behavioural inhibition system. This is the defining function of that system in the revised theory: it detects and resolves goal conflict.
+
+Basis: published model for competition by lateral inhibition (McClelland & Rumelhart 1981) and for conflict as the trigger of the inhibition system (Gray & McNaughton 2000). Using the product of the two activations as the conflict signal follows conflict monitoring (Botvinick et al. 2001); the gain of 2.0 and the inhibition strengths of 0.3 and 0.4 are design choices.
+
+Regulation and coping outputs are in no group, because people use several strategies at once.
+
+### 4.3 Attractor strength
+
+An attractor's strength is its settled activation minus what the same agent settles to with no input. Zero input gives zero attractors for every disposition.
+
+Basis: design choice. Strength should measure what the situation did.
+
+### 4.4 Learning
+
+Each episode states which nodes it is evidence about and at what level. For each such node:
+
+    error  = target net input − delivered net input
+    Δw_i   = η × a_i × error / max(1, Σ a_j²)
+    η      = min(1, α / precision × β × schedule)
+
+- `delivered net input` is taken from the settled activation, so the error is measured against what the network actually did, distortions included.
+- Only sources that were active are credited.
+- Weights are bounded at ±2; targets and observed activations saturate at 0.95.
+- Precision rises when a connection predicts well and falls when it does not, so well-established weights change slowly.
+
+This gives the standard properties, each pinned by a test: acquisition, convergence on the target, blocking of a redundant cue, extinction without the weight going negative, and no change from a neutral episode.
+
+Basis: published model. The update is the delta rule (Widrow & Hoff 1960), which is the Rescorla–Wagner (1972) rule with a per-outcome asymptote. Blocking is Kamin (1969). The normalisation is normalised least-mean-squares. The precision term is a simplified form of associability (Pearce & Hall 1980).
+
+**Where targets come from.**
+
+| Caller | Target | Basis |
+|---|---|---|
+| Consolidation, emotion node | The systems the emotion engages, at its intensity: fear → defence and inhibition systems and punishment expectation; reward emotions → approach system and reward expectation; loss → inhibition, punishment expectation, lower reward expectation | Published model for the affect systems (Gray & McNaughton 2000). The self-model and other-model entries are design choices. |
+| Consolidation, other node | Signed outcome mapped onto reward and punishment expectation | Design choice |
+| Regulation and coping | The output node of the strategy that was used, at its effectiveness | Instrumental learning: an action is strengthened in the context where it worked |
+| Biography seeding | None | A recurring pattern records no outcome, so there is nothing to learn from |
+
+Limits: learning only adjusts existing connections. Regulation effectiveness is reported by the model that chose the strategy.
+
+### 4.5 Disposition
+
+Disposition axes set weights and accessibility at initialisation. Each axis has canonical terms and a neutral midpoint; unknown terms are logged and treated as neutral. Threat sensitivity is a gain on incoming threat weights, larger for conservative agents.
+
+Basis: design choice for every modifier size. The direction of each follows the trait it stands for.
+
+---
+
+## 5. Emotion regulation and coping
+
+### 5.1 When regulation happens
+
+Regulation effort is proportional to how far the strongest non-positive emotion is from baseline, reduced by fatigue.
+
+Basis: published model. Bosse, Pontier & Treur (2010), a computational form of Gross's process model.
+
+### 5.2 Choosing a strategy
+
+Strategies are Gross's (1998) five families plus social strategies. The choice is a cascade.
+
+1. **Safety gate.** High fatigue or overwhelming intensity pins attentional deployment. Basis: published finding (Sheppes et al. 2011: people prefer distraction at high intensity).
+2. **CAPS cascade.** The network settles on the situation and the social context. If one regulation output is at least 0.3 strong and ahead of the next by 0.10, it is chosen.
+3. **Predictor.** Disposition-derived capacities choose when one clearly dominates.
+4. **Model.** Otherwise the language model chooses.
+
+The CAPS cascade receives the appraisal's classification of the situation, the agent's reading of the other person's distress and its trajectory, its trust in them, and its own felt dominance. Every one of these is something the agent has observed or feels.
+
+Basis: the cascade order is a design choice. The 0.3 and 0.10 thresholds were set against the engine's own output (leader strength 0.29 to 0.87, lead 0.01 to 0.14 across reference dispositions and situations) and are design choices.
+
+### 5.3 Coping
+
+When an emotion is strong enough to work on but not overwhelming (above 0.6, up to 0.75), the coping loop takes the episode: choose a strategy, apply it, re-appraise, repeat up to three times. Strategies that change the emotion route to regulation; problem-focused strategies change goals, drives and attention, and their re-interpretation becomes the felt state.
+
+If coping finds nothing to act on, ordinary regulation applies.
+
+Basis: published model. Lazarus & Folkman (1984): coping is a cycle of appraisal, action and re-appraisal. The strategy list follows Carver, Scheier & Weintraub (1989). The 0.6 to 0.75 window and the limit of three iterations are design choices.
+
+### 5.4 Effects of regulation
+
+A successful regulation records the outcome, replaces the felt-state wording, charges the shared resource pool, writes history, shifts mood by the change in the regulated emotion, and teaches the CAPS network.
+
+Basis: published model for effort drawing on a limited resource (Hockey 1997, compensatory control). That regulation changes the emotion itself, and therefore mood, is Gross (1998).
+
+---
+
+## 6. Cognitive dissonance
+
+Consolidation detects contradictions between beliefs, or between beliefs and behavioural patterns, and stores them as tensions.
+
+- While a tension exists it biases mood: raised arousal, lowered pleasure and dominance, capped.
+- A tension at or above 0.5 is brought to the agent's attention once.
+- The bias ends when the tension is resolved.
+
+Basis: published model. Festinger (1957); dissonance as measurable discomfort (Elliot & Devine 1994). Bias sizes and the 0.5 threshold are design choices.
+
+---
+
+## 7. Situational personality
+
+A situation pulls trait expression away from its baseline while it lasts.
+
+    displacement ← displacement + (1 − (1 − α)^(Δt / interval)) × (target − displacement)
+
+With α = 0.30 per one-minute interval, displacement is halfway to target after about two minutes of sustained evidence and at target within the ten-minute hold. The result does not depend on how often the host ticks.
+
+Basis: published finding. Within-person variation in trait expression across occasions is as large as between-person variation (Fleeson 2001). No time constant is published; the rate and interval are design choices.
+
+---
+
+## 8. Theory of mind
+
+Two sources feed an agent's reading of another's emotional state.
+
+- **Observation.** When the host reports that an agent saw another act (`observeCharacterState`), a Bayesian network updates on the behaviour and the threat the other is under. This reading rests on evidence about that person.
+- **Impression.** With no observation, the tick infers a reading for the interaction partner from the agent's own appraisal of the exchange. It is made once per exchange and never overwrites an observed reading.
+
+Basis: published model for inferring mental states by Bayesian inversion of observed behaviour (Baker, Saxe & Tenenbaum 2009). The impression path is egocentric inference (Epley et al. 2004), labelled as such in the code. Personality modulation of the evidence (suspiciousness shifting ambiguous behaviour toward threat) follows Combs et al. (2007).
+
+Limit: the impression path is weak evidence. An agent that must reason about hidden roles needs the observation path fed by the host.
+
+---
+
+## 9. Memory and knowledge
+
+### 9.1 Forgetting memories
+
+    retention = recency ^ (1 − 0.9 × importance) × trust
+
+Importance slows the fade; it does not gate retention. With the default threshold of 0.1 a neutral memory lasts about four half-lives and an important one several times longer. A forgotten memory is superseded, not erased: it leaves retrieval, keeps an audit trail, and can be reinstated.
+
+Basis: published findings. Availability follows recency and use (Anderson & Schooler 1991). Emotional arousal slows forgetting (McGaugh 2004). Forgetting as loss of access with storage intact is Bjork & Bjork (1992). The protection factor of 0.9 is a design choice.
+
+Open: nothing in neocortex or agency constructs the hygiene orchestrator. See `CLOSING-THE-GAPS.md`.
+
+### 9.2 Confidence decay in the knowledge graph
+
+A node's confidence decays from the latest of its decay reference, last observation, last retrieval and last progress.
+
+    half-life = base × originFactor × (1 + ln(1 + storageStrength))
+
+Re-observing a node resets the clock; repeated use slows later decay; stated facts outlast inferences and speculation.
+
+Basis: published model for the two strengths (Bjork & Bjork 1992: retrieval strength decays, storage strength grows with use and slows the decay). Ebbinghaus (1885) for the exponential form. The origin factors and the logarithmic scaling are design choices.
+
+### 9.3 Graduation of experience into belief
+
+An experience becomes a node in the knowledge graph when it is corroborated by other memories from the same agent about the same subject. The memory does not corroborate itself, and other agents' memories do not count. A memory waiting for corroboration is held in a pending set and re-checked when new evidence about its subject arrives.
+
+Basis: design choice. The corroboration requirement follows the general finding that repeated, consistent experience consolidates into semantic knowledge (McClelland, McNaughton & O'Reilly 1995, complementary learning systems); the count is a design choice.
+
+### 9.4 Reflection and temporal focus
+
+- The agent's stored reflections are retrieved by salience each tick, up to five. Basis: published model (Park et al. 2023, generative agents, where reflections are retrieved with observations).
+- Temporal focus ranks what is coming up and what changed in the last week, up to seven items, using the agent's derived subgraph weights. Basis: design choice; the cap follows the working-memory span (Miller 1956).
+
+### 9.5 Strategy learning
+
+Reflection on what worked uses the agent's own evidence, newest first, within three of its derived decay half-lives.
+
+Basis: design choice. The half-life is personality-derived; the cut at three half-lives is where weight falls under an eighth.
+
+---
+
+## 10. Curiosity and recurring thought
+
+### 10.1 Curiosity
+
+Curiosity is a response to a gap in what one knows that one is aware of.
+
+- **Gap intensity** = partial knowledge × salience × goal boost. Partial knowledge is highest when a node is half-known: the entropy of how complete its expected structure is, or of its confidence. Salience rises with connectivity.
+- **Focus** is specific when one gap is at least twice the next, otherwise diversive.
+- **Hedonic tone** shifts toward deprivation when the dominant gap is goal-relevant or on the tip of the tongue.
+- **Comprehension** is the intensity-weighted completeness of the top gaps.
+
+Basis: published models. Loewenstein (1994), information-gap theory: curiosity peaks with partial knowledge. Berlyne (1960), specific versus diversive exploration. Litman (2005), interest-type versus deprivation-type curiosity. Silvia (2006), novelty with comprehensibility. The dominance ratio of 2, the salience floor of 0.3 and the weights are design choices.
+
+### 10.2 Recurring thought
+
+    composite = recurrence × (0.5 + 0.5 × severity)
+
+Recurrence is how often the topic has come up in the window. Severity is the weighted mean of the symptoms that could be measured: failure to habituate, resistance to closure, attentional capture, arousal, negative valence, avoidant action tendency. A symptom with nothing to measure it is left out, not counted as zero.
+
+A topic that does not recur is not a recurring thought, however dark. A topic that recurs without distress stops at fixation. Distress scales a recurring topic to obsession and rumination.
+
+Basis: published models. Perseverative cognition (Brosschot, Gerin & Thayer 2006); rumination as passive, repetitive focus on distress (Nolen-Hoeksema 1991). The multiplicative form, the 0.5 ceiling and the thresholds (0.3, 0.6, 0.8) are design choices.
+
+---
+
+## 11. Goals
+
+- **Attention signals.** A goal that becomes urgent, or decays, is signalled when the condition starts and again only after it has cleared.
+- **Merging.** Sibling goals merge only when their names overlap on content words and neither carries a word the other lacks.
+- **Prompt selection.** Consolidation ranks crystallised attractors and keeps the top five, never two from one competition group.
+
+Basis: design choices. The cap of five is loosely motivated by the capacity of the focus of attention (Cowan 2001).
+
+---
+
+## 12. Citations in the code that were not re-checked
+
+These appear in Javadoc or comments. They were added by earlier work or by sub-agents in this pass, and I did not verify them against the papers. Treat them as leads until someone has.
+
+- Blackford (2011), anxiety and habituation
+- Manning (2014) and Pulcu (2014), delay discounting
+- Preece (2022), alexithymia and regulation
+- Vois (2026), perfectionism and suppression
+- Joormann & Gotlib (2010), depression and reappraisal
+- Walker (2013), the fawn response
+- Rimé (2009), social sharing of emotion
+- Thomas (1992), conflict modes
+- Wiggins (1979), Bowlby (1969), Brehm (1966), Deci & Ryan (1985), March (1991), Cohen, McClure & Yu (2007), Carver & Scheier (1998), cited for the paired competition groups
+- Janoff-Bulman (1992), Seligman (1975), Blanchard & Blanchard (1989), Bandura (1977), cited for topology nodes
+
+The second and third groups are well-known works and are very probably cited correctly for the idea they are attached to; the first group I cannot vouch for.
+
+---
+
+## 13. References
+
+Anderson, J. R., & Schooler, L. J. (1991). Reflections of the environment in memory. *Psychological Science*, 2, 396–408.
+
+Baker, C. L., Saxe, R., & Tenenbaum, J. B. (2009). Action understanding as inverse planning. *Cognition*, 113, 329–349.
+
+Berlyne, D. E. (1960). *Conflict, Arousal, and Curiosity*. McGraw-Hill.
+
+Bjork, R. A., & Bjork, E. L. (1992). A new theory of disuse and an old theory of stimulus fluctuation. In *From Learning Processes to Cognitive Processes*. Erlbaum.
+
+Bosse, T., Pontier, M., & Treur, J. (2010). A computational model based on Gross' emotion regulation theory. *Cognitive Systems Research*, 11, 211–230.
+
+Botvinick, M. M., Braver, T. S., Barch, D. M., Carter, C. S., & Cohen, J. D. (2001). Conflict monitoring and cognitive control. *Psychological Review*, 108, 624–652.
+
+Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis. *Journal of Psychosomatic Research*, 60, 113–124.
+
+Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies. *Journal of Personality and Social Psychology*, 56, 267–283.
+
+Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire. *Cognitive Neuropsychiatry*, 12, 128–143.
+
+Corr, P. J. (2004). Reinforcement sensitivity theory and personality. *Neuroscience and Biobehavioral Reviews*, 28, 317–332.
+
+Cowan, N. (2001). The magical number 4 in short-term memory. *Behavioral and Brain Sciences*, 24, 87–114.
+
+Ebbinghaus, H. (1885). *Über das Gedächtnis*. Duncker & Humblot.
+
+Elliot, A. J., & Devine, P. G. (1994). On the motivational nature of cognitive dissonance. *Journal of Personality and Social Psychology*, 67, 382–394.
+
+Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspective taking as egocentric anchoring and adjustment. *Journal of Personality and Social Psychology*, 87, 327–339.
+
+Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press.
+
+Fleeson, W. (2001). Toward a structure- and process-integrated view of personality. *Journal of Personality and Social Psychology*, 80, 1011–1027.
+
+Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*.
+
+Gray, J. A., & McNaughton, N. (2000). *The Neuropsychology of Anxiety* (2nd ed.). Oxford University Press.
+
+Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2, 271–299.
+
+Higgins, E. T., King, G. A., & Mavin, G. H. (1982). Individual construct accessibility and subjective impressions and recall. *Journal of Personality and Social Psychology*, 43, 35–47.
+
+Hockey, G. R. J. (1997). Compensatory control in the regulation of human performance under stress and high workload. *Biological Psychology*, 45, 73–93.
+
+Kamin, L. J. (1969). Predictability, surprise, attention, and conditioning. In *Punishment and Aversive Behavior*. Appleton-Century-Crofts.
+
+Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine*, 42, 1879–1890.
+
+Lazarus, R. S. (1991). *Emotion and Adaptation*. Oxford University Press.
+
+Lazarus, R. S., & Folkman, S. (1984). *Stress, Appraisal, and Coping*. Springer.
+
+Litman, J. A. (2005). Curiosity and the pleasures of learning. *Cognition and Emotion*, 19, 793–814.
+
+Loewenstein, G. (1994). The psychology of curiosity. *Psychological Bulletin*, 116, 75–98.
+
+McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*, 102, 419–457.
+
+McClelland, J. L., & Rumelhart, D. E. (1981). An interactive activation model of context effects in letter perception. *Psychological Review*, 88, 375–407.
+
+McGaugh, J. L. (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. *Annual Review of Neuroscience*, 27, 1–28.
+
+Mehrabian, A. (1996). Pleasure-arousal-dominance: a general framework for describing and measuring individual differences in temperament. *Current Psychology*, 14, 261–292.
+
+Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63, 81–97.
+
+Mischel, W., & Shoda, Y. (1995). A cognitive-affective system theory of personality. *Psychological Review*, 102, 246–268.
+
+Nolen-Hoeksema, S. (1991). Responses to depression and their effects on the duration of depressive episodes. *Journal of Abnormal Psychology*, 100, 569–582.
+
+Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emotions*. Cambridge University Press.
+
+Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: interactive simulacra of human behavior. *Proceedings of UIST 2023*.
+
+Pearce, J. M., & Hall, G. (1980). A model for Pavlovian learning. *Psychological Review*, 87, 532–552.
+
+Rankin, C. H., et al. (2009). Habituation revisited: an updated and revised description of the behavioral characteristics of habituation. *Neurobiology of Learning and Memory*, 92, 135–138.
+
+Rescorla, R. A., & Wagner, A. R. (1972). A theory of Pavlovian conditioning. In *Classical Conditioning II*. Appleton-Century-Crofts.
+
+Roseman, I. J. (1996). Appraisal determinants of emotions. *Cognition and Emotion*, 10, 241–277.
+
+Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and Social Psychology*, 39, 1161–1178.
+
+Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. In *Appraisal Processes in Emotion*. Oxford University Press.
+
+Sheppes, G., Scheibe, S., Suri, G., & Gross, J. J. (2011). Emotion-regulation choice. *Psychological Science*, 22, 1391–1396.
+
+Silvia, P. J. (2006). *Exploring the Psychology of Interest*. Oxford University Press.
+
+Thompson, R. F., & Spencer, W. A. (1966). Habituation: a model phenomenon for the study of neuronal substrates of behavior. *Psychological Review*, 73, 16–43.
+
+Widrow, B., & Hoff, M. E. (1960). Adaptive switching circuits. *IRE WESCON Convention Record*, 4, 96–104.
