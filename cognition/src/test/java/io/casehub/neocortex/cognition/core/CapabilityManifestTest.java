@@ -1,0 +1,109 @@
+/*
+ * Copyright 2026-Present The Case Hub Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package io.casehub.neocortex.cognition.core;
+
+import io.casehub.neocortex.cognition.core.CognitionConfig.Subsystem;
+import io.casehub.neocortex.cognition.drive.DriveAxis;
+import io.casehub.neocortex.cognition.drive.DriveComposer;
+import io.casehub.neocortex.cognition.drive.DriveConfig;
+import io.casehub.neocortex.cognition.drive.DriveIntensity;
+import io.casehub.neocortex.cognition.drive.DriveOrchestrator;
+import io.casehub.neocortex.cognition.drive.DriveSource;
+import io.casehub.neocortex.cognition.mentalmodel.MentalModelConfig;
+import io.casehub.neocortex.cognition.mentalmodel.MentalModelOrchestrator;
+import io.casehub.neocortex.cognition.mood.MoodConfig;
+import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
+import org.junit.jupiter.api.Test;
+
+import java.time.Clock;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * The manifest must tell a host which capabilities will actually do something, so that a
+ * capability whose flag is on but which has nothing wired behind it is visible at start-up.
+ */
+class CapabilityManifestTest {
+
+    private static final DriveSource NOOP_DRIVE = (a, t) -> new DriveIntensity(DriveAxis.CURIOSITY, 0.0, "none");
+
+    private final MoodOrchestrator mood = new MoodOrchestrator(MoodConfig.defaults());
+    private final DriveOrchestrator drives = new DriveOrchestrator(
+            NOOP_DRIVE, NOOP_DRIVE, NOOP_DRIVE, NOOP_DRIVE,
+            mood, new DriveComposer(), DriveConfig.defaults());
+
+    private static Map<String, CapabilityStatus> byName(List<CapabilityStatus> manifest) {
+        return manifest.stream().collect(Collectors.toMap(CapabilityStatus::name, Function.identity()));
+    }
+
+    @Test
+    void manifestCoversEverySubsystemFlag() {
+        var core = CognitivePipelineBuilder.create(mood, drives).build();
+        var names = byName(core.capabilityManifest()).keySet();
+        for (Subsystem subsystem : Subsystem.values()) {
+            assertThat(names).contains(CapabilityStatus.nameOf(subsystem));
+        }
+    }
+
+    @Test
+    void minimalCoreReportsMoodAndDrivesLive() {
+        var manifest = byName(CognitivePipelineBuilder.create(mood, drives).build().capabilityManifest());
+        assertThat(manifest.get("mood").live()).isTrue();
+        assertThat(manifest.get("drives").live()).isTrue();
+    }
+
+    @Test
+    void enabledFlagWithNothingWiredIsReportedAsNotLive() {
+        var core = CognitivePipelineBuilder.create(mood, drives).build();
+        var manifest = byName(core.capabilityManifest());
+
+        for (String name : List.of("mental-model", "regulation", "appraisal", "coping")) {
+            assertThat(manifest.get(name).enabled()).as("%s flag", name).isTrue();
+            assertThat(manifest.get(name).wired()).as("%s wired", name).isFalse();
+            assertThat(manifest.get(name).live()).as("%s live", name).isFalse();
+        }
+        assertThat(core.enabledButUnwired()).contains("mental-model", "regulation", "appraisal", "coping");
+    }
+
+    @Test
+    void wiringAnOrchestratorMakesItsCapabilityLive() {
+        var mentalModel = new MentalModelOrchestrator(null, MentalModelConfig.defaults(), Clock.systemUTC(), null);
+        var core = CognitivePipelineBuilder.create(mood, drives).mentalModel(mentalModel).build();
+
+        assertThat(byName(core.capabilityManifest()).get("mental-model").live()).isTrue();
+        assertThat(core.enabledButUnwired()).doesNotContain("mental-model");
+    }
+
+    @Test
+    void disabledFlagIsNeverReportedAsUnwired() {
+        var core = CognitivePipelineBuilder.create(mood, drives).config(CognitionConfig.none()).build();
+
+        assertThat(core.enabledButUnwired()).isEmpty();
+        assertThat(byName(core.capabilityManifest()).get("mood").live()).isFalse();
+    }
+
+    @Test
+    void unflaggedComponentsAreListed() {
+        var manifest = byName(CognitivePipelineBuilder.create(mood, drives).build().capabilityManifest());
+        assertThat(manifest).containsKeys("search-budget", "curiosity-section", "theory-of-mind", "gut-feeling",
+                "proactive-regulation", "resource-pool", "journal", "snapshot-store", "cache-eviction");
+        assertThat(manifest.get("journal").wired()).as("the default journal is a no-op").isFalse();
+    }
+}

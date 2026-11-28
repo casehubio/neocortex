@@ -741,6 +741,76 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         return matcher.find() ? matcher.group(1) : "";
     }
 
+    private volatile boolean searchBudgetConfigured;
+    private volatile boolean curiosityConfigured;
+    private volatile boolean cognitiveProfileConfigured;
+    private volatile boolean domainActivationConfigured;
+
+    /**
+     * Lists every cognitive capability with its flag and whether this pipeline has anything
+     * wired behind it. A capability that is enabled but not wired silently does nothing, so
+     * hosts should log this at start-up and record it with every measured run.
+     *
+     * <p>"Wired" means the collaborator is present. It cannot tell a real implementation from
+     * a no-op default bean, and it does not mean the host ticks or renders the capability.
+     */
+    public List<CapabilityStatus> capabilityManifest() {
+        var c = config;
+        boolean store = mindMapStore != null;
+        boolean appraisal = appraisalParticipant != null;
+        var out = new ArrayList<CapabilityStatus>();
+        for (var subsystem : CognitionConfig.Subsystem.values()) {
+            boolean enabled = c.isEnabled(subsystem);
+            out.add(switch (subsystem) {
+                case MOOD -> CapabilityStatus.flagged(subsystem, enabled, mood != null, "mood orchestrator");
+                case DRIVES -> CapabilityStatus.flagged(subsystem, enabled, drives != null, "drive orchestrator; ticks only when a descriptor is passed");
+                case MENTAL_MODEL -> CapabilityStatus.flagged(subsystem, enabled, mentalModel != null, "mental-model orchestrator");
+                case USER_MODEL -> CapabilityStatus.flagged(subsystem, enabled, userModel != null, "user-model orchestrator");
+                case STRATEGY -> CapabilityStatus.flagged(subsystem, enabled, strategy != null, "strategy orchestrator");
+                case NARRATIVE -> CapabilityStatus.flagged(subsystem, enabled, narrative != null, "narrative orchestrator");
+                case GOALS -> CapabilityStatus.flagged(subsystem, enabled, goals != null, "goal orchestrator; ticks only when a descriptor is passed");
+                case MEMORY_HYGIENE -> CapabilityStatus.flagged(subsystem, enabled, memoryHygiene != null, "memory-hygiene orchestrator");
+                case INNER_LIFE -> CapabilityStatus.flagged(subsystem, enabled, innerLife != null, "inner-life orchestrator; the host must call it, tick() does not");
+                case DIRECTIVE_PROMPTS -> CapabilityStatus.flagged(subsystem, enabled, true, "rendering option");
+                case CHARACTER_DRIVES -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store; section is suppressed while appraisal is live");
+                case NEEDS_PYRAMID -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store");
+                case ATTENTION -> CapabilityStatus.flagged(subsystem, enabled, attentionMediator != null, "attention mediator");
+                case TEMPORAL_FOCUS -> CapabilityStatus.flagged(subsystem, enabled, temporalFocus != null, "temporal-focus orchestrator");
+                case REFLECTION -> CapabilityStatus.flagged(subsystem, enabled, reflectionOrchestrator != null, "reflection-retrieval orchestrator");
+                case CONSOLIDATION -> CapabilityStatus.flagged(subsystem, enabled, consolidationMediator != null, "consolidation mediator");
+                case ENTITY_KNOWLEDGE, PERSPECTIVE_COMPARISON -> CapabilityStatus.flagged(subsystem, enabled, cognitiveProfileConfigured, "cognitive profile");
+                case DOMAIN_ACTIVATION -> CapabilityStatus.flagged(subsystem, enabled, domainActivationConfigured, "domain activation + MindMap store");
+                case APPRAISAL -> CapabilityStatus.flagged(subsystem, enabled, appraisal, "appraisal participant; needs an observation on tick()");
+                case SALIENCE -> CapabilityStatus.flagged(subsystem, enabled, appraisal, "appraisal participant");
+                case BEHAVIORAL -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store; attractors come from consolidation");
+                case SUB_THOUGHTS -> CapabilityStatus.flagged(subsystem, enabled, subThoughtParticipant != null, "sub-thought participant");
+                case OTHER_MODEL -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store");
+                case REGULATION -> CapabilityStatus.flagged(subsystem, enabled, regulationParticipant != null, "regulation participant; needs appraisal");
+                case COPING -> CapabilityStatus.flagged(subsystem, enabled, false, "no coping loop is constructed by the core");
+                case SITUATIONAL_PERSONALITY -> CapabilityStatus.flagged(subsystem, enabled, situationalPersonalityParticipant != null, "situational-personality participant");
+                case DISSONANCE -> CapabilityStatus.flagged(subsystem, enabled, dissonanceParticipant != null, "dissonance participant; detection phase has its own enabled setting");
+            });
+        }
+        out.add(CapabilityStatus.unflagged("search-budget", searchBudgetConfigured, "search-budget participant"));
+        out.add(CapabilityStatus.unflagged("curiosity-section", curiosityConfigured, "curiosity drive + channel computer"));
+        out.add(CapabilityStatus.unflagged("theory-of-mind", theoryOfMindBridge != null && mentalModel != null && appraisal, "bridge + mental model + appraisal"));
+        out.add(CapabilityStatus.unflagged("gut-feeling", gutFeelingParticipant != null, "gut-feeling participant"));
+        out.add(CapabilityStatus.unflagged("proactive-regulation", proactiveRegulationParticipant != null, "proactive-regulation participant"));
+        out.add(CapabilityStatus.unflagged("resource-pool", cognitiveResourcePool != null, "shared fatigue pool"));
+        out.add(CapabilityStatus.unflagged("journal", cognitiveJournal != io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP, "per-tick cognitive journal"));
+        out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null, "per-tick pipeline snapshots"));
+        out.add(CapabilityStatus.unflagged("cache-eviction", cacheEvictionScheduler != null, "idle-state eviction"));
+        return List.copyOf(out);
+    }
+
+    /** Names of capabilities whose flag is on but which have nothing wired behind them. */
+    public List<String> enabledButUnwired() {
+        return capabilityManifest().stream()
+                                   .filter(s -> s.flagged() && s.enabled() && !s.wired())
+                                   .map(CapabilityStatus::name)
+                                   .toList();
+    }
+
     public CognitionConfig config() { return config; }
     public MoodOrchestrator mood() { return mood; }
     public DriveOrchestrator drives() { return drives; }
@@ -1160,6 +1230,7 @@ public @Nullable String lastTargetAgentId() {
             io.casehub.neocortex.mindmap.MindMapStore mindMapStore,
             io.casehub.neocortex.cognition.drive.@Nullable CuriosityDrive curiosityDrive,
             @Nullable CognitiveResourcePool cognitiveResourcePool) {
+        this.searchBudgetConfigured = true;
         var participant = new io.casehub.neocortex.cognition.search.SearchBudgetTickParticipant(
                 driveOrchestrator,
                 this.appraisalParticipant,
@@ -1196,6 +1267,7 @@ public @Nullable String lastTargetAgentId() {
             io.casehub.neocortex.mindmap.MindMapStore mindMapStore,
             double deprivationBias,
             double baselineIntensity) {
+        this.curiosityConfigured = true;
         chainSectionCustomizer(sections -> {
             var result = new java.util.ArrayList<>(sections);
             result.add(new io.casehub.neocortex.cognition.prompt.CuriosityPromptSection(
@@ -1224,6 +1296,7 @@ public @Nullable String lastTargetAgentId() {
     }
 
     public void configureCognitiveProfile(io.casehub.neocortex.cognitive.index.CognitiveProfile profile) {
+        this.cognitiveProfileConfigured = true;
         var participant = new CognitiveProfileParticipant(profile, temporalFocus, config);
         addParticipant(CognitionPhase.TERMINAL, participant);
         chainSectionCustomizer(sections -> {
@@ -1242,6 +1315,7 @@ public @Nullable String lastTargetAgentId() {
 
     public void configureDomainActivation(io.casehub.neocortex.cognitive.index.DomainActivation domainActivation) {
         if (mindMapStore == null) {return;}
+        this.domainActivationConfigured = true;
         var participant = new DomainActivationParticipant(
                 domainActivation, mindMapStore, consolidationMediator, config);
         addParticipant(CognitionPhase.TERMINAL, participant);

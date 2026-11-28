@@ -386,6 +386,19 @@ public final class CognitivePipelineBuilder {
         }
         core.configureTheoryOfMind();
 
+        logCapabilityManifest(core);
         return core;
+    }
+
+    private static void logCapabilityManifest(CognitionCore core) {
+        var log = System.getLogger(CognitivePipelineBuilder.class.getName());
+        log.log(System.Logger.Level.INFO, () -> "Cognitive capabilities:" + core.capabilityManifest().stream()
+                .map(status -> "\n  " + status)
+                .collect(java.util.stream.Collectors.joining()));
+        var unwired = core.enabledButUnwired();
+        if (!unwired.isEmpty()) {
+            log.log(System.Logger.Level.WARNING,
+                    "Cognitive capabilities enabled but not wired (they will do nothing): {0}", unwired);
+        }
     }
 }
