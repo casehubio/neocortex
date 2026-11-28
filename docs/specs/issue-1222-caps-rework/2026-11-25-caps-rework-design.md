@@ -1,5 +1,7 @@
 # SE2: CAPS Rework — Settler, Learning, Topology, Classification
 
+> **Status (2026-11-28):** The multi-cue Rescorla-Wagner update of §4, whose error is the episode's outcome valence minus the summed prediction, was replaced by a per-target delta rule: each episode names the nodes it is evidence about and the level each reached. Attractor strength is no longer settled plus resting activation but settled activation minus the agent's own no-input activation, resting activation is an input gain, competition groups and smooth distortion gates were added, and the regulation dominance margin default is 0.10, not 0.15. The per-facet PID-5/appraisal lookup filters of §7.2 were replaced by one `personality-key` field. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.1–4.4 and §5.2.
+
 **Issue:** casehubio/neocortex#1222
 **Parent:** casehubio/neocortex#1220 (Cognitive Pipeline Coherence)
 **Branch:** issue-1222-caps-rework

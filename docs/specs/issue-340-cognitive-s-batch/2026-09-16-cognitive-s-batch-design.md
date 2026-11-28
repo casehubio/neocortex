@@ -1,5 +1,7 @@
 # Cognitive S-Batch Design — #340, #342, #344
 
+> **Status (2026-11-28):** §1 changed: corroboration counts other memories by the same agent about the same subject (not the memory itself, not other agents'), the default gate is 2, a blocked memory waits in a pending set instead of holding the cursor, and above the gate the score is a noisy-OR of confidence and corroborations scaled by capacity, not raw confidence. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.3.
+
 Three small, independent enhancements to the cognitive subsystem's consolidation and retrieval pipelines. Each is self-contained with no cross-dependencies between the three issues.
 
 ---

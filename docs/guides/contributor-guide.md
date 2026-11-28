@@ -85,18 +85,18 @@
 
 | Module | artifactId | Type | Purpose |
 |--------|-----------|------|---------|
-| `entity-token/` | `casehub-neocortex-entity-token` | Pure Java, zero deps | `EntityIdentity` (type-extensible entity record — canonical name parts, pronouns, preferred forms, aliases → surface forms), `TokenFormat` (parse/emit/extractEntityIds/stripTokens for `{{entity_id:variant:surface_form}}` inline tokens), `SurfaceFormTrie` (Aho-Corasick multi-pattern scanner with word-boundary filtering), `EntityTokeniser` (text + trie → tokenised text), `EntityRenderer` (tokenised text + identity resolver → display text, `RenderMode` CANONICAL/SURFACE), `ParsedToken`, `SurfaceForm`, `TrieMatch`, `EntityReferenceIndex` SPI (entity→source reverse lookup), `InMemoryEntityReferenceIndex` |
-| `entity-token-cdi/` | `casehub-neocortex-entity-token-cdi` | CDI module | `EntityIdentityCache` (MindMapStore → EntityIdentity per tenant), `SurfaceFormTrieManager` (debounced trie rebuild), `TokenisingEnrichmentStep` (CaseEnrichmentStep — tokenises memory text at store time via Aho-Corasick), `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor — strips bracket syntax, triggers trie rebuild after import), `EntityReferenceRecordingObserver` (CDI observer — records entity references from tokenised memories), `SqliteEntityReferenceIndex` (SQLite + HikariCP WAL + Flyway), `EntityMergeTokenHandler`, `EntityErasureTokenHandler`, `MemoryErasureReferenceHandler` |
+| `entity-token/` | `casehub-neocortex-entity-token` | Pure Java, zero deps | `EntityIdentity` (type-extensible entity record — canonical name parts, pronouns, preferred forms, aliases → surface forms), `TokenFormat` (parse/emit/extractEntityIds/stripTokens for `{{entity_id:variant:surface_form}}` inline tokens), `SurfaceFormTrie` (Aho-Corasick multi-pattern scanner with word-boundary filtering), `SurfaceFormTrieProvider` (`@FunctionalInterface` — `trieForTenant(tenantId)`, the injectable form of the immutable per-tenant trie), `EntityTokeniser` (text + trie → tokenised text), `EntityRenderer` (tokenised text + identity resolver → display text, `RenderMode` CANONICAL/SURFACE), `ParsedToken`, `SurfaceForm`, `TrieMatch`, `EntityReferenceIndex` SPI (entity→source reverse lookup), `InMemoryEntityReferenceIndex` |
+| `entity-token-cdi/` | `casehub-neocortex-entity-token-cdi` | CDI module | `EntityIdentityCache` (MindMapStore → EntityIdentity per tenant), `SurfaceFormTrieManager` (debounced trie rebuild; produced by `EntityTokenBeans` as the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (CaseEnrichmentStep — tokenises memory text at store time via Aho-Corasick), `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor — strips bracket syntax, triggers trie rebuild after import), `EntityReferenceRecordingObserver` (CDI observer — records entity references from tokenised memories), `SqliteEntityReferenceIndex` (SQLite + HikariCP WAL + Flyway), `EntityMergeTokenHandler`, `EntityErasureTokenHandler`, `MemoryErasureReferenceHandler` |
 
 ### CAPS Modules
 
 | Module | artifactId | Type | Purpose |
 |--------|-----------|------|---------|
-| `caps-api/` | `casehub-neocortex-caps-api` | Pure Java | `CapsTopology` (species-level network), `CapsNode` (INPUT/MEDIATING/OUTPUT with BIPOLAR/UNIPOLAR `NodeRange`), `CapsConnection`, `ConnectionWeight` (dual-weight: excitatory + inhibitory overlay + decay resistance + precision), `NodeState` (activation threshold + resting activation), `AgentCapsState`, `SettlingResult` (convergence/oscillation/max-iterations + `BehavioralAttractor` list), `SituationClassifier` SPI, `ClassificationResult`, `CapsEngine` SPI (topology + state management + settling + weight update), `DistortionDefinition` |
-| `caps-engine/` | `casehub-neocortex-caps-engine` | JVM library | `CapsTopologyLoader` (YAML classpath resource), `CapsSettler` (synchronous parallel update, per-node-type activation: logistic for unipolar, tanh for bipolar, momentum damping, convergence/oscillation detection, peak-based attractor extraction with baseline-relative `attractorStrengthMargin`), `CapsWeightUpdater` (Rescorla-Wagner + Pearce-Hall), `DispositionWeightMapper`, `SqliteCapsEngine` (SQLite + HikariCP WAL + Flyway), `RuleBasedSituationClassifier` (keyword-matching, multi-label), `SubThoughtSituationDecorator` |
+| `caps-api/` | `casehub-neocortex-caps-api` | Pure Java | `CapsTopology` (species-level network + `competitionGroups`), `CapsNode` (INPUT/MEDIATING/OUTPUT with BIPOLAR/UNIPOLAR `NodeRange`), `CapsConnection`, `ConnectionWeight` (excitatory weight + precision), `NodeState` (activation threshold + resting activation, used as chronic accessibility), `AgentCapsState` (weights + node states + generation), `CompetitionGroup` (incompatible members, lateral inhibition, optional conflict target and gain), `SettlingResult` (convergence/oscillation/max-iterations + attractor list), `WeightUpdateContext` (one learning episode with per-node teaching `targets`), `TeachingSignals` (`fromOutcome`, `forActionOutcome`), `StaleCapsStateException`, `SituationClassifier` SPI, `ClassificationResult`, `CapsEngine` SPI (topology + state management + settling + weight update; compare-and-set `saveState`; `updateAndSave`), `DistortionDefinition` |
+| `caps-engine/` | `casehub-neocortex-caps-engine` | JVM library | `CapsTopologyLoader` (YAML classpath resource, incl. `competition:` groups), `CapsSettler` (synchronous parallel update: rectified tanh for unipolar, tanh for bipolar, momentum damping, resting activation as input gain `1 + r`, lateral inhibition within competition groups, smooth distortion gates, convergence/oscillation detection; attractor strength = settled minus no-input activation, reported above `attractorStrengthMargin`), `CapsWeightUpdater` (per-target delta rule with precision; see [CAPS Learning](#caps-learning)), `CapsDispositionTerms` (disposition canonicalisation), `DispositionWeightMapper`, `SqliteCapsEngine` (SQLite + HikariCP WAL + Flyway; generation compare-and-set), `RuleBasedSituationClassifier` (keyword-matching, multi-label), `SubThoughtSituationDecorator` |
 | `caps-testing/` | `casehub-neocortex-caps-testing` | Test library | `InMemoryCapsEngine` @Alternative, `CapsEngineContractTest` abstract base, `CognitiveEmergenceTest` (scenario builder for disposition seeding, experience application, CAPS settling, attractor assertions) |
 | `caps-llm-classifier/` | `casehub-neocortex-caps-llm-classifier` | JVM library | `LlmSituationClassifier` (LLM-backed SituationClassifier via SessionPipeline; topology-aware system prompt with node IDs and keywords), `LlmSituationClassifierProducer`, eval test suite |
-| `caps-situation-cbr/` | `casehub-neocortex-caps-situation-cbr` | JVM library | `CbrCachingSituationDecorator` (@Decorator @Priority(60) on SituationClassifier — checks CBR for cached classification via embedding similarity before delegating to LLM; SHA-256 deterministic caseId; model-version cache invalidation) |
+| `caps-situation-cbr/` | `casehub-neocortex-caps-situation-cbr` | JVM library | `CbrCachingSituationDecorator` (@Decorator @Priority(60) on SituationClassifier — checks CBR for cached classification via embedding similarity before delegating to LLM; SHA-256 deterministic caseId; model-version cache invalidation; PID-5 and appraisal metadata keyed through one categorical `personality-key` field so identical calls hit) |
 
 ### Examples and Evaluation
 
@@ -358,6 +358,7 @@ Entity references are embedded directly in stored text as inline tokens (`{{enti
 | 80 | `DerivedEdgeDecorator` | mindmap |
 | 70 | `TraitApplicationDecorator` | mindmap |
 | 65 | `AffectTrajectoryDecorator` | mindmap |
+| 55 | `ConfidenceDecayCdiDecorator` | mindmap |
 | 30 | `MindMapStoreIdleTracker` | mindmap |
 
 ### Store SPI API Conventions
@@ -573,11 +574,22 @@ Forward-chaining rule engine for automatic edge derivation. Intercepts `addEdge`
 
 #### ConfidenceDecayCdiDecorator (Priority 55)
 
-Read-side CDI decorator (`@Decorator @Priority(55)` in `mindmap/` module). Intercepts `getNode`, `nodesIn`, `search`, `neighbors`, `bridgeEdges`. Configurable half-life via `casehub.mindmap.confidence.half-life-days` (default 30).
+Read-side CDI decorator (`@Decorator @Priority(55)` in `mindmap/` module), a thin subclass of mindmap-core's `UseDependentDecayStore`. Intercepts `getNode`, `resolveNode`, `nodesIn`, `search`, `getEdge`, `neighbors`, `bridgeEdges`. The stored confidence is never overwritten by decay, so a later use restores it.
 
-**Decay formula:** `confidence × 2^(-hoursSince / halfLifeHours)`. Uses `Confidence.decayReference()` as the anchor timestamp. No-op when `decayReference` is null or elapsed time ≤ 0.
+**Decay formula** (`UseDependentConfidenceDecay`): `stored × 2^(−Δt / h)`.
+- `Δt` runs from the latest of `Confidence.decayReference()` and the node's use timestamps (`NodeActivity.lastActivity`: last observation, last retrieval, last progress). Forgetting runs from the last use, not from creation.
+- `h = base × originFactor × (1 + ln(1 + storageStrength))`, where storage strength counts re-observations plus retrievals. Repeated use slows later decay.
+- `originFactor`: STATED 4, INFERRED 1, SPECULATED 0.5, UNKNOWN 1. Stated facts outlast inferences and speculation.
+- Edges use their edge type's declared `defaultDecayHalfLifeDays` as the base; nodes use `casehub.mindmap.confidence.half-life-days` (default 30).
+- No-op when there is no reference time or elapsed time ≤ 0.
 
-**Post-search filtering:** After decay, `search()` re-applies `MindMapQuery.minConfidence()` — nodes that decayed below threshold are removed from results. Returns `DecayedNode`/`DecayedEdge` wrapper records that delegate all methods except `confidence()`.
+`MindMapExtractor` records a re-mention as a re-observation (`NodeActivity.observed`), and `AccessFrequencyPhase` flushes retrieval counts into `storageStrength`, so both feed the decay.
+
+Basis: retrieval strength decays while storage strength grows with use and slows the decay (Bjork & Bjork 1992); exponential form after Ebbinghaus (1885). The origin factors and the logarithmic scaling are design choices. See `docs/research/2026-11-28-cognitive-model-rationale.md` §9.2.
+
+mindmap-core's `ConfidenceDecayDecorator` is the non-CDI form of the same store and applies the same use-dependent decay (`UseDependentDecayParityTest` pins the two together).
+
+**Post-search filtering:** After decay, `search()` re-applies `MindMapQuery.minConfidence()` — nodes that decayed below threshold are removed from results. Returns decayed wrapper records that delegate all methods except `confidence()`.
 
 #### Vocabulary Normalization
 
@@ -729,7 +741,9 @@ Pure static utility. Scores `TemporalEntry` items by proximity/recency plus affe
 
 **Scoring:** MindMap nodes with future `validFrom` get proximity scoring (inverse days-until × `proximityScale`); everything else gets recency scoring (inverse hours-since). Trajectory modifiers: WORSENING → boost (capped by `worseningBoostCap`), IMPROVING → dampen (fixed `improvingDampenFactor`), STABLE → 1.0. High arousal volatility (> 0.3) adds additional boost.
 
-**Output:** `List<AttentionItem>` sorted by salience descending. `AttentionItem(entry, salience, reason)` with human-readable reason strings. `TemporalFocusConfig` with tunable thresholds and `subgraphProximityWeights` map. `ranker()` returns a `TemporalRanker` — composable with TemporalIndex.
+**Subgraph weights:** each entry's proximity or recency score is multiplied by `TemporalFocusConfig.subgraphProximityWeight(subgraphType)`, the agent's goal-derived weight for the node's subgraph type (matched case-insensitively, 1.0 when absent). Before this, the derived keys never matched the stored lower-case type and had no effect.
+
+**Output:** `List<AttentionItem>` sorted by salience descending. `AttentionItem(entry, salience, reason)` with human-readable reason strings. `TemporalFocusConfig` with tunable thresholds and `subgraphProximityWeights` map. `ranker()` returns a `TemporalRanker` — composable with TemporalIndex. `DefaultTemporalFocusOrchestrator` in `cognition` uses it per tick: upcoming items and the last 7 days, up to 7 items (design choices; the cap follows Miller 1956).
 
 #### CognitiveProfile
 
@@ -805,10 +819,12 @@ Pure static utility. Derives `CognitiveDefaults` from `DescriptorView` (agentId,
 | Social cognition | Social orient + conflict | Trust rate, conflict interpretation |
 | Graph structure | Disposition profile | CONNECTIVE/CATEGORICAL/BALANCED |
 | Extraction bias | Function weight ratios | Relationship bias, affect sensitivity |
-| Appraisal weights | Disposition profile + axes | urgencyWeight, relationshipWeight, fearOnsetThreshold (from JPAF profile), selfStandardsStrictness, otherStandardsStrictness (from DispositionAxes: ruleFollowing + socialOrient) |
+| Appraisal weights | PID-5 facets, with small axis and Jungian terms | Each `1 + Σ coefficient × (facet − 0.5)`, clamped to [0.5, 1.5]; neutral profile gives 1.0. fearOnsetThreshold led by Anxiousness (−0.5), urgencyWeight by Emotional Lability (+0.4) and Impulsivity (+0.3), relationshipWeight by Callousness (−0.5), selfStandardsStrictness by Rigid Perfectionism (+0.5), otherStandardsStrictness by Hostility (+0.4). Jungian terms at most ±0.075. Coefficient order follows cited effect sizes; magnitudes are design choices (rationale §2.5) |
 | Personality dominance | FormationPadSummary | Dominance-weighted reward ratio → arousal thresholds for tier activation |
 
 **`deriveAndMerge()`** overlays explicit `CognitiveDefaults` fields (from YAML profile) on the derived base. Explicit non-null fields win. Primary integration point — YAML profiles can override any derived value.
+
+**Disposition vocabulary.** Every derivation canonicalises the disposition axes first through `DispositionVocabulary`: canonical terms per axis (eidos `ConscientiousnessTerm` and `ThomasKilmannTerm`), synonyms including legacy host values (`autonomy: low/high`, `cooperative`, `calculated`, `cautious`), and a neutral midpoint per ordered axis (principled, measured, semi-autonomous, compromising). Unknown terms are logged once and treated as unset. Axis midpoints are neutral in every derivation map. caps-engine reads the same vocabulary through `CapsDispositionTerms`. `DerivationDirectionTest` and `DispositionVocabularyContractTest` pin the directions and the coverage of every term.
 
 #### RuleResolver SPI and DeclarativeRuleRegistry
 
@@ -862,6 +878,18 @@ Flushes write-behind `storageStrength` counters from `RetrievalAccessTracker` to
 
 For each accessed node: reads existing `storageStrength` property (default 0), adds the increment, writes back with `lastAccessed` timestamp.
 
+#### ExperienceConsolidationPhase (Priority 15)
+
+Graduates experience memories into typed nodes in the COGNITIVE subgraph.
+
+**Scan:** reads experience memories in id order from a persisted cursor (`MemoryScanRequest`, oldest first). Scores each with the `GraduationScorer` SPI and classifies it with `GraduationClassifier`.
+
+**Corroboration:** counts other experience memories by the same agent about the same subject (`ExperienceAttributeKeys.SUBJECT`). The memory itself and other agents' memories do not count. A memory that fails only for lack of corroboration goes into a pending set kept on the sentinel node (bounded at 200) and is re-checked when a later window brings new evidence about its agent and subject. It no longer holds the cursor back.
+
+**Scoring** (`DefaultGraduationScorer`): 0 below `min-corroboration` (default 2). At or above it, `(1 − (1 − c) × 0.75ⁿ) × (0.5 + 0.5 × relationalComplexity)`, a noisy-OR of the memory's confidence `c` (0.5 when absent) and `n` corroborations (Pearl 1988). An ordinary observation with two corroborations graduates against the default threshold 0.5; with one it does not. Formative memories, and memories with no entity to corroborate, are exempt from the gate. The gate, 0.75 and the capacity term are design choices (rationale §9.3).
+
+**Naming:** graduated nodes are named by a short proposition (at most 80 characters) with the full text kept as a property. `llm-naming=true` names them with the optional `ConsolidationSummariser` instead (one model call per memory).
+
 #### BehavioralSynthesisPhase (Priority 19)
 
 Bridges graduated experience nodes from the COGNITIVE subgraph to crystallised behavioral attractors in the BEHAVIORAL subgraph via CAPS settling.
@@ -869,6 +897,10 @@ Bridges graduated experience nodes from the COGNITIVE subgraph to crystallised b
 **Pipeline:** Scans COGNITIVE subgraph for graduated experience nodes → classifies each into CAPS input activations via `SituationClassifier` (virtual thread per classification for LLM-backed classifiers) → settles the CAPS network → extracts behavioral attractors from settled output nodes → creates/strengthens `CapsGenerated` nodes in BEHAVIORAL subgraph with EMA strength updates.
 
 **Drive intensity merging:** When multiple experiences activate the same CAPS input node, activations are merged via max (not sum) to prevent saturation from repeated similar experiences.
+
+**CAPS learning:** Each episode teaches the network what it was evidence about. For an emotion node, `EmotionReinforcementMapper.targetsFor(emotion, intensity)` gives the teaching values: fear engages the fight-flight-freeze and inhibition systems and punishment expectation; loss emotions the inhibition system and punishment expectation, with lower reward expectation; reward emotions the approach system and reward expectation (Gray & McNaughton 2000; the self- and other-model entries are design choices). Other graduated nodes carry only an outcome, and the engine maps its valence onto reward and punishment expectation (`TeachingSignals.fromOutcome`). The episode's own settled activations are the cues; nothing is invented. All steps for an agent are applied through `CapsEngine.updateAndSave`, so a concurrent regulation save is not overwritten. See [CAPS Learning](#caps-learning).
+
+**Prompt selection:** After synthesis the phase ranks the agent's crystallised attractors and marks at most `prompt-top-k` (default 5) as `prompt-eligible`, never two members of one topology competition group. `BehavioralPromptSection`, `ShadowArchetypePromptSection` and `CognitionObservationBuilder` skip the rest, so rival tendencies such as fleeing and approaching are not both described.
 
 **CBR outcome recording:** Collects `caseId`s from `ClassificationResult`, evaluates settling quality via `ClassificationOutcomeEvaluator` (convergence × max attractor strength), and calls `recordOutcome()` for outcome-weighted retrieval. Convergence scores: CONVERGED=1.0, OSCILLATION=0.3, MAX_ITERATIONS=0.1.
 
@@ -907,8 +939,8 @@ K-core clustering + summary generation with hash-based invalidation.
 Progressive resolution of the cognitive goal graph. Runs 5 steps in order:
 
 1. **Prune:** Distant goals (aspirational/long horizon, urgency ≤0.7) with decomposed sub-goals → collapse sub-goals, drop resolution to "low"
-2. **Expand:** Approaching goals (urgency >0.7, resolution != "high") → invoke `CognitiveGoalDecomposer` SPI, create sub-goal nodes with `decomposes-into` edges, update resolution to "high". No-op when decomposer is NoOp (standalone mode)
-3. **Merge:** Similar sub-goals across different parents (Jaro-Winkler ≥0.85) → merge via `store.mergeNodes()`, create `contributes-to` edges to both parents
+2. **Expand:** Approaching goals (urgency >0.7, resolution != "high") → invoke `CognitiveGoalDecomposer` SPI, create sub-goal nodes with `decomposes-into` edges, update resolution to "high". With mindmap-intelligence present the decomposer is `LlmCognitiveGoalDecomposer` (one model call per goal, given the task and an output schema; returns nothing without a session pipeline). The mindmap no-op remains the default elsewhere
+3. **Merge:** Similar sub-goals across different parents (Jaro-Winkler ≥0.85, content-word Jaccard ≥0.67, and neither name carrying a content word the other lacks, so "buy the milk" and "buy the bread" stay apart) → merge via `store.mergeNodes()`, create `contributes-to` edges to both parents
 4. **Revise:** Blocked goals whose blockers are all completed/abandoned → unblock (status → active). Periodic cycle detection on blocks/requires/decomposes-into edges — removes one edge to break the cycle
 5. **Sync:** Linked goals (with `eidos-goal-name` property) → query `GoalLifecycleProvider` SPI grouped by `principalId`, update MindMap `status` to match eidos, clear `decay-signal` properties
 
@@ -958,17 +990,19 @@ Where `affective_valence = (pleasure + dominance + 2) / 4` (neutral PAD → 0.5)
 - **Standalone goals** (no `eidos-goal-name`): status → `dormant` (confidence < 0.4) or `abandoned` with `abandonment-reason` (confidence < 0.2 and negative pleasure)
 - **Linked goals** (have `eidos-goal-name`): `decay-signal` property set to `dormant` or `abandon` — does NOT write `status` directly (eidos is authoritative). GoalResolutionPhase's Sync step clears `decay-signal` after importing eidos state.
 
+**Signals are latched.** A goal that stays urgent, or a linked goal that stays in decay, is signalled when the condition starts and again only after it has cleared; the dedup set used to be cleared each pass, so the same condition tripped the attention threshold every pass. Goal confidence is read through use-dependent decay, so dormancy follows disuse rather than age.
+
 #### GoalUrgency (package-private utility)
 
 Static utility used by both GoalAffectPhase and GoalPrioritizationPhase. When `target-date` property is present, computes `1.0 - (remaining_time / horizon_budget)` clamped to [0, 1]. Horizon budget mapped from the `horizon` property: immediate=4h, short=1d, medium=7d (default), long=30d, aspirational=365d. When `target-date` is absent, falls back to the static `urgency` property value. Parses both ISO-8601 date (`2026-12-31`) and datetime (`2026-12-31T23:59:59Z`) formats.
 
 #### CuriosityRefreshPhase (Priority 40)
 
-Thin delegator to `CuriositySignalGenerator.computeSignals(tenantId, emptySet)`. The full signal generation pipeline (structural, quality, temporal, centrality, proximity + category weights + affect dampening + topical distance dampening) runs inside the generator — see [CuriositySignalGenerator](#curiositysignalgenerator) above.
+Computes one signal set per profiled agent with `CuriositySignalGenerator.computeSignals(tenantId, agentId, emptySet)`, ranked by that agent's derived curiosity category weights and temporal-focus subgraph weights and addressed to that agent. Without cognitive profiles it falls back to tenant-wide signals addressed to every agent. The full signal generation pipeline (structural, quality, temporal, centrality, proximity + category weights + affect dampening + topical distance dampening) runs inside the generator — see [CuriositySignalGenerator](#curiositysignalgenerator) above.
 
 #### GoalRecognitionPhase (Priority 45)
 
-Scans recent experience memories for goal-like content. Queries `CaseMemoryStore.scan()` for domain="experience", invokes `CognitiveGoalRecognizer` SPI with combined text. Creates goal nodes in GOAL subgraph, deduplicates by name against existing goals. NoOp recognizer returns empty list — standalone deployments get no automatic recognition.
+Scans recent experience memories for goal-like content. Queries `CaseMemoryStore.scan()` for domain="experience", invokes `CognitiveGoalRecognizer` SPI with combined text. Creates goal nodes in GOAL subgraph, deduplicates by name against existing goals. With mindmap-intelligence present the recognizer is `LlmCognitiveGoalRecognizer` (one model call over the batch; opt out with the build property `casehub.mindmap.goals.llm.enabled=false`). Without a session pipeline, or with the mindmap no-op, nothing is recognised.
 
 #### GoalRelevanceModulationFactor
 
@@ -991,6 +1025,52 @@ Pure static utility. `compute(lastAccessed, storageStrength, baseHalfLifeDays)` 
 **Formula:** `2^(-hoursSince / effectiveHalfLifeHours)` where `effectiveHalfLifeHours = baseHalfLifeDays × 24 × (1 + log1p(storageStrength))`.
 
 Storage strength (how deeply encoded) modulates retrieval strength (how easy to recall). Higher `storageStrength` → slower decay. `log1p` provides diminishing returns — first few accesses extend half-life dramatically, subsequent ones less so.
+
+### CAPS Engine Internals
+
+The CAPS network (Mischel & Shoda 1995) maps situation inputs through cognitive-affective mediators to behavioural tendencies. Rule, basis and design choices for each part: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.
+
+#### Settling
+
+`CapsSettler` updates every non-input node synchronously from the previous state, with damping, until the state stops moving. Unipolar nodes use a rectified tanh and bipolar nodes tanh of net input minus threshold; inputs are clamped.
+
+- **Accessibility.** A node's resting activation `r` multiplies its input by `1 + r`. Accessible constructs respond more to the same input and win competitions more often; with no input they stay at zero. The gain form is a design choice.
+- **Competition.** The topology's top-level `competition:` list declares `CompetitionGroup`s. Each active member is inhibited by `inhibition × Σ` of the other members' positive activations. `motivational_conflict` (BAS vs FFFS, inhibition 0.3) feeds the co-activation of its members to `BIS_activation` at gain 2.0, so approach–avoidance conflict raises the inhibition system (Gray & McNaughton 2000). `defensive_direction` (approach, cautious approach, withdraw, fight, flight, freeze, fawn) and the paired opposites use inhibition 0.4. Regulation and coping outputs are in no group. All strengths and the gain are design choices.
+- **Distortions.** Each distortion scales a node's activation through a smoothstep gate that opens over `distortionGateWidth` (0.7) above its effective threshold, so settled activation is a continuous function of the input and every activation level is reachable by learning. The compound multiplier is capped by the topology (`compound_distortion_cap`).
+- **Strength.** An attractor's strength is its settled activation minus the activation the same agent settles to with no input. Zero input gives zero attractors for every disposition.
+
+`CapsTopologyIntegrityTest` fails if any mediating or output node is unreachable from an input or feeds nothing.
+
+#### CAPS Learning
+
+`CapsWeightUpdater` applies a per-target delta rule. Each `WeightUpdateContext` names the nodes the episode is evidence about (`targets`) and the level each reached. For every such node:
+
+```
+error  = target net input − delivered net input   (delivered from the settled activation when supplied)
+Δw_i   = η × a_i × error / max(1, Σ a_j²)
+η      = min(1, α / precision × β × schedule)
+```
+
+Only sources that were active are credited. Weights are bounded at ±2; targets and observed activations saturate at 0.95. Precision grows when a connection's prediction is confirmed and shrinks when it is surprised (a simplified Pearce–Hall associability), so established weights change slowly. Tests pin acquisition, convergence, blocking, extinction without the weight going negative, and no change from a neutral episode.
+
+Where targets come from:
+
+| Caller | Teaching values |
+|---|---|
+| `BehavioralSynthesisPhase`, emotion node | `EmotionReinforcementMapper.targetsFor(emotion, intensity)` |
+| `BehavioralSynthesisPhase`, other node | `TeachingSignals.fromOutcome(valence)` — reward/punishment expectation and BAS/BIS; nothing inside the 0.05 neutral band |
+| Regulation and coping | `TeachingSignals.forActionOutcome(strategyNode, effectiveness)` — the output node of the strategy used |
+| Biography seeding | None — a recurring pattern records no outcome |
+
+The update is the delta rule (Widrow & Hoff 1960), i.e. Rescorla–Wagner (1972) with a per-outcome asymptote; blocking is Kamin (1969). Learning only adjusts existing connections.
+
+#### Persisting state
+
+`CapsEngine.saveState` is a compare-and-set on `AgentCapsState.generation()`: a state derived from an older generation throws `StaleCapsStateException`. Writers that load, compute and save while another may be active — consolidation and per-tick regulation — use `updateAndSave(tenantId, agentId, update)`, which reloads and re-applies the change on conflict (up to five attempts). A regulation step that still conflicts is dropped.
+
+#### Disposition
+
+`DispositionWeightMapper` sets weights and resting activations at initialisation from the canonicalised disposition (`CapsDispositionTerms`, which delegates to cognitive-index's `DispositionVocabulary`). Ordered axes have neutral midpoints (principled, measured, semi-autonomous, compromising); unknown terms are logged and treated as neutral. Threat sensitivity is a gain on incoming threat weights (`threat_sensitivity_gain`: 1.2 conservative, 0.7 bold). Every modifier size is a design choice.
 
 ### Experience-to-Behaviour Catalogue
 
@@ -1168,6 +1248,69 @@ In `QueryExpandingCaseRetriever`. `filterByDrift()` detects expanded queries tha
 
 Nested interface in `RagConfig`. `type()` (NONE/BINARY/SCALAR, default NONE), `alwaysRam()` (default true). Applied to ColBERT multi-vector params in `ensureCollection()` — same quantization wiring as `DenseQuantization` but targeting the ColBERT vector specifically.
 
+### Cognition Pipeline Internals
+
+`cognition-api` and `cognition` hold the single-agent cognitive stack. The mechanism-by-mechanism reference, with the literature basis and the values that are design choices, is `docs/research/2026-11-28-cognitive-model-rationale.md`. Nothing here has been validated against behaviour with a model in the loop.
+
+#### Tick
+
+`CognitionCore.tick(agentId, tenantId, descriptor, resolver, observation, targetAgentId, regulationContext)` runs one step for one agent:
+
+| Phase | What runs |
+|---|---|
+| Entry | Drain the attention briefing and consolidation artifacts into the agent's own view |
+| Foundation | Temporal focus, mood decay and pending mood signals, memory hygiene, proactive regulation |
+| Source | Drives, reflection retrieval, per-subject user model and mental model |
+| Derived | Appraisal → prospect emotions → habituation → regulation or coping → dissonance → situational personality → search budget → gut feeling |
+| After derived | Theory-of-mind inference for the interaction partner |
+| Terminal | Goals, regulation goals |
+
+Invariants:
+
+- **One event, one effect.** Anything acting on an appraisal reads `AppraisalTickParticipant.freshResult`, present only on the tick that produced it. A tick with no observation appraises, regulates and infers nothing. `currentResult` keeps the last appraisal for display.
+- **One agent, one state.** Each agent's tick state is an immutable `AgentView`. `promptSections(agentId, tenantId)`, the trace, the tier filter and the per-agent accessors (briefing, descriptor, drive categories, intensities, evaluations) read that agent's view. The no-argument forms answer for the last agent ticked and are only for single-agent cores.
+- **One composition.** `CognitivePipelineBuilder` is the only assembly path. `CognitionCoreFactory` uses it, accepts a CAPS engine, and wires idle-state eviction, mood history persistence (when a memory store exists) and a `PipelineSnapshotStore` bean when present. `CognitionOrchestratorDefaults` produces every orchestrator as a `@DefaultBean` (cognitive memories, narrative, mental model, user model, strategy learning, drives with all four sources, goals, inner life); the `CuriosityDrive` is a bean so the drive orchestrator, the curiosity section and the search budget share one instance. `CognitionDefaultBeans` supplies configs and strategies, including `DefaultTemporalFocusOrchestrator` and `DefaultReflectionRetrievalOrchestrator`. `capabilityManifest()` lists each subsystem as enabled and wired, or not.
+
+#### Appraisal
+
+`LlmAppraisalStrategy` asks the model for the SEC dimensions (Scherer 2001) plus `self-agency` and `other-agency`. `EmotionMapper` maps them to OCC emotions; when agency is present, pride needs self-agency, gratitude and admiration need other-agency, and anger and reproach do not fire for something nobody caused. Without agency the older standards and control conditions apply.
+
+`AppraisalTickParticipant` appraises even when the agent has no drive profile yet, then:
+
+1. `ProspectEmotions` settles relief, fears-confirmed, satisfaction and disappointment from the previous appraisal's fear or hope (held above 0.2; outcome good above conduciveness 0.2, bad below −0.2).
+2. `HabituationResponse` reduces each emotion: `remaining = (1 − rate × (1 − intensity))^repetitions`, repetitions decaying with a 30-minute half-life since the stimulus was last seen. `rate` is the agent's derived habituation rate. The participant keys counts by a normalised hash of the stimulus text, for every strategy.
+
+#### Mood
+
+Mood decays toward the baseline in wall-clock time before new signals apply. An appraised emotion moves mood once (`DirectShift`); a regulated emotion moves it back by the change in its intensity (`RegulatedShift`). Persistent conditions use `MoodOrchestrator.setStandingBias(source, …)`: one bias per source, replaced each report, removed when the condition ends, the settling point clamped to the PAD cube. `GoalEmotionMoodBridge` and `DissonanceTickParticipant` use it. When appraisal is live the separate post-turn mood appraisal does not run. Interaction quality takes its sign from valence (|valence| < 0.05 is neutral); with no mood delta, valence comes from the exchange's own appraisal.
+
+#### Regulation and coping
+
+`EmotionRegulationTickParticipant` is assembled in one place with every collaborator the core has: CAPS engine, resource pool, mood and drive orchestrators, trajectory tracker (shared with the observation builder, keyed by observer and target), regulation history (persisted to the tenant's cognitive subgraph) and the coping loop. It acts only on the fresh appraisal.
+
+1. **Safety gate** — fatigue > 0.7 or peak intensity > 0.75 pins attentional deployment.
+2. **Coping** — when enabled and wired, `CopingMicroLoop` takes an emotion above the opportunity threshold (0.6): choose, apply, re-appraise, up to 3 iterations. Emotion-changing strategies route to regulation; problem-focused ones change goals, drives and attention, and their re-interpretation becomes the felt state and moves mood. If coping finds nothing to act on, ordinary regulation applies.
+3. **CAPS cascade** — the network settles on the appraisal's situation classification plus `SocialContextInputComputer` readings: the agent's reading of the other's distress and its trajectory, its trust in them, and its own felt dominance. A regulation output at least 0.3 strong and 0.10 ahead of the next is chosen (`RegulationCascadeConfig.defaults()`).
+4. **Predictor**, then **model**.
+
+One outcome handler serves regulation and coping: it records the outcome, replaces the felt-state wording, charges the resource pool, writes history, shifts mood by the change in the regulated emotion, and teaches the CAPS node of the strategy used through `updateAndSave`.
+
+#### Dissonance, belief revision, situational personality
+
+- Dissonance detection and belief revision default to on (`casehub.cognition.dissonance.enabled`, `casehub.cognition.belief-revision.enabled`) and need a session pipeline. A tension sets one standing mood bias, cleared on resolution; a tension at or above the coping trigger threshold (0.5) is queued to attention once. The manifest reports dissonance as wired only when its phase is enabled.
+- `PersonalityStateIntegrator.pull` closes `1 − (1 − alphaPull)^(Δt / pullInterval)` of the gap to the situation's target (0.30 per one-minute interval by default, `dynamics.pull_interval`), so the result does not depend on tick rate.
+
+#### Theory of mind
+
+`CognitionObservationBuilder.observeCharacterState` records an observed reading of another agent (Bayesian network over behaviour and threat). The tick infers a reading only for `targetAgentId`, only from this tick's appraisal of the exchange, and never over an observed reading. The tick path is weak, egocentric evidence; hosts that need real readings of others must call the observation builder.
+
+#### Memory, reflection and strategy
+
+- `RetentionScore.compute`: `base ^ (1 − 0.9 × importance) × trust`, where `base` is the weighted recency/use score. Importance slows the fade and no longer gates retention. `MemoryHygieneOrchestratorImpl` supersedes forgotten memories instead of erasing them, and consolidation supersedes its sources (the arguments were swapped before, so sources were re-merged every pass). Nothing in production constructs the orchestrator yet.
+- `DefaultReflectionRetrievalOrchestrator` returns up to 5 of the agent's stored reflections by salience.
+- `StrategyLearningOrchestrator` reflects on the agent's own evidence, newest first, within three of its derived CBR decay half-lives.
+- `GutFeelingParticipant`'s fallback layer reads the agent's own most recent affect records (`MemoryScanRequest.Order.NEWEST_FIRST`).
+
 ### Cognitive Exploration Subsystem
 
 Three interconnected components model how an agent explores, attends to, and gets stuck on topics.
@@ -1191,24 +1334,32 @@ Per-parameter logistic activation (`1/(1+exp(-k*(x-x0)))`) with configurable ste
 
 #### Curiosity (Information Gap Detection + Four Channels)
 
-`InformationGapDetector` (instance class in `mindmap-intelligence/`) scans MindMap nodes for partial-knowledge gaps via binary entropy H(confidence) × attention weight from edge connectivity. Four gap types: PARTIAL_KNOWLEDGE, TIP_OF_TONGUE, CONNECTED_UNKNOWN, GOAL_ADJACENT.
+`InformationGapDetector` (instance class in `mindmap-intelligence/`) scores each MindMap node: gap intensity = partial knowledge × salience × goal boost (`1 + goalRelevance`). Partial knowledge is the larger of the binary entropy of how much of the node's expected structure is known (the type's required fields at weight 1, schema-discovered fields at 0.5, plus open questions) and 0.5 × the binary entropy of its confidence (confidence mostly reflects provenance). Salience is `0.3 + 0.7 × min(1, ln(1 + edges) / ln 11)`: a gap with no context is barely felt. Four gap types: PARTIAL_KNOWLEDGE, TIP_OF_TONGUE, CONNECTED_UNKNOWN, GOAL_ADJACENT. The floor and weights are design choices.
 
 `CuriosityChannelComputer` (in `mindmap-intelligence/`) derives four curiosity channels from gap scores:
 
 | Channel | Theory | What it measures |
 |---------|--------|-----------------|
 | Hedonic | Litman I/D (2005) | I-type (pleasurable exploration) vs D-type (aversive need-to-know) |
-| Comprehension | Silvia (2006) | Are pieces connecting (interest) or overwhelming (confusion)? |
-| Focus | Berlyne (1960) | SPECIFIC (locked on one question) vs DIVERSIVE (scanning broadly) |
-| Gap proximity | Loewenstein (1994) | How close to knowing — tip of tongue, or vast unknown? |
+| Comprehension | Silvia (2006) | Intensity-weighted completeness of the top five gaps: are pieces connecting (interest) or overwhelming (confusion)? |
+| Focus | Berlyne (1960) | SPECIFIC when the strongest gap is at least 2× the next, otherwise DIVERSIVE (the earlier entropy rule was DIVERSIVE for almost any five gaps) |
+| Gap proximity | Loewenstein (1994) | Partial-knowledge entropy of the dominant gap times its share of the top two intensities |
 
-`CuriosityDrive` is one of four `DriveSource` implementations feeding `DriveOrchestrator`. `CuriosityPromptSection` renders four-channel curiosity with proportional baseline deviation and drive rank context. `CuriosityDescriptionGenerationPhase` (@Priority(29)) generates LLM prose. `CuriositySignalGenerator` produces attention signals with affect dampening via `AffectTrajectoryAnalyzer`.
+Hedonic tone starts from the personality-derived deprivation bias and shifts toward D-type when the dominant gap is goal-relevant or tip-of-the-tongue (gain 0.3). The dominance ratio, window and gain are design choices.
+
+`CuriosityDrive` is one of four `DriveSource` implementations feeding `DriveOrchestrator`; it is a bean (`CognitionOrchestratorDefaults`), and gaps and channels are kept and read per agent. `CuriosityPromptSection` renders four-channel curiosity with proportional baseline deviation and drive rank context. `CuriosityDescriptionGenerationPhase` (@Priority(29)) generates LLM prose. `CuriositySignalGenerator` produces attention signals with affect dampening via `AffectTrajectoryAnalyzer`.
 
 #### Recurring Thought Continuum
 
-`RecurringThoughtScorer` (instance class in `mindmap-intelligence/`) computes a 7-symptom composite per topic:
+`RecurringThoughtScorer` (instance class in `mindmap-intelligence/`) scores a topic for one agent:
 
-1. **Thought recurrence** — experience memory count within recurrence window
+```
+composite = recurrence × (0.5 + 0.5 × severity)
+```
+
+Recurrence is necessary: a topic that does not recur is HEALTHY however dark, and one that recurs without distress stops at FIXATION. Severity is the weighted mean of the symptoms below (2–7) that can be measured; a symptom with nothing to measure it is left out, not counted as zero. The multiplicative form and the 0.5 ceiling are design choices (rationale §10.2).
+
+1. **Thought recurrence** — the agent's own experience memories about the topic within the recurrence window (read newest-first, so recent memories are not dropped behind older ones)
 2. **Habituation failure** — repeated observations without novelty decrease
 3. **Gap closure resistance** — low MindMap node confidence despite attention
 4. **Attentional capture** — proportion of attention signals targeting this topic
@@ -1216,7 +1367,7 @@ Per-parameter logistic activation (`1/(1+exp(-k*(x-x0)))`) with configurable ste
 6. **Valence** — inverted PAD pleasure (negative pleasure → higher score)
 7. **Action tendency** — CAPS attractor category (approach/avoidance/withdrawal)
 
-Weighted composite maps to `ContinuumPosition`: HEALTHY (< fixation threshold) → FIXATION → OBSESSION → RUMINATION.
+The composite maps to `ContinuumPosition`: HEALTHY (< fixation threshold, default 0.3) → FIXATION → OBSESSION (0.6) → RUMINATION (0.8).
 
 `RecurringThoughtConfig` (in `cognitive-api/`) holds symptom weights and thresholds. Personality-derived via `CognitiveDerivationEngine.deriveRecurringThoughtConfig()` using PID-5 facets: high ANXIOUSNESS lowers fixation threshold, high conscientiousness (ruleFollowing + low IMPULSIVITY) raises obsession threshold, high WITHDRAWAL + INTIMACY_AVOIDANCE lowers rumination threshold.
 
@@ -1645,7 +1796,11 @@ The same properties drive the Quarkus and Spring Boot modules.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `casehub.mindmap.confidence.half-life-days` | `30` | Confidence decay half-life (days) |
+| `casehub.mindmap.confidence.half-life-days` | `30` | Base half-life (days) of an inferred, never-reused node; edges use their type's declared half-life |
+| `casehub.mindmap.confidence.origin-factor.stated` | `4.0` | Half-life multiplier for STATED confidence (design choice) |
+| `casehub.mindmap.confidence.origin-factor.inferred` | `1.0` | Half-life multiplier for INFERRED confidence |
+| `casehub.mindmap.confidence.origin-factor.speculated` | `0.5` | Half-life multiplier for SPECULATED confidence |
+| `casehub.mindmap.confidence.origin-factor.unknown` | `1.0` | Half-life multiplier when origin is unknown |
 
 ### MindMap — Consolidation (mindmap-intelligence)
 
@@ -1653,6 +1808,8 @@ The same properties drive the Quarkus and Spring Boot modules.
 |----------|---------|-------------|
 | `casehub.mindmap.consolidation.interval-minutes` | `5` | Consolidation scheduler interval (minutes) |
 | `casehub.mindmap.consolidation.significance-threshold` | `10.0` | Event significance threshold for triggering consolidation |
+| `casehub.mindmap.consolidation.behavioral.prompt-top-k` | `5` | Crystallised attractors per agent marked prompt-eligible (never two from one competition group) |
+| `casehub.mindmap.goals.llm.enabled` | `true` | `†` Model-backed goal recognition and decomposition (`LlmCognitiveGoalRecognizer`, `LlmCognitiveGoalDecomposer`) |
 
 ### MindMap — Experience Graduation (mindmap-intelligence)
 
@@ -1660,7 +1817,8 @@ The same properties drive the Quarkus and Spring Boot modules.
 |----------|---------|-------------|
 | `casehub.mindmap.consolidation.graduation.threshold` | `0.5` | Graduation worthiness score threshold |
 | `casehub.mindmap.consolidation.graduation.max-per-pass` | `20` | Maximum graduations per consolidation pass |
-| `casehub.mindmap.consolidation.graduation.min-corroboration` | `3` | Minimum corroborating observations for graduation |
+| `casehub.mindmap.consolidation.graduation.min-corroboration` | `2` | Minimum corroborating memories (same agent, same subject, excluding the memory itself) for graduation |
+| `casehub.mindmap.consolidation.graduation.llm-naming` | `false` | Name graduated nodes with the `ConsolidationSummariser` (one model call per memory) instead of a deterministic shortening |
 | `casehub.mindmap.consolidation.graduation.text-similarity.enabled` | `false` | Enable text-similarity as second corroboration signal |
 | `casehub.mindmap.consolidation.graduation.text-similarity.embedding-threshold` | `0.8` | Embedding cosine similarity threshold |
 | `casehub.mindmap.consolidation.graduation.text-similarity.keyword-threshold` | `0.5` | Jaccard keyword overlap threshold (fallback) |
@@ -1679,6 +1837,19 @@ The same properties drive the Quarkus and Spring Boot modules.
 |----------|---------|-------------|
 | `casehub.cognitive.profiles-dir` | — | Directory to watch for cognitive profile YAML files |
 | `casehub.cognitive.rules-dir` | — | Directory to watch for rule YAML files |
+
+### Cognition — Dissonance and Belief Revision (cognition)
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `casehub.cognition.dissonance.enabled` | `true` | Dissonance detection and its tick participant (still needs a session pipeline) |
+| `casehub.cognition.belief-revision.enabled` | `true` | Belief revision phase (still needs a session pipeline) |
+
+### Entity Tokenisation (entity-token-cdi)
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `casehub.entity-token.enrichment.enabled` | `false` | Let the `TokenisingEnrichmentStep` bean rewrite stored memory text into entity tokens |
 
 ### Cognition — Drive Adaptation (cognition)
 
@@ -1751,7 +1922,8 @@ All inference, RAG, CBR, agent memory, MindMap, and cognitive subsystem modules 
 | MindMap | Thing/MindMapNode hierarchy; TypeRegistry with lazy per-tenant bootstrap; trait system (programmatic + declarative rules); 5-deep CDI decorator chain (DerivedEdge @80, TraitApplication @70, AffectTrajectory @65, ConfidenceDecay @55, IdleTracker @30); graph analysis (MindMapAnalyzer — orphans, centrality, k-cores, contradictions); merge with conflict reporting; supersession/reinstatement; capability-gated operations |
 | MindMap Intelligence | MindMapExtractor (LLM entity/relationship extraction — parse/apply decomposition, public ParsedExtraction types, optional PrincipalId); ConversationBridge (fast segmentation + async enrichment pipeline, PrincipalId + ConfidenceOrigin params); CognitiveLoader (vocabulary from YAML profiles); CuriositySignalGenerator (5-category signals with affect dampening); RecurrenceRule/Generator |
 | Cognitive Index | TemporalIndex (cross-store chronological aggregation); AffectTrajectoryAnalyzer (3-axis slope + volatility); TemporalFocus (proximity/recency + affect modifiers); CognitiveProfile (cross-store entity resolution + perspective-aware resolve + multi-agent compare); SocialComparison (PAD distance matrix, signed pairwise differences, 3D trajectory alignment); DomainActivation (cross-domain DTW correlation with time-bucketed 3D PAD); PerspectivalMerge (public static utility) + PerspectivalResolver (package-private, internalized in CognitiveProfile); CognitiveDefaults/Registry (YAML per-agent config); CognitiveDerivationEngine (9 derivation pathways from eidos identity); DeclarativeRuleRegistry; Modulation framework (profiles + factors + retrieval modulator) |
-| Consolidation | ConsolidationScheduler (idle-gated, curiosity-driven priority); 4-phase pipeline (AccessFrequency, MergeDetection, CommunitySummary, CuriosityRefresh); RetrievalAccessTracker + Bjork's dual-strength model |
+| Consolidation | ConsolidationScheduler (idle-gated, curiosity-driven priority); phases from access-frequency flush and experience graduation (corroboration-gated, pending set) through behavioural synthesis (CAPS delta-rule learning, prompt selection), merge detection, community summaries, goal resolution/affect/prioritisation (latched signals), curiosity refresh (per agent) and goal recognition (model-backed); RetrievalAccessTracker + Bjork's dual-strength model, also used by confidence decay |
+| Cognition | `CognitionCore` tick with per-agent `AgentView`; default orchestrator composition (`CognitionOrchestratorDefaults`); appraisal with causal agency, prospect emotions and habituation; mood with standing biases; regulation cascade, coping loop and atomic CAPS learning; dissonance and belief revision on by default; theory of mind from observation or the interaction partner's exchange. See [Cognition Pipeline Internals](#cognition-pipeline-internals) |
 | Corpus | Append-only zip archives, flat filesystem, composite multi-backend; chain manifest; change tracking; compaction; integrity checks with recovery |
 | Score Fusion | `fusion-api` tier-1 module — weighted RRF + CC algorithms, `CamelCaseExpander` for BM25 preprocessing. Shared by RAG and CBR |
 | Schema Generator | JSON Schema generation (Draft 2020-12) for cognitive types — sealed hierarchy oneOf, enum inlining, shorthand scalar-or-object patterns, YAML output |

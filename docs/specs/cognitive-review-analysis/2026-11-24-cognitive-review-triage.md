@@ -1,5 +1,7 @@
 # Cognitive Review Triage — Verification at HEAD
 
+> **Status (2026-11-28):** The "Open" statuses here predate the CAPS rework and the second review. B2, B4 and B15 are resolved differently from what was planned: learning is a per-target delta rule, resting activation is an input gain and strength is measured above the no-input state, and precision is documented as simplified associability. The current status of every finding is in `docs/research/2026-11-28-cognitive-review-2/CLOSING-THE-GAPS.md`; current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.
+
 **Date:** 2026-11-24
 **Review commit:** c3230fd | **Verified at:** 107c043b (HEAD of cognitive-review-analysis)
 **Review source:** `claude/magical-sagan-5e2uum/docs/research/2026-11-22-cognitive-review/REVIEW.md`

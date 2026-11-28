@@ -1,5 +1,7 @@
 # Intelligence Capacity: Learning Rate Modulation via Cattell's Investment Theory
 
+> **Status (2026-11-28):** Graduation no longer multiplies by relational complexity (`score *= relationalComplexity`, which blocked memories without confidence for any complexity below 1); it scales by `0.5 + 0.5 × relationalComplexity` after a noisy-OR of confidence and corroborations. CAPS learning is a per-target delta rule, not `ΔW = α × β × (λ − V)` with a global λ; associative reach still scales its base rate. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.3 and §4.4.
+
 **Issue:** casehubio/neocortex#890
 **Epic:** casehubio/neocortex#841
 **Depends on:** #840 (intelligence capacity layer)

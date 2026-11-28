@@ -1,5 +1,7 @@
 # Goal-Directed Curiosity Design
 
+> **Status (2026-11-28):** Gap intensity is no longer binary entropy of confidence × attention weight: partial knowledge is the larger of the entropy of how much of a node's expected structure is known and half the entropy of its confidence, and salience has a floor of 0.3. The goal boost described here is unchanged. Focus is SPECIFIC when one gap is at least twice the next. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §10.1.
+
 **Issue:** casehubio/neocortex#848
 **Parent:** casehubio/neocortex#846 (Cognitive exploration epic)
 **Date:** 2026-11-08

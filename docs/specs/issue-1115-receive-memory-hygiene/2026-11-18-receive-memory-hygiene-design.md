@@ -1,5 +1,7 @@
 # Receive Memory Hygiene Implementation from Agency
 
+> **Status (2026-11-28):** `RetentionScore.compute` no longer multiplies by importance: retention is `base ^ (1 − 0.9 × importance) × trust`, so importance slows forgetting instead of gating it. Forgotten memories are superseded, not erased, and consolidation now supersedes its sources (the `supersede` arguments were swapped). Nothing in production constructs the orchestrator yet. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.1.
+
 **Issue:** casehubio/neocortex#1115
 **Blocked by:** nothing on the neocortex side
 **Blocks:** casehubio/agency#490 (adopt CognitiveLifecycle, delete dead types)

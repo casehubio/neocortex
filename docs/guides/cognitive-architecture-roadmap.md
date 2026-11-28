@@ -28,7 +28,7 @@ Before any code changes, pin the canonical vocabulary. The system borrows from c
 
 | Platform term | Definition | Cognitive science equivalent | Currently used in |
 |---|---|---|---|
-| **confidence** | How certain the system is about a piece of knowledge. Numeric [0,1], decays over time, reinforced by confirmation. | Activation level (ACT-R), belief strength (BDI) | Unified: `Confidence` record in `cognitive-api`, used by MindMap, CBR, and Memory (#229). Event types use `Double confidence` (#232). |
+| **confidence** | How certain the system is about a piece of knowledge. Numeric [0,1], decays with disuse (MindMap), reset and slowed by re-observation and retrieval. | Activation level (ACT-R), belief strength (BDI) | Unified: `Confidence` record in `cognitive-api`, used by MindMap, CBR, and Memory (#229). Event types use `Double confidence` (#232). |
 | **origin** | How the knowledge was established: directly told (STATED), derived by rules (INFERRED), LLM-suggested (SPECULATED). | Source monitoring (Johnson et al. 1993) | MindMap (`ConfidenceOrigin`) — not used in Memory or CBR |
 | **affect** | The emotional valence of knowledge or experience, modelled as PAD (pleasure, arousal, dominance). Property of the knowledge, not the agent's current mood. | Dimensional affect (Mehrabian 1996), core affect (Russell 2003) | MindMap (PAD on nodes/edges), MoodState (PAD on agent) — not on Memory or CBR |
 | **mood** | The agent's current emotional state. Decays toward a baseline. Influences retrieval (mood-congruent recall). | Core affect, mood-congruent memory (Bower 1981) | `MoodState`, `MoodBaseline`, `MoodDecay`, `MoodModulatedRetrieval` |

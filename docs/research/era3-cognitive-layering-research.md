@@ -1,5 +1,7 @@
 # Era 3: Deeper Cognition — Self-Conscious Emotions, Theory of Mind & Emotion Regulation
 
+> **Status (2026-11-28):** The attractor-baseline design recorded here (strength = settled activation + resting activation; higher accessibility as a lower threshold) was replaced: resting activation multiplies a node's input by (1 + r), and attractor strength is settled activation minus the agent's own no-input activation, so zero input gives zero attractors. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.1 and §4.3.
+
 **Status:** STARTING
 
 Rolling research journal for cognitive capability layering. The pipeline is correct (Era 2). Drive differentiation works — each drive activates for appropriate scenarios and steps back for inappropriate ones. Raising drive expression quality beyond the current ~3.0-3.5 floor for secondary drives requires richer cognitive content in the observation.

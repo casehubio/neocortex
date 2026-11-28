@@ -1,5 +1,7 @@
 # Era 7 — Personality Trait Integration Research
 
+> **Status (2026-11-28):** PID-5 facets no longer only modulate Jungian-derived appraisal weights: the facets lead all five weights and the Jungian terms are small modifiers (at most ±0.075). The situational-personality pull is applied per pull interval (0.30 per minute by default), not per tick or per elapsed second, and coping and regulation teach CAPS through per-node teaching values rather than a Rescorla-Wagner outcome sign. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.5, §7 and §4.4.
+
 ## Thesis
 
 Characters feel more real when their cognitive defaults reflect the interaction between HOW they think (Jungian cognitive style) and WHAT personality traits they exhibit (PID-5 pathological dimensions). Era 7 integrates these two independent personality channels in the CDE, using the Big Five as a validated mediating bridge.

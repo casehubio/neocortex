@@ -1,5 +1,7 @@
 # Decisions — SE2: CAPS Rework
 
+> **Status (2026-11-28):** D4's multi-cue Rescorla-Wagner with a shared outcome-valence target was replaced by a per-target delta rule with teaching values per node (`TeachingSignals`, `EmotionReinforcementMapper.targetsFor`); precision still slows change on established connections. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.4.
+
 ## D1: Scope expansion — include new findings
 
 **Choice:** Include all 6 new findings discovered during exploration alongside the 8 triaged findings (14 total)

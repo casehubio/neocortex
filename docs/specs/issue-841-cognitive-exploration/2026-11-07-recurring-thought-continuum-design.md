@@ -1,5 +1,7 @@
 # Recurring Thought Continuum — Design Spec
 
+> **Status (2026-11-28):** The composite is no longer an equal-weight sum of seven symptoms. It is `recurrence × (0.5 + 0.5 × severity)`: recurrence of the agent's own experiences is necessary, severity is the weighted mean of the remaining symptoms that can be measured (unmeasurable ones are left out, not counted as zero), and a recurring but untroubling topic stops at FIXATION. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §10.2.
+
 **Issue:** casehubio/neocortex#826
 **Epic:** casehubio/neocortex#841 (Cognitive exploration)
 **Depends on:** #825 (Search budget), #596 (Information-gap curiosity — requires existing implemented components: InformationGapDetector, CuriosityChannelComputer, CuriosityDrive, CuriosityPromptSection, CuriosityDescriptionGenerationPhase)

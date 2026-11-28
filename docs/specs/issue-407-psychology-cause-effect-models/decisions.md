@@ -1,5 +1,7 @@
 # Decisions — #407 Psychology Cause-Effect Models
 
+> **Status (2026-11-28):** D1's "Rescorla-Wagner + Pearce-Hall (§5.1)" learning was replaced by a per-target delta rule (Rescorla-Wagner with a per-outcome asymptote) with a simplified associability term. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.4.
+
 ## D1: Network encoding architecture
 
 **Choice:** Two-layer CAPS architecture — CAPS spreading activation network

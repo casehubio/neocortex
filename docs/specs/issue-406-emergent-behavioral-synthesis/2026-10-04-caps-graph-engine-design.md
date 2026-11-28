@@ -1,5 +1,7 @@
 # CAPS Graph Engine — Implementation Design
 
+> **Status (2026-11-28):** The weight update of §4.4 (Rescorla-Wagner with one outcome value applied to every connection with an active source, plus Pearce-Hall precision) was replaced by a per-target delta rule; the inhibitory overlay of §4.5 is not in the code (`ConnectionWeight` is excitatory weight plus precision). Resting activation is no longer the starting point of settling but a gain on a node's input, attractor strength is activation above the agent's no-input state, incompatible outputs compete, and saves are a compare-and-set on generation (`updateAndSave`). Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.
+
 **Issue:** casehubio/neocortex#408
 **Parent epic:** casehubio/neocortex#406 — Emergent Behavioral Synthesis
 **Date:** 2026-10-04

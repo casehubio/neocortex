@@ -1,5 +1,7 @@
 # OCC Emotion Appraisal Architecture in casehub-neocortex
 
+> **Status (2026-11-28):** `fearOnsetThreshold` is no longer derived from the Jungian function profile (Ni/Se). All five appraisal weights are led by PID-5 facets (fear threshold by Anxiousness, urgency by Emotional Lability and Impulsivity, relationship weight by Callousness, self-standards by Rigid Perfectionism, other-standards by Hostility), with Jungian terms of at most ±0.075, in [0.5, 1.5]. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.5.
+
 **Date:** 2026-09-28
 **Status:** Implemented (prospect-based + agent-based branches); object-based branch not yet implemented
 **Covers:** #345 (goal cognition), #381 (attention model), #382 (personality calibration), #383 (agent-based emotions), #384 (compound emotions)

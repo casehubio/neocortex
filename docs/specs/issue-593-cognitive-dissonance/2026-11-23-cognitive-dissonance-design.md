@@ -1,5 +1,7 @@
 # Cognitive Dissonance: Constraint Satisfaction Resolution
 
+> **Status (2026-11-28):** Dissonance is on by default (`casehub.cognition.dissonance.enabled`, still needing a session pipeline), not off. A tension no longer adds a mood delta on every tick: it sets one standing mood bias that is replaced each report and cleared on resolution. The coping trigger threshold now has a consumer: a tension at or above it is brought to the agent's attention once. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §6.
+
 **Issue:** casehubio/neocortex#593
 **Branch:** issue-593-cognitive-dissonance
 **Status:** Design approved

@@ -1,5 +1,7 @@
 # PID-5 Facet Extension for Personality-Aware Situation Classification
 
+> **Status (2026-11-28):** PID-5 and appraisal metadata are now also stored in one categorical `personality-key` field (SHA-256 of the sorted `pid5.*` / `appraisal.*` entries) that the lookup filters on; filtering on the per-facet features, added later, made the store reject every query, so the cache never hit. The caseId digest is as described. Current status: `docs/research/2026-11-28-cognitive-review-2/CLOSING-THE-GAPS.md` (N10).
+
 **Issue:** casehubio/neocortex#977
 **Epic:** casehubio/neocortex#841
 **Date:** 2026-11-17

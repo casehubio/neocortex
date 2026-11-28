@@ -1,5 +1,7 @@
 # SE6: Affect & Emotion — Design Spec
 
+> **Status (2026-11-28):** `setGoalBias` (C4) became named standing biases (`setStandingBias(source, …)`), replaced each report and removed when no goal carries an emotion; dissonance uses the same mechanism. The C14 conditions changed: RELIEF, FEARS_CONFIRMED, SATISFACTION and DISAPPOINTMENT are settled by `ProspectEmotions` from the previous appraisal's fear or hope (not from an urgency delta or low conduciveness), and PRIDE, GRATITUDE and ADMIRATION use the new self/other-agency checks when present. The separate post-turn mood appraisal no longer runs when appraisal is live. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.2, §2.3 and §3.
+
 **Issue:** casehubio/neocortex#1226
 **Parent:** #1220 (Cognitive Review Epic)
 **Branch:** `issue-1226-affect-emotion`

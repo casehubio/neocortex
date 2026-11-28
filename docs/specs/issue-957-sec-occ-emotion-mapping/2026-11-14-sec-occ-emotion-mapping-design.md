@@ -1,5 +1,7 @@
 # SEC→OCC Emotion Mapping — Arousal Calibration and Taxonomy Gaps
 
+> **Status (2026-11-28):** The appraisal prompt now also requests `self-agency` and `other-agency`; when present, ANGER and REPROACH need that someone caused the event, PRIDE needs self-agency, and GRATITUDE and ADMIRATION need other-agency. The urgency-widened FEAR threshold in the code applies above urgency 0.7, not 0.5. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.1–2.2.
+
 **Issue:** casehubio/neocortex#957
 **Date:** 2026-11-14
 

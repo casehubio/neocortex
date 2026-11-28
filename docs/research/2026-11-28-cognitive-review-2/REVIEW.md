@@ -1,5 +1,7 @@
 # Neocortex cognitive review 2 — progress since c3230fd, and readiness for empirical testing
 
+> **Note (2026-11-28):** This review describes neocortex at commit `a3e191d`. The neocortex findings have since been addressed on branch `claude/magical-sagan-5e2uum`: the status of each is in `CLOSING-THE-GAPS.md` in this folder, and the model as it now stands, with the basis for each mechanism, is in `docs/research/2026-11-28-cognitive-model-rationale.md`. The findings below are left as they were found.
+
 Date: 2026-11-28. Reviewed: neocortex `a3e191d` (137 commits after the first review), agency `1505621`, examples `a089e0d`, eidos `62b727e`. Nothing in any repo was changed.
 
 Status column, as before:
@@ -259,42 +261,4 @@ Log one row per agent-tick, keyed to the transcript event: the full rendered pro
 
 ## 9. Fixed on this branch after the review
 
-Each has a test that failed before the change. Suites after all changes: cognitive-index 588, caps-engine 109, caps-testing 67, mindmap-intelligence 753, cognition 1,436, cognitive-runtime 136, caps-situation-cbr 19, memory-seeding 90; all passing.
-
-| Finding | Change |
-|---|---|
-| N1, N2 (part), N12 | ADMIRATION now needs a clearly positive outcome; DISAPPOINTMENT needs a negative one. Negative-space mapper tests added. The test failing on main passes. PRIDE and RELIEF conditions are unchanged. |
-| N3 | CAPS threat sensitivity is a gain on incoming weights. Conservative 0.831, measured 0.486, bold 0.342 under the same threat (was 0.000 / 0.486 / 0.153). |
-| O14 (part) | CAPS disposition checks accept canonical eidos terms and legacy synonyms. `facilitative`, `principled`, `measured`, `analytical` still have no branch; the YAML weight-modifier lookup is still keyed on the raw term. |
-| N4 | Risk Taking raises the fear threshold. |
-| N5 | Ten search-budget midpoint rules flipped to match their stated direction; tests assert on activation, not the raw midpoint. |
-| N8 | Goal merge no longer throws on repeated words. Overlap is measured on content words, and two names that each carry a word the other lacks are kept apart, so "…buy the milk" and "…buy the bread" are no longer merged. |
-| O1, O2 | CAPS learning rewritten as a per-target delta rule (see 9.1). |
-| Stale appraisal | Regulation acts only on the appraisal produced by the current tick. An idle tick no longer repeats regulation effort, pool depletion and the CAPS update for one event. |
-| Goal signals | A goal that stays urgent, or a linked goal that stays in decay, is signalled once and again only after the condition clears. It was signalled on every consolidation pass. |
-| N9 (part) | `SpringMemoryStore` uses `MonotonicId`. Existing databases with UUID cursors are not migrated. |
-| U1 | The core passes the shared resource pool, mood and drive orchestrators to regulation. Coping is still unwired, so `RegulatedShift` is still unreachable. |
-| U7 | `CognitionCore.capabilityManifest()` and a start-up log of what is enabled and what is wired. |
-| H8 | `cognitive-runtime` capabilities resolve subgraphs by type, are scoped to the agent, and read the agent's newest memories. |
-
-### 9.1 CAPS learning
-
-The old rule applied one outcome value to every connection with an active source. Thirty fear episodes under social threat moved the threat-to-inhibition weight from +0.40 to -0.84.
-
-The new rule:
-
-- **Each caller states what the episode is evidence about.** A teaching value per target node, for example fear at 0.7 teaches the inhibition and fight-flight systems that they were engaged at 0.7.
-- **Error is what happened minus what the network delivered.** It is measured against the settled activation, so a fully predicted outcome teaches nothing (blocking) and an outcome that stops occurring extinguishes without the weight going negative.
-- **Only cues that were present are credited.** Consolidation used to add an invented `punishment` input; it now uses the episode's own activations.
-- **Steps are normalised and weights bounded** at ±2.
-- **Regulation and coping teach the output node of the strategy that was used**, at its reported effectiveness.
-- **Biography seeding no longer trains.** A recurring pattern has no outcome, so there is nothing to learn from; seeding also no longer overwrites learned state.
-
-Limits that remain:
-
-- **Distortion gates are steps.** Activation jumps from about 0.6 to about 0.8 when a gate opens, so teaching values in between cannot be reached by any weight.
-- **Regulation effectiveness is self-reported** by the model that chose the strategy.
-- **The emotion-to-node table** follows reinforcement sensitivity theory for the affect systems; the self and other-model entries are a design heuristic.
-- **Learning only adjusts existing connections.** No new associations form.
-
-Not changed: per-agent state copy-through (U2), situational pull (N6), memory hygiene (N7), the hosts (H1–H7), and everything in section 5. On N6: the pull rate of 0.30 is applied per elapsed second, so any tick longer than about ten seconds moves displacement almost all the way to the target. The intended time unit is not written down anywhere, so it was left for the team to decide.
+The status of every finding, including the fixes first recorded here, is kept in one place: `CLOSING-THE-GAPS.md` in this folder.

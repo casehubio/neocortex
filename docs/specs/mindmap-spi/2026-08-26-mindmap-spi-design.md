@@ -1,5 +1,7 @@
 # MindMap SPI — Design Specification
 
+> **Status (2026-11-28):** §3.10's decay (`confidence × 2^(-hoursSinceConfirmed / halfLife)` with per-subgraph node rates) was replaced by use-dependent decay: the clock runs from the latest of `decayReference`, observation, retrieval and progress, and the half-life is `base × originFactor × (1 + ln(1 + storageStrength))`; edges use their type's declared half-life. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.2.
+
 ## 0. Tracking
 
 **Epic:** TBD — a tracking epic must be created in `casehubio/neocortex` before

@@ -1,5 +1,7 @@
 # Unified Confidence Model — Design Spec
 
+> **Status (2026-11-28):** The decay call shown here (fixed half-life from `decayReference`) is no longer how decay works: it is use-dependent, from the latest of `decayReference` and the node's observation, retrieval and progress, with the half-life scaled by origin and storage strength. The `Confidence` record itself is as described. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.2.
+
 **Issue:** casehubio/neocortex#229
 **Epic:** #224 Structural Foundation / #253 Cognitive Architecture Re-architecture
 **Scope:** M (multi-module, mechanical per-module)

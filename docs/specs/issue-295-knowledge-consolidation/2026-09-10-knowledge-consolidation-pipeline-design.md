@@ -1,5 +1,7 @@
 # Knowledge Consolidation Pipeline — Design Spec
 
+> **Status (2026-11-28):** Confidence decay is itself use-dependent now: it runs from the latest of the decay reference, last observation, last retrieval and last progress, and its half-life grows with `storageStrength` and origin. Storage strength and last access therefore drive the decayed `confidence`, not only the separate retrieval-strength projection of §5.6. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.2.
+
 **Date:** 2026-09-10
 **Epic:** #295 (Knowledge Consolidation Pipeline — multi-phase conversation-to-knowledge processing)
 **Children:** #296 (conversation bridge), #297 (consolidation scheduler), #298 (access-frequency tracking), #299 (community summaries), #300 (merge detection)

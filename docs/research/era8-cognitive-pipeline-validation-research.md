@@ -1,5 +1,7 @@
 # Era 8 — Cognitive Pipeline Validation Research
 
+> **Status (2026-11-28):** The trait-to-pathway tables predate the re-derivation of appraisal weights: the five weights are now led by PID-5 facets (fear threshold by Anxiousness, other-standards by Hostility, relationship weight by Callousness) with neutral axis midpoints, so divergence results from the earlier derivation do not carry over. The test harness now runs the production builder composition. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.5 and §1.
+
 ## Thesis
 
 A cognitive agent architecture is only as real as its measurable behavioral differentiation. Era 8 establishes the validation methodology: systematic divergence testing of all 48 pipeline capabilities, proving that personality differences produce observable behavioral differences at every layer of the cognitive stack.

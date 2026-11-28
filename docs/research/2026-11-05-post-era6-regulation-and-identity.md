@@ -1,5 +1,7 @@
 # Post-Era 6: Regulation, Identity, Search Budget, and Pipeline Completion
 
+> **Status (2026-11-28):** Several mechanisms recorded here changed: gap intensity is no longer binary entropy of confidence × attention weight (it uses partial knowledge of the node's expected structure, with a salience floor), Berlyne focus is SPECIFIC when one gap is at least twice the next rather than decided by distribution entropy, and the regulation cascade's CAPS learning uses per-node teaching values (the strategy's own output node) instead of a Rescorla-Wagner update. The cascade's inputs now include the appraisal's situation and the agent's own social readings, with a dominance margin of 0.10. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §10.1, §4.4 and §5.2.
+
 **Period:** 2026-11-01 → 2026-11-14
 **Status:** Standalone gap document — to be incorporated into era 7 when that era is defined
 **Predecessor:** Era 6 — Cognitive Memory Architecture (Phase 3 completed 2026-11-01)

@@ -1,5 +1,7 @@
 # Agent-based OCC Emotions — Pride, Shame, Admiration, Reproach
 
+> **Status (2026-11-28):** The standards weights are no longer derived from disposition axes with range [0.5, 2.0]: self-standards strictness is led by Rigid Perfectionism and other-standards strictness by Hostility, with small rule-following and social-orientation terms, clamped to [0.5, 1.5]. Pride and admiration also use the appraisal's self/other-agency checks when present. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.5 and §2.2.
+
 **Issue:** casehubio/neocortex#383
 **Parent epic:** casehubio/neocortex#298
 **Builds on:** #296 (prospect-based emotions — Hope, Fear, Satisfaction, etc.)

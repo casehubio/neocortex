@@ -92,10 +92,10 @@ Five related capabilities in one repo:
 | `thing-api` | `casehub-neocortex-thing-api` | `Thing` interface — id, name, type, properties, traits, `is()`/`as()`. Zero deps. Consumer-facing module |
 | `cognitive-api` | `casehub-neocortex-cognitive-api` | `Confidence` record, `ConfidenceOrigin` enum, `TemporalMark` sealed hierarchy — cross-cutting cognitive types. Zero deps |
 | `mindmap-api` | `casehub-neocortex-mindmap-api` | `MindMapStore` SPI, `MindMapNode` (extends Thing with confidence, PAD, temporal bounds), `MindMapQuery`, `SubgraphTypes`, `SchemaField`, `NodeRef`, `EdgeTypeDefinition`, `ActivityVocabulary` |
-| `mindmap` | `casehub-neocortex-mindmap` | CDI wiring, `ConfidenceDecayDecorator`, `DerivedEdgeDecorator`, `MindMapAnalyzer` graph analytics |
+| `mindmap` | `casehub-neocortex-mindmap` | CDI wiring, `ConfidenceDecayCdiDecorator` (use-dependent confidence decay), `DerivedEdgeDecorator`, `MindMapAnalyzer` graph analytics |
 | `mindmap-inmem` | `casehub-neocortex-mindmap-inmem` | In-memory `MindMapStore` for tests |
 | `mindmap-sqlite` | `casehub-neocortex-mindmap-sqlite` | SQLite + HikariCP WAL + FTS5 — production backend for single-node deployments |
-| `mindmap-intelligence` | `casehub-neocortex-mindmap-intelligence` | `TypeRegistry`, trait interfaces (`Personable`, `Projectlike`, `Organisational`, `Eventlike`, `Locatable`, `Reviewable`, `Temporal`), `TraitRule` implementations, `MindMapExtractor` (parse/apply decomposition), `ConversationBridge` (principalId + confidence params), `CheckInService` (activity recording), `ActivityQueryService` (CRM queries) |
+| `mindmap-intelligence` | `casehub-neocortex-mindmap-intelligence` | `TypeRegistry`, trait interfaces (`Personable`, `Projectlike`, `Organisational`, `Eventlike`, `Locatable`, `Reviewable`, `Temporal`), `TraitRule` implementations, `MindMapExtractor` (parse/apply decomposition), `ConversationBridge` (principalId + confidence params), `CheckInService` (activity recording), `ActivityQueryService` (CRM queries), the consolidation phases, and model-backed goal recognition and decomposition (`casehub.mindmap.goals.llm.enabled`, default on; nothing without a session pipeline) |
 | `mindmap-testing` | `casehub-neocortex-mindmap-testing` | `MindMapStoreContractTest` abstract base (72 tests) |
 
 ### Entity Tokenisation
@@ -103,7 +103,7 @@ Five related capabilities in one repo:
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
 | `entity-token` | `casehub-neocortex-entity-token` | `EntityIdentity` (type-extensible identity record), `TokenFormat` (parse/emit/extractEntityIds for `{{entity_id:variant:surface_form}}` tokens), `SurfaceFormTrie` (Aho-Corasick scanner), `EntityTokeniser`, `EntityRenderer`, `EntityReferenceIndex` SPI — pure Java, zero deps |
-| `entity-token-cdi` | `casehub-neocortex-entity-token-cdi` | CDI lifecycle: `EntityIdentityCache`, `SurfaceFormTrieManager`, `TokenisingEnrichmentStep` (tokenises memory text at store time), `TokenisingBiographyPreprocessor`, `SqliteEntityReferenceIndex`, merge/erasure handlers |
+| `entity-token-cdi` | `casehub-neocortex-entity-token-cdi` | CDI lifecycle: `EntityIdentityCache`, `SurfaceFormTrieManager` (also the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (rewrites memory text into entity tokens at store time — off as a bean unless `casehub.entity-token.enrichment.enabled=true`), `TokenisingBiographyPreprocessor`, `SqliteEntityReferenceIndex`, merge/erasure handlers. Without this module, mindmap-intelligence's `MindMapNameTrieProvider` supplies a trie of node names |
 
 ### Knowledge Pipeline
 
@@ -124,6 +124,15 @@ Five related capabilities in one repo:
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
 | `cognitive-runtime` | `casehub-neocortex-cognitive-runtime` | `CognitiveCapability` SPI (composable cognitive functions), `CognitiveAvatar` (composition root — wires capabilities from YAML profile), `BriefingCapability` (three-layer evocative identity: identity/grounding/echo), `GoalCapability` (active goals → prompt), `TemporalCapability` (temporal awareness → prompt), `MemoryCapability` (recent memories → prompt), `EntityKnowledgeCapability` (entity resolution → prompt), `DispositionCapability` (personality weights → prompt), `BriefingPromptSection`, `ProfileDescriptorViewSource` (@DefaultBean — YAML-backed, no eidos dependency). Depends on cognitive-index + cognition-api; does NOT depend on cognition or caps-* |
+
+### Cognition and CAPS
+
+| Module | artifactId | What you get |
+|--------|-----------|-------------|
+| `cognition-api` | `casehub-neocortex-cognition-api` | Cognitive pipeline SPIs, orchestrator interfaces, appraisal types (`SecDimensions` incl. optional `self-agency` / `other-agency`), config records, prompt sections |
+| `cognition` | `casehub-neocortex-cognition` | `CognitionCore`, `CognitionCoreFactory`, `CognitivePipelineBuilder`, default beans for every config, strategy and orchestrator (`CognitionDefaultBeans`, `CognitionOrchestratorDefaults`) |
+| `caps-api` | `casehub-neocortex-caps-api` | `CapsEngine` SPI (compare-and-set saves, `updateAndSave`), `WeightUpdateContext`, `TeachingSignals`, `CompetitionGroup` |
+| `caps-engine` | `casehub-neocortex-caps-engine` | SQLite-backed `CapsEngine`, species topology, settler and learning rule |
 
 ### Corpus
 
@@ -211,7 +220,7 @@ Queryable, permission-aware, persistent memory. Key operations:
 - `store(MemoryInput)` — store with optional `Confidence` field (origin + value [0.0-1.0])
 - `query(MemoryQuery)` — retrieve with `MemoryOrder` ranking (CHRONOLOGICAL, RELEVANCE, SALIENCE)
 - `erase(EraseRequest)`, `eraseEntity()`, `eraseById()`, `eraseEntityAcrossTenants()` — GDPR-compliant deletion
-- `scan(MemoryScanRequest)` — paginated admin scan
+- `scan(MemoryScanRequest)` — paginated admin scan. Ordered by memory id (insertion order) with a stable cursor; `Order.OLDEST_FIRST` by default, `Order.NEWEST_FIRST` when you want the most recent memories. A non-null `callerPrincipalId` filters by the same visibility rule as `query`; to keep only one agent's own memories, also check `Memory.principalId()` or `subject()`
 - `purge(MemoryRetentionPolicy)` — confidence-based retention purge
 - `discoverTenants()` — cross-tenant admin operation
 
@@ -470,7 +479,7 @@ Notes ──→ Entities ──→ Traits ──→ Types
 | **Trait discovery** | `TraitRule` implementations evaluate nodes — matching properties/edges assign traits | Near-time |
 | **Type registration** | Recurring entity patterns registered as named types via `TypeRegistry` | Background |
 
-In production, the `ConversationBridge` handles real-time capture (creating initial "general" nodes), and the `ConsolidationScheduler` runs near-time and background phases automatically via a four-phase pipeline: access-frequency tracking, merge detection, community summaries, and curiosity refresh.
+In production, the `ConversationBridge` handles real-time capture (creating initial "general" nodes), and the `ConsolidationScheduler` runs near-time and background phases automatically: access-frequency tracking, experience graduation, merge detection, community summaries, goal maintenance and curiosity refresh, among others (see the contributor guide's consolidation pipeline).
 
 **The promotion path:** when a dynamic type crystallises — stable schema, frequently queried, consistent properties — a developer creates a Java trait interface for it. The type node gains a `java-class` property, and consumers get typed access via `as()`.
 
@@ -561,6 +570,39 @@ Optional<DomainActivationResult> contextResult = domainActivation.correlate(cont
 ```
 
 Privacy by construction — `PrincipalId` is required and non-nullable. Only the specified agent's affect memories are queried. Returns `Optional.empty()` when any subgraph has zero entities or zero affect memories. Context correlations degrade gracefully — empty maps when no mood/experience data exists.
+
+### Hosting the Cognitive Pipeline (cognition)
+
+`CognitionCore` runs one cognitive step per agent per `tick`. The current model, mechanism by mechanism, with what is a design choice: `docs/research/2026-11-28-cognitive-model-rationale.md`. Nothing has been validated with a model in the loop.
+
+**Building a core.** With a CBR store, a memory store and a MindMap store on the classpath, `CognitionCoreFactory` builds a complete pipeline from default beans: `CognitionDefaultBeans` for configs and strategies, `CognitionOrchestratorDefaults` for every orchestrator. Your own producers take precedence. If you build your own drive orchestrator, inject the `CuriosityDrive` bean rather than constructing one, so the curiosity prompt section and the search budget read the instance that is evaluated. Pass a `CapsEngine` to the builder or factory to enable the CAPS regulation cascade and CAPS learning from regulation. `capabilityManifest()` reports each subsystem as enabled and wired, or not.
+
+**The tick contract.**
+
+```java
+core.tick(agentId, tenantId, descriptor, subjectResolver,
+          observation,      // what the agent just perceived
+          targetAgentId,    // who the exchange was with, or null
+          regulationContext);
+```
+
+- Appraisal, prospect emotions, habituation, regulation, coping and theory-of-mind inference act only on a tick that carries an `observation`. A tick without one appraises, regulates and infers nothing; the last appraisal stays visible in the prompt.
+- Pass `targetAgentId` so the agent forms an impression of the person it dealt with. The impression is inferred from the agent's own appraisal of the exchange — weak, egocentric evidence.
+- When an agent sees another act, call `CognitionObservationBuilder.observeCharacterState(characterId, behavior, threat)`. That is the only source of observed evidence about another person, for theory of mind and for the regulation cascade's reading of others, and an observed reading is never overwritten by the tick's impression.
+
+**Prompts with several agents.** Use `promptSections(agentId, tenantId)`. Each agent's tick state is kept separately; the no-argument `promptSections()` and the other no-argument accessors answer for whichever agent ticked last.
+
+**Mood.** When appraisal is live, the exchange has already moved mood, so the separate post-turn mood appraisal does not run. An explicit mood signal from the host still applies.
+
+**CAPS state.** `CapsEngine.saveState` is a compare-and-set on the state's generation and throws `StaleCapsStateException` if another writer saved since you loaded. Use `updateAndSave(tenantId, agentId, state -> ...)` to apply a change atomically.
+
+**Biography seeding** no longer trains CAPS. A seeded agent starts from disposition-only weights; seeding initialises CAPS state only when the agent has none and never overwrites learned state.
+
+**Disposition vocabulary.** Disposition axes are canonicalised before use. Legacy values (`autonomy: low/high`, `cooperative`, `calculated`, `cautious`) still work; unknown terms are logged once and treated as neutral, so check the log for typos.
+
+**Switches.** Dissonance detection and belief revision run by default when a session pipeline exists; turn them off with `casehub.cognition.dissonance.enabled=false` and `casehub.cognition.belief-revision.enabled=false`. The inner-life orchestrator returns speech for the host to deliver; `tick()` does not call it.
+
+**Still open.** Memory hygiene has no production constructor; nothing in neocortex builds `MemoryHygieneOrchestratorImpl` (see `docs/research/2026-11-28-cognitive-review-2/CLOSING-THE-GAPS.md` §3).
 
 ---
 
@@ -728,7 +770,11 @@ Properties marked with `†` are **build-time** (`@IfBuildProperty`) — they ga
 | Property | Default | Description |
 |----------|---------|-------------|
 | `casehub.mindmap.sqlite.path` | *(required)* | SQLite database path |
-| `casehub.mindmap.confidence.half-life-days` | `30` | Confidence decay half-life (days) |
+| `casehub.mindmap.confidence.half-life-days` | `30` | Base confidence half-life (days). Decay runs from the node's last use (re-observation, retrieval, progress) and slows with repeated use |
+| `casehub.mindmap.confidence.origin-factor.stated` / `.inferred` / `.speculated` / `.unknown` | `4.0` / `1.0` / `0.5` / `1.0` | Half-life multiplier by confidence origin |
+| `casehub.mindmap.consolidation.graduation.min-corroboration` | `2` | Same-agent, same-subject memories needed before an experience graduates |
+| `casehub.mindmap.goals.llm.enabled` | `true` | `†` Model-backed goal recognition and decomposition |
+| `casehub.entity-token.enrichment.enabled` | `false` | Let entity-token-cdi rewrite stored memory text into entity tokens |
 
 ### Cognitive
 
@@ -736,4 +782,6 @@ Properties marked with `†` are **build-time** (`@IfBuildProperty`) — they ga
 |----------|---------|-------------|
 | `casehub.cognitive.profiles-dir` | — | Directory to watch for cognitive profile YAML files |
 | `casehub.cognitive.rules-dir` | — | Directory to watch for rule YAML files |
+| `casehub.cognition.dissonance.enabled` | `true` | Cognitive dissonance detection (needs a session pipeline) |
+| `casehub.cognition.belief-revision.enabled` | `true` | Belief revision (needs a session pipeline) |
 | `manor.regulation.social.enabled` | `true` | Allow interpersonal emotion regulation. Set `false` before constructing the regulation generation phase to offer only the five intrapersonal strategies; social results returned by the model are rejected. Other emotion regulation remains enabled. |

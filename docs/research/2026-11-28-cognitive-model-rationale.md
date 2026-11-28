@@ -77,7 +77,7 @@ Relief, fears-confirmed, satisfaction and disappointment are reactions to an eve
 | Fear | Relief | Fears confirmed |
 | Hope | Satisfaction | Disappointment |
 
-Intensity is the strength of the prospect that was held, times relevance, times the size of the outcome (relief omits the last term). A prospect weaker than 0.2 is not held.
+Intensity is the strength of the prospect that was held, times relevance, times the size of the outcome (relief omits the last term). A prospect weaker than 0.2 is not held, and an event with relevance below 0.2 settles nothing.
 
 Basis: published model for the structure (OCC 1988, prospect-based emotions). The 0.2 thresholds and the intensity products are design choices.
 
@@ -110,7 +110,7 @@ Limit: a stimulus is "the same" only if its normalised text matches. Two descrip
 | Self-standards strictness | Rigid Perfectionism +0.5, Irresponsibility −0.2 | PID-5 facet definitions |
 | Other-standards strictness | Hostility +0.4, Rigid Perfectionism +0.2, Suspiciousness +0.1 | PID-5 antagonism |
 
-Basis: published finding for the direction and for which trait leads each weight. Every coefficient is a design choice; only their order follows the cited effect sizes. The Jungian cognitive-function terms (±0.05) have no literature basis and are labelled so in the code. Before this pass the fear threshold was led by a Sensing/Intuition term spanning 0.1 to 2.5.
+Basis: published finding for the direction and for which trait leads each weight. Every coefficient is a design choice; only their order follows the cited effect sizes. The Jungian cognitive-function terms (±0.05 on fear and urgency, ±0.075 on the relationship weight) have no literature basis and are labelled so in the code. Before this pass the fear threshold was led by a Sensing/Intuition term spanning 0.1 to 2.5.
 
 ---
 
@@ -137,7 +137,7 @@ Basis: published model. Mischel & Shoda (1995), cognitive-affective personality 
 
 ### 4.1 Settling
 
-Activation is a rectified tanh of net input, so no input gives no activation. Inputs are clamped; mediators and outputs are updated synchronously until the state stops moving.
+Activation is a tanh of net input: rectified for unipolar nodes, so no input gives no activation, and `tanh(net − threshold)` for bipolar nodes. Inputs are clamped; mediators and outputs are updated synchronously until the state stops moving.
 
 - **Resting activation as accessibility.** A node's resting value multiplies its input by (1 + r). Chronically accessible constructs respond more to the same input; they do not fire without one. Basis: published finding (Higgins, King & Mavin 1982, chronic accessibility). The gain form is a design choice.
 - **Distortions.** Cognitive distortions scale a node's activation behind a smooth gate that opens over a width of 0.7 above its threshold. Settled activation is continuous in the input. Basis: the distortions are from Beck's cognitive model; the gate shape and width are design choices, picked by sweep so that no value of the input produces a jump.
@@ -192,7 +192,13 @@ Basis: published model. The update is the delta rule (Widrow & Hoff 1960), which
 
 Limits: learning only adjusts existing connections. Regulation effectiveness is reported by the model that chose the strategy.
 
-### 4.5 Topology integrity
+### 4.5 Situation classification cache
+
+Classifying a situation into CAPS inputs costs a model call. The result is cached in the CBR store and reused for a sufficiently similar description from an agent with the same personality. Personality is matched through one field, `personality-key`, a hash of the agent's facets and appraisal weights, so two different personalities never share an entry.
+
+Basis: design choice. This is an engineering cache, not a psychological mechanism.
+
+### 4.6 Topology integrity
 
 Every mediating and output node must be reachable from an input and must feed something; a test fails otherwise. Six nodes that could never activate, or never fed anything, are now wired.
 
@@ -207,7 +213,7 @@ Every mediating and output node must be reachable from an input and must feed so
 
 Basis: published finding for each direction. Every weight is a design choice, marked `provenance: estimated` in the topology. With these in place an escapable threat settles on flight and an inescapable one on freezing.
 
-### 4.6 Disposition
+### 4.7 Disposition
 
 Disposition axes set weights and accessibility at initialisation. One vocabulary (`DispositionVocabulary`) serves the derivation engine and the CAPS network. Each ordered axis has a neutral midpoint (principled, measured, semi-autonomous, compromising); unknown terms are logged and treated as neutral. Compromising is the midpoint of conflict mode because it is moderate on both assertiveness and cooperativeness in the Thomas–Kilmann scheme. Threat sensitivity is a gain on incoming threat weights, larger for conservative agents.
 
@@ -319,7 +325,7 @@ Below the corroboration gate (default 2) the score is zero. At or above it:
 
     score = (1 − (1 − c) × 0.75ⁿ) × (0.5 + 0.5 × capacity)
 
-where `c` is the memory's confidence (0.5 when absent), `n` the number of corroborations, and `capacity` the agent's relational complexity. An ordinary observation with two corroborations graduates; with one it does not.
+where `c` is the memory's confidence (0.5 when absent), `n` the number of corroborations, and `capacity` the agent's relational complexity. An ordinary observation with two corroborations graduates; with one it does not. Formative memories, and memories with no entity that could be corroborated, are exempt from the gate.
 
 Basis: the combination of independent pieces of evidence is noisy-OR (Pearl 1988). That repeated, consistent experience consolidates into semantic knowledge is complementary learning systems (McClelland, McNaughton & O'Reilly 1995). The gate of 2, the 0.75 retention of doubt per corroboration and the capacity term are design choices.
 

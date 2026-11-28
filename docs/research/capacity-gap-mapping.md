@@ -1,5 +1,7 @@
 # Emotion-Personality Capacity Gap Mapping
 
+> **Status (2026-11-28):** The theory-of-mind path described for the callous/empathic row changed: the tick infers a reading only for the interaction partner, from this tick's appraisal, and never over an observed reading; it no longer runs per subject after `mentalModel.tick()`. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §8.
+
 Ref: casehubio/neocortex#832
 
 ## Principle

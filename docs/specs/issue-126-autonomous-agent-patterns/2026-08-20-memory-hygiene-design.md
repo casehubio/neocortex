@@ -1,5 +1,7 @@
 # MemoryHygiene Pattern — Design Spec
 
+> **Status (2026-11-28):** Eviction no longer erases: a memory whose retention falls below the threshold is superseded (reinstatable, audit trail kept). Retention is `base ^ (1 − 0.9 × importance) × trust`, where importance slows the fade rather than multiplying the composite. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.1.
+
 **Issue:** casehubio/agency#120
 **Epic:** casehubio/agency#126 (Autonomous Agent Patterns)
 **Package:** `io.casehub.agency.memory`

@@ -1,5 +1,7 @@
 # Cognitive Appraisal Architecture — Design Spec
 
+> **Status (2026-11-28):** Appraisal weights are not derived from CAPS nodes. `deriveAppraisalWeights` builds each from PID-5 facets with small disposition-axis and Jungian terms (fear threshold led by Anxiousness, other-standards by Hostility, relationship weight by Callousness), each in [0.5, 1.5]; the CAPS-attractor modulation described here was not built. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §2.5.
+
 **Issue:** casehubio/neocortex#428
 **Branch:** issue-428-cognitive-appraisal-arch
 **Date:** 2026-10-04

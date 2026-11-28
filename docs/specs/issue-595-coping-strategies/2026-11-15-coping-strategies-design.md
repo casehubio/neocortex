@@ -1,5 +1,7 @@
 # Coping Strategies: Appraisal-Coping-Reappraisal Cycle
 
+> **Status (2026-11-28):** The CAPS update after coping or regulation no longer uses `outcomeValence = ±1` on the Rescorla-Wagner rule: it teaches the output node of the strategy used at its effectiveness (`TeachingSignals.forActionOutcome`) through the atomic `updateAndSave`, and coping acceptance teaches its own node. The dominance margin default is 0.10. When coping finds no emotion above its opportunity threshold, ordinary regulation applies; problem-focused coping's re-interpretation now reaches the felt state and mood. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §5.2–5.4 and §4.4.
+
 **Issue:** casehubio/neocortex#595
 **Branch:** issue-595-coping-strategies
 **Date:** 2026-11-15

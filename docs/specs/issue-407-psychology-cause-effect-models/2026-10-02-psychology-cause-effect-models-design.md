@@ -1,5 +1,7 @@
 # Psychology Cause-Effect Models for Mechanical Encoding
 
+> **Status (2026-11-28):** The learning rule of §5 and §4.5 (Rescorla-Wagner with an outcome sign, extinction as an inhibitory overlay) is not what the code does: learning is a per-target delta rule whose teaching values name the systems each episode engaged, and extinction moves a weight back toward zero. The appraisal fear threshold is derived from PID-5 facets (led by Anxiousness), not from BIS sensitivity. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.4 and §2.5.
+
 **Issue:** casehubio/neocortex#407
 **Parent epic:** casehubio/neocortex#406 — Emergent Behavioral Synthesis
 **Date:** 2026-10-02

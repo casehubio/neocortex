@@ -1,5 +1,7 @@
 # Neocortex cognitive review — full findings
 
+> **Note (2026-11-28):** This review describes neocortex at commit `c3230fd`. Its findings were followed up by a second review (`docs/research/2026-11-28-cognitive-review-2/REVIEW.md`, at `a3e191d`); the status of the neocortex findings after the fixes on branch `claude/magical-sagan-5e2uum` is in `docs/research/2026-11-28-cognitive-review-2/CLOSING-THE-GAPS.md`, and the model as it now stands is in `docs/research/2026-11-28-cognitive-model-rationale.md`. The findings below are left as they were found.
+
 Date: 2026-11-22. Reviewed at `c3230fd` (branch `claude/magical-sagan-5e2uum`, identical to main). Nothing in any repo was changed.
 
 Scope: `cognition`, `cognition-api`, `cognitive-api`, `cognitive-index`, `cognitive-eidos`, `caps-*`, `mindmap-intelligence`, the cognitive parts of `mindmap-*` and `memory-*`, plus `docs/research`, `docs/eval`, the eval tests, and the open issues on `casehubio/neocortex`. Wiring was checked against `casehubio/agency` at `f54bcae`.

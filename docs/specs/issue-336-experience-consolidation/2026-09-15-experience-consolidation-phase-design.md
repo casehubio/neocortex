@@ -1,5 +1,7 @@
 # ExperienceConsolidationPhase — Design Spec
 
+> **Status (2026-11-28):** Graduation is corroboration-gated (same agent, same subject, default 2) with a pending set for memories still waiting, and graduated nodes are named by a short proposition of at most 80 characters with the full text kept as a property, not the description truncated to 100 characters. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.3.
+
 **Issue:** casehubio/neocortex#336
 **Date:** 2026-09-15
 **Branch:** issue-336-experience-consolidation

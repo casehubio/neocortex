@@ -1,5 +1,7 @@
 # Decisions — SE6: Affect & Emotion (#1226)
 
+> **Status (2026-11-28):** D2's `setGoalBias()` was generalised to named standing biases (`MoodOrchestrator.setStandingBias`), replaced not added and cleared when the condition ends. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §3.
+
 ## D1: Mood rate-limiting strategy (C2)
 
 **Choice:** Asymptotic approach — `delta * (1 - |mood| / maxDisplacement)`

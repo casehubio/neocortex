@@ -1,5 +1,7 @@
 # OCC Emotion to CAPS Reinforcement Mapping — Design Spec
 
+> **Status (2026-11-28):** `EmotionReinforcementMapper` no longer returns a λ sign plus pathway tags. `targetsFor(emotion, intensity)` returns teaching values per node (fear → fight-flight-freeze and inhibition systems and punishment expectation; loss emotions → inhibition system and punishment expectation, lower reward expectation; reward emotions → approach system and reward expectation), and the engine learns them with a per-target delta rule through `updateAndSave`. Current behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §4.4.
+
 **Issue:** casehubio/neocortex#417
 **Epic:** casehubio/neocortex#406 (Emergent Behavioral Synthesis)
 **Branch:** issue-434-appraisal-wiring
