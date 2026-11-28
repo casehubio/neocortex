@@ -28,13 +28,20 @@ public class GoalEmotionMoodBridge implements CognitionTickParticipant {
                                .flatMap(ge -> ge.emotions().stream())
                                .toList();
 
-        if (emotions.isEmpty()) {return;}
+        if (emotions.isEmpty()) {
+            // No goal carries an emotion any more: the pull they exerted ends with them.
+            moodOrchestrator.clearStandingBias("goal-emotions", agentId, tenantId);
+            return;
+        }
 
         double totalIntensity = emotions.stream()
                                         .mapToDouble(CognitiveEmotion::intensity)
                                         .sum();
 
-        if (totalIntensity <= 0) {return;}
+        if (totalIntensity <= 0) {
+            moodOrchestrator.clearStandingBias("goal-emotions", agentId, tenantId);
+            return;
+        }
 
         double weightedPleasure = emotions.stream()
                                           .mapToDouble(e -> e.intensity() * e.pad().pleasure())

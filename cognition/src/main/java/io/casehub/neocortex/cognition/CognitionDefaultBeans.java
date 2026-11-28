@@ -64,16 +64,34 @@ public class CognitionDefaultBeans {
     }
 
 
+    /**
+     * Belief revision runs unless switched off. It still needs a session pipeline, so an
+     * installation without a model does nothing; the property exists to turn it off where the
+     * model calls are not wanted.
+     */
     @Produces @DefaultBean @Singleton
-    BeliefRevisionConfig beliefRevisionConfig() {
-        return new BeliefRevisionConfig(false, 0.15, 0.3, 0.6);
+    BeliefRevisionConfig beliefRevisionConfig(
+            @org.eclipse.microprofile.config.inject.ConfigProperty(
+                    name = "casehub.cognition.belief-revision.enabled", defaultValue = "true") boolean enabled) {
+        return new BeliefRevisionConfig(enabled, 0.15, 0.3, 0.6);
     }
 
+    /**
+     * Dissonance detection runs unless switched off, for the same reason as belief revision.
+     * Before, it defaulted to off with no setting to turn it on, so the dissonance flag in
+     * {@link CognitionConfig} enabled a participant that never had a tension to report.
+     */
     @Produces
     @DefaultBean
     @Singleton
-    DissonanceDetectionConfig dissonanceDetectionConfig() {
-        return DissonanceDetectionConfig.defaults();
+    DissonanceDetectionConfig dissonanceDetectionConfig(
+            @org.eclipse.microprofile.config.inject.ConfigProperty(
+                    name = "casehub.cognition.dissonance.enabled", defaultValue = "true") boolean enabled) {
+        var d = DissonanceDetectionConfig.defaults();
+        return new DissonanceDetectionConfig(enabled, d.decayRate(), d.resolutionThreshold(), d.renderingThreshold(),
+                                             d.maxRendered(), d.arousalWeight(), d.arousalCap(), d.pleasureWeight(),
+                                             d.pleasureCap(), d.dominanceWeight(), d.dominanceCap(),
+                                             d.copingTriggerThreshold());
     }
 
 

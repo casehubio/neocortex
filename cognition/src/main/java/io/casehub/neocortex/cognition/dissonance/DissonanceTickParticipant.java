@@ -13,25 +13,72 @@ public class DissonanceTickParticipant implements CognitionTickParticipant {
     private final DissonanceDetectionConfig config;
     private final MoodOrchestrator moodOrchestrator;
 
+    private final io.casehub.neocortex.cognition.core.@org.jspecify.annotations.Nullable CognitiveAttentionMediator attentionMediator;
+    /** Tensions already brought to attention, per agent, so each is raised once. */
+    private final java.util.Map<String, java.util.Set<String>> raised = new java.util.concurrent.ConcurrentHashMap<>();
+
     public DissonanceTickParticipant(DissonanceDetectionPhase phase,
                                      DissonanceDetectionConfig config,
                                      MoodOrchestrator moodOrchestrator) {
+        this(phase, config, moodOrchestrator, null);
+    }
+
+    public DissonanceTickParticipant(DissonanceDetectionPhase phase,
+                                     DissonanceDetectionConfig config,
+                                     MoodOrchestrator moodOrchestrator,
+                                     io.casehub.neocortex.cognition.core.@org.jspecify.annotations.Nullable CognitiveAttentionMediator attentionMediator) {
         this.phase = phase;
         this.config = config;
         this.moodOrchestrator = moodOrchestrator;
+        this.attentionMediator = attentionMediator;
+    }
+
+    /**
+     * A tension at or above the coping threshold is strong enough to demand resolution
+     * (dissonance motivates its own reduction, Festinger 1957). It is brought to the agent's
+     * attention once; from there the agent's own coping and goal machinery decides what to do.
+     */
+    private void raiseStrongTensions(CognitionTickContext context, List<TensionSnapshot> tensions) {
+        if (attentionMediator == null) {return;}
+        String key = context.agentId() + ":" + context.tenantId();
+        var seen = raised.computeIfAbsent(key, k -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+        seen.retainAll(tensions.stream().map(TensionSnapshot::tensionNodeId).collect(java.util.stream.Collectors.toSet()));
+        var signals = new java.util.ArrayList<io.casehub.neocortex.mindmap.AttentionSignal>();
+        for (var tension : tensions) {
+            if (tension.strength() >= config.copingTriggerThreshold() && seen.add(tension.tensionNodeId())) {
+                signals.add(new io.casehub.neocortex.mindmap.AttentionSignal(
+                        context.agentId(), context.tenantId(),
+                        io.casehub.neocortex.mindmap.SignalCategory.COPING_FOCUS,
+                        tension.tensionNodeId(),
+                        tension.elementAText() + " vs " + tension.elementBText(),
+                        tension.strength(), "unresolved contradiction"));
+            }
+        }
+        if (!signals.isEmpty()) {
+            attentionMediator.queueBriefing(new io.casehub.neocortex.mindmap.AttentionBriefing(
+                    context.agentId(), context.tenantId(), signals, 0.0, java.time.Instant.now()));
+        }
     }
 
     @Override
     public void tick(CognitionTickContext context) {
         var tensions = phase.activeTensionSnapshots(context.agentId(), context.tenantId());
-        if (tensions.isEmpty()) return;
+        if (tensions.isEmpty()) {
+            moodOrchestrator.clearStandingBias(BIAS_SOURCE, context.agentId(), context.tenantId());
+            raised.remove(context.agentId() + ":" + context.tenantId());
+            return;
+        }
+        raiseStrongTensions(context, tensions);
 
+        // Dissonance is an aversive state that lasts until it is resolved (Festinger 1957;
+        // Elliot & Devine 1994). It therefore shifts where mood settles while the tension
+        // exists; it is not a fresh blow to mood on every tick.
         var deltas = computePadDeltas(tensions, config);
-        moodOrchestrator.record(
-            new MoodSignal.DirectShift(deltas.pleasure(), deltas.arousal(),
-                deltas.dominance(), "dissonance-tension"),
-            context.agentId(), context.tenantId());
+        moodOrchestrator.setStandingBias(BIAS_SOURCE, context.agentId(), context.tenantId(),
+                                         deltas.pleasure(), deltas.arousal(), deltas.dominance());
     }
+
+    static final String BIAS_SOURCE = "dissonance-tension";
 
     record PadDelta(double arousal, double pleasure, double dominance) {}
 

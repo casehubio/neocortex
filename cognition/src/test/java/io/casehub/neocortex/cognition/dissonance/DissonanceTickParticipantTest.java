@@ -56,6 +56,80 @@ class DissonanceTickParticipantTest {
         assertThat(deltas.dominance()).isCloseTo(0.0, offset(0.001));
     }
 
+    private static io.casehub.neocortex.cognition.core.CognitionTickContext ctx() {
+        return new io.casehub.neocortex.cognition.core.CognitionTickContext("a1", "t1", null, (a, t) -> java.util.Set.of());
+    }
+
+    @Test
+    void aPersistingTensionDoesNotKeepPushingMood() {
+        var phase = org.mockito.Mockito.mock(DissonanceDetectionPhase.class);
+        org.mockito.Mockito.when(phase.activeTensionSnapshots("a1", "t1")).thenReturn(List.of(snapshot(0.8)));
+        var mood = new io.casehub.neocortex.cognition.mood.MoodOrchestrator(
+                io.casehub.neocortex.cognition.mood.MoodConfig.defaults());
+        var participant = new DissonanceTickParticipant(phase, CONFIG, mood);
+
+        double afterTen = 0;
+        for (int i = 1; i <= 200; i++) {
+            participant.tick(ctx());
+            mood.tick("a1", "t1");
+            if (i == 10) {afterTen = mood.currentMood("a1", "t1").orElseThrow().pleasure();}
+        }
+        double afterTwoHundred = mood.currentMood("a1", "t1").orElseThrow().pleasure();
+        double cap = Math.min(CONFIG.pleasureCap(), 0.8 * CONFIG.pleasureWeight());
+
+        // The same unresolved tension reported 200 times moves mood no further than its bias.
+        assertThat(afterTwoHundred).isGreaterThanOrEqualTo(-cap - 1e-9);
+        assertThat(afterTwoHundred).isLessThanOrEqualTo(0.0);
+        assertThat(Math.abs(afterTwoHundred)).isLessThanOrEqualTo(Math.abs(afterTen) + cap);
+    }
+
+    @Test
+    void theBiasEndsWhenTheTensionIsResolved() {
+        var phase = org.mockito.Mockito.mock(DissonanceDetectionPhase.class);
+        org.mockito.Mockito.when(phase.activeTensionSnapshots("a1", "t1"))
+                .thenReturn(List.of(snapshot(0.8)), List.of());
+        var mood = org.mockito.Mockito.mock(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class);
+        var participant = new DissonanceTickParticipant(phase, CONFIG, mood);
+
+        participant.tick(ctx());
+        participant.tick(ctx());
+
+        org.mockito.Mockito.verify(mood).setStandingBias(org.mockito.ArgumentMatchers.eq(DissonanceTickParticipant.BIAS_SOURCE),
+                org.mockito.ArgumentMatchers.eq("a1"), org.mockito.ArgumentMatchers.eq("t1"),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble());
+        org.mockito.Mockito.verify(mood).clearStandingBias(DissonanceTickParticipant.BIAS_SOURCE, "a1", "t1");
+        org.mockito.Mockito.verify(mood, org.mockito.Mockito.never()).record(org.mockito.ArgumentMatchers.any(),
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void aStrongTensionIsBroughtToAttentionOnce() {
+        var phase = org.mockito.Mockito.mock(DissonanceDetectionPhase.class);
+        org.mockito.Mockito.when(phase.activeTensionSnapshots("a1", "t1")).thenReturn(List.of(snapshot(0.8)));
+        var mood = org.mockito.Mockito.mock(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class);
+        var attention = new io.casehub.neocortex.cognition.core.CognitiveAttentionMediator();
+        var participant = new DissonanceTickParticipant(phase, CONFIG, mood, attention);
+
+        participant.tick(ctx());
+        assertThat(attention.drainAttention("a1")).isPresent();
+
+        participant.tick(ctx());
+        assertThat(attention.drainAttention("a1")).as("the same tension is not raised again").isEmpty();
+    }
+
+    @Test
+    void aWeakTensionDoesNotDemandAttention() {
+        var phase = org.mockito.Mockito.mock(DissonanceDetectionPhase.class);
+        org.mockito.Mockito.when(phase.activeTensionSnapshots("a1", "t1")).thenReturn(List.of(snapshot(0.3)));
+        var mood = org.mockito.Mockito.mock(io.casehub.neocortex.cognition.mood.MoodOrchestrator.class);
+        var attention = new io.casehub.neocortex.cognition.core.CognitiveAttentionMediator();
+
+        new DissonanceTickParticipant(phase, CONFIG, mood, attention).tick(ctx());
+
+        assertThat(attention.drainAttention("a1")).isEmpty();
+    }
+
     private TensionSnapshot snapshot(double strength) {
         return new TensionSnapshot("n1", "belief-belief",
                                    "a", "b", "text-a", "text-b", strength, "reason",

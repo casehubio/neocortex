@@ -76,9 +76,33 @@ public class MoodOrchestrator {
     }
 
     public void setGoalBias(String agentId, String tenantId, MoodState bias) {
+        setStandingBias("goal-emotions", agentId, tenantId,
+                        bias != null ? bias.pleasure() : 0.0,
+                        bias != null ? bias.arousal() : 0.0,
+                        bias != null ? bias.dominance() : 0.0);
+    }
+
+    /**
+     * Sets a standing pull on mood from a condition that persists (unresolved goals, unresolved
+     * dissonance). A standing bias moves the point mood settles toward for as long as the
+     * condition lasts; it is replaced, not added, each time the source reports, so reporting
+     * the same condition every tick cannot accumulate. An all-zero bias removes the source.
+     */
+    public void setStandingBias(String source, String agentId, String tenantId,
+                                double pleasure, double arousal, double dominance) {
         var state = states.computeIfAbsent(stateKey(agentId, tenantId),
                                            k -> new AgentMoodState(agentId, tenantId, baselineFor(agentId, tenantId)));
-        state.goalBias = bias;
+        if (pleasure == 0.0 && arousal == 0.0 && dominance == 0.0) {
+            state.standingBiases.remove(source);
+        } else {
+            state.standingBiases.put(source, new double[]{pleasure, arousal, dominance});
+        }
+    }
+
+    /** Removes a standing bias; a no-op when the agent or source is unknown. */
+    public void clearStandingBias(String source, String agentId, String tenantId) {
+        var state = states.get(stateKey(agentId, tenantId));
+        if (state != null) {state.standingBiases.remove(source);}
     }
 
 
@@ -180,12 +204,16 @@ public class MoodOrchestrator {
 
     private io.casehub.neocortex.memory.mood.MoodBaseline effectiveBaseline(AgentMoodState state) {
         var base = state.baseline;
-        var bias = state.goalBias;
-        if (bias == null) {return base;}
+        if (state.standingBiases.isEmpty()) {return base;}
+        double p = base.pleasure(), a = base.arousal(), d = base.dominance();
+        for (double[] bias : state.standingBiases.values()) {
+            p += bias[0];
+            a += bias[1];
+            d += bias[2];
+        }
+        // The settling point must stay inside the PAD cube however many sources pull on it.
         return new io.casehub.neocortex.memory.mood.MoodBaseline(
-                base.pleasure() + bias.pleasure(),
-                base.arousal() + bias.arousal(),
-                base.dominance() + bias.dominance());
+                Math.max(-1.0, Math.min(1.0, p)), Math.max(-1.0, Math.min(1.0, a)), Math.max(-1.0, Math.min(1.0, d)));
     }
 
 
@@ -214,7 +242,7 @@ public class MoodOrchestrator {
         MoodState currentMood;
         Instant lastTickTimestamp;
         Instant lastActivityTimestamp;
-        volatile MoodState goalBias;
+        final java.util.Map<String, double[]> standingBiases = new java.util.concurrent.ConcurrentHashMap<>();
 
 
         AgentMoodState(String agentId, String tenantId, MoodBaseline baseline) {

@@ -811,7 +811,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 case REGULATION -> CapabilityStatus.flagged(subsystem, enabled, regulationParticipant != null, "regulation participant; needs appraisal");
                 case COPING -> CapabilityStatus.flagged(subsystem, enabled, copingWired, "coping loop; needs regulation, an appraisal strategy and a session pipeline");
                 case SITUATIONAL_PERSONALITY -> CapabilityStatus.flagged(subsystem, enabled, situationalPersonalityParticipant != null, "situational-personality participant");
-                case DISSONANCE -> CapabilityStatus.flagged(subsystem, enabled, dissonanceParticipant != null, "dissonance participant; detection phase has its own enabled setting");
+                case DISSONANCE -> CapabilityStatus.flagged(subsystem, enabled,
+                        dissonanceParticipant != null && dissonancePhase != null && dissonancePhase.config().enabled(),
+                        "dissonance participant and an enabled detection phase (casehub.cognition.dissonance.enabled)");
             });
         }
         out.add(CapabilityStatus.unflagged("search-budget", searchBudgetConfigured, "search-budget participant"));
@@ -1108,7 +1110,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                                     io.casehub.neocortex.cognition.dissonance.DissonanceDetectionConfig dissonanceConfig) {
         this.dissonancePhase       = phase;
         this.dissonanceParticipant = new io.casehub.neocortex.cognition.dissonance.DissonanceTickParticipant(
-                phase, dissonanceConfig, mood);
+                phase, dissonanceConfig, mood, attentionMediator);
         addParticipant(CognitionPhase.DERIVED, this.dissonanceParticipant);
     }
 
