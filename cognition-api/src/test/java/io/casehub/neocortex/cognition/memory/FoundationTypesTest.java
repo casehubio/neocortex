@@ -35,9 +35,48 @@ class FoundationTypesTest {
     @Test
     void retentionScoreWeightedMean() {
         var config = new RetentionConfig(0.1, 2.0, 1.0);
-        var score = RetentionScore.compute("c1", "e1", 0.6, 0.3, 0.5, 0.5, config);
-        // base = (2.0*0.3 + 1.0*0.5) / 3.0 = 1.1/3.0 = 0.367; composite = 0.367 * 0.6 * 0.5 = 0.11
-        assertThat(score.composite()).isCloseTo(0.11, org.assertj.core.data.Offset.offset(0.01));
+        var score = RetentionScore.compute("c1", "e1", 0.0, 0.3, 0.5, 0.5, config);
+        // base = (2.0*0.3 + 1.0*0.5) / 3.0 = 0.367; no importance, so composite = 0.367 * trust 0.5
+        assertThat(score.composite()).isCloseTo(0.183, org.assertj.core.data.Offset.offset(0.005));
+    }
+
+    @Test
+    void aFreshUnremarkableMemoryIsKept() {
+        // Importance of neutral text is about 0.15. It was stored a moment ago.
+        var score = RetentionScore.compute("c1", "e1", 0.15, 1.0, 0.0, 1.0, RetentionConfig.DEFAULT);
+        assertThat(score.composite()).isGreaterThan(0.9);
+    }
+
+    @Test
+    void anUnremarkableMemorySurvivesSeveralHalfLives() {
+        // One, two and three half-lives old: still above the 0.1 eviction threshold.
+        for (double recency : new double[]{0.5, 0.25, 0.125}) {
+            var score = RetentionScore.compute("c1", "e1", 0.15, recency, 0.0, 1.0, RetentionConfig.DEFAULT);
+            assertThat(score.composite()).isGreaterThan(RetentionConfig.DEFAULT.retentionThreshold());
+        }
+        // Five half-lives: gone.
+        var old = RetentionScore.compute("c1", "e1", 0.15, Math.pow(0.5, 5), 0.0, 1.0, RetentionConfig.DEFAULT);
+        assertThat(old.composite()).isLessThan(RetentionConfig.DEFAULT.retentionThreshold());
+    }
+
+    @Test
+    void importanceSlowsForgettingInsteadOfGatingIt() {
+        double recency = Math.pow(0.5, 6);   // six half-lives
+        var neutral   = RetentionScore.compute("c1", "e1", 0.15, recency, 0.0, 1.0, RetentionConfig.DEFAULT);
+        var important = RetentionScore.compute("c2", "e1", 0.9, recency, 0.0, 1.0, RetentionConfig.DEFAULT);
+        assertThat(neutral.composite()).isLessThan(RetentionConfig.DEFAULT.retentionThreshold());
+        assertThat(important.composite()).isGreaterThan(0.4);
+    }
+
+    @Test
+    void retentionFallsMonotonicallyWithAge() {
+        double previous = 1.1;
+        for (int halfLives = 0; halfLives <= 12; halfLives++) {
+            double c = RetentionScore.compute("c", "e", 0.3, Math.pow(0.5, halfLives), 0.0, 1.0,
+                                              RetentionConfig.DEFAULT).composite();
+            assertThat(c).isLessThan(previous);
+            previous = c;
+        }
     }
 
     @Test

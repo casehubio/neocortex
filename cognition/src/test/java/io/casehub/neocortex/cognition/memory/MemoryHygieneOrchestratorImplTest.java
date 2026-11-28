@@ -78,7 +78,9 @@ class MemoryHygieneOrchestratorImplTest {
         when(scorer.score(any(), any())).thenReturn(0.1);
 
         orchestrator.tick("agent-1", "tenant-1");
-        verify(store).erase(any());
+        // Forgotten memories are superseded, not destroyed.
+        verify(store).supersede("case-1", null, MemoryHygieneOrchestratorImpl.EVICTION_REASON, "tenant-1");
+        verify(store, never()).erase(any());
         verify(eventSink).accept(any(HygieneEvent.MemoryEvicted.class));
     }
 
@@ -164,5 +166,29 @@ class MemoryHygieneOrchestratorImplTest {
 
         orch.tick("agent-1", "tenant-1");
         verify(store, never()).supersede(any(), any(), any(), any());
+    }
+
+    @Test
+    void consolidationSupersedesItsSourcesWithTheMergedCase() {
+        ConsolidationSummariser realSummariser = texts -> String.join("; ", texts);
+        var orch = new MemoryHygieneOrchestratorImpl(
+                store, scorer,
+                new TemporalDecay.HalfLife(Duration.ofDays(30)),
+                new ScopeDecay.Step(0.5),
+                realSummariser, DOMAIN, List.of("test-case"),
+                () -> RETENTION, 100, 0.7, eventSink);
+
+        var m1 = makeMemory("case-1", "agent-1", Instant.now(), "the weather forecast for tomorrow looks great");
+        var m2 = makeMemory("case-2", "agent-1", Instant.now(), "the weather forecast for tomorrow looks great today");
+        when(store.retrieveSimilar(any(), any())).thenReturn(List.of(m1, m2));
+        when(scorer.score(any(), any())).thenReturn(0.9);
+        when(store.store(any(), any(), any(), any(), any(), any(), any())).thenReturn("merged-1");
+
+        orch.tick("agent-1", "tenant-1");
+
+        // Source, superseding case, reason, tenant: in that order. With tenant and reason
+        // swapped no source was ever superseded and every pass merged the same memories again.
+        verify(store).supersede("case-1", "merged-1", "hygiene-consolidation", "tenant-1");
+        verify(store).supersede("case-2", "merged-1", "hygiene-consolidation", "tenant-1");
     }
 }

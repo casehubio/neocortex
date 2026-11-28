@@ -29,6 +29,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
 
     private static final Logger LOG = Logger.getLogger(MemoryHygieneOrchestratorImpl.class.getName());
     static final double LOW_RETENTION_THRESHOLD = 0.3;
+    static final String EVICTION_REASON = "hygiene-retention";
 
     private final CbrRecordStore store;
     private final ConfidenceScorer confidenceScorer;
@@ -154,7 +155,10 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
                     .toList();
 
             for (var eviction : toEvict) {
-                store.erase(new EraseRequest(Subject.of("memory", eviction.entityId()), domain, tenantId, eviction.caseId()));
+                // Forgetting makes a memory unreachable; it does not destroy it. Superseding keeps
+                // it out of retrieval while leaving an audit trail and a way back, and physical
+                // deletion stays with the store's own retention policy.
+                store.supersede(eviction.caseId(), null, EVICTION_REASON, tenantId);
                 eventSink.accept(new HygieneEvent.MemoryEvicted(eviction.caseId(), eviction));
             }
             totalEvicted += toEvict.size();
@@ -216,7 +220,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
                         domain, tenantId, null, Path.root());
 
                 for (var sourceId : sourceCaseIds) {
-                    store.supersede(sourceId, tenantId, mergedId, "hygiene-consolidation");
+                    store.supersede(sourceId, mergedId, "hygiene-consolidation", tenantId);
                 }
 
                 eventSink.accept(new HygieneEvent.MemoryConsolidated(mergedId, sourceCaseIds));
