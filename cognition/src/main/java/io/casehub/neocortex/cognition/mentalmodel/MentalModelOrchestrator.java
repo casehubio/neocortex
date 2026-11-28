@@ -582,6 +582,65 @@ public class MentalModelOrchestrator {
         }
     }
 
+    /**
+     * What the agent holds about others' minds as plain values, or null when it holds nothing.
+     * Readings are saved with the instant each was made; they relax toward not knowing on read.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable MentalModelsSnapshot snapshot(String agentId, String tenantId) {
+        var subjects = new java.util.TreeMap<String, io.casehub.neocortex.cognition.snapshot.MentalModelsSnapshot.Subject>();
+        for (var state : states.values()) {
+            if (!state.agentId.equals(agentId) || !state.tenantId.equals(tenantId)) {continue;}
+            synchronized (state) {
+                subjects.put(state.subjectId, new io.casehub.neocortex.cognition.snapshot.MentalModelsSnapshot.Subject(
+                        List.copyOf(state.beliefs.values()), List.copyOf(state.desires.values()),
+                        List.copyOf(state.intentions.values()), state.pendingSignals,
+                        List.copyOf(state.signalBuffer), state.lastSignalTimestamp, state.lastInferenceTimestamp,
+                        state.lastActivityTimestamp, state.currentSnapshot));
+            }
+        }
+        var prefix = agentId + ":";
+        var suffix = ":" + tenantId;
+        var readings = new java.util.TreeMap<String, io.casehub.neocortex.cognition.snapshot.MentalModelsSnapshot.Reading>();
+        tomPosteriors.forEach((key, posterior) -> {
+            if (key.startsWith(prefix) && key.endsWith(suffix) && key.length() >= prefix.length() + suffix.length()) {
+                String subjectId = key.substring(prefix.length(), key.length() - suffix.length());
+                readings.put(subjectId, new io.casehub.neocortex.cognition.snapshot.MentalModelsSnapshot.Reading(
+                        posterior, tomPosteriorTimes.get(key)));
+            }
+        });
+        if (subjects.isEmpty() && readings.isEmpty()) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.MentalModelsSnapshot(subjects, readings);
+    }
+
+    /** Replaces what the agent holds about others' minds; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable MentalModelsSnapshot snapshot) {
+        states.values().removeIf(st -> st.agentId.equals(agentId) && st.tenantId.equals(tenantId));
+        var prefix = agentId + ":";
+        var suffix = ":" + tenantId;
+        tomPosteriors.keySet().removeIf(k -> k.startsWith(prefix) && k.endsWith(suffix));
+        tomPosteriorTimes.keySet().removeIf(k -> k.startsWith(prefix) && k.endsWith(suffix));
+        if (snapshot == null) {return;}
+        snapshot.subjects().forEach((subjectId, saved) -> {
+            var state = new SubjectMentalState(agentId, subjectId, tenantId, config.maxBufferSize(), clock);
+            for (var b : saved.beliefs()) {state.beliefs.put(b.key(), b);}
+            for (var d : saved.desires()) {state.desires.put(d.key(), d);}
+            for (var i : saved.intentions()) {state.intentions.put(i.key(), i);}
+            state.pendingSignals = saved.pendingSignals();
+            for (var text : saved.signalBuffer()) {state.appendSignal(text);}
+            state.lastSignalTimestamp = saved.lastSignal();
+            state.lastInferenceTimestamp = saved.lastInference();
+            state.lastActivityTimestamp = saved.lastActivity();
+            state.currentSnapshot = saved.currentSnapshot();
+            states.put(stateKey(agentId, subjectId, tenantId), state);
+        });
+        snapshot.readings().forEach((subjectId, reading) -> {
+            String key = stateKey(agentId, subjectId, tenantId);
+            tomPosteriors.put(key, reading.posterior());
+            if (reading.at() != null) {tomPosteriorTimes.put(key, reading.at());}
+        });
+    }
+
     private void evictStale() {
         var now = clock.instant();
         var timeout = config.evictionTimeout();

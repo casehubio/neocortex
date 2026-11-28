@@ -518,6 +518,69 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
 
+    /**
+     * The agent's appraisal state as plain values, or null when it has none. The appraisal
+     * context handed to coping is not included: it is replaced by the same tick's appraisal
+     * before anything reads it.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable AppraisalSnapshot snapshot(String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var result = results.get(key);
+        var habituation = habituationStates.get(key);
+        var seen = lastSeen.get(key);
+        var salience = concernSaliences.get(key);
+        var weights = channelWeights.get(key);
+        var narrative = regulatedNarratives.get(key);
+        var ref = resultEventRefs.get(key);
+        var activations = inputActivations.get(key);
+        var lastTick = lastTickTimes.get(key);
+        if (result == null && habituation == null && seen == null && salience == null && weights == null
+            && narrative == null && ref == null && activations == null && lastTick == null) {
+            return null;
+        }
+        return new io.casehub.neocortex.cognition.snapshot.AppraisalSnapshot(
+                result, resultTimes.get(key), freshThisTick.contains(key), habituation,
+                seen != null ? new java.util.TreeMap<>(seen) : Map.of(), salience,
+                weights != null ? new io.casehub.neocortex.cognition.snapshot.AppraisalSnapshot.ChannelWeights(
+                        weights.somatic(), weights.attentional(), weights.temporal(), weights.actionTendency()) : null,
+                narrative, ref != null ? ref.toString() : null, activations, lastTick);
+    }
+
+    /** Replaces the agent's appraisal state with a saved one; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable AppraisalSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        results.remove(key);
+        resultTimes.remove(key);
+        freshThisTick.remove(key);
+        contexts.remove(key);
+        habituationStates.remove(key);
+        lastSeen.remove(key);
+        concernSaliences.remove(key);
+        channelWeights.remove(key);
+        regulatedNarratives.remove(key);
+        resultEventRefs.remove(key);
+        inputActivations.remove(key);
+        lastTickTimes.remove(key);
+        if (snapshot == null) {return;}
+        if (snapshot.result() != null) {results.put(key, snapshot.result());}
+        if (snapshot.resultAt() != null) {resultTimes.put(key, snapshot.resultAt());}
+        if (snapshot.fresh()) {freshThisTick.add(key);}
+        if (snapshot.habituation() != null) {habituationStates.put(key, snapshot.habituation());}
+        if (!snapshot.lastSeen().isEmpty()) {lastSeen.put(key, new ConcurrentHashMap<>(snapshot.lastSeen()));}
+        if (snapshot.concernSalience() != null) {concernSaliences.put(key, snapshot.concernSalience());}
+        var w = snapshot.channelWeights();
+        if (w != null) {
+            channelWeights.put(key, new ChannelWeightProfile(w.somatic(), w.attentional(), w.temporal(), w.actionTendency()));
+        }
+        if (snapshot.regulatedNarrative() != null) {regulatedNarratives.put(key, snapshot.regulatedNarrative());}
+        if (snapshot.resultEventRef() != null) {
+            resultEventRefs.put(key, io.casehub.neocortex.cognition.journal.EventRef.parse(snapshot.resultEventRef()));
+        }
+        if (snapshot.inputActivations() != null) {inputActivations.put(key, snapshot.inputActivations());}
+        if (snapshot.lastTick() != null) {lastTickTimes.put(key, snapshot.lastTick());}
+    }
+
     private static final io.casehub.neocortex.memory.MemoryDomain CONCERN_DOMAIN =
             new io.casehub.neocortex.memory.MemoryDomain("concern");
 

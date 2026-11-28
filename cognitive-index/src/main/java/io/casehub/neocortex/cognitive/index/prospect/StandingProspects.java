@@ -100,6 +100,33 @@ public final class StandingProspects {
         return prospects;
     }
 
+    /**
+     * The intensity last written to the affect history for each of the agent's events, keyed by
+     * event node id. With {@link #settled(String, String)} this is everything this object holds
+     * for the agent; the prospects themselves are derived from the graph and the clock.
+     */
+    public Map<String, Double> lastRecorded(String agentId, String tenantId) {
+        String prefix = agentId + "\u0000" + tenantId + "\u0000";
+        var out = new java.util.TreeMap<String, Double>();
+        lastRecorded.forEach((k, v) -> {if (k.startsWith(prefix)) {out.put(k.substring(prefix.length()), v);}});
+        return Map.copyOf(out);
+    }
+
+    /**
+     * Replaces what is held for the agent with saved values: the intensity last written per
+     * event and the events it has seen settled. Other agents are untouched.
+     */
+    public void restore(String agentId, String tenantId, Map<String, Double> recorded, Set<String> settledNodes) {
+        forget(agentId, tenantId);
+        String prefix = agentId + "\u0000" + tenantId + "\u0000";
+        recorded.forEach((nodeId, value) -> lastRecorded.put(prefix + nodeId, value));
+        if (!settledNodes.isEmpty()) {
+            var set = ConcurrentHashMap.<String>newKeySet();
+            set.addAll(settledNodes);
+            settled.put(agentId + "\u0000" + tenantId, set);
+        }
+    }
+
     /** Forgets what was last written for an agent, for example when it is evicted. */
     public void forget(String agentId, String tenantId) {
         String prefix = agentId + "\u0000" + tenantId + "\u0000";

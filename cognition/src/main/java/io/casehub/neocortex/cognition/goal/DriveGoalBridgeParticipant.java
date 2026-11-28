@@ -168,6 +168,29 @@ public final class DriveGoalBridgeParticipant implements CognitionTickParticipan
         };
     }
 
+    /** Which of the agent's registered goals have been written to the graph, or null when none. */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable GoalBridgeSnapshot snapshot(
+            String agentId, String tenantId) {
+        var state = states.get(agentId + "|" + tenantId);
+        if (state == null) {return null;}
+        synchronized (state) {
+            return new io.casehub.neocortex.cognition.snapshot.GoalBridgeSnapshot(
+                    new java.util.TreeSet<>(state.persistedNames), new java.util.TreeMap<>(state.nameToNodeId));
+        }
+    }
+
+    /** Replaces what is held about the agent's written goals; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable GoalBridgeSnapshot snapshot) {
+        String key = agentId + "|" + tenantId;
+        states.remove(key);
+        if (snapshot == null) {return;}
+        var state = new BridgeState();
+        state.persistedNames.addAll(snapshot.persistedNames());
+        state.nameToNodeId.putAll(snapshot.nameToNodeId());
+        states.put(key, state);
+    }
+
     private static final class BridgeState {
         final Set<String> persistedNames = new HashSet<>();
         final Map<String, String> nameToNodeId = new HashMap<>();

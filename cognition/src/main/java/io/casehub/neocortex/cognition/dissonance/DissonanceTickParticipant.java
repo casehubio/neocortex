@@ -89,6 +89,28 @@ public class DissonanceTickParticipant implements CognitionTickParticipant {
                                          deltas.pleasure(), deltas.arousal(), deltas.dominance());
     }
 
+    /** The agent's dissonance state, or null when none is held. */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable DissonanceSnapshot snapshot(
+            String agentId, String tenantId) {
+        var tensions = phase.cachedTensionSnapshots(agentId, tenantId);
+        var seen = raised.get(agentId + ":" + tenantId);
+        if (tensions == null && seen == null) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.DissonanceSnapshot(
+                tensions, seen != null ? new java.util.TreeSet<>(seen) : java.util.Set.of());
+    }
+
+    /** Replaces the agent's dissonance state; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable DissonanceSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        raised.remove(key);
+        phase.restoreTensionSnapshots(agentId, tenantId, snapshot != null ? snapshot.tensions() : null);
+        if (snapshot == null || snapshot.raised().isEmpty()) {return;}
+        var set = java.util.concurrent.ConcurrentHashMap.<String>newKeySet();
+        set.addAll(snapshot.raised());
+        raised.put(key, set);
+    }
+
     static final String BIAS_SOURCE = "dissonance-tension";
 
     record PadDelta(double arousal, double pleasure, double dominance) {}

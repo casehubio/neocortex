@@ -50,6 +50,25 @@ public class RegulationMonitor {
         return null;
     }
 
+    /** The effectiveness run held for the agent, or null when none. */
+    public io.casehub.neocortex.cognition.snapshot.RegulationSnapshot.@Nullable Monitor snapshot(String agentId, String tenantId) {
+        var st = states.get(agentId + ":" + tenantId);
+        return st == null ? null : new io.casehub.neocortex.cognition.snapshot.RegulationSnapshot.Monitor(
+                st.strategy(), st.initialEffectiveness(), st.lastEffectiveness(), st.consecutiveDeclines());
+    }
+
+    /** Replaces the effectiveness run held for the agent; null clears it. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.RegulationSnapshot.@Nullable Monitor monitor) {
+        var key = agentId + ":" + tenantId;
+        if (monitor == null) {
+            states.remove(key);
+        } else {
+            states.put(key, new TickState(monitor.strategy(), monitor.initialEffectiveness(),
+                                          monitor.lastEffectiveness(), monitor.consecutiveDeclines()));
+        }
+    }
+
     public void reset(String agentId, String tenantId) {
         states.remove(agentId + ":" + tenantId);
     }

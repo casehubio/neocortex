@@ -601,6 +601,11 @@ public final class InteractionDynamics {
         ledgers.put(key(snapshot.agentId(), snapshot.tenantId()), ledger);
     }
 
+    /** Removes everything held for the agent. Other agents are untouched. */
+    public void forget(String agentId, String tenantId) {
+        ledgers.remove(key(agentId, tenantId));
+    }
+
     public double generalIrritability(String agentId, String tenantId) {
         var ledger = ledgers.get(key(agentId, tenantId));
         if (ledger == null) {return 0.0;}

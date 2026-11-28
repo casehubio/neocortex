@@ -749,6 +749,69 @@ public class StrategyLearningOrchestrator {
         });
     }
 
+    /** The agent's strategy learning state as plain values, or null when it has none. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable StrategySnapshot snapshot(String agentId, String tenantId) {
+        var key = stateKey(agentId, tenantId);
+        var lastTickCall = lastTickTimes.get(key);
+        var state = states.get(key);
+        if (state == null) {
+            return lastTickCall == null ? null : new io.casehub.neocortex.cognition.snapshot.StrategySnapshot(
+                    List.of(), List.of(), Map.of(), 0, 0, 0.0, null, null, null, null, null, lastTickCall);
+        }
+        return withLock(key, () -> {
+            var turns = state.pendingTurns.stream()
+                    .map(t -> new io.casehub.neocortex.cognition.snapshot.StrategySnapshot.Turn(t.signal(), t.subjectId()))
+                    .toList();
+            var conversations = state.pendingConversations.stream()
+                    .map(c -> new io.casehub.neocortex.cognition.snapshot.StrategySnapshot.Conversation(c.signal(), c.subjectId()))
+                    .toList();
+            var byConversation = new java.util.TreeMap<String, List<io.casehub.neocortex.cognition.snapshot.StrategySnapshot.Turn>>();
+            state.conversationTurns.forEach((caseId, entries) -> byConversation.put(caseId, entries.stream()
+                    .map(t -> new io.casehub.neocortex.cognition.snapshot.StrategySnapshot.Turn(t.signal(), t.subjectId()))
+                    .toList()));
+            return new io.casehub.neocortex.cognition.snapshot.StrategySnapshot(
+                    turns, conversations, byConversation, state.totalSignals, state.totalResponded, state.affectSum,
+                    state.lastSignalTimestamp, state.lastTickTimestamp, state.lastReflectTimestamp,
+                    state.lastActivityTimestamp, state.currentProfile, lastTickCall);
+        });
+    }
+
+    /** Replaces the agent's strategy learning state with a saved one; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable StrategySnapshot snapshot) {
+        var key = stateKey(agentId, tenantId);
+        withLock(key, () -> {
+            states.remove(key);
+            lastTickTimes.remove(key);
+            if (snapshot == null) {return null;}
+            if (snapshot.lastTickCall() != null) {lastTickTimes.put(key, snapshot.lastTickCall());}
+            boolean empty = snapshot.pendingTurns().isEmpty() && snapshot.pendingConversations().isEmpty()
+                            && snapshot.conversationTurns().isEmpty() && snapshot.totalSignals() == 0
+                            && snapshot.lastActivity() == null && snapshot.currentProfile() == null;
+            if (empty) {return null;}
+            var state = new AgentLearningState(agentId, tenantId, config.maxBufferSize());
+            for (var t : snapshot.pendingTurns()) {state.pendingTurns.addLast(new TurnEntry(t.signal(), t.subjectId()));}
+            for (var c : snapshot.pendingConversations()) {
+                state.pendingConversations.addLast(new ConversationEntry(c.signal(), c.subjectId()));
+            }
+            snapshot.conversationTurns().forEach((caseId, entries) -> {
+                var list = new ArrayList<TurnEntry>();
+                for (var t : entries) {list.add(new TurnEntry(t.signal(), t.subjectId()));}
+                state.conversationTurns.put(caseId, list);
+            });
+            state.totalSignals = snapshot.totalSignals();
+            state.totalResponded = snapshot.totalResponded();
+            state.affectSum = snapshot.affectSum();
+            state.lastSignalTimestamp = snapshot.lastSignal();
+            state.lastTickTimestamp = snapshot.lastTick();
+            state.lastReflectTimestamp = snapshot.lastReflect();
+            state.lastActivityTimestamp = snapshot.lastActivity();
+            state.currentProfile = snapshot.currentProfile();
+            states.put(key, state);
+            return null;
+        });
+    }
+
     private static String stateKey(String agentId, String tenantId) {
         return agentId + ":" + tenantId;
     }

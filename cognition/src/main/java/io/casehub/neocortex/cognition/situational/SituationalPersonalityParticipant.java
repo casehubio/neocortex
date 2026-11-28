@@ -134,6 +134,35 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         return stale.size();
     }
 
+    /**
+     * The agent's in-memory situational state, or null when none is held. The personality state
+     * itself is written to the MindMap store on every transition and is read back from it.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable SituationalSnapshot snapshot(
+            String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var result = lastResults.get(key);
+        var access = lastResultAccess.get(key);
+        var version = stateService.cachedCompositionVersion(tenantId, agentId);
+        if (result == null && access == null && version == null) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.SituationalSnapshot(result, access, version);
+    }
+
+    /**
+     * Replaces the agent's in-memory situational state; null clears it. The cached personality
+     * state is dropped, so the next read comes from the MindMap store. Other agents are untouched.
+     */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable SituationalSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        lastResults.remove(key);
+        lastResultAccess.remove(key);
+        stateService.restoreCached(tenantId, agentId, snapshot != null ? snapshot.compositionVersion() : null);
+        if (snapshot == null) {return;}
+        if (snapshot.lastResult() != null) {lastResults.put(key, snapshot.lastResult());}
+        if (snapshot.lastAccess() != null) {lastResultAccess.put(key, snapshot.lastAccess());}
+    }
+
     public void setMindMapStore(io.casehub.neocortex.mindmap.MindMapStore store) {
         this.mindMapStore = store;
     }

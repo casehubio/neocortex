@@ -131,6 +131,31 @@ public class PersonalityStateService implements PersonalityStateSource {
         }
     }
 
+    /** The composition version counted in memory for the agent, or null when none has been counted. */
+    public @org.jspecify.annotations.Nullable Long cachedCompositionVersion(String tenantId, String agentId) {
+        return compositionVersionCache.get(new TenantAgentKey(tenantId, agentId));
+    }
+
+    /**
+     * Drops the cached state for the agent, so the next read comes from the MindMap store, and
+     * sets the composition version counted in memory (null clears it).
+     */
+    public void restoreCached(String tenantId, String agentId, @org.jspecify.annotations.Nullable Long compositionVersion) {
+        var key = new TenantAgentKey(tenantId, agentId);
+        var lock = stripes[key.stripeIndex(STRIPE_COUNT)];
+        lock.lock();
+        try {
+            stateCache.remove(key);
+            if (compositionVersion == null) {
+                compositionVersionCache.remove(key);
+            } else {
+                compositionVersionCache.put(key, compositionVersion);
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
     public Set<String> agentIds(String tenantId) {
         var sgId = resolveSubgraph(tenantId);
         var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 2000)

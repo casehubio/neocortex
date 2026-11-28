@@ -63,6 +63,31 @@ public class CognitiveGoalOrchestrator implements CognitionTickParticipant {
         withLock(key, () -> doTick(agentId, tenantId, key));
     }
 
+    /**
+     * When each of the agent's goals was last surfaced, or null when none has been. The goal
+     * emotions are recomputed from the MindMap store every tick and are not included.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable CognitiveGoalSnapshot snapshot(
+            String agentId, String tenantId) {
+        String prefix = agentId + "|";
+        var surfaced = new java.util.TreeMap<String, Instant>();
+        lastSurfacedTimestamps.forEach((k, v) -> {if (k.startsWith(prefix)) {surfaced.put(k.substring(prefix.length()), v);}});
+        return surfaced.isEmpty() ? null : new io.casehub.neocortex.cognition.snapshot.CognitiveGoalSnapshot(surfaced);
+    }
+
+    /**
+     * Replaces when each of the agent's goals was last surfaced; null clears it. The cooldown is
+     * keyed by agent id and goal node id, as the orchestrator keys it.
+     */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable CognitiveGoalSnapshot snapshot) {
+        String prefix = agentId + "|";
+        lastSurfacedTimestamps.keySet().removeIf(k -> k.startsWith(prefix));
+        states.remove(agentId + "|" + tenantId);
+        if (snapshot == null) {return;}
+        snapshot.lastSurfaced().forEach((goalId, at) -> lastSurfacedTimestamps.put(prefix + goalId, at));
+    }
+
     public Optional<CognitiveGoalState> currentState(String agentId, String tenantId) {
         return Optional.ofNullable(states.get(agentId + "|" + tenantId));
     }

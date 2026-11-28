@@ -72,6 +72,16 @@ public class NarrativeOrchestrator {
         return Optional.ofNullable(cache.get(agentId + ":" + tenantId));
     }
 
+    /**
+     * Drops the narrative cached for the agent and when it last ticked. The cache is reloaded
+     * from the narrative memory on the agent's next tick.
+     */
+    public void forget(String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        cache.remove(key);
+        lastTickTimes.remove(key);
+    }
+
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {

@@ -357,6 +357,27 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
         return Math.max(-1.0, scale);
     }
 
+    /** The agent's last search budget and when it was last computed, or null when neither is held. */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable SearchBudgetSnapshot snapshot(
+            String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var budget = results.get(key);
+        var lastTick = lastTickTimes.get(key);
+        return budget == null && lastTick == null ? null
+               : new io.casehub.neocortex.cognition.snapshot.SearchBudgetSnapshot(budget, lastTick);
+    }
+
+    /** Replaces the agent's last search budget; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable SearchBudgetSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        results.remove(key);
+        lastTickTimes.remove(key);
+        if (snapshot == null) {return;}
+        if (snapshot.budget() != null) {results.put(key, snapshot.budget());}
+        if (snapshot.lastTick() != null) {lastTickTimes.put(key, snapshot.lastTick());}
+    }
+
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {

@@ -249,6 +249,77 @@ public class MoodOrchestrator {
         });
     }
 
+    /**
+     * The agent's mood as plain values, or null when it has none. Mood is saved as of its last
+     * tick, with that tick's instant; decay since then is applied on the next tick.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable MoodSnapshot snapshot(
+            String agentId, String tenantId) {
+        var key = stateKey(agentId, tenantId);
+        var state = states.get(key);
+        var lastTickCall = lastTickTimes.get(key);
+        if (state == null) {
+            return lastTickCall == null ? null
+                    : new io.casehub.neocortex.cognition.snapshot.MoodSnapshot(null, null, null, null,
+                            java.util.List.of(), Map.of(), lastTickCall);
+        }
+        return withLock(key, () -> {
+            var pending = new java.util.ArrayList<io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal>();
+            for (var signal : state.pendingSignals) {pending.add(saved(signal));}
+            var biases = new java.util.TreeMap<String, java.util.List<Double>>();
+            state.standingBiases.forEach((source, b) -> biases.put(source, java.util.List.of(b[0], b[1], b[2])));
+            return new io.casehub.neocortex.cognition.snapshot.MoodSnapshot(
+                    state.baseline, state.currentMood, state.lastTickTimestamp, state.lastActivityTimestamp,
+                    pending, biases, lastTickCall);
+        });
+    }
+
+    /** Replaces the agent's mood with a saved one; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable MoodSnapshot snapshot) {
+        var key = stateKey(agentId, tenantId);
+        withLock(key, () -> {
+            states.remove(key);
+            lastTickTimes.remove(key);
+            if (snapshot == null) {return null;}
+            if (snapshot.lastTickCall() != null) {lastTickTimes.put(key, snapshot.lastTickCall());}
+            if (snapshot.baseline() == null || snapshot.currentMood() == null) {return null;}
+            var state = new AgentMoodState(agentId, tenantId, snapshot.baseline(), snapshot.currentMood().timestamp());
+            state.currentMood = snapshot.currentMood();
+            state.lastTickTimestamp = snapshot.lastTick();
+            state.lastActivityTimestamp = snapshot.lastActivity();
+            for (var s : snapshot.pendingSignals()) {state.pendingSignals.addLast(signal(s));}
+            snapshot.standingBiases().forEach((source, b) ->
+                    state.standingBiases.put(source, new double[]{b.get(0), b.get(1), b.get(2)}));
+            states.put(key, state);
+            return null;
+        });
+    }
+
+    private static io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal saved(MoodSignal signal) {
+        return switch (signal) {
+            case MoodSignal.InteractionAppraisal ia -> new io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal(
+                    "INTERACTION_APPRAISAL", ia.pleasureDelta(), ia.arousalDelta(), ia.dominanceDelta(), ia.cause(), null, null);
+            case MoodSignal.DirectShift ds -> new io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal(
+                    "DIRECT_SHIFT", ds.pleasureDelta(), ds.arousalDelta(), ds.dominanceDelta(), ds.cause(), null, null);
+            case MoodSignal.RegulatedShift rs -> new io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal(
+                    "REGULATED_SHIFT", rs.pleasureDelta(), rs.arousalDelta(), rs.dominanceDelta(), null,
+                    rs.regulationStrategy(), rs.targetEmotion());
+        };
+    }
+
+    private static MoodSignal signal(io.casehub.neocortex.cognition.snapshot.MoodSnapshot.Signal s) {
+        return switch (s.kind()) {
+            case "INTERACTION_APPRAISAL" -> new MoodSignal.InteractionAppraisal(
+                    s.pleasureDelta(), s.arousalDelta(), s.dominanceDelta(), s.cause());
+            case "DIRECT_SHIFT" -> new MoodSignal.DirectShift(
+                    s.pleasureDelta(), s.arousalDelta(), s.dominanceDelta(), s.cause());
+            case "REGULATED_SHIFT" -> new MoodSignal.RegulatedShift(
+                    s.pleasureDelta(), s.arousalDelta(), s.dominanceDelta(), s.regulationStrategy(), s.targetEmotion());
+            default -> throw new IllegalArgumentException("unknown saved mood signal kind: " + s.kind());
+        };
+    }
+
     private static String stateKey(String agentId, String tenantId) {
         return agentId + ":" + tenantId;
     }

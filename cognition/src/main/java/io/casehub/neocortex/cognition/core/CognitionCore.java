@@ -1961,6 +1961,210 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     }
 
 
+    // ---------------------------------------------------------------------------------------
+    // Save point
+    // ---------------------------------------------------------------------------------------
+
+    /**
+     * Everything this pipeline holds in memory for one agent, as plain values. Each wired
+     * subsystem contributes its part; one that is not wired contributes null.
+     *
+     * <p>The stores (case memory, MindMap, CBR records) and the CAPS engine's per-agent state
+     * are not included: the host persists those. A full save of the agent is those stores plus
+     * this snapshot, taken at the same moment. Levels are saved with the instant they were set
+     * at, so decay is applied on read from whatever the clock shows when the agent is next read.
+     *
+     * <p>Take it between ticks, not while the agent is ticking.
+     */
+    public io.casehub.neocortex.cognition.snapshot.AgentSnapshot snapshot(String agentId, String tenantId) {
+        java.util.Objects.requireNonNull(agentId, "agentId");
+        java.util.Objects.requireNonNull(tenantId, "tenantId");
+        var appraisal = appraisalParticipant;
+        var regulation = regulationParticipant;
+        var pool = cognitiveResourcePool;
+        var gut = gutFeelingParticipant;
+        var budget = searchBudgetParticipant;
+        var situational = situationalPersonalityParticipant;
+        var subThoughts = subThoughtParticipant;
+        var dissonance = dissonanceParticipant;
+        var anticipation = anticipationParticipant;
+        var dynamics = interactionDynamics;
+        var social = socialBeliefs;
+        var curiosity = curiosityDrive();
+
+        io.casehub.neocortex.cognition.snapshot.RegulationSnapshot regulationSnapshot;
+        if (regulation != null) {
+            regulationSnapshot = regulation.snapshot(agentId, tenantId);
+        } else {
+            var trajectories = regulationTracker.historyOf(agentId);
+            regulationSnapshot = trajectories.isEmpty() ? null
+                    : new io.casehub.neocortex.cognition.snapshot.RegulationSnapshot(null, null, null, null, trajectories);
+        }
+
+        return new io.casehub.neocortex.cognition.snapshot.AgentSnapshot(
+                io.casehub.neocortex.cognition.snapshot.AgentSnapshot.FORMAT_VERSION, agentId, tenantId, clock.instant(),
+                coreSnapshot(agentId, tenantId),
+                mood.snapshot(agentId, tenantId),
+                drives != null ? drives.snapshot(agentId, tenantId) : null,
+                curiosity != null ? curiosity.snapshot(agentId) : null,
+                appraisal != null ? appraisal.snapshot(agentId, tenantId) : null,
+                regulationSnapshot,
+                pool != null ? pool.snapshot(agentId, tenantId) : null,
+                mentalModel != null ? mentalModel.snapshot(agentId, tenantId) : null,
+                userModel != null ? userModel.snapshot(agentId, tenantId) : null,
+                strategy != null ? strategy.snapshot(agentId, tenantId) : null,
+                goals != null ? goals.snapshot(agentId, tenantId) : null,
+                participant(DriveGoalBridgeParticipant.class) != null
+                        ? participant(DriveGoalBridgeParticipant.class).snapshot(agentId, tenantId) : null,
+                participant(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator.class) != null
+                        ? participant(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator.class).snapshot(agentId, tenantId)
+                        : null,
+                gut != null ? gut.snapshot(agentId, tenantId) : null,
+                budget != null ? budget.snapshot(agentId, tenantId) : null,
+                situational != null ? situational.snapshot(agentId, tenantId) : null,
+                subThoughts != null ? subThoughts.snapshot(agentId, tenantId) : null,
+                dissonance != null ? dissonance.snapshot(agentId, tenantId) : null,
+                anticipation != null ? anticipation.snapshot(agentId, tenantId) : null,
+                dynamics != null ? dynamics.snapshot(agentId, tenantId) : null,
+                social != null ? social.snapshot(agentId) : null);
+    }
+
+    /**
+     * Replaces everything this pipeline holds in memory for the snapshot's agent with what the
+     * snapshot holds. Nothing is merged: a wired subsystem whose part of the snapshot is null
+     * forgets the agent. Other agents are untouched. A subsystem that is not wired ignores its
+     * part.
+     *
+     * <p>Nothing is re-based in time: the agent carries on from whatever the clock now shows, so
+     * restoring an hour after the snapshot was taken shows an hour of decay.
+     *
+     * <p>The view the last tick left for prompt assembly (descriptor, attention briefing,
+     * consolidation artifacts) is cleared, not restored: it is rebuilt by the agent's next tick,
+     * which must carry the agent's descriptor. Until then the agent has no prompt sections.
+     *
+     * @throws IllegalArgumentException if the snapshot was written by a newer format than this code reads
+     */
+    public void restore(io.casehub.neocortex.cognition.snapshot.AgentSnapshot snapshot) {
+        java.util.Objects.requireNonNull(snapshot, "snapshot");
+        if (snapshot.formatVersion() > io.casehub.neocortex.cognition.snapshot.AgentSnapshot.FORMAT_VERSION) {
+            throw new IllegalArgumentException("Agent snapshot format version " + snapshot.formatVersion()
+                    + " is newer than this code supports (" + io.casehub.neocortex.cognition.snapshot.AgentSnapshot.FORMAT_VERSION
+                    + "); restore it with a newer version of the cognitive pipeline");
+        }
+        String agentId = snapshot.agentId();
+        String tenantId = snapshot.tenantId();
+
+        restoreCore(agentId, tenantId, snapshot.core());
+        mood.restore(agentId, tenantId, snapshot.mood());
+        if (drives != null) {drives.restore(agentId, tenantId, snapshot.drives());}
+        var curiosity = curiosityDrive();
+        if (curiosity != null) {curiosity.restore(agentId, snapshot.curiosity());}
+        var appraisal = appraisalParticipant;
+        if (appraisal != null) {appraisal.restore(agentId, tenantId, snapshot.appraisal());}
+        var regulation = regulationParticipant;
+        if (regulation != null) {
+            regulation.restore(agentId, tenantId, snapshot.regulation());
+        } else {
+            regulationTracker.restoreHistory(agentId, snapshot.regulation() != null
+                                                      ? snapshot.regulation().trajectories() : Map.of());
+        }
+        var pool = cognitiveResourcePool;
+        if (pool != null) {pool.restore(agentId, tenantId, snapshot.pool());}
+        if (mentalModel != null) {mentalModel.restore(agentId, tenantId, snapshot.mentalModel());}
+        if (userModel != null) {userModel.restore(agentId, tenantId, snapshot.userModel());}
+        if (strategy != null) {strategy.restore(agentId, tenantId, snapshot.strategy());}
+        if (goals != null) {goals.restore(agentId, tenantId, snapshot.goals());}
+        var bridge = participant(DriveGoalBridgeParticipant.class);
+        if (bridge != null) {bridge.restore(agentId, tenantId, snapshot.goalBridge());}
+        var cognitiveGoals = participant(io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator.class);
+        if (cognitiveGoals != null) {cognitiveGoals.restore(agentId, tenantId, snapshot.cognitiveGoals());}
+        var gut = gutFeelingParticipant;
+        if (gut != null) {gut.restore(agentId, tenantId, snapshot.gutFeeling());}
+        var budget = searchBudgetParticipant;
+        if (budget != null) {budget.restore(agentId, tenantId, snapshot.searchBudget());}
+        var situational = situationalPersonalityParticipant;
+        if (situational != null) {situational.restore(agentId, tenantId, snapshot.situational());}
+        var subThoughts = subThoughtParticipant;
+        if (subThoughts != null) {subThoughts.restore(agentId, tenantId, snapshot.subThoughts());}
+        var dissonance = dissonanceParticipant;
+        if (dissonance != null) {dissonance.restore(agentId, tenantId, snapshot.dissonance());}
+        var anticipation = anticipationParticipant;
+        if (anticipation != null) {anticipation.restore(agentId, tenantId, snapshot.anticipation());}
+        var dynamics = interactionDynamics;
+        if (dynamics != null) {
+            if (snapshot.interaction() != null) {
+                dynamics.restore(snapshot.interaction());
+            } else {
+                dynamics.forget(agentId, tenantId);
+            }
+        }
+        var social = socialBeliefs;
+        if (social != null) {
+            if (snapshot.social() != null) {
+                social.restore(agentId, snapshot.social());
+            } else {
+                social.forget(agentId);
+            }
+        }
+        // Derived caches that the next tick recomputes from the stores; dropped so nothing of
+        // what this pipeline held for the agent before survives the restore.
+        if (narrative != null) {narrative.forget(agentId, tenantId);}
+    }
+
+    private io.casehub.neocortex.cognition.snapshot.@Nullable CoreSnapshot coreSnapshot(String agentId, String tenantId) {
+        var scoped = lastMoodDelta.get(moodDeltaKey(agentId, tenantId));
+        var seeded = lastMoodDelta.get(agentId);
+        String prefix = agentId + "\u0000";
+        String suffix = "\u0000" + tenantId;
+        var observed = new java.util.TreeSet<String>();
+        for (var key : observedTom) {
+            if (key.startsWith(prefix) && key.endsWith(suffix) && key.length() >= prefix.length() + suffix.length()) {
+                observed.add(key.substring(prefix.length(), key.length() - suffix.length()));
+            }
+        }
+        if (scoped == null && seeded == null && observed.isEmpty()) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.CoreSnapshot(
+                scoped != null ? List.of(scoped[0], scoped[1], scoped[2]) : null,
+                seeded != null ? List.of(seeded[0], seeded[1], seeded[2]) : null,
+                observed);
+    }
+
+    private void restoreCore(String agentId, String tenantId,
+                             io.casehub.neocortex.cognition.snapshot.@Nullable CoreSnapshot saved) {
+        agentState.remove(new AgentKey(agentId, tenantId));
+        lastMoodDelta.remove(moodDeltaKey(agentId, tenantId));
+        String prefix = agentId + "\u0000";
+        String suffix = "\u0000" + tenantId;
+        observedTom.removeIf(k -> k.startsWith(prefix) && k.endsWith(suffix));
+        if (saved == null) {return;}
+        var scoped = saved.lastMoodDelta();
+        if (scoped != null) {
+            lastMoodDelta.put(moodDeltaKey(agentId, tenantId), new double[]{scoped.get(0), scoped.get(1), scoped.get(2)});
+        }
+        // A seed is held for the agent id in every tenant; it is replaced only when the
+        // snapshot carries one, so restoring one tenant's agent does not clear another's.
+        var seeded = saved.seededMoodDelta();
+        if (seeded != null) {
+            lastMoodDelta.put(agentId, new double[]{seeded.get(0), seeded.get(1), seeded.get(2)});
+        }
+        for (var subjectId : saved.observedTomSubjects()) {observedTom.add(tomKey(agentId, subjectId, tenantId));}
+    }
+
+    private io.casehub.neocortex.cognition.drive.@Nullable CuriosityDrive curiosityDrive() {
+        if (curiosityDriveForDynamics != null) {return curiosityDriveForDynamics;}
+        return drives != null && drives.curiositySource() instanceof io.casehub.neocortex.cognition.drive.CuriosityDrive c
+               ? c : null;
+    }
+
+    private <T> @Nullable T participant(Class<T> type) {
+        for (var participants : customParticipants.values()) {
+            for (var participant : participants) {
+                if (type.isInstance(participant)) {return type.cast(participant);}
+            }
+        }
+        return null;
+    }
+
     public void setEffectiveDefaults(io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults effectiveDefaults) {
         this.effectiveDefaults = effectiveDefaults;
         if (interactionDynamics != null) {

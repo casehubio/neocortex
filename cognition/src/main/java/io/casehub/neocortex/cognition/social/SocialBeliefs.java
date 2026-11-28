@@ -240,6 +240,17 @@ public final class SocialBeliefs implements CognitionTickParticipant {
         positions.remove(agentId);
     }
 
+    /**
+     * Stops acting for the agent: its registration, round and position are dropped. The inference
+     * engine has no way to drop an observer, so what it holds for the agent stays there unused
+     * until the agent is registered or restored again.
+     */
+    public void forget(String agentId) {
+        registered.remove(agentId);
+        rounds.remove(agentId);
+        positions.remove(agentId);
+    }
+
     /** The agent's own role and what it began knowing. */
     public @Nullable ObserverKnowledge knowledge(String agentId) {
         var r = registered.get(agentId);

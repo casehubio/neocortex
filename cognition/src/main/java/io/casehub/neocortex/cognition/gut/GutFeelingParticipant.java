@@ -151,6 +151,27 @@ public class GutFeelingParticipant implements CognitionTickParticipant {
         return Optional.ofNullable(results.get(agentId + ":" + tenantId));
     }
 
+    /** The agent's last gut feeling and when it was last probed, or null when neither is held. */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable GutFeelingSnapshot snapshot(
+            String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var feeling = results.get(key);
+        var lastTick = lastTickTimes.get(key);
+        return feeling == null && lastTick == null ? null
+               : new io.casehub.neocortex.cognition.snapshot.GutFeelingSnapshot(feeling, lastTick);
+    }
+
+    /** Replaces the agent's last gut feeling; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable GutFeelingSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        results.remove(key);
+        lastTickTimes.remove(key);
+        if (snapshot == null) {return;}
+        if (snapshot.feeling() != null) {results.put(key, snapshot.feeling());}
+        if (snapshot.lastTick() != null) {lastTickTimes.put(key, snapshot.lastTick());}
+    }
+
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {

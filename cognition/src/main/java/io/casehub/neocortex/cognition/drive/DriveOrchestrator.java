@@ -192,6 +192,11 @@ public class DriveOrchestrator {
     }
 
 
+    /** The source the curiosity axis is evaluated from. */
+    public DriveSource curiositySource() {
+        return curiosity;
+    }
+
     public Optional<DriveProfile> currentDrives(String agentId, String tenantId) {
         return Optional.ofNullable(profiles.get(agentId + ":" + tenantId));
     }
@@ -225,6 +230,58 @@ public class DriveOrchestrator {
                                 Math.clamp(composite, 0.0, 1.0), dominant, current.evaluatedAt());
     }
 
+
+    /** The agent's drive state as plain values, or null when it has none. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable DriveSnapshot snapshot(String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        return withLock(key, () -> {
+            var profile = profiles.get(key);
+            var evaluations = lastEvaluations.get(key);
+            var baseline = preTickBaselines.get(key);
+            var modulations = pendingAppraisalModulations.get(key);
+            var descriptions = pendingAppraisalDescriptions.get(key);
+            var lastTick = lastTickTimes.get(key);
+            if (profile == null && evaluations == null && baseline == null && modulations == null
+                && descriptions == null && lastTick == null) {
+                return null;
+            }
+            return new io.casehub.neocortex.cognition.snapshot.DriveSnapshot(
+                    profile, evaluations != null ? evaluations : List.of(), baseline,
+                    modulations, descriptions, lastTick);
+        });
+    }
+
+    /** Replaces the agent's drive state with a saved one; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable DriveSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        withLock(key, () -> {
+            profiles.remove(key);
+            lastEvaluations.remove(key);
+            preTickBaselines.remove(key);
+            pendingAppraisalModulations.remove(key);
+            pendingAppraisalDescriptions.remove(key);
+            lastTickTimes.remove(key);
+            if (snapshot == null) {return null;}
+            if (snapshot.profile() != null) {profiles.put(key, snapshot.profile());}
+            if (!snapshot.evaluations().isEmpty() || snapshot.profile() != null) {
+                lastEvaluations.put(key, List.copyOf(snapshot.evaluations()));
+            }
+            if (snapshot.preTickBaseline() != null) {preTickBaselines.put(key, snapshot.preTickBaseline());}
+            if (snapshot.pendingModulations() != null) {
+                var m = new EnumMap<DriveAxis, Double>(DriveAxis.class);
+                m.putAll(snapshot.pendingModulations());
+                pendingAppraisalModulations.put(key, m);
+            }
+            if (snapshot.pendingDescriptions() != null) {
+                var m = new EnumMap<DriveAxis, String>(DriveAxis.class);
+                m.putAll(snapshot.pendingDescriptions());
+                pendingAppraisalDescriptions.put(key, m);
+            }
+            if (snapshot.lastTick() != null) {lastTickTimes.put(key, snapshot.lastTick());}
+            return null;
+        });
+    }
 
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);

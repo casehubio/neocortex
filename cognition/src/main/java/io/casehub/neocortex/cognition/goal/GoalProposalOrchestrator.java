@@ -698,6 +698,75 @@ public class GoalProposalOrchestrator {
         int alignedCycleCount;
     }
 
+    /** The agent's goal proposal state as plain values, or null when it has none. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable GoalProposalSnapshot snapshot(String agentId, String tenantId) {
+        String key = agentId + ":" + tenantId;
+        var lastTickCall = lastTickTimes.get(key);
+        var state = states.get(key);
+        if (state == null && lastTickCall == null) {return null;}
+        if (state == null) {
+            return new io.casehub.neocortex.cognition.snapshot.GoalProposalSnapshot(null, List.of(), List.of(), Map.of(),
+                    List.of(), Map.of(), Set.of(), null, Map.of(), Map.of(), List.of(), List.of(), lastTickCall);
+        }
+        return withLock(key, () -> {
+            var namespaced = new java.util.TreeMap<String, List<DriveGoalProposal>>(state.namespacedGoals);
+            var escalations = new java.util.TreeMap<String, io.casehub.neocortex.cognition.snapshot.GoalProposalSnapshot.Escalation>();
+            state.escalationTrackers.forEach((name, t) -> escalations.put(name,
+                    new io.casehub.neocortex.cognition.snapshot.GoalProposalSnapshot.Escalation(
+                            t.firstAlignedSynthesisAt, t.alignedCycleCount)));
+            var abandonments = state.requestedAbandonments.stream()
+                    .map(r -> new io.casehub.neocortex.cognition.snapshot.GoalProposalSnapshot.Abandonment(r.goalName(), r.reason()))
+                    .toList();
+            return new io.casehub.neocortex.cognition.snapshot.GoalProposalSnapshot(
+                    state.lastProposalTimestamp, state.cachedProposals, state.registeredGoals, namespaced,
+                    state.cachedAbandonments, new java.util.TreeMap<>(state.driveGoalBelowThresholdSince),
+                    new java.util.TreeSet<>(state.failureSuppressedGoalNames), state.lastSeenSynthesisAt, escalations,
+                    new java.util.TreeMap<>(state.demotionMisalignedCycles), abandonments,
+                    List.copyOf(state.requestedDemotions), lastTickCall);
+        });
+    }
+
+    /** Replaces the agent's goal proposal state with a saved one; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable GoalProposalSnapshot snapshot) {
+        String key = agentId + ":" + tenantId;
+        withLock(key, () -> {
+            states.remove(key);
+            lastTickTimes.remove(key);
+            if (snapshot == null) {return null;}
+            if (snapshot.lastTickCall() != null) {lastTickTimes.put(key, snapshot.lastTickCall());}
+            var state = new GoalProposalState();
+            state.lastProposalTimestamp = snapshot.lastProposal();
+            state.cachedProposals = List.copyOf(snapshot.cachedProposals());
+            state.registeredGoals = List.copyOf(snapshot.registeredGoals());
+            state.namespacedGoals.putAll(snapshot.namespacedGoals());
+            state.cachedAbandonments = List.copyOf(snapshot.cachedAbandonments());
+            state.driveGoalBelowThresholdSince.putAll(snapshot.belowThresholdSince());
+            state.failureSuppressedGoalNames.addAll(snapshot.failureSuppressedGoalNames());
+            state.lastSeenSynthesisAt = snapshot.lastSeenSynthesis();
+            snapshot.escalations().forEach((name, e) -> {
+                var t = new EscalationTracker();
+                t.firstAlignedSynthesisAt = e.firstAlignedSynthesisAt();
+                t.alignedCycleCount = e.alignedCycleCount();
+                state.escalationTrackers.put(name, t);
+            });
+            state.demotionMisalignedCycles.putAll(snapshot.demotionMisalignedCycles());
+            for (var a : snapshot.requestedAbandonments()) {
+                state.requestedAbandonments.add(new RequestedAbandonment(a.goalName(), a.reason()));
+            }
+            state.requestedDemotions.addAll(snapshot.requestedDemotions());
+            if (snapshot.lastProposal() != null || !snapshot.cachedProposals().isEmpty()
+                || !snapshot.registeredGoals().isEmpty() || !snapshot.namespacedGoals().isEmpty()
+                || !snapshot.cachedAbandonments().isEmpty() || !snapshot.belowThresholdSince().isEmpty()
+                || !snapshot.failureSuppressedGoalNames().isEmpty() || snapshot.lastSeenSynthesis() != null
+                || !snapshot.escalations().isEmpty() || !snapshot.demotionMisalignedCycles().isEmpty()
+                || !snapshot.requestedAbandonments().isEmpty() || !snapshot.requestedDemotions().isEmpty()) {
+                states.put(key, state);
+            }
+            return null;
+        });
+    }
+
     public void evictIdle(java.time.Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastTickTimes.entrySet().removeIf(e -> {

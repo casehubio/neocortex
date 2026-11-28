@@ -606,6 +606,39 @@ core.tick(agentId, tenantId, descriptor, subjectResolver,
 
 **Still open.** Memory hygiene has no production constructor; nothing in neocortex builds `MemoryHygieneOrchestratorImpl` (see `docs/research/2026-11-28-cognitive-review-2/CLOSING-THE-GAPS.md` §3).
 
+### Saving and restoring an agent (cognition)
+
+A host that needs save states (a game with save slots, a simulation that branches into what-ifs, a server that restarts) can take one save point for a whole agent and hand it back later, to the same pipeline or to a new one.
+
+```java
+AgentSnapshot saved = core.snapshot("ada", tenantId);   // between ticks
+// ... later, or in another pipeline over the same stores:
+otherCore.restore(saved);
+otherCore.tick("ada", tenantId, descriptor, resolver, observation, partnerId, regulationContext);
+```
+
+**What is saved.** `AgentSnapshot` (package `io.casehub.neocortex.cognition.snapshot`) holds everything the pipeline keeps in memory for one agent, one component per subsystem: mood (current mood, baseline, signals not yet applied, standing biases), drives (profile, last evaluations, smoothing baseline, pending appraisal modulations), the curiosity drive's last reading, appraisal (last appraisal, habituation counts, when each stimulus was last met, concern salience, channel weights, regulated wording, CAPS input activations), regulation (last outcome, pending strategy-failure signal, last coping episode, the effectiveness run, the agent's readings of others' distress), the resource pool, the mental models and theory-of-mind readings of others, the user model per person, strategy learning, goal proposals and the goals written to the graph, goal surfacing cooldowns, gut feeling, search budget, situational-personality detection, sub-thoughts, dissonance, anticipation, interaction dynamics and social beliefs, and what the composition root holds itself (the last mood delta, and which people the agent has read by direct observation). A component is null when that subsystem is not wired.
+
+**What the host saves itself.** The stores belong to the host: the case memory store, the MindMap store, the CBR record store, and the CAPS engine's per-agent state. A full save of an agent is those stores plus the snapshot, taken at the same moment. Saved state refers to the stores by id (event nodes, goal nodes, tension nodes), so restore the snapshot over stores saved at the same moment; stores rebuilt by replaying the same inputs hold the same content under different ids. The snapshot does not include state the next tick rebuilds: the descriptor, attention briefing and consolidation artifacts the last tick left for prompt assembly, the narrative, temporal-focus and reflection caches, and the last readings of the affiliation, autonomy and competence drive sources. After a restore the agent has no prompt sections until its next tick, and that tick must carry the agent's descriptor. The inner-life orchestrator, which the host drives directly, is not saved; neither is anything held by host-side objects such as `CognitionObservationBuilder`.
+
+**Time.** Every level is saved with the instant it was set at; nothing is re-based on restore. Decay, recovery and fading are applied on read from the pipeline's clock. An agent restored into a pipeline whose clock reads the snapshot's `takenAt()` carries on exactly as the original did; one restored an hour later shows an hour of mood decay, effort recovery and emotion fading. Give the receiving pipeline the clock you want the agent to wake up at.
+
+**Restore replaces.** `restore` replaces everything the pipeline holds for that agent and tenant; nothing is merged. A wired subsystem whose component is null forgets the agent. Other agents in the pipeline are untouched. The one exception is a mood-fallback seed set with `seedMoodFallback`, which is keyed by agent id in every tenant: it is replaced only when the snapshot carries one.
+
+**Forking for what-ifs.** A snapshot is an immutable value. Restore the same snapshot into two pipelines, each over its own copy of the saved stores, and play different events into each; the branches diverge from the same starting point and the snapshot is unchanged.
+
+**JSON format.** The snapshot is plain values (records, strings, numbers, instants, enums and collections of those) and round-trips through Jackson:
+
+```java
+var mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+String json = mapper.writeValueAsString(saved);
+AgentSnapshot back = mapper.readValue(json, AgentSnapshot.class);   // equals(saved)
+```
+
+`formatVersion()` is `AgentSnapshot.FORMAT_VERSION` (currently 1). `restore` refuses a snapshot with a newer version than the code knows, with an `IllegalArgumentException`. Several components reuse the pipeline's own value records (`MoodState`, `DriveProfile`, `AppraisalResult`, `UserProfile` and others), so a change to one of those records changes the JSON and should come with a new format version.
+
+The parts can also be saved one at a time: each stateful component has `snapshot(agentId, tenantId)` and `restore(agentId, tenantId, part)` (`InteractionDynamics.restore` and `SocialBeliefs.restore` take the part alone), and `CognitiveResourcePool` has default methods that implementations other than `DefaultCognitiveResourcePool` may override.
+
 ---
 
 ## Relationship to LangChain4j

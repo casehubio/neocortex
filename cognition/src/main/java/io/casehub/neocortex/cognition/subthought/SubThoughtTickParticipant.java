@@ -70,6 +70,33 @@ public class SubThoughtTickParticipant implements CognitionTickParticipant {
         return state.get(agentId + ":" + tenantId);
     }
 
+    /** The agent's sub-thoughts, current and delivered asynchronously, or null when none are held. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable SubThoughtSnapshot snapshot(String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var current = state.get(key);
+        var async = asyncCache.get(key);
+        if (current == null && async == null) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.SubThoughtSnapshot(
+                current != null ? current.subThoughts() : null, current != null ? current.observationHash() : null,
+                async != null ? async.subThoughts() : null, async != null ? async.cachedAt() : null);
+    }
+
+    /** Replaces the agent's sub-thoughts; null clears them. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable SubThoughtSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        state.remove(key);
+        asyncCache.remove(key);
+        if (snapshot == null) {return;}
+        if (snapshot.current() != null) {
+            state.put(key, new SubThoughtResult(snapshot.current(),
+                                                snapshot.observationHash() != null ? snapshot.observationHash() : ""));
+        }
+        if (snapshot.async() != null && snapshot.asyncAt() != null) {
+            asyncCache.put(key, new AsyncCacheEntry(snapshot.async(), snapshot.asyncAt()));
+        }
+    }
+
     void handleEnriched(SubThoughtsEnriched event) {
         var enriched = event.subThoughts().stream()
                 .map(p -> new SubThought(p.type(), p.text(), p.entity(),

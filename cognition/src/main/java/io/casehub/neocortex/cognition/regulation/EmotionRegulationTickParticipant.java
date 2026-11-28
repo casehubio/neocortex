@@ -883,6 +883,53 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                 context.agentId(), context.tenantId());
     }
 
+    /**
+     * The agent's regulation state as plain values, or null when it has none. The tenant's
+     * history subgraph id is a lookup into the MindMap store and is not saved.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable RegulationSnapshot snapshot(String agentId, String tenantId) {
+        var key = agentId + ":" + tenantId;
+        var result = results.get(key);
+        var signal = failureSignals.get(key);
+        var coping = copingStates.get(key);
+        var monitor = regulationMonitor.snapshot(agentId, tenantId);
+        var trajectories = regulationTracker != null ? regulationTracker.historyOf(agentId)
+                                                     : Map.<String, List<List<Double>>>of();
+        if (result == null && signal == null && coping == null && monitor == null && trajectories.isEmpty()) {
+            return null;
+        }
+        var saved = result == null ? null : new io.casehub.neocortex.cognition.snapshot.RegulationSnapshot.Result(
+                result.strategy(), result.targetEmotions(), result.targetDrives(), result.peakOriginalIntensity(),
+                result.regulatedIntensity(), result.effectiveness(), result.narrative(), result.regulationAxis(),
+                result.environmentalDirective(), result.targetAgentId());
+        return new io.casehub.neocortex.cognition.snapshot.RegulationSnapshot(saved, signal, coping, monitor, trajectories);
+    }
+
+    /**
+     * Replaces the agent's regulation state with a saved one; null clears it. The agent's readings
+     * of others go back into the trajectory tracker this participant shares. Other agents are untouched.
+     */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable RegulationSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        results.remove(key);
+        failureSignals.remove(key);
+        copingStates.remove(key);
+        regulationMonitor.restore(agentId, tenantId, snapshot != null ? snapshot.monitor() : null);
+        if (regulationTracker != null) {
+            regulationTracker.restoreHistory(agentId, snapshot != null ? snapshot.trajectories() : Map.of());
+        }
+        if (snapshot == null) {return;}
+        var r = snapshot.result();
+        if (r != null) {
+            results.put(key, new EmotionRegulationResult(r.strategy(), r.targetEmotions(), r.targetDrives(),
+                    r.peakOriginalIntensity(), r.regulatedIntensity(), r.effectiveness(), r.narrative(),
+                    r.regulationAxis(), r.environmentalDirective(), r.targetAgentId()));
+        }
+        if (snapshot.failureSignal() != null) {failureSignals.put(key, snapshot.failureSignal());}
+        if (snapshot.copingState() != null) {copingStates.put(key, snapshot.copingState());}
+    }
+
     /** The outcome of the most recent coping episode for this agent, if coping has run. */
     public Optional<CopingState> currentCopingState(String agentId, String tenantId) {
         return Optional.ofNullable(copingStates.get(agentId + ":" + tenantId));

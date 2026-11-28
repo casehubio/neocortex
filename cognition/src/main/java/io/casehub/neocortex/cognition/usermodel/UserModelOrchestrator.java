@@ -454,6 +454,47 @@ public class UserModelOrchestrator {
         return val != null && !val.isBlank() ? val : null;
     }
 
+    /** What the agent holds about each person it interacts with, or null when it holds nothing. */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable UserModelSnapshot snapshot(String agentId, String tenantId) {
+        var subjects = new java.util.TreeMap<String, io.casehub.neocortex.cognition.snapshot.UserModelSnapshot.Subject>();
+        for (var st : states.values()) {
+            if (!st.agentId.equals(agentId) || !st.tenantId.equals(tenantId)) {continue;}
+            synchronized (st) {
+                subjects.put(st.subjectId, new io.casehub.neocortex.cognition.snapshot.UserModelSnapshot.Subject(
+                        st.pendingPositive, st.pendingNegative, st.pendingNeutral, st.pendingInteractions,
+                        st.textBuffer.toString(), st.bufferedSignals, st.cumulativePositive, st.cumulativeNegative,
+                        st.cumulativeNeutral, st.totalInteractions, st.lastInteractionTimestamp,
+                        st.lastSynthesisTimestamp, st.lastActivityTimestamp, st.currentProfile));
+            }
+        }
+        return subjects.isEmpty() ? null : new io.casehub.neocortex.cognition.snapshot.UserModelSnapshot(subjects);
+    }
+
+    /** Replaces what the agent holds about the people it interacts with; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable UserModelSnapshot snapshot) {
+        states.values().removeIf(st -> st.agentId.equals(agentId) && st.tenantId.equals(tenantId));
+        if (snapshot == null) {return;}
+        snapshot.subjects().forEach((subjectId, saved) -> {
+            var st = new SubjectState(agentId, subjectId, tenantId, clock.instant());
+            st.pendingPositive = saved.pendingPositive();
+            st.pendingNegative = saved.pendingNegative();
+            st.pendingNeutral = saved.pendingNeutral();
+            st.pendingInteractions = saved.pendingInteractions();
+            st.textBuffer.append(saved.textBuffer());
+            st.bufferedSignals = saved.bufferedSignals();
+            st.cumulativePositive = saved.cumulativePositive();
+            st.cumulativeNegative = saved.cumulativeNegative();
+            st.cumulativeNeutral = saved.cumulativeNeutral();
+            st.totalInteractions = saved.totalInteractions();
+            st.lastInteractionTimestamp = saved.lastInteraction();
+            st.lastSynthesisTimestamp = saved.lastSynthesis();
+            st.lastActivityTimestamp = saved.lastActivity();
+            st.currentProfile = saved.currentProfile();
+            states.put(stateKey(agentId, subjectId, tenantId), st);
+        });
+    }
+
     private void evictStale() {
         var now = clock.instant();
         var timeout = config.evictionTimeout();

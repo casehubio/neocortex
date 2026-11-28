@@ -93,6 +93,21 @@ public class DissonanceDetectionPhase implements ConsolidationPhase, DissonanceA
         return cache.getOrDefault(tenantId + ":" + agentId, List.of());
     }
 
+    /** The tensions last read for the agent by consolidation, or null when none have been read. */
+    public @org.jspecify.annotations.Nullable List<TensionSnapshot> cachedTensionSnapshots(String agentId, String tenantId) {
+        return cache.get(tenantId + ":" + agentId);
+    }
+
+    /** Replaces the tensions held for the agent until consolidation next reads them; null clears them. */
+    public void restoreTensionSnapshots(String agentId, String tenantId,
+                                        @org.jspecify.annotations.Nullable List<TensionSnapshot> tensions) {
+        if (tensions == null) {
+            cache.remove(tenantId + ":" + agentId);
+        } else {
+            cache.put(tenantId + ":" + agentId, List.copyOf(tensions));
+        }
+    }
+
     @Override
     public List<TensionActivation> activeTensions(String cacheKey) {
         var snapshots = cache.getOrDefault(cacheKey, List.of());

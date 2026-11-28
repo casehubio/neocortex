@@ -16,4 +16,18 @@ public interface CognitiveResourcePool {
     void recordRecovery(String agentId, String tenantId, double recoveryRate);
 
     double currentDepletion(String agentId, String tenantId);
+
+    /**
+     * The agent's spent effort as plain values, for saving; null when the pool holds nothing
+     * for the agent or does not support saving. The default supports nothing.
+     */
+    default @org.jspecify.annotations.Nullable ResourcePoolSnapshot snapshot(String agentId, String tenantId) {
+        return null;
+    }
+
+    /**
+     * Replaces what the pool holds for the agent with a saved value; null clears it. Other
+     * agents are untouched. The default does nothing.
+     */
+    default void restore(String agentId, String tenantId, @org.jspecify.annotations.Nullable ResourcePoolSnapshot snapshot) {}
 }

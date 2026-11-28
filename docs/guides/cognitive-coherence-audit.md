@@ -18,7 +18,7 @@ For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitiv
 | 4. Affective tagging | Mostly closed | Coarse relationship quality does not map to PAD; reflections and CBR records carry no affect |
 | 5. Future-facing knowledge | Mostly closed | No importance or certainty on nodes; no audit trail when a hope becomes a fact |
 | 6. Prospection | Mostly closed | Dated events are anticipated in the tick: held fear and hope bias mood, settle into outcome emotions, and are described in the prompt. No forecasting error |
-| 7. Behaviour over time | Partly closed | Irritation, patience, repetition, tangents and hidden-role belief are in the tick behind flags; none is persisted and the likelihoods are not fitted |
+| 7. Behaviour over time | Partly closed | Irritation, patience, repetition, tangents and hidden-role belief are in the tick behind flags; the likelihoods are not fitted. The whole agent can now be saved and restored (`CognitionCore.snapshot` / `restore`) |
 
 ---
 
@@ -187,16 +187,18 @@ Added in this revision. The six dimensions above concern whether the stores and 
 |---|---|
 | Response to a repeated neutral stimulus falls | Present (`HabituationResponse`; rationale §2.4) |
 | Response to repeated provocation rises | Present behind the `interactionDynamics` flag: sensitisation runs alongside habituation (temporal dynamics rationale §3) |
-| Patience with a particular person wears down | Present behind the flag, with spill-over to others and recovery over time (§4–5). Held in memory only: lost on restart, and a grudge fades within about an hour |
+| Patience with a particular person wears down | Present behind the flag, with spill-over to others and recovery over time (§4–5). Held in memory and saved with the agent snapshot; a grudge fades within about an hour |
 | Noticing "you already said that" or "I already answered that" | Present behind the flag (§1) |
 | Reluctance to repeat oneself | Present behind the flag; the host asks `ownRepetition` before the agent speaks (§7) |
 | Minding tangents | Present behind the flag, once the host sets the conversation topic (§6) |
 | Fatigue shortens temper | Partly: regulation effort falls with depletion; nothing lowers the threshold for a sharp response |
 | A recurring topic escalates | Present (`RecurringThoughtScorer`; rationale §10.2) |
 | Learning what works in a situation | Present (CAPS learning; rationale §4.4) |
-| Belief about who others are, across rounds | Present behind the `socialInference` flag. `social-inference` keeps evidence-based role beliefs, second-order beliefs, exposure and alliances; `SocialBeliefs` feeds them to mood, regulation, theory of mind and the prompt (hidden-role rationale §12). Likelihoods are not fitted; appraisal does not read them; state is in memory only |
+| Belief about who others are, across rounds | Present behind the `socialInference` flag. `social-inference` keeps evidence-based role beliefs, second-order beliefs, exposure and alliances; `SocialBeliefs` feeds them to mood, regulation, theory of mind and the prompt (hidden-role rationale §12). Likelihoods are not fitted; appraisal does not read them; state is in memory and saved with the agent snapshot |
 
 A language model is patient without limit and content to repeat itself. The rows above work against that, but none has been checked against a language model's actual output.
+
+The in-memory state behind these rows is no longer lost between sessions unless the host lets it be. `CognitionCore.snapshot(agentId, tenantId)` returns an `AgentSnapshot` holding everything the pipeline keeps in memory for one agent (mood, drives, appraisal and habituation, regulation and its history of readings of others, the resource pool, mental and user models, strategy learning, goal proposals, interaction dynamics, anticipation, social beliefs and the rest), and `CognitionCore.restore(snapshot)` puts it back into the same pipeline or another one. The host saves its stores alongside it. `AgentSnapshotTest` checks that a restored agent plays on exactly as the original did and that the snapshot round-trips through JSON. The inner-life orchestrator, which the host drives directly, is not included.
 
 The mechanisms are described in `docs/research/2026-11-28-temporal-dynamics-rationale.md` and `docs/research/2026-11-28-hidden-role-inference-rationale.md`. The citations in those two documents have not yet been checked against their sources. Long-run measurements will be in `docs/research/2026-11-28-longitudinal-audit.md`.
 
@@ -207,7 +209,6 @@ The mechanisms are described in `docs/research/2026-11-28-temporal-dynamics-rati
 | Priority | Item | Dimension |
 |---|---|---|
 | High | Fit the hidden-role likelihoods to logged games; let appraisal read the social position | 7 |
-| High | One save point for a whole agent. Interaction state and role beliefs can each be saved and restored (`InteractionDynamics.snapshot`, `SocialBeliefs.snapshot`); mood, habituation, regulation history and the resource pool cannot yet | 7 |
 | High | Injected clock everywhere, for deterministic replay | 2 |
 | Medium | Importance and certainty on graph nodes | 5 |
 | Medium | Event lifecycle that advances when a date passes | 5 |

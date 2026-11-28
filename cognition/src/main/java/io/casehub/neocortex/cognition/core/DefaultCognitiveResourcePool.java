@@ -69,4 +69,20 @@ public class DefaultCognitiveResourcePool implements CognitiveResourcePool {
         int maxEffort = config(agentId, tenantId).maxEffort();
         return Math.min(1.0, Math.log(1 + accumulator) / Math.log(1 + maxEffort));
     }
+
+    @Override
+    public @org.jspecify.annotations.Nullable ResourcePoolSnapshot snapshot(String agentId, String tenantId) {
+        var level = accumulators.get(agentId + ":" + tenantId);
+        return level == null ? null : new ResourcePoolSnapshot(level.amount(), level.at());
+    }
+
+    @Override
+    public void restore(String agentId, String tenantId, @org.jspecify.annotations.Nullable ResourcePoolSnapshot snapshot) {
+        var key = agentId + ":" + tenantId;
+        if (snapshot == null) {
+            accumulators.remove(key);
+        } else {
+            accumulators.put(key, new Level(snapshot.amount(), snapshot.at()));
+        }
+    }
 }

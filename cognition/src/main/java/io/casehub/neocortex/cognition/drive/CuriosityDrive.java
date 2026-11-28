@@ -78,6 +78,27 @@ public class CuriosityDrive implements DriveSource {
         return base;
     }
 
+    /**
+     * What the last evaluation for the agent found, or null when it has not been evaluated. The
+     * drive keys this by agent id alone, so it is the same in every tenant.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable CuriositySnapshot snapshot(String agentId) {
+        var gaps = lastGapsByAgent.get(agentId);
+        var channel = lastChannelByAgent.get(agentId);
+        if (gaps == null && channel == null) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.CuriositySnapshot(gaps, channel);
+    }
+
+    /** Replaces what the last evaluation for the agent found; null clears it. */
+    public void restore(String agentId,
+                        io.casehub.neocortex.cognition.snapshot.@org.jspecify.annotations.Nullable CuriositySnapshot snapshot) {
+        lastGapsByAgent.remove(agentId);
+        lastChannelByAgent.remove(agentId);
+        if (snapshot == null) {return;}
+        if (snapshot.gaps() != null) {lastGapsByAgent.put(agentId, snapshot.gaps());}
+        if (snapshot.channel() != null) {lastChannelByAgent.put(agentId, snapshot.channel());}
+    }
+
     public List<InformationGapScore> lastGaps(String agentId) {
         return lastGapsByAgent.getOrDefault(agentId, List.of());
     }

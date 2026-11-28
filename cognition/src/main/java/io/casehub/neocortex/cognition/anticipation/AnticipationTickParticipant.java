@@ -115,6 +115,36 @@ public final class AnticipationTickParticipant implements CognitionTickParticipa
         held.put(key(agentId, tenantId), List.copyOf(remaining));
     }
 
+    /**
+     * What the agent is looking ahead to, with what the standing prospects keep for it, or null
+     * when nothing is held. Held prospects are saved as of the agent's last tick; they are read
+     * afresh from the knowledge graph and the clock on the next one.
+     */
+    public io.casehub.neocortex.cognition.snapshot.@Nullable AnticipationSnapshot snapshot(String agentId, String tenantId) {
+        String key = key(agentId, tenantId);
+        var current = held.get(key);
+        var seen = lastSeen.get(key);
+        var recorded = prospects.lastRecorded(agentId, tenantId);
+        var settledNodes = prospects.settled(agentId, tenantId);
+        if (current == null && seen == null && recorded.isEmpty() && settledNodes.isEmpty()) {return null;}
+        return new io.casehub.neocortex.cognition.snapshot.AnticipationSnapshot(current, seen, recorded, settledNodes);
+    }
+
+    /** Replaces what the agent is looking ahead to; null clears it. Other agents are untouched. */
+    public void restore(String agentId, String tenantId,
+                        io.casehub.neocortex.cognition.snapshot.@Nullable AnticipationSnapshot snapshot) {
+        String key = key(agentId, tenantId);
+        held.remove(key);
+        lastSeen.remove(key);
+        if (snapshot == null) {
+            prospects.forget(agentId, tenantId);
+            return;
+        }
+        prospects.restore(agentId, tenantId, snapshot.lastRecorded(), snapshot.settled());
+        if (snapshot.held() != null) {held.put(key, snapshot.held());}
+        if (snapshot.lastSeen() != null) {lastSeen.put(key, snapshot.lastSeen());}
+    }
+
     public void evictIdle(Duration maxIdle) {
         var cutoff = clock.instant().minus(maxIdle);
         lastSeen.entrySet().removeIf(e -> {
