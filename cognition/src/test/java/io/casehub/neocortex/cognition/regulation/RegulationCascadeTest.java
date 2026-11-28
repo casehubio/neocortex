@@ -131,12 +131,15 @@ class RegulationCascadeTest {
                 .thenReturn(regulationResult);
         when(capsEngine.updateWeights(any(), any(WeightUpdateContext.class)))
                 .thenReturn(new AgentCapsState("a1", "t1", 2, Map.of(), Map.of()));
+        // Learning goes through the engine's atomic update; run the real default on the mock.
+        when(capsEngine.updateAndSave(any(), any(), any())).thenCallRealMethod();
 
         var participant = new EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, null, null, null, null,
                 capsEngine, RegulationCascadeConfig.defaults());
         participant.tick(context);
 
+        verify(capsEngine).updateAndSave(eq("t1"), eq("a1"), any());
         verify(capsEngine).updateWeights(
                 any(AgentCapsState.class), any(WeightUpdateContext.class));
     }

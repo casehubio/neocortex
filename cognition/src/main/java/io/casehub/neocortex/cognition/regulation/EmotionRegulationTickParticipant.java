@@ -362,8 +362,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         // CAPS learning: in this social context, the strategy that was used worked to this degree.
         if (result != null && capsEngine != null && capsState != null && capsInputActivations != null) {
-            capsState = learnActionOutcome(capsState, capsInputActivations, result.strategy().name(), result);
-            capsEngine.saveState(capsState);
+            learnAndSave(context, capsInputActivations, result.strategy().name(), result);
         }
     }
 
@@ -450,14 +449,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         // CAPS learning on the coping strategy that was used (not the regulation attractor)
         if (capsEngine != null && result != null) {
-            var capsState = capsEngine.loadState(context.tenantId(), context.agentId());
-            if (capsState != null) {
-                // Social acceptance is an input node; coping acceptance has its own output node.
-                String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
-                                    ? "coping_acceptance" : copingStrategy.name();
-                capsState = learnActionOutcome(capsState, capsInputActivations, copingNode, result);
-                capsEngine.saveState(capsState);
-            }
+            // Social acceptance is an input node; coping acceptance has its own output node.
+            String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
+                                ? "coping_acceptance" : copingStrategy.name();
+            learnAndSave(context, capsInputActivations, copingNode, result);
         }
 
         // Dispatch accumulated effects from CopingState
@@ -800,6 +795,23 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 return null;   // store without subgraph support: history stays in memory only
             }
         });
+    }
+
+    /**
+     * Learns from the outcome against the agent's current stored state and saves it as one step.
+     * The state loaded at the start of the tick may be stale by now (a model call sits between
+     * load and save, and consolidation writes the same state), so the learning step is applied
+     * to whatever is stored when it lands. A write that still conflicts is dropped: losing one
+     * learning step is better than overwriting another writer's.
+     */
+    private void learnAndSave(CognitionTickContext context, Map<String, Double> inputActivations,
+                              String actionName, EmotionRegulationResult result) {
+        try {
+            capsEngine.updateAndSave(context.tenantId(), context.agentId(),
+                                     state -> learnActionOutcome(state, inputActivations, actionName, result));
+        } catch (io.casehub.neocortex.caps.StaleCapsStateException e) {
+            LOG.fine(() -> "CAPS learning step dropped after repeated conflicts for agent=" + context.agentId());
+        }
     }
 
     /**
