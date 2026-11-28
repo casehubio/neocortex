@@ -748,8 +748,10 @@ public final class CognitiveDerivationEngine {
             double rt = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
             double im = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
             double f0 = fearRaw, u0 = urgencyRaw;
+            // fearOnsetThreshold is a threshold: the consumer fires fear when urgency exceeds
+            // 0.3 x threshold. Anxiousness LOWERS it (fear sooner); Risk Taking RAISES it (fear later).
             fearRaw -= (ax - 0.5) * 0.2;
-            fearRaw -= (rt - 0.5) * 0.2;
+            fearRaw += (rt - 0.5) * 0.2;
             urgencyRaw += (im - 0.5) * 0.2;
             ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "fearOnsetThreshold", 1.0 + f0 * SCALE_FACTOR, 1.0 + (f0 - (ax - 0.5) * 0.2) * SCALE_FACTOR);
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "fearOnsetThreshold", 1.0 + (f0 - (ax - 0.5) * 0.2) * SCALE_FACTOR, 1.0 + fearRaw * SCALE_FACTOR);
@@ -1237,43 +1239,45 @@ public final class CognitiveDerivationEngine {
         pathologicalThreshold = Math.max(0.5, pathologicalThreshold);
         ctx.mod(PersonalityFacet.ANXIOUSNESS, anxiousness, "pathologicalThreshold", pathologicalThreshold0, pathologicalThreshold);
 
+        // Each parameter is logistic in intensity, so a LOWER midpoint means MORE of that parameter.
+        // "Reduces X" below is therefore midpoint +=, and "increases X" is midpoint -=.
         // Anhedonia — Pillny 2026 meta (g=-0.28): reduced sustained engagement
         double anhedonia = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
-        double dm0 = depthMidpoint; depthMidpoint -= (anhedonia - 0.5) * 0.15;
+        double dm0 = depthMidpoint; depthMidpoint += (anhedonia - 0.5) * 0.15;
         ctx.mod(PersonalityFacet.ANHEDONIA, anhedonia, "depthMidpoint", dm0, depthMidpoint);
         // Perseveration — Chamberlain 2006: set-shifting failure
         double perseveration = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
-        double lm0 = lateralityMidpoint; lateralityMidpoint -= (perseveration - 0.5) * 0.15;
+        double lm0 = lateralityMidpoint; lateralityMidpoint += (perseveration - 0.5) * 0.15;
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "lateralityMidpoint", lm0, lateralityMidpoint);
-        double cm0 = convergenceMidpoint; convergenceMidpoint += (perseveration - 0.5) * 0.1;
+        double cm0 = convergenceMidpoint; convergenceMidpoint -= (perseveration - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "convergenceMidpoint", cm0, convergenceMidpoint);
         // Rigid Perfectionism — Cognitive flexibility 2025 (r=-.48)
         double rigidPerf = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
-        cm0 = convergenceMidpoint; convergenceMidpoint += (rigidPerf - 0.5) * 0.1;
+        cm0 = convergenceMidpoint; convergenceMidpoint -= (rigidPerf - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "convergenceMidpoint", cm0, convergenceMidpoint);
-        lm0 = lateralityMidpoint; lateralityMidpoint -= (rigidPerf - 0.5) * 0.1;
+        lm0 = lateralityMidpoint; lateralityMidpoint += (rigidPerf - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "lateralityMidpoint", lm0, lateralityMidpoint);
         // Distractibility — Esterman 2014: sustained attention fluctuations
         double distractibility = facetScore(facets, PersonalityFacet.DISTRACTIBILITY, 0.5);
-        dm0 = depthMidpoint; depthMidpoint -= (distractibility - 0.5) * 0.15;
+        dm0 = depthMidpoint; depthMidpoint += (distractibility - 0.5) * 0.15;
         ctx.mod(PersonalityFacet.DISTRACTIBILITY, distractibility, "depthMidpoint", dm0, depthMidpoint);
         double bs0 = breadthSteepness; breadthSteepness += (distractibility - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.DISTRACTIBILITY, distractibility, "breadthSteepness", bs0, breadthSteepness);
         // Eccentricity — Carson 2003 (latent inhibition); Wang 2018 (overinclusion)
         double eccentricity = facetScore(facets, PersonalityFacet.ECCENTRICITY, 0.5);
-        lm0 = lateralityMidpoint; lateralityMidpoint += (eccentricity - 0.5) * 0.1;
+        lm0 = lateralityMidpoint; lateralityMidpoint -= (eccentricity - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.ECCENTRICITY, eccentricity, "lateralityMidpoint", lm0, lateralityMidpoint);
         bs0 = breadthSteepness; breadthSteepness += (eccentricity - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.ECCENTRICITY, eccentricity, "breadthSteepness", bs0, breadthSteepness);
         // Deceitfulness — Bereczkei 2014/2017 (Machiavellian cognitive flexibility)
         double deceitfulness = facetScore(facets, PersonalityFacet.DECEITFULNESS, 0.5);
-        lm0 = lateralityMidpoint; lateralityMidpoint += (deceitfulness - 0.5) * 0.1;
+        lm0 = lateralityMidpoint; lateralityMidpoint -= (deceitfulness - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.DECEITFULNESS, deceitfulness, "lateralityMidpoint", lm0, lateralityMidpoint);
-        dm0 = depthMidpoint; depthMidpoint += (deceitfulness - 0.5) * 0.1;
+        dm0 = depthMidpoint; depthMidpoint -= (deceitfulness - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.DECEITFULNESS, deceitfulness, "depthMidpoint", dm0, depthMidpoint);
         // Cognitive Perceptual Dysregulation — Guralnik 2000 (DPD attention deficits)
         double cogDys = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
-        dm0 = depthMidpoint; depthMidpoint -= (cogDys - 0.5) * 0.1;
+        dm0 = depthMidpoint; depthMidpoint += (cogDys - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cogDys, "depthMidpoint", dm0, depthMidpoint);
 
         var channelModulation = deriveChannelModulationDefaults(facets, axes);

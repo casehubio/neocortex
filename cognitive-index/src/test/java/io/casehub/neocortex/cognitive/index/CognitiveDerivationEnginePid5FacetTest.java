@@ -1,5 +1,6 @@
 package io.casehub.neocortex.cognitive.index;
 
+import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -20,6 +21,27 @@ class CognitiveDerivationEnginePid5FacetTest {
     private static final List<WeightedTerm> BALANCED_PROFILE = List.of(
             new WeightedTerm("ni", 0.3), new WeightedTerm("te", 0.25),
             new WeightedTerm("fi", 0.25), new WeightedTerm("se", 0.2));
+
+    // Search-budget parameters are logistic in drive intensity: 1 / (1 + exp(-k * (x - midpoint))).
+    // A LOWER midpoint therefore means MORE of the parameter at a given intensity, so direction
+    // is asserted on the activation at a fixed reference intensity, never on the raw midpoint.
+    private static final double REFERENCE_INTENSITY = 0.5;
+
+    private static double logistic(double steepness, double midpoint) {
+        return 1.0 / (1.0 + Math.exp(-steepness * (REFERENCE_INTENSITY - midpoint)));
+    }
+
+    private static double depthActivation(SearchBudgetConfig c) {
+        return logistic(c.depthSteepness(), c.depthMidpoint());
+    }
+
+    private static double lateralityActivation(SearchBudgetConfig c) {
+        return logistic(c.lateralitySteepness(), c.lateralityMidpoint());
+    }
+
+    private static double convergenceActivation(SearchBudgetConfig c) {
+        return logistic(c.convergenceSteepness(), c.convergenceMidpoint());
+    }
 
     private static List<PersonalityFacet> facetsOf(String name, double score) {
         return List.of(new PersonalityFacet(name, score, "test"));
@@ -175,7 +197,20 @@ class CognitiveDerivationEnginePid5FacetTest {
     void appraisalWeights_riskTakingReducesFear() {
         var bold = CognitiveDerivationEngine.deriveAppraisalWeights(BALANCED_PROFILE, DEFAULT_AXES, facetsOf(PersonalityFacet.RISK_TAKING, 0.9));
         var cautious = CognitiveDerivationEngine.deriveAppraisalWeights(BALANCED_PROFILE, DEFAULT_AXES, facetsOf(PersonalityFacet.RISK_TAKING, 0.1));
-        assertThat(bold.fearOnsetThreshold()).isLessThan(cautious.fearOnsetThreshold());
+        // The consumer fires fear when urgency exceeds 0.3 x fearOnsetThreshold, so a HIGHER
+        // threshold means LESS fear. A risk-taker must therefore have the higher threshold.
+        assertThat(bold.fearOnsetThreshold()).isGreaterThan(cautious.fearOnsetThreshold());
+    }
+
+    @Test
+    void appraisalWeights_anxiousCautiousFearsSoonerThanBoldCalm() {
+        var anxiousCautious = CognitiveDerivationEngine.deriveAppraisalWeights(BALANCED_PROFILE, DEFAULT_AXES,
+                List.of(new PersonalityFacet(PersonalityFacet.ANXIOUSNESS, 0.9, "test"),
+                        new PersonalityFacet(PersonalityFacet.RISK_TAKING, 0.1, "test")));
+        var boldCalm = CognitiveDerivationEngine.deriveAppraisalWeights(BALANCED_PROFILE, DEFAULT_AXES,
+                List.of(new PersonalityFacet(PersonalityFacet.ANXIOUSNESS, 0.1, "test"),
+                        new PersonalityFacet(PersonalityFacet.RISK_TAKING, 0.9, "test")));
+        assertThat(anxiousCautious.fearOnsetThreshold()).isLessThan(boldCalm.fearOnsetThreshold());
     }
 
     @Test
@@ -300,28 +335,28 @@ class CognitiveDerivationEnginePid5FacetTest {
     void searchBudget_anhedoniaReducesDepth() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.ANHEDONIA, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.ANHEDONIA, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.depthMidpoint()).isLessThan(low.depthMidpoint());
+        assertThat(depthActivation(high)).isLessThan(depthActivation(low));
     }
 
     @Test
     void searchBudget_perseverationReducesLaterality() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.PERSEVERATION, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.PERSEVERATION, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.lateralityMidpoint()).isLessThan(low.lateralityMidpoint());
+        assertThat(lateralityActivation(high)).isLessThan(lateralityActivation(low));
     }
 
     @Test
     void searchBudget_perseverationIncreasesConvergence() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.PERSEVERATION, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.PERSEVERATION, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.convergenceMidpoint()).isGreaterThan(low.convergenceMidpoint());
+        assertThat(convergenceActivation(high)).isGreaterThan(convergenceActivation(low));
     }
 
     @Test
     void searchBudget_distractibilityReducesDepth() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DISTRACTIBILITY, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DISTRACTIBILITY, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.depthMidpoint()).isLessThan(low.depthMidpoint());
+        assertThat(depthActivation(high)).isLessThan(depthActivation(low));
     }
 
     @Test
@@ -372,14 +407,14 @@ class CognitiveDerivationEnginePid5FacetTest {
     void searchBudget_eccentricityIncreasesLaterality() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.ECCENTRICITY, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.ECCENTRICITY, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.lateralityMidpoint()).isGreaterThan(low.lateralityMidpoint());
+        assertThat(lateralityActivation(high)).isGreaterThan(lateralityActivation(low));
     }
 
     @Test
     void searchBudget_cogPerceptualDysregulationReducesDepth() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.depthMidpoint()).isLessThan(low.depthMidpoint());
+        assertThat(depthActivation(high)).isLessThan(depthActivation(low));
     }
 
     @Test
@@ -454,14 +489,14 @@ class CognitiveDerivationEnginePid5FacetTest {
     void searchBudget_rigidPerfectionismIncreasesConvergence() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.RIGID_PERFECTIONISM, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.RIGID_PERFECTIONISM, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.convergenceMidpoint()).isGreaterThan(low.convergenceMidpoint());
+        assertThat(convergenceActivation(high)).isGreaterThan(convergenceActivation(low));
     }
 
     @Test
     void searchBudget_rigidPerfectionismReducesLaterality() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.RIGID_PERFECTIONISM, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.RIGID_PERFECTIONISM, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.lateralityMidpoint()).isLessThan(low.lateralityMidpoint());
+        assertThat(lateralityActivation(high)).isLessThan(lateralityActivation(low));
     }
 
     @Test
@@ -540,7 +575,7 @@ class CognitiveDerivationEnginePid5FacetTest {
     void searchBudget_deceitfulnessIncreasesDepth() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DECEITFULNESS, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DECEITFULNESS, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.depthMidpoint()).isGreaterThan(low.depthMidpoint());
+        assertThat(depthActivation(high)).isGreaterThan(depthActivation(low));
     }
 
     // --- Backfill: Deceitfulness, Attention Seeking ---
@@ -549,7 +584,7 @@ class CognitiveDerivationEnginePid5FacetTest {
     void searchBudget_deceitfulnessIncreasesLaterality() {
         var high = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DECEITFULNESS, 0.9), DEFAULT_AXES, 0.5);
         var low = CognitiveDerivationEngine.deriveSearchBudgetDefaults(facetsOf(PersonalityFacet.DECEITFULNESS, 0.1), DEFAULT_AXES, 0.5);
-        assertThat(high.lateralityMidpoint()).isGreaterThan(low.lateralityMidpoint());
+        assertThat(lateralityActivation(high)).isGreaterThan(lateralityActivation(low));
     }
 
     // --- Multicollinearity guard ---
