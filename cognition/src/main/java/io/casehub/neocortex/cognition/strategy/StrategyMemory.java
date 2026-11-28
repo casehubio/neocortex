@@ -116,6 +116,38 @@ public class StrategyMemory {
                       .toList();
     }
 
+    /** How many records to read before filtering to one agent, as a multiple of the limit asked for. */
+    private static final int AGENT_FILTER_OVERFETCH = 10;
+
+    /**
+     * The agent's own most recent evidence, newest first, no older than {@code horizon}.
+     *
+     * <p>The plain form applied the limit before filtering to the agent, so other agents'
+     * records used up the limit, and it returned whatever order the store gave. Experience
+     * loses relevance with age at a rate that differs between people; the horizon is that rate
+     * for this agent (its derived CBR temporal decay).
+     *
+     * @param horizon evidence older than this is left out; null keeps everything
+     */
+    public List<EngagementEvidence> recentEvidence(String agentId, String tenantId, int limit,
+                                                   java.time.@org.jspecify.annotations.Nullable Duration horizon,
+                                                   java.time.Instant now) {
+        var query = CbrQuery.of(tenantId, domain, Path.root(), engagementCaseType,
+                                Map.of(), Math.max(limit, limit * AGENT_FILTER_OVERFETCH))
+                            .withMinSimilarity(0.0);
+        var cutoff = horizon != null ? now.minus(horizon) : null;
+        return cbrStore.retrieveSimilar(query, CbrRecord.class).stream()
+                       .filter(s -> agentId.equals(s.cbrRecord().producerAgentId()))
+                       .map(s -> toEvidence(s.cbrRecord(), agentId, tenantId))
+                       .filter(e -> cutoff == null || e.recordedAt() == null
+                                    || !e.recordedAt().isBefore(cutoff))
+                       .sorted(java.util.Comparator.comparing(
+                               EngagementEvidence::recordedAt,
+                               java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder())))
+                       .limit(limit)
+                       .toList();
+    }
+
     private EngagementEvidence toEvidence(CbrRecord record, String agentId, String tenantId) {
         var features     = record.features();
         var subjectId    = features.get("subjectId") instanceof FeatureValue.StringVal sv ? sv.value() : "unknown";

@@ -68,6 +68,17 @@ public class StrategyLearningOrchestrator {
         return config.maxDimensionDelta() * resolveWorkingMemorySpan(agentId, tenantId);
     }
 
+    /**
+     * Evidence older than three of the agent's CBR decay half-lives carries under an eighth of
+     * its original weight and is left out of reflection. The half-life is derived from the
+     * agent's personality; the cut at three half-lives is a design choice.
+     */
+    private java.time.@Nullable Duration evidenceHorizon(String agentId, String tenantId) {
+        if (effectiveDefaults == null) {return null;}
+        var cbr = effectiveDefaults.forAgentOrDefaults(tenantId, agentId).cbrStrategy();
+        return cbr != null ? java.time.Duration.ofDays(3L * cbr.temporalDecayDays()) : null;
+    }
+
     private double resolveWorkingMemorySpan(String agentId, String tenantId) {
         if (agentId == null || effectiveDefaults == null) {return 1.0;}
         var cap = effectiveDefaults.restingFor(tenantId, agentId).capacityConfig();
@@ -283,7 +294,8 @@ public class StrategyLearningOrchestrator {
             var snapshot = withLock(stateKey(agentId, tenantId), () -> {
                 var p = currentStrategy(agentId, tenantId)
                                 .orElseGet(() -> defaultProfile(agentId, tenantId));
-                var c = strategyMemory.recentEvidence(agentId, tenantId, config.maxReflectionSources());
+                var c = strategyMemory.recentEvidence(agentId, tenantId, config.maxReflectionSources(),
+                        evidenceHorizon(agentId, tenantId), clock.instant());
                 return new Snapshot(p, c);
             });
             profile = snapshot.profile();
@@ -433,7 +445,8 @@ public class StrategyLearningOrchestrator {
         var profile = currentStrategy(agentId, tenantId).orElseGet(
                 () -> defaultProfile(agentId, tenantId));
 
-        var cases = strategyMemory.recentEvidence(agentId, tenantId, config.maxReflectionSources());
+        var cases = strategyMemory.recentEvidence(agentId, tenantId, config.maxReflectionSources(),
+                        evidenceHorizon(agentId, tenantId), clock.instant());
 
         if (cases.size() < config.minCasesForReflection()) {
             return new StrategyReflection.NoChange("insufficient evidence ("

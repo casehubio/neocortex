@@ -266,7 +266,7 @@ class StrategyLearningOrchestratorTest {
                 .thenAnswer(inv -> Optional.ofNullable(storedProfile.get()));
         when(testStrategyMemory.evidenceCount("agent-1", "tenant-1"))
                 .thenAnswer(inv -> storedEvidence.size());
-        when(testStrategyMemory.recentEvidence(any(), any(), anyInt()))
+        when(testStrategyMemory.recentEvidence(any(), any(), anyInt(), any(), any()))
                 .thenAnswer(inv -> new ArrayList<>(storedEvidence));
         var testOrchestrator = new StrategyLearningOrchestrator(
                 testStrategyMemory,
@@ -326,7 +326,7 @@ class StrategyLearningOrchestratorTest {
     // --- reflect ---
 
     @Test void reflect_insufficientCases_returnsNoChange() {
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(List.of());
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(List.of());
         var result = orchestrator.reflect("agent-1", "tenant-1");
         assertThat(result).isInstanceOf(StrategyReflection.NoChange.class);
         assertThat(((StrategyReflection.NoChange) result).reason()).contains("insufficient");
@@ -334,7 +334,7 @@ class StrategyLearningOrchestratorTest {
 
     @Test void reflect_withSufficientCases_producesReflected() {
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of("Agent tends to be verbose"));
 
@@ -353,7 +353,7 @@ class StrategyLearningOrchestratorTest {
 
     @Test void reflect_malformedLlmOutput_returnsNoChange() {
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -373,7 +373,7 @@ class StrategyLearningOrchestratorTest {
                 .thenReturn(Optional.of(profile));
 
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -389,7 +389,7 @@ class StrategyLearningOrchestratorTest {
 
     @Test void reflect_ignoresUnknownDimensionKeys() {
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -412,7 +412,7 @@ class StrategyLearningOrchestratorTest {
                 .thenReturn(Optional.of(profile));
 
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -427,7 +427,7 @@ class StrategyLearningOrchestratorTest {
     @Test
     void reflect_filtersOtherAgentsCases() {
         var ownCases = buildEngagementCases(3, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(ownCases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(ownCases);
 
         var result = orchestrator.reflect("agent-1", "tenant-1");
         assertThat(result).isInstanceOf(StrategyReflection.NoChange.class);
@@ -436,7 +436,7 @@ class StrategyLearningOrchestratorTest {
 
     @Test void reflect_llmWithCodeFences_stripsAndParses() {
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -450,7 +450,7 @@ class StrategyLearningOrchestratorTest {
 
     @Test void reflect_storesUpdatedProfile() {
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
@@ -504,7 +504,7 @@ class StrategyLearningOrchestratorTest {
                 StrategyLearningConfig.defaults(), clock, pipeline, retriever);
 
         var cases = buildEngagementCases(5, "agent-1");
-        when(strategyMemory.recentEvidence(any(), any(), anyInt())).thenReturn(cases);
+        when(strategyMemory.recentEvidence(any(), any(), anyInt(), any(), any())).thenReturn(cases);
         when(reflectionOrchestrator.reflect(any(), any(), any(), anyInt()))
                 .thenReturn(List.of());
 
