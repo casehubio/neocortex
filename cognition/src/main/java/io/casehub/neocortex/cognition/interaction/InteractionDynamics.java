@@ -367,6 +367,7 @@ public final class InteractionDynamics {
             ps.patienceAt = now;
             ps.pendingInterruption = false;
             ps.lastTangentsWelcome = a.offTopic() && a.tangentMultiplier() <= 0;
+            ps.lastInterrupted = a.interrupted();
             ps.lastAversive = prov.aversiveness() * prov.agentCaused();
             ledger.general = gen;
             ledger.generalAt = now;
@@ -584,9 +585,11 @@ public final class InteractionDynamics {
 
     /**
      * CAPS situation inputs this partner's latest turn adds, on existing topology input nodes:
-     * {@code controlled} for repeated demands and interruption, {@code neglect} for asking again
-     * what was answered, {@code punishment} for aversive provocation, and
-     * {@code perceived_responsiveness} for repair.
+     * {@code controlled} for repeated demands, {@code neglect} for asking again what was
+     * answered, {@code punishment} for aversive provocation, {@code perceived_responsiveness}
+     * for repair, {@code goal_obstruction} for a run of unwelcome tangents,
+     * {@code interrupted} for being cut off, and {@code monotony} for the agent's boredom.
+     * The magnitudes are design choices.
      */
     public Map<String, Double> capsInputs(String agentId, String tenantId, @Nullable String partnerId) {
         if (partnerId == null) {return Map.of();}
@@ -611,6 +614,18 @@ public final class InteractionDynamics {
             }
             if (last.act() == ExchangeAct.REPAIR) {
                 out.put("perceived_responsiveness", 0.6);
+            }
+            if (p.tangentRun() > 0 && !p.tangentsWelcome()) {
+                // Each further turn off the point obstructs more, up to three; worse when patience is low.
+                out.put("goal_obstruction",
+                        clamp01(0.2 * Math.min(3, p.tangentRun()) * (1.0 + 0.5 * (1.0 - p.patience()))));
+            }
+            if (ps.lastInterrupted) {
+                out.put("interrupted", 0.6);
+            }
+            double boredom = decayed(ledger.boredom, ledger.boredomAt, clock.instant(), config.boredomTimeConstant());
+            if (boredom >= 0.2) {
+                out.put("monotony", clamp01(boredom));
             }
             out.entrySet().removeIf(e -> e.getValue() < 0.05);
             return Map.copyOf(out);
@@ -931,6 +946,7 @@ public final class InteractionDynamics {
         boolean pendingInterruption;
         boolean lastShortTempered;
         boolean lastTangentsWelcome;
+        boolean lastInterrupted;
         double lastAversive;
     }
 }

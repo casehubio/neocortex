@@ -97,6 +97,34 @@ class InteractionDynamicsUnitTest {
     }
 
     @Test
+    void tangentsInterruptionAndBoredomAreSituationsForThePersonalityNetwork() {
+        var h = new InteractionHarness();
+        h.core.setConversationTopic("alice", TENANT, "bob", "finishing the quarterly budget forecast");
+        h.turn("alice", "bob", "Did you see the football last night.");
+        double one = h.dynamics.capsInputs("alice", TENANT, "bob").getOrDefault("goal_obstruction", 0.0);
+        h.turn("alice", "bob", "My cat learned to open doors.");
+        h.turn("alice", "bob", "I am thinking of repainting my kitchen.");
+        double three = h.dynamics.capsInputs("alice", TENANT, "bob").getOrDefault("goal_obstruction", 0.0);
+        assertThat(one).isGreaterThan(0.15);
+        assertThat(three).as("a run of tangents obstructs more than one").isGreaterThan(one + 0.3);
+        assertThat(h.dynamics.capsInputs("alice", TENANT, "bob")).doesNotContainKey("interrupted");
+
+        h.core.noteInterruption("alice", TENANT, "bob");
+        h.turn("alice", "bob", "Back to the quarterly budget forecast then.");
+        var afterInterruption = h.dynamics.capsInputs("alice", TENANT, "bob");
+        assertThat(afterInterruption).containsKey("interrupted").doesNotContainKey("goal_obstruction");
+        h.turn("alice", "bob", "The quarterly budget forecast needs the March figures.");
+        assertThat(h.dynamics.capsInputs("alice", TENANT, "bob")).doesNotContainKey("interrupted");
+
+        var bored = new InteractionHarness();
+        bored.core.setConversationTopic("alice", TENANT, "bob", "the budget forecast");
+        for (int i = 0; i < 10; i++) {bored.turn("alice", "bob", "The weather is mild today.");}
+        assertThat(bored.dynamics.capsInputs("alice", TENANT, "bob").getOrDefault("monotony", 0.0)).isGreaterThan(0.6);
+        bored.clock.advance(Duration.ofHours(2));
+        assertThat(bored.dynamics.capsInputs("alice", TENANT, "bob")).doesNotContainKey("monotony");
+    }
+
+    @Test
     void sustainedLowNoveltyLowRelevanceExchangeBoresTheAgentAndDampsInterest() {
         var h = new InteractionHarness();
         h.core.setConversationTopic("alice", TENANT, "bob", "the budget forecast");

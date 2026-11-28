@@ -458,6 +458,38 @@ nodes:
           advantage: 0.5
           impunity: 0.8
           untouchable: 0.7
+      # Situations that build up over an exchange (temporal-dynamics rationale). The weights of
+      # their connections are design choices; the sources named give the direction only.
+      - id: goal_obstruction
+        description: "Being kept from what one is trying to get done by what someone else is doing"
+        vocabulary:
+          thwarted: 0.8
+          obstructed: 0.8
+          blocked: 0.7
+          derailed: 0.7
+          sidetracked: 0.6
+          stalled: 0.6
+          in the way: 0.6
+          held up: 0.5
+      - id: monotony
+        description: "Nothing new is happening — the same thing again, with no end in view"
+        vocabulary:
+          monotonous: 0.8
+          tedious: 0.8
+          repetitive: 0.7
+          same again: 0.7
+          boring: 0.6
+          dull: 0.5
+          dragging: 0.5
+      - id: interrupted
+        description: "Being cut off while speaking or in the middle of doing something"
+        vocabulary:
+          interrupted: 0.8
+          cut off: 0.8
+          talked over: 0.8
+          spoken over: 0.8
+          butted in: 0.7
+          cut short: 0.6
 
   mediating:
     self_model:
@@ -824,6 +856,77 @@ connections:
     provenance: estimated
     source: "theoretical: confinement narrows escape options; weight heuristic"
     tags: [flight_freeze_withdraw]
+
+  # Goal obstruction. Thwarting an ongoing goal-directed act produces an inclination to push
+  # back (Dollard et al. 1939; Berkowitz 1989), anger is approach-related (Carver & Harmon-Jones
+  # 2009), and an expected reward that fails to arrive lowers reward expectation and raises
+  # arousal (Amsel 1958, frustrative nonreward). Directions from those sources; weights are a
+  # design heuristic sized like the neighbouring edges.
+  - from: goal_obstruction
+    to: BAS_activation
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Carver & Harmon-Jones 2009, anger at obstruction is approach-motivated; weight heuristic"
+    tags: [bas]
+  - from: goal_obstruction
+    to: assert
+    weight: 0.30
+    provenance: estimated
+    source: "theoretical: Berkowitz 1989, thwarting inclines toward pushing back; weight heuristic"
+    tags: [fight_assert]
+  - from: goal_obstruction
+    to: arousal_level
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Amsel 1958, frustrative nonreward is arousing; weight heuristic"
+    tags: []
+  - from: goal_obstruction
+    to: reinforcement_expectation
+    weight: -0.20
+    provenance: estimated
+    source: "theoretical: Amsel 1958, an expected reward that does not come lowers reward expectation; weight heuristic"
+    tags: []
+  # Monotony. Boredom is an aversive state of wanting, and being unable, to engage in
+  # satisfying activity (Eastwood et al. 2012) and motivates leaving the present activity for
+  # another (Bench & Lench 2013). Weights are a design heuristic.
+  - from: monotony
+    to: reinforcement_expectation
+    weight: -0.25
+    provenance: estimated
+    source: "theoretical: Eastwood et al. 2012, the present activity is not satisfying; weight heuristic"
+    tags: []
+  - from: monotony
+    to: arousal_level
+    weight: -0.20
+    provenance: estimated
+    source: "design choice: sameness lowers activation; boredom can also be restless, which this edge does not capture"
+    tags: []
+  - from: monotony
+    to: withdraw
+    weight: 0.25
+    provenance: estimated
+    source: "theoretical: Bench & Lench 2013, boredom moves one to leave the activity; weight heuristic"
+    tags: [flight_freeze_withdraw]
+  # Interruption. No source checked: treated as a small act of control by the other person.
+  # Design choice throughout.
+  - from: interrupted
+    to: assert
+    weight: 0.25
+    provenance: estimated
+    source: "design choice: being cut off inclines toward holding the floor"
+    tags: [fight_assert]
+  - from: interrupted
+    to: other_reliability
+    weight: -0.15
+    provenance: estimated
+    source: "design choice: someone who cuts in is less counted on to listen"
+    tags: []
+  - from: interrupted
+    to: arousal_level
+    weight: 0.15
+    provenance: estimated
+    source: "design choice"
+    tags: []
 
   # Autonomic activation (#review-2 dead node). Sympathetic arousal under acute threat (Cannon 1915;
   # Porges 2011 neuroception of danger). Weights are a design heuristic.
