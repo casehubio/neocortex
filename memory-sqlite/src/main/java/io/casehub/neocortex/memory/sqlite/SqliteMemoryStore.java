@@ -298,8 +298,13 @@ public class SqliteMemoryStore implements CaseMemoryStore {
         if (request.attributeKey() != null) {
             sql.append(" AND json_extract(attributes, ?) = ?");
         }
-        if (request.afterMemoryId() != null) sql.append(" AND memory_id > ?");
-        sql.append(" ORDER BY memory_id ASC LIMIT ?");
+        if (request.callerPrincipalId() != null) {
+            // Same visibility rule as query(): unowned, own, or shared with the caller.
+            sql.append(" AND (principal_id IS NULL OR principal_id = ? OR EXISTS (SELECT 1 FROM json_each(shared_with) WHERE value = ?))");
+        }
+        boolean newestFirst = request.newestFirst();
+        if (request.afterMemoryId() != null) sql.append(newestFirst ? " AND memory_id < ?" : " AND memory_id > ?");
+        sql.append(newestFirst ? " ORDER BY memory_id DESC LIMIT ?" : " ORDER BY memory_id ASC LIMIT ?");
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql.toString())) {
@@ -310,6 +315,10 @@ public class SqliteMemoryStore implements CaseMemoryStore {
                 String jsonPath = "$.\"" + request.attributeKey() + "\"";
                 ps.setString(idx++, jsonPath);
                 ps.setString(idx++, request.attributeValue());
+            }
+            if (request.callerPrincipalId() != null) {
+                ps.setString(idx++, request.callerPrincipalId().value());
+                ps.setString(idx++, request.callerPrincipalId().value());
             }
             if (request.afterMemoryId() != null) ps.setString(idx++, request.afterMemoryId());
             ps.setInt(idx, request.limit());

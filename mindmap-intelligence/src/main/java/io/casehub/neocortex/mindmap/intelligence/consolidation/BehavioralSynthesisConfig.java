@@ -28,4 +28,12 @@ public interface BehavioralSynthesisConfig {
 
     @WithDefault("20")
     int maxPerPass();
+
+    /**
+     * How many crystallised attractors per agent are marked {@code prompt-eligible}. Design
+     * heuristic: a handful of standing tendencies, in line with working-memory limits of about
+     * four chunks (Cowan 2001); it bounds what a prompt renderer can show.
+     */
+    @WithDefault("5")
+    int promptTopK();
 }

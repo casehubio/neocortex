@@ -48,6 +48,13 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
     private static final Logger LOG = Logger.getLogger(
         BehavioralSynthesisPhase.class.getName());
     private static final String CAPS_GENERATED_TRAIT = "CapsGenerated";
+    static final int DEFAULT_PROMPT_TOP_K = 5;
+    /** "true" on the attractors selected for prompts, "false" on the rest. */
+    public static final String PROMPT_ELIGIBLE = "prompt-eligible";
+    /** 1-based rank among the selected attractors. */
+    public static final String PROMPT_RANK = "prompt-rank";
+    /** Why an attractor was not selected. */
+    public static final String PROMPT_EXCLUDED_REASON = "prompt-excluded-reason";
     private final MindMapStore store;
     private final CapsEngine capsEngine;
     private final SituationClassifier classifier;
@@ -55,6 +62,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
     private final double emaRetention;
     private final double reinforcementBoostCap;
     private final int reinforcementScale;
+    private final int promptTopK;
     private final io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults effectiveDefaults;
     private final CbrRecordStore cbrRecordStore;
     private final java.util.Set<String> pid5FacetSet;
@@ -85,6 +93,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
         this.emaRetention               = c != null ? c.emaRetention() : 0.5;
         this.reinforcementBoostCap      = c != null ? c.reinforcementBoostCap() : 0.5;
         this.reinforcementScale         = c != null ? c.reinforcementScale() : 20;
+        this.promptTopK                 = c != null ? c.promptTopK() : DEFAULT_PROMPT_TOP_K;
         this.cbrRecordStore             = cbrRecordStore.isResolvable() ? cbrRecordStore.get() : null;
         this.pid5FacetSet               = pid5Config.isResolvable() ? pid5Config.get().pid5FacetSet() : null;
         this.snapshotAccessor           = snapshotAccessor.isResolvable() ? snapshotAccessor.get() : null;
@@ -130,6 +139,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
         this.emaRetention               = 0.5;
         this.reinforcementBoostCap      = 0.5;
         this.reinforcementScale         = 20;
+        this.promptTopK                 = DEFAULT_PROMPT_TOP_K;
         this.cbrRecordStore             = cbrRecordStore;
         this.pid5FacetSet               = null;
         this.snapshotAccessor           = snapshotAccessor;
@@ -177,8 +187,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                 var classifyFutures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
                 for (MindMapNode node : agentNodes) {
                     classifyFutures.add(classifyExecutor.submit(() -> {
+                        // Graduated node names are short propositions; classify the full experience.
+                        String description = node.property("source-text")
+                                                 .filter(t -> !t.isBlank()).orElse(node.name());
                         ClassificationResult classResult = classifier.classify(
-                            node.name(), addPersonalityMetadata(nodeMetadata(node), tenantId, agentId),
+                            description, addPersonalityMetadata(nodeMetadata(node), tenantId, agentId),
                             ClassificationContext.of(tenantId));
                         for (SituationActivation sa : classResult.activations()) {
                             experienceActivations.merge(sa.nodeId(), sa.confidence(), Math::max);
@@ -298,6 +311,8 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                             Map.of("caps-processed", "true")),
                         tenantId);
                 }
+
+                selectForPrompt(tenantId, agentId);
             } catch (Exception e) {
                 LOG.log(Level.WARNING,
                     "CAPS settling failed for agent " + agentId, e);
@@ -401,6 +416,101 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
                              .withTraits(Set.of(CAPS_GENERATED_TRAIT))
                              .withProperties(props),
                     tenantId);
+        }
+    }
+
+    /**
+     * Marks which of the agent's crystallised attractors may reach a prompt: the strongest per
+     * CAPS output node, at most {@code promptTopK} of them, and never two members of the same
+     * topology competition group (mutually incompatible tendencies such as approach and
+     * withdraw; Gray &amp; McNaughton 2000). Of two competing attractors the stronger is kept.
+     * The selection is written as {@link #PROMPT_ELIGIBLE} / {@link #PROMPT_RANK} properties;
+     * a renderer must honour them.
+     */
+    void selectForPrompt(String tenantId, String agentId) {
+        selectForPrompt(tenantId, agentId, promptTopK);
+    }
+
+    void selectForPrompt(String tenantId, String agentId, int topK) {
+        List<MindMapNode> all = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL))
+                                     .stream()
+                                     .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
+                                     .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
+                                     .sorted(java.util.Comparator.comparingDouble(BehavioralSynthesisPhase::strengthOf).reversed()
+                                                                 .thenComparing(MindMapNode::id))
+                                     .toList();
+        if (all.isEmpty()) return;
+
+        Map<String, Set<String>> rivals = competitionRivals();
+        List<String> selectedOutputs = new ArrayList<>();
+        Map<String, String> excluded = new HashMap<>();
+        Map<String, Integer> ranks = new HashMap<>();
+        for (MindMapNode node : all) {
+            String output = node.property("caps-node-id").orElse(node.name());
+            if (selectedOutputs.contains(output)) {
+                excluded.put(node.id(), "weaker-duplicate");
+                continue;
+            }
+            String rival = selectedOutputs.stream()
+                                          .filter(o -> rivals.getOrDefault(output, Set.of()).contains(o))
+                                          .findFirst().orElse(null);
+            if (rival != null) {
+                excluded.put(node.id(), "competes-with:" + rival);
+                continue;
+            }
+            if (selectedOutputs.size() >= topK) {
+                excluded.put(node.id(), "below-top-k");
+                continue;
+            }
+            selectedOutputs.add(output);
+            ranks.put(node.id(), selectedOutputs.size());
+        }
+
+        for (MindMapNode node : all) {
+            Map<String, String> set = new HashMap<>();
+            Set<String> remove = new java.util.HashSet<>();
+            Integer rank = ranks.get(node.id());
+            if (rank != null) {
+                set.put(PROMPT_ELIGIBLE, "true");
+                set.put(PROMPT_RANK, String.valueOf(rank));
+                if (node.property(PROMPT_EXCLUDED_REASON).isPresent()) remove.add(PROMPT_EXCLUDED_REASON);
+            } else {
+                set.put(PROMPT_ELIGIBLE, "false");
+                set.put(PROMPT_EXCLUDED_REASON, excluded.get(node.id()));
+                if (node.property(PROMPT_RANK).isPresent()) remove.add(PROMPT_RANK);
+            }
+            boolean changed = !remove.isEmpty()
+                              || set.entrySet().stream().anyMatch(e -> !e.getValue().equals(node.property(e.getKey()).orElse(null)));
+            if (!changed) continue;
+            NodeUpdate update = NodeUpdate.empty().withPropertiesToSet(set);
+            if (!remove.isEmpty()) update = update.withPropertiesToRemove(remove);
+            store.updateNode(node.id(), update, tenantId);
+        }
+    }
+
+    /** For each output node, the other members of every competition group it belongs to. */
+    private Map<String, Set<String>> competitionRivals() {
+        Map<String, Set<String>> rivals = new HashMap<>();
+        if (capsEngine == null) return rivals;
+        try {
+            for (var group : capsEngine.topology().competitionGroups()) {
+                for (String member : group.members()) {
+                    for (String other : group.members()) {
+                        if (!other.equals(member)) rivals.computeIfAbsent(member, k -> new java.util.HashSet<>()).add(other);
+                    }
+                }
+            }
+        } catch (RuntimeException e) {
+            LOG.log(Level.FINE, "No competition groups available", e);
+        }
+        return rivals;
+    }
+
+    private static double strengthOf(MindMapNode node) {
+        try {
+            return node.property("strength").map(Double::parseDouble).orElse(0.0);
+        } catch (NumberFormatException e) {
+            return 0.0;
         }
     }
 

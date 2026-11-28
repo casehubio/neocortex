@@ -124,16 +124,31 @@ public interface CaseMemoryStore {
     }
 
     /**
-     * Paginated scan of memories for admin/debug scenarios. Returns up to {@code request.limit()}
+     * Paginated, cursor-stable scan of memories. Returns up to {@code request.limit()}
      * memories matching the filters in {@code request}. Use {@code request.afterMemoryId()} for
      * pagination.
+     *
+     * <p><b>Contract</b> (every adapter; checked by {@code CaseMemoryStoreContractTest}):
+     * <ul>
+     *   <li>Results are ordered by {@code memoryId} — ascending (oldest first) by default, so a
+     *       scan with no cursor returns the <em>oldest</em> memories, not the most recent.
+     *       {@link MemoryScanRequest.Order#NEWEST_FIRST} returns descending order.</li>
+     *   <li>{@code afterMemoryId} is an exclusive keyset cursor in the requested order
+     *       ({@code id > cursor} oldest-first, {@code id < cursor} newest-first). A cursor whose
+     *       memory has since been erased still resumes at the right place.</li>
+     *   <li>A non-null {@code callerPrincipalId} applies the same visibility rule as
+     *       {@link #query}: unowned memories, the caller's own, and memories shared with
+     *       the caller.</li>
+     * </ul>
      *
      * <p>Default throws {@link MemoryCapabilityException} with {@link MemoryCapability#SCAN}.
      *
      * <p>Adapters MUST call {@link MemoryPermissions#assertTenant} before delegating to the backend.
      *
-     * @param request scan request with tenant, domain, attribute filter, limit, and cursor
-     * @return list of memories matching the request, ordered by memoryId; empty list if none match
+     * @param request scan request with tenant, domain, attribute filter, limit, cursor, order
+     *                and optional caller principal
+     * @return list of memories matching the request in the requested memoryId order; empty list
+     *         if none match
      */
     default List<Memory> scan(MemoryScanRequest request) {
         throw new MemoryCapabilityException(MemoryCapability.SCAN, getClass());

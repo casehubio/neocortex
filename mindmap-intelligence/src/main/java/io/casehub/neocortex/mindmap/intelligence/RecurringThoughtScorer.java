@@ -12,6 +12,7 @@ import io.casehub.neocortex.mindmap.ContinuumPosition;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.RecurringThoughtAssessment;
+import io.casehub.platform.api.identity.PrincipalId;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
@@ -43,31 +44,53 @@ public class RecurringThoughtScorer {
                                             RecurringThoughtConfig config,
                                             @Nullable AttentionBriefing briefing,
                                             @Nullable HabituationState habituation) {
+        return score(topicNodeId, null, tenantId, config, briefing, habituation);
+    }
+
+    /**
+     * Scores one topic for one agent. Recurring thought is a property of a perceiver, so only
+     * {@code agentId}'s own experiences count; {@code agentId == null} keeps the old
+     * tenant-wide behaviour.
+     */
+    public RecurringThoughtAssessment score(String topicNodeId, @Nullable String agentId, String tenantId,
+                                            RecurringThoughtConfig config,
+                                            @Nullable AttentionBriefing briefing,
+                                            @Nullable HabituationState habituation) {
         var node = mindMapStore.getNode(topicNodeId, tenantId);
         if (node == null) {
             return healthy(topicNodeId);
         }
 
-        List<Memory> memories = queryExperienceMemories(node.name(), tenantId, config);
+        List<Memory> memories = queryExperienceMemories(node.name(), agentId, tenantId, config);
 
         if (memories.size() < config.minObservations()) {
             return healthy(topicNodeId);
         }
 
         double thoughtRecurrence = scoreThoughtRecurrence(memories, config);
-        double habituationFailure = scoreHabituationFailure(memories, habituation);
+        double habituationFailure = scoreHabituationFailure(memories, habituation, config.recurrenceWindow());
         double gapClosureResistance = scoreGapClosureResistance(node);
         double attentionalCapture = scoreAttentionalCapture(topicNodeId, briefing);
         double arousalTrajectory = scoreArousalTrajectory(node);
         double valenceScore = scoreValence(node);
-        double actionTendency = scoreActionTendency(topicNodeId, tenantId);
+        double actionTendency = scoreActionTendency(agentId, tenantId);
 
         Map<String, Double> weights = config.symptomWeights().isEmpty()
                 ? DEFAULT_WEIGHTS : config.symptomWeights();
 
-        double composite = weightedAverage(weights,
-                thoughtRecurrence, habituationFailure, gapClosureResistance,
-                attentionalCapture, arousalTrajectory, valenceScore, actionTendency);
+        // A symptom with nothing to measure it is unknown, not absent: it is left out of the
+        // severity average and does not count as a zero.
+        var severitySymptoms = new java.util.LinkedHashMap<String, Double>();
+        if (habituation != null || hasOlderHalf(memories, config.recurrenceWindow())) {
+            severitySymptoms.put("habituationFailure", habituationFailure);
+        }
+        if (node.confidence() != null) {severitySymptoms.put("gapClosureResistance", gapClosureResistance);}
+        if (briefing != null) {severitySymptoms.put("attentionalCapture", attentionalCapture);}
+        if (node.arousal() != null) {severitySymptoms.put("arousalTrajectory", arousalTrajectory);}
+        if (node.pleasure() != null) {severitySymptoms.put("valence", valenceScore);}
+        if (hasAttractors(agentId, tenantId)) {severitySymptoms.put("actionTendency", actionTendency);}
+
+        double composite = composite(thoughtRecurrence, severity(severitySymptoms, weights));
 
         ContinuumPosition position = classify(composite, config);
 
@@ -77,15 +100,30 @@ public class RecurringThoughtScorer {
                 composite, position);
     }
 
-    private List<Memory> queryExperienceMemories(String topicName, String tenantId,
-                                                 RecurringThoughtConfig config) {
+    /**
+     * Experiences about the topic inside the recurrence window, oldest first.
+     *
+     * <p>A scan without a cursor returns the <em>oldest</em> memories, so the window must be
+     * read newest-first and the read stopped at the window's start; reading oldest-first
+     * dropped every recent memory once the topic had 200 older ones.
+     */
+    private List<Memory> queryExperienceMemories(String topicName, @Nullable String agentId,
+                                                 String tenantId, RecurringThoughtConfig config) {
         Instant cutoff = Instant.now().minus(config.recurrenceWindow());
         var request = new MemoryScanRequest(tenantId, ExperienceEvents.DOMAIN.name(),
-                                            ExperienceAttributeKeys.SUBJECT, topicName, 200, null);
+                                            ExperienceAttributeKeys.SUBJECT, topicName, 200, null,
+                                            agentId != null ? PrincipalId.agent(agentId) : null,
+                                            MemoryScanRequest.Order.NEWEST_FIRST);
         var all = memoryStore.scan(request);
-        return all.stream()
-                  .filter(m -> m.createdAt() != null && m.createdAt().isAfter(cutoff))
-                  .toList();
+        var inWindow = new java.util.ArrayList<Memory>();
+        for (Memory m : all) {
+            if (m.createdAt() == null) {continue;}
+            if (!m.createdAt().isAfter(cutoff)) {break;}
+            if (agentId != null && (m.subject() == null || !agentId.equals(m.subject().id()))) {continue;}
+            inWindow.add(m);
+        }
+        inWindow.sort(java.util.Comparator.comparing(Memory::createdAt));
+        return inWindow;
     }
 
     double scoreThoughtRecurrence(List<Memory> memories, RecurringThoughtConfig config) {
@@ -94,12 +132,26 @@ public class RecurringThoughtScorer {
 
     double scoreHabituationFailure(List<Memory> memories,
                                     @Nullable HabituationState habituation) {
+        return scoreHabituationFailure(memories, habituation, RecurringThoughtConfig.defaults().recurrenceWindow());
+    }
+
+    /**
+     * Habituation failure. A thought that habituates normally recurs less often over time
+     * (response decrement with repetition; Thompson &amp; Spencer 1966, Rankin et al. 2009),
+     * so the cross-session signal is a recent half of the window that is at least as busy as
+     * the older half. The old version compared {@code size - size/2} with {@code size/2},
+     * which is true for every list, so this symptom was 1.0 whenever there were four memories.
+     */
+    double scoreHabituationFailure(List<Memory> memories,
+                                    @Nullable HabituationState habituation,
+                                    java.time.Duration window) {
         double crossSession = 0.0;
         if (memories.size() >= 4) {
-            int half = memories.size() / 2;
-            int olderCount = half;
-            int recentCount = memories.size() - half;
-            if (recentCount >= olderCount) {
+            Instant midpoint = Instant.now().minus(window.dividedBy(2));
+            long olderCount = memories.stream()
+                    .filter(m -> m.createdAt() != null && m.createdAt().isBefore(midpoint)).count();
+            long recentCount = memories.size() - olderCount;
+            if (olderCount > 0 && recentCount >= olderCount) {
                 crossSession = 1.0;
             }
         }
@@ -153,8 +205,22 @@ public class RecurringThoughtScorer {
         return Math.max(0.0, -node.pleasure());
     }
 
-    double scoreActionTendency(String topicNodeId, String tenantId) {
-        var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 50)
+    /** Avoidance-type CAPS output nodes (defensive withdrawal; Gray &amp; McNaughton 2000). */
+    static final Set<String> AVOIDANCE_OUTPUTS = Set.of("withdraw", "flight", "freeze", "abandon", "distance_maintain", "submit");
+    /** Approach-type CAPS output nodes. */
+    static final Set<String> APPROACH_OUTPUTS = Set.of("approach", "cautious_approach", "persist", "proximity_seek", "exploration", "explore");
+
+    /**
+     * Action tendency from the agent's crystallised CAPS attractors: avoidance without
+     * approach is the withdrawal profile of rumination (Nolen-Hoeksema 1991).
+     *
+     * <p>The attractor's tendency is its CAPS output node ({@code caps-node-id}) and its weight
+     * is {@code strength}, as written by BehavioralSynthesisPhase. The old version read
+     * {@code dominant-input} (an input situation, never an output tendency) and a
+     * non-existent {@code attractor-strength} property, and mixed all agents together.
+     */
+    double scoreActionTendency(@Nullable String agentId, String tenantId) {
+        var query = io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
                 .withTraits(Set.of("CapsGenerated"));
         var attractors = mindMapStore.search(query);
 
@@ -165,15 +231,14 @@ public class RecurringThoughtScorer {
         double strongestAvoidance = 0.0;
 
         for (var attractor : attractors) {
-            String category = attractor.property("dominant-input").orElse("");
-            String lc = category.toLowerCase();
-            if (lc.contains("approach") || lc.contains("engage") || lc.contains("explore")) {
+            if (agentId != null && !agentId.equals(attractor.property("agent-id").orElse(null))) {continue;}
+            String output = attractor.property("caps-node-id").orElse("").toLowerCase();
+            if (APPROACH_OUTPUTS.contains(output)) {
                 hasApproach = true;
             }
-            if (lc.contains("avoid") || lc.contains("withdraw") || lc.contains("freeze")
-                    || lc.contains("shutdown") || lc.contains("disengage")) {
+            if (AVOIDANCE_OUTPUTS.contains(output)) {
                 hasAvoidance = true;
-                double strength = attractor.property("attractor-strength")
+                double strength = attractor.property("strength")
                         .map(Double::parseDouble).orElse(0.0);
                 strongestAvoidance = Math.max(strongestAvoidance, strength);
             }
@@ -186,18 +251,50 @@ public class RecurringThoughtScorer {
         return 0.0;
     }
 
-    private static double weightedAverage(Map<String, Double> weights,
-                                           double... scores) {
-        String[] names = {"thoughtRecurrence", "habituationFailure", "gapClosureResistance",
-                "attentionalCapture", "arousalTrajectory", "valence", "actionTendency"};
-        double sum = 0.0;
-        double weightSum = 0.0;
-        for (int i = 0; i < names.length; i++) {
-            double w = weights.getOrDefault(names[i], 1.0);
-            sum += scores[i] * w;
+
+    /**
+     * How far a recurring thought with no distress attached can score. At 0.5 a thought that
+     * keeps returning but does not trouble the agent stays below the obsession threshold: it is
+     * a preoccupation, not an obsession. Design value.
+     */
+    static final double NEUTRAL_RECURRENCE_CEILING = 0.5;
+
+    /**
+     * Recurrence is the necessary condition and severity scales it. A thought that does not
+     * keep coming back is not a recurring thought however dark its subject, and one that does
+     * escalates from preoccupation to obsession to rumination with how intrusive, unresolved and
+     * distressing it is (perseverative cognition, Brosschot et al. 2006; Nolen-Hoeksema 1991).
+     * The earlier flat average of seven symptoms let a topic's fixed affect outvote recurrence
+     * and treated every unmeasured symptom as a zero.
+     */
+    static double composite(double recurrence, double severity) {
+        double r = Math.max(0.0, Math.min(1.0, recurrence));
+        double s = Math.max(0.0, Math.min(1.0, severity));
+        return r * (NEUTRAL_RECURRENCE_CEILING + (1.0 - NEUTRAL_RECURRENCE_CEILING) * s);
+    }
+
+    /** Weighted mean of the symptoms that could be measured; 0 when none could. */
+    static double severity(Map<String, Double> measured, Map<String, Double> weights) {
+        double sum = 0.0, weightSum = 0.0;
+        for (var e : measured.entrySet()) {
+            double w = weights.getOrDefault(e.getKey(), 1.0);
+            sum += e.getValue() * w;
             weightSum += w;
         }
         return weightSum > 0.0 ? Math.min(1.0, sum / weightSum) : 0.0;
+    }
+
+    private static boolean hasOlderHalf(List<Memory> memories, java.time.Duration window) {
+        if (memories.size() < 4) {return false;}
+        Instant midpoint = Instant.now().minus(window.dividedBy(2));
+        return memories.stream().anyMatch(m -> m.createdAt() != null && m.createdAt().isBefore(midpoint));
+    }
+
+    private boolean hasAttractors(@Nullable String agentId, String tenantId) {
+        return mindMapStore.search(io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
+                                                                           .withTraits(Set.of("CapsGenerated")))
+                           .stream()
+                           .anyMatch(a -> agentId == null || agentId.equals(a.property("agent-id").orElse(null)));
     }
 
     static ContinuumPosition classify(double composite, RecurringThoughtConfig config) {

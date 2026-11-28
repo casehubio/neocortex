@@ -45,8 +45,15 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         ExperienceConsolidationPhase.class.getName());
     private static final String SENTINEL_NAME = "_consolidation-state";
     private static final String CURSOR_PROPERTY = "graduation-cursor";
-    private static final int    MAX_BLOCKED_TICKS = 10;
-    private static final String BLOCKED_TICKS_PREFIX = "blocked-ticks:";
+    /** Pre-rework sentinel keys; removed on the next save. */
+    private static final String LEGACY_BLOCKED_TICKS_PREFIX = "blocked-ticks:";
+    private static final String PENDING_PREFIX = "pending:";
+    /** Design heuristic: bounds the pending set kept on the sentinel node. */
+    static final int MAX_PENDING = 200;
+    /** Design heuristic: read bound for one agent's experiences about one subject. */
+    static final int MAX_EVIDENCE = 100;
+    /** Design heuristic: graduated node names are short propositions. */
+    static final int MAX_NAME_LENGTH = 80;
 
 
     private final CaseMemoryStore memoryStore;
@@ -58,6 +65,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     private final int maxPerPass;
     private final int minCorroboration;
     private final TextSimilarityCorroborator textSimilarity;
+    private final io.casehub.neocortex.cognition.memory.ConsolidationSummariser summariser;
 
 
     @Inject
@@ -67,15 +75,16 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             Instance<GraduationScorer> scorer,
             Instance<GraduationClassifier> classifier,
             Instance<ExperienceConsolidationConfig> config,
-            Instance<DenseEmbedder> embeddingModel) {
+            Instance<DenseEmbedder> embeddingModel,
+            Instance<io.casehub.neocortex.cognition.memory.ConsolidationSummariser> summariser) {
         this.memoryStore  = memoryStore;
         this.mindMapStore = mindMapStore;
-        this.scorer       = scorer.isResolvable() ? scorer.get() : new DefaultGraduationScorer();
-        this.classifier   = classifier.isResolvable() ? classifier.get() : new DefaultGraduationClassifier();
         ExperienceConsolidationConfig c = config.isResolvable() ? config.get() : null;
         this.threshold        = c != null ? c.threshold() : 0.5;
         this.maxPerPass       = c != null ? c.maxPerPass() : 20;
         this.minCorroboration = c != null ? c.minCorroboration() : 2;
+        this.scorer       = scorer.isResolvable() ? scorer.get() : new DefaultGraduationScorer(this.minCorroboration);
+        this.classifier   = classifier.isResolvable() ? classifier.get() : new DefaultGraduationClassifier();
         boolean tsEnabled = c != null && c.textSimilarity() != null && c.textSimilarity().enabled();
         if (tsEnabled) {
             double         embThreshold = c.textSimilarity().embeddingThreshold();
@@ -85,6 +94,9 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         } else {
             this.textSimilarity = null;
         }
+        // LLM naming is opt-in: it costs one model call per graduated memory.
+        boolean llmNaming = c != null && c.llmNaming();
+        this.summariser = llmNaming && summariser.isResolvable() ? summariser.get() : null;
     }
 
     ExperienceConsolidationPhase(CaseMemoryStore memoryStore,
@@ -114,6 +126,20 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
                                  int maxPerPass,
                                  int minCorroboration,
                                  TextSimilarityCorroborator textSimilarity) {
+        this(memoryStore, mindMapStore, scorer, classifier, threshold, maxPerPass, minCorroboration,
+             textSimilarity, null);
+    }
+
+    ExperienceConsolidationPhase(CaseMemoryStore memoryStore,
+                                 MindMapStore mindMapStore,
+                                 GraduationScorer scorer,
+                                 GraduationClassifier classifier,
+                                 double threshold,
+                                 int maxPerPass,
+                                 int minCorroboration,
+                                 TextSimilarityCorroborator textSimilarity,
+                                 io.casehub.neocortex.cognition.memory.ConsolidationSummariser summariser) {
+        this.summariser       = summariser;
         this.memoryStore      = memoryStore;
         this.mindMapStore     = mindMapStore;
         this.scorer           = scorer;
@@ -142,108 +168,97 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         return result;
     }
 
+    /**
+     * One graduation pass.
+     *
+     * <p>The cursor always advances over the scanned window. A memory that would graduate but
+     * lacks corroboration is parked in a pending set (on the sentinel node) and re-checked
+     * only when a later window brings new experiences of the same agent about the same
+     * subject: new evidence is what can change its score. The previous design held the cursor
+     * behind the first blocked memory, so one uncorroborated observation pinned the
+     * {@code maxPerPass} window for ten passes and was then dropped.
+     *
+     * <p>Corroboration counts distinct <em>other</em> experiences of the same perceiver about
+     * the same subject. Repetition by one observer is the evidence for consolidating an
+     * episodic trace into a semantic one (complementary learning systems; McClelland,
+     * McNaughton &amp; O'Reilly 1995); other agents' memories are not this agent's evidence.
+     */
     @Override
     public void run(String tenantId, List<String> subgraphPriority) {
         String cursor = loadCursor(tenantId);
 
-        List<Memory> experiences = memoryStore.scan(
+        List<Memory> window = memoryStore.scan(
                 new MemoryScanRequest(tenantId,
                                       ExperienceEvents.DOMAIN.name(),
                                       null, null,
                                       maxPerPass,
                                       cursor));
+        Map<String, PendingKey> pending = loadPending(tenantId);
 
-        LOG.info("Experience consolidation: cursor=" + cursor + " found=" + experiences.size() + " memories for tenant=" + tenantId);
-        if (experiences.isEmpty()) {return;}
+        LOG.fine("Experience consolidation: cursor=" + cursor + " found=" + window.size()
+                 + " pending=" + pending.size() + " for tenant=" + tenantId);
+        if (window.isEmpty()) {return;}
+
+        // Evidence keys touched by this window; only pending memories with one of these are re-checked.
+        Set<PendingKey> touched = new java.util.HashSet<>();
+        for (Memory m : window) {
+            PendingKey key = PendingKey.of(m);
+            if (key != null) {touched.add(key);}
+        }
+        Map<PendingKey, List<Memory>> evidence = new HashMap<>();
+        for (PendingKey key : touched) {
+            evidence.put(key, loadEvidence(key, tenantId));
+        }
+
+        List<Memory> candidates = new ArrayList<>(window);
+        Set<String> windowIds = window.stream().map(Memory::memoryId).collect(Collectors.toSet());
+        for (var entry : new ArrayList<>(pending.entrySet())) {
+            if (windowIds.contains(entry.getKey()) || !touched.contains(entry.getValue())) {continue;}
+            Optional<Memory> memory = evidence.get(entry.getValue()).stream()
+                                              .filter(m -> m.memoryId().equals(entry.getKey()))
+                                              .findFirst();
+            if (memory.isPresent()) {
+                candidates.add(memory.get());
+            } else {
+                pending.remove(entry.getKey()); // erased, or outside the evidence read bound
+            }
+        }
 
         Map<String, String> agentSubgraphs    = new HashMap<>();
-        Set<String>         existingSourceIds = loadExistingSourceMemoryIds(tenantId);
-        Map<String, GraduationContext> corroborationMap =
-                buildCorroborationMap(experiences, tenantId);
-        String               lastProcessedId   = cursor;
-        String               lowestBlockedId   = null;
-        Map<String, Integer> blockedTickCounts = loadBlockedTickCounts(tenantId);
+        Set<String>         existingSourceIds = new java.util.HashSet<>(loadExistingSourceMemoryIds(tenantId));
+        List<NodeInput>     graduatedInputs   = new ArrayList<>();
 
-        List<NodeInput> graduatedInputs = new ArrayList<>();
-
-        for (Memory memory : experiences) {
+        for (Memory memory : candidates) {
             try {
-                String observed      = memory.attributes().get(ExperienceAttributeKeys.SUBJECT);
+                if (existingSourceIds.contains(memory.memoryId())) {
+                    pending.remove(memory.memoryId());
+                    continue;
+                }
+                PendingKey key = PendingKey.of(memory);
                 String memoryAgentId = memory.subject() != null ? memory.subject().id() : null;
-                GraduationContext context = observed != null
-                                            ? withAgent(corroborationMap.getOrDefault(observed, new GraduationContext(0, tenantId)), memoryAgentId)
-                                            : new GraduationContext(Integer.MAX_VALUE, 0, tenantId, memoryAgentId);
+                GraduationContext context = key != null
+                        ? corroborationContext(memory, evidence.get(key), tenantId, memoryAgentId)
+                        : new GraduationContext(Integer.MAX_VALUE, 0, tenantId, memoryAgentId);
                 double score = scorer.score(memory, context);
                 if (score < threshold) {
-                    boolean corroborationBlocked = observed != null
-                                                   && context.corroboratingCount() < minCorroboration;
-                    if (corroborationBlocked) {
-                        int ticks = blockedTickCounts.getOrDefault(memory.memoryId(), 0) + 1;
-                        if (ticks >= MAX_BLOCKED_TICKS) {
-                            LOG.info("Abandoning permanently-blocked memory " + memory.memoryId()
-                                     + " after " + ticks + " ticks for tenant=" + tenantId);
-                            blockedTickCounts.remove(memory.memoryId());
-                            lastProcessedId = memory.memoryId();
-                        } else {
-                            blockedTickCounts.put(memory.memoryId(), ticks);
-                            if (lowestBlockedId == null) {
-                                lowestBlockedId = memory.memoryId();
-                            }
-                        }
+                    if (key != null && wouldGraduateWithCorroboration(memory, tenantId, memoryAgentId)) {
+                        pending.put(memory.memoryId(), key);
                     } else {
-                        lastProcessedId = memory.memoryId();
+                        pending.remove(memory.memoryId());
                     }
                     continue;
                 }
 
-                if (existingSourceIds.contains(memory.memoryId())) {
-                    lastProcessedId = memory.memoryId();
-                    continue;
-                }
-
-                GraduationResult result = classifier.classify(memory);
-
-                Map<String, String> properties = new HashMap<>(result.properties());
-                properties.put("source-memory-id", memory.memoryId());
-                properties.put("graduation-score", String.valueOf(score));
-                properties.put("event-type",
-                               memory.attributes().getOrDefault(
-                                       ExperienceAttributeKeys.EVENT_TYPE, "unknown"));
-                properties.put("agent-id", memory.subject().id());
-                properties.put("cognitiveKind", result.cognitiveKind());
-
-                String agentId = memory.subject().id();
-                String subgraphId = agentSubgraphs.computeIfAbsent(agentId,
-                                                                   id -> SubgraphUtils.ensureNamedSubgraph(mindMapStore,
-                                                                                                           "cognitive-" + id, SubgraphTypes.COGNITIVE, tenantId));
-
-                String name = graduatedNodeName(result, memory);
-
-                NodeInput nodeInput = NodeInput.of(name, subgraphId)
-                                               .withConfidence(MindMapConfidenceDefaults.forOrigin(
-                                                       result.confidenceOrigin(), Instant.now()))
-                                               .withProvenance("experience-consolidation")
-                                               .withProperties(properties);
-
-                if (memory.pleasure() != null) {nodeInput = nodeInput.withPleasure(memory.pleasure());}
-                if (memory.arousal() != null) {nodeInput = nodeInput.withArousal(memory.arousal());}
-                if (memory.dominance() != null) {nodeInput = nodeInput.withDominance(memory.dominance());}
-
-                graduatedInputs.add(nodeInput);
-                blockedTickCounts.remove(memory.memoryId());
+                graduatedInputs.add(graduatedNode(memory, score, tenantId, agentSubgraphs));
+                existingSourceIds.add(memory.memoryId());
+                pending.remove(memory.memoryId());
             } catch (Exception e) {
                 LOG.log(Level.WARNING, "Failed to graduate memory "
                                        + memory.memoryId() + " for tenant " + tenantId, e);
             }
-            lastProcessedId = memory.memoryId();
         }
 
-        // Watermark: cursor must not advance past blocked memories
-        if (lowestBlockedId != null && (lastProcessedId == null || lowestBlockedId.compareTo(lastProcessedId) < 0)) {
-            lastProcessedId = cursor;
-        }
-
-        LOG.info("Experience consolidation: " + graduatedInputs.size() + " memories graduated for tenant=" + tenantId);
+        LOG.fine("Experience consolidation: " + graduatedInputs.size() + " memories graduated for tenant=" + tenantId);
         if (!graduatedInputs.isEmpty()) {
             mindMapStore.addNodes(graduatedInputs, tenantId);
             for (NodeInput input : graduatedInputs) {
@@ -255,113 +270,185 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             }
         }
 
-        if (lastProcessedId != null && !lastProcessedId.equals(cursor)) {
-            saveCursor(tenantId, lastProcessedId);
-        }
-        saveBlockedTickCounts(tenantId, blockedTickCounts);
+        String lastId = window.get(window.size() - 1).memoryId();
+        savePendingAndCursor(tenantId, pending, lastId.equals(cursor) ? null : lastId);
     }
 
+    /** Agent + observed subject: the unit of corroborating evidence. */
+    record PendingKey(String agentId, String subject) {
+        static PendingKey of(Memory m) {
+            String observed = m.attributes().get(ExperienceAttributeKeys.SUBJECT);
+            String agent = m.subject() != null ? m.subject().id() : null;
+            return observed == null || agent == null ? null : new PendingKey(agent, observed);
+        }
 
-    private Map<String, Integer> loadBlockedTickCounts(String tenantId) {
-        var result = new HashMap<String, Integer>();
+        String encode() { return agentId + SEP + subject; }
+
+        static PendingKey decode(String value) {
+            int i = value.indexOf(SEP);
+            return i <= 0 ? null : new PendingKey(value.substring(0, i), value.substring(i + 1));
+        }
+
+        private static final String SEP = "\u001F";
+    }
+
+    /** The agent's own experiences about the subject, most recent first, bounded. */
+    private List<Memory> loadEvidence(PendingKey key, String tenantId) {
+        var scan = new MemoryScanRequest(tenantId,
+                                         ExperienceEvents.DOMAIN.name(),
+                                         ExperienceAttributeKeys.SUBJECT, key.subject(),
+                                         MAX_EVIDENCE, null,
+                                         io.casehub.platform.api.identity.PrincipalId.agent(key.agentId()),
+                                         MemoryScanRequest.Order.NEWEST_FIRST);
+        return memoryStore.scan(scan).stream()
+                          .filter(m -> m.subject() != null && key.agentId().equals(m.subject().id()))
+                          .toList();
+    }
+
+    private GraduationContext corroborationContext(Memory memory, List<Memory> evidence,
+                                                   String tenantId, String agentId) {
+        List<Memory> others = evidence == null ? List.of()
+                : evidence.stream().filter(m -> !m.memoryId().equals(memory.memoryId())).toList();
+        int count = others.size();
+        int textSimCount = 0;
+        if (textSimilarity != null && count < minCorroboration) {
+            textSimCount = textSimilarity.countSimilar(memory, others);
+        }
+        return new GraduationContext(count, textSimCount, tenantId, agentId);
+    }
+
+    /** True when the memory fails only for lack of corroboration (so new evidence can change it). */
+    private boolean wouldGraduateWithCorroboration(Memory memory, String tenantId, String agentId) {
+        return scorer.score(memory, new GraduationContext(Integer.MAX_VALUE, 0, tenantId, agentId)) >= threshold;
+    }
+
+    private NodeInput graduatedNode(Memory memory, double score, String tenantId,
+                                    Map<String, String> agentSubgraphs) {
+        GraduationResult result = classifier.classify(memory);
+
+        Map<String, String> properties = new HashMap<>(result.properties());
+        properties.put("source-memory-id", memory.memoryId());
+        properties.put("source-text", memory.text() != null ? memory.text() : "");
+        properties.put("graduation-score", String.valueOf(score));
+        properties.put("event-type",
+                       memory.attributes().getOrDefault(
+                               ExperienceAttributeKeys.EVENT_TYPE, "unknown"));
+        properties.put("agent-id", memory.subject().id());
+        properties.put("cognitiveKind", result.cognitiveKind());
+
+        String agentId = memory.subject().id();
+        String subgraphId = agentSubgraphs.computeIfAbsent(agentId,
+                id -> SubgraphUtils.ensureNamedSubgraph(mindMapStore,
+                        "cognitive-" + id, SubgraphTypes.COGNITIVE, tenantId));
+
+        NodeInput nodeInput = NodeInput.of(propositionName(result, memory), subgraphId)
+                                       .withConfidence(MindMapConfidenceDefaults.forOrigin(
+                                               result.confidenceOrigin(), Instant.now()))
+                                       .withProvenance("experience-consolidation")
+                                       .withProperties(properties);
+
+        if (memory.pleasure() != null) {nodeInput = nodeInput.withPleasure(memory.pleasure());}
+        if (memory.arousal() != null) {nodeInput = nodeInput.withArousal(memory.arousal());}
+        if (memory.dominance() != null) {nodeInput = nodeInput.withDominance(memory.dominance());}
+        return nodeInput;
+    }
+
+    private String propositionName(GraduationResult result, Memory memory) {
+        if (summariser != null && memory.text() != null && !memory.text().isBlank()) {
+            try {
+                String summary = summariser.summarise(List.of(memory.text()));
+                if (summary != null && !summary.isBlank()) {
+                    return shorten(firstSentence(summary), MAX_NAME_LENGTH);
+                }
+            } catch (Exception e) {
+                LOG.log(Level.FINE, "Summariser failed; using deterministic name", e);
+            }
+        }
+        return graduatedNodeName(result, memory);
+    }
+
+    private Map<String, PendingKey> loadPending(String tenantId) {
+        var result = new java.util.TreeMap<String, PendingKey>();
         findSentinelNode(tenantId).ifPresent(sentinel -> {
             for (var entry : sentinel.properties().entrySet()) {
-                if (entry.getKey().startsWith(BLOCKED_TICKS_PREFIX)) {
-                    String memoryId = entry.getKey().substring(BLOCKED_TICKS_PREFIX.length());
-                    try {
-                        result.put(memoryId, Integer.parseInt(entry.getValue()));
-                    } catch (NumberFormatException ignored) {}
+                if (entry.getKey().startsWith(PENDING_PREFIX)) {
+                    PendingKey key = PendingKey.decode(entry.getValue());
+                    if (key != null) {result.put(entry.getKey().substring(PENDING_PREFIX.length()), key);}
                 }
             }
         });
         return result;
     }
 
-    private void saveBlockedTickCounts(String tenantId, Map<String, Integer> counts) {
+    private void savePendingAndCursor(String tenantId, Map<String, PendingKey> pending, String newCursor) {
+        // Bound the pending set; the oldest (lowest id) are dropped first.
+        var bounded = new java.util.TreeMap<>(pending);
+        while (bounded.size() > MAX_PENDING) {bounded.pollFirstEntry();}
+
+        Map<String, String> wanted = new HashMap<>();
+        bounded.forEach((id, key) -> wanted.put(PENDING_PREFIX + id, key.encode()));
+        if (newCursor != null) {wanted.put(CURSOR_PROPERTY, newCursor);}
+
         Optional<MindMapNode> sentinel = findSentinelNode(tenantId);
         if (sentinel.isEmpty()) {
-            if (counts.isEmpty()) return;
-            String sgId = findOrCreateTypeSystemSubgraph(tenantId);
-            var props = new HashMap<String, String>();
-            for (var entry : counts.entrySet()) {
-                props.put(BLOCKED_TICKS_PREFIX + entry.getKey(), String.valueOf(entry.getValue()));
-            }
+            if (wanted.isEmpty()) {return;}
             mindMapStore.addNode(
-                NodeInput.of(SENTINEL_NAME, sgId)
-                    .withProperties(props)
+                NodeInput.of(SENTINEL_NAME, findOrCreateTypeSystemSubgraph(tenantId))
+                    .withProperties(wanted)
                     .withProvenance("experience-consolidation"),
                 tenantId);
             return;
         }
-        var propsToSet    = new HashMap<String, String>();
-        var propsToRemove = new java.util.HashSet<String>();
-        for (var entry : sentinel.get().properties().entrySet()) {
-            if (entry.getKey().startsWith(BLOCKED_TICKS_PREFIX)) {
-                String memoryId = entry.getKey().substring(BLOCKED_TICKS_PREFIX.length());
-                if (!counts.containsKey(memoryId)) {
-                    propsToRemove.add(entry.getKey());
-                }
+        var toRemove = new java.util.HashSet<String>();
+        for (var key : sentinel.get().properties().keySet()) {
+            if ((key.startsWith(PENDING_PREFIX) || key.startsWith(LEGACY_BLOCKED_TICKS_PREFIX))
+                && !wanted.containsKey(key)) {
+                toRemove.add(key);
             }
         }
-        for (var entry : counts.entrySet()) {
-            propsToSet.put(BLOCKED_TICKS_PREFIX + entry.getKey(), String.valueOf(entry.getValue()));
-        }
-        if (!propsToSet.isEmpty() || !propsToRemove.isEmpty()) {
-            NodeUpdate update = NodeUpdate.empty();
-            if (!propsToSet.isEmpty()) {update = update.withPropertiesToSet(propsToSet);}
-            if (!propsToRemove.isEmpty()) {update = update.withPropertiesToRemove(propsToRemove);}
-            mindMapStore.updateNode(sentinel.get().id(), update, tenantId);
-        }
+        var toSet = new HashMap<String, String>();
+        wanted.forEach((k, v) -> {
+            if (!v.equals(sentinel.get().properties().get(k))) {toSet.put(k, v);}
+        });
+        if (toSet.isEmpty() && toRemove.isEmpty()) {return;}
+        NodeUpdate update = NodeUpdate.empty();
+        if (!toSet.isEmpty()) {update = update.withPropertiesToSet(toSet);}
+        if (!toRemove.isEmpty()) {update = update.withPropertiesToRemove(toRemove);}
+        mindMapStore.updateNode(sentinel.get().id(), update, tenantId);
     }
 
+    /**
+     * A concise proposition for the node name; the full experience text is kept in the
+     * {@code source-text} property. Deterministic: the first sentence of the text, cut at a
+     * word boundary, with the graduation anchor (subject, goal or target) prefixed when the
+     * sentence does not mention it. The kind is in {@code cognitiveKind}, not the name.
+     */
     static String graduatedNodeName(GraduationResult result, Memory memory) {
-        String rawText = memory.text() != null ? memory.text() : "";
-        return switch (result.cognitiveKind()) {
-            case "belief" -> {
-                String subject = result.properties().getOrDefault("subject", "");
-                yield subject.isEmpty()
-                      ? truncate("Belief: " + rawText, 70)
-                      : truncate("Belief: " + subject + " — " + rawText, 70);
-            }
-            case "intention" -> {
-                String capability = result.properties().getOrDefault("goal", "");
-                yield capability.isEmpty()
-                      ? truncate("Intention: " + rawText, 70)
-                      : truncate("Intention: " + capability + " — " + rawText, 70);
-            }
-            case "judgment" -> {
-                String target = result.properties().getOrDefault("target", "");
-                yield target.isEmpty()
-                      ? truncate("Judgment: " + rawText, 70)
-                      : truncate("Judgment: " + target + " — " + rawText, 70);
-            }
-            case "formative-experience" -> truncate("Formative: " + rawText, 92);
-            default -> truncate(rawText, 100);
+        String sentence = firstSentence(memory.text() != null ? memory.text() : "");
+        String anchor = switch (result.cognitiveKind()) {
+            case "belief" -> result.properties().getOrDefault("subject", "");
+            case "intention" -> result.properties().getOrDefault("goal", "");
+            case "judgment" -> result.properties().getOrDefault("target", "");
+            default -> "";
         };
+        String name = !anchor.isBlank()
+                      && !sentence.toLowerCase(java.util.Locale.ROOT).contains(anchor.toLowerCase(java.util.Locale.ROOT))
+                      ? anchor + ": " + sentence : sentence;
+        return shorten(name, MAX_NAME_LENGTH);
     }
 
-    private static String truncate(String text, int maxLen) {
-        return text.length() > maxLen ? text.substring(0, maxLen) + "..." : text;
+    static String firstSentence(String text) {
+        String collapsed = text.strip().replaceAll("\\s+", " ");
+        var m = java.util.regex.Pattern.compile("[.!?;](\\s|$)").matcher(collapsed);
+        String first = m.find() ? collapsed.substring(0, m.start()) : collapsed;
+        return first.replaceAll("[\\s,:;.!?-]+$", "");
     }
 
-    private Map<String, GraduationContext> buildCorroborationMap(
-            List<Memory> experiences, String tenantId) {
-        Map<String, GraduationContext> map = new HashMap<>();
-        for (Memory m : experiences) {
-            String observed = m.attributes().get(ExperienceAttributeKeys.SUBJECT);
-            if (observed == null || map.containsKey(observed)) {continue;}
-            var scan = new MemoryScanRequest(tenantId,
-                                             ExperienceEvents.DOMAIN.name(),
-                                             ExperienceAttributeKeys.SUBJECT, observed,
-                                             minCorroboration, null);
-            int count        = memoryStore.scan(scan).size();
-            int textSimCount = 0;
-            if (textSimilarity != null && count < minCorroboration) {
-                textSimCount = textSimilarity.countSimilar(m, experiences);
-            }
-            map.put(observed, new GraduationContext(count, textSimCount, tenantId));
-        }
-        return map;
+    static String shorten(String text, int maxLen) {
+        if (text.length() <= maxLen) {return text;}
+        int cut = text.lastIndexOf(' ', maxLen - 1);
+        if (cut < maxLen / 2) {cut = maxLen - 1;}
+        return text.substring(0, cut).replaceAll("[\\s,:;.!?-]+$", "") + "…";
     }
 
     private Set<String> loadExistingSourceMemoryIds(String tenantId) {
@@ -379,22 +466,6 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
             .orElse(null);
     }
 
-    private void saveCursor(String tenantId, String memoryId) {
-        Optional<MindMapNode> sentinel = findSentinelNode(tenantId);
-        if (sentinel.isPresent()) {
-            mindMapStore.updateNode(sentinel.get().id(),
-                NodeUpdate.empty().withPropertiesToSet(Map.of(CURSOR_PROPERTY, memoryId)),
-                tenantId);
-        } else {
-            String sgId = findOrCreateTypeSystemSubgraph(tenantId);
-            mindMapStore.addNode(
-                NodeInput.of(SENTINEL_NAME, sgId)
-                    .withProperties(Map.of(CURSOR_PROPERTY, memoryId))
-                    .withProvenance("experience-consolidation"),
-                tenantId);
-        }
-    }
-
     private Optional<MindMapNode> findSentinelNode(String tenantId) {
         return mindMapStore.search(
                 MindMapQuery.of(tenantId, 100).withType(SubgraphTypes.TYPE_SYSTEM))
@@ -405,9 +476,5 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
     private String findOrCreateTypeSystemSubgraph(String tenantId) {
         return SubgraphUtils.ensureSubgraph(mindMapStore, "Type System", SubgraphTypes.TYPE_SYSTEM, tenantId);
-    }
-
-    private static GraduationContext withAgent(GraduationContext ctx, String agentId) {
-        return new GraduationContext(ctx.corroboratingCount(), ctx.textSimilarityCount(), ctx.tenantId(), agentId);
     }
 }

@@ -21,7 +21,8 @@ public class DefaultGraduationScorer implements GraduationScorer {
     DefaultGraduationScorer(Instance<ExperienceConsolidationConfig> config,
                              Instance<EffectiveCognitiveDefaults> registryInstance) {
         var c = config.isResolvable() ? config.get() : null;
-        this.minCorroboration = c != null ? c.minCorroboration() : 3;
+        // Same default as ExperienceConsolidationConfig.minCorroboration().
+        this.minCorroboration = c != null ? c.minCorroboration() : 2;
         this.registryInstance = registryInstance;
     }
 

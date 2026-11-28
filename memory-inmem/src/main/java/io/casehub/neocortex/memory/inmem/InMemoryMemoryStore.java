@@ -214,21 +214,19 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
                 if (request.attributeKey() != null
                     && !request.attributeValue().equals(m.attributes().get(request.attributeKey()))) {continue;}
                 if (request.callerPrincipalId() != null
-                    && (m.principalId() == null || !m.principalId().equals(request.callerPrincipalId()))) {continue;}
+                    && !PrincipalVisibility.isVisible(request.callerPrincipalId().value(),
+                                                      m.principalId() != null ? m.principalId().value() : null,
+                                                      m.sharedWith())) {continue;}
+                if (request.afterMemoryId() != null) {
+                    int cmp = m.memoryId().compareTo(request.afterMemoryId());
+                    if (request.newestFirst() ? cmp >= 0 : cmp <= 0) {continue;}
+                }
                 all.add(m);
             }
         }
-        all.sort(Comparator.comparing(Memory::createdAt));
-        if (request.afterMemoryId() != null) {
-            int idx = -1;
-            for (int i = 0; i < all.size(); i++) {
-                if (all.get(i).memoryId().equals(request.afterMemoryId())) {
-                    idx = i;
-                    break;
-                }
-            }
-            if (idx >= 0) {all = new java.util.ArrayList<>(all.subList(idx + 1, all.size()));}
-        }
+        // Contract: keyset order over memoryId (MonotonicId = insertion order).
+        Comparator<Memory> byId = Comparator.comparing(Memory::memoryId);
+        all.sort(request.newestFirst() ? byId.reversed() : byId);
         if (all.size() > request.limit()) {all = new java.util.ArrayList<>(all.subList(0, request.limit()));}
         return List.copyOf(all);
     }

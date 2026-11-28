@@ -9,6 +9,7 @@ import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MindMapSubgraph;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.NodeActivity;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SchemaField;
 import io.casehub.neocortex.mindmap.SubgraphInput;
@@ -343,13 +344,15 @@ public class MindMapExtractor {
                 nameToNodeId.put(pe.name(), existing.id());
                 entityNames.add(pe.name());
                 entities.add(new ExtractedEntity(existing.id(), pe.name(), false, sgType, nodeProps));
-                if (!nodeProps.isEmpty()) {
-                    store.updateNode(existing.id(),
-                                     new NodeUpdate(null, null,
-                                                    null, null, null, null, null, null,
-                                                    null, null, null,
-                                                    nodeProps, null), tenantId);
-                }
+                // A re-mention is a re-observation: it refreshes the node's decay reference and
+                // adds to its storage strength (see NodeActivity / UseDependentConfidenceDecay).
+                Map<String, String> updateProps = new HashMap<>(nodeProps);
+                updateProps.putAll(NodeActivity.observed(existing, Instant.now()).propertiesToSet());
+                store.updateNode(existing.id(),
+                                 new NodeUpdate(null, null,
+                                                null, null, null, null, null, null,
+                                                null, null, null,
+                                                updateProps, null), tenantId);
             } else {
                 newNodeInputs.add(new NodeInput(
                         pe.name(), sgId,

@@ -363,6 +363,10 @@ public class GoalResolutionPhase implements ConsolidationPhase {
 
                 Map<String, String> propsToSet = new HashMap<>();
                 propsToSet.put("status", newStatus);
+                if (!newStatus.equals(node.property("status").orElse(null))) {
+                    // A lifecycle change reported by the goal's owner is activity on the goal.
+                    propsToSet.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(node, java.time.Instant.now()).propertiesToSet());
+                }
 
                 Set<String> propsToRemove = new HashSet<>();
                 if (node.property("decay-signal").isPresent()) {
@@ -406,9 +410,19 @@ public class GoalResolutionPhase implements ConsolidationPhase {
         Map<String, Double> cache = new HashMap<>();
         for (String parentId : childrenMap.keySet()) {
             double progress = effectiveProgress(parentId, childrenMap, nodeMap, cache, new HashSet<>());
-            store.updateNode(parentId,
-                             NodeUpdate.empty().withPropertiesToSet(Map.of("progress", String.format("%.2f", progress))),
-                             tenantId);
+            MindMapNode parent = nodeMap.get(parentId);
+            double previous = parent == null ? 0.0 : parent.property("progress").map(v -> {
+                try { return Double.parseDouble(v); } catch (NumberFormatException e) { return 0.0; }
+            }).orElse(0.0);
+            String formatted = String.format(java.util.Locale.ROOT, "%.2f", progress);
+            if (parent != null && formatted.equals(parent.property("progress").orElse(null))) {continue;}
+            Map<String, String> props = new HashMap<>();
+            props.put("progress", formatted);
+            // Progress is work on the goal: a re-observation that refreshes its confidence decay.
+            if (parent != null && progress > previous + 1e-9) {
+                props.putAll(io.casehub.neocortex.mindmap.NodeActivity.observed(parent, java.time.Instant.now()).propertiesToSet());
+            }
+            store.updateNode(parentId, NodeUpdate.empty().withPropertiesToSet(props), tenantId);
         }
     }
 

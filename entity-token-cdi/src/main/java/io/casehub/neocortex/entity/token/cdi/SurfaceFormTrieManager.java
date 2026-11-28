@@ -13,7 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class SurfaceFormTrieManager {
+public class SurfaceFormTrieManager implements io.casehub.neocortex.entity.token.SurfaceFormTrieProvider {
 
     static final long DEBOUNCE_MS = 200;
 
@@ -33,6 +33,11 @@ public class SurfaceFormTrieManager {
 
     public SurfaceFormTrie getTrieForTenant(String tenantId) {
         return tries.computeIfAbsent(tenantId, this::buildTrie);
+    }
+
+    @Override
+    public SurfaceFormTrie trieForTenant(String tenantId) {
+        return getTrieForTenant(tenantId);
     }
 
     public void scheduleRebuild(String tenantId) {

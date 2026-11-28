@@ -45,6 +45,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     private static final String SENTINEL_NAME = "_sub-thought-consolidation-cursor";
     private static final String CURSOR_PROPERTY = "graduation-cursor";
     private static final String ACCUM_PREFIX = "accum.";
+    private static final String PERSISTED_SOURCE = "persisted";
     private static final Set<String> NEGATIVE_TYPES = Set.of("concern", "evaluative");
     private static final Set<String> POSITIVE_TYPES = Set.of("affect-observation");
 
@@ -226,13 +227,15 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         String subgraphId = SubgraphUtils.ensureSubgraph(
             mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
 
+        // Sources restored from the persisted accumulation carry only a count, not a memory id.
         Set<NodeRef> refs = new HashSet<>();
         for (var source : sources) {
+            if (PERSISTED_SOURCE.equals(source.memoryId())) continue;
             refs.add(SubThoughtRef.of(source.memoryId(), source.subThoughtIndex()));
         }
 
         String nodeId = mindMapStore.addNode(
-            NodeInput.of(pair.entity() + " — " + pair.type(), subgraphId)
+            NodeInput.of(entityDisplayName(pair.entity(), tenantId) + " — " + pair.type(), subgraphId)
                 .withConfidence(Confidence.inferred(0.7, Instant.now()))
                 .withProvenance("sub-thought-graduation")
                 .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))
@@ -253,6 +256,17 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
             }
         }
         return nodeId;
+    }
+
+    /** Entities are node ids when they come from a surface-form trie; show the node name. */
+    private String entityDisplayName(String entity, String tenantId) {
+        try {
+            MindMapNode node = mindMapStore.getNode(entity, tenantId);
+            if (node != null && node.name() != null && !node.name().isBlank()) return node.name();
+        } catch (Exception ignored) {
+            // not a node id
+        }
+        return entity;
     }
 
     private void linkCausalChains(Map<EntityTypePair, String> graduatedNodeIds, String tenantId) {
@@ -306,7 +320,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
                 try { count = Integer.parseInt(value); } catch (NumberFormatException e) { return; }
                 var sources = new ArrayList<SubThoughtSource>();
                 for (int i = 0; i < count; i++) {
-                    sources.add(new SubThoughtSource("persisted", i));
+                    sources.add(new SubThoughtSource(PERSISTED_SOURCE, i));
                 }
                 result.put(pair, sources);
             }));

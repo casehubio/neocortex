@@ -10,6 +10,8 @@ import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.MemoryOrder;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.MemoryRetentionPolicy;
+import io.casehub.neocortex.memory.Memory;
+import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.platform.api.identity.PrincipalId;
 import org.junit.jupiter.api.Test;
 
@@ -575,5 +577,82 @@ public abstract class CaseMemoryStoreContractTest {
     void updateText_unknownMemoryId_throws() {
         assertThrows(IllegalArgumentException.class,
                      () -> store().updateText("nonexistent", "text", TENANT));
+    }
+
+    // --- scan contract (O8): order, cursor, principal filter ---
+
+    private boolean supportsScan() {
+        return store().capabilities().contains(MemoryCapability.SCAN);
+    }
+
+    private List<String> storeSequence(int n) {
+        var ids = new java.util.ArrayList<String>();
+        for (int i = 0; i < n; i++) {
+            ids.add(store().store(input("scan-" + i)));
+        }
+        return ids;
+    }
+
+    private static List<String> idsOf(List<Memory> memories) {
+        return memories.stream().map(Memory::memoryId).toList();
+    }
+
+    @Test
+    void scan_withoutCursor_returnsOldestFirst() {
+        if (!supportsScan()) return;
+        var ids = storeSequence(5);
+        var page = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 3, null));
+        assertEquals(ids.subList(0, 3), idsOf(page));
+    }
+
+    @Test
+    void scan_cursor_continuesInOrderWithoutGapsOrRepeats() {
+        if (!supportsScan()) return;
+        var ids = storeSequence(5);
+        var first = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 2, null));
+        var rest = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 10,
+                                                      first.get(first.size() - 1).memoryId()));
+        var all = new java.util.ArrayList<>(idsOf(first));
+        all.addAll(idsOf(rest));
+        assertEquals(ids, all);
+    }
+
+    @Test
+    void scan_cursorOfErasedMemory_stillResumesAfterIt() {
+        if (!supportsScan()) return;
+        var ids = storeSequence(4);
+        store().eraseById(ids.get(1), "entity-1", TENANT);
+        var rest = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 10, ids.get(1)));
+        assertEquals(ids.subList(2, 4), idsOf(rest));
+    }
+
+    @Test
+    void scan_newestFirst_returnsMostRecent() {
+        if (!supportsScan()) return;
+        var ids = storeSequence(5);
+        var page = store().scan(MemoryScanRequest.newest(TENANT, DOMAIN.name(), 2));
+        assertEquals(List.of(ids.get(4), ids.get(3)), idsOf(page));
+        var next = store().scan(MemoryScanRequest.newest(TENANT, DOMAIN.name(), 2)
+                .withCursor(page.get(1).memoryId()));
+        assertEquals(List.of(ids.get(2), ids.get(1)), idsOf(next));
+    }
+
+    @Test
+    void scan_principalFilter_appliesQueryVisibilityRule() {
+        if (!supportsScan()) return;
+        PrincipalId alice = PrincipalId.agent("alice");
+        PrincipalId bob   = PrincipalId.agent("bob");
+        String unowned  = store().store(input("unowned"));
+        String aliceOwn = store().store(input("alice-own").withPrincipalId(alice));
+        String bobOwn   = store().store(input("bob-own").withPrincipalId(bob));
+        String bobShare = store().store(input("bob-shared").withPrincipalId(bob)
+                                                            .withSharedWith(Set.of(alice.value())));
+
+        var forAlice = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 10, null, alice));
+        assertEquals(List.of(unowned, aliceOwn, bobShare), idsOf(forAlice));
+        assertFalse(idsOf(forAlice).contains(bobOwn));
+
+        var unfiltered = store().scan(new MemoryScanRequest(TENANT, DOMAIN.name(), null, null, 10, null));
+        assertEquals(4, unfiltered.size());
     }
 }

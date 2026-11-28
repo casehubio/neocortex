@@ -36,6 +36,7 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
     private final CaseMemoryStore memoryStore;
     private final MindMapStore mindMapStore;
     private final EffectiveCognitiveDefaults registry;
+    private final CognitiveAttentionAccumulator attention;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
     private final List<ConsolidationArtifact> pendingArtifacts = new ArrayList<>();
     private final ConcurrentHashMap<String, List<RecurringThoughtAssessment>> cache = new ConcurrentHashMap<>();
@@ -43,17 +44,25 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
     @jakarta.inject.Inject
     public RecurringThoughtPhase(Instance<CaseMemoryStore> memoryStoreInstance,
                                   Instance<MindMapStore> mindMapStoreInstance,
-                                  Instance<EffectiveCognitiveDefaults> registryInstance) {
+                                  Instance<EffectiveCognitiveDefaults> registryInstance,
+                                  Instance<CognitiveAttentionAccumulator> attentionInstance) {
         this.memoryStore = memoryStoreInstance.isResolvable() ? memoryStoreInstance.get() : null;
         this.mindMapStore = mindMapStoreInstance.isResolvable() ? mindMapStoreInstance.get() : null;
         this.registry = registryInstance.isResolvable() ? registryInstance.get() : null;
+        this.attention = attentionInstance.isResolvable() ? attentionInstance.get() : null;
     }
 
     RecurringThoughtPhase(CaseMemoryStore memoryStore, MindMapStore mindMapStore,
                            EffectiveCognitiveDefaults registry) {
+        this(memoryStore, mindMapStore, registry, null);
+    }
+
+    RecurringThoughtPhase(CaseMemoryStore memoryStore, MindMapStore mindMapStore,
+                           EffectiveCognitiveDefaults registry, CognitiveAttentionAccumulator attention) {
         this.memoryStore = memoryStore;
         this.mindMapStore = mindMapStore;
         this.registry = registry;
+        this.attention = attention;
     }
 
     @Override
@@ -81,9 +90,12 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
 
             Set<String> topicNodeIds = resolveTopics(memoryStore, mindMapStore, agentId, tenantId, config);
 
+            // Attentional capture needs the agent's pending attention signals; without the briefing
+            // that symptom was always 0.
+            var briefing = attention != null ? attention.currentBriefing(agentId, tenantId, 100) : null;
             List<RecurringThoughtAssessment> assessments = new ArrayList<>();
             for (String topicNodeId : topicNodeIds) {
-                var assessment = scorer.score(topicNodeId, tenantId, config, null, null);
+                var assessment = scorer.score(topicNodeId, agentId, tenantId, config, briefing, null);
                 if (assessment.position() != ContinuumPosition.HEALTHY) {
                     assessments.add(assessment);
                     emitSignal(agentId, tenantId, assessment);
@@ -125,11 +137,15 @@ public class RecurringThoughtPhase implements ConsolidationPhase {
     private Set<String> resolveTopics(CaseMemoryStore memoryStore, MindMapStore mindMapStore,
                                        String agentId, String tenantId,
                                        RecurringThoughtConfig config) {
+        // The agent's most recent experiences: a scan without a cursor is oldest-first.
         var memories = memoryStore.scan(new MemoryScanRequest(
-                tenantId, ExperienceEvents.DOMAIN.name(), null, null, 200, null));
+                tenantId, ExperienceEvents.DOMAIN.name(), null, null, 200, null,
+                io.casehub.platform.api.identity.PrincipalId.agent(agentId),
+                MemoryScanRequest.Order.NEWEST_FIRST));
 
         Set<String> topicNames = new HashSet<>();
         for (var memory : memories) {
+            if (memory.subject() == null || !agentId.equals(memory.subject().id())) continue;
             var subject = memory.attributes().get(ExperienceAttributeKeys.SUBJECT);
             if (subject != null && !subject.isBlank()) {
                 topicNames.add(subject);

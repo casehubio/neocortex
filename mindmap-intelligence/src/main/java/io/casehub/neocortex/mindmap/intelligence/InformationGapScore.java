@@ -14,6 +14,9 @@ package io.casehub.neocortex.mindmap.intelligence;
  * @param confidence   node confidence value
  * @param gapType       classification of the gap pattern
  * @param goalRelevance BFS proximity to nearest active goal node in [0,1] — 1.0 at 1 hop, 0.7 at 2, 0.4 at 3, 0.0 beyond
+ * @param completeness  share of the node's expected structure that is known, in [0,1]
+ *                      (equals {@code confidence} when the node's type declares no schema)
+ * @param unanswered    expected-but-missing schema fields plus open questions on the node
  */
 public record InformationGapScore(
         String nodeId,
@@ -24,7 +27,9 @@ public record InformationGapScore(
         int edgeCount,
         double confidence,
         GapType gapType,
-        double goalRelevance) {
+        double goalRelevance,
+        double completeness,
+        int unanswered) {
 
     public enum GapType {
         /** Moderate confidence with connections — the sweet spot (Loewenstein 1994). */
@@ -44,5 +49,17 @@ public record InformationGapScore(
             throw new IllegalArgumentException("edgeCount must be non-negative");
         if (goalRelevance < 0.0 || goalRelevance > 1.0)
             throw new IllegalArgumentException("goalRelevance must be in [0,1], got " + goalRelevance);
+        if (completeness < 0.0 || completeness > 1.0)
+            throw new IllegalArgumentException("completeness must be in [0,1], got " + completeness);
+        if (unanswered < 0)
+            throw new IllegalArgumentException("unanswered must be non-negative");
+    }
+
+    /** Pre-structure form: completeness is the confidence and nothing is unanswered. */
+    public InformationGapScore(String nodeId, String nodeName, String subgraphType, double gapIntensity,
+                               double entropy, int edgeCount, double confidence, GapType gapType,
+                               double goalRelevance) {
+        this(nodeId, nodeName, subgraphType, gapIntensity, entropy, edgeCount, confidence, gapType,
+             goalRelevance, Math.max(0.0, Math.min(1.0, confidence)), 0);
     }
 }

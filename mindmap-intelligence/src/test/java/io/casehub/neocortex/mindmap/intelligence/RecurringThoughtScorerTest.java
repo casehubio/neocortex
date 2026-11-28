@@ -99,7 +99,58 @@ class RecurringThoughtScorerTest {
                 0.3, 0.6, 0.8, Duration.ofDays(7), 1);
 
         var assessment = scorer.score(nodeId, TENANT, config, null, null);
-        assertThat(assessment.compositeScore()).isCloseTo(assessment.valence(), org.assertj.core.data.Offset.offset(0.01));
+        // Only valence carries weight in severity; recurrence (3 of 10) scales the result.
+        double expected = RecurringThoughtScorer.composite(assessment.thoughtRecurrence(), assessment.valence());
+        assertThat(assessment.compositeScore()).isCloseTo(expected, org.assertj.core.data.Offset.offset(0.01));
+    }
+
+    @Test
+    void aDarkTopicThatRarelyComesUpIsNotAnObsession() {
+        String sgId = createSubgraph();
+        String nodeId = mindMapStore.addNode(NodeInput.of("dark-rare", sgId)
+                .withConfidence(Confidence.stated(0.2, NOW))
+                .withPleasure(-0.9).withArousal(0.9), TENANT);
+        addExperienceMemories("dark-rare", 3);
+
+        var assessment = scorer.score(nodeId, TENANT, RecurringThoughtConfig.defaults(), null, null);
+        assertThat(assessment.position()).isIn(ContinuumPosition.HEALTHY, ContinuumPosition.FIXATION);
+    }
+
+    @Test
+    void aFrequentButUntroublingThoughtStopsAtFixation() {
+        String sgId = createSubgraph();
+        String nodeId = mindMapStore.addNode(NodeInput.of("hobby", sgId)
+                .withConfidence(Confidence.stated(0.9, NOW))
+                .withPleasure(0.6).withArousal(0.0), TENANT);
+        addExperienceMemories("hobby", 20);
+
+        var assessment = scorer.score(nodeId, TENANT, RecurringThoughtConfig.defaults(), null, null);
+        assertThat(assessment.position()).isEqualTo(ContinuumPosition.FIXATION);
+    }
+
+    @Test
+    void theSameDistressingTopicEscalatesAsItKeepsReturning() {
+        String sgId = createSubgraph();
+        String nodeId = mindMapStore.addNode(NodeInput.of("deadline", sgId)
+                .withConfidence(Confidence.stated(0.3, NOW))
+                .withPleasure(-0.7).withArousal(0.8), TENANT);
+        double previous = -1.0;
+        for (int i = 0; i < 4; i++) {
+            addExperienceMemories("deadline", 3);
+            double score = scorer.score(nodeId, TENANT, RecurringThoughtConfig.defaults(), null, null).compositeScore();
+            assertThat(score).isGreaterThanOrEqualTo(previous);
+            previous = score;
+        }
+        assertThat(scorer.score(nodeId, TENANT, RecurringThoughtConfig.defaults(), null, null).position())
+                .isIn(ContinuumPosition.OBSESSION, ContinuumPosition.RUMINATION);
+    }
+
+    @Test
+    void unmeasuredSymptomsDoNotCountAsZero() {
+        // Two symptoms measured at 0.8; the other four unavailable. Severity is 0.8, not 0.27.
+        assertThat(RecurringThoughtScorer.severity(Map.of("valence", 0.8, "arousalTrajectory", 0.8), Map.of()))
+                .isCloseTo(0.8, org.assertj.core.data.Offset.offset(1e-9));
+        assertThat(RecurringThoughtScorer.severity(Map.of(), Map.of())).isZero();
     }
 
     @Test
@@ -148,6 +199,61 @@ class RecurringThoughtScorerTest {
     private String createSubgraph() {
         return mindMapStore.createSubgraph(
                 new SubgraphInput("cognitive", SubgraphTypes.CONCEPT, null), TENANT);
+    }
+
+    @Test
+    void recurrenceCountsTheAgentsOwnRecentExperiencesNotTheOldestTenantWide() {
+        String sgId = createSubgraph();
+        String nodeId = mindMapStore.addNode(NodeInput.of("shared-topic", sgId)
+                .withConfidence(Confidence.stated(0.8, NOW)), TENANT);
+        // 200 older experiences by another agent fill a scan that reads oldest-first.
+        addExperienceMemories("other-agent", "shared-topic", 200);
+        addExperienceMemories("agent-1", "shared-topic", 5);
+
+        var assessment = scorer.score(nodeId, "agent-1", TENANT, RecurringThoughtConfig.defaults(), null, null);
+
+        assertThat(assessment.thoughtRecurrence()).isEqualTo(0.5);
+    }
+
+    @Test
+    void habituationFailureIsZeroWhenTheOlderHalfOfTheWindowIsEmpty() {
+        String sgId = createSubgraph();
+        mindMapStore.addNode(NodeInput.of("t", sgId).withConfidence(Confidence.stated(0.8, NOW)), TENANT);
+        addExperienceMemories("t", 6);
+        var memories = memoryStore.scan(new io.casehub.neocortex.memory.MemoryScanRequest(
+                TENANT, ExperienceEvents.DOMAIN.name(), null, null, 10, null));
+
+        // All six memories are from the last few milliseconds: the thought is new, not failing to habituate.
+        assertThat(scorer.scoreHabituationFailure(memories, null, Duration.ofDays(7))).isEqualTo(0.0);
+    }
+
+    @Test
+    void actionTendencyReadsTheAgentsAttractorOutputsAndStrength() {
+        String behavioral = mindMapStore.createSubgraph(
+                new SubgraphInput("behavioral", SubgraphTypes.BEHAVIORAL, null), TENANT);
+        mindMapStore.addNode(NodeInput.of("withdraw-social_threat", behavioral)
+                .withTraits(java.util.Set.of("CapsGenerated"))
+                .withProperties(Map.of("caps-node-id", "withdraw", "dominant-input", "social_threat",
+                                       "strength", "0.8", "agent-id", "agent-1")), TENANT);
+        mindMapStore.addNode(NodeInput.of("approach-reward", behavioral)
+                .withTraits(java.util.Set.of("CapsGenerated"))
+                .withProperties(Map.of("caps-node-id", "approach", "dominant-input", "reward",
+                                       "strength", "0.9", "agent-id", "agent-2")), TENANT);
+
+        assertThat(scorer.scoreActionTendency("agent-1", TENANT)).isEqualTo(1.0);
+        assertThat(scorer.scoreActionTendency("agent-2", TENANT)).isEqualTo(0.0);
+    }
+
+    private void addExperienceMemories(String agentId, String topicName, int count) {
+        for (int i = 0; i < count; i++) {
+            memoryStore.store(MemoryInput.of(
+                    Subject.of("agent", agentId),
+                    ExperienceEvents.DOMAIN,
+                    TENANT,
+                    "Observation about " + topicName + " iteration " + i)
+                    .withAttributes(Map.of("event-type", "observation", "subject", topicName))
+                    .withPrincipalId(io.casehub.platform.api.identity.PrincipalId.agent(agentId)));
+        }
     }
 
     private void addExperienceMemories(String topicName, int count) {

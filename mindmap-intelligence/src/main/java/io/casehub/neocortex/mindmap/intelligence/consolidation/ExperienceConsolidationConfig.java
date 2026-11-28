@@ -14,6 +14,13 @@ public interface ExperienceConsolidationConfig {
     @WithDefault("2")
     int minCorroboration();
 
+    /**
+     * Name graduated nodes with the optional {@code ConsolidationSummariser} (an LLM call per
+     * graduated memory). Off by default; names are then a deterministic shortening.
+     */
+    @WithDefault("false")
+    boolean llmNaming();
+
     TextSimilarity textSimilarity();
 
     interface TextSimilarity {

@@ -119,6 +119,22 @@ public class TypeRegistry {
         return schema;
     }
 
+    /**
+     * Where each schema field of a type came from: {@code "java"} (derived from a trait
+     * interface), {@code "discovered"} (observed on peers by schema discovery), or absent.
+     */
+    public Map<String, String> schemaSources(String typeName, String tenantId) {
+        MindMapNode typeNode = ensureBootstrapped(tenantId).resolveTypeNode(typeName);
+        if (typeNode == null) return Map.of();
+        Map<String, String> sources = new LinkedHashMap<>();
+        typeNode.properties().forEach((key, value) -> {
+            if (key.startsWith(SCHEMA_PREFIX) && key.endsWith(".source")) {
+                sources.put(key.substring(SCHEMA_PREFIX.length(), key.length() - ".source".length()), value);
+            }
+        });
+        return sources;
+    }
+
     public void registerType(String typeName, String tenantId) {
         registerType(typeName, null, tenantId);
     }

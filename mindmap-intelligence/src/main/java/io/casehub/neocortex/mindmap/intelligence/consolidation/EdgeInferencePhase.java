@@ -185,7 +185,9 @@ public class EdgeInferencePhase implements ConsolidationPhase {
         Map<String, List<String>> pairContexts = new HashMap<>();
 
         List<Memory> memories = memoryStore.scan(
-            new MemoryScanRequest(tenantId, "experience", null, null, 500, null));
+            // Most recent co-occurrences: a scan without a cursor is oldest-first and would freeze
+            // inference on the first 500 experiences ever recorded.
+            MemoryScanRequest.newest(tenantId, "experience", 500));
 
         for (Memory mem : memories) {
             String subject = mem.attributes().getOrDefault("subject", "").toLowerCase();
