@@ -158,12 +158,45 @@ public class MentalModelOrchestrator {
                      .toList();
     }
 
+    /**
+     * How long it takes for a reading of someone's state to lose half its distance from "could
+     * be anything" when they have not been observed since. Thirty minutes: longer than the
+     * agent's own felt emotion, because another person's mood is assumed to outlast one
+     * exchange. Design choice.
+     */
+    static final Duration TOM_READING_HALF_LIFE = Duration.ofMinutes(30);
+
+    private final ConcurrentHashMap<String, java.time.Instant> tomPosteriorTimes = new ConcurrentHashMap<>();
+
     public void recordTomPosterior(String agentId, String subjectId, String tenantId, TheoryOfMindPosterior posterior) {
-        tomPosteriors.put(stateKey(agentId, subjectId, tenantId), posterior);
+        String key = stateKey(agentId, subjectId, tenantId);
+        tomPosteriors.put(key, posterior);
+        tomPosteriorTimes.put(key, clock.instant());
     }
 
+    /**
+     * The agent's reading of how someone is feeling, as it stands now. A reading is of the
+     * moment it was made: the person may have changed since, so with no new observation the
+     * belief relaxes toward not knowing (equal weight on each state). This is the prediction
+     * step of a hidden-state filter with a symmetric chance of change; the rate is a design
+     * choice.
+     */
     public java.util.Optional<TheoryOfMindPosterior> tomPosterior(String agentId, String subjectId, String tenantId) {
-        return java.util.Optional.ofNullable(tomPosteriors.get(stateKey(agentId, subjectId, tenantId)));
+        String key = stateKey(agentId, subjectId, tenantId);
+        return java.util.Optional.ofNullable(relaxed(key, tomPosteriors.get(key)));
+    }
+
+    private @Nullable TheoryOfMindPosterior relaxed(String key, @Nullable TheoryOfMindPosterior posterior) {
+        if (posterior == null) {return null;}
+        var at = tomPosteriorTimes.get(key);
+        if (at == null) {return posterior;}
+        long elapsed = Duration.between(at, clock.instant()).toMillis();
+        if (elapsed <= 0) {return posterior;}
+        double keep = Math.pow(0.5, (double) elapsed / TOM_READING_HALF_LIFE.toMillis());
+        double third = 1.0 / 3.0;
+        return new TheoryOfMindPosterior(third + (posterior.positive() - third) * keep,
+                                         third + (posterior.neutral() - third) * keep,
+                                         third + (posterior.distressed() - third) * keep);
     }
 
     public Map<String, TheoryOfMindPosterior> activeTomPosteriors(String agentId, String tenantId) {
@@ -173,7 +206,7 @@ public class MentalModelOrchestrator {
         tomPosteriors.forEach((key, posterior) -> {
             if (key.startsWith(prefix) && key.endsWith(suffix)) {
                 String subjectId = key.substring(prefix.length(), key.length() - suffix.length());
-                result.put(subjectId, posterior);
+                result.put(subjectId, relaxed(key, posterior));
             }
         });
         return result;
@@ -558,6 +591,7 @@ public class MentalModelOrchestrator {
                     && Duration.between(st.lastActivityTimestamp, now).compareTo(timeout) > 0;
             if (stale) {
                 tomPosteriors.remove(entry.getKey());
+                tomPosteriorTimes.remove(entry.getKey());
             }
             return stale;
         });

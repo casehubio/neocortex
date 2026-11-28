@@ -76,8 +76,9 @@ class S06TwoAgentIsolationTest {
         var r = new Recorder("s06-alone-" + agent);
         for (int i = 0; i < TICKS; i++) {
             stepAs(p, agent, stream.apply(i), partner, first ? MINUTE : Duration.ZERO);
-            if (!first) {p.clock.advance(MINUTE);}
+            // Sampled at the same instant as in the shared run: felt emotion fades with the clock.
             r.add(p.snapshot(agent, partner));
+            if (!first) {p.clock.advance(MINUTE);}
         }
         return r;
     }

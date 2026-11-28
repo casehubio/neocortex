@@ -257,7 +257,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             && partner != null && !partner.equals(context.agentId())) {
             var concernTexts = new ArrayList<String>();
             for (var concern : activeConcerns) {concernTexts.add(concern.text());}
-            var previous = results.get(agentKey);
+            var previous = faded(agentKey);
             double priorUrgency = previous != null
                                   ? previous.secDimensions().getOrDefault(SecDimensions.URGENCY, 0.0) : 0.0;
             assessment = dynamics.assess(context.agentId(), context.tenantId(), partner, observation,
@@ -276,7 +276,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was
         // already fearing or hoping for, which only its previous appraisal knows.
-        var prior = ProspectEmotions.Prior.from(results.get(agentKey));
+        // What is left of it now: a fear from hours ago is not a prior for this moment.
+        var prior = ProspectEmotions.Prior.from(faded(agentKey));
         var standing = this.standingPriorSource;
         if (standing != null) {
             // A fear or hope held for days about a dated event is the prior for news of that event.
@@ -340,6 +341,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         }
 
         results.put(agentKey, result);
+        resultTimes.put(agentKey, clock.instant());
         // The regulated wording belongs to the appraisal it regulated; drop it only now that
         // there is a new appraisal, so an idle tick keeps showing the regulated state.
         regulatedNarratives.remove(agentKey);
@@ -377,7 +379,61 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
     public Optional<AppraisalResult> currentResult(String agentId, String tenantId) {
-        return Optional.ofNullable(results.get(agentId + ":" + tenantId));
+        return Optional.ofNullable(faded(agentId + ":" + tenantId));
+    }
+
+    /**
+     * Default half-life of a felt emotion once nothing renews it. Ten minutes. That an
+     * emotion is the short-lived state and mood the longer one is the ALMA layering (Gebhard
+     * 2005); the figure itself is a design choice, set below the time mood takes to recover.
+     */
+    public static final java.time.Duration DEFAULT_EMOTION_HALF_LIFE = java.time.Duration.ofMinutes(10);
+    /** An emotion fainter than this is no longer felt. Design choice. */
+    static final double FELT_FLOOR = 0.05;
+
+    private volatile java.time.Duration emotionHalfLife = DEFAULT_EMOTION_HALF_LIFE;
+    private final ConcurrentHashMap<String, java.time.Instant> resultTimes = new ConcurrentHashMap<>();
+
+    /** How long a felt emotion takes to halve once nothing renews it. */
+    public void setEmotionHalfLife(java.time.Duration halfLife) {
+        if (halfLife == null || halfLife.isZero() || halfLife.isNegative()) {
+            throw new IllegalArgumentException("emotion half-life must be positive");
+        }
+        this.emotionHalfLife = halfLife;
+    }
+
+    /** How much of the last appraisal's emotion is left now: 1 when just made, toward 0 with time. */
+    private double remaining(String agentKey) {
+        var at = resultTimes.get(agentKey);
+        if (at == null) {return 1.0;}
+        long elapsed = java.time.Duration.between(at, clock.instant()).toMillis();
+        if (elapsed <= 0) {return 1.0;}
+        return Math.pow(0.5, (double) elapsed / emotionHalfLife.toMillis());
+    }
+
+    /**
+     * The last appraisal as it is felt now. An appraisal is of a moment; what it left behind
+     * fades. Each emotion is scaled by what remains and dropped below the floor; once less
+     * than half remains the wording written for the moment no longer describes the state and
+     * is left out; when nothing is felt any more there is no current appraisal.
+     */
+    private @org.jspecify.annotations.Nullable AppraisalResult faded(String agentKey) {
+        var result = results.get(agentKey);
+        if (result == null) {return null;}
+        double left = remaining(agentKey);
+        if (left >= 0.999) {return result;}
+        var emotions = new ArrayList<io.casehub.neocortex.cognitive.CognitiveEmotion>();
+        for (var e : result.emotions()) {
+            double intensity = e.intensity() * left;
+            if (intensity < FELT_FLOOR) {continue;}
+            var pad = e.pad() == null ? null : new io.casehub.neocortex.cognitive.PadProjection(
+                    e.pad().pleasure() * left, e.pad().arousal() * left, e.pad().dominance() * left);
+            emotions.add(new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                    e.type(), intensity, e.subjectId(), e.onset(), e.source(), pad));
+        }
+        if (emotions.isEmpty()) {return null;}
+        return new AppraisalResult(emotions, result.actionTendencies(), result.updatedHabituation(),
+                                   left >= 0.5 ? result.narrative() : null, result.secDimensions());
     }
 
     /**
@@ -401,7 +457,14 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
     public Map<String, Double> currentInputActivations(String agentId, String tenantId) {
-        return inputActivations.getOrDefault(agentId + ":" + tenantId, Map.of());
+        var agentKey = agentId + ":" + tenantId;
+        var raw = inputActivations.getOrDefault(agentKey, Map.of());
+        double left = remaining(agentKey);
+        if (left >= 0.999 || raw.isEmpty()) {return raw;}
+        // The situation the agent was in fades with the appraisal of it.
+        var now = new java.util.HashMap<String, Double>();
+        raw.forEach((node, value) -> {if (value * left >= FELT_FLOOR) {now.put(node, value * left);}});
+        return Map.copyOf(now);
     }
 
 
@@ -411,7 +474,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
 
     public Optional<String> currentRegulatedNarrative(String agentId, String tenantId) {
-        return Optional.ofNullable(regulatedNarratives.get(agentId + ":" + tenantId));
+        var agentKey = agentId + ":" + tenantId;
+        return remaining(agentKey) >= 0.5 ? Optional.ofNullable(regulatedNarratives.get(agentKey)) : Optional.empty();
     }
 
     public void setRegulatedNarrative(String agentId, String tenantId, String narrative) {
@@ -437,6 +501,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             if (e.getValue().isBefore(cutoff)) {
                 var key = e.getKey();
                 results.remove(key);
+                resultTimes.remove(key);
                 freshThisTick.remove(key);
                 contexts.remove(key);
                 habituationStates.remove(key);

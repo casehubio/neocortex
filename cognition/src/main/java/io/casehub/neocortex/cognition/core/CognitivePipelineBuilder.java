@@ -364,6 +364,18 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    private java.time.@Nullable Clock clock;
+
+    /**
+     * The clock everything the core constructs tells time by. Without it the system clock is
+     * used. Parts built by the caller and passed in (mood, drives, interaction dynamics,
+     * anticipation) should be given the same clock.
+     */
+    public CognitivePipelineBuilder clock(java.time.Clock clock) {
+        this.clock = clock;
+        return this;
+    }
+
     public CognitionCore build() {
         var core = new CognitionCore(
                 mood, drives, userModel, mentalModel, strategy, narrative,
@@ -371,6 +383,9 @@ public final class CognitivePipelineBuilder {
                 mindMapStore, needTierMappingProvider, attentionMediator,
                 engagementPersister, temporalFocus, reflectionOrchestrator,
                 consolidationMediator, sessionPipeline);
+        if (clock != null) {
+            core.setClock(clock);
+        }
 
         if (effectiveDefaults != null) {
             core.setEffectiveDefaults(effectiveDefaults);

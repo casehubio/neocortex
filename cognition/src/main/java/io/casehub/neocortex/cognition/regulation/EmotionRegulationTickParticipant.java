@@ -844,6 +844,9 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
 
     public Optional<EmotionRegulationResult> currentResult(String agentId, String tenantId) {
+        // Regulation is of an emotion; once that emotion is no longer felt there is nothing
+        // being regulated.
+        if (appraisalParticipant.currentResult(agentId, tenantId).isEmpty()) {return Optional.empty();}
         return Optional.ofNullable(results.get(agentId + ":" + tenantId));
     }
 

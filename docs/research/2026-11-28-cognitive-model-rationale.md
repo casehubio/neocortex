@@ -138,6 +138,19 @@ Basis: published finding for the direction and for which trait leads each weight
 
 ---
 
+### 2.7 What an appraisal leaves behind
+
+An appraisal is of a moment. What it left is felt less as time passes.
+
+    remaining = 0.5 ^ (time since the appraisal / half-life)
+
+- Each emotion's intensity, and the situation inputs the appraisal gave the CAPS network, are scaled by what remains. An emotion below 0.05 is no longer felt. When none is left the agent has no current appraisal, and nothing is being regulated.
+- The wording written for the moment (the appraisal's narrative, and the regulated wording) is used only while at least half remains. After that the state is described from the faded intensities.
+- The fear or hope the previous appraisal contributes as a prior (§2.3) is what remains of it, so a fear from hours ago does not turn the next piece of good news into relief.
+- The tick that produced an appraisal still acts on it in full (`freshResult`).
+
+Status: that emotion is the short-lived state and mood the longer one is the ALMA layering (Gebhard 2005). The half-life of ten minutes and the floor are design choices; the half-life is set below the time mood takes to recover (`AppraisalTickParticipant.setEmotionHalfLife`). The long-run audit found that without this the last appraisal stayed the agent's current emotion indefinitely: ten hours after an attack the agent was still at fear 0.95, its search was still narrowed and its prompt still described regulating.
+
 ## 3. Mood
 
 Mood is a point in pleasure–arousal–dominance space (Mehrabian 1996). Emotions project to PAD through the ALMA table (Gebhard 2005).
@@ -318,6 +331,12 @@ Basis: published model for inferring mental states by Bayesian inversion of obse
 Limit: the impression path is weak evidence. An agent that must reason about hidden roles needs the observation path fed by the host.
 
 ---
+
+**A reading goes stale.** The agent's reading of how someone feels is of the moment it was made. With no new observation it relaxes toward not knowing, a third on each of the three states:
+
+    p(now) = 1/3 + (p(then) − 1/3) × 0.5 ^ (elapsed / 30 minutes)
+
+This is the prediction step of a hidden-state filter with a symmetric chance of change. The thirty minutes is a design choice, longer than the agent's own felt emotion because another person's mood is assumed to outlast one exchange. Relaxing to equal weights, not to the personality-shifted prior the engine starts from, is a simplification.
 
 ## 9. Memory and knowledge
 

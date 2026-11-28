@@ -201,6 +201,7 @@ public final class LongRunPipeline {
                         ? new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                                 io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(), clock)
                         : null)
+                .clock(clock)
                 .build();
 
         // As CognitionCoreFactory does: mood history is what affect correlation and the gut-feeling

@@ -98,18 +98,15 @@ class S04ShockRecoveryTest {
         assertThat(recovery("pool").recovered()).isTrue();
     }
 
-    @Disabled("FINDING 1: the appraisal of one event stays the agent's current emotional state for ever. Ten hours "
-            + "after the attack: peak emotion FEAR 0.95 (AppraisalTickParticipant.currentResult is never aged), the "
-            + "prompt still carries the regulation wording, search-budget laterality is still 0.000 (pre-shock 0.075) "
-            + "because SearchBudgetTickParticipant.threatIntensity reads the stale AVOIDANCE tendency, convergence "
-            + "settles at 0.200 instead of 0.175, and the partner is still read as DISTRESSED (0.71). Mood, the "
-            + "faster variable it fed, recovered in 70 minutes.")
+    // Was finding 1 of the audit; fixed by fading the last appraisal with time.
     @Test
     void theEventStopsBeingTheCurrentStateAfterItHasPassed() {
         assertThat(recovery("peak_intensity").recovered()).as("felt emotion").isTrue();
         assertThat(recovery("sb_laterality").recovered()).as("laterality").isTrue();
         assertThat(recovery("prompt_mentions_regulation").recovered()).as("prompt").isTrue();
-        assertThat(recovery("tom_distressed").recovered()).as("reading of the partner").isTrue();
+        // With no new observation the reading relaxes to not knowing: a third on each state.
+        assertThat(rec.lastD("tom_distressed")).as("reading of the partner")
+                .isCloseTo(1.0 / 3.0, org.assertj.core.data.Offset.offset(0.02));
     }
 
     @Disabled("FINDING 7: situational personality cannot engage. Being attacked with a weapon gives the STRESS detector "
@@ -130,9 +127,7 @@ class S04ShockRecoveryTest {
         assertThat(detectionAtShock.isEngaged(SituationalMode.STRESS)).isFalse();
     }
 
-    @Disabled("FINDING 1: a prospect held ten hours ago is still the prior. After the attack and 600 quiet minutes, "
-            + "the next good exchange is appraised against the attack's FEAR as the held prospect "
-            + "(ProspectEmotions.Prior.from(results.get(agentKey)) has no age limit), so it carries RELIEF (see output).")
+    // Was finding 1 of the audit; fixed by fading the last appraisal with time.
     @Test
     void aFearFromTenHoursAgoIsNoLongerAProspect() {
         var q = pipeline(Profiles.NEUTRAL, null);

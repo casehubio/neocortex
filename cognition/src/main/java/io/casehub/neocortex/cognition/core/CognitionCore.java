@@ -1181,6 +1181,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.appraisalParticipant = new io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant(
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
+        this.appraisalParticipant.setClock(clock);
         if (interactionDynamics != null) {
             this.appraisalParticipant.setClock(interactionDynamics.clock());
             this.appraisalParticipant.setInteractionDynamics(interactionDynamics);
@@ -1399,7 +1400,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.situationalPersonalityParticipant = new io.casehub.neocortex.cognition.situational.SituationalPersonalityParticipant(
                 stateService, detector, integrator, sitConfig, effDefaults,
                 appraisalAccessor, moodAccessor, trustAccessor, cognitiveJournal,
-                java.time.Clock.systemUTC());
+                clock);
         if (mindMapStore != null) {
             this.situationalPersonalityParticipant.setMindMapStore(mindMapStore);
         }
@@ -1671,6 +1672,25 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
     private volatile io.casehub.neocortex.cognition.anticipation.@Nullable AnticipationTickParticipant anticipationParticipant;
     private volatile java.time.Clock anticipationClock = java.time.Clock.systemUTC();
+
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /**
+     * The clock the pipeline tells time by. Set it before the configure calls (the builder
+     * does) so that everything the core constructs reads the same clock; a host that wants
+     * to save, replay or run faster than real time passes its own. Parts built outside the
+     * core and handed in keep whatever clock they were built with.
+     */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+        if (appraisalParticipant != null && interactionDynamics == null) {
+            appraisalParticipant.setClock(clock);
+        }
+    }
+
+    public java.time.Clock clock() {
+        return clock;
+    }
 
     /**
      * Turns on anticipation: the agent holds a fear or a hope about each dated event ahead of it,
