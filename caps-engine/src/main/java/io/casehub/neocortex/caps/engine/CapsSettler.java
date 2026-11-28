@@ -5,6 +5,7 @@ import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsConnection;
 import io.casehub.neocortex.caps.CapsNode;
 import io.casehub.neocortex.caps.CapsTopology;
+import io.casehub.neocortex.caps.CompetitionGroup;
 import io.casehub.neocortex.caps.ConnectionWeight;
 import io.casehub.neocortex.caps.ConvergenceType;
 import io.casehub.neocortex.caps.DistortionDefinition;
@@ -19,10 +20,46 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Settles a CAPS network to a stable activation pattern for one situation.
+ *
+ * <p>Each non-input node {@code i} is updated synchronously from the previous state:
+ * <pre>
+ *   net_i = (1 + r_i) D_i(sum_j w_ji a_j)            distorted appraisal input, scaled by
+ *                                                    chronic accessibility r_i
+ *         - sum_g beta_g sum_{k in g, k != i} [a_k]+ lateral inhibition from competitors
+ *         + sum_g gamma_g beta_g sum_{k<l in g} [a_k]+[a_l]+   response conflict (targets only)
+ *   a_i  <- d a_i + (1 - d) f(net_i - theta_i)
+ * </pre>
+ * with {@code f} = tanh (bipolar) or rectified tanh (unipolar) (Rumelhart, Hinton &amp; McClelland
+ * 1986) and damping {@code d} (Hopfield 1984). Lateral inhibition among incompatible responses is
+ * the competition of interactive-activation models (McClelland &amp; Rumelhart 1981); only active
+ * units inhibit. Response conflict is the co-activation energy of Botvinick et al. (2001); feeding
+ * it to the behavioural inhibition system follows Gray &amp; McNaughton (2000), where the BIS is the
+ * detector of goal conflict.
+ *
+ * <p>{@link NodeState#restingActivation()} is applied as chronic accessibility: how readily a unit
+ * responds to its inputs (Higgins, King &amp; Mavin 1982; Mischel &amp; Shoda 1995), so a node with
+ * positive accessibility is driven harder by the same situation and wins competitions more often,
+ * while zero input still gives zero activation. Gray's reinforcement sensitivity theory likewise
+ * treats traits as system sensitivities rather than tonic activity. Expressing accessibility as an
+ * input gain of {@code 1 + r} is a design choice; the cited work does not fix the functional form.
+ *
+ * <p>Reported attractor strength is the activation attributable to the situation: settled
+ * activation minus the activation the same agent settles to with no input.
+ */
 public class CapsSettler {
+
+    /** Window jitter, in multiples of epsilon, accepted as convergence. */
+    private static final double WINDOW_TOLERANCE = 10.0;
 
     private final CapsTopology       topology;
     private final CapsSettlingConfig config;
+    private final Map<String, List<CapsConnection>> incomingByNode = new HashMap<>();
+    /** For each output node, the groups it competes in. */
+    private final Map<String, List<CompetitionGroup>> groupsByMember = new HashMap<>();
+    /** For each conflict target, the groups whose conflict it receives. */
+    private final Map<String, List<CompetitionGroup>> groupsByTarget = new HashMap<>();
 
     public CapsSettler(CapsTopology topology) {
         this(topology, CapsSettlingConfig.defaults());
@@ -31,10 +68,46 @@ public class CapsSettler {
     public CapsSettler(CapsTopology topology, CapsSettlingConfig config) {
         this.topology = topology;
         this.config   = config;
+        for (CapsConnection conn : topology.connections()) {
+            incomingByNode.computeIfAbsent(conn.to(), k -> new ArrayList<>()).add(conn);
+        }
+        for (CompetitionGroup g : topology.competitionGroups()) {
+            for (String m : g.members()) {
+                groupsByMember.computeIfAbsent(m, k -> new ArrayList<>()).add(g);
+            }
+            if (g.conflictTarget() != null && g.conflictGain() != 0.0) {
+                groupsByTarget.computeIfAbsent(g.conflictTarget(), k -> new ArrayList<>()).add(g);
+            }
+        }
     }
 
     public SettlingResult settle(AgentCapsState state,
                                  Map<String, Double> inputActivations) {
+        Run run = run(state, inputActivations);
+        boolean anyInput = inputActivations.values().stream().anyMatch(v -> v != null && v != 0.0);
+        Map<String, Double> baseline = anyInput ? run(state, Map.of()).activations : run.activations;
+        return buildResult(run, baseline, state);
+    }
+
+    /**
+     * Response conflict of a competition group: {@code beta * sum_{i<j} [a_i]+ [a_j]+}
+     * (Botvinick et al. 2001).
+     */
+    public static double conflict(CompetitionGroup group, Map<String, Double> activations) {
+        double sum = 0.0;
+        double sumSq = 0.0;
+        for (String m : group.members()) {
+            double a = Math.max(0.0, activations.getOrDefault(m, 0.0));
+            sum += a;
+            sumSq += a * a;
+        }
+        return group.inhibition() * 0.5 * (sum * sum - sumSq);
+    }
+
+    private record Run(Map<String, Double> activations, Map<String, Double> peaks,
+                       int iterations, ConvergenceType convergence) {}
+
+    private Run run(AgentCapsState state, Map<String, Double> inputActivations) {
         var                 params      = topology.weightUpdate();
         Map<String, Double> activations = new HashMap<>();
 
@@ -44,16 +117,8 @@ public class CapsSettler {
                 activations.put(node.id(),
                                 inputActivations.getOrDefault(node.id(), 0.0));
             } else {
-                NodeState ns = state.nodeStates()
-                                    .getOrDefault(node.id(), NodeState.DEFAULT);
-                activations.put(node.id(), ns.restingActivation());
+                activations.put(node.id(), 0.0);
             }
-        }
-
-        Map<String, List<CapsConnection>> incomingByNode = new HashMap<>();
-        for (CapsConnection conn : topology.connections()) {
-            incomingByNode.computeIfAbsent(conn.to(), k -> new ArrayList<>())
-                          .add(conn);
         }
 
         Map<String, Double>       prevPrev   = null;
@@ -85,6 +150,9 @@ public class CapsSettler {
 
                 NodeState ns = state.nodeStates()
                                     .getOrDefault(node.id(), NodeState.DEFAULT);
+                netInput *= 1.0 + ns.restingActivation();
+                netInput -= lateralInhibition(node.id(), activations);
+                netInput += conflictInput(node.id(), activations);
 
                 // Activation functions — Rumelhart, Hinton & Williams (1986) PDP; tanh=bipolar, rectified tanh=unipolar
                 double rawAct;
@@ -116,7 +184,7 @@ public class CapsSettler {
             }
 
             // Two-cycle oscillation detection with mean extraction — Hopfield (1982) attractor dynamics
-            if (prevPrev != null) {
+            if (prevPrev != null && maxDelta >= params.epsilon()) {
                 double osc = 0.0;
                 for (var entry : topology.nodes().entrySet()) {
                     if (entry.getValue().type() == NodeType.INPUT) {continue;}
@@ -131,8 +199,7 @@ public class CapsSettler {
                         String key = entry.getKey();
                         averaged.put(key, (newActivations.get(key) + activations.get(key)) / 2.0);
                     }
-                    return buildResult(averaged, null,
-                                       iterations, ConvergenceType.OSCILLATION, state);
+                    return new Run(averaged, null, iterations, ConvergenceType.OSCILLATION);
                 }
             }
 
@@ -143,19 +210,16 @@ public class CapsSettler {
             lastTen.add(Map.copyOf(activations));
 
             if (maxDelta < params.epsilon()) {
-                return buildResult(activations, null,
-                                   iterations, ConvergenceType.CONVERGED, state);
+                return new Run(activations, null, iterations, ConvergenceType.CONVERGED);
             }
 
-            // Wider oscillation detection — average last N states when variance is small
-            // The averaged state IS the attractor the network oscillates around
-            // Min 20 iterations: let damped signals propagate before declaring convergence
+            // Wider oscillation detection — average last N states when they jitter around a fixed
+            // point. The tolerance is on the standard deviation (10 epsilon), not the variance: a
+            // variance bound of 10 epsilon allowed a still-drifting state (std 0.1) to be reported.
             if (iterations >= 20 && lastTen.size() >= 5) {
                 double windowMaxVar = windowMaxVariance(lastTen, topology);
-                if (windowMaxVar < params.epsilon() * 10.0) {
-                    Map<String, Double> averaged = averageStates(lastTen, topology);
-                    return buildResult(averaged, null,
-                                       iterations, ConvergenceType.CONVERGED, state);
+                if (windowMaxVar < WINDOW_TOLERANCE * WINDOW_TOLERANCE * params.epsilon() * params.epsilon()) {
+                    return new Run(averageStates(lastTen, topology), null, iterations, ConvergenceType.CONVERGED);
                 }
             }
         }
@@ -163,10 +227,8 @@ public class CapsSettler {
         // MAX_ITERATIONS fallback — if window variance is still small, treat as converged
         if (lastTen.size() >= 5) {
             double finalVar = windowMaxVariance(lastTen, topology);
-            if (finalVar < params.epsilon() * 10.0) {
-                Map<String, Double> averaged = averageStates(lastTen, topology);
-                return buildResult(averaged, null,
-                                   iterations, ConvergenceType.CONVERGED, state);
+            if (finalVar < WINDOW_TOLERANCE * WINDOW_TOLERANCE * params.epsilon() * params.epsilon()) {
+                return new Run(averageStates(lastTen, topology), null, iterations, ConvergenceType.CONVERGED);
             }
         }
 
@@ -178,22 +240,52 @@ public class CapsSettler {
         if (lastTen.size() >= 2) {
             double outputAmplitude = maxOutputAmplitude(lastTen, topology);
             if (outputAmplitude > params.epsilon() * 10.0) {
-                Map<String, Double> averaged = averageStates(lastTen, topology);
-                Map<String, Double> peaks = peakOutputActivations(lastTen, topology);
-                return buildResult(averaged, peaks,
-                                   iterations, ConvergenceType.OSCILLATION, state);
+                return new Run(averageStates(lastTen, topology), peakOutputActivations(lastTen, topology),
+                               iterations, ConvergenceType.OSCILLATION);
             }
         }
 
-        Map<String, Double> bestState = averageStates(lastTen, topology);
-        return buildResult(bestState, null,
-                           iterations, ConvergenceType.MAX_ITERATIONS, state);
+        return new Run(averageStates(lastTen, topology), null, iterations, ConvergenceType.MAX_ITERATIONS);
     }
 
+    private double lateralInhibition(String nodeId, Map<String, Double> activations) {
+        List<CompetitionGroup> groups = groupsByMember.get(nodeId);
+        if (groups == null) {return 0.0;}
+        double inhibition = 0.0;
+        for (CompetitionGroup g : groups) {
+            double others = 0.0;
+            for (String m : g.members()) {
+                if (!m.equals(nodeId)) {
+                    others += Math.max(0.0, activations.getOrDefault(m, 0.0));
+                }
+            }
+            inhibition += g.inhibition() * others;
+        }
+        return inhibition;
+    }
+
+    private double conflictInput(String nodeId, Map<String, Double> activations) {
+        List<CompetitionGroup> groups = groupsByTarget.get(nodeId);
+        if (groups == null) {return 0.0;}
+        double input = 0.0;
+        for (CompetitionGroup g : groups) {
+            input += g.conflictGain() * conflict(g, activations);
+        }
+        return input;
+    }
+
+    /**
+     * Cognitive distortions (Beck 1976) amplify or attenuate a node's input once its activation is
+     * extreme. Each distortion opens through a smooth gate that is closed at its effective threshold
+     * and fully open {@link CapsSettlingConfig#distortionGateWidth()} above it, so below threshold
+     * nothing changes and settled activation is a continuous function of input. The gate shape and
+     * width are a design choice, not a published value.
+     */
     private double applyDistortions(CapsNode node, double currentActivation,
                                     double netInput, AgentCapsState state) {
         double compoundMultiplier = 1.0;
         double additiveTotal      = 0.0;
+        double magnitude          = Math.abs(currentActivation);
 
         for (DistortionDefinition dist : topology.distortions()) {
             if (!dist.targetCategories().contains(node.category())) {continue;}
@@ -203,17 +295,17 @@ public class CapsSettler {
                     - dist.positiveWeight() * Math.max(0, currentActivation));
             effectiveThreshold = Math.max(config.minEffectiveDistortionThreshold(), effectiveThreshold);
 
-            if (Math.abs(currentActivation) <= effectiveThreshold) {continue;}
+            double gate = smoothstep((magnitude - effectiveThreshold) / config.distortionGateWidth());
+            if (gate == 0.0) {continue;}
 
-            double t = (Math.abs(currentActivation) - effectiveThreshold)
-                       / (1.0 - effectiveThreshold);
+            double t = (magnitude - effectiveThreshold) / (1.0 - effectiveThreshold);
             t = Math.max(0, Math.min(1, t));
             double mult = dist.multiplierMin() + t * (dist.multiplierMax() - dist.multiplierMin());
 
             if (dist.effect() == DistortionEffect.MULTIPLICATIVE) {
-                compoundMultiplier *= mult;
+                compoundMultiplier *= 1.0 + gate * (mult - 1.0);
             } else {
-                additiveTotal += mult * Math.signum(currentActivation);
+                additiveTotal += gate * mult * Math.signum(currentActivation);
             }
         }
 
@@ -225,44 +317,34 @@ public class CapsSettler {
         return Math.max(wCap[0], Math.min(wCap[1], result));
     }
 
-    private SettlingResult buildResult(Map<String, Double> primaryState,
-                                       Map<String, Double> peakOutputState,
-                                       int iterations,
-                                       ConvergenceType convergence,
+    /** Cubic smoothstep: 0 for x <= 0, 1 for x >= 1, C1-continuous and monotone in between. */
+    private static double smoothstep(double x) {
+        if (x <= 0.0) {return 0.0;}
+        if (x >= 1.0) {return 1.0;}
+        return x * x * (3.0 - 2.0 * x);
+    }
+
+    private SettlingResult buildResult(Run run, Map<String, Double> baseline,
                                        AgentCapsState agentState) {
+        Map<String, Double> primaryState = run.activations;
         double  saturationRatio = computeSaturation(primaryState);
         boolean highSat         = saturationRatio > topology.weightUpdate().saturationWarningThreshold();
 
         List<CapsAttractor> attractors      = new ArrayList<>();
-        Map<String, Double> attractorSource = peakOutputState != null ? peakOutputState : primaryState;
-        extractAttractors(attractorSource, attractors, highSat,
-                          agentState.generation(), 1.0, agentState);
-
-        return new SettlingResult(primaryState, iterations,
-                                  convergence, saturationRatio, List.copyOf(attractors));
-    }
-
-    // Attractor strength = settled activation + disposition baseline — Read et al. (2010)
-    private void extractAttractors(Map<String, Double> activations,
-                                   List<CapsAttractor> attractors,
-                                   boolean highSat, long generation,
-                                   double strengthMultiplier,
-                                   AgentCapsState agentState) {
+        Map<String, Double> attractorSource = run.peaks != null ? run.peaks : primaryState;
         for (var entry : topology.nodes().entrySet()) {
             CapsNode node = entry.getValue();
             if (node.type() != NodeType.OUTPUT) {continue;}
-            double settled = activations.getOrDefault(node.id(), 0.0);
-            NodeState ns = agentState.nodeStates()
-                                     .getOrDefault(node.id(), NodeState.DEFAULT);
-            double strength = Math.min(1.0, settled + ns.restingActivation())
-                              * strengthMultiplier;
-            double baseline = Math.min(1.0, node.range().restingLevel() + ns.restingActivation())
-                              * strengthMultiplier;
-            if (strength - baseline > config.attractorStrengthMargin()) {
-                attractors.add(new CapsAttractor(
-                        node.category(), node.id(), strength, highSat, generation));
+            double situational = attractorSource.getOrDefault(node.id(), 0.0)
+                                 - baseline.getOrDefault(node.id(), 0.0);
+            if (situational > config.attractorStrengthMargin()) {
+                attractors.add(new CapsAttractor(node.category(), node.id(), Math.min(1.0, situational),
+                                                 highSat, agentState.generation()));
             }
         }
+
+        return new SettlingResult(primaryState, run.iterations,
+                                  run.convergence, saturationRatio, List.copyOf(attractors));
     }
 
     private double computeSaturation(Map<String, Double> activations) {

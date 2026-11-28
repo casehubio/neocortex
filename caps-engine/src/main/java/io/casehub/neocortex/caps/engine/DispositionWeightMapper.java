@@ -61,20 +61,16 @@ public class DispositionWeightMapper {
                     CapsWeightUpdateConfig.defaults().provenancePrecision(conn.provenance())));
         }
 
-        Map<String, String> axes = Map.of(
-                "socialOrient", disposition.socialOrient(),
-                "ruleFollowing", disposition.ruleFollowing(),
-                "riskAppetite", disposition.riskAppetite(),
-                "autonomy", disposition.autonomy(),
-                "conflictMode", disposition.conflictMode());
+        // One canonicalisation step for every lookup below: legacy synonyms and canonical eidos
+        // terms reach the same modifiers; unknown terms are logged and treated as neutral.
+        disposition = CapsDispositionTerms.canonicalise(disposition);
 
-        for (var axisEntry : axes.entrySet()) {
-            DispositionModifier mod = topology.dispositionModifiers()
-                                              .get(axisEntry.getKey());
-            if (mod == null) {continue;}
+        for (String axis : CapsDispositionTerms.AXES) {
+            String term = CapsDispositionTerms.raw(disposition, axis);
+            DispositionModifier mod = topology.dispositionModifiers().get(axis);
+            if (mod == null || term == null) {continue;}
 
-            Map<String, Double> modifiers = mod.valueModifiers()
-                                               .getOrDefault(axisEntry.getValue(), Map.of());
+            Map<String, Double> modifiers = mod.valueModifiers().getOrDefault(term, Map.of());
 
             for (var modEntry : modifiers.entrySet()) {
                 applyModifier(modEntry.getKey(), modEntry.getValue(),
@@ -167,53 +163,34 @@ public class DispositionWeightMapper {
             " (multiplier=" + multiplier + "). Expected for topology extensions.");
     }
 
-    private static boolean isAny(String value, String... terms) {
-        if (value == null) {return false;}
-        for (String term : terms) {
-            if (term.equalsIgnoreCase(value)) {return true;}
-        }
-        return false;
-    }
+    // Terms are already canonical (see CapsDispositionTerms); these name the canonical values.
+    private static boolean isHighAutonomy(String v) {return "autonomous".equals(v);}
 
-    private static boolean isHighAutonomy(String v) {
-        return isAny(v, "autonomous", "high", "independent");
-    }
+    private static boolean isLowAutonomy(String v) {return "directed".equals(v);}
 
-    private static boolean isLowAutonomy(String v) {
-        return isAny(v, "directed", "low", "dependent");
-    }
+    private static boolean isCollaborative(String v) {return "collaborative".equals(v);}
 
-    private static boolean isCollaborative(String v) {
-        return isAny(v, "collaborative", "cooperative");
-    }
+    private static boolean isIndependent(String v) {return "independent".equals(v);}
 
-    private static boolean isConservative(String v) {
-        return isAny(v, "conservative", "cautious");
-    }
+    private static boolean isFacilitative(String v) {return "facilitative".equals(v);}
 
-    private static boolean isBold(String v) {
-        return isAny(v, "bold");
-    }
+    private static boolean isConservative(String v) {return "conservative".equals(v);}
 
-    private static boolean isStrict(String v) {
-        return isAny(v, "strict");
-    }
+    private static boolean isBold(String v) {return "bold".equals(v);}
 
-    private static boolean isFlexible(String v) {
-        return isAny(v, "flexible");
-    }
+    private static boolean isStrict(String v) {return "strict".equals(v);}
 
-    private static boolean isCompeting(String v) {
-        return isAny(v, "competing", "competitive");
-    }
+    private static boolean isFlexible(String v) {return "flexible".equals(v);}
 
-    private static boolean isAvoiding(String v) {
-        return isAny(v, "avoiding", "avoidant");
-    }
+    private static boolean isCompeting(String v) {return "competing".equals(v);}
 
-    private static boolean isCollaborating(String v) {
-        return isAny(v, "collaborating", "cooperative");
-    }
+    private static boolean isAvoiding(String v) {return "avoiding".equals(v);}
+
+    private static boolean isCollaborating(String v) {return "collaborating".equals(v);}
+
+    private static boolean isCompromising(String v) {return "compromising".equals(v);}
+
+    private static boolean isAccommodating(String v) {return "accommodating".equals(v);}
 
     private void multiplyWeight(String connId, double multiplier,
                                  Map<String, ConnectionWeight> weights) {
@@ -228,6 +205,7 @@ public class DispositionWeightMapper {
 // When these co-occur, resting activations seed both approach and avoidance attractors, making
 // settling unstable — small input perturbations flip the dominant attractor. (#831)
     static Set<String> detectApproachAvoidanceConflict(DispositionAxes disposition) {
+        disposition = CapsDispositionTerms.canonicalise(disposition);
         var     conflicts = new HashSet<String>();
         boolean avoidant  = isAvoiding(disposition.conflictMode());
         if (!avoidant) {return conflicts;}
@@ -249,6 +227,11 @@ public class DispositionWeightMapper {
         if (isCollaborative(disposition.socialOrient())) {
             addResting(nodeStates, "other_reliability", 0.3);
             addResting(nodeStates, "self_worth", 0.2);
+        } else if (isFacilitative(disposition.socialOrient())) {
+            // Enabling others: other-focused regulation of their distress (extrinsic interpersonal
+            // regulation, Zaki & Williams 2013; empathic concern -> helping, Batson 1991).
+            addResting(nodeStates, "co_regulation", 0.2);
+            addResting(nodeStates, "other_reliability", 0.15);
         }
         if (isBold(disposition.riskAppetite())) {
             addResting(nodeStates, "BAS_activation", 0.3);
@@ -314,7 +297,7 @@ public class DispositionWeightMapper {
             if (isAvoiding(disposition.conflictMode())) {
                 addResting(nodeStates, "situation_selection", 0.3);
                 addResting(nodeStates, "social_withdrawal", 0.2);
-            } else if ("compromising".equals(disposition.conflictMode())) {
+            } else if (isCompromising(disposition.conflictMode())) {
                 addResting(nodeStates, "cognitive_change", 0.3);
             } else if (isCollaborating(disposition.conflictMode())) {
                 addResting(nodeStates, "co_regulation", 0.25);
@@ -324,12 +307,9 @@ public class DispositionWeightMapper {
                 addResting(nodeStates, "deliberate_provocation", 0.15);
                 addResting(nodeStates, "situation_modification", 0.10);
                 addResting(nodeStates, "situation_selection", -0.15);
-            } else if ("accommodating".equals(disposition.conflictMode())) {
+            } else if (isAccommodating(disposition.conflictMode())) {
                 addResting(nodeStates, "cognitive_change", 0.25);
                 addResting(nodeStates, "social_sharing", 0.15);
-            } else if ("protective".equals(disposition.conflictMode())) {
-                addResting(nodeStates, "co_regulation", 0.25);
-                addResting(nodeStates, "situation_modification", 0.15);
             }
         }
         if (!conflicting.contains("riskAppetite")) {
@@ -345,7 +325,7 @@ public class DispositionWeightMapper {
             if (isCollaborative(disposition.socialOrient())) {
                 addResting(nodeStates, "social_support_seeking", 0.25);
                 addResting(nodeStates, "co_regulation", 0.15);
-            } else if ("independent".equals(disposition.socialOrient())) {
+            } else if (isIndependent(disposition.socialOrient())) {
                 addResting(nodeStates, "response_modulation", 0.2);
                 addResting(nodeStates, "attentional_deployment", 0.15);
             }

@@ -1690,7 +1690,11 @@ connections:
     source: "Gross 1998: suppression IS response modulation"
     tags: []
 
-# Disposition modulation — how DispositionAxes scale connection weights
+# Disposition modulation — how DispositionAxes scale connection weights.
+# Keys are canonical eidos terms (CapsDispositionTerms canonicalises synonyms first).
+# Midpoints principled / measured / semi-autonomous are neutral by definition and carry no
+# modifiers; social orientation and conflict mode are nominal, so every term has an effect
+# (here or as a resting-activation rule in DispositionWeightMapper).
 disposition_modifiers:
   socialOrient:
     independent:
@@ -1699,6 +1703,10 @@ disposition_modifiers:
     collaborative:
       acceptance_to_self_worth: 1.3
       other_reliability_to_trust: 1.2
+    # Enabling others: responsiveness to another's distress drives other-directed regulation
+    # (Zaki & Williams 2013; Batson 1991).
+    facilitative:
+      target_distress_to_co_regulation: 1.3
 
   ruleFollowing:
     flexible:
@@ -1717,8 +1725,7 @@ disposition_modifiers:
       threat_sensitivity_gain: 1.2
       BAS_connections: 0.7
     measured:
-      BIS_connections: 1.05
-      BAS_connections: 0.95
+      _default: 1.0
     bold:
       BAS_connections: 1.3
       threat_sensitivity_gain: 0.7
@@ -1734,9 +1741,14 @@ disposition_modifiers:
       self_direction_connections: 1.3
       controlled_to_comply: 0.6
 
+  # Thomas & Kilmann (1974) modes. Accommodating (unassertive, cooperative) yields and
+  # appeases; collaborating (assertive, cooperative) acts through regulation rules instead.
   conflictMode:
     collaborating:
+      other_reliability_to_co_regulation: 1.2
+    accommodating:
       fawn_accommodate_pathways: 1.3
+      compliance_connections: 1.2
     competing:
       fight_assert_pathways: 1.3
     compromising:
@@ -1789,6 +1801,58 @@ distortions:
     negativeWeight: 1.0
     positiveWeight: 0.3
     targetCategories: [affect_systems, self_model]
+
+# Response competition — incompatible output tendencies inhibit each other while the
+# network settles, so conflicting inputs resolve towards the stronger tendency instead of
+# all tendencies co-activating. Each member is inhibited by `inhibition` x the summed positive
+# activation of the other members (within-level lateral inhibition, McClelland & Rumelhart
+# 1981). Competition preserves the rank order of the members; it sharpens the contrast.
+# Inhibition stays below 1 so the network keeps a single fixed point (no hysteresis).
+# The co-activation of members is the response conflict of Botvinick et al. (2001); a group
+# with a conflict_target feeds `conflict_gain` x that conflict to the target. Feeding goal
+# conflict to the BIS follows Gray & McNaughton (2000): the BIS is the conflict detector.
+# Group membership follows the cited models; inhibition and gain values are design
+# heuristics calibrated in CapsCalibrationTest, not published parameters.
+competition:
+  # Approach and avoidance systems inhibit each other, and their concurrent activation is the
+  # goal conflict that activates the BIS (Gray & McNaughton 2000; Corr 2004, joint subsystems).
+  - id: motivational_conflict
+    members: [BAS_activation, FFFS_activation]
+    inhibition: 0.3
+    conflict_target: BIS_activation
+    conflict_gain: 2.0
+  # Defensive direction: approach (BAS) versus the defensive responses (FFFS fight / flight /
+  # freeze, Gray & McNaughton 2000), behavioural withdrawal, BIS risk assessment
+  # (cautious approach) and appeasement (fawn; Walker 2013). Only one can be enacted at a time.
+  - id: defensive_direction
+    members: [approach, cautious_approach, withdraw, fight, flight, freeze, fawn]
+    inhibition: 0.4
+  # Dominance versus submission (interpersonal circumplex agency axis; Wiggins 1979).
+  - id: dominance
+    members: [assert, submit]
+    inhibition: 0.4
+  # Trust versus distrust and approach versus distance in attachment (Bowlby 1969).
+  - id: trust_stance
+    members: [trust, distrust]
+    inhibition: 0.4
+  - id: proximity
+    members: [proximity_seek, distance_maintain]
+    inhibition: 0.4
+  # Persisting versus disengaging from a goal (Carver & Scheier 1998).
+  - id: persistence
+    members: [persist, abandon]
+    inhibition: 0.4
+  # Compliance versus reactance (Brehm 1966) and self-direction versus dependence (Deci & Ryan 1985).
+  - id: compliance
+    members: [comply, rebel]
+    inhibition: 0.4
+  - id: self_direction
+    members: [self_direct, depend]
+    inhibition: 0.4
+  # Exploration versus exploitation (March 1991; Cohen, McClure & Yu 2007).
+  - id: exploration
+    members: [explore, consolidate]
+    inhibition: 0.4
 
 # Weight update parameters (from §5)
 weight_update:

@@ -66,11 +66,14 @@ class DispositionAttractorDifferentiationTest {
         var mapper = new DispositionWeightMapper(topology);
         var state = mapper.initializeWeights("t1", "agent-1", disposition);
 
+        // An ambiguous situation (reward under social threat): which response wins is the
+        // disposition's if-then signature (Mischel & Shoda 1995). A situation that does not
+        // engage approach or caution at all cannot differentiate them: dispositions shape how a
+        // node responds to its inputs, they do not activate it on their own.
         var settler = new CapsSettler(topology);
         return settler.settle(state, Map.of(
-                "secure_attachment", 0.5,
-                "acceptance", 0.4,
-                "mastery", 0.3));
+                "reward", 0.6,
+                "social_threat", 0.6));
     }
 
     private double strengthOf(SettlingResult result, String nodeId) {

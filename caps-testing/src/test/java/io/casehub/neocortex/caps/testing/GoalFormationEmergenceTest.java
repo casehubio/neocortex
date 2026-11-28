@@ -186,8 +186,10 @@ class GoalFormationEmergenceTest extends CognitiveEmergenceTest {
 
             double compFight   = compResult.activations().getOrDefault("fight", 0.0);
             double avoidFight  = avoidResult.activations().getOrDefault("fight", 0.0);
-            double compFlight  = compResult.activations().getOrDefault("flight", 0.0);
-            double avoidFlight = avoidResult.activations().getOrDefault("flight", 0.0);
+            // A tendency below zero is suppressed by its competitors, not "fleeing less", so only
+            // the active (positive) part is compared.
+            double compFlight  = Math.max(0.0, compResult.activations().getOrDefault("flight", 0.0));
+            double avoidFlight = Math.max(0.0, avoidResult.activations().getOrDefault("flight", 0.0));
 
             assertThat(compFight).as("Competitive agent fights more than avoidant")
                                  .isGreaterThan(avoidFight);

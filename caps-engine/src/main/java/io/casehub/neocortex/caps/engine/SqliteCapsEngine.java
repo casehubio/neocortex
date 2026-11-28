@@ -1,5 +1,10 @@
 package io.casehub.neocortex.caps.engine;
 
+import io.casehub.neocortex.caps.StaleCapsStateException;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.UnaryOperator;
+
 import com.zaxxer.hikari.HikariDataSource;
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsEngine;
@@ -26,6 +31,7 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
     private final CapsWeightUpdater weightUpdater;
     private final DispositionWeightMapper dispositionMapper;
     private final HikariDataSource dataSource;
+    private final Map<String, ReentrantLock> agentLocks = new ConcurrentHashMap<>();
 
     public SqliteCapsEngine(String dbPath) {
         this.topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
@@ -52,16 +58,80 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
         }
     }
 
+    /**
+     * Optimistic compare-and-set on the generation (see {@link CapsEngine}). Writers in this JVM
+     * are serialised per agent; the conditional UPDATE also detects writers in other processes.
+     */
     @Override
     public void saveState(AgentCapsState state) {
+        withAgentLock(state.tenantId(), state.agentId(), () -> {
+            write(state, false);
+            return null;
+        });
+    }
+
+    @Override
+    public AgentCapsState initializeAgent(String tenantId, String agentId,
+                                           DispositionAxes disposition) {
+        return reset(dispositionMapper.initializeWeights(tenantId, agentId, disposition));
+    }
+
+    @Override
+    public AgentCapsState initializeAgent(String tenantId, String agentId,
+                                          DispositionAxes disposition,
+                                          CopingDefaults copingDefaults) {
+        return reset(dispositionMapper.initializeWeights(tenantId, agentId, disposition, copingDefaults));
+    }
+
+    /** Load, update and save under the agent's lock, so concurrent writers in this JVM never conflict. */
+    @Override
+    public AgentCapsState updateAndSave(String tenantId, String agentId,
+                                        UnaryOperator<AgentCapsState> update) {
+        return withAgentLock(tenantId, agentId, () -> {
+            AgentCapsState current = loadState(tenantId, agentId);
+            if (current == null) {return null;}
+            write(update.apply(current), false);
+            return loadState(tenantId, agentId);
+        });
+    }
+
+    private AgentCapsState reset(AgentCapsState initial) {
+        return withAgentLock(initial.tenantId(), initial.agentId(), () -> {
+            long generation = write(initial, true);
+            return new AgentCapsState(initial.agentId(), initial.tenantId(), generation,
+                                      initial.weights(), initial.nodeStates());
+        });
+    }
+
+    /** Writes the state and returns the stored generation. */
+    private long write(AgentCapsState state, boolean force) {
         try (Connection conn = dataSource.getConnection()) {
             conn.setAutoCommit(false);
             try {
-                upsertAgent(conn, state.tenantId(), state.agentId(), state.generation());
+                long stored = loadGeneration(conn, state.tenantId(), state.agentId());
+                long next;
+                if (stored < 0) {
+                    next = force ? 0 : state.generation();
+                    insertAgent(conn, state.tenantId(), state.agentId(), next);
+                } else {
+                    if (force) {
+                        next = stored + 1;
+                    } else if (state.generation() < stored) {
+                        throw new StaleCapsStateException(state.tenantId(), state.agentId(),
+                                                          state.generation(), stored);
+                    } else {
+                        next = state.generation() > stored ? state.generation() : stored + 1;
+                    }
+                    if (!casGeneration(conn, state.tenantId(), state.agentId(), stored, next)) {
+                        throw new StaleCapsStateException(state.tenantId(), state.agentId(),
+                                                          state.generation(), loadGeneration(conn, state.tenantId(), state.agentId()));
+                    }
+                }
                 replaceWeights(conn, state.tenantId(), state.agentId(), state.weights());
                 replaceNodeStates(conn, state.tenantId(), state.agentId(), state.nodeStates());
                 conn.commit();
-            } catch (SQLException e) {
+                return next;
+            } catch (SQLException | RuntimeException e) {
                 conn.rollback();
                 throw e;
             } finally {
@@ -72,21 +142,14 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
         }
     }
 
-    @Override
-    public AgentCapsState initializeAgent(String tenantId, String agentId,
-                                           DispositionAxes disposition) {
-        AgentCapsState state = dispositionMapper.initializeWeights(tenantId, agentId, disposition);
-        saveState(state);
-        return state;
-    }
-
-    @Override
-    public AgentCapsState initializeAgent(String tenantId, String agentId,
-                                          DispositionAxes disposition,
-                                          CopingDefaults copingDefaults) {
-        AgentCapsState state = dispositionMapper.initializeWeights(tenantId, agentId, disposition, copingDefaults);
-        saveState(state);
-        return state;
+    private <T> T withAgentLock(String tenantId, String agentId, java.util.function.Supplier<T> action) {
+        ReentrantLock lock = agentLocks.computeIfAbsent(tenantId + "/" + agentId, k -> new ReentrantLock());
+        lock.lock();
+        try {
+            return action.get();
+        } finally {
+            lock.unlock();
+        }
     }
 
     @Override
@@ -147,14 +210,25 @@ public class SqliteCapsEngine implements CapsEngine, AutoCloseable {
         return nodeStates;
     }
 
-    private void upsertAgent(Connection conn, String tenantId, String agentId, long generation) throws SQLException {
+    private void insertAgent(Connection conn, String tenantId, String agentId, long generation) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
-            "INSERT INTO caps_agent_state (tenant_id, agent_id, generation) VALUES (?, ?, ?) ON CONFLICT(tenant_id, agent_id) DO UPDATE SET generation = ?")) {
+            "INSERT INTO caps_agent_state (tenant_id, agent_id, generation) VALUES (?, ?, ?)")) {
             ps.setString(1, tenantId);
             ps.setString(2, agentId);
             ps.setLong(3, generation);
-            ps.setLong(4, generation);
             ps.executeUpdate();
+        }
+    }
+
+    private boolean casGeneration(Connection conn, String tenantId, String agentId,
+                                  long expected, long next) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+            "UPDATE caps_agent_state SET generation = ? WHERE tenant_id = ? AND agent_id = ? AND generation = ?")) {
+            ps.setLong(1, next);
+            ps.setString(2, tenantId);
+            ps.setString(3, agentId);
+            ps.setLong(4, expected);
+            return ps.executeUpdate() == 1;
         }
     }
 

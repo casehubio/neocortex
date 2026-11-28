@@ -75,7 +75,8 @@ class SituationalNoiseFloorTest {
 
     @Test
     void uncalibratedDefaultFloorAlsoSubThreshold() {
-        var disposition = new DispositionAxes("collaborative", "bold", "flexible", "autonomous", "confrontational");
+        // DispositionAxes(socialOrient, ruleFollowing, riskAppetite, autonomy, conflictMode).
+        var disposition = new DispositionAxes("collaborative", "flexible", "bold", "autonomous", "confrontational");
         var mapper = new DispositionWeightMapper(topology);
         var state = mapper.initializeWeights("t1", "agent-2", disposition);
 

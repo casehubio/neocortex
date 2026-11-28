@@ -49,6 +49,14 @@ public class CbrCachingSituationDecorator implements SituationClassifier {
     static final String ENTITY_ID = "caps-classifier";
     static final MemoryDomain DOMAIN = new MemoryDomain("situation-classification");
 
+    /**
+     * One categorical field standing for every PID-5 facet and appraisal weight: a digest of the
+     * sorted {@code pid5.*} and {@code appraisal.*} metadata. Those keys vary (any subset of the
+     * facets), so they cannot each be schema fields; filtering on keys that are not in the schema
+     * makes the store reject the query, and every lookup then fell through to the LLM.
+     */
+    static final String PERSONALITY_KEY = "personality-key";
+
     private static final String[] DISPOSITION_KEYS = {
         "disposition.autonomy", "disposition.conflictMode",
         "disposition.riskAppetite", "disposition.ruleFollowing",
@@ -65,6 +73,7 @@ public class CbrCachingSituationDecorator implements SituationClassifier {
         FeatureField.categorical("disposition-riskAppetite"),
         FeatureField.categorical("disposition-autonomy"),
         FeatureField.categorical("disposition-conflictMode"),
+        FeatureField.categorical(PERSONALITY_KEY),
         FeatureField.categorical("valence"));
 
     private final SituationClassifier delegate;
@@ -146,13 +155,8 @@ public class CbrCachingSituationDecorator implements SituationClassifier {
                             CbrFilter.contains(val));
                     }
                 }
-                for (var entry : metadata.entrySet()) {
-                    if (entry.getKey().startsWith("pid5.") || entry.getKey().startsWith("appraisal.")) {
-                        query = query.withFilter(entry.getKey().replace('.', '-'),
-                            CbrFilter.contains(entry.getValue()));
-                    }
-                }
             }
+            query = query.withFilter(PERSONALITY_KEY, CbrFilter.contains(personalityKey(metadata)));
             return cbrStore.retrieveSimilar(query, CbrFeatureRecord.class);
         } catch (Exception e) {
             LOG.log(Level.WARNING, "CBR lookup failed, falling back to LLM", e);
@@ -176,6 +180,7 @@ public class CbrCachingSituationDecorator implements SituationClassifier {
                 "cognitiveKind", FeatureValue.string(cognitiveKind),
                 "model-version", FeatureValue.string(modelVersion)));
             addPersonalityFeatures(features, metadata);
+            features.put(PERSONALITY_KEY, FeatureValue.string(personalityKey(metadata)));
             features.put("valence", FeatureValue.string(classifyValence(activations)));
 
             var record = new CbrFeatureRecord(description, solution,
@@ -207,6 +212,26 @@ public class CbrCachingSituationDecorator implements SituationClassifier {
                 .filter(e -> e.getKey().startsWith("appraisal."))
                 .forEach(e -> features.put(
                         e.getKey().replace('.', '-'), FeatureValue.string(e.getValue())));
+    }
+
+    /** Digest of the sorted PID-5 and appraisal metadata; empty when there is none. */
+    static String personalityKey(Map<String, String> metadata) {
+        if (metadata == null) {return "";}
+        var entries = metadata.entrySet().stream()
+                              .filter(e -> e.getKey().startsWith("pid5.") || e.getKey().startsWith("appraisal."))
+                              .sorted(Map.Entry.comparingByKey())
+                              .toList();
+        if (entries.isEmpty()) {return "";}
+        try {
+            var digest = MessageDigest.getInstance("SHA-256");
+            for (var e : entries) {
+                digest.update((e.getKey() + "=" + e.getValue()).getBytes(StandardCharsets.UTF_8));
+                digest.update((byte) 0);
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 not available", e);
+        }
     }
 
     static String classifyValence(List<SituationActivation> activations) {

@@ -33,11 +33,14 @@ class DispositionVocabularyTest {
     }
 
     @Test
-    void autonomousBehavesLikeLegacyIndependent() {
-        assertThat(state("autonomous").nodeStates()).isEqualTo(state("independent").nodeStates());
-        assertThat(state("high").nodeStates()).isEqualTo(state("independent").nodeStates());
-        assertThat(state("directed").nodeStates()).isEqualTo(state("dependent").nodeStates());
-        assertThat(state("low").nodeStates()).isEqualTo(state("dependent").nodeStates());
+    void legacyAutonomyLevelsMapToCanonicalTerms() {
+        // "independent" / "dependent" are social-orientation words, not autonomy terms: they are
+        // unknown on this axis and therefore neutral (see DispositionVocabularyContractTest).
+        assertThat(full("collaborative", "principled", "measured", "high", "collaborating"))
+                .isEqualTo(full("collaborative", "principled", "measured", "autonomous", "collaborating"));
+        assertThat(full("collaborative", "principled", "measured", "low", "collaborating"))
+                .isEqualTo(full("collaborative", "principled", "measured", "directed", "collaborating"));
+        assertThat(state("independent").nodeStates()).isEqualTo(state("semi-autonomous").nodeStates());
     }
 
     @Test
@@ -49,12 +52,11 @@ class DispositionVocabularyTest {
 
     @Test
     void legacyTermsMapToCanonicalOnes() {
-        assertThat(full("cooperative", "principled", "cautious", "semi-autonomous", "competitive").nodeStates())
-                .isEqualTo(full("collaborative", "principled", "conservative", "semi-autonomous", "competing")
-                        .nodeStates());
-        assertThat(full("collaborative", "principled", "measured", "semi-autonomous", "avoidant").nodeStates())
-                .isEqualTo(full("collaborative", "principled", "measured", "semi-autonomous", "avoiding")
-                        .nodeStates());
+        // Whole state, weights included: the YAML weight modifiers are looked up by canonical term too.
+        assertThat(full("cooperative", "principled", "cautious", "semi-autonomous", "competitive"))
+                .isEqualTo(full("collaborative", "principled", "conservative", "semi-autonomous", "competing"));
+        assertThat(full("collaborative", "principled", "measured", "semi-autonomous", "avoidant"))
+                .isEqualTo(full("collaborative", "principled", "measured", "semi-autonomous", "avoiding"));
     }
 
     @Test

@@ -82,13 +82,13 @@ class CapsTeachingSignalTest {
 
     @Test
     void learningConvergesOnTheTargetActivation() {
-        // 0.5 and 0.9 sit either side of the distortion gate on affect nodes. The gate is a
-        // step (activation jumps from about 0.6 to about 0.8 when it opens), so teaching values
-        // inside that jump are not reachable by any weight; that is a property of the settler.
+        // 0.7 sits inside the range where the distortion gate on affect nodes opens. With a
+        // step gate it was unreachable by any weight (activation jumped from about 0.6 to 0.8);
+        // with a smooth gate every value in between is reachable.
         var inputs = Map.of("social_threat", 1.0);
-        for (double target : new double[]{0.5, 0.9}) {
+        for (double target : new double[]{0.5, 0.7, 0.9}) {
             var learned = learn(freshState(), inputs, Map.of("BIS_activation", target), 300);
-            assertThat(settled(learned, inputs, "BIS_activation")).isCloseTo(target, within(0.05));
+            assertThat(settled(learned, inputs, "BIS_activation")).as("target %s", target).isCloseTo(target, within(0.05));
         }
     }
 

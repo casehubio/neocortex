@@ -10,8 +10,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class CapsSettlerConvergenceTest {
 
+    /**
+     * Strong reward under strong threat used to be expected to oscillate: with additive
+     * superposition nothing resolved the conflict. With response competition (Gray &amp;
+     * McNaughton 2000; McClelland &amp; Rumelhart 1981) the network settles on one tendency.
+     */
     @Test
-    void competingInputsProduceOscillationNotConverged() {
+    void competingInputsSettleOnOneTendency() {
         var topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
         var settler = new CapsSettler(topology);
         var mapper = new DispositionWeightMapper(topology);
@@ -23,10 +28,11 @@ class CapsSettlerConvergenceTest {
             "reward", 0.9
         ));
 
-        if (result.iterations() >= 20) {
-            assertThat(result.convergence())
-                .as("competing strong inputs should not falsely converge")
-                .isNotEqualTo(ConvergenceType.CONVERGED);
-        }
+        assertThat(result.convergence()).isEqualTo(ConvergenceType.CONVERGED);
+        double approach = result.activations().get("approach");
+        double strongestDefence = java.util.stream.Stream.of("flight", "fight", "freeze", "withdraw", "cautious_approach")
+                .mapToDouble(n -> result.activations().get(n)).max().orElseThrow();
+        assertThat(Math.max(approach, strongestDefence))
+                .isGreaterThan(4 * Math.max(0.0, Math.min(approach, strongestDefence)));
     }
 }

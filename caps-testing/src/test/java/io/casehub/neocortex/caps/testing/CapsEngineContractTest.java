@@ -1,5 +1,7 @@
 package io.casehub.neocortex.caps.testing;
 
+import io.casehub.neocortex.caps.StaleCapsStateException;
+
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsEngine;
@@ -22,6 +24,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.within;
 
 public abstract class CapsEngineContractTest {
@@ -155,9 +158,11 @@ public abstract class CapsEngineContractTest {
         double moderateDivergence = planfulGap - avoidantGap;
         double strongDivergence   = strongPlanfulGap - strongAvoidantGap;
 
-        assertThat(moderateDivergence)
-                .as("coping bias effect is consistent across threat levels (feedback loops equalize)")
-                .isCloseTo(strongDivergence, within(1e-4));
+        // Coping tendencies are accessibility (an input gain), so the same bias matters more
+        // when the situation drives the coping nodes harder.
+        assertThat(strongDivergence)
+                .as("coping bias effect does not shrink under stronger threat")
+                .isGreaterThanOrEqualTo(moderateDivergence);
     }
 
 
@@ -185,6 +190,91 @@ public abstract class CapsEngineContractTest {
 
         AgentCapsState loaded = engine.loadState("t1", "agent1");
         assertThat(loaded.generation()).isEqualTo(1);
+    }
+
+    @Test
+    void savingAStateDerivedFromTheStoredGenerationAdvancesIt() {
+        var disposition = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
+        engine.initializeAgent("t1", "agent1", disposition);
+
+        AgentCapsState loaded = engine.loadState("t1", "agent1");
+        AgentCapsState learned = engine.updateWeights(loaded,
+                new WeightUpdateContext(Map.of("reward", 0.8), 0.3, 1.0, 1.0, "continuous"));
+        assertThat(learned.generation()).as("updateWeights keeps the generation it was derived from")
+                                        .isEqualTo(loaded.generation());
+        engine.saveState(learned);
+
+        assertThat(engine.loadState("t1", "agent1").generation()).isEqualTo(loaded.generation() + 1);
+    }
+
+    @Test
+    void aStaleWriteIsRejectedAndDoesNotOverwriteTheNewerState() {
+        var disposition = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
+        engine.initializeAgent("t1", "agent1", disposition);
+
+        // Two writers (say regulation and consolidation) load the same version.
+        AgentCapsState regulation = engine.loadState("t1", "agent1");
+        AgentCapsState consolidation = engine.loadState("t1", "agent1");
+
+        AgentCapsState consolidated = engine.updateWeights(consolidation,
+                new WeightUpdateContext(Map.of("reward", 0.8), 0.3, 1.0, 1.0, "continuous"));
+        engine.saveState(consolidated);
+
+        AgentCapsState regulated = engine.updateWeights(regulation,
+                new WeightUpdateContext(Map.of("physical_threat", 0.8), 0.3, -1.0, 1.0, "continuous"));
+        assertThatThrownBy(() -> engine.saveState(regulated)).isInstanceOf(StaleCapsStateException.class);
+
+        assertThat(engine.loadState("t1", "agent1").weights()).isEqualTo(consolidated.weights());
+    }
+
+    @Test
+    void updateAndSaveKeepsBothWritersChanges() throws Exception {
+        var disposition = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
+        engine.initializeAgent("t1", "agent1", disposition);
+        var reward = new WeightUpdateContext(Map.of("reward", 0.8), 0.3, 1.0, 1.0, "continuous");
+        var threat = new WeightUpdateContext(Map.of("physical_threat", 0.8), 0.3, -1.0, 1.0, "continuous");
+
+        int writers = 8;
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(writers);
+        var start = new java.util.concurrent.CountDownLatch(1);
+        var futures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
+        for (int i = 0; i < writers; i++) {
+            var ctx = i % 2 == 0 ? reward : threat;
+            futures.add(pool.submit(() -> {
+                start.await();
+                return engine.updateAndSave("t1", "agent1", s -> engine.updateWeights(s, ctx));
+            }));
+        }
+        start.countDown();
+        for (var f : futures) {f.get();}
+        pool.shutdown();
+
+        // Replaying the same updates serially on a fresh agent gives the same weights only if
+        // no update was lost (each touches different connections, so order does not matter).
+        engine.initializeAgent("t1", "serial", disposition);
+        for (int i = 0; i < writers; i++) {
+            var ctx = i % 2 == 0 ? reward : threat;
+            engine.updateAndSave("t1", "serial", s -> engine.updateWeights(s, ctx));
+        }
+        var concurrent = engine.loadState("t1", "agent1");
+        var serial = engine.loadState("t1", "serial");
+        assertThat(concurrent.generation()).isEqualTo(serial.generation());
+        for (var e : serial.weights().entrySet()) {
+            assertThat(concurrent.weights().get(e.getKey()).excitatory())
+                    .as(e.getKey()).isCloseTo(e.getValue().excitatory(), within(1e-9));
+        }
+    }
+
+    @Test
+    void reinitialisingAnAgentInvalidatesEarlierLoads() {
+        var disposition = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
+        engine.initializeAgent("t1", "agent1", disposition);
+        AgentCapsState before = engine.loadState("t1", "agent1");
+
+        AgentCapsState reset = engine.initializeAgent("t1", "agent1", disposition);
+        assertThat(reset.generation()).isGreaterThan(before.generation());
+        assertThatThrownBy(() -> engine.saveState(before)).isInstanceOf(StaleCapsStateException.class);
+        engine.saveState(reset);
     }
 
     @Test
@@ -279,6 +369,7 @@ public abstract class CapsEngineContractTest {
         var state = engine.initializeAgent("t1", "zero-test",
                                            new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "collaborating"));
         var result = engine.settle(state, Map.of());
+        assertThat(result.attractors()).isEmpty();
         for (var entry : result.activations().entrySet()) {
             CapsNode node = engine.topology().nodes().get(entry.getKey());
             if (node != null && node.type() != NodeType.INPUT) {

@@ -46,13 +46,13 @@ public record CapsSettlingConfig(
         double minEffectiveDistortionThreshold,
 
         /**
-         * Margin above an output node's activation-function baseline for
-         * inclusion in settling results.
+         * Margin above an output node's no-input activation for inclusion in
+         * settling results.
          *
-         * The baseline is derived from the node's {@link io.casehub.neocortex.caps.NodeRange}:
-         * unipolar logistic rests at 0.5, bipolar tanh rests at 0.0.
-         * An output node is reported as a behavioral attractor only when
-         * its computed strength exceeds its baseline by at least this margin.
+         * The baseline is the activation the same agent settles to with no
+         * input (its tonic, dispositional level). An output node is reported as a
+         * behavioral attractor only when the situation raises it above that
+         * baseline by at least this margin.
          *
          * Higher = only strongly activated outputs are reported,
          * producing fewer but more decisive attractors; lower = weaker
@@ -102,9 +102,42 @@ public record CapsSettlingConfig(
          * collective computational properties like those of two-state neurons.
          * PNAS, 81(10), 3088-3092.
          */
-        double dampingFactor
+        double dampingFactor,
+
+        /**
+         * Width of the gate through which a cognitive distortion opens: closed at its effective
+         * threshold, fully open at threshold + width, smoothstep in between.
+         *
+         * A smooth gate keeps settled activation a continuous function of input, so every
+         * activation level is reachable by learning. Too narrow a gate, together with the
+         * distortion's own positive feedback, makes the fixed point bistable (a jump again).
+         *
+         * Range: (0, 1]. Default 0.7: the narrowest width (in steps of 0.1) at which the steepest
+         * settled-activation slope in CapsSettlerContinuityTest stops growing with sweep resolution
+         * for every distorted category; at 0.5 the self-model's multiplicative distortions make the
+         * fixed point bistable (a jump of about 0.19). Wider gates also mean a distortion is never
+         * fully open below |a| = 1, so its maximum multiplier is reached only in the limit.
+         * A design heuristic: the distortion literature gives
+         * no value for how abruptly a distortion engages.
+         */
+        double distortionGateWidth
 ) {
+    public CapsSettlingConfig {
+        if (!(distortionGateWidth > 0.0)) {
+            throw new IllegalArgumentException("distortionGateWidth must be positive");
+        }
+    }
+
+    /** Configuration with the default distortion gate width. */
+    public CapsSettlingConfig(double minEffectiveDistortionThreshold, double attractorStrengthMargin,
+                              double saturationActivationThreshold, double dampingFactor) {
+        this(minEffectiveDistortionThreshold, attractorStrengthMargin, saturationActivationThreshold,
+             dampingFactor, DEFAULT_DISTORTION_GATE_WIDTH);
+    }
+
+    public static final double DEFAULT_DISTORTION_GATE_WIDTH = 0.7;
+
     public static CapsSettlingConfig defaults() {
-        return new CapsSettlingConfig(0.05, 0.05, 0.99, 0.4);
+        return new CapsSettlingConfig(0.05, 0.05, 0.99, 0.4, DEFAULT_DISTORTION_GATE_WIDTH);
     }
 }

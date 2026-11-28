@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.casehub.neocortex.caps.CapsConnection;
 import io.casehub.neocortex.caps.CapsNode;
 import io.casehub.neocortex.caps.CapsTopology;
+import io.casehub.neocortex.caps.CompetitionGroup;
 import io.casehub.neocortex.caps.DispositionModifier;
 import io.casehub.neocortex.caps.DistortionDefinition;
 import io.casehub.neocortex.caps.DistortionEffect;
@@ -44,7 +45,8 @@ public class CapsTopologyLoader {
             root.path("disposition_modifiers"));
         List<DistortionDefinition> distortions = parseDistortions(root.path("distortions"));
         WeightUpdateParameters weightUpdate = parseWeightUpdate(root);
-        return new CapsTopology(version, nodes, connections, modifiers, distortions, weightUpdate);
+        List<CompetitionGroup> competition = parseCompetition(root.path("competition"), nodes);
+        return new CapsTopology(version, nodes, connections, modifiers, distortions, weightUpdate, competition);
     }
 
     private Map<String, CapsNode> parseNodes(JsonNode nodesNode) {
@@ -183,6 +185,28 @@ public class CapsTopologyLoader {
                 d.path("positiveWeight").asDouble(0.3),
                 parseStringList(d.path("targetCategories"))
             ));
+        }
+        return Collections.unmodifiableList(result);
+    }
+
+    private List<CompetitionGroup> parseCompetition(JsonNode node, Map<String, CapsNode> nodes) {
+        if (!node.isArray()) return List.of();
+        List<CompetitionGroup> result = new ArrayList<>();
+        for (JsonNode g : node) {
+            String id = g.path("id").asText();
+            List<String> members = parseStringList(g.path("members"));
+            for (String m : members) {
+                CapsNode n = nodes.get(m);
+                if (n == null || n.type() == NodeType.INPUT) {
+                    throw new IllegalArgumentException("Competition group " + id + ": " + m + " is not a mediating or output node");
+                }
+            }
+            String target = g.hasNonNull("conflict_target") ? g.path("conflict_target").asText() : null;
+            if (target != null && !nodes.containsKey(target)) {
+                throw new IllegalArgumentException("Competition group " + id + ": unknown conflict target " + target);
+            }
+            result.add(new CompetitionGroup(id, members, g.path("inhibition").asDouble(0.0),
+                                            target, g.path("conflict_gain").asDouble(0.0)));
         }
         return Collections.unmodifiableList(result);
     }

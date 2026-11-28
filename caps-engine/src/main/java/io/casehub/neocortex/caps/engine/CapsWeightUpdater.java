@@ -33,9 +33,13 @@ public class CapsWeightUpdater {
                                         .collect(Collectors.groupingBy(CapsConnection::to));
     }
 
-    /** Teaching values above this are treated as saturated, so the inverse activation stays finite. */
+    /**
+     * Activations beyond this magnitude are treated as saturated, for the teaching value and the
+     * observed activation alike, so the inverse activation stays finite and a node already at
+     * saturation is not pushed back by a teaching value that is also at saturation.
+     */
     private static final double MAX_TARGET_MAGNITUDE = 0.95;
-    private static final double MAX_OBSERVED_MAGNITUDE = 0.999;
+    private static final double MAX_OBSERVED_MAGNITUDE = MAX_TARGET_MAGNITUDE;
     private static final double ACTIVE_SOURCE_FLOOR = 0.01;
 
     /**
