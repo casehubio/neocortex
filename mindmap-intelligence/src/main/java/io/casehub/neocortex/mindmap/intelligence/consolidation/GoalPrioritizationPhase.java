@@ -34,7 +34,15 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
     private final Clock                 clock;
     private final GoalLifecycleConfig   config;
     private final List<AttentionSignal> pendingSignals = new ArrayList<>();
+    /** Per-pass guard: one signal per goal and category within a consolidation pass. */
     private final Set<String>           emittedSignals = new HashSet<>();
+    /**
+     * Conditions that are currently true and have already been signalled. A condition that
+     * simply persists (a goal that is still urgent, still decaying) is not news; it is
+     * signalled again only after it has cleared and come back.
+     */
+    private final Set<String>           latched        = new HashSet<>();
+    private final Set<String>           heldThisPass   = new HashSet<>();
 
     @Inject
     public GoalPrioritizationPhase(Instance<MindMapStore> store, Instance<GoalLifecycleConfig> config) {
@@ -103,11 +111,22 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                                  .filter(n -> "active".equals(n.property("status").orElse(null)))
                                                  .toList();
 
+        heldThisPass.clear();
         if (!activeGoals.isEmpty()) {
             prioritize(activeGoals, tenantId);
         }
 
         decay(goalNodes, tenantId);
+
+        String tenantPrefix = tenantId + "|";
+        latched.removeIf(key -> key.startsWith(tenantPrefix) && !heldThisPass.contains(key));
+    }
+
+    /** True the first time a condition is seen; false while it continues to hold. */
+    private boolean newlyTrue(String tenantId, String key) {
+        String scoped = tenantId + "|" + key;
+        heldThisPass.add(scoped);
+        return latched.add(scoped) && emittedSignals.add(key);
     }
 
     private void prioritize(List<MindMapNode> activeGoals, String tenantId) {
@@ -138,7 +157,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
             String principalId = node.property("agent-id").orElse(null);
 
             String urgencyKey = node.id() + ":URGENCY_SPIKE";
-            if (urgency > urgencySpikeThreshold() && emittedSignals.add(urgencyKey)) {
+            if (urgency > urgencySpikeThreshold() && newlyTrue(tenantId, urgencyKey)) {
                 pendingSignals.add(new AttentionSignal(
                         principalId, tenantId, SignalCategory.URGENCY_SPIKE,
                         node.id(), node.name(), urgency,
@@ -186,7 +205,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                                     "abandonment-reason", "Extended inactivity with declining affect")),
                                      tenantId);
                 }
-                if (emittedSignals.add(decayKey)) {
+                if (newlyTrue(tenantId, decayKey)) {
                     pendingSignals.add(new AttentionSignal(
                             principalId, tenantId, SignalCategory.DECAY_DETECTED,
                             node.id(), node.name(), 1.0 - conf.value(),
@@ -205,7 +224,7 @@ public class GoalPrioritizationPhase implements ConsolidationPhase {
                                              Map.of("status", "dormant")),
                                      tenantId);
                 }
-                if (emittedSignals.add(decayKey)) {
+                if (newlyTrue(tenantId, decayKey)) {
                     pendingSignals.add(new AttentionSignal(
                             principalId, tenantId, SignalCategory.DECAY_DETECTED,
                             node.id(), node.name(), 1.0 - conf.value(),

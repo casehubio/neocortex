@@ -341,6 +341,38 @@ class GoalPrioritizationPhaseTest {
     }
 
     @Test
+    void urgency_spike_is_signalled_once_while_it_persists_and_again_after_it_clears() {
+        var phase = new GoalPrioritizationPhase(store);
+        String id = store.addNode(NodeInput.of("Urgent task", goalSubgraphId)
+                                           .withProperties(Map.of("description", "test",
+                                                                  "status", "active",
+                                                                  "urgency", "0.95",
+                                                                  "agent-id", "agent-1",
+                                                                  "feasibility", "0.5")), TENANT);
+
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+        assertThat(phase.signals()).filteredOn(s -> s.category() == SignalCategory.URGENCY_SPIKE).hasSize(1);
+
+        // Still urgent on the next consolidation pass: nothing new happened, so no new signal.
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+        assertThat(phase.signals()).filteredOn(s -> s.category() == SignalCategory.URGENCY_SPIKE).isEmpty();
+
+        // Urgency drops, then rises again: that is a new spike.
+        store.updateNode(id, io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                .withPropertiesToSet(Map.of("urgency", "0.1")), TENANT);
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+        phase.signals();
+        store.updateNode(id, io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                .withPropertiesToSet(Map.of("urgency", "0.95")), TENANT);
+        phase.beginTick();
+        phase.run(TENANT, List.of());
+        assertThat(phase.signals()).filteredOn(s -> s.category() == SignalCategory.URGENCY_SPIKE).hasSize(1);
+    }
+
+    @Test
     void no_signal_when_urgency_below_threshold() {
         var phase = new GoalPrioritizationPhase(store);
 
