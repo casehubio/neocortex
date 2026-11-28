@@ -1,0 +1,716 @@
+# Longitudinal audit of the cognitive pipeline
+
+Date: 2026-11-28. Module: `cognition-longitudinal` (test-only).
+
+This report records what the long-run harness measured when it drove `CognitionCore.tick` through scripted
+runs of 160 to 631 ticks (and one 16-day run of 384 hourly ticks), and what those numbers say about how
+signals flow, balance, saturate and recover over time. Every number below was produced by a run of this
+module on 2026-11-28; the per-tick series are in `cognition-longitudinal/target/longitudinal/*.csv` and the
+printed tables in `cognition-longitudinal/target/longitudinal/<TestClass>.txt`.
+
+The language model in these runs is scripted (`ScriptedModel`): the appraisal "model" returns a fixed
+stimulus-evaluation vector per kind of situation, the regulation "model" returns a strategy and a fixed
+effectiveness. Nothing here says anything about how a real model would appraise these events or use the
+prompt. What the runs do show is what the deterministic pipeline does with a given appraisal over time.
+
+## 1. What was run
+
+### 1.1 Build and harness
+
+- The module resolves `casehub-neocortex-cognition` from `~/.m2`. The jar used was installed at 18:25 on
+  2026-11-28 by another process from the working tree, i.e. commit `ba51ff1` plus uncommitted changes
+  (social inference, a change in `EmotionRegulationTickParticipant`). Source line numbers in this report are
+  against the working tree at the time of writing; `cognition` was being edited concurrently, so a few may
+  have moved by a handful of lines. Method names are given alongside.
+- `LongRunPipeline` assembles the pipeline by hand through `CognitivePipelineBuilder`, as
+  `CognitionCoreFactory` does from its default beans: mood, drives (four sources), user model, mental model,
+  strategy learning, narrative, goals, inner life (not ticked), appraisal (`LlmAppraisalStrategy` over the
+  scripted model) with entity-aware concern salience, CAPS (`InMemoryCapsEngine`, rule-based situation
+  classifier), regulation and coping, situational personality, dissonance (participant only), resource pool,
+  search budget, curiosity, gut feeling, the mood persister. Stores are in-memory (memory, MindMap, CBR).
+- `CognitionConfig.all()` is used. The core's own manifest (S01 output) reports these flags as enabled but
+  not wired: `entity-knowledge, perspective-comparison, domain-activation, sub-thoughts,
+  interaction-dynamics, anticipation, social-inference` (interaction dynamics is wired in S05b-C and S12-C/D,
+  anticipation in S12-A/B/C/E). Journal, snapshot store, proactive regulation and idle-state eviction are not
+  wired. Memory hygiene is a no-op stub; the reflection source returns nothing; the temporal index is empty.
+- Clock: a `SimClock` advanced by hand. Components that accept a `Clock` get it (mood through its
+  package-private constructor, mental model, strategy, drives, goals, temporal focus, situational
+  personality by reflection, interaction dynamics, anticipation). The appraisal participant stays on the wall
+  clock except in S05b-B and when interaction dynamics is wired. Everything that calls `Instant.now()`
+  directly reads the wall clock (section 4, finding E, and the appendix).
+
+### 1.2 Scenarios
+
+| Scenario | Ticks | Step | Stream | Profile(s) |
+|---|---|---|---|---|
+| S01 idle | 501 | 1 min | nothing | neutral |
+| S02 steady stream | 600 | 1 min | 300 mild positive (or mild negative) exchanges with sam, then 300 quiet | neutral |
+| S03 alternating | 500 | 1 min | 400 exchanges alternating mild good / mild bad, then 100 quiet | neutral |
+| S04 shock | 631 | 1 min | 30 quiet, one attack (relevance 1.0, conduciveness -0.95), 600 quiet | neutral |
+| S05 repetition | 160 | 1 min | same insult from mara x50, same neutral remark x50, 60 quiet | neutral |
+| S05b repetition x3 | 160 | 1 min | as S05: A interaction dynamics off; B off, appraisal on sim clock; C on | neutral |
+| S06 two agents | 300 rounds | 1 min per round | ava: good exchange every 3rd round; ben: insult every 2nd round to 200, attack at 100 | neutral, hostile-labile |
+| S07 personality | 300/300/200/60 | 1 min | S02 pos, S02 neg (150 exchanges each), S04, S05 | 4 profiles |
+| S08 learning | 600 episodes; 300 ticks | -; 2 min | A: CAPS settle+update, 300 harm then 300 safety. B: 300 threats through the full tick | neutral |
+| S09 consolidation | 7 passes | 30 min per experience | 210 experiences about 8 subjects; experience consolidation + behavioural synthesis once a day | neutral |
+| S10 relationship arc | 80 | 2 min | 20 friendly, betrayal, 15 cold, apology, 23 repair, 20 quiet | neutral |
+| S11 prompt over time | 160 + 80 | as S05, S10 | the prompt rendered every 10th tick | neutral |
+| S12 anticipation (new) | 384 | 1 h | dreaded "final exam" (pleasure -0.8, stated) 14 days ahead; outcome observed 1 h after it (A bad, B cancelled), C adds interaction dynamics and an insult every 4 h from day 7 to the exam, D the insults without the exam, E bad news 6 h before | neutral |
+
+## 2. Test status
+
+57 tests in the module (DefaultsProbeTest is tagged `probe` and not run): 31 pass, 26 are disabled. Each
+disabled test states an expected property that does not hold, with the measured numbers in its reason.
+All 26 were also run with `@Disabled` deactivated
+(`-Djunit.jupiter.conditions.deactivate=org.junit.*DisabledCondition`): all 26 still fail, so every finding
+they encode is still present in this build.
+
+Harness changes made for this audit: printed output now also goes to `target/longitudinal/<Test>.txt`
+(`Report`); CSV cells no longer break on embedded newlines; S09's bound on attractor nodes was wrong (see
+finding D3) and flaky; S12 was added; S05b records irritation, patience, sensitisation and boredom; S01,
+S02 and S06 print state censuses and the largest two-agent difference. The module's pom now declares
+`cognition`'s direct dependencies itself, because the installed `cognition` POM references
+`casehub-neocortex-social-inference` without a version that the installed parent manages, and Maven then
+drops all of `cognition`'s transitive dependencies.
+
+## 3. Measured results
+
+### 3.1 S01 idle (501 ticks)
+
+Every recorded variable is constant from the first tick: P 0.000, A 0.100, D 0.000 (the neutral profile's
+derived baseline), drive composite 0.081, search breadth 0.155, convergence 0.175, pool 0. No model call.
+The only map that grows after the first tick is `DriveOrchestrator.preTickBaselines` (0 to 1, once). One
+MindMap node (the situational personality state) and two memories exist after the first tick and no more
+are written.
+
+### 3.2 S02 steady stream (300 exchanges, then 300 quiet minutes)
+
+| | mild positive | mild negative |
+|---|---|---|
+| first exchange P / A / D | +0.222 / 0.276 / -0.072 | -0.056 / 0.187 / +0.028 |
+| settled P / A / D (mean of exchanges 250-300) | **+0.854 / 0.914 / -0.615** | -0.401 / 0.601 / +0.287 |
+| exchanges until P within 0.01 of settled | 14 | 22 |
+| P half-life after the stream | 14 min | 14 min |
+| P back within 0.01 of baseline | +90 min | +74 min |
+| A half-life / back within 0.01 | 14 min / +88 min | 14 min / +80 min |
+| resource pool after 1 / 100 / 300 exchanges; 300 min after | 0 / 0 / 0; 0 | 0.0036 / 0.2322 / 0.4385; **0.4385** |
+| affiliation drive at 1.0 (stream ticks) | 9 of 300 | **299 of 300**, still 1.000 at minute 600 |
+| familiarity / stage at end | 0.968 / confidant | 0.242 / acquaintance |
+| largest CAPS weight at 0 / 200 / 225 / 300 / 600 | 0.600 throughout | 0.600 / 1.095 / 1.214 / **1.492** / 1.492 |
+| drive composite: stream mean / at minute 600 (idle 0.081) | 0.510 / 0.081 | 0.307 / **0.265** |
+| search breadth / convergence at minute 600 (idle 0.155 / 0.175) | 0.179 / 0.175 | **0.276 / 0.320** |
+| memories at 1 / 100 / 300 / 450 / 600 ticks | 2 / 101 / 301 / 376 / 451 | same |
+| model calls (negative run) | | appraisal 300, regulation 300, BDI extraction 300, other 6 |
+
+Over the negative run these per-run containers grew and do not shrink: `AppraisalTickParticipant.lastSeen`
+0 to 301 entries (one per distinct observation text), habituation `observationCounts` 300 stimuli,
+MindMap nodes 0 to 301 (one regulation-history node per regulated exchange), CBR cases 0 to 299, memories
+0 to 452.
+
+### 3.3 S03 alternating good and bad (400 exchanges, 100 quiet)
+
+Mean P over the stream **+0.477** (+0.532 after a good exchange, +0.422 after a bad one); mean A 0.761,
+mean D -0.233. The first good exchange moves P by +0.222, the first bad one by -0.079. The emotion mapper
+gives the good event a summed intensity of 0.77 and the equal-and-opposite bad event 0.44 (ADMIRATION 0.55
+against ANGER and DISAPPOINTMENT 0.22 each). Mood comes back (P 0.021 at +60 min, 0.003 at +100). The
+pool ends at 0.356 and stays; the largest CAPS weight goes 0.600 to 1.094 (sum 65.115 to 65.959) and stays.
+
+### 3.4 S04 one overwhelming event (recovery after the attack at minute 30)
+
+| variable | before | peak | half back at | back within 0.01 at |
+|---|---|---|---|---|
+| P | 0.000 | -0.304 | +14 min | +70 min |
+| A | 0.100 | 0.815 | +14 min | +86 min |
+| D | 0.000 | -0.204 | +14 min | +62 min |
+| autonomy drive | 0.020 | 0.552 | +4 min | +59 min |
+| drive composite | 0.081 | 0.263 | +6 min | +47 min |
+| felt emotion (current appraisal) | 0 | FEAR 0.950 | never | never (FEAR 0.950 at +600) |
+| search laterality | 0.075 | 0.000 | never | never (0.000 at +600) |
+| search convergence | 0.175 | 0.265 | +18 min | never (0.200 at +600) |
+| reading of sam (ToM distressed) | - | 0.711 | never | never (DISTRESSED 0.711 at +600) |
+| prompt contains the regulation wording | no | yes | never | never |
+| resource pool | 0 | 0.0281 | never | never (0.0281 at +600) |
+| situational STRESS intensity | 0 | 0 | - | - |
+| memories | 1 | - | - | 37 at +70, 152 at +300, 302 at +600 |
+
+The situational detector, given the evidence the core supplies at the attack, scores STRESS exogenous 0.306,
+endogenous 0.711, total 0.415, below its `threshold_on` of 0.50. A good exchange ten hours after the attack
+is appraised JOY 0.220, ADMIRATION 0.550, **RELIEF 0.523**.
+
+### 3.5 S05 / S05b repetition (50 insults, 50 neutral remarks, 60 quiet)
+
+| row | A peak | B peak | C peak | A effort | C effort | A P | C P | A A | C A | A pool | C pool | A neg | C neg | A familiarity | C familiarity |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1st insult | 0.560 | 0.560 | 0.560 | 0.186 | 0.186 | -0.119 | -0.122 | 0.383 | 0.391 | 0.011 | 0.010 | 0 | 0 | - | - |
+| 10th | 0.244 | 0.249 | 0.948 | 0.083 | 0.413 | -0.383 | -0.791 | 0.825 | **0.993** | 0.051 | 0.117 | 9 | 10 | 0.118 | 0.125 |
+| 20th | 0.097 | 0.101 | 0.987 | 0.153 | 0.394 | -0.310 | -0.720 | 0.710 | 0.967 | 0.117 | 0.206 | 14 | 20 | 0.207 | 0.167 |
+| 50th | 0.006 | 0.007 | 0.991 | 0.150 | 0.313 | -0.096 | -0.723 | 0.307 | 0.967 | 0.298 | 0.371 | 14 | 50 | 0.356 | 0.208 |
+| 10th neutral | 0.000 | 0.000 | 1.000 (ANGER) | 0 | 0.297 | -0.058 | -0.817 | 0.226 | 0.939 | 0.298 | 0.409 | 14 | 60 | 0.377 | 0.214 |
+| 50th neutral | 0.000 | 0.000 | 1.000 (ANGER) | 0 | 0.240 | -0.008 | -0.835 | 0.117 | 0.954 | 0.298 | 0.522 | 14 | 100 | 0.422 | 0.227 |
+| +60 quiet | 0.000 | 0.000 | 1.000 (stale) | 0 | 0 | 0.000 | -0.091 | 0.101 | 0.200 | 0.298 | 0.522 | 14 | 100 | 0.422 | 0.227 |
+
+A: interaction dynamics not wired; B: not wired, appraisal on the simulated clock; C: wired. Stage under A:
+stranger, acquaintance from the 22nd insult, familiar from the 28th neutral remark. ToM reads mara as
+POSITIVE (0.452) for all 50 insults in A and C.
+
+Interaction state in C (partner mara):
+
+| row | peak | irritation | patience | sensitisation | trajectory | boredom |
+|---|---|---|---|---|---|---|
+| 1st insult | REPROACH 0.560 | 0.182 | 0.958 | 0.54 | INSUFFICIENT | 0.075 |
+| 3rd | REPROACH 0.754 | 0.534 | 0.845 | 1.60 | STEADY | 0.359 |
+| 10th | REPROACH 0.948 | 0.961 | 0.343 | 5.63 | ESCALATING | 0.490 |
+| 20th | ANGER 0.987 | 0.983 | **0.000** | 8.46 | STEADY | 0.493 |
+| 50th | ANGER 0.991 | 0.988 | 0.000 | 8.54 | STEADY | 0.493 |
+| 1st neutral | ANGER 1.000 | 0.978 | 0.000 | 8.10 | DE_ESCALATING | 0.544 |
+| 50th neutral | ANGER 1.000 | 0.966 | 0.000 | 4.82 | STEADY | 0.610 |
+| +20 quiet | (stale) | 0.503 | 0.487 | 1.27 | STEADY | 0.224 |
+| +60 quiet | (stale) | 0.124 | 0.865 | 0.09 | STEADY | 0.030 |
+
+### 3.6 S06 two agents on one core
+
+Over 300 interleaved rounds, ava's trajectory on the shared core equals her trajectory alone on her own
+core exactly (largest difference over every numeric column 0). Ben's differs by at most 2.0e-7 (D, round 30;
+6.6e-7 on peak intensity in another run). The residue is wall-clock noise in habituation recovery (finding
+E), not leakage: it appears in an agent run alone too, varies from run to run, and stays at the seventh
+decimal.
+
+### 3.7 S07 four personalities (same scripted appraisals for every profile)
+
+| metric | neutral | anxious-cautious | bold-calm | hostile-labile | spread |
+|---|---|---|---|---|---|
+| resting P / A / D | 0.000 / 0.100 / 0.000 | -0.385 / 0.268 / -0.385 | +0.445 / -0.145 / +0.565 | +0.100 / 0.040 / +0.200 | 0.830 / 0.413 / 0.950 |
+| pos stream settled P / A / D | 0.854 / 0.914 / -0.615 | 0.469 / **1.000** / **-1.000** | **1.000** / 0.669 / -0.050 | 0.954 / 0.854 / -0.415 | |
+| neg stream settled P / A / D | -0.401 / 0.601 / 0.287 | -0.786 / 0.768 / -0.098 | +0.044 / 0.356 / 0.852 | -0.301 / 0.541 / 0.487 | |
+| neg stream affiliation | 1.000 | 1.000 | 1.000 | 0.772 | 0.228 |
+| neg stream pool at 150 | 0.301 | 0.000 | 0.000 | 0.000 | 0.301 |
+| shock: P / A / D | -0.304 / 0.815 / -0.204 | -0.689 / 0.983 / -0.589 | +0.141 / 0.570 / +0.361 | -0.204 / 0.755 / -0.004 | |
+| shock: change from resting P / A / D | -0.304 / +0.715 / -0.204 | -0.304 / +0.715 / -0.204 | -0.304 / +0.715 / -0.204 | -0.304 / +0.715 / -0.204 | **0** |
+| shock: P half-life | 14 | 14 | 14 | 14 | 0 |
+| shock: convergence | 0.200 | 0.244 | 0.264 | 0.001 | 0.263 |
+| insult intensity 1st / 10th / 50th | 0.560 / 0.244 / 0.006 | 0.560 / 0.458 / 0.188 | 0.560 / 0.133 / 0.000 | 0.560 / 0.130 / 0.000 | 0 / 0.328 / 0.188 |
+| insult: lowest P / highest A | -0.384 / 0.827 | -0.880 / **1.000** | +0.127 / 0.495 | -0.219 / 0.677 | |
+| pos stream curiosity / convergence | 0.463 / 0.585 | 0.431 / 0.683 | 0.619 / 0.530 | 0.638 / 0.229 | |
+
+### 3.8 S08 learning
+
+Part A (CAPS engine, threat inputs physical 0.8, psychological 0.6):
+
+| episode | phase | FFFS | BIS | punishment expectation | physical_threat->FFFS weight | its precision |
+|---|---|---|---|---|---|---|
+| 0 | harm | 0.510 | 0.306 | 0.000 | 0.550 | 10.00 |
+| 30 | harm | 0.735 | 0.697 | 0.000 | 0.820 | 0.42 |
+| 60 | harm | 0.798 | 0.797 | 0.000 | 0.913 | 2.63 |
+| 299 | harm | 0.799 | 0.799 | 0.000 | 0.917 | 26.6 |
+| 360 | safety | 0.751 | 0.024 | 0.000 | 0.917 | 26.6 |
+| 599 | safety | **0.751** | 0.010 | 0.000 | **0.917** | 26.6 |
+
+Part B (300 threat exchanges; COGNITIVE_CHANGE effectiveness 0.9, the other four strategies 0.2): every
+episode was pinned by the cascade before the model could choose: ATTENTIONAL_DEPLOYMENT 270,
+SITUATION_SELECTION 30, COGNITIVE_CHANGE 0. Regulation attractors before / after: attentional deployment
+0.559 / 0.148, situation selection 0.522 / 0.332, response modulation 0.225 / 0.225. Pool 0.012 (1st) to
+0.670 (271st). FEAR stays 0.56 throughout; mood P -0.664, A 0.886 from the 31st episode on.
+
+### 3.9 S09 consolidation over seven simulated days
+
+| day | experiences | COGNITIVE nodes | BEHAVIORAL nodes | CAPS weight sum |
+|---|---|---|---|---|
+| 0 | 30 | 30 | 27 | 65.115 |
+| 3 | 120 | 120 | 27 | 65.115 |
+| 6 | 210 | 210 | 27-28 (59 in one run) | 65.115 |
+
+All 210 experiences are kept and all 210 graduate, one node each. The behavioural attractor nodes are keyed
+by (CAPS output, agent, dominant input); this run had 28 distinct outputs of 51 and 1 distinct dominant input
+of 40. The count and which attractors appear vary between runs (iteration order over random ids).
+
+### 3.10 S10 relationship arc (one exchange every 2 minutes)
+
+| point | P | A | stage | ToM reading of sam | affiliation |
+|---|---|---|---|---|---|
+| after 1st friendly | +0.219 | 0.285 | - | POSITIVE 0.740 | 0.657 |
+| friendly 2-10 | | | stranger to familiar | POSITIVE | **1.000** ("1 of 1 neglected") |
+| 'friend' reached | | | at the 16th friendly exchange | | |
+| end of friendly (20) | +0.746 | 0.803 | friend | POSITIVE 0.740 | 0.788 |
+| betrayal | +0.428 | 0.857 | friend | NEUTRAL | 0.708 |
+| stage leaves 'friend' | | | after the betrayal and 5 cold exchanges | | |
+| end of cold (15) | -0.216 | 0.285 | familiar | NEUTRAL | 0.306 |
+| apology | -0.033 | 0.459 | familiar | POSITIVE 0.471 | 0.499 |
+| 'friend' again | | | 9 exchanges after the apology | | |
+| end of repair | **+0.769** | 0.830 | friend | POSITIVE 0.740 | 0.704 |
+
+The relational schema for sam is null at the end: nothing in the tick path writes it.
+
+### 3.11 S11 prompt over time
+
+Prompt size (characters) every 10th tick: S05 786, 1594 (rows 19-39), 1483, then 849-853 for rows 59-159;
+S10 between 655 and 1377. Over 16 samples of S05 the appraisal section has 2 distinct texts while the felt
+intensity goes 0.56 to 0.006 to nothing; the search-budget section 2; the drive section 4; the user-model
+section 9. Over 8 samples of S10: drives 7 distinct texts, appraisal 2, search budget 2, user model 4.
+Contradictions found inside one prompt: "Relationship stage: familiar" after 14 negative and 0 positive
+exchanges (S05, rows 79-159); the search budget saying the matter does not hold attention while the
+appraisal section's emotion is at 0.6 (S10, row 79); "Curiosity: 0.4 — no knowledge gaps" and "Affiliation:
+0.7 — 0 of 1 relationships neglected" (S10, row 20). Every section that has a preface addresses the actor
+("Consider this context in your response", "The strongest drive should steer what you choose to talk
+about", "Adjust your tone and depth accordingly", "Foreground the channels marked below", "A quick scan for
+the socially relevant signal, then move.").
+
+### 3.12 S12 anticipation of a dreaded dated event (new)
+
+Variant A (dread only), sampled at the start of each day; mood is the agent's after that tick:
+
+| day | held intensity | P | A | D | prompt |
+|---|---|---|---|---|---|
+| 0 | 0.160 | 0.000 | 0.100 | 0.000 | "Final exam is 2 weeks away. It is weighing on you a little." |
+| 1 | 0.170 | -0.054 | 0.151 | -0.037 | |
+| 7 | 0.268 | -0.085 | 0.180 | -0.057 | "7 days away. It is weighing on you a little." |
+| 11 | 0.434 | -0.138 | 0.229 | -0.093 | "3 days away" switches to "You are dreading it." during day 11 |
+| 13 | 0.628 | -0.199 | 0.287 | -0.134 | "Final exam is tomorrow. You are dreading it." |
+| 14, exam -1 h | 0.791 | -0.250 | 0.334 | -0.168 | "... an hour away. You are dreading it and it is hard to think about anything else." |
+| 14, exam time | **0.000** | -0.253 | 0.337 | -0.170 | (no section) |
+| 14, exam +1 h, news | 0.000 | -0.013 | 0.342 | -0.009 | |
+| 15 | 0 | 0.000 | 0.100 | 0.000 | |
+
+The anticipation section had 38 distinct texts over the 14 days (one per day, then one per hour on the last
+day); it changes in step with the held intensity. Its block tag is `[SOCIAL]`.
+
+The outcome:
+
+| variant | news | when | emotions | P before -> after |
+|---|---|---|---|---|
+| A | "the final exam went badly" | exam + 1 h | FEAR 0.72 | -0.253 -> -0.013 |
+| B | "the final exam has been cancelled" | exam + 1 h | JOY 0.63, HOPE 0.54, INTEREST 0.43 | -0.253 -> +0.158 |
+| E | "the final exam went badly" | exam - 6 h | FEAR 0.72, **FEARS_CONFIRMED 0.54** | -0.234 -> -0.155 |
+
+Two standing biases at once (C: anticipation plus irritation from an insult every 4 hours, days 7-14; D:
+the insults alone):
+
+| | anticipation bias P | irritation bias P (insult ticks) | settling P | lowest P | highest A |
+|---|---|---|---|---|---|
+| A | -0.051 (day 0) to -0.253 (exam -1 h) | - | = anticipation | -0.253 | 0.342 |
+| C | same | -0.037 (1st insult) to -0.072 (last) | -0.123 to -0.319 on insult ticks | -0.374 | 0.631 |
+| D | - | -0.037 to -0.072 | -0.037 to -0.072 on insult ticks, 0 between | -0.130 | 0.402 |
+
+The irritation bias is present only on the tick that carries the insult (43 of 384 ticks in C and D) and is
+gone on the next hourly tick. Biases add linearly; nothing pinned at the cube boundary. The gut feeling
+turns CAUTIOUS 0.39-0.40 at the outcome tick and stays at that value for the remaining 48 ticks of A, B, C
+and E; it fires in no other scenario. Memories: 398 after 384 ticks in A (about one mood record per tick,
+plus anticipatory affect records), 259 in D.
+
+## 4. Findings
+
+Each finding: what was observed, the numbers, the responsible code, a classification, and a suggested
+change. Classifications: **defect** (does not do what its own documentation or the evident intent says),
+**imbalance** (works, but one signal dominates or a symmetric case is asymmetric), **calibration question**
+(a parameter whose value decides the behaviour and whose basis was not checked here), **working as
+designed**. Where a parameter is labelled a design choice or a published finding in the code, that is said;
+otherwise "not checked".
+
+### A. Saturation and pinning
+
+**A1. Mild positive input drives mood close to the PAD boundary.** A stream of mild positive exchanges
+(relevance 0.55, conduciveness +0.40) settles at P +0.854, A 0.914, D -0.615 in 14 exchanges; for
+anxious-cautious A reaches 1.000 and D -1.000, for bold-calm P 1.000. The matching negative stream settles
+at P -0.401, A 0.601. Under interaction dynamics (S05b-C) arousal sits at 0.94-0.99 from the 5th insult to
+the 100th exchange. Code: one appraisal per exchange becomes one `DirectShift` of the intensity-weighted PAD
+of all emotions (`CognitionCore.bridgeAppraisalToMood`, `CognitionCore.java:1998-2015`;
+`AppraisalTickParticipant.bridgeToMood`), applied against a decay time constant of 20 minutes and a maximum
+displacement of 1.0 (`MoodConfig.defaults()`, `cognition-api/.../mood/MoodConfig.java:29-35`); the
+headroom damping in `MoodOrchestrator.dampenedAdd` (`MoodOrchestrator.java:204`) slows approach to the
+clamp but has no equilibrium short of it when one input arrives every minute. Calibration question (values
+not checked; the comments do not cite a source). Suggested change: set the per-signal gain and the decay
+constant from a target equilibrium (for example, a sustained mild input should settle near 0.3-0.4), and
+add a test that pins it; consider a maximum displacement below 1.0 so the cube edge is not reachable by
+ordinary events.
+
+**A2. Interaction dynamics saturates the anger family and patience.** In S05b-C the insult goes 0.560
+(1st) to 0.948 (10th) to 0.991 (50th); irritation 0.18 to 0.96 to 0.99; patience 0.96 to 0.34 to 0.000 by
+the 20th insult and stays at 0 for 80 exchanges. Then the neutral weather remark from the same partner is
+ANGER 1.000 on every one of its 50 repetitions (unwired: no emotion at all), each regulated, negative
+signals 50 to 100, P -0.72 to -0.84, pool 0.371 to 0.522. Code: anger is injected when a provoking act
+meets standing irritation and appraisal produced none, `InteractionModulation.java:107-114`, intensity
+`irritation x sensitisingWeight x (1 + ceiling x (1 - e^(-rate x sensitisation)))` capped at 1. Why a
+repeated neutral remark scores as provoking was not checked. Imbalance / defect: a remark with relevance
+0.30 and conduciveness 0 cannot be maximally angering. Suggested change: scale the injected anger by the
+act's own relevance and aversiveness, not only by irritation; give sensitisation a ceiling below the
+intensity bound.
+
+### B. Recovery: never, too fast, too slow
+
+**B1. The last appraisal is the agent's emotional state for ever** (defect). Ten hours after the attack the
+current appraisal is still FEAR 0.950; search laterality is still 0.000 (before 0.075) because
+`SearchBudgetTickParticipant.threatIntensity` (`SearchBudgetTickParticipant.java:293-301`) reads the
+AVOIDANCE tendency of that stale result; convergence settles at 0.200 instead of 0.175; sam is still read as
+DISTRESSED 0.711; the prompt still says "regulated by ATTENTIONAL_DEPLOYMENT". The same holds for the
+gut feeling in S12 (CAUTIOUS 0.40 for the 48 ticks after the exam). Mood, which this state fed, was back in
+70 minutes. Code: `AppraisalTickParticipant.currentResult` (`AppraisalTickParticipant.java:362`) returns the
+last result with no age; `freshResult` (`:372`) exists but most consumers use `currentResult`. Suggested
+change: give the current result an intensity that decays with time since the appraisal (for example with the
+mood time constant) and have consumers read the decayed value; drop it after a few time constants.
+
+**B2. A prospect held ten hours ago is still the prior** (defect). A good exchange ten hours after the
+attack carries RELIEF 0.523. Code: `ProspectEmotions.Prior.from(results.get(agentKey))`
+(`AppraisalTickParticipant.java:272`) takes the previous appraisal's fear/hope whatever its age. Suggested
+change: age the prior with the same decay as B1, or limit it to the previous appraisal within a window.
+
+**B3. The shared resource pool never recovers for an agent without PID-5 facets** (defect). Negative
+stream: 0.0036 after one exchange, 0.232 at 100, 0.4385 at 300, and exactly 0.4385 after 300 quiet minutes;
+one regulated shock leaves 0.0281 for 600 minutes; S03 ends at 0.356. The three profiles with facets show 0
+(they recover). Code: `DefaultCognitiveResourcePool.recordRecovery` (`DefaultCognitiveResourcePool.java:25`)
+is called only from the regulation participant on a tick with a fresh appraisal whose effort is under the
+noise floor or whose result is null (`EmotionRegulationTickParticipant.java:290, 561`), and from the search
+budget only when `SearchBudgetConfig.fatigueEffects` is set (`SearchBudgetTickParticipant.java:150`),
+which the derived defaults leave null for this profile. There is no time-based recovery. The pool also feeds
+interaction dynamics: in S12-C the irritation mood bias grows from -0.037 to -0.072 over 43 insults spaced
+4 h apart (with a 30-minute constant each insult's irritation has decayed by e^-8 before the next); of the
+recorded columns only the pool rises over that time (0.010 to 0.263), consistent with the depletion terms in
+`InteractionDynamicsConfig` (`depletionIrritationGain`, `depletionAngerGain`); the path was not traced in code. Suggested change: recover the pool from elapsed time on every tick (exponential, with
+a stated half-life), independent of whether an appraisal happened.
+
+**B4. Mood recovers on one fixed 14-minute half-life for every event, profile and history** (calibration
+question). Half-life 14 minutes after a 300-exchange stream, after one attack, and for all four profiles
+(14.0 in every column of S07); this is the 20-minute decay constant (20 x ln 2 = 13.9). Mood carries no
+memory of how long or how strongly it was pushed. Code: `MoodConfig.defaults()` decay 20 min;
+`MoodDecay.decay` (memory-api). Not checked whether 20 minutes has a source. Suggested change: if mood is
+meant to outlast a ten-hour campaign of insults, add a slow component (two time constants, or a baseline
+that drifts with sustained input).
+
+**B5. Familiarity has a time term that runs on the wall clock** (defect). `computeFamiliarity` multiplies by
+`(1 - decayRate)^ticksSinceLastInteraction` (`UserModelOrchestrator.java:128-139`), but the tick count is
+derived from `Instant.now()` (`:205`), so under the simulated clock it is always 0 and familiarity never
+fades (0.242 for 300 quiet minutes in S02). The same holds for the "stale relationship" test in
+`AffiliationDrive.java:39`. Suggested change: pass the orchestrator's clock and compute elapsed time from it.
+
+**B6. Affiliation pins at 1.0 while a relationship is merely new or merely tense** (imbalance). 299 of 300
+ticks at 1.000 under the mild negative stream and still 1.000 300 minutes later; 1.000 for friendly
+exchanges 2-10 of a friendship that is going well ("1 of 1 relationships neglected"). Code:
+`AffiliationDrive.java:38-43` counts a relationship as neglected when familiarity < 0.3; with one partner
+the drive is 0 or 1. Suggested change: make neglect a graded function of time since last contact and of
+familiarity's trend, not a threshold on familiarity.
+
+**B7. Trust is rebuilt faster than it was first built** (imbalance). 'friend' took 16 exchanges from
+strangers; after the betrayal and 15 cold exchanges it is back 9 exchanges after the apology, and P at the
+end of repair (+0.769) is above its pre-betrayal level (+0.746). Familiarity is a ratio of exchange counts
+(`UserModelOrchestrator.computeFamiliarity`), with no memory of the betrayal as such. Suggested change: keep
+a separate trust variable with asymmetric update (losses larger and slower to repair) and write the
+relational schema from it.
+
+**B8. Irritation and patience recover on their configured time constants** (working as designed). After the
+100 exchanges in S05b-C irritation halves in about 20 minutes (0.966 to 0.503) and patience returns to 0.487
+in 20 and 0.865 in 60 minutes, consistent with the 30-minute e-folding times in
+`InteractionDynamicsConfig.defaults()`. Whether 30 minutes is right was not checked.
+
+### C. Produced but never consumed, consumed but never produced
+
+**C1. Situational personality cannot engage.** sit_stress, sit_flow and every facet displacement are 0.000
+in every scenario, including the attack (STRESS total evidence 0.415 against `threshold_on` 0.50). 40% of the
+STRESS exogenous weight is `caps_mediating` (`cognition/src/main/resources/situational-personality.yaml:10`),
+which the only caller of `SituationalEvidence.builder()` (`SituationalPersonalityParticipant.java:179`)
+never supplies. Defect. Suggested change: pass the settled CAPS mediating activations into the evidence, or
+re-weight the yaml until that is done.
+
+**C2. The relational schema is read but never written.** Regulation, appraisal and situational personality
+read it; it is null at the end of S10 (`RelationalSchemaResolver` finds nothing). Defect (missing writer).
+
+**C3. CAPS punishment expectation is a teaching target nothing reaches.** It is a target of every FEAR
+episode (`EmotionReinforcementMapper.targetsFor`) and settles at 0.000 throughout S08-A: no active input
+connects to it. Defect in the topology or the teaching map.
+
+**C4. Dissonance and goal-emotion biases are never produced in these runs.** The dissonance participant is
+wired, but tensions come from a consolidation phase the harness does not run; `DissonanceTickParticipant.raised`
+stays empty. Not a finding about the code; a gap in the harness.
+
+**C5. Consolidated experience does not teach CAPS.** Over 7 consolidation passes of 210 graduated
+experiences the CAPS weight sum stays 65.115: graduated plain experiences carry no emotion type and a
+neutral valence, so `BehavioralSynthesisPhase` has nothing to learn from. Calibration / data question.
+
+**C6. The gut feeling only fires from anticipatory affect.** Its fallback layer reads `affect` memories;
+in these runs only `StandingProspects` writes them, so the gut column is empty in S01-S11 and only appears in
+S12. Working as designed, but it means the gut feeling is silent for agents without dated prospects.
+
+### D. State that grows without bound
+
+**D1. Mood history: one memory per changed mood tick, for ever.** After one attack: 1 memory before, 37 at
++70 min (mood back), 152 at +300, 302 at +600, while |P| < 0.0001 since about +190. Over S02's 600 ticks:
+451. Code: `CognitionCore.tickMood` persists every `MoodTick.Updated` (`CognitionCore.java:2025`), and
+exponential decay never lands exactly on the baseline. Defect. Suggested change: persist only when mood
+moves by more than a threshold from the last persisted state, or snap to the baseline within an epsilon.
+
+**D2. Per-stimulus habituation state grows with every distinct observation.** `AppraisalTickParticipant.lastSeen`
+0 to 301 entries and `observationCounts` 300 stimuli after 300 exchanges whose texts differ by a counter
+(`AppraisalTickParticipant.java:83, 302, 314`). Only idle-agent eviction clears it, and eviction is not
+wired by the builder. Defect for a long-lived agent. Suggested change: drop entries whose recovered
+repetition count has fallen below a threshold (the 30-minute half-life makes most entries inert within a
+few hours).
+
+**D3. One MindMap node per regulation, one CBR case per exchange.** MindMap nodes 0 to 301 and CBR cases 0
+to 299 over 300 negative exchanges; regulation history is written by `EmotionRegulationMindMapAdapter.write`
+(`EmotionRegulationTickParticipant.java:544`) with no pruning. Which writer adds the CBR cases was not
+checked. Consolidation copies rather than consolidates: all 210 experiences of 8 recurring subjects are kept
+and all 210 graduate to their own node. Behavioural attractor nodes are keyed by (output, agent, dominant
+input) (`BehavioralSynthesisPhase.java:342-348, 412`), so their bound is outputs x inputs (51 x 40), not 51;
+one run produced 59 (the old harness assertion of <= 51 failed intermittently and was corrected).
+Suggested change: prune or summarise regulation history; merge graduated nodes of one subject.
+
+### E. Wall-clock reads that make a run non-replayable
+
+166 reads of `Instant.now()`, `System.currentTimeMillis()`, `System.nanoTime()` or `Clock.systemUTC()` in the
+main sources of the requested modules: cognition 106, mindmap-intelligence 51, cognitive-index 6,
+mindmap-core 2, memory-core 1, cognition-api 0, caps-engine 0. The full file:line list is in the appendix.
+Measured effect: S06's agent ben differs between two otherwise identical runs in the seventh decimal
+(2.0e-7 on D, 6.6e-7 on peak intensity in another run), from habituation recovery timed with the wall clock;
+and B5 above (familiarity and relationship staleness never age under a simulated clock). They fall into
+groups:
+
+- **Logic that measures elapsed time** (these change behaviour under replay): `EmotionMapper.java:22` (emotion
+  timestamps), `ProspectEmotions.java:76`, `AffiliationDrive.java:35`, `UserModelOrchestrator.java:75, 76,
+  205, 289, 436, 490`, `InnerLifeOrchestrator.java:77, 118, 169, 173, 176, 244, 288, 388, 410`,
+  `RegulationCapacityModulator.java:26`, `EmotionRegulationTickParticipant.java:769, 775` (30-minute shame
+  window), `ProactiveRegulationParticipant.java:56`, `PersonalityStateIntegrator.java:164`,
+  `SubThoughtTickParticipant.java:68, 92`, `DomainActivationParticipant.java:77, 88, 89, 140`,
+  `RelationshipStagePhase.java:140`, `DriveAdaptationPhase.java:160`, `MemoryHygieneOrchestratorImpl.java:123`,
+  `MemoryHygieneScheduler.java:46`, `EffectiveCognitiveDefaults.java:134, 159` (state lookup "now"),
+  `RecurringThoughtScorer.java:112, 150, 289`, `CuriositySignalGenerator.java:194, 239`,
+  `RetrievalStrength.java:13`, `RetrievalAccessTracker.java:23`, `HeuristicGoalAppraisal.java:32`,
+  `ConfidenceDecayDecorator.java:38`, `TemporalDecayCbrRecordStore.java:28`, `NarrativePipeline.java:53`.
+- **Timestamps written into stored state** (later read by decay or recency logic): `BeliefRevisionPhase.java:170,
+  180, 198`, `DissonanceDetectionPhase.java:231, 259`, `EmotionRegulationMindMapAdapter.java:47, 144`,
+  `MindMapExtractor.java:375, 398`, `ConversationBridge.java:68`, `ExperienceConsolidationPhase.java:351`,
+  `SubThoughtConsolidationPhase.java:239`, `EdgeInferencePhase.java:452`, `GoalResolutionPhase.java:376, 431`,
+  `SchemaDiscoveryPhase.java:104`, `AccessFrequencyPhase.java:59`, `CheckInRequest.java:35`,
+  `CheckInService.java:82`, `LlmReflectionSynthesizer.java:313`, `SearchBudgetTickParticipant.java:196`,
+  `CognitionCore.java:578, 591` and the schema `storedAt` fallbacks.
+- **Idle-eviction bookkeeping** (`lastTickTimes.put(..., Instant.now())` and the matching cutoffs) in Mood,
+  Drive, Goal, Narrative, Strategy, SearchBudget, GutFeeling, InnerLife orchestrators/participants and
+  `EffectiveCognitiveDefaults.java:85, 90, 270`. These decide when state is dropped, so eviction under a
+  simulated clock never happens or happens at wall time.
+- **Default clocks** (`Clock.systemUTC()` in convenience constructors, overridable): `MoodOrchestrator.java:33`
+  (the `@Inject` constructor; a production mood orchestrator cannot take a clock), `DriveOrchestrator.java:48`,
+  `CognitionCore.java:1402` (situational personality participant is always built on the system clock; the
+  harness replaces it by reflection), `CognitionCore.java:1667`, `CognitivePipelineBuilder.java:352`,
+  `CognitionCoreFactory.java:197, 205`, `CognitionDefaultBeans.java:56, 321, 485`, `CacheEvictionScheduler.java:26`,
+  `SocialNormDetector.java:34`, `AppraisalTickParticipant` field default, `GoalAffectPhase.java:55, 76`,
+  `GoalPrioritizationPhase.java:51, 65`, `CognitiveAttentionAccumulator.java:81`, `MindMapNameTrieProvider.java:55`,
+  `ConfidenceDecayDecorator.java:25`.
+- **Journal/trace event times and duration logging** (harmless for logic): `CognitionCore.java` journal
+  emissions (316-495, 631, 665), `DerivationJournalBridge.java`, `MemoryRecallJournalBridge.java`,
+  `ConsolidationMediator.java:20`, `ConsolidationScheduler.java`, the `System.currentTimeMillis` timings in
+  several consolidation phases, `System.nanoTime` in `CognitionCore.java:741, 757`.
+
+Suggested change: one `Clock` passed through `CognitivePipelineBuilder` to every component, no
+`Instant.now()` in logic, and a test that runs a scenario twice and requires bit-identical output.
+
+### F. Leakage between two agents
+
+None found. Ava's 300-round trajectory on the shared core equals her solo run exactly; ben's differs only by
+wall-clock noise (< 1e-6, section E). Per-agent state is keyed by agent and tenant throughout. Working as
+designed. Note that `CognitionCore.lastMoodDelta` has an unscoped fallback keyed by agent id only
+(`CognitionCore.java:612, 621-622`); whether two tenants with the same agent id can read each other's delta
+through it was not exercised by these runs.
+
+### G. Personality: different trajectories, by how much
+
+Personality moves the resting point, not the reaction. Resting P ranges -0.385 (anxious-cautious) to +0.445
+(bold-calm), a spread of 0.83; resting D a spread of 0.95. But the attack changes P by -0.304, A by +0.715 and
+D by -0.204 for every profile, and the P half-life is 14 minutes for every profile. Profiles differ in three
+places besides the resting point: habituation (10th insult 0.458 anxious-cautious vs 0.130 hostile-labile vs
+0.244 neutral), the resource pool (only the facet-less neutral profile accrues fatigue: 0.30, see B3), and the
+search budget (convergence 0.229 hostile-labile vs 0.683 anxious-cautious under the positive stream). Because
+the resting point is a fixed offset and maximum displacement is 1.0, profiles that start near a boundary
+clip there sooner (anxious-cautious A 1.000 under insult, bold-calm P 1.000 under praise). Hostile-labile
+reacts less to being mocked than neutral (highest A 0.677 vs 0.827), because its derived habituation rate is
+higher; emotional lability 85 and hostility 85 have no other route into the response in these runs. In these
+runs the appraisal vector is scripted and identical for every profile; with a real model the personality
+also reaches the appraisal through the prompt, which these runs do not test. Imbalance. Suggested change:
+let disposition scale the response (gain on the mood signal, decay constant, appraisal weights applied to
+the SEC vector), not only the baseline.
+
+### H. Repetition: irritation and patience
+
+With interaction dynamics on (S05b-C), repetition does produce rising irritation and falling patience:
+irritation 0.18 (1st insult) to 0.96 (10th) to 0.99 (50th), patience 0.96 to 0.34 to 0.00 (from the 20th),
+the insult's felt intensity 0.56 to 0.95 to 0.99, the agent's own trajectory read as ESCALATING at the 10th.
+It then overshoots (A2): it saturates by the 20th repetition, turns an irrelevant remark into ANGER 1.000, and
+keeps arousal at 0.94-0.99. Both recover within an hour of quiet (B8).
+
+With it off (S05b-A), the same insult habituates to nothing: 0.56, 0.24 (10th), 0.006 (50th); mood returns
+toward baseline while the insults are still arriving (P -0.383 at the 10th, -0.096 at the 50th). Regulation
+effort grows as the emotion fades (0.053 at intensity 0.294, 0.150 at 0.006), because effort is
+`alpha x |intensity - 0.3| / 0.7` (`EmotionRegulationTickParticipant.java:275-285`, `BASELINE_INTENSITY 0.3`),
+so a faint emotion counts as a discrepancy too; all 50 habituated insults were regulated (50 model calls)
+and the pool reached 0.298. Once felt valence is inside +/-0.05 (`CognitionCore.QUALITY_VALENCE_BAND`,
+`CognitionCore.java:729`) each insult is recorded as NEUTRAL, so negative signals stop at 14 and familiarity
+rises (0.103 at the 8th insult, 0.356 at the 50th, 0.422 at the end; stage stranger -> acquaintance ->
+familiar). Throughout, both variants read mara as POSITIVE (0.452) because
+`TheoryOfMindBridge.APPROACH_LIKE` (`TheoryOfMindBridge.java:35-36`) counts the agent's own ANTAGONISM and
+DOMINANCE tendencies as approach evidence about the other person. Defects: regulation effort for faint
+emotions; insults counted as neutral; the ToM inversion. Suggested changes: count discrepancy only above
+the baseline intensity; derive quality from the event's appraised conduciveness, not the habituated felt
+valence; classify the agent's own antagonism as evidence of the other's hostility.
+
+### I. Does the prompt follow the state?
+
+Partly. Sections that render numbers or dates change with state: drives (7 distinct texts over 8 S10
+samples), user model (9 over 16 S05 samples), anticipation (38 over 14 days, tracking intensity). Sections
+fed by the appraisal stay fixed after the event: the appraisal section has 2 distinct texts over 16 samples
+of S05 while felt intensity goes from 0.56 to 0, and the regulation wording stays in the prompt ten hours
+after the attack (B1). The prompt also contradicts itself and the state (section 3.11) and every preface
+instructs the actor rather than describing state. With the scripted model the appraisal section's body is
+just the regulation stub ("regulated by ATTENTIONAL_DEPLOYMENT"); that wording is an artefact of the
+scripted model, the fact that it persists is not. Suggested changes: render from decayed state (B1); drop
+or reword prefaces addressed to the actor; reconcile the curiosity and affiliation numbers with their own
+explanations.
+
+### J. Anticipation (S12)
+
+**J1. News that arrives after the event is not settled against the dread** (defect). The prospect, its mood
+bias and its prior vanish at the event's own instant (held 0.791 an hour before, 0.000 at the exam time,
+before any outcome is known). "The final exam went badly" one hour later is FEAR 0.72, not FEARS_CONFIRMED;
+"the final exam has been cancelled" is JOY/HOPE/INTEREST, not RELIEF. The same bad news six hours before the
+exam does give FEARS_CONFIRMED 0.54. Code: `StandingProspects.current` queries only events still ahead
+(`withValidAfter(now)`, `cognitive-index/.../prospect/StandingProspects.java:54`), and
+`AnticipationTickParticipant.priorFor` reads only what is currently held. Suggested change: keep a passed
+prospect "awaiting outcome" for a window after its time (or until an observation concerning it arrives), with
+its mood bias decaying rather than stepping to zero.
+
+**J2. The outcome barely moves mood, and bad news before the exam raised pleasure.** In A, the bad outcome
+tick leaves P at -0.013, which is the exponential decay of -0.253 over one hour toward the now-cleared bias
+alone; arousal stayed at 0.342, where decay alone would give 0.112. In E, the bad news (FEAR 0.72, FEARS_CONFIRMED 0.54) moved P
+from -0.234 to -0.155. In S04, at one-minute steps, a single FEAR 0.95 moved P by -0.304 on its own tick.
+The mechanism was not checked; possible causes are the order in which the mood tick and the appraisal's mood
+signal run within one tick, and decay over a long interval being applied before the signal. Classified as an
+open question; worth a focused test with hourly ticks.
+
+**J3. Two standing biases add linearly and do not saturate here** (working as designed at these sizes).
+Anticipation (-0.051 to -0.253 on P) plus irritation (-0.037 to -0.072) gives a settling point of -0.12 to
+-0.32 and a lowest P of -0.374, with arousal at most 0.631; `MoodOrchestrator.effectiveBaseline`
+(`MoodOrchestrator.java:223`) clamps the sum to the cube, and nothing reached it. A bias of 0.5 of the held
+prospect (`AnticipationTickParticipant.MOOD_SHARE`, `AnticipationTickParticipant.java:39`, labelled a design
+choice in the code) is what keeps the dread modest.
+
+**J4. A "standing" bias that is refreshed each tick does nothing at coarse tick rates** (calibration
+question). Irritation's bias is set at the end of the insult tick (`InteractionDynamics.refreshMoodBias`,
+`InteractionDynamics.java:683`) and cleared on the next tick by `InteractionDynamicsTickParticipant.tick`
+(`InteractionDynamicsTickParticipant.java:24`) once irritation has decayed below 0.05; with hourly ticks and a
+30-minute irritation constant it is present on 43 of 384 ticks and never shapes the mood decay between
+insults (D: P -0.12 on the insult tick, 0.000 two ticks later). The effect of every standing bias therefore
+depends on the host's tick rate. Suggested change: let the mood orchestrator integrate a bias over the
+elapsed interval (bias as a function of time, evaluated in `doTick`), not as a step sampled at tick times.
+
+**J5. The anticipation section is tagged `[SOCIAL]`.** It concerns a dated event, not a relationship. Minor;
+suggested change: give it its own block tag or a temporal one.
+
+### Ranked summary
+
+1. B1 stale appraisal as current state (search budget, ToM, prompt, gut all read it).
+2. B3 resource pool never recovers, and feeds interaction dynamics.
+3. E wall-clock reads (166), including familiarity and staleness that cannot age under replay.
+4. A2 interaction dynamics saturates and turns a neutral remark into maximal anger.
+5. J1 anticipation drops the prospect at the event time, so outcomes after it are not relief / fears confirmed.
+6. H regulation effort for faint emotions; insults counted as neutral; ToM reads the insulter as positive.
+7. A1 mild input drives mood near the PAD boundary.
+8. C1 situational personality cannot engage (missing CAPS evidence).
+9. D1-D3 unbounded growth: mood history, habituation maps, regulation nodes, graduated experiences.
+10. G personality shifts the resting point only.
+11. B6/B7 affiliation pinning; trust rebuilt faster than built.
+12. S08: fear does not extinguish (weight 0.917 unchanged by 300 safety episodes: `TeachingSignals.fromOutcome`,
+    `caps-api/.../TeachingSignals.java:39-54`, never targets FFFS; precision grows by a fixed step with no
+    ceiling, `CapsWeightUpdater.java:121`, 10.0 -> 26.6, so the learning rate keeps falling); the regulation
+    cascade pins every episode, so the strategy that works (COGNITIVE_CHANGE) is never tried
+    (`EmotionRegulationGenerationPhase.java:490`).
+13. S03 positivity bias: ADMIRATION intensity is relevance x external standards (`EmotionMapper.java:114-116`),
+    0.55 for a mild good event against 0.22 for each negative emotion of the mirror event.
+
+## 5. Reproducing
+
+```bash
+cd /home/user/neocortex
+mvn -o -q --batch-mode test -pl cognition-longitudinal -Dsurefire.rerunFailingTestsCount=0
+# the findings as failing tests:
+mvn -o -q --batch-mode test -pl cognition-longitudinal -Dsurefire.rerunFailingTestsCount=0 \
+    '-Djunit.jupiter.conditions.deactivate=org.junit.*DisabledCondition'
+```
+
+Outputs: `cognition-longitudinal/target/longitudinal/*.csv` (per-tick series; files named `s1-` to `s5-` are
+left over from an earlier harness version and are not used here) and `*.txt` (printed tables, censuses,
+prompt samples).
+
+## Appendix: wall-clock reads by file
+
+Lines of `Instant.now()`, `System.currentTimeMillis()`, `System.nanoTime()` and `Clock.systemUTC()` in main
+sources, against the working tree on 2026-11-28 (module / path below `io/casehub/neocortex/`).
+
+- `cognition/…/cognition/CognitionDefaultBeans.java`: 56, 321, 485
+- `cognition/…/cognition/appraisal/AppraisalTickParticipant.java`: 95
+- `cognition/…/cognition/appraisal/EmotionMapper.java`: 22
+- `cognition/…/cognition/appraisal/ProspectEmotions.java`: 76
+- `cognition/…/cognition/belief/BeliefRevisionPhase.java`: 170, 180, 198
+- `cognition/…/cognition/core/CacheEvictionScheduler.java`: 26
+- `cognition/…/cognition/core/CognitionCore.java`: 316, 349, 364, 371, 388, 393, 398, 406, 411, 418, 437, 445, 451, 469, 495, 559, 578, 591, 631, 665, 741, 757, 1402, 1673
+- `cognition/…/cognition/core/CognitionCoreFactory.java`: 197, 205
+- `cognition/…/cognition/core/CognitivePipelineBuilder.java`: 352
+- `cognition/…/cognition/core/ConsolidationMediator.java`: 20
+- `cognition/…/cognition/core/DerivationJournalBridge.java`: 23, 30, 42, 50
+- `cognition/…/cognition/core/DomainActivationParticipant.java`: 77, 88, 89, 140
+- `cognition/…/cognition/core/MemoryRecallJournalBridge.java`: 21
+- `cognition/…/cognition/dissonance/DissonanceDetectionPhase.java`: 231, 259
+- `cognition/…/cognition/dissonance/DissonanceTickParticipant.java`: 59
+- `cognition/…/cognition/drive/AffiliationDrive.java`: 35
+- `cognition/…/cognition/drive/DriveAdaptationPhase.java`: 160
+- `cognition/…/cognition/drive/DriveOrchestrator.java`: 48, 77, 230
+- `cognition/…/cognition/emergence/SocialNormDetector.java`: 34
+- `cognition/…/cognition/goal/GoalProposalOrchestrator.java`: 154, 702
+- `cognition/…/cognition/gut/GutFeelingParticipant.java`: 55, 144
+- `cognition/…/cognition/innerlife/InnerLifeOrchestrator.java`: 77, 118, 169, 173, 176, 244, 288, 388, 410
+- `cognition/…/cognition/memory/HygieneAdaptationPhase.java`: 182, 240
+- `cognition/…/cognition/memory/MemoryHygieneOrchestratorImpl.java`: 123
+- `cognition/…/cognition/memory/MemoryHygieneScheduler.java`: 46
+- `cognition/…/cognition/mentalmodel/MentalModelSchema.java`: 48
+- `cognition/…/cognition/mood/MoodOrchestrator.java`: 33, 63, 239
+- `cognition/…/cognition/narrative/NarrativeOrchestrator.java`: 21, 63
+- `cognition/…/cognition/narrative/NarrativePipeline.java`: 53
+- `cognition/…/cognition/personality/DispositionSignalRecorder.java`: 60
+- `cognition/…/cognition/reflection/LlmReflectionSynthesizer.java`: 313
+- `cognition/…/cognition/regulation/EmotionRegulationMindMapAdapter.java`: 47, 144
+- `cognition/…/cognition/regulation/EmotionRegulationTickParticipant.java`: 634, 769, 775
+- `cognition/…/cognition/regulation/ProactiveRegulationParticipant.java`: 56
+- `cognition/…/cognition/regulation/RegulationCapacityModulator.java`: 26
+- `cognition/…/cognition/relationship/RelationshipStagePhase.java`: 140
+- `cognition/…/cognition/search/SearchBudgetTickParticipant.java`: 82, 196, 351
+- `cognition/…/cognition/situational/PersonalityStateIntegrator.java`: 164
+- `cognition/…/cognition/strategy/StrategyLearningOrchestrator.java`: 151, 740
+- `cognition/…/cognition/strategy/StrategyProfileSchema.java`: 51
+- `cognition/…/cognition/subthought/SubThoughtTickParticipant.java`: 68, 92
+- `cognition/…/cognition/usermodel/UserModelOrchestrator.java`: 75, 76, 205, 289, 436, 490
+- `cognition/…/cognition/usermodel/UserProfileSchema.java`: 56
+- `cognitive-index/…/cognitive/index/EffectiveCognitiveDefaults.java`: 85, 90, 134, 159, 198, 270
+- `memory-core/…/memory/cbr/runtime/TemporalDecayCbrRecordStore.java`: 28
+- `mindmap-core/…/mindmap/runtime/ConfidenceDecayDecorator.java`: 25, 38
+- `mindmap-intelligence/…/mindmap/intelligence/CheckInRequest.java`: 35
+- `mindmap-intelligence/…/mindmap/intelligence/CheckInService.java`: 82
+- `mindmap-intelligence/…/mindmap/intelligence/ConversationBridge.java`: 68
+- `mindmap-intelligence/…/mindmap/intelligence/CuriositySignalGenerator.java`: 194, 239
+- `mindmap-intelligence/…/mindmap/intelligence/HeuristicGoalAppraisal.java`: 32
+- `mindmap-intelligence/…/mindmap/intelligence/MindMapExtractor.java`: 375, 398
+- `mindmap-intelligence/…/mindmap/intelligence/MindMapNameTrieProvider.java`: 55
+- `mindmap-intelligence/…/mindmap/intelligence/RecurringThoughtScorer.java`: 112, 150, 289
+- `mindmap-intelligence/…/mindmap/intelligence/SubThoughtExtractionObserver.java`: 32
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/AccessFrequencyPhase.java`: 59
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/BehavioralSynthesisPhase.java`: 294
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/CognitiveAttentionAccumulator.java`: 81
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/CommunitySummaryPhase.java`: 133, 145
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/ConsolidationScheduler.java`: 294, 300, 310, 311, 317, 324, 331
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/DriveDescriptionGenerationPhase.java`: 282, 289, 294, 297, 694, 695
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/EdgeInferencePhase.java`: 452
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/ExperienceConsolidationPhase.java`: 351
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/GoalAffectPhase.java`: 55, 76
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/GoalPrioritizationPhase.java`: 51, 65
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/GoalResolutionPhase.java`: 376, 431
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/MergeDetectionPhase.java`: 167
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/OtherModelDerivationPhase.java`: 167, 171
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/PrioritySignatureDerivationPhase.java`: 146, 150
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/RecurringThoughtPhase.java`: 191
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/RetrievalAccessTracker.java`: 23
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/RetrievalStrength.java`: 13
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/SchemaDiscoveryPhase.java`: 104
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/SelfStandardDerivationPhase.java`: 156, 160
+- `mindmap-intelligence/…/mindmap/intelligence/consolidation/SubThoughtConsolidationPhase.java`: 239
