@@ -593,7 +593,8 @@ public final class CognitiveDerivationEngine {
             decayDays     = Math.max(30, decayDays);
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "minSimilarity", ms0, minSimilarity);
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "decayDays", dd0, decayDays);
-            // Anhedonia — steeper delay discounting in anhedonia/depression (Pulcu et al. 2014): shorter horizon.
+            // Anhedonia — steeper delay discounting in current depression, tracking hopelessness (Pulcu et al. 2014):
+            // shorter horizon. The study is of depression, not of anhedonia alone; applying it to this facet is a design choice.
             // Mapping discounting onto case recency is a design heuristic.
             double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
             dd0 = decayDays; decayDays -= (int) Math.round((an - 0.5) * 30);
@@ -910,7 +911,7 @@ public final class CognitiveDerivationEngine {
             rt0 = repTol; repTol += (rp - 0.5) * 1.0;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "repetitionTolerance", rt0, repTol);
             // Anxiousness — inhibited temperament habituates more slowly to repeated novel stimuli
-            // (Blackford et al. 2011; Avery & Blackford 2016): slower rate, novelty persists at a lower bar.
+            // (Blackford et al. 2013; Avery & Blackford 2016): slower rate, novelty persists at a lower bar.
             double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
             // Magnitude is a design heuristic, kept small because it stacks with the risk axis.
             hr0 = habRate; habRate -= (ax - 0.5) * 0.1;
@@ -968,11 +969,13 @@ public final class CognitiveDerivationEngine {
             ctx.mod(PersonalityFacet.EMOTIONAL_LABILITY, el, "reappraisalCapacity", r0, reappraisal);
             ctx.mod(PersonalityFacet.CALLOUSNESS, ca, "socialRegulationTendency", s0, s1);
             ctx.mod(PersonalityFacet.WITHDRAWAL, wd, "socialRegulationTendency", s1, social);
-            // Depressivity — Joormann & Gotlib 2010: WM updating deficit impairs reappraisal
+            // Depressivity — Joormann & Gotlib 2010: reduced inhibition of negative material in depression goes with
+            // more rumination and less use of reappraisal
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             r0 = reappraisal; reappraisal -= (dp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "reappraisalCapacity", r0, reappraisal);
-            // Rigid Perfectionism — Vois 2026 (3-wave, N=454): ECP predicts suppression over reappraisal
+            // Rigid Perfectionism — perfectionistic concerns and suppression are related over time at the group level in a
+            // three-wave study (J. Personality 2026; authorship not confirmed here, and no within-person effect was found)
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             r0 = reappraisal; reappraisal -= (rp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "reappraisalCapacity", r0, reappraisal);
@@ -980,7 +983,8 @@ public final class CognitiveDerivationEngine {
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             r0 = reappraisal; reappraisal -= (si - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "reappraisalCapacity", r0, reappraisal);
-            // Restricted Affectivity — Preece 2022 (N=501): alexithymia reduces adaptive regulation
+            // Restricted Affectivity — Preece et al. 2023 (N=501, cross-sectional): high alexithymia goes with less
+            // reappraisal and more expressive suppression
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             r0 = reappraisal; reappraisal -= (ra - 0.5) * 0.15;
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "reappraisalCapacity", r0, reappraisal);

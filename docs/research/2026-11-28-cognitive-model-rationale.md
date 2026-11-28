@@ -10,7 +10,7 @@ This document is the current reference for the cognitive model. For each mechani
 - **Published finding**: the direction of an effect is from the literature; its size here is a design choice.
 - **Design choice**: no published value exists, or none was used. These are the parameters the evaluation programme should treat as free.
 
-Some citations in the code were added by earlier work and were not re-checked in this pass. They are listed in section 12 so nobody mistakes them for verified ones.
+Citations already in the code were spot-checked; section 12 lists what was corrected and what was not checked.
 
 Nothing in this document has been validated against behaviour. It says why the code is built this way, not that it works.
 
@@ -350,22 +350,34 @@ Basis: design choices. The cap of five is loosely motivated by the capacity of t
 
 ---
 
-## 12. Citations in the code that were not re-checked
+## 12. Citations in the code: what was checked
 
-These appear in Javadoc or comments. They were added by earlier work or by sub-agents in this pass, and I did not verify them against the papers. Treat them as leads until someone has.
+Citations that earlier work or sub-agents put in Javadoc and comments were checked against search results for the papers' abstracts. Full texts were not read.
 
-- Blackford (2011), anxiety and habituation
-- Manning (2014) and Pulcu (2014), delay discounting
-- Preece (2022), alexithymia and regulation
-- Vois (2026), perfectionism and suppression
-- Joormann & Gotlib (2010), depression and reappraisal
-- Walker (2013), the fawn response
+**Checked and corrected in the code.**
+
+| Citation as it stood | What the paper reports | Change |
+|---|---|---|
+| Blackford et al. 2011, slower habituation in anxiety | The 2011 paper reports sustained amygdala response to newly familiar faces. Failure to habituate in inhibited temperament is Blackford et al. 2013. | Citation changed to 2013 |
+| Pulcu et al. 2014, anhedonia and delay discounting | Steeper discounting in current major depression, tracking hopelessness. Not a study of anhedonia. | Comment now says so; applying it to the Anhedonia facet is labelled a design choice |
+| Joormann & Gotlib 2010, "working-memory updating deficit impairs reappraisal" | Reduced inhibition of negative material in depression goes with more rumination and less reappraisal | Comment reworded to the finding |
+| Preece 2022, alexithymia | The strategies paper is Preece et al. 2023 (N=501, cross-sectional): less reappraisal, more suppression | Year and finding corrected |
+| "Vois 2026 (3-wave, N=454)", perfectionism predicts suppression | A 2026 three-wave study in *Journal of Personality* finds group-level relations between perfectionistic concerns and suppression and no within-person effect. Authorship was not confirmed. | Comment reworded; author removed |
+
+**Checked and found consistent.** Manning et al. 2014 (lower conscientiousness, more short-term impatience).
+
+**Not checked.** These are well-known works and are probably cited correctly for the idea they are attached to, but nobody verified them in this pass.
+
+- Avery & Blackford (2016), habituation in social fear
 - Rimé (2009), social sharing of emotion
 - Thomas (1992), conflict modes
+- Fenigstein & Vanable (1992), paranoia and self-consciousness
 - Wiggins (1979), Bowlby (1969), Brehm (1966), Deci & Ryan (1985), March (1991), Cohen, McClure & Yu (2007), Carver & Scheier (1998), cited for the paired competition groups
 - Janoff-Bulman (1992), Seligman (1975), Blanchard & Blanchard (1989), Bandura (1977), cited for topology nodes
 
-The second and third groups are well-known works and are very probably cited correctly for the idea they are attached to; the first group I cannot vouch for.
+**Not a research source.** Walker (2013), cited for the fawn response, is a clinical self-help book. The fawn response has no standing in the experimental literature on defensive behaviour; its place in the defensive competition group is a design choice.
+
+Older documents in this tree cite many more papers. Those were not audited.
 
 ---
 
@@ -374,6 +386,8 @@ The second and third groups are well-known works and are very probably cited cor
 Anderson, J. R., & Schooler, L. J. (1991). Reflections of the environment in memory. *Psychological Science*, 2, 396–408.
 
 Baker, C. L., Saxe, R., & Tenenbaum, J. B. (2009). Action understanding as inverse planning. *Cognition*, 113, 329–349.
+
+Blackford, J. U., Allen, A. H., Cowan, R. L., & Avery, S. N. (2013). Amygdala and hippocampus fail to habituate to faces in individuals with an inhibited temperament. *Social Cognitive and Affective Neuroscience*, 8, 143–150.
 
 Berlyne, D. E. (1960). *Conflict, Arousal, and Curiosity*. McGraw-Hill.
 
@@ -413,6 +427,8 @@ Higgins, E. T., King, G. A., & Mavin, G. H. (1982). Individual construct accessi
 
 Hockey, G. R. J. (1997). Compensatory control in the regulation of human performance under stress and high workload. *Biological Psychology*, 45, 73–93.
 
+Joormann, J., & Gotlib, I. H. (2010). Emotion regulation in depression: relation to cognitive inhibition. *Cognition and Emotion*, 24, 281–298.
+
 Kamin, L. J. (1969). Predictability, surprise, attention, and conditioning. In *Punishment and Aversive Behavior*. Appleton-Century-Crofts.
 
 Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine*, 42, 1879–1890.
@@ -424,6 +440,8 @@ Lazarus, R. S., & Folkman, S. (1984). *Stress, Appraisal, and Coping*. Springer.
 Litman, J. A. (2005). Curiosity and the pleasures of learning. *Cognition and Emotion*, 19, 793–814.
 
 Loewenstein, G. (1994). The psychology of curiosity. *Psychological Bulletin*, 116, 75–98.
+
+Manning, J., et al. (2014). Personality influences temporal discounting preferences: behavioral and brain evidence. *NeuroImage*, 98, 42–49.
 
 McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*, 102, 419–457.
 
@@ -444,6 +462,8 @@ Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emot
 Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: interactive simulacra of human behavior. *Proceedings of UIST 2023*.
 
 Pearce, J. M., & Hall, G. (1980). A model for Pavlovian learning. *Psychological Review*, 87, 532–552.
+
+Pulcu, E., et al. (2014). Temporal discounting in major depressive disorder. *Psychological Medicine*, 44, 1825–1834.
 
 Rankin, C. H., et al. (2009). Habituation revisited: an updated and revised description of the behavioral characteristics of habituation. *Neurobiology of Learning and Memory*, 92, 135–138.
 
