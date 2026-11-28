@@ -786,7 +786,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 case SUB_THOUGHTS -> CapabilityStatus.flagged(subsystem, enabled, subThoughtParticipant != null, "sub-thought participant");
                 case OTHER_MODEL -> CapabilityStatus.flagged(subsystem, enabled, store, "MindMap store");
                 case REGULATION -> CapabilityStatus.flagged(subsystem, enabled, regulationParticipant != null, "regulation participant; needs appraisal");
-                case COPING -> CapabilityStatus.flagged(subsystem, enabled, false, "no coping loop is constructed by the core");
+                case COPING -> CapabilityStatus.flagged(subsystem, enabled, copingWired, "coping loop; needs regulation, an appraisal strategy and a session pipeline");
                 case SITUATIONAL_PERSONALITY -> CapabilityStatus.flagged(subsystem, enabled, situationalPersonalityParticipant != null, "situational-personality participant");
                 case DISSONANCE -> CapabilityStatus.flagged(subsystem, enabled, dissonanceParticipant != null, "dissonance participant; detection phase has its own enabled setting");
             });
@@ -1027,6 +1027,7 @@ public @Nullable String lastTargetAgentId() {
             io.casehub.neocortex.cognition.appraisal.SalienceStrategy salienceStrategy,
             io.casehub.neocortex.cognitive.index.@Nullable EffectiveCognitiveDefaults effectiveDefaults,
             io.casehub.neocortex.caps.@Nullable SituationClassifier situationClassifier) {
+        this.regulationAppraisalStrategy = appraisalStrategy;
         this.appraisalParticipant = new io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant(
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
@@ -1053,47 +1054,86 @@ public @Nullable String lastTargetAgentId() {
         this.cognitiveResourcePool = cognitiveResourcePool;
     }
 
+    private io.casehub.neocortex.cognition.appraisal.@Nullable AppraisalStrategy regulationAppraisalStrategy;
+    private io.casehub.neocortex.caps.@Nullable CapsEngine regulationCapsEngine;
+    private final io.casehub.neocortex.cognition.prompt.observation.RegulationTracker regulationTracker =
+            new io.casehub.neocortex.cognition.prompt.observation.RegulationTracker();
+    private boolean copingWired;
+
+    /**
+     * Sets the CAPS engine regulation uses for its strategy cascade and for learning which
+     * strategies work in which social context. Call before configureRegulation.
+     */
+    public void setRegulationCapsEngine(io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine) {
+        this.regulationCapsEngine = capsEngine;
+    }
+
+    /** Emotional-trajectory tracker shared between regulation and the observation builder. */
+    public io.casehub.neocortex.cognition.prompt.observation.RegulationTracker regulationTracker() {
+        return regulationTracker;
+    }
+
     public void configureRegulation() {
         if (!config.regulationEnabled() || appraisalParticipant == null) {return;}
-
         var loadEstimator = new io.casehub.neocortex.cognition.regulation.CognitiveLoadEstimator(
                 drives, goals, mentalModel);
         var generationPhase = sessionPipeline != null
                               ? new io.casehub.neocortex.cognition.regulation.EmotionRegulationGenerationPhase(
                                       sessionPipeline, loadEstimator)
                               : null;
-
-        this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
-                appraisalParticipant, config, generationPhase, mindMapStore, null,
-                effectiveDefaults, loadEstimator, null, null, null, null, null,
-                drives, null, cognitiveResourcePool, mood);
-        addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
+        registerRegulation(generationPhase, loadEstimator, regulationCapsEngine, null);
     }
 
     public void configureRegulation(io.casehub.neocortex.cognition.regulation.EmotionRegulationGenerationPhase generationPhase) {
         if (!config.regulationEnabled() || appraisalParticipant == null) {return;}
-        this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
-                appraisalParticipant, config, generationPhase, mindMapStore, null,
-                null, null, null, null, null, null, null,
-                drives, null, cognitiveResourcePool, mood);
-        addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
+        registerRegulation(generationPhase,
+                           new io.casehub.neocortex.cognition.regulation.CognitiveLoadEstimator(drives, goals, mentalModel),
+                           regulationCapsEngine, null);
     }
 
     public void configureRegulation(io.casehub.neocortex.caps.CapsEngine capsEngine,
                                     io.casehub.neocortex.cognition.regulation.RegulationCascadeConfig cascadeConfig) {
         if (!config.regulationEnabled() || appraisalParticipant == null) {return;}
-
         var loadEstimator = new io.casehub.neocortex.cognition.regulation.CognitiveLoadEstimator(
                 drives, goals, mentalModel);
         var generationPhase = sessionPipeline != null
                               ? new io.casehub.neocortex.cognition.regulation.EmotionRegulationGenerationPhase(
                 sessionPipeline, loadEstimator)
                               : null;
+        registerRegulation(generationPhase, loadEstimator, capsEngine, cascadeConfig);
+    }
 
+    /**
+     * The one place regulation is assembled, so every entry point passes the same collaborators:
+     * load estimate, CAPS cascade, trajectory tracker, coping loop, goals, drives, attention,
+     * the shared resource pool and mood. A collaborator the core does not have is passed as null
+     * and that part of regulation stays off.
+     */
+    private void registerRegulation(
+            io.casehub.neocortex.cognition.regulation.@Nullable EmotionRegulationGenerationPhase generationPhase,
+            io.casehub.neocortex.cognition.regulation.CognitiveLoadEstimator loadEstimator,
+            io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine,
+            io.casehub.neocortex.cognition.regulation.@Nullable RegulationCascadeConfig cascadeConfig) {
+        io.casehub.neocortex.cognition.coping.CopingMicroLoop copingLoop = null;
+        if (config.copingEnabled() && regulationAppraisalStrategy != null && sessionPipeline != null) {
+            // Coping re-appraises the situation after each attempt (Lazarus & Folkman 1984), so it
+            // needs the appraisal strategy and a model to generate the attempt.
+            copingLoop = new io.casehub.neocortex.cognition.coping.CopingMicroLoop(
+                    new io.casehub.neocortex.cognition.coping.CopingStrategyPredictor(),
+                    new io.casehub.neocortex.cognition.coping.CopingGenerationPhase(sessionPipeline),
+                    regulationAppraisalStrategy,
+                    io.casehub.neocortex.cognition.coping.CopingConfig.defaults(),
+                    capsEngine, cascadeConfig);
+        }
+        this.copingWired = copingLoop != null;
+        if (this.regulationParticipant != null) {
+            var derived = customParticipants.get(CognitionPhase.DERIVED);
+            if (derived != null) {derived.remove(this.regulationParticipant);}
+        }
         this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
-                effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, null, null, null,
-                drives, null, cognitiveResourcePool, mood);
+                effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, regulationTracker,
+                copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood);
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
 

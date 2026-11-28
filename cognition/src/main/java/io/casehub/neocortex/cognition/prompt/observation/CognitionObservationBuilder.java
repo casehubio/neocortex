@@ -60,7 +60,7 @@ public class CognitionObservationBuilder {
 
     private boolean lastClassifierActive = true;
     private final Map<String, TheoryOfMindEngine> tomEngines = new HashMap<>();
-    private final RegulationTracker regulationTracker = new RegulationTracker();
+    private final RegulationTracker regulationTracker;
     private       io.casehub.neocortex.mindmap.intelligence.tom.TomPersonalityModulation cachedModulation;
 
 
@@ -77,6 +77,8 @@ public class CognitionObservationBuilder {
         this.cognitionCore = cognitionCore;
         this.situationClassifier = situationClassifier;
         this.baseDrives = baseDrives != null ? List.copyOf(baseDrives) : List.of();
+        // Share the core's tracker so regulation sees the trajectories this builder records.
+        this.regulationTracker = cognitionCore != null ? cognitionCore.regulationTracker() : new RegulationTracker();
     }
 
     public String agentId() { return agentId; }
@@ -95,7 +97,7 @@ public class CognitionObservationBuilder {
                                        .scaleBehaviorEvidence(behaviorEvidence, mod.suspiciousness());
         }
         engine.observeBehavior(behaviorEvidence);
-        regulationTracker.recordPosterior(characterId, engine.inferEmotionalState());
+        regulationTracker.recordPosterior(agentId, characterId, engine.inferEmotionalState());
     }
 
     private io.casehub.neocortex.mindmap.intelligence.tom.TomPersonalityModulation resolveModulation() {
@@ -124,7 +126,7 @@ public class CognitionObservationBuilder {
             if (reading == null || reading.isBlank()) { continue; }
 
             String name = agentNames.getOrDefault(id, id);
-            var trajectory = regulationTracker.computeTrajectory(id);
+            var trajectory = regulationTracker.computeTrajectory(agentId, id);
             if (trajectory.isPresent()) {
                 String velocityText = switch (trajectory.get().trajectory()) {
                     case IMPROVING -> "Something in your reading of " + name + " is shifting — the distress you sensed is easing.";

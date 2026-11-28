@@ -144,6 +144,7 @@ public class CopingMicroLoop {
     private @Nullable CopingStrategy resolveCapsAttractor(String tenantId, String agentId,
                                                           java.util.Map<String, Double> inputActivations) {
         var capsState      = capsEngine.loadState(tenantId, agentId);
+        if (capsState == null) {return null;}
         var settlingResult = capsEngine.settle(capsState, inputActivations);
         var copingAttractors = settlingResult.attractors().stream()
                                              .filter(a -> COPING_ATTRACTOR_CATEGORY.equals(a.category()))

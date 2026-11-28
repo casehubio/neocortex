@@ -110,12 +110,96 @@ class RegulationWiringTest {
     }
 
     @Test
-    void defaultRegulationPathDoesNotEmitMoodSignal() {
-        // RegulatedShift is only emitted from the coping path; with no coping loop wired
-        // regulation must leave mood untouched.
+    void successfulRegulationShiftsMood() {
+        // Anger was regulated from 0.9 to 0.4. Regulation changes the emotion itself, so mood
+        // must move back toward where it was, on the plain regulation path as well as coping.
         core.tick(AGENT, TENANT, null, (a, t) -> Set.of(), "someone insulted me", null, null);
 
         assertThat(core.regulationParticipant().currentResult(AGENT, TENANT)).isPresent();
-        assertThat(mood.currentMood(AGENT, TENANT)).isEmpty();
+        var angerRelief = io.casehub.neocortex.cognitive.AlmaPadTable.project(EmotionType.ANGER, 0.4 - 0.9);
+        mood.tick(AGENT, TENANT);
+        assertThat(mood.currentMood(AGENT, TENANT)).isPresent();
+        assertThat(Math.signum(mood.currentMood(AGENT, TENANT).get().pleasure()))
+                .isEqualTo(Math.signum(angerRelief.pleasure()));
+    }
+
+    private static final String COPING_JSON = """
+            {
+              "strategy": "PLANNING",
+              "narrative": "I can manage this; I will take control of what I say next.",
+              "goalOperations": [],
+              "driveModulations": [],
+              "attentionDirectives": []
+            }
+            """;
+
+    @Test
+    void copingIsConstructedAndRunsWhenEnabled() {
+        var session = mock(ManagedSession.class);
+        when(session.query(any())).thenReturn(Multi.createFrom().item(new AgentEvent.TextDelta(COPING_JSON)));
+        var sessionPipeline = mock(SessionPipeline.class);
+        when(sessionPipeline.openSession(any(), any(AgentSessionInit.class))).thenReturn(session);
+
+        var angry = new CognitiveEmotion(EmotionType.ANGER, 0.7, "subject1",
+                                         Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        // Below the overwhelm gate (0.75): strong enough to cope with, not so strong that the
+        // agent can only look away.
+        AppraisalStrategy strongNegative = ctx -> new AppraisalResult(List.of(angry), List.of(), null);
+        var noOpHygiene = new MemoryHygieneOrchestrator() {
+            @Override public void tick(String a, String t) {}
+            @Override public KnowledgeGapSummary knowledgeGaps(String a, String t) {
+                return KnowledgeGapSummary.empty();
+            }
+        };
+        var copingMood = new MoodOrchestrator(MoodConfig.defaults());
+        var copingCore = CognitivePipelineBuilder.create(copingMood, drives)
+                .memoryHygiene(noOpHygiene)
+                .config(CognitionConfig.none().with("appraisal", true).with("regulation", true).with("coping", true))
+                .sessionPipeline(sessionPipeline)
+                .appraisal(strongNegative, new NoOpSalienceStrategy())
+                .cognitiveResourcePool(pool)
+                .build();
+
+        assertThat(copingCore.enabledButUnwired()).doesNotContain("coping");
+
+        copingCore.tick(AGENT, TENANT, null, (a, t) -> Set.of(), "someone insulted me", null, null);
+
+        var coping = copingCore.regulationParticipant().currentCopingState(AGENT, TENANT);
+        assertThat(coping).as("the coping loop must have run").isPresent();
+        assertThat(coping.get().strategiesAttempted()).isNotEmpty();
+        assertThat(copingCore.appraisalParticipant().currentRegulatedNarrative(AGENT, TENANT))
+                .as("the re-interpretation reaches the felt-state wording")
+                .isPresent();
+    }
+
+    @Test
+    void anEmotionBelowTheCopingThresholdIsStillRegulatedWhenCopingIsOn() {
+        var session = mock(ManagedSession.class);
+        when(session.query(any())).thenReturn(Multi.createFrom().item(new AgentEvent.TextDelta(REGULATION_JSON)));
+        var sessionPipeline = mock(SessionPipeline.class);
+        when(sessionPipeline.openSession(any(), any(AgentSessionInit.class))).thenReturn(session);
+
+        var annoyed = new CognitiveEmotion(EmotionType.ANGER, 0.58, "subject1",
+                                           Instant.now(), EmotionSource.INTRINSIC, PadProjection.NEUTRAL);
+        AppraisalStrategy moderate = ctx -> new AppraisalResult(List.of(annoyed), List.of(), null);
+        var noOpHygiene = new MemoryHygieneOrchestrator() {
+            @Override public void tick(String a, String t) {}
+            @Override public KnowledgeGapSummary knowledgeGaps(String a, String t) {
+                return KnowledgeGapSummary.empty();
+            }
+        };
+        var withCoping = CognitivePipelineBuilder.create(new MoodOrchestrator(MoodConfig.defaults()), drives)
+                .memoryHygiene(noOpHygiene)
+                .config(CognitionConfig.none().with("appraisal", true).with("regulation", true).with("coping", true))
+                .sessionPipeline(sessionPipeline)
+                .appraisal(moderate, new NoOpSalienceStrategy())
+                .build();
+
+        withCoping.tick(AGENT, TENANT, null, (a, t) -> Set.of(), "someone was rude", null, null);
+
+        assertThat(withCoping.regulationParticipant().currentCopingState(AGENT, TENANT)).isEmpty();
+        assertThat(withCoping.regulationParticipant().currentResult(AGENT, TENANT))
+                .as("turning coping on must not switch regulation off for moderate emotions")
+                .isPresent();
     }
 }

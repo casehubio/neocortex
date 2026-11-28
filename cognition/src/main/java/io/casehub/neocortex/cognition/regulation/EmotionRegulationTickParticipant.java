@@ -87,6 +87,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private static final int HISTORY_LIMIT = 5;
 
     private final ConcurrentHashMap<String, EmotionRegulationResult> results = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, String> historySubgraphByTenant = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, CopingState> copingStates = new ConcurrentHashMap<>();
 
     public EmotionRegulationTickParticipant(AppraisalTickParticipant appraisalParticipant,
                                             CognitionConfig config) {
@@ -261,8 +263,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                    .max(java.util.Comparator.comparingDouble(e -> e.intensity()))
                                    .orElse(null);
 
-        if (config.copingEnabled() && copingMicroLoop != null) {
-            tickCopingPath(context, appraisal.get(), regulationEffort, currentFatigue, peakEmotion, pendingSignal);
+        // Coping takes the episode when it finds something to work on. When it does not (the
+        // emotion is below its opportunity threshold) ordinary regulation still applies;
+        // otherwise turning coping on would switch regulation off for moderate emotions.
+        if (config.copingEnabled() && copingMicroLoop != null
+            && tickCopingPath(context, appraisal.get(), regulationEffort, currentFatigue, peakEmotion, pendingSignal)) {
             return;
         }
 
@@ -353,60 +358,23 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         var result = generationPhase.generate(context, appraisal.get(), history,
                                               regulationEffort, currentFatigue, pendingSignal, pinnedStrategy,
                                               axes, dominantType, rd, shameContext, null, distressTrajectories);
-        if (result != null && result.isSocialStrategy() && result.targetAgentId() != null) {
-            var regCtx = context.regulationContext();
-            if (regCtx == null || regCtx.interactingAgents() == null
-                || !regCtx.interactingAgents().contains(result.targetAgentId())) {
-                var discarded = result;
-                LOG.fine(() -> "Discarding social regulation result — targetAgentId '"
-                               + discarded.targetAgentId() + "' not in interactingAgents");
-                result = null;
-            }
-        }
-        if (result != null) {
-            String key = context.agentId() + ":" + context.tenantId();
-            results.put(key, result);
-            if (result.narrative() != null && !result.narrative().isBlank()) {
-                appraisalParticipant.setRegulatedNarrative(
-                        context.agentId(), context.tenantId(), result.narrative());
-            }
-            if (cognitiveResourcePool != null) {
-                cognitiveResourcePool.recordEffort(context.agentId(), context.tenantId(),
-                        regulationEffort * REGULATION_CONTRIBUTION_RATE);
-            }
-            var signal = regulationMonitor.record(context.agentId(), context.tenantId(), result);
-            if (signal != null) {
-                failureSignals.put(key, signal);
-            }
-            if (mindMapStore != null && cognitiveSubgraphId != null) {
-                EmotionRegulationMindMapAdapter.write(
-                        mindMapStore, context.agentId(), context.tenantId(),
-                        cognitiveSubgraphId, result,
-                        dominantType != null ? dominantType.name() : null,
-                        context.regulationContext(), strategySource);
-            }
+        result = handleRegulationResult(context, appraisal.get(), result, regulationEffort, dominantType, strategySource);
 
-            // CAPS learning: in this social context, the strategy that was used worked to this degree.
-            if (capsEngine != null && capsState != null && capsInputActivations != null) {
-                capsState = learnActionOutcome(capsState, capsInputActivations,
-                                               result.strategy().name(), result);
-                capsEngine.saveState(capsState);
-            }
-        } else {
-            if (cognitiveResourcePool != null && effectiveDefaults != null) {
-                var poolConfig = effectiveDefaults.forAgentOrDefaults(context.tenantId(), context.agentId()).cognitiveResourcePoolConfig();
-                if (poolConfig != null) cognitiveResourcePool.recordRecovery(context.agentId(), context.tenantId(), poolConfig.recoveryRate());
-            }
+        // CAPS learning: in this social context, the strategy that was used worked to this degree.
+        if (result != null && capsEngine != null && capsState != null && capsInputActivations != null) {
+            capsState = learnActionOutcome(capsState, capsInputActivations, result.strategy().name(), result);
+            capsEngine.saveState(capsState);
         }
     }
 
-    private void tickCopingPath(CognitionTickContext context,
+    /** @return true when coping handled the episode; false when it had nothing to act on */
+    private boolean tickCopingPath(CognitionTickContext context,
                                 AppraisalResult appraisal,
                                 double regulationEffort, double currentFatigue,
                                 @Nullable CognitiveEmotion peakEmotion,
                                 @Nullable StrategyFailureSignal pendingSignal) {
         var safetyGate = new PreCopingSafetyGate();
-        if (safetyGate.shouldSkipCoping(currentFatigue, appraisal.emotions())) {
+        if (generationPhase != null && safetyGate.shouldSkipCoping(currentFatigue, appraisal.emotions())) {
             LOG.fine(() -> String.format("pre-coping safety gate: agent=%s → AD (fatigue=%.2f)",
                                          context.agentId(), currentFatigue));
             var history = (mindMapStore != null)
@@ -418,13 +386,13 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                                   EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT);
             handleRegulationResult(context, appraisal, result, regulationEffort,
                                    peakEmotion != null ? peakEmotion.type() : null, "SAFETY_GATE");
-            return;
+            return true;
         }
 
         var appraisalContext = appraisalParticipant.currentContext(context.agentId(), context.tenantId());
         if (appraisalContext.isEmpty()) {
             LOG.fine(() -> "Coping path: no AppraisalContext available for agent=" + context.agentId());
-            return;
+            return false;
         }
 
         CopingDefaults  copingDefaults = null;
@@ -451,7 +419,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         if (copingState == null || copingState.strategiesAttempted().isEmpty()) {
             LOG.fine(() -> "Coping micro-loop produced no strategies for agent=" + context.agentId());
-            return;
+            return false;
         }
 
         var                     lastAttempt    = copingState.strategiesAttempted().get(copingState.strategiesAttempted().size() - 1);
@@ -470,20 +438,24 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             result = generationPhase.generateForCoping(context, appraisal, history,
                                                        regulationEffort, currentFatigue, copingStrategy, regulationTarget,
                                                        copingState.interpretationNarrative());
-            handleRegulationResult(context, appraisal, result, regulationEffort,
-                                   peakEmotion != null ? peakEmotion.type() : null,
-                                   "COPING:" + copingStrategy.name());
+            result = handleRegulationResult(context, appraisal, result, regulationEffort,
+                                            peakEmotion != null ? peakEmotion.type() : null,
+                                            "COPING:" + copingStrategy.name());
         } else {
             LOG.fine(() -> String.format("coping → direct effect: agent=%s coping=%s (no regulation)",
                                          context.agentId(), copingStrategy));
+            applyDirectCopingOutcome(context, copingState, peakEmotion, copingStrategy.name(), regulationEffort);
         }
+        copingStates.put(context.agentId() + ":" + context.tenantId(), copingState);
 
         // CAPS learning on the coping strategy that was used (not the regulation attractor)
         if (capsEngine != null && result != null) {
             var capsState = capsEngine.loadState(context.tenantId(), context.agentId());
             if (capsState != null) {
-                capsState = learnActionOutcome(capsState, capsInputActivations,
-                                               copingStrategy.name(), result);
+                // Social acceptance is an input node; coping acceptance has its own output node.
+                String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
+                                    ? "coping_acceptance" : copingStrategy.name();
+                capsState = learnActionOutcome(capsState, capsInputActivations, copingNode, result);
                 capsEngine.saveState(capsState);
             }
         }
@@ -491,9 +463,18 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         // Dispatch accumulated effects from CopingState
         double peakIntensity = peakEmotion != null ? peakEmotion.intensity() : 0.5;
         dispatchCopingEffects(context, copingState, peakIntensity);
+        return true;
     }
 
-    private void handleRegulationResult(CognitionTickContext context,
+    /**
+     * Applies a regulation outcome: stores it, replaces the felt-state wording, charges the
+     * resource pool, records history, and shifts mood by the change in the regulated emotion
+     * (Gross 1998: regulation alters the emotion itself, so mood must follow whichever path
+     * produced it).
+     *
+     * @return the result that was applied, or null when there was none or it was discarded
+     */
+    private @Nullable EmotionRegulationResult handleRegulationResult(CognitionTickContext context,
                                         AppraisalResult appraisal,
                                         @Nullable EmotionRegulationResult result,
                                         double regulationEffort,
@@ -524,10 +505,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             if (signal != null) {
                 failureSignals.put(key, signal);
             }
-            if (mindMapStore != null && cognitiveSubgraphId != null) {
+            String historySubgraphId = historySubgraphId(context.tenantId());
+            if (historySubgraphId != null) {
                 EmotionRegulationMindMapAdapter.write(
                         mindMapStore, context.agentId(), context.tenantId(),
-                        cognitiveSubgraphId, result,
+                        historySubgraphId, result,
                         dominantType != null ? dominantType.name() : null,
                         context.regulationContext(), strategySource);
             }
@@ -546,6 +528,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 }
             }
         }
+        return result;
     }
 
     private void dispatchCopingEffects(CognitionTickContext context, CopingState copingState,
@@ -668,7 +651,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         }
         var trajectories = new HashMap<String, RegulationTracker.TrajectoryResult>();
         for (var targetId : context.regulationContext().interactingAgents()) {
-            regulationTracker.computeTrajectory(targetId).ifPresent(t -> trajectories.put(targetId, t));
+            regulationTracker.computeTrajectory(context.agentId(), targetId).ifPresent(t -> trajectories.put(targetId, t));
         }
         return trajectories.isEmpty() ? null : trajectories;
     }
@@ -757,6 +740,66 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
     public Optional<EmotionRegulationResult> currentResult(String agentId, String tenantId) {
         return Optional.ofNullable(results.get(agentId + ":" + tenantId));
+    }
+
+    /**
+     * Problem-focused coping changes the situation's meaning, not the emotion directly: the
+     * loop re-appraises after each attempt (Lazarus &amp; Folkman 1984). The re-appraised
+     * emotions are therefore the agent's current state. This carries them to the two places
+     * that state is read: the felt-state wording and mood.
+     */
+    private void applyDirectCopingOutcome(CognitionTickContext context, CopingState copingState,
+                                          @Nullable CognitiveEmotion peakEmotion, String strategyName,
+                                          double regulationEffort) {
+        String narrative = copingState.interpretationNarrative();
+        if (narrative != null && !narrative.isBlank()) {
+            appraisalParticipant.setRegulatedNarrative(context.agentId(), context.tenantId(), narrative);
+        }
+        if (cognitiveResourcePool != null) {
+            cognitiveResourcePool.recordEffort(context.agentId(), context.tenantId(),
+                                               regulationEffort * REGULATION_CONTRIBUTION_RATE);
+        }
+        if (moodOrchestrator == null || peakEmotion == null) {return;}
+        double after = copingState.workingEmotions().stream()
+                                  .filter(e -> e.type() == peakEmotion.type())
+                                  .mapToDouble(CognitiveEmotion::intensity)
+                                  .max().orElse(0.0);
+        double intensityDelta = after - peakEmotion.intensity();
+        if (Math.abs(intensityDelta) < 1e-6) {return;}
+        var pad = io.casehub.neocortex.cognitive.AlmaPadTable.project(peakEmotion.type(), intensityDelta);
+        moodOrchestrator.record(new io.casehub.neocortex.cognition.mood.MoodSignal.RegulatedShift(
+                pad.pleasure(), pad.arousal(), pad.dominance(), strategyName, peakEmotion.type()),
+                                context.agentId(), context.tenantId());
+    }
+
+    /** The outcome of the most recent coping episode for this agent, if coping has run. */
+    public Optional<CopingState> currentCopingState(String agentId, String tenantId) {
+        return Optional.ofNullable(copingStates.get(agentId + ":" + tenantId));
+    }
+
+    /**
+     * The subgraph regulation history is written to. Subgraph ids are per tenant, so when no
+     * fixed id was supplied the tenant's cognitive subgraph is looked up, and created the
+     * first time it is needed. Without this, history is never persisted and the strategy
+     * predictor and fatigue estimate never see a past attempt.
+     */
+    private @Nullable String historySubgraphId(String tenantId) {
+        if (mindMapStore == null) {return null;}
+        if (cognitiveSubgraphId != null) {return cognitiveSubgraphId;}
+        return historySubgraphByTenant.computeIfAbsent(tenantId, t -> {
+            try {
+                return mindMapStore.listSubgraphs(t).stream()
+                                   .filter(sg -> io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE.equals(sg.type()))
+                                   .map(io.casehub.neocortex.mindmap.MindMapSubgraph::id)
+                                   .findFirst()
+                                   .orElseGet(() -> mindMapStore.createSubgraph(
+                                           new io.casehub.neocortex.mindmap.SubgraphInput(
+                                                   io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE,
+                                                   io.casehub.neocortex.mindmap.SubgraphTypes.COGNITIVE, null), t));
+            } catch (RuntimeException e) {
+                return null;   // store without subgraph support: history stays in memory only
+            }
+        });
     }
 
     /**

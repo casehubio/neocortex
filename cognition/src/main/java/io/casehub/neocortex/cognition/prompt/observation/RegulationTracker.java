@@ -15,10 +15,24 @@ public final class RegulationTracker {
     private static final double THRESHOLD = 0.05;
     private static final int DISTRESSED_INDEX = 2;
 
-    private final Map<String, List<double[]>> history = new HashMap<>();
+    private final Map<String, List<double[]>> history = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Records what {@code observerId} currently infers about {@code targetId}'s emotional state. */
+    public void recordPosterior(String observerId, String targetId, double[] posterior) {
+        recordPosterior(key(observerId, targetId), posterior);
+    }
+
+    /** How {@code observerId}'s reading of {@code targetId} moved between the last two observations. */
+    public Optional<TrajectoryResult> computeTrajectory(String observerId, String targetId) {
+        return computeTrajectory(key(observerId, targetId));
+    }
+
+    private static String key(String observerId, String targetId) {
+        return observerId + "\u0000" + targetId;
+    }
 
     public void recordPosterior(String targetId, double[] posterior) {
-        history.computeIfAbsent(targetId, k -> new ArrayList<>()).add(posterior.clone());
+        history.computeIfAbsent(targetId, k -> new java.util.concurrent.CopyOnWriteArrayList<>()).add(posterior.clone());
     }
 
     public Optional<TrajectoryResult> computeTrajectory(String targetId) {

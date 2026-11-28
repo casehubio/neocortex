@@ -94,6 +94,8 @@ public final class CognitivePipelineBuilder {
     private           double                                                                                                        curiosityBaselineIntensity;
 
 
+    private io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine;
+
     private CognitivePipelineBuilder(MoodOrchestrator mood, DriveOrchestrator drives) {
         this.mood = mood;
         this.drives = drives;
@@ -312,6 +314,16 @@ public final class CognitivePipelineBuilder {
     }
 
 
+    /**
+     * The CAPS engine. Regulation and coping use it to pick strategies from the agent's learned
+     * network and to learn which strategies work in which social context; without it both fall
+     * back to the predictor and the model alone.
+     */
+    public CognitivePipelineBuilder capsEngine(io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine) {
+        this.capsEngine = capsEngine;
+        return this;
+    }
+
     public CognitionCore build() {
         var core = new CognitionCore(
                 mood, drives, userModel, mentalModel, strategy, narrative,
@@ -328,6 +340,7 @@ public final class CognitivePipelineBuilder {
                                     effectiveDefaults, situationClassifier);
         }
         core.setCognitiveResourcePool(cognitiveResourcePool);
+        core.setRegulationCapsEngine(capsEngine);
         core.configureRegulation();
         core.configureRegulationGoals();
         if (cognitiveMemoryRetriever != null) {
