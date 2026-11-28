@@ -408,17 +408,6 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.MentalModelUpdated(
                         tenantId, agentId, tickEventRef, java.time.Instant.now(), subjectId));
             }
-            if (theoryOfMindBridge != null && mentalModel != null && appraisalParticipant != null) {
-                appraisalParticipant.currentResult(agentId, tenantId).ifPresent(appraisalResult ->
-                        safeRun(() -> {
-                            var mod = tomModulation(agentId, tenantId);
-                            var posterior = theoryOfMindBridge.infer(appraisalResult, mod);
-                            mentalModel.recordTomPosterior(agentId, subjectId, tenantId, posterior);
-                            cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TheoryOfMindInferred(
-                                    tenantId, agentId, tickEventRef, java.time.Instant.now(), subjectId,
-                                    posterior.dominantValence(), posterior.dominantProbability()));
-                        }));
-            }
         }
 
         if (config.drivesEnabled() && descriptor != null) {
@@ -428,6 +417,25 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                     activatedDriveCategories(), driveIntensities()));
         }
         runCustomParticipants(CognitionPhase.DERIVED, context);
+
+        // Reading another's state needs evidence about that person. The only evidence a tick
+        // carries is the exchange itself, so the inference is made for the person the exchange
+        // was with, from this tick's appraisal of it, and never over a reading that came from
+        // directly observing them. It is the agent's impression from how the exchange went
+        // (egocentric inference, Epley et al. 2004), not knowledge of the other's state.
+        if (theoryOfMindBridge != null && mentalModel != null && appraisalParticipant != null
+            && targetAgentId != null && !targetAgentId.equals(agentId)
+            && !observedTom.contains(tomKey(agentId, targetAgentId, tenantId))) {
+            appraisalParticipant.freshResult(agentId, tenantId).ifPresent(appraisalResult ->
+                    safeRun(() -> {
+                        var mod = tomModulation(agentId, tenantId);
+                        var posterior = theoryOfMindBridge.infer(appraisalResult, mod);
+                        mentalModel.recordTomPosterior(agentId, targetAgentId, tenantId, posterior);
+                        cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TheoryOfMindInferred(
+                                tenantId, agentId, tickEventRef, java.time.Instant.now(), targetAgentId,
+                                posterior.dominantValence(), posterior.dominantProbability()));
+                    }));
+        }
 
         if (config.appraisalEnabled() && appraisalParticipant != null) {
             appraisalParticipant.currentResult(agentId, tenantId).ifPresent(appraisalResult ->
@@ -826,6 +834,23 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null, "per-tick pipeline snapshots"));
         out.add(CapabilityStatus.unflagged("cache-eviction", cacheEvictionScheduler != null, "idle-state eviction"));
         return List.copyOf(out);
+    }
+
+    private final Set<String> observedTom = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static String tomKey(String agentId, String subjectId, String tenantId) {
+        return agentId + "\u0000" + subjectId + "\u0000" + tenantId;
+    }
+
+    /**
+     * Records what {@code agentId} infers about {@code subjectId} from directly observing them
+     * (their behaviour, the threat they are under). A reading that rests on observation takes
+     * precedence over the tick's own inference from how an exchange felt.
+     */
+    public void recordObservedTomPosterior(String agentId, String subjectId, String tenantId,
+                                           io.casehub.neocortex.cognition.mentalmodel.TheoryOfMindPosterior posterior) {
+        if (mentalModel == null) {return;}
+        observedTom.add(tomKey(agentId, subjectId, tenantId));
+        mentalModel.recordTomPosterior(agentId, subjectId, tenantId, posterior);
     }
 
     /** Names of capabilities whose flag is on but which have nothing wired behind them. */

@@ -97,7 +97,14 @@ public class CognitionObservationBuilder {
                                        .scaleBehaviorEvidence(behaviorEvidence, mod.suspiciousness());
         }
         engine.observeBehavior(behaviorEvidence);
-        regulationTracker.recordPosterior(agentId, characterId, engine.inferEmotionalState());
+        double[] state = engine.inferEmotionalState();
+        regulationTracker.recordPosterior(agentId, characterId, state);
+        // This reading rests on what the character was seen to do, so it is what the mental
+        // model should hold about them.
+        if (cognitionCore != null && tenantId != null) {
+            cognitionCore.recordObservedTomPosterior(agentId, characterId, tenantId,
+                    new io.casehub.neocortex.cognition.mentalmodel.TheoryOfMindPosterior(state[0], state[1], state[2]));
+        }
     }
 
     private io.casehub.neocortex.mindmap.intelligence.tom.TomPersonalityModulation resolveModulation() {
