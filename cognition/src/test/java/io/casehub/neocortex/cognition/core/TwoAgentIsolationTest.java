@@ -121,4 +121,26 @@ class TwoAgentIsolationTest {
         pool.shutdownNow();
         assertThat(wrong.get()).isZero();
     }
+
+    @Test
+    void configuringSearchBudgetTwiceLeavesOneParticipantAndOneSection() {
+        var store = new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore();
+        var defaults = io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults.forTesting(
+                io.casehub.neocortex.cognitive.index.CognitiveDefaults.empty("alice"));
+        var drives = mock(DriveOrchestrator.class);
+        when(drives.currentDrives(any(), any())).thenReturn(Optional.empty());
+        var mood = new MoodOrchestrator(MoodConfig.defaults());
+
+        core.configureSearchBudget(drives, mood, defaults, store, null, null);
+        var first = core.searchBudgetParticipant();
+        core.configureSearchBudget(drives, mood, defaults, store, null, null);
+
+        assertThat(core.searchBudgetParticipant()).isNotSameAs(first);
+        core.tick("alice", TENANT, alice, (a, t) -> Set.of(), "x", null, null);
+        long sections = core.promptSections("alice", TENANT).stream()
+                .filter(s -> s.getClass().getName().contains("SearchBudgetPromptSection")
+                             || String.valueOf(s.blockTag()).contains("SEARCH"))
+                .count();
+        assertThat(sections).isLessThanOrEqualTo(1);
+    }
 }

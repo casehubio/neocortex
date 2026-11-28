@@ -546,13 +546,11 @@ public class CognitionTestHarness {
                 CognitionTestAccess.setAppraisalParticipant(core, appraisalStub);
             }
 
-            var budgetParticipant = new SearchBudgetTickParticipant(
-                    driveOrchestrator, appraisalStub, null, moodOrchestrator,
-                    registry, config, curiosityDrive, null);
-            core.addParticipant(CognitionPhase.DERIVED, budgetParticipant);
-
+            // One search-budget participant: the one the core builds and ticks, so the tests read
+            // the same budget production renders.
             core.configureSearchBudget(driveOrchestrator, moodOrchestrator,
                                        registry, store, curiosityDrive, null);
+            var budgetParticipant = core.searchBudgetParticipant();
             core.configureCuriosity(curiosityDrive, channelComputer, store, 0.5, 0.5);
 
             var descriptors = new HashMap<String, AgentDescriptor>();

@@ -1387,6 +1387,13 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
      * to ensure intra-DERIVED phase ordering — participants execute in
      * registration order.
      */
+    private volatile io.casehub.neocortex.cognition.search.@Nullable SearchBudgetTickParticipant searchBudgetParticipant;
+
+    /** The search-budget participant this core ticks, if search budget is wired. */
+    public io.casehub.neocortex.cognition.search.@Nullable SearchBudgetTickParticipant searchBudgetParticipant() {
+        return searchBudgetParticipant;
+    }
+
     public void configureSearchBudget(
             DriveOrchestrator driveOrchestrator,
             @Nullable MoodOrchestrator moodOrchestrator,
@@ -1404,10 +1411,19 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 config,
                 curiosityDrive,
                 cognitiveResourcePool);
+        // Configuring twice replaces the participant. It used to add a second one, so the budget
+        // was computed twice per tick and its section rendered twice in every prompt.
+        var previous = this.searchBudgetParticipant;
+        if (previous != null) {
+            var derived = customParticipants.get(CognitionPhase.DERIVED);
+            if (derived != null) {derived.remove(previous);}
+        }
+        this.searchBudgetParticipant = participant;
         addParticipant(CognitionPhase.DERIVED, participant);
         if (this.appraisalParticipant != null) {
             this.appraisalParticipant.setSearchBudgetAccessor(participant::currentBudget);
         }
+        if (previous != null) {return;}   // the section below reads the current participant
         chainSectionCustomizer(sections -> {
             var result = new java.util.ArrayList<>(sections);
             // Bind to the agent these sections are being assembled for, not whoever ticks next.
@@ -1416,7 +1432,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                     appraisalParticipant != null && agentView != null
                             ? () -> appraisalParticipant.currentResult(agentView.agentId(), agentView.tenantId()).orElse(null)
                             : () -> null;
-            result.add(new io.casehub.neocortex.cognition.search.SearchBudgetPromptSection(participant, mindMapStore,
+            result.add(new io.casehub.neocortex.cognition.search.SearchBudgetPromptSection(this.searchBudgetParticipant, mindMapStore,
                     agentView != null ? agentView.continuumMap() : null, appraisalSup));
             return result;
         });
