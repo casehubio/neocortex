@@ -1,308 +1,235 @@
 # Neocortex Cognitive Coherence Audit
 
-> **Status (2026-11-28):** Some gaps listed here have since been closed and are not all marked below: `MindMapQuery` now has `with*()` builders and `validAfter` / `validBefore` / `updatedAfter` filters, and confidence decay is use-dependent with per-edge-type half-lives and `getEdge()` coverage (the decay rows are updated). Current decay behaviour and its basis: `docs/research/2026-11-28-cognitive-model-rationale.md` §9.2.
+Rewritten 2026-11-28 against the code on branch `claude/magical-sagan-5e2uum`. Every row below was checked against the source. The original audit listed gaps across six dimensions; most have since been closed, and this version records what is closed, what is still open, and what the earlier text got wrong about the present code.
 
-An analysis of how well the 17 cognitive types compose, with specific gaps and recommendations across six dimensions: composability, temporal coherence, MindMap temporal design, affective tagging, future-facing knowledge, and prospection with affective forecasting.
+The audit asks one question: do the cognitive types behave as one system at the boundaries between text memory, case-based memory, the knowledge graph and the cognitive pipeline?
+
+For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitive-model-rationale.md`.
+
+---
+
+## Summary
+
+| Dimension | State | What is still open |
+|---|---|---|
+| 1. Composability | Closed | Experiences cannot name a graph node at creation; CBR results have no mood or personality modulation |
+| 2. Temporal coherence | Mostly closed | No upper time bound on memory or CBR queries; `since` and `notBefore` name the same thing |
+| 3. Knowledge-graph time | Closed | Curiosity still scans every node instead of using the temporal query |
+| 4. Affective tagging | Mostly closed | Coarse relationship quality does not map to PAD; reflections and CBR records carry no affect |
+| 5. Future-facing knowledge | Mostly closed | No importance or certainty on nodes; no audit trail when a hope becomes a fact |
+| 6. Prospection | Partly closed | Anticipatory affect has a type but nothing produces it; affect does not intensify as an event nears |
+| 7. Behaviour over time | Open | Added in this revision; see below |
 
 ---
 
 ## Dimension 1: Composability
 
-### What works well
+### Current state
 
-**CbrQuery** is the gold standard for composable APIs. It uses immutable `with*()` methods (`withFilter`, `withTemporalDecay`, `withWeights`, `withScope`, `withScopeDecay`, `withRetrievalMode`, `withFusionStrategy`) — 13 composition methods on a single record. Any combination of features, filters, weights, temporal decay, scope, and fusion strategy can be assembled incrementally.
-
-**MemoryQuery** follows the same pattern with `withCaseId`, `withQuestion`, `withLimit`, `withSince`, `withOrder` — plus factory methods `forEntity` and `forEntities`.
-
-**Pure computation utilities** compose naturally: `PersonalityWeightedRetrieval.reweight()` and `MoodModulatedRetrieval.reweight()` both take `List<Memory>` and return `List<Memory>`, so they chain: personality first, then mood, or vice versa. Both use `Memory.createdAt()` for recency decay.
-
-**CDI event cascade** composes implicitly: `ExperienceRecorded` → `RelationshipObserver` → `RelationshipRecorded` — zero coupling between producers and consumers.
-
-### Gaps and tensions
-
-| Issue | Detail | Impact |
-|-------|--------|--------|
-| **MindMapQuery has no composition API** | 9-arg constructor, no `with*()` methods, no factory helpers. Compare to CbrQuery's 13 `with*()` methods. | Building queries is error-prone — every field must be specified positionally including 5+ nulls. |
-| **Three incompatible confidence models** | `ConfidenceOrigin` (STATED/INFERRED/SPECULATED with initialConfidence) for MindMap; `CbrOutcome` (EMA-adjusted double) for CBR; `confidence` (Double) for text memory. Same concept — "how sure are we?" — three different representations. | Cannot sort across subsystems by confidence. A MindMap node at confidence 0.7 and a CBR case at confidence 0.7 mean different things (origin-initial vs EMA-adjusted). |
-| **No mood-weighted CBR or graph retrieval** | `MoodModulatedRetrieval` and `PersonalityWeightedRetrieval` work on `List<Memory>` only. CBR retrieval (`CbrMatch`) and MindMap search have no mood/affect/personality hooks. | Mood and personality influence text memory retrieval but have zero effect on CBR similarity scoring or graph traversal. |
-| **No cross-system query** | Cannot ask "everything about Alice" in one call. Must query CaseMemoryStore (by entityId), CbrRecordStore (by features), and MindMapStore (by resolveNode) separately, then merge results manually. | NodeRef provides the *reference* but no *resolution* utility. |
-| **ExperienceEvent has no MindMap reference** | ExperienceEvent carries agentId, tenantId, caseId, turnId, description — but no nodeId or NodeRef. Cannot link an experience to a MindMap entity at creation time. | The link must be created separately via MindMapExtractor or manual NodeRef construction. |
-
-### Recommendations
-
-1. **Add `with*()` methods to MindMapQuery** — at minimum: `withSubgraph`, `withText`, `withMinConfidence`, `withTraits`, `withLimit`. Follow CbrQuery's pattern.
-2. **Create a `NodeResolver` utility** in mindmap that takes a NodeRef and resolves it against the appropriate store (CaseMemoryStore for scheme="memory", CbrRecordStore for scheme="cbr"). Lives in a bridge module that depends on all three SPIs.
-3. **Add optional `nodeRef` to ExperienceEvent** — so experiences can be linked to MindMap entities at creation time, not only post-hoc via extraction.
-
----
-
-## Dimension 2: Temporal Coherence
-
-### Audit by subsystem
-
-| Subsystem | Timestamp field | Time-range query | Recency sort | Temporal decay |
-|-----------|----------------|-----------------|--------------|----------------|
-| **CaseMemoryStore** / Memory | `createdAt` (Instant) | `MemoryQuery.since` (Instant) | `MemoryOrder` enum | `PersonalityWeightedRetrieval` / `MoodModulatedRetrieval` (7-day half-life) |
-| **CbrRecordStore** / CbrRecord | None on interface | `CbrQuery.notBefore` (Instant) | Via `TemporalDecay` | `TemporalDecay` (HalfLife, Linear, Step) |
-| **MindMapNode** | `createdAt`, `updatedAt`, `validFrom`, `validUntil`, `confidence().decayReference()` | **None on MindMapQuery** | No | Use-dependent decay (`UseDependentDecayStore`): from the latest of `decayReference`, observation, retrieval, progress |
-| **MindMapEdge** | `createdAt`, `updatedAt`, `validFrom`, `validUntil`, `confidence().decayReference()` | **None on MindMapQuery** | No | Use-dependent decay with the edge type's declared half-life |
-| **ExperienceEvent** | `turnId` only (no Instant) | Via MemoryQuery.since after conversion | Via MemoryQuery | Via text memory recency |
-| **RelationshipEvent** | `turnId` only | Via MemoryQuery.since after conversion | Via MemoryQuery | Via text memory recency |
-| **ReflectionEvent** | `turnId` only | Via MemoryQuery.since after conversion | Via MemoryQuery | Via text memory recency |
-| **MoodState** | `turnId` only | Via MemoryQuery.since after conversion | Via MemoryQuery | Via text memory recency |
-| **EngagementEvent** | `turnId` only | Via MemoryQuery.since after conversion | Via MemoryQuery | Via text memory recency |
-
-### Key findings
-
-**The event types (Experience, Relationship, Reflection, Mood, Engagement) have no Instant timestamp.** They carry `turnId` (a string correlation ID) but no actual time. The timestamp is only created when the converter writes to CaseMemoryStore — `Memory.createdAt` is set by the store, not by the event. This means:
-- You cannot sort events by time before storing them
-- You cannot compute time intervals between events without querying the store
-- The `turnId` is a logical ordering key, not a temporal one
-
-**MindMap has rich temporal fields but no temporal query.** `MindMapQuery` has no `since`, `validBefore`, `validAfter`, or any temporal filter. To find "what's coming up this week" you must load all nodes via `nodesIn()` and filter in Java. The CuriositySignalGenerator does exactly this — iterates all nodes in all subgraphs checking `validFrom`.
-
-**CbrQuery and MemoryQuery handle time differently.** `CbrQuery.notBefore` filters cases created after a cutoff. `MemoryQuery.since` filters memories created after a cutoff. Same concept, different names. Neither supports `until` (upper bound), `between`, or "most recent N within timeframe."
-
-### Recommendations
-
-1. **Add `Instant timestamp()` to all event types** (ExperienceEvent, RelationshipEvent, ReflectionEvent, MoodState, EngagementEvent). Default to `Instant.now()` at construction. The converter should use this timestamp, not invent one at store-time.
-2. **Add temporal fields to MindMapQuery**: `Instant validAfter`, `Instant validBefore` — filter nodes whose `validFrom`/`validUntil` intersects the window. This enables "what's coming up?" as a query rather than a full scan.
-3. **Unify temporal query naming**: adopt `since` consistently (not `notBefore`), add `until` to both MemoryQuery and CbrQuery.
-
----
-
-## Dimension 3: MindMap Temporal Audit
-
-### What's implemented
-
-| Feature | Status | Evidence |
-|---------|--------|----------|
-| `validFrom` / `validUntil` on nodes | Present | Nullable Instant fields on `MindMapNode` |
-| `validFrom` / `validUntil` on edges | Present | Nullable Instant fields on `MindMapEdge` |
-| `createdAt` / `updatedAt` on both | Present | Set by backends at creation/mutation time |
-| `confidence().decayReference()` on nodes | Present | Unified `Confidence` record carries decay reference — updating it resets the decay clock |
-| `confidence().decayReference()` on edges | Present | Edges now carry `Confidence` with `decayReference` — explicit confirmation without mutation (resolved by #229) |
-| Confidence decay decorator | Implemented | `UseDependentDecayStore` (CDI `ConfidenceDecayCdiDecorator`, plain `ConfidenceDecayDecorator`): decays from the latest of `decayReference` and the node's last use; half-life scaled by origin and storage strength (2026-11-28) |
-| Proximity signals in curiosity engine | Implemented | `CuriositySignalGenerator.collectProximitySignals()` — checks `validFrom.isAfter(now)` |
-| Past-event detection | Implemented | Checks `validUntil.isBefore(now)` — generates "did it happen?" signals |
-| Temporal query on MindMapQuery | **Missing** | No `validAfter`/`validBefore` fields |
-| Per-edge-type decay rates | Implemented (2026-11-28) | `UseDependentDecayStore` uses `EdgeTypeDefinition.defaultDecayHalfLifeDays` from the registered vocabulary as each edge's base half-life, falling back to the global default |
-| `getEdge()` decay interception | Implemented (2026-11-28) | `UseDependentDecayStore` decays `getEdge()` and `resolveNode()` as well as `getNode`, `nodesIn`, `search`, `neighbors`, `bridgeEdges` |
-
-### Decay reference symmetry (resolved by #229)
-
-Both nodes and edges now carry `Confidence` with `decayReference` — the unified confidence model (#229) eliminated the node/edge asymmetry. The decay store reads `confidence().decayReference()` uniformly for both entity types, together with the node's use timestamps. With no reference time at all, the confidence does not decay.
-
-~~Employment relationships and project assignments still decay at the same rate~~ — resolved 2026-11-28: edges decay at their type's declared half-life.
-
-### Recommendations
-
-1. ~~**Add `confirmedAt` to MindMapEdge**~~ — resolved by #229 (edges carry `Confidence` with `decayReference`).
-2. **Add temporal filtering to MindMapQuery** — `validAfter` and `validBefore` fields.
-3. ~~**Wire per-edge-type decay**~~ — resolved 2026-11-28 (`UseDependentDecayStore`).
-4. ~~**Intercept `getEdge()` in ConfidenceDecayDecorator**~~ — resolved 2026-11-28.
-
----
-
-## Dimension 4: Affective Tagging
-
-### Audit by subsystem
-
-| Subsystem | Affective fields | Model | Nullable? |
-|-----------|-----------------|-------|-----------|
-| **MindMapNode** | `pleasure`, `arousal`, `dominance` | PAD (Mehrabian) | Yes — all `Double` (nullable) |
-| **MindMapEdge** | `pleasure`, `arousal`, `dominance` | PAD | Yes — all `Double` (nullable) |
-| **MoodState** | `pleasure`, `arousal`, `dominance` | PAD | No — primitive `double`, validated [-1,1] |
-| **CaseMemoryStore / MemoryInput** | **None** | N/A | N/A |
-| **Memory** | **None** | N/A | N/A |
-| **ExperienceEvent** | **None** | N/A | N/A |
-| **RelationshipEvent** | `qualitySignal` (POSITIVE/NEGATIVE/NEUTRAL) | 3-value enum | Not PAD — much coarser |
-| **EngagementEvent** | `affectShift` (Double) | Scalar shift | Nullable, but not PAD |
-| **CbrRecord** | **None** | N/A | N/A |
-| **ReflectionEvent** | **None** | N/A | N/A |
-
-### Key findings
-
-**Affective tagging is MindMap-only.** Only MindMap nodes and edges carry full PAD annotations. Text memories (the largest store) have NO affective fields. You cannot tag a text memory with "this is a bad memory" — not even via the attributes map in a typed way.
-
-**MoodModulatedRetrieval works, but only on mood-domain memories.** The `moodFactor()` method reads PAD values from the memory's attributes — specifically `MoodAttributeKeys.PLEASURE`, `AROUSAL`, `DOMINANCE`. But these are only set when MoodState is stored as a memory (domain="mood"). Regular text memories, experiences, relationships, and reflections have no PAD attributes. So mood-congruent retrieval only boosts mood-domain memories, not all memories by their emotional valence.
-
-**QualitySignal (3-value) and PAD (3-axis) are different models.** RelationshipEvent uses a coarse POSITIVE/NEGATIVE/NEUTRAL signal. This doesn't map cleanly to PAD — a NEGATIVE relationship could be high-arousal (conflict) or low-arousal (neglect). The two models don't compose.
-
-### Recommendations
-
-1. **Add optional PAD fields to MemoryInput** — `Double pleasure`, `Double arousal`, `Double dominance`. Store them in the attributes map with standard keys. This allows any memory to carry emotional valence: "lost my job" with pleasure=-0.8, arousal=0.6.
-2. **Update MoodModulatedRetrieval to read PAD from any memory's attributes** — not just mood-domain memories. The attribute keys already exist (`MoodAttributeKeys`); the retrieval logic just needs to check them on all memories.
-3. **Add a `toAffect()` method on QualitySignal** that maps to approximate PAD values: POSITIVE → pleasure=0.5, NEGATIVE → pleasure=-0.5, NEUTRAL → pleasure=0. This bridges the two models without replacing either.
-
----
-
-## Dimension 5: Future-Facing Knowledge
-
-### What works
-
-| Feature | Status | How |
-|---------|--------|-----|
-| Calendar-like events | Works | Create a MindMapNode with `validFrom` set to the event date. E.g., "Holiday Dec 25" with `validFrom=2026-12-25`. |
-| Hope vs fact | Works | `ConfidenceOrigin.SPECULATED` (0.3) for hopes, `STATED` (1.0) for confirmed facts. "Hoping to start new job" = SPECULATED. "Accepted job offer" = STATED. |
-| Proximity-driven curiosity | Works | `CuriositySignalGenerator` finds future-dated nodes and scores them with `1/(1+daysUntil/7)`. Approaching events generate stronger signals. |
-| Past-event outcome checks | Works | Nodes with `validUntil` in the past generate "Did X happen? What was the outcome?" signals. |
-
-### What's missing
-
-| Gap | Detail | Impact |
-|-----|--------|--------|
-| **No "upcoming events" query** | No way to ask MindMapStore "what's coming up in the next 7 days?" without scanning all nodes in all subgraphs. `MindMapQuery` has no temporal filter. | CuriositySignalGenerator does a full scan — works at agent scale but won't scale. |
-| **No event lifecycle** | No status field on nodes (PLANNED → CONFIRMED → HAPPENING → COMPLETED → CANCELLED → REVIEWED). `validFrom`/`validUntil` define the temporal window but don't track whether the event was attended, cancelled, or rescheduled. | "Holiday Dec 25" after Dec 25 still shows as a past event — no distinction between "happened as planned" and "was cancelled." |
-| **No transition from hope to fact** | A "hoping to start a job" node (SPECULATED) that becomes real has no clean transition path. You'd manually change `ConfidenceOrigin` via an update, but there's no lifecycle event, no audit trail of the transition, and no automatic edge/property propagation. | The knowledge graph can't answer "what changed from speculation to reality?" |
-| **No recurring events** | No recurrence model (weekly team meeting, annual holiday, monthly review). Each occurrence must be a separate node. | Manual node creation for every instance of a recurring event. An agent with a "weekly standup" must create 52 nodes per year. |
-| **No priority/urgency beyond proximity** | Future events carry confidence and proximity score, but no explicit priority. "Dentist appointment" and "job interview" tomorrow get the same proximity score. | All events are equal — the curiosity engine can't distinguish important from trivial without additional property conventions. |
-| **Plans and aspirations are undifferentiated** | "Hope to start new job" is a MindMapNode with SPECULATED confidence. There's no semantic distinction between an aspiration, a plan, a prediction, and a fact — only the confidence level differs. | An agent can't query "what are my aspirations?" separately from "what are my facts?" without a trait or property convention. |
-| **No unified temporal focus** | There is no cross-store "what should I think about right now?" utility. MindMap has `validFrom`, text memory has `createdAt`, CBR has `notBefore` — but no aggregation across stores into a single ranked attention list. | The cognitive equivalent of "what's on my mind" requires manually querying three stores and merging results. |
-
-### Recommendations
-
-1. **Add temporal filtering to MindMapQuery** (repeating from Dimension 3 — this is the single most impactful improvement). Fields: `Instant validAfter`, `Instant validBefore`.
-2. **Establish a `status` property convention** for event nodes — `status=planned|confirmed|active|completed|cancelled|reviewed`. Not a core field — a property convention enforced by the trait system. A `TemporalEventTraitRule` could auto-apply a "TemporalEvent" trait when `validFrom` is set.
-3. **Add an `intent` property convention** — `intent=fact|plan|aspiration|prediction`. Combined with confidence, this distinguishes "I accepted a job" (fact, STATED) from "I hope to get a job" (aspiration, SPECULATED) from "I think I'll get the job" (prediction, INFERRED).
-4. **Priority can be modelled as importance** — add a `Double importance` field to NodeInput (parallel to MemoryInput.importance). High-importance future events generate stronger curiosity signals.
-5. **Consider a cross-store `TemporalFocus` utility** that aggregates upcoming MindMap events + recent memories + recent experiences into a single ranked "attention list" — the cognitive equivalent of "what's on my mind right now."
-
----
-
-## Dimension 6: Prospection & Affective Forecasting
-
-### The concept
-
-**Prospection** (Gilbert & Wilson 2007) is the human capacity for mental time travel into the future — imagining specific upcoming episodes and experiencing emotions about them now. **Affective forecasting** (Wilson & Gilbert 2003) is the process of predicting how we'll feel about future events. **Anticipatory affect** (Baumgartner et al. 2008) is the emotion experienced NOW about a FUTURE event — distinct from the event's inherent emotional character.
-
-This is not "hope." Hope is one point on a rich spectrum:
-
-| Future event | Anticipatory affect | Affect trajectory over time |
+| Capability | State | Evidence |
 |---|---|---|
-| Starting new job | excitement + anxiety | anxiety fades as confidence builds |
-| Upcoming exam | dread + motivation | intensifies as date approaches |
-| Disciplinary meeting | fear + anger | may shift to resignation or defiance |
-| First skydive | thrill + terror | oscillates, spikes day-of |
-| Anticipated job loss | dread + helplessness | may shift to relief or determination |
-| Cash flow crisis ahead | anxiety + shame | compounds if unresolved |
-| Holiday next month | joy + anticipation | builds steadily |
+| Composable case-based query | Present | `CbrQuery` has 17 `with*()` methods (features, filters, weights, scope, scope decay, temporal decay, retrieval mode, fusion strategy, caller principal and others) |
+| Composable memory query | Present | `MemoryQuery`: `withCaseId`, `withQuestion`, `withLimit`, `withSince`, `withOrder`, `withCallerPrincipalId`; factories `forSubject`, `forSubjects`, `forEntity`, `forEntities` |
+| Composable graph query | Present | `MindMapQuery.of(tenantId, limit)` plus 12 `with*()` methods, including `withValidAfter`, `withValidBefore`, `withUpdatedAfter`, `withTraits`, `withMinConfidence`, `withCallerPrincipal` |
+| One confidence model | Present | `Confidence(origin, value, decayReference)` in `cognitive-api`, used by the graph, text memory and CBR |
+| Mood and personality modulation of retrieval | Present for memories, graph nodes and corpus results | `RetrievalModulator` applies composable `ModulationFactor<T>`s; profiles `MEMORY`, `NODE`, `CORPUS` in `ModulationProfiles`; factors for recency, confidence, mood congruence, domain weight and goal relevance |
+| Cross-store query for one entity | Present | `CognitiveProfile.resolve` returns the node, its edges, memories across six domains, the affect trajectory and followed references as one `EntityKnowledge` |
+| Event cascade without coupling | Present | `ExperienceRecorded` → `RelationshipObserver` → `RelationshipRecorded` |
 
-Each future event carries a **trajectory** of changing emotions, not a single static value. The trajectory itself is data — "is this person's anxiety about the exam increasing or decreasing?" is a meaningful cognitive question.
+The original audit said `MindMapQuery` had a nine-argument constructor and no builders, that three confidence models coexisted, that modulation worked on memories only through `PersonalityWeightedRetrieval` and `MoodModulatedRetrieval`, and that no cross-store query existed. None of that is true of the present code. The two retrieval classes no longer exist; `RetrievalModulator` replaced them.
+
+### Still open
+
+| Gap | Detail |
+|---|---|
+| Experiences cannot name a graph node | `ExperienceEvent` has no node reference. The link is made afterwards, by extraction or by `SubThoughtRef` on graduated sub-thoughts |
+| CBR results are not modulated | There is no `ModulationProfile` for `CbrMatch`. Mood and personality do not affect case similarity scores |
+
+---
+
+## Dimension 2: Temporal coherence
 
 ### Current state
 
-| Feature | Status |
-|---------|--------|
-| Future-dated nodes via `validFrom` | Present — a node can represent a future event |
-| Confidence distinguishes fact from speculation | Present — STATED (accepted job) vs SPECULATED (hoping) |
-| PAD fields on nodes | Present — but a single mutable snapshot, not a log |
-| Proximity signals in curiosity engine | Present — future events intensify as they approach |
+| Subsystem | Timestamp | Time-range query | Decay |
+|---|---|---|---|
+| Text memory | `Memory.createdAt` | `MemoryQuery.since` | Recency factor in `RetrievalModulator` |
+| Case-based memory | `CbrMatch.storedAt` | `CbrQuery.notBefore` | `TemporalDecay` (half-life, linear, step) |
+| Graph node and edge | `createdAt`, `updatedAt`, `validFrom`, `validUntil`, `confidence().decayReference()` | `MindMapQuery.withValidAfter` / `withValidBefore` / `withUpdatedAfter` | Use-dependent decay (`UseDependentDecayStore`) |
+| Experience, relationship, reflection, mood, engagement events | `timestamp` (`Instant`) on each | Through `MemoryQuery.since` after conversion | Through text memory |
+| Scan | Ordered by memory id | `MemoryScanRequest` oldest-first by default, `NEWEST_FIRST` on request, principal-filtered | n/a |
 
-### The gap: affect as snapshot vs trajectory
+The original audit said the five event types carried only a `turnId` and no time. Each now carries an `Instant timestamp`, and the converters write it to the stored memory.
 
-PAD on a `MindMapNode` is a single overwritten value. When `updateNode()` sets new PAD values, the old ones are lost. A node for "disciplinary meeting Thursday" has `pleasure=-0.7, arousal=0.8` on Monday, but by Thursday it might be `pleasure=-0.3, arousal=0.4` (resigned acceptance). The system:
+A cross-store chronological view exists: `TemporalIndex.query(TemporalQuery)` merges graph nodes and memories by time, and `TemporalFocus.focus` ranks them.
 
-- **Overwrites** old PAD values on `updateNode()` — no history preserved
-- **Cannot answer** "is anxiety about the exam increasing or decreasing?"
-- **Cannot detect** emotional escalation patterns (compounding dread, building excitement)
-- **Cannot distinguish** anticipatory affect (how I feel NOW about a future event) from inherent affect (the event's emotional character)
-- The curiosity engine **dampens by current affect**, blind to trajectory — a node with stable `pleasure=-0.5` and one with `pleasure` dropping from `-0.2` to `-0.8` get the same dampening, despite the second being far more cognitively urgent
+### Still open
 
-### Design sketch: what prospection needs
-
-**1. Affect log, not affect field**
-
-Each PAD annotation becomes a timestamped entry in a log. The current PAD values become the "most recent entry." The trajectory is queryable: slope of pleasure over time, volatility of arousal, trend direction.
-
-Implementation options:
-- **New `AffectEntry` record** — `AffectEntry(Instant timestamp, double pleasure, double arousal, double dominance)` stored per node/edge, queryable as a time series
-- **Reuse the Memory domain pattern** — each PAD update becomes a `domain="affect"` memory with the node ID as `entityId`. Leverages existing temporal query infrastructure (`MemoryQuery.since`)
-- **Edge properties with timestamped keys** — lighter-weight but less queryable
-
-The Memory domain approach is architecturally consistent: it reuses the existing store infrastructure, gets temporal querying for free, and follows the established pattern where every cognitive subsystem serialises into text memory via a domain-tagged converter.
-
-**2. Prospective event enrichment**
-
-Future-dated nodes should carry richer semantics:
-
-- **`anticipatoryAffect`** — how the agent feels about this future event NOW, distinct from the event's inherent PAD values. A funeral has inherent `pleasure=-0.8`, but anticipatory affect might be `pleasure=-0.4` (sadness tempered by acceptance). These are different signals.
-- **Event category via traits** — `Appointable` (calendar entry with a fixed time), `Aspirational` (hoped-for outcome), `Threatening` (anticipated negative), `Opportunistic` (anticipated positive). Traits compose with the existing trait system and fire automatically via `TraitApplicationDecorator`.
-- **Certainty** — orthogonal to `ConfidenceOrigin`. STATED/SPECULATED covers "how did I learn this?" but not "how certain am I it will happen?" A job offer is STATED (someone told me) but certainty varies (they might rescind). A `Double certainty` field on `NodeInput`/`MindMapNode` would complete the model.
-
-**3. Trajectory-aware curiosity**
-
-The curiosity engine's affect dampening (D40) currently uses the node's current pleasure value. With a trajectory:
-
-| Trajectory | Curiosity response | Rationale |
-|---|---|---|
-| Escalating negative affect | **INCREASE** curiosity | Something is festering — the agent should probe, not avoid |
-| Stable negative affect | Dampen as now | Known negative, no change — standard avoidance |
-| Improving affect | Moderate curiosity | Things are getting better — light monitoring |
-| Volatile affect (oscillating) | **INCREASE** curiosity | Instability signals unresolved ambivalence |
-
-This **inverts** the current logic for the escalating case. A worsening emotional trajectory is exactly when the agent SHOULD be curious, not avoidant. The current design suppresses curiosity about negative topics — but a negative topic that's getting WORSE is the most important thing to attend to.
-
-**4. Temporal-affective interplay**
-
-As a future event approaches (proximity score increases), its affect should intensify — humans experience this as anticipatory anxiety or building excitement. **Temporal construal theory** (Trope & Liberman 2003) predicts that psychological distance changes how we represent events: abstract when distant, concrete when near. The proximity score and affect trajectory should compound:
-
-| Proximity × Trajectory | Cognitive priority | Example |
-|---|---|---|
-| Approaching + worsening affect | **Highest** — urgent cognitive focus | Exam tomorrow, anxiety spiking |
-| Approaching + stable affect | Normal proximity signal | Dentist appointment tomorrow, mild anxiety |
-| Approaching + improving affect | Lower priority — coping is working | Job interview tomorrow, growing confidence |
-| Distant + worsening affect | Elevated — early warning | Debt crisis in 3 months, anxiety building |
-| Distant + stable affect | Background — no action needed | Holiday in 6 months, steady anticipation |
-
-### Cognitive science framing
-
-- **Prospection** (Gilbert & Wilson 2007) — mental simulation of future events
-- **Episodic future thinking** (Atance & O'Neill 2001) — imagining specific future episodes
-- **Affective forecasting** (Wilson & Gilbert 2003) — predicting future emotional states, including systematic biases (impact bias, focalism)
-- **Anticipatory affect** (Baumgartner et al. 2008) — emotions experienced NOW about FUTURE events
-- **Temporal construal theory** (Trope & Liberman 2003) — psychological distance changes event representation (abstract ↔ concrete)
-- **Mental time travel** (Suddendorf & Corballis 2007) — the capacity to project oneself into the future, sharing neural substrates with episodic memory
-
-**Research tags:** prospection, episodic future thinking, Atance & O'Neill 2001, affective forecasting, Wilson & Gilbert 2003, impact bias, anticipatory emotions, Baumgartner 2008, temporal construal theory, Trope & Liberman 2003, future-oriented cognition, mental time travel, Suddendorf & Corballis 2007, pre-experiencing, emotional trajectories, anticipatory anxiety
-
-### Key insight
-
-The deepest gap is not that the system can't represent future events — it can, via `validFrom`. The gap is that **emotions about future events are treated as static properties rather than evolving trajectories**. A human doesn't feel the same way about "exam next month" as "exam tomorrow" — the emotional relationship to the event changes as it approaches, as preparation progresses (or doesn't), as context shifts. The current PAD-as-snapshot model captures one frame of this trajectory. The affect-log model would capture the film.
+| Gap | Detail |
+|---|---|
+| No upper bound | `MemoryQuery` has `since` and `CbrQuery` has `notBefore`; neither has an "until". A bounded window must be filtered by the caller |
+| Two names for one thing | `since` and `notBefore` both mean "created at or after" |
+| Wall-clock reads | Several components read `Instant.now()` directly instead of an injected clock. This blocks deterministic replay. The list is being produced by the longitudinal audit (`docs/research/2026-11-28-longitudinal-audit.md` when it lands) |
 
 ---
 
-## Cross-Cutting Summary
+## Dimension 3: Knowledge-graph time
 
-| Dimension | Verdict | Top Priority |
-|-----------|---------|-------------|
-| **Composability** | Good for CBR/Memory; weak for MindMap queries | Add `with*()` methods to MindMapQuery |
-| **Temporal coherence** | Fragmented — 3 different temporal models | Add `Instant timestamp()` to all event types; unify query naming |
-| **MindMap temporal** | Rich fields, no query support; per-edge-type decay wired (2026-11-28) | Add `validAfter`/`validBefore` to MindMapQuery |
-| **Affective tagging** | MindMap-only; text memories are affect-blind | Add PAD fields to MemoryInput; update MoodModulatedRetrieval |
-| **Future-facing** | Mechanically works; semantically thin | Property conventions for status + intent; event lifecycle; temporal query support |
-| **Prospection** | Not modelled — PAD is snapshot, not trajectory | Affect log on nodes; prospective event traits; trajectory-aware curiosity |
+### Current state
 
-### Priority Improvements (all dimensions)
+| Feature | State | Evidence |
+|---|---|---|
+| Validity window on nodes and edges | Present | `validFrom`, `validUntil` |
+| Temporal query | Present | `MindMapQuery.withValidAfter`, `withValidBefore`, `withUpdatedAfter` |
+| Confidence decay | Present, use-dependent | `UseDependentDecayStore`: decay runs from the latest of the decay reference, last observation, last retrieval and last progress; half-life scaled by origin and by storage strength. The CDI decorator and the plain decorator share it |
+| Per-edge-type decay | Present | Each edge type's declared half-life is its base |
+| Decay on every read path | Present | `getNode`, `getEdge`, `resolveNode`, `nodesIn`, `search`, `neighbors`, `bridgeEdges` |
+| Lifecycle dates | Present | `LifecycleDate` (partial dates with uncertainty), `LifecycleEvents`, `LifecycleResolver` derive validity from lifecycle properties |
+| Stale-node analysis | Present | `MindMapAnalyzer.staleNodes` uses the later of the confidence reference and last activity |
 
-| Priority | Change | Impact |
-|----------|--------|--------|
-| **High** | Add temporal predicates to `MindMapQuery` | Unlocks "what's coming up?" without O(n) scan (D2, D3, D5) |
-| **High** | Add PAD fields to `MemoryInput`/`Memory` | Every memory type gets typed affective tagging (D4) |
-| **High** | Add `with*()` builders to `MindMapQuery` | Composability parity with CbrQuery/MemoryQuery (D1) |
-| **Medium** | Affect trajectory log on MindMapNode | PAD becomes a time series — enables "is anxiety increasing?" (D6) |
-| **Medium** | Prospective event traits (Appointable, Aspirational, Threatening) | Distinguish calendar entries from hopes from threats (D5, D6) |
-| ~~Medium~~ | ~~Add `confirmedAt` to `MindMapEdge`~~ | ~~Edge confidence decay can be reset without mutation~~ — **resolved by #229** (unified Confidence with decayReference on both nodes and edges) |
-| **Medium** | Add `Instant timestamp()` to event types | Direct temporal queries without Memory conversion (D2) |
-| ~~Medium~~ | ~~Wire per-edge-type decay rates~~ | ~~`EdgeTypeDefinition.defaultDecayHalfLifeDays` actually used (D3)~~ — **resolved 2026-11-28** |
-| **Low** | Trajectory-aware curiosity dampening | Escalating negative affect increases curiosity instead of suppressing (D6) |
-| **Low** | Cross-store `TemporalFocus` utility | "What's on my mind right now?" aggregation (D5) |
-| ~~Low~~ | ~~Unified `Confidence` type across stores~~ | ~~Single model instead of three~~ — **resolved by #229** (`cognitive-api` module with `Confidence` record used by MindMap, Memory, and CBR) |
+### Still open
 
-**The single highest-impact change across all dimensions: add temporal filtering to MindMapQuery.** It's needed for upcoming-event queries (D5), curiosity signal efficiency (D3), temporal coherence (D2), and prospective event querying (D6). Every other recommendation is secondary to this.
+| Gap | Detail |
+|---|---|
+| Curiosity scans every node | `CuriositySignalGenerator` still iterates `nodesIn` for each subgraph to find upcoming and past events. The temporal query that would avoid this exists and is not used there |
 
-## Design Observation
+---
 
-The system was built layer by layer — text memory first, then CBR, then MindMap, then intelligence. Each layer is internally consistent and well-designed. The tensions arise at **cross-layer boundaries**: temporal queries that work in Memory but not MindMap, affective annotations that work in MindMap but not Memory, builder APIs in CBR but not MindMap. The architecture is sound — these are integration gaps, not design flaws. Filling them would make the 17 cognitive types feel like one system rather than 17 composable parts.
+## Dimension 4: Affective tagging
 
-The four highest-leverage improvements — temporal MindMapQuery, PAD on MemoryInput, MindMapQuery builders, and affect trajectory logging — would close the majority of the cross-layer gaps. The first three are integration fixes (bringing MindMap to parity with CBR/Memory). The fourth — affect trajectory — is a conceptual evolution: moving from "what does the agent know?" to "how does the agent feel about what it knows, and how is that feeling changing?" This is the difference between a knowledge system and a cognitive system.
+### Current state
+
+| Subsystem | Affect | Model |
+|---|---|---|
+| Graph node and edge | `pleasure`, `arousal`, `dominance` | PAD, nullable |
+| Text memory | `pleasure`, `arousal`, `dominance` on `MemoryInput` and `Memory` | PAD, nullable |
+| Mood | `pleasure`, `arousal`, `dominance`, validated to [−1, 1] | PAD |
+| Affect history per node | `domain="affect"` memories written on every PAD change | PAD time series |
+| Relationship event | `QualitySignal` (positive, negative, neutral) | Three values |
+| Engagement event | `affectShift` | Scalar |
+| Reflection, CBR record | None | n/a |
+
+The original audit said text memory had no affective fields and that mood-congruent retrieval only worked on mood-domain memories. `MemoryInput` and `Memory` carry PAD directly, and the mood-congruence factor reads it from any memory.
+
+Interaction quality now takes its sign from valence, so a hostile exchange (unpleasant and arousing) is negative. See the rationale document §3.
+
+### Still open
+
+| Gap | Detail |
+|---|---|
+| Quality signal does not map to PAD | A negative relationship event may be conflict (high arousal) or neglect (low arousal); the three-value signal cannot say which |
+| Reflections and CBR records carry no affect | An insight or a past case cannot be recalled by how it felt |
+
+---
+
+## Dimension 5: Future-facing knowledge
+
+### Current state
+
+| Feature | State | Evidence |
+|---|---|---|
+| Dated future events | Present | Node with `validFrom` in the future |
+| Hope versus fact | Present | `ConfidenceOrigin` (stated, inferred, speculated, unknown) |
+| "What is coming up" as a query | Present | `TemporalQuery.upcoming` through `TemporalIndex`; `MindMapQuery.withValidAfter` |
+| Ranked attention list across stores | Present | `TemporalFocus`; `DefaultTemporalFocusOrchestrator` runs it each tick with the agent's derived subgraph weights, capped at seven items |
+| Kinds of future event | Present | Trait rules: `Appointable`, `Aspirational`, `Threatening`, `Opportunistic`, `Temporal`, `Eventlike` |
+| Event status | Present as a convention | `Eventlike.status()`; recurrence instances start as `planned`; goals carry `status` |
+| Recurring events | Present | `RecurrenceRule` (a subset of iCalendar recurrence) and `RecurrenceGenerator` |
+| Goals as first-class future knowledge | Present | Goal subgraph with vocabulary, resolution, affect, prioritisation with urgency from the target date, recognition and decomposition |
+| Past-event follow-up | Present | Nodes whose `validUntil` has passed generate "what happened?" curiosity signals |
+
+The original audit listed the temporal query, the cross-store focus utility, event categories and recurring events as missing. All four exist.
+
+### Still open
+
+| Gap | Detail |
+|---|---|
+| No importance on nodes | A dentist appointment and a job interview tomorrow rank the same unless one is a goal. `NodeInput` has no importance field |
+| No certainty separate from origin | Origin says how the agent learned something, not how likely it is to happen |
+| No trail when a hope becomes a fact | Changing a node's origin leaves no record of the transition beyond the mutation log in `cognitive-observability` |
+| Status is a convention, not a lifecycle | Nothing moves an event from planned to completed or cancelled when its date passes |
+
+---
+
+## Dimension 6: Prospection and affective forecasting
+
+People feel things now about events that have not happened, and those feelings change as the event approaches (Gilbert & Wilson 2007 on prospection; Wilson & Gilbert 2003 on affective forecasting; Trope & Liberman 2003 on psychological distance).
+
+### Current state
+
+| Feature | State | Evidence |
+|---|---|---|
+| Affect as a trajectory | Present | `AffectTrajectoryDecorator` records each PAD change; `AffectTrajectoryAnalyzer` gives slope, volatility and trend |
+| Trajectory-aware curiosity | Present | `CuriositySignalGenerator` boosts worsening and volatile topics and dampens improving ones |
+| Trajectory in attention ranking | Present | `TemporalFocus` multiplies an item's salience by a trajectory modifier |
+| Prospect emotions | Present | Fear and hope held from the previous appraisal turn into relief, fears-confirmed, satisfaction or disappointment when the outcome arrives (`ProspectEmotions`; rationale §2.3) |
+| Goal emotions bias mood | Present | Unresolved goals shift where mood settles, and the shift ends with them |
+| Cross-domain affect correlation | Present | `DomainActivation` |
+
+The original audit said affect on a node was a single overwritten value with no history, and that curiosity was blind to trajectory. Both have been addressed.
+
+### Still open
+
+| Gap | Detail |
+|---|---|
+| Anticipatory affect is never produced | `AffectType` distinguishes inherent from anticipatory affect, but every writer records `INHERENT`. How the agent feels now about a future event is not stored separately from the event's own character |
+| Affect does not intensify with proximity | Nearness raises an item's attention rank. It does not raise the anxiety or excitement attached to it |
+| Prospects last one tick | A fear or hope is carried only from the previous appraisal. A fear held for days about a dated event is not tracked as a standing prospect tied to that event |
+| No forecasting error | The model does not predict how it will feel and later compare, so impact bias and focalism have no counterpart |
+
+---
+
+## Dimension 7: Behaviour over time
+
+Added in this revision. The six dimensions above concern whether the stores and types fit together. This one concerns whether a sequence of events produces a coherent change in the agent.
+
+### Current state
+
+| Capability | State |
+|---|---|
+| Response to a repeated neutral stimulus falls | Present (`HabituationResponse`; rationale §2.4) |
+| Response to repeated provocation rises | Absent. Habituation is the only response to repetition |
+| Patience with a particular person wears down | Absent |
+| Noticing "you already said that" or "I already answered that" | Absent |
+| Reluctance to repeat oneself | Absent |
+| Minding tangents | Absent |
+| Fatigue shortens temper | Partly: regulation effort falls with depletion; nothing lowers the threshold for a sharp response |
+| A recurring topic escalates | Present (`RecurringThoughtScorer`; rationale §10.2) |
+| Learning what works in a situation | Present (CAPS learning; rationale §4.4) |
+| Belief about who others are, across rounds | Absent beyond a per-exchange impression (rationale §8) |
+
+A language model is patient without limit and content to repeat itself. Until the absent rows are filled, that will show through however good the single-turn response is.
+
+Work on these rows is in progress. When it lands it will be described in `docs/research/2026-11-28-temporal-dynamics-rationale.md` and `docs/research/2026-11-28-hidden-role-inference-rationale.md`, and long-run measurements of the present code will be in `docs/research/2026-11-28-longitudinal-audit.md`.
+
+---
+
+## Open items in priority order
+
+| Priority | Item | Dimension |
+|---|---|---|
+| High | Behaviour that builds over time: sensitisation, patience, repetition, tangents | 7 |
+| High | Evidence-based belief about other agents across rounds | 7 |
+| High | Injected clock everywhere, for deterministic replay | 2 |
+| Medium | Standing prospects tied to dated events; anticipatory affect that is actually recorded and that intensifies with proximity | 6 |
+| Medium | Importance and certainty on graph nodes | 5 |
+| Medium | Event lifecycle that advances when a date passes | 5 |
+| Low | Upper time bound and one name for the lower bound on memory and CBR queries | 2 |
+| Low | Curiosity to use the temporal query instead of a full scan | 3 |
+| Low | Mood and personality modulation of CBR results | 1 |
+| Low | Affect on reflections and CBR records; a PAD reading for relationship quality | 4 |
+| Low | Node reference on experiences at creation | 1 |
+
+## Design observation
+
+The stores were built in layers: text memory, then case-based memory, then the knowledge graph, then the pipeline on top. The original audit found the seams between layers. Those seams are now largely closed: one confidence model, PAD on memories, builders and temporal filters on every query, a cross-store profile and a cross-store timeline.
+
+What remains is of a different kind. The system represents what an agent knows and how it feels at a moment well. It is weaker at how that changes because of what keeps happening: a prospect held over days, a provocation repeated ten times, a suspicion built over five rounds. That is the subject of dimension 7 and of the open rows in dimension 6.
+
+## References
+
+Gilbert, D. T., & Wilson, T. D. (2007). Prospection: experiencing the future. *Science*, 317, 1351–1354.
+
+Trope, Y., & Liberman, N. (2003). Temporal construal. *Psychological Review*, 110, 403–421.
+
+Wilson, T. D., & Gilbert, D. T. (2003). Affective forecasting. *Advances in Experimental Social Psychology*, 35, 345–411.
