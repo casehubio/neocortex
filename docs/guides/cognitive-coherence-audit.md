@@ -17,8 +17,8 @@ For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitiv
 | 3. Knowledge-graph time | Closed | Curiosity still scans every node instead of using the temporal query |
 | 4. Affective tagging | Mostly closed | Coarse relationship quality does not map to PAD; reflections and CBR records carry no affect |
 | 5. Future-facing knowledge | Mostly closed | No importance or certainty on nodes; no audit trail when a hope becomes a fact |
-| 6. Prospection | Partly closed | Anticipation of dated events is built but not yet called from the tick |
-| 7. Behaviour over time | Open | Added in this revision; see below |
+| 6. Prospection | Mostly closed | Dated events are anticipated in the tick: held fear and hope bias mood, settle into outcome emotions, and are described in the prompt. No forecasting error |
+| 7. Behaviour over time | Partly closed | Irritation, patience, repetition and tangents are in the tick behind a flag; hidden-role belief is built but not yet connected |
 
 ---
 
@@ -163,6 +163,7 @@ People feel things now about events that have not happened, and those feelings c
 | Trajectory-aware curiosity | Present | `CuriositySignalGenerator` boosts worsening and volatile topics and dampens improving ones |
 | Trajectory in attention ranking | Present | `TemporalFocus` multiplies an item's salience by a trajectory modifier |
 | Prospect emotions | Present | Fear and hope held from the previous appraisal turn into relief, fears-confirmed, satisfaction or disappointment when the outcome arrives (`ProspectEmotions`; rationale §2.3) |
+| Anticipation of dated events | Present | `AnticipationTickParticipant` holds a fear or hope for each dated event ahead, growing as it nears; it biases where mood settles, is the prior that an outcome about that event settles, is recorded as anticipatory affect, and is described in the prompt (flag `anticipation`; rationale §2.5) |
 | Goal emotions bias mood | Present | Unresolved goals shift where mood settles, and the shift ends with them |
 | Cross-domain affect correlation | Present | `DomainActivation` |
 
@@ -172,7 +173,6 @@ The original audit said affect on a node was a single overwritten value with no 
 
 | Gap | Detail |
 |---|---|
-| Anticipation is not called from the tick | `Anticipation` and `StandingProspects` (`cognitive-index`) derive a held fear or hope from each dated event, growing with proximity, and record the build-up as anticipatory affect. They are implemented and tested but nothing in the pipeline calls them yet, so mood and the prospect emotions do not use them |
 | No forecasting error | The model does not predict how it will feel and later compare, so impact bias and focalism have no counterpart |
 
 ---
@@ -186,19 +186,19 @@ Added in this revision. The six dimensions above concern whether the stores and 
 | Capability | State |
 |---|---|
 | Response to a repeated neutral stimulus falls | Present (`HabituationResponse`; rationale §2.4) |
-| Response to repeated provocation rises | Absent. Habituation is the only response to repetition |
-| Patience with a particular person wears down | Absent |
-| Noticing "you already said that" or "I already answered that" | Absent |
-| Reluctance to repeat oneself | Absent |
-| Minding tangents | Absent |
+| Response to repeated provocation rises | Present behind the `interactionDynamics` flag: sensitisation runs alongside habituation (temporal dynamics rationale §3) |
+| Patience with a particular person wears down | Present behind the flag, with spill-over to others and recovery over time (§4–5). Held in memory only: lost on restart, and a grudge fades within about an hour |
+| Noticing "you already said that" or "I already answered that" | Present behind the flag (§1) |
+| Reluctance to repeat oneself | Present behind the flag; the host asks `ownRepetition` before the agent speaks (§7) |
+| Minding tangents | Present behind the flag, once the host sets the conversation topic (§6) |
 | Fatigue shortens temper | Partly: regulation effort falls with depletion; nothing lowers the threshold for a sharp response |
 | A recurring topic escalates | Present (`RecurringThoughtScorer`; rationale §10.2) |
 | Learning what works in a situation | Present (CAPS learning; rationale §4.4) |
-| Belief about who others are, across rounds | Absent beyond a per-exchange impression (rationale §8) |
+| Belief about who others are, across rounds | Built, not connected. The `social-inference` module keeps evidence-based role beliefs, second-order beliefs, exposure and alliances across rounds, but the tick does not call it and its likelihoods are not fitted |
 
-A language model is patient without limit and content to repeat itself. Until the absent rows are filled, that will show through however good the single-turn response is.
+A language model is patient without limit and content to repeat itself. The rows above work against that, but none has been checked against a language model's actual output.
 
-Work on these rows is in progress. When it lands it will be described in `docs/research/2026-11-28-temporal-dynamics-rationale.md` and `docs/research/2026-11-28-hidden-role-inference-rationale.md`, and long-run measurements of the present code will be in `docs/research/2026-11-28-longitudinal-audit.md`.
+The mechanisms are described in `docs/research/2026-11-28-temporal-dynamics-rationale.md` and `docs/research/2026-11-28-hidden-role-inference-rationale.md`. The citations in those two documents have not yet been checked against their sources. Long-run measurements will be in `docs/research/2026-11-28-longitudinal-audit.md`.
 
 ---
 
@@ -206,10 +206,9 @@ Work on these rows is in progress. When it lands it will be described in `docs/r
 
 | Priority | Item | Dimension |
 |---|---|---|
-| High | Behaviour that builds over time: sensitisation, patience, repetition, tangents | 7 |
-| High | Evidence-based belief about other agents across rounds | 7 |
+| High | Connect hidden-role belief to the tick and fit its likelihoods | 7 |
+| High | Keep irritation and interaction history across restarts | 7 |
 | High | Injected clock everywhere, for deterministic replay | 2 |
-| Medium | Call anticipation from the tick: held prospects into mood and into the prospect emotions | 6 |
 | Medium | Importance and certainty on graph nodes | 5 |
 | Medium | Event lifecycle that advances when a date passes | 5 |
 | Low | Upper time bound and one name for the lower bound on memory and CBR queries | 2 |

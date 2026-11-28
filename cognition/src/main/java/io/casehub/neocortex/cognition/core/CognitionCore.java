@@ -866,6 +866,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 case INTERACTION_DYNAMICS -> CapabilityStatus.flagged(subsystem, enabled,
                         interactionDynamics != null && appraisal,
                         "interaction dynamics + appraisal; acts on ticks that carry an observation and a target");
+                case ANTICIPATION -> CapabilityStatus.flagged(subsystem, enabled,
+                        anticipationParticipant != null,
+                        "standing prospects over the MindMap store; pulls on mood when mood is on");
             });
         }
         out.add(CapabilityStatus.unflagged("search-budget", searchBudgetConfigured, "search-budget participant"));
@@ -1093,6 +1096,10 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         }
         if (config.interactionDynamicsEnabled() && interactionDynamics != null) {
             sections.add(new io.casehub.neocortex.cognition.interaction.InteractionDynamicsPromptSection(interactionDynamics));
+        }
+        if (config.anticipationEnabled() && anticipationParticipant != null) {
+            sections.add(new io.casehub.neocortex.cognition.anticipation.AnticipationPromptSection(
+                    anticipationParticipant, anticipationClock));
         }
         if (config.attentionEnabled() && lastBriefing != null) {
             sections.add(new AttentionPromptSection(lastBriefing));
@@ -1606,6 +1613,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (interactionDynamics != null) {
             scheduler.register(interactionDynamics::evictIdle);
         }
+        if (anticipationParticipant != null) {
+            scheduler.register(anticipationParticipant::evictIdle);
+        }
         for (var participants : customParticipants.values()) {
             for (var participant : participants) {
                 if (participant instanceof io.casehub.neocortex.cognition.search.SearchBudgetTickParticipant sbp) {
@@ -1618,6 +1628,34 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
     public void configureTenantRegistrar(Consumer<String> registrar) {
         this.tenantRegistrar = registrar;
+    }
+
+    private volatile io.casehub.neocortex.cognition.anticipation.@Nullable AnticipationTickParticipant anticipationParticipant;
+    private volatile java.time.Clock anticipationClock = java.time.Clock.systemUTC();
+
+    /**
+     * Turns on anticipation: the agent holds a fear or a hope about each dated event ahead of it,
+     * growing as the event nears. Held prospects pull on mood, supply the prior that turns news
+     * of the event into relief, fears confirmed, satisfaction or disappointment, and are
+     * described in the prompt. Needs the {@code anticipation} subsystem flag. Call after
+     * {@link #configureAppraisal} (the builder does).
+     */
+    public void configureAnticipation(io.casehub.neocortex.cognitive.index.prospect.StandingProspects prospects,
+                                      java.time.Clock clock) {
+        this.anticipationClock = clock;
+        this.anticipationParticipant = new io.casehub.neocortex.cognition.anticipation.AnticipationTickParticipant(
+                prospects, config.moodEnabled() ? mood : null, config, clock);
+        addParticipant(CognitionPhase.FOUNDATION, this.anticipationParticipant);
+        if (appraisalParticipant != null) {
+            appraisalParticipant.setStandingPriorSource(anticipationParticipant::priorFor);
+        }
+        if (cacheEvictionScheduler != null) {
+            cacheEvictionScheduler.register(anticipationParticipant::evictIdle);
+        }
+    }
+
+    public io.casehub.neocortex.cognition.anticipation.@Nullable AnticipationTickParticipant anticipationParticipant() {
+        return anticipationParticipant;
     }
 
     /**

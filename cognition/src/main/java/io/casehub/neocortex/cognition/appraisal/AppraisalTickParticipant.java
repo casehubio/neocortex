@@ -41,6 +41,18 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private final ConcurrentHashMap<String, AppraisalResult> results = new ConcurrentHashMap<>();
     private final java.util.Set<String> freshThisTick = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<String, HabituationState> habituationStates = new ConcurrentHashMap<>();
+    /** Supplies the fear and hope an agent has been holding about what an observation concerns. */
+    @FunctionalInterface
+    public interface StandingPriorSource {
+        ProspectEmotions.Prior priorFor(String agentId, String tenantId, @org.jspecify.annotations.Nullable String observation);
+    }
+
+    private volatile @org.jspecify.annotations.Nullable StandingPriorSource standingPriorSource;
+
+    public void setStandingPriorSource(@org.jspecify.annotations.Nullable StandingPriorSource source) {
+        this.standingPriorSource = source;
+    }
+
     /** When each stimulus was last met, per agent, for spontaneous recovery. */
     private final ConcurrentHashMap<String, ConcurrentHashMap<String, java.time.Instant>> lastSeen = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Map<String, Double>> concernSaliences = new ConcurrentHashMap<>();
@@ -230,7 +242,15 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was
         // already fearing or hoping for, which only its previous appraisal knows.
-        result = ProspectEmotions.resolve(result, ProspectEmotions.Prior.from(results.get(agentKey)));
+        var prior = ProspectEmotions.Prior.from(results.get(agentKey));
+        var standing = this.standingPriorSource;
+        if (standing != null) {
+            // A fear or hope held for days about a dated event is the prior for news of that event.
+            var heldPrior = standing.priorFor(context.agentId(), context.tenantId(), observation);
+            prior = new ProspectEmotions.Prior(Math.max(prior.fear(), heldPrior.fear()),
+                                               Math.max(prior.hope(), heldPrior.hope()));
+        }
+        result = ProspectEmotions.resolve(result, prior);
 
         io.casehub.neocortex.cognition.interaction.InteractionDynamics.Provocation provocation = null;
         if (assessment != null) {

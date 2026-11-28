@@ -111,6 +111,10 @@ An agent feels something now about dated events that have not happened. `Anticip
 - **History.** Each time a prospect's intensity moves by 0.05 the feeling is written against the event as anticipatory affect, separate from how the event itself is regarded. The build-up is then a trajectory that can be read back.
 - **Settling.** An outcome settles a prospect only when the observation is about that event.
 - **Mood.** Prospects project through the ALMA table, averaged by intensity and scaled by the strongest, so many weak prospects do not add up to one strong one.
+- **In the tick.** `AnticipationTickParticipant` runs in the foundation phase when the `anticipation` flag is on and a knowledge graph is present (`CognitivePipelineBuilder.anticipation`, wired by `CognitionCoreFactory`). Each tick it reads the agent's prospects and records their build-up.
+  - *Mood.* Half of the mood pull is held as a standing bias named `anticipation`, replaced each tick and removed when nothing is ahead. It moves where mood settles; it is not added on every tick. The half share is a design choice, so that a single dreaded event cannot hold mood at the floor by itself.
+  - *Outcome.* When an observation names a held event, that prospect is the prior the appraisal settles: a good outcome for a dreaded event is relief, a bad one fears-confirmed, and likewise satisfaction and disappointment for a hoped-for one. The stronger of this prior and the one left by the previous appraisal is used. Good news about something else does not settle it.
+  - *Prompt.* `AnticipationPromptSection` describes up to three prospects of intensity 0.15 or more: what is coming, how far off, and how it feels, with wording steps at 0.45 and 0.7. The steps are design choices.
 
 Basis: published findings. Emotion about the future is felt in the present (Gilbert & Wilson 2007; Loewenstein 1987). The hyperbolic form is the standard description of how value changes with delay (Mazur 1987). The steeper rise for dread follows the direction of Miller's (1944) approach and avoidance gradients. The scales, the product form and the 0.05 step are design choices.
 

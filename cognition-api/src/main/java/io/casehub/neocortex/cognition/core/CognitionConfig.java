@@ -10,7 +10,7 @@ public final class CognitionConfig {
         APPRAISAL, SALIENCE, BEHAVIORAL, SUB_THOUGHTS, OTHER_MODEL,
         REGULATION, COPING, SITUATIONAL_PERSONALITY, DISSONANCE,
         /** Interaction history, sensitisation, irritation, patience and own-repetition (temporal dynamics). */
-        INTERACTION_DYNAMICS
+        INTERACTION_DYNAMICS, ANTICIPATION
     }
 
     private static final java.util.Map<String, Subsystem> NAME_TO_SUBSYSTEM = java.util.Map.ofEntries(
@@ -42,7 +42,8 @@ public final class CognitionConfig {
             java.util.Map.entry("coping", Subsystem.COPING),
             java.util.Map.entry("situationalPersonality", Subsystem.SITUATIONAL_PERSONALITY),
             java.util.Map.entry("dissonance", Subsystem.DISSONANCE),
-            java.util.Map.entry("interactionDynamics", Subsystem.INTERACTION_DYNAMICS)
+            java.util.Map.entry("interactionDynamics", Subsystem.INTERACTION_DYNAMICS),
+            java.util.Map.entry("anticipation", Subsystem.ANTICIPATION)
                                                                                                      );
 
     private final java.util.EnumSet<Subsystem> enabled;
@@ -121,6 +122,8 @@ public final class CognitionConfig {
     public boolean dissonanceEnabled()             {return isEnabled(Subsystem.DISSONANCE);}
 
     public boolean interactionDynamicsEnabled()    {return isEnabled(Subsystem.INTERACTION_DYNAMICS);}
+    /** Held fears and hopes about dated events ahead: mood pull, prospect emotions, prompt. */
+    public boolean anticipationEnabled()           {return isEnabled(Subsystem.ANTICIPATION);}
 
     // --- Factory methods ---
 

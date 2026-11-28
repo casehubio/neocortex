@@ -335,6 +335,22 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    private io.casehub.neocortex.cognitive.index.prospect.@Nullable StandingProspects standingProspects;
+    private java.time.Clock anticipationClock = java.time.Clock.systemUTC();
+
+    /**
+     * What the agent is looking ahead to: held fears and hopes about dated events, growing as
+     * they near. Acts only while the {@code anticipation} subsystem flag is on. The clock should
+     * be the one the prospects were built with.
+     */
+    public CognitivePipelineBuilder anticipation(
+            io.casehub.neocortex.cognitive.index.prospect.@Nullable StandingProspects standingProspects,
+            java.time.Clock clock) {
+        this.standingProspects = standingProspects;
+        this.anticipationClock = clock;
+        return this;
+    }
+
     public CognitionCore build() {
         var core = new CognitionCore(
                 mood, drives, userModel, mentalModel, strategy, narrative,
@@ -407,6 +423,9 @@ public final class CognitivePipelineBuilder {
         if (curiosityDrive != null && curiosityChannelComputer != null && mindMapStore != null) {
             core.configureCuriosity(curiosityDrive, curiosityChannelComputer, mindMapStore,
                     curiosityDeprivationBias, curiosityBaselineIntensity);
+        }
+        if (standingProspects != null) {
+            core.configureAnticipation(standingProspects, anticipationClock);
         }
         if (interactionDynamics != null) {
             core.configureInteractionDynamics(interactionDynamics);

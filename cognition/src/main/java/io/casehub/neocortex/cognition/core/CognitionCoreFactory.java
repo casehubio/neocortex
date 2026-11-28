@@ -193,6 +193,12 @@ public class CognitionCoreFactory {
         // Per-agent caches are evicted when idle; without a scheduler they grow for the life of
         // the process.
         builder.cacheEviction(new CacheEvictionScheduler());
+        if (config.anticipationEnabled() && mindMapStore != null && mindMapStore.isResolvable()) {
+            var anticipationClock = java.time.Clock.systemUTC();
+            builder.anticipation(new io.casehub.neocortex.cognitive.index.prospect.StandingProspects(
+                    mindMapStore.get(), resolve(memoryStore), anticipationClock,
+                    io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), anticipationClock);
+        }
         if (config.interactionDynamicsEnabled()) {
             builder.interactionDynamics(new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                     io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(),
