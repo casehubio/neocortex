@@ -94,7 +94,12 @@ public final class EmotionMapper {
             emotions.add(emotion(EmotionType.GRATITUDE, intensity, subjectId, now, arousalBoost));
         }
 
-        if (externalStd > 0.7 && relevance > 0.3) {
+        // External standards default to 1.0 ("nothing violated"), so this dimension alone cannot
+        // signal praise: without a positive outcome it fired on threats and neutral events and
+        // cancelled negative affect at the mood bridge. Admiration proper needs an other-agent
+        // attribution, which the appraisal vector does not carry yet; until it does, require a
+        // clearly positive event.
+        if (externalStd > 0.7 && relevance > 0.3 && conduciveness > 0.3) {
             double intensity = clampIntensity(relevance * externalStd);
             emotions.add(emotion(EmotionType.ADMIRATION, intensity, subjectId, now, arousalBoost));
         }
@@ -104,7 +109,8 @@ public final class EmotionMapper {
             emotions.add(emotion(EmotionType.SATISFACTION, intensity, subjectId, now, arousalBoost));
         }
 
-        if (conduciveness < 0.3 && relevance > 0.5) {
+        // Disappointment is a negative emotion: never on neutral or mildly positive events.
+        if (conduciveness < 0.0 && relevance > 0.5) {
             double intensity = clampIntensity(relevance * Math.abs(conduciveness));
             emotions.add(emotion(EmotionType.DISAPPOINTMENT, intensity, subjectId, now, arousalBoost));
         }

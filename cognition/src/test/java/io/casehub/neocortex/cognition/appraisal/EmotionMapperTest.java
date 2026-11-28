@@ -1,5 +1,6 @@
 package io.casehub.neocortex.cognition.appraisal;
 
+import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import io.casehub.neocortex.cognitive.EmotionType;
 import org.junit.jupiter.api.Test;
 
@@ -404,7 +405,8 @@ class EmotionMapperTest {
 
     @Test
     void mapsAdmirationFromHighExternalStandards() {
-        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.8),
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.8,
+                                           SecDimensions.CONDUCIVENESS, 0.6),
                               SecResult.of("s", SecDimensions.EXTERNAL_STANDARDS, 0.8));
         var emotions = EmotionMapper.mapEmotions(results, "mentor");
         assertThat(emotions).extracting("type").contains(EmotionType.ADMIRATION);
@@ -438,5 +440,74 @@ class EmotionMapperTest {
                                      .filter(t -> t.readiness() == ActionReadiness.INTERRUPTION).findFirst();
         assertThat(interruption).isPresent();
         assertThat(interruption.get().intensity()).isLessThanOrEqualTo(0.3);
+    }
+
+    // --- negative space: emotions that must NOT fire ---
+    // External standards default to 1.0 ("nothing violated"), so a rule keyed only on that
+    // dimension fires on almost every event and cancels negative affect at the mood bridge.
+
+    @Test
+    void threatDoesNotProduceAdmiration() {
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.9,
+                                           SecDimensions.CONDUCIVENESS, -0.8),
+                              SecResult.of("c", SecDimensions.CONTROLLABILITY, 0.2,
+                                           SecDimensions.URGENCY, 0.8),
+                              SecResult.of("s", SecDimensions.INTERNAL_STANDARDS, 0.9,
+                                           SecDimensions.EXTERNAL_STANDARDS, 0.9));
+        var emotions = EmotionMapper.mapEmotions(results, "threat");
+        assertThat(emotions).extracting("type")
+                            .contains(EmotionType.FEAR)
+                            .doesNotContain(EmotionType.ADMIRATION, EmotionType.PRIDE, EmotionType.JOY);
+        assertThat(netPleasure(emotions)).as("a threat must leave net pleasure clearly negative")
+                                         .isLessThan(-0.2);
+    }
+
+    @Test
+    void threatWithStandardsOmittedDoesNotProduceAdmiration() {
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.9,
+                                           SecDimensions.CONDUCIVENESS, -0.8),
+                              SecResult.of("c", SecDimensions.CONTROLLABILITY, 0.2,
+                                           SecDimensions.URGENCY, 0.8));
+        var emotions = EmotionMapper.mapEmotions(results, "threat");
+        assertThat(emotions).extracting("type").doesNotContain(EmotionType.ADMIRATION);
+    }
+
+    @Test
+    void neutralEventDoesNotProduceAdmirationOrDisappointment() {
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.6,
+                                           SecDimensions.CONDUCIVENESS, 0.0),
+                              SecResult.of("n", SecDimensions.NOVELTY, 0.2,
+                                           SecDimensions.URGENCY, 0.1));
+        var emotions = EmotionMapper.mapEmotions(results, "routine");
+        assertThat(emotions).extracting("type")
+                            .doesNotContain(EmotionType.ADMIRATION, EmotionType.DISAPPOINTMENT);
+    }
+
+    @Test
+    void mildlyPositiveEventDoesNotProduceDisappointment() {
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.8,
+                                           SecDimensions.CONDUCIVENESS, 0.2));
+        var emotions = EmotionMapper.mapEmotions(results, "small-win");
+        assertThat(emotions).extracting("type").doesNotContain(EmotionType.DISAPPOINTMENT);
+    }
+
+    @Test
+    void shameIsNotAccompaniedByAdmiration() {
+        var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.8,
+                                           SecDimensions.URGENCY, 0.7),
+                              SecResult.of("s", SecDimensions.INTERNAL_STANDARDS, 0.2,
+                                           SecDimensions.EXTERNAL_STANDARDS, 0.8));
+        var emotions = EmotionMapper.mapEmotions(results, "public-confrontation");
+        assertThat(emotions).extracting("type")
+                            .contains(EmotionType.SHAME)
+                            .doesNotContain(EmotionType.ADMIRATION);
+        assertThat(netPleasure(emotions)).isLessThan(0.0);
+    }
+
+    /** Intensity-weighted mean pleasure, the same aggregate the appraisal-to-mood bridge uses. */
+    private static double netPleasure(List<CognitiveEmotion> emotions) {
+        double total = emotions.stream().mapToDouble(e -> e.intensity()).sum();
+        if (total <= 0) return 0.0;
+        return emotions.stream().mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / total;
     }
 }
