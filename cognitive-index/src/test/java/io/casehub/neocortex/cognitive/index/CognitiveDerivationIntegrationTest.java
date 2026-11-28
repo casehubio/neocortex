@@ -67,7 +67,7 @@ class CognitiveDerivationIntegrationTest {
         assertThat(derived.personality().getWeight(new MemoryDomain("reflection")))
             .isGreaterThan(1.0);
         assertThat(derived.moodBaseline()).isNotNull();
-        assertThat(derived.moodBaseline().dominance()).isGreaterThan(0.2);
+        assertThat(derived.moodBaseline().dominance()).isGreaterThan(0.0);
     }
 
     @Test

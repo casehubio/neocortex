@@ -19,13 +19,14 @@ class RegulationStrategyPredictorTest {
     private static final DispositionAxes SUPPRESSOR =
             new DispositionAxes("collaborative", "principled", "conservative", "directed", "avoiding");
 
-    // Coherent reappraiser: analytical + strict + cooperative + high autonomy
+    // Coherent reappraiser: flexible, autonomous, engages with conflict (Gross & John 2003:
+    // reappraisal goes with flexibility and engagement). Strict rule-following lowers it.
     private static final DispositionAxes REAPPRAISER =
-            new DispositionAxes("collaborative", "strict", "measured", "autonomous", "compromising");
+            new DispositionAxes("collaborative", "flexible", "bold", "autonomous", "collaborating");
 
     // Incoherent by signal-count, but continuous weights resolve as clear suppressor
     private static final DispositionAxes INCOHERENT =
-            new DispositionAxes("independent", "flexible", "conservative", "semi-autonomous", "avoiding");
+            new DispositionAxes("independent", "flexible", "conservative", "semi-autonomous", "accommodating");
 
     private static final RegulationDefaults SUPPRESSOR_RD = CognitiveDerivationEngine.deriveRegulationDefaults(SUPPRESSOR);
     private static final RegulationDefaults REAPPRAISER_RD = CognitiveDerivationEngine.deriveRegulationDefaults(REAPPRAISER);
@@ -85,7 +86,7 @@ class RegulationStrategyPredictorTest {
 
     @Test
     void viableReappraisal_controllableNeg_fallsThrough() {
-        // suppression=0.95 above threshold, but reappraisal=0.45 exceeds VIABLE_REAPPRAISAL
+        // suppression=0.70 above threshold, but reappraisal=0.45 exceeds VIABLE_REAPPRAISAL
         // → predictor defers to LLM for situation-specific choice
         var result = predictor.predict(INCOHERENT_RD, INCOHERENT, EmotionType.ANGER, 0.5, 0.0, null);
         assertThat(result).isEmpty();

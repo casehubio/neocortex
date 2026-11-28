@@ -13,8 +13,15 @@ public record TemporalFocusConfig(
         subgraphProximityWeights = subgraphProximityWeights != null ? Map.copyOf(subgraphProximityWeights) : Map.of();
     }
 
+    /** Weight for a subgraph type, matched case-insensitively (stores normalise types to lower case). */
     public double subgraphProximityWeight(String subgraphType) {
-        return subgraphProximityWeights.getOrDefault(subgraphType, 1.0);
+        if (subgraphType == null) {return 1.0;}
+        Double exact = subgraphProximityWeights.get(subgraphType);
+        if (exact != null) {return exact;}
+        for (var e : subgraphProximityWeights.entrySet()) {
+            if (e.getKey().equalsIgnoreCase(subgraphType)) {return e.getValue();}
+        }
+        return 1.0;
     }
 
     public TemporalFocusConfig withSubgraphProximityWeights(Map<String, Double> subgraphProximityWeights) {

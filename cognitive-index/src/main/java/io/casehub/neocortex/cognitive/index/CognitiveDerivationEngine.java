@@ -37,6 +37,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Derives {@link CognitiveDefaults} from a {@link DescriptorView}. Disposition axes are first
+ * canonicalised through {@link DispositionVocabulary} (unknown terms are logged and treated as
+ * neutral); every axis map is centred so the midpoint term yields the documented default.
+ * Directions are asserted by {@code DerivationDirectionTest}; vocabulary coverage by
+ * {@code DispositionVocabularyContractTest}.
+ */
 public final class CognitiveDerivationEngine {
 
     private static final Map<String, Map<String, Double>> FUNCTION_WEIGHTS = Map.of(
@@ -50,38 +57,45 @@ public final class CognitiveDerivationEngine {
         "ti", Map.of("reflection", 1.4, "experience", 0.9)
     );
 
-    // Heuristic PAD approximations from disposition axes — not empirically derived from Mehrabian & Russell (1974).
+    // All axis maps are keyed on canonical eidos terms (see DispositionVocabulary); every input is
+    // canonicalised first. Ordered axes are centred so the midpoint term contributes nothing.
+
+    // PAD baseline from axes. Design heuristic, loosely after Mehrabian (1996) PAD temperament
+    // (extraversion -> +P +A +D; sense of control -> +D). Magnitudes are not empirical.
     private static final Map<String, Double> RISK_PLEASURE = Map.of(
         "conservative", -0.1,
-        "measured", 0.1,
-        "bold", 0.3
+        "measured", 0.0,
+        "bold", 0.1
     );
 
     private static final Map<String, Double> SOCIAL_AROUSAL = Map.of(
         "independent", -0.1,
-        "collaborative", 0.1
+        "collaborative", 0.1,
+        "facilitative", 0.05
     );
 
     private static final Map<String, Double> AUTONOMY_DOMINANCE = Map.of(
         "directed", -0.2,
-        "semi-autonomous", 0.2,
-        "autonomous", 0.4
+        "semi-autonomous", 0.0,
+        "autonomous", 0.2
     );
+    // Curiosity category weights from axes: design heuristic.
     private static final Map<String, Double> AUTONOMY_STRUCTURAL = Map.of(
         "directed", 0.8,
         "semi-autonomous", 1.0,
-        "autonomous", 1.3
+        "autonomous", 1.2
     );
 
     private static final Map<String, Double> RULE_QUALITY = Map.of(
         "flexible", 0.8,
         "principled", 1.0,
-        "strict", 1.3
+        "strict", 1.2
     );
 
     private static final Map<String, Double> SOCIAL_CENTRALITY = Map.of(
         "independent", 0.8,
-        "collaborative", 1.2
+        "collaborative", 1.2,
+        "facilitative", 1.2
     );
 
     private static final Map<String, String> GOAL_SUBGRAPH_MAPPING = Map.of(
@@ -102,26 +116,30 @@ public final class CognitiveDerivationEngine {
         "strict", 0.65
     );
 
+    // Design heuristic: bolder agents keep older, less certain cases in play.
     private static final Map<String, Integer> RISK_DECAY_DAYS = Map.of(
         "conservative", 60,
         "measured", 90,
-        "bold", 180
+        "bold", 120
     );
+    // Sensation seeking habituates faster and needs more novelty (Zuckerman 1994); magnitudes heuristic.
     private static final Map<String, Double>  RISK_HABITUATION_RATE = Map.of(
             "conservative", 0.1,
             "measured", 0.2,
-            "bold", 0.4
-                                                                            );
+            "bold", 0.3);
     private static final Map<String, Double>  RISK_NOVELTY_THRESHOLD = Map.of(
             "conservative", 0.2,
             "measured", 0.3,
-            "bold", 0.5
-                                                                             );
+            "bold", 0.4);
+    // Design heuristic.
     private static final Map<String, Double>  RULE_REPETITION_TOLERANCE = Map.of(
             "flexible", 3.0,
             "principled", 5.0,
-            "strict", 8.0
-                                                                                );
+            "strict", 7.0);
+    private static final Map<String, Double>  AUTONOMY_REPETITION_TOLERANCE = Map.of(
+            "directed", 1.0,
+            "semi-autonomous", 0.0,
+            "autonomous", -1.0);
 
 
     private static final Map<String, RetrievalMode> RULE_RETRIEVAL_MODE = Map.of(
@@ -130,57 +148,67 @@ public final class CognitiveDerivationEngine {
         "strict", RetrievalMode.FEATURE_ONLY
     );
 
+    // Trust propensity is an Agreeableness facet (Costa & McCrae 1992); magnitudes heuristic.
     private static final Map<String, Double> SOCIAL_TRUST_RATE = Map.of(
         "independent", 0.3,
-        "collaborative", 0.7
+        "collaborative", 0.7,
+        "facilitative", 0.7
     );
 
     private static final Map<String, ConflictInterpretation> CONFLICT_INTERPRETATION = Map.of(
         "collaborating", ConflictInterpretation.REPAIR,
         "competing", ConflictInterpretation.INFORMATION,
         "compromising", ConflictInterpretation.NEUTRAL,
-        "avoiding", ConflictInterpretation.DISENGAGE
+        "avoiding", ConflictInterpretation.DISENGAGE,
+        // Accommodating: unassertive and cooperative, yields to preserve the relationship (Thomas 1992).
+        "accommodating", ConflictInterpretation.REPAIR
     );
-    private static final Map<String, Double>                 REAPPRAISAL_CONFLICT    = Map.of(
-            "compromising", 0.30, "collaborating", 0.15, "avoiding", -0.15, "competing", 0.05);
-    private static final Map<String, Double>                 REAPPRAISAL_AUTONOMY    = Map.of(
-            "autonomous", 0.25, "semi-autonomous", 0.05, "directed", -0.10);
-    private static final Map<String, Double>                 REAPPRAISAL_RULES       = Map.of(
-            "strict", 0.15, "flexible", 0.15, "principled", 0.05);
-    private static final Map<String, Double>                 REAPPRAISAL_RISK        = Map.of(
-            "bold", 0.20, "measured", 0.05, "conservative", -0.10);
-    private static final Map<String, Double>                 REAPPRAISAL_SOCIAL      = Map.of(
-            "collaborative", 0.10, "independent", 0.05);
+    // Regulation tendencies from axes. Centred on the midpoint (compromising, semi-autonomous, principled,
+    // measured; social orientation unset). Directions follow Gross & John (2003): reappraisal goes with
+    // flexibility and engagement, suppression with low expressivity and avoidance; attentional redirection
+    // goes with avoidance; social regulation with affiliation (Rime 2009). All magnitudes are design heuristics.
+    private static final Map<String, Double> REAPPRAISAL_CONFLICT = Map.of(
+            "collaborating", 0.10, "compromising", 0.0, "accommodating", -0.05, "avoiding", -0.15, "competing", -0.05);
+    private static final Map<String, Double> REAPPRAISAL_AUTONOMY = Map.of(
+            "autonomous", 0.10, "semi-autonomous", 0.0, "directed", -0.10);
+    private static final Map<String, Double> REAPPRAISAL_RULES    = Map.of(
+            "flexible", 0.10, "principled", 0.0, "strict", -0.10);
+    private static final Map<String, Double> REAPPRAISAL_RISK     = Map.of(
+            "bold", 0.05, "measured", 0.0, "conservative", -0.05);
+    private static final Map<String, Double> REAPPRAISAL_SOCIAL   = Map.of(
+            "collaborative", 0.05, "facilitative", 0.05, "independent", -0.05);
 
     private static final Map<String, Double> SUPPRESSION_CONFLICT = Map.of(
-            "avoiding", 0.10, "competing", 0.15, "compromising", -0.10, "collaborating", -0.05);
+            "avoiding", 0.10, "accommodating", 0.10, "compromising", 0.0, "collaborating", -0.05, "competing", -0.05);
     private static final Map<String, Double> SUPPRESSION_SOCIAL   = Map.of(
-            "independent", 0.05, "collaborative", -0.05);
+            "independent", 0.05, "collaborative", -0.05, "facilitative", 0.0);
     private static final Map<String, Double> SUPPRESSION_RISK     = Map.of(
-            "conservative", 0.15, "measured", 0.05, "bold", -0.10);
+            "conservative", 0.10, "measured", 0.0, "bold", -0.10);
     private static final Map<String, Double> SUPPRESSION_AUTONOMY = Map.of(
-            "directed", 0.10, "semi-autonomous", 0.05, "autonomous", -0.05);
+            "directed", 0.05, "semi-autonomous", 0.0, "autonomous", -0.05);
     private static final Map<String, Double> SUPPRESSION_RULES    = Map.of(
             "strict", 0.05, "principled", 0.0, "flexible", -0.05);
 
     private static final Map<String, Double> REDIRECT_CONFLICT = Map.of(
-            "avoiding", 0.25, "collaborating", 0.05, "compromising", -0.15, "competing", -0.10);
+            "avoiding", 0.15, "accommodating", 0.05, "compromising", 0.0, "collaborating", -0.05, "competing", -0.10);
     private static final Map<String, Double> REDIRECT_RISK     = Map.of(
-            "conservative", 0.20, "measured", 0.05, "bold", -0.15);
+            "conservative", 0.10, "measured", 0.0, "bold", -0.10);
     private static final Map<String, Double> REDIRECT_AUTONOMY = Map.of(
-            "directed", 0.10, "semi-autonomous", 0.05, "autonomous", -0.10);
+            "directed", 0.05, "semi-autonomous", 0.0, "autonomous", -0.05);
     private static final Map<String, Double> REDIRECT_SOCIAL   = Map.of(
-            "independent", 0.05, "collaborative", 0.0);
+            "independent", 0.05, "collaborative", 0.0, "facilitative", 0.0);
     private static final Map<String, Double> REDIRECT_RULES    = Map.of(
-            "strict", 0.0, "principled", 0.0, "flexible", -0.10);
+            "strict", 0.0, "principled", 0.0, "flexible", -0.05);
     private static final Map<String, Double> SOCIAL_REG_SOCIAL = Map.of(
-            "gregarious", 0.20, "reserved", -0.15, "selective", 0.05,
-            "collaborative", 0.10, "independent", -0.10);
+            "collaborative", 0.10, "facilitative", 0.10, "independent", -0.10);
     private static final Map<String, Double> SOCIAL_REG_CONFLICT = Map.of(
-            "harmonizing", 0.15, "confrontational", -0.10, "compromising", 0.0, "avoiding", -0.05);
+            "accommodating", 0.10, "collaborating", 0.05, "compromising", 0.0, "avoiding", -0.10, "competing", -0.05);
     private static final Map<String, Double> SOCIAL_REG_AUTONOMY = Map.of(
-            "independent", -0.10, "collaborative", 0.10, "dependent", 0.15,
-            "autonomous", -0.10, "semi-autonomous", 0.05, "directed", 0.10);
+            "directed", 0.05, "semi-autonomous", 0.0, "autonomous", -0.05);
+
+    private static DispositionAxes canon(DispositionAxes axes) {
+        return DispositionVocabulary.canonicalise(axes);
+    }
 
 
     private CognitiveDerivationEngine() {}
@@ -249,6 +277,7 @@ public final class CognitiveDerivationEngine {
     public static CognitiveDefaults derive(DescriptorView descriptor, String eventRef, DerivationObserver observer) {
         var ctx    = new Ctx(descriptor.agentId(), eventRef, observer);
         var facets = descriptor.personalityFacets();
+        var axes   = canon(descriptor.disposition());
 
         observer.onPipelineStart(descriptor.agentId(), eventRef, new DerivationObserver.PipelineInput(
                 descriptor.disposition() != null ? descriptor.disposition().toString() : null,
@@ -257,24 +286,24 @@ public final class CognitiveDerivationEngine {
                 descriptor.goals()));
 
         PersonalityWeights      personality     = derivePersonality(descriptor.dispositionProfile());
-        MoodBaseline            mood            = deriveMoodBaseline(descriptor.disposition(), facets, ctx);
-        CuriosityConfig         curiosity       = deriveCuriosity(descriptor.disposition(), descriptor.goals(), facets, ctx);
+        MoodBaseline            mood            = deriveMoodBaseline(axes, facets, ctx);
+        CuriosityConfig         curiosity       = deriveCuriosity(axes, descriptor.goals(), facets, ctx);
         TemporalFocusConfig     temporalFocus   = deriveTemporalFocus(descriptor.goals());
-        CbrStrategyDefaults     cbrStrategy     = deriveCbrStrategy(descriptor.disposition(), facets, ctx);
-        SocialCognitionDefaults socialCognition = deriveSocialCognition(descriptor.disposition(), facets, ctx);
+        CbrStrategyDefaults     cbrStrategy     = deriveCbrStrategy(axes, facets, ctx);
+        SocialCognitionDefaults socialCognition = deriveSocialCognition(axes, facets, ctx);
         GraphStructureDefaults  graphStructure  = deriveGraphStructure(descriptor.dispositionProfile(), facets, ctx);
         ExtractionBiasDefaults  extractionBias  = deriveExtractionBias(descriptor.dispositionProfile(), facets, ctx);
-        AppraisalWeights        appraisal       = deriveAppraisalWeights(descriptor.dispositionProfile(), descriptor.disposition(), facets, ctx);
-        HabituationConfig       habituation     = deriveHabituationConfig(descriptor.disposition(), descriptor.goals(), facets, ctx);
-        RegulationDefaults      regulation      = deriveRegulationDefaults(descriptor.disposition(), facets, ctx);
-        CopingDefaults          coping          = deriveCopingDefaults(descriptor.disposition(), facets, ctx);
+        AppraisalWeights        appraisal       = deriveAppraisalWeights(descriptor.dispositionProfile(), axes, facets, ctx);
+        HabituationConfig       habituation     = deriveHabituationConfig(axes, descriptor.goals(), facets, ctx);
+        RegulationDefaults      regulation      = deriveRegulationDefaults(axes, facets, ctx);
+        CopingDefaults          coping          = deriveCopingDefaults(axes, facets, ctx);
 
         if (graphStructure != null) {
             ctx.flow("deriveGraphStructure", "connectiveBias", "deriveSearchBudgetDefaults", "connectiveBias", graphStructure.connectiveBias());
         }
-        SearchBudgetConfig          searchBudget     = deriveSearchBudgetDefaults(facets, descriptor.disposition(), graphStructure != null ? graphStructure.connectiveBias() : 0.5, ctx);
-        CognitiveResourcePoolConfig poolConfig       = derivePoolConfig(facets, descriptor.disposition(), ctx);
-        RecurringThoughtConfig      recurringThought = deriveRecurringThoughtConfig(facets, descriptor.disposition(), ctx);
+        SearchBudgetConfig          searchBudget     = deriveSearchBudgetDefaults(facets, axes, graphStructure != null ? graphStructure.connectiveBias() : 0.5, ctx);
+        CognitiveResourcePoolConfig poolConfig       = derivePoolConfig(facets, axes, ctx);
+        RecurringThoughtConfig      recurringThought = deriveRecurringThoughtConfig(facets, axes, ctx);
         CognitiveCapacityConfig     capacity         = deriveCapacity(descriptor.dispositionProfile(), facets, ctx);
         double                      personalityDom   = derivePersonalityDominance(descriptor.formationPadSummary());
         ExpressionStyleDefaults     expressionStyles = deriveExpressionStyles(facets, ctx);
@@ -308,12 +337,13 @@ public final class CognitiveDerivationEngine {
         double tiWeight = 0.0, teWeight = 0.0, neWeight = 0.0, niWeight = 0.0, siWeight = 0.0;
         for (WeightedTerm term : profile) {
             String fn = term.term().toLowerCase();
+            double w  = clamp01(term.weight()); // per-function strength in [0,1]
             switch (fn) {
-                case "ti" -> tiWeight = term.weight();
-                case "te" -> teWeight = term.weight();
-                case "ne" -> neWeight = term.weight();
-                case "ni" -> niWeight = term.weight();
-                case "si" -> siWeight = term.weight();
+                case "ti" -> tiWeight = w;
+                case "te" -> teWeight = w;
+                case "ne" -> neWeight = w;
+                case "ni" -> niWeight = w;
+                case "si" -> siWeight = w;
             }
         }
         double relational  = compressCapacity(0.5 * (tiWeight + teWeight));
@@ -347,6 +377,10 @@ public final class CognitiveDerivationEngine {
             ar0 = associative; associative -= (pv - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "associativeReach", ar0, associative);
         }
+        // Facet terms can push a strong profile past 1.0, which CognitiveCapacityConfig rejects.
+        relational  = clamp01(relational);
+        associative = clamp01(associative);
+        wmSpan      = clamp01(wmSpan);
         ctx.output("relationalComplexity", relational);
         ctx.output("associativeReach", associative);
         ctx.output("workingMemorySpan", wmSpan);
@@ -401,6 +435,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static MoodBaseline deriveMoodBaseline(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveMoodBaseline");
         double pleasure  = RISK_PLEASURE.getOrDefault(lower(axes.riskAppetite()), 0.0);
@@ -442,7 +477,18 @@ public final class CognitiveDerivationEngine {
             double as = facetScore(facets, PersonalityFacet.ATTENTION_SEEKING, 0.5);
             a0 = arousal; arousal += (as - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.ATTENTION_SEEKING, as, "arousal", a0, arousal);
+            // Anxiousness — Mehrabian (1996): trait anxiety = -P +A -D
+            double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            p0 = pleasure; pleasure -= (ax - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "pleasure", p0, pleasure);
+            a0 = arousal; arousal += (ax - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "arousal", a0, arousal);
+            d0 = dominance; dominance -= (ax - 0.5) * 0.3;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "dominance", d0, dominance);
         }
+        pleasure  = Math.clamp(pleasure, -1.0, 1.0);
+        arousal   = Math.clamp(arousal, -1.0, 1.0);
+        dominance = Math.clamp(dominance, -1.0, 1.0);
         ctx.output("pleasure", pleasure);
         ctx.output("arousal", arousal);
         ctx.output("dominance", dominance);
@@ -456,6 +502,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static CuriosityConfig deriveCuriosity(DispositionAxes axes, List<String> goals, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveCuriosity");
         Map<String, Double> weights = new HashMap<>();
@@ -527,6 +574,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static CbrStrategyDefaults deriveCbrStrategy(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveCbrStrategy");
         double        minSimilarity = RULE_MIN_SIMILARITY.getOrDefault(lower(axes.ruleFollowing()), 0.5);
@@ -541,18 +589,19 @@ public final class CognitiveDerivationEngine {
             int    dd0 = decayDays;
             minSimilarity -= (im - 0.5) * 0.2;
             minSimilarity = Math.max(0.1, Math.min(0.9, minSimilarity));
-            decayDays += (int) ((rt - 0.5) * 60);
+            decayDays += (int) Math.round((rt - 0.5) * 60); // design heuristic
             decayDays     = Math.max(30, decayDays);
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "minSimilarity", ms0, minSimilarity);
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "decayDays", dd0, decayDays);
-            // Anhedonia — Neural delay discounting 2025
+            // Anhedonia — steeper delay discounting in anhedonia/depression (Pulcu et al. 2014): shorter horizon.
+            // Mapping discounting onto case recency is a design heuristic.
             double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
-            dd0 = decayDays; decayDays += (int) ((an - 0.5) * 30);
+            dd0 = decayDays; decayDays -= (int) Math.round((an - 0.5) * 30);
             decayDays = Math.max(30, decayDays);
             ctx.mod(PersonalityFacet.ANHEDONIA, an, "decayDays", dd0, decayDays);
-            // Irresponsibility — Manning 2014 (C->patience r=.47)
+            // Irresponsibility — low Conscientiousness, less patience (Manning et al. 2014): shorter horizon.
             double ir = facetScore(facets, PersonalityFacet.IRRESPONSIBILITY, 0.5);
-            dd0 = decayDays; decayDays += (int) ((ir - 0.5) * 20);
+            dd0 = decayDays; decayDays -= (int) Math.round((ir - 0.5) * 20);
             decayDays = Math.max(30, decayDays);
             ctx.mod(PersonalityFacet.IRRESPONSIBILITY, ir, "decayDays", dd0, decayDays);
         }
@@ -568,6 +617,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static SocialCognitionDefaults deriveSocialCognition(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveSocialCognition");
         double trustRate = SOCIAL_TRUST_RATE.getOrDefault(lower(axes.socialOrient()), 0.5);
@@ -674,7 +724,17 @@ public final class CognitiveDerivationEngine {
     }
 
 
-    private static final double SCALE_FACTOR = 1.5;
+    /** Every appraisal weight is clamped to this band; nominal span before clamping is about +-0.5 to +-0.6. */
+    static final double APPRAISAL_MIN = 0.5;
+    static final double APPRAISAL_MAX = 1.5;
+
+    // Jungian function terms are a small modifier only. MBTI S/N correlates with Openness, not
+    // Neuroticism (McCrae & Costa 1989), so it has no established link to threat sensitivity; the
+    // fear and urgency function terms are design heuristics capped at +-0.05. T/F correlates with
+    // Agreeableness (McCrae & Costa 1989, r ~ .3), hence the slightly larger relationship term.
+    private static final double JUNG_URGENCY      = 0.05;
+    private static final double JUNG_RELATIONSHIP = 0.075;
+    private static final double JUNG_FEAR         = 0.05;
 
     private static final Map<String, Double> URGENCY_CONTRIBUTION = Map.of(
         "te", 1.0,  "fe", 1.0,
@@ -691,84 +751,124 @@ public final class CognitiveDerivationEngine {
         "si", 0.747,  "se", 1.0
     );
 
+    // Harm avoidance: risk-averse agents are frightened sooner (Cloninger 1987). Magnitude heuristic.
+    private static final Map<String, Double> RISK_FEAR      = Map.of("conservative", -0.075, "measured", 0.0, "bold", 0.075);
+    // Rule-following axis is the eidos conscientiousness axis; magnitudes heuristic.
+    private static final Map<String, Double> RULE_SELF      = Map.of("strict", 0.15, "principled", 0.0, "flexible", -0.15);
+    private static final Map<String, Double> RULE_OTHER     = Map.of("strict", 0.10, "principled", 0.0, "flexible", -0.10);
+    // Affiliative orientation: more empathic weighting, less other-blame. Heuristic.
+    private static final Map<String, Double> SOCIAL_REL     = Map.of("collaborative", 0.05, "facilitative", 0.075, "independent", -0.05);
+    private static final Map<String, Double> SOCIAL_OTHER   = Map.of("collaborative", -0.05, "facilitative", -0.075, "independent", 0.05);
+
 
     static AppraisalWeights deriveAppraisalWeights(List<WeightedTerm> profile, DispositionAxes axes) {
         return deriveAppraisalWeights(profile, axes, List.of());
     }
 
-    // Tier 1: Anxiousness amplifies fear — Bar-Haim et al. (2007) Psychological Bulletin, 172-study meta-analysis, d=0.45
-// Tier 2: Risk Taking reduces fear — Disinhibition → reduced threat sensitivity (McCrae & Costa 1989, Gore & Widiger 2013)
-// Tier 2: Impulsivity amplifies urgency — Disinhibition → immediate threat/opportunity weighting
     static AppraisalWeights deriveAppraisalWeights(List<WeightedTerm> profile, DispositionAxes axes, List<PersonalityFacet> facets) {
         return deriveAppraisalWeights(profile, axes, facets, Ctx.NOOP);
     }
 
+    /**
+     * Appraisal weights, each {@code 1 + sum of centred terms}, clamped to [0.5, 1.5]. The dominant term
+     * of each is the trait the literature ties to it:
+     * <ul>
+     * <li>fearOnsetThreshold (lower = fear sooner): Anxiousness -0.5 (threat bias, Bar-Haim et al. 2007;
+     *     BIS, Gray &amp; McNaughton 2000), Emotional Lability -0.15 and Depressivity -0.15 (Negative
+     *     Affectivity), Risk Taking +0.2 (low harm avoidance, Cloninger 1987; Zuckerman 1994).</li>
+     * <li>urgencyWeight (scales fear/distress, damps hope): Emotional Lability +0.4 and Impulsivity +0.3
+     *     (negative urgency, Whiteside &amp; Lynam 2001; Cyders &amp; Smith 2008), Anxiousness +0.2.</li>
+     * <li>relationshipWeight (empathic pity): Callousness -0.5 (low empathic concern, Blair 2005),
+     *     Separation Insecurity +0.2 (Downey &amp; Feldman 1996), Withdrawal -0.1 (Detachment).</li>
+     * <li>selfStandardsStrictness (shame/pride bar): Rigid Perfectionism +0.5 (self-oriented
+     *     perfectionism, Hewitt &amp; Flett 1991), Irresponsibility -0.2 (low Conscientiousness).</li>
+     * <li>otherStandardsStrictness (reproach, the anger-like other-blame path): Hostility +0.4 (trait
+     *     anger and other-blame appraisal, Kuppens et al. 2007), Rigid Perfectionism +0.2 (other-oriented
+     *     perfectionism, Hewitt &amp; Flett 1991), Suspiciousness +0.1 (hostile attribution, Crick &amp; Dodge 1994).</li>
+     * </ul>
+     * Coefficients are per unit facet score centred at 0.5. Their relative order follows the cited
+     * effect sizes; absolute magnitudes are a design choice. Axis and Jungian terms are at most +-0.15
+     * and +-0.075. There is no joy/reward weight in {@link AppraisalWeights}, so BAS and Anhedonia act
+     * through the mood baseline, not here.
+     */
     static AppraisalWeights deriveAppraisalWeights(List<WeightedTerm> profile, DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
-        if (profile == null || profile.isEmpty()) {return null;}
+        axes = canon(axes);
+        boolean hasProfile = profile != null && !profile.isEmpty();
+        boolean hasFacets  = facets != null && !facets.isEmpty();
+        if (!hasProfile && !hasFacets && axes == null) {return null;}
         ctx.stageStart("deriveAppraisalWeights");
-        double urgencyRaw = 0.0, relRaw = 0.0, fearRaw = 0.0, totalWeight = 0.0;
-        for (WeightedTerm term : profile) {
-            String fn = term.term().toLowerCase();
-            double w  = term.weight();
-            totalWeight += w;
-            urgencyRaw += w * URGENCY_CONTRIBUTION.getOrDefault(fn, 0.0);
-            relRaw += w * RELATIONSHIP_CONTRIBUTION.getOrDefault(fn, 0.0);
-            fearRaw += w * FEAR_CONTRIBUTION.getOrDefault(fn, 0.0);
-        }
-        if (totalWeight == 0.0) {return null;}
-        urgencyRaw /= totalWeight;
-        relRaw /= totalWeight;
-        fearRaw /= totalWeight;
-        double selfStrictness = 1.0, otherStrictness = 1.0;
-        if (axes != null) {
-            if (axes.ruleFollowing() != null) {
-                switch (axes.ruleFollowing()) {
-                    case "strict" -> {
-                        selfStrictness  = 1.6;
-                        otherStrictness = 1.4;
-                    }
-                    case "flexible" -> {
-                        selfStrictness  = 0.7;
-                        otherStrictness = 0.6;
-                    }
-                    default -> {}
-                }
+        double urgencyJ = 0.0, relJ = 0.0, fearJ = 0.0, totalWeight = 0.0;
+        if (hasProfile) {
+            for (WeightedTerm term : profile) {
+                String fn = term.term().toLowerCase();
+                double w  = term.weight();
+                totalWeight += w;
+                urgencyJ += w * URGENCY_CONTRIBUTION.getOrDefault(fn, 0.0);
+                relJ += w * RELATIONSHIP_CONTRIBUTION.getOrDefault(fn, 0.0);
+                fearJ += w * FEAR_CONTRIBUTION.getOrDefault(fn, 0.0);
             }
-            if (axes.socialOrient() != null) {
-                switch (axes.socialOrient()) {
-                    case "collaborative" -> otherStrictness -= 0.2;
-                    default -> {}
-                }
+            if (totalWeight > 0.0) {
+                urgencyJ /= totalWeight;
+                relJ /= totalWeight;
+                fearJ /= totalWeight;
             }
         }
-        ctx.base("urgencyWeight", 1.0 + urgencyRaw * SCALE_FACTOR);
-        ctx.base("fearOnsetThreshold", 1.0 + fearRaw * SCALE_FACTOR);
-        if (facets != null && !facets.isEmpty()) {
-            double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
-            double rt = facetScore(facets, PersonalityFacet.RISK_TAKING, 0.5);
-            double im = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
-            double f0 = fearRaw, u0 = urgencyRaw;
-            // fearOnsetThreshold is a threshold: the consumer fires fear when urgency exceeds
-            // 0.3 x threshold. Anxiousness LOWERS it (fear sooner); Risk Taking RAISES it (fear later).
-            fearRaw -= (ax - 0.5) * 0.2;
-            fearRaw += (rt - 0.5) * 0.2;
-            urgencyRaw += (im - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "fearOnsetThreshold", 1.0 + f0 * SCALE_FACTOR, 1.0 + (f0 - (ax - 0.5) * 0.2) * SCALE_FACTOR);
-            ctx.mod(PersonalityFacet.RISK_TAKING, rt, "fearOnsetThreshold", 1.0 + (f0 - (ax - 0.5) * 0.2) * SCALE_FACTOR, 1.0 + fearRaw * SCALE_FACTOR);
-            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "urgencyWeight", 1.0 + u0 * SCALE_FACTOR, 1.0 + urgencyRaw * SCALE_FACTOR);
-            // Depressivity — Scherer 2022 (N=4859): appraisal bias amplifies threat/loss sensitivity
-            double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
-            double f1 = fearRaw; fearRaw -= (dp - 0.5) * 0.2;
-            ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "fearOnsetThreshold", 1.0 + f1 * SCALE_FACTOR, 1.0 + fearRaw * SCALE_FACTOR);
-            // Separation Insecurity — Downey & Feldman 1996: rejection sensitivity amplifies relevance
-            double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
-            double r0 = relRaw; relRaw += (si - 0.5) * 0.15;
-            ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "relevanceWeight", 1.0 + r0 * SCALE_FACTOR, 1.0 + relRaw * SCALE_FACTOR);
-        }
-        ctx.output("urgencyWeight", Math.max(1.0 + urgencyRaw * SCALE_FACTOR, 0.1));
-        ctx.output("fearOnsetThreshold", Math.max(1.0 + fearRaw * SCALE_FACTOR, 0.1));
+        List<PersonalityFacet> f = hasFacets ? facets : List.of();
+        String risk   = axes != null ? lower(axes.riskAppetite()) : "";
+        String rules  = axes != null ? lower(axes.ruleFollowing()) : "";
+        String social = axes != null ? lower(axes.socialOrient()) : "";
+
+        double fear = 1.0 + JUNG_FEAR * fearJ + RISK_FEAR.getOrDefault(risk, 0.0);
+        ctx.base("fearOnsetThreshold", fear);
+        fear = term(ctx, f, PersonalityFacet.ANXIOUSNESS, -0.5, "fearOnsetThreshold", fear);
+        fear = term(ctx, f, PersonalityFacet.EMOTIONAL_LABILITY, -0.15, "fearOnsetThreshold", fear);
+        fear = term(ctx, f, PersonalityFacet.DEPRESSIVITY, -0.15, "fearOnsetThreshold", fear);
+        fear = term(ctx, f, PersonalityFacet.RISK_TAKING, 0.2, "fearOnsetThreshold", fear);
+
+        double urgency = 1.0 + JUNG_URGENCY * urgencyJ;
+        ctx.base("urgencyWeight", urgency);
+        urgency = term(ctx, f, PersonalityFacet.EMOTIONAL_LABILITY, 0.4, "urgencyWeight", urgency);
+        urgency = term(ctx, f, PersonalityFacet.IMPULSIVITY, 0.3, "urgencyWeight", urgency);
+        urgency = term(ctx, f, PersonalityFacet.ANXIOUSNESS, 0.2, "urgencyWeight", urgency);
+
+        double rel = 1.0 + JUNG_RELATIONSHIP * relJ + SOCIAL_REL.getOrDefault(social, 0.0);
+        ctx.base("relationshipWeight", rel);
+        rel = term(ctx, f, PersonalityFacet.CALLOUSNESS, -0.5, "relationshipWeight", rel);
+        rel = term(ctx, f, PersonalityFacet.SEPARATION_INSECURITY, 0.2, "relationshipWeight", rel);
+        rel = term(ctx, f, PersonalityFacet.WITHDRAWAL, -0.1, "relationshipWeight", rel);
+
+        double self = 1.0 + RULE_SELF.getOrDefault(rules, 0.0);
+        ctx.base("selfStandardsStrictness", self);
+        self = term(ctx, f, PersonalityFacet.RIGID_PERFECTIONISM, 0.5, "selfStandardsStrictness", self);
+        self = term(ctx, f, PersonalityFacet.IRRESPONSIBILITY, -0.2, "selfStandardsStrictness", self);
+
+        double other = 1.0 + RULE_OTHER.getOrDefault(rules, 0.0) + SOCIAL_OTHER.getOrDefault(social, 0.0);
+        ctx.base("otherStandardsStrictness", other);
+        other = term(ctx, f, PersonalityFacet.HOSTILITY, 0.4, "otherStandardsStrictness", other);
+        other = term(ctx, f, PersonalityFacet.RIGID_PERFECTIONISM, 0.2, "otherStandardsStrictness", other);
+        other = term(ctx, f, PersonalityFacet.SUSPICIOUSNESS, 0.1, "otherStandardsStrictness", other);
+
+        var w = new AppraisalWeights(clampAppraisal(urgency), clampAppraisal(rel), clampAppraisal(fear),
+                                     clampAppraisal(self), clampAppraisal(other));
+        ctx.output("urgencyWeight", w.urgencyWeight());
+        ctx.output("relationshipWeight", w.relationshipWeight());
+        ctx.output("fearOnsetThreshold", w.fearOnsetThreshold());
+        ctx.output("selfStandardsStrictness", w.selfStandardsStrictness());
+        ctx.output("otherStandardsStrictness", w.otherStandardsStrictness());
         ctx.stageEnd();
-        return new AppraisalWeights(Math.max(1.0 + urgencyRaw * SCALE_FACTOR, 0.1), Math.max(1.0 + relRaw * SCALE_FACTOR, 0.1), Math.max(1.0 + fearRaw * SCALE_FACTOR, 0.1), Math.clamp(selfStrictness, 0.5, 2.0), Math.clamp(otherStrictness, 0.5, 2.0));
+        return w;
+    }
+
+    private static double term(Ctx ctx, List<PersonalityFacet> facets, String facet, double coefficient,
+                               String field, double value) {
+        double score = facetScore(facets, facet, 0.5);
+        double next  = value + coefficient * (score - 0.5);
+        ctx.mod(facet, score, field, value, next);
+        return next;
+    }
+
+    private static double clampAppraisal(double v) {
+        return Math.clamp(v, APPRAISAL_MIN, APPRAISAL_MAX);
     }
 
 
@@ -777,12 +877,13 @@ public final class CognitiveDerivationEngine {
     }
 
     static HabituationConfig deriveHabituationConfig(DispositionAxes axes, List<String> goals, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveHabituationConfig");
         double habRate = RISK_HABITUATION_RATE.getOrDefault(lower(axes.riskAppetite()), 0.2);
         double novelty = RISK_NOVELTY_THRESHOLD.getOrDefault(lower(axes.riskAppetite()), 0.3);
-        double repTol  = RULE_REPETITION_TOLERANCE.getOrDefault(lower(axes.ruleFollowing()), 5.0);
-        if ("autonomous".equalsIgnoreCase(axes.autonomy())) {repTol -= 1.0;}
+        double repTol  = RULE_REPETITION_TOLERANCE.getOrDefault(lower(axes.ruleFollowing()), 5.0)
+                         + AUTONOMY_REPETITION_TOLERANCE.getOrDefault(lower(axes.autonomy()), 0.0);
         ctx.base("habituationRate", habRate);
         ctx.base("noveltyThreshold", novelty);
         ctx.base("repetitionTolerance", repTol);
@@ -808,7 +909,17 @@ public final class CognitiveDerivationEngine {
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "habituationRate", hr0, habRate);
             rt0 = repTol; repTol += (rp - 0.5) * 1.0;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "repetitionTolerance", rt0, repTol);
+            // Anxiousness — inhibited temperament habituates more slowly to repeated novel stimuli
+            // (Blackford et al. 2011; Avery & Blackford 2016): slower rate, novelty persists at a lower bar.
+            double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            // Magnitude is a design heuristic, kept small because it stacks with the risk axis.
+            hr0 = habRate; habRate -= (ax - 0.5) * 0.1;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "habituationRate", hr0, habRate);
+            nt0 = novelty; novelty -= (ax - 0.5) * 0.1;
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "noveltyThreshold", nt0, novelty);
         }
+        habRate = Math.clamp(habRate, 0.01, 1.0);
+        novelty = Math.clamp(novelty, 0.0, 1.0);
         ctx.output("habituationRate", habRate);
         ctx.output("noveltyThreshold", novelty);
         ctx.output("repetitionTolerance", Math.max(2.0, repTol));
@@ -836,6 +947,7 @@ public final class CognitiveDerivationEngine {
     }
 
     public static RegulationDefaults deriveRegulationDefaults(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (axes == null) {return null;}
         ctx.stageStart("deriveRegulationDefaults");
         double reappraisal = 0.5 + REAPPRAISAL_CONFLICT.getOrDefault(lower(axes.conflictMode()), 0.0) + REAPPRAISAL_AUTONOMY.getOrDefault(lower(axes.autonomy()), 0.0) + REAPPRAISAL_RULES.getOrDefault(lower(axes.ruleFollowing()), 0.0) + REAPPRAISAL_RISK.getOrDefault(lower(axes.riskAppetite()), 0.0) + REAPPRAISAL_SOCIAL.getOrDefault(lower(axes.socialOrient()), 0.0);
@@ -872,6 +984,9 @@ public final class CognitiveDerivationEngine {
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             r0 = reappraisal; reappraisal -= (ra - 0.5) * 0.15;
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "reappraisalCapacity", r0, reappraisal);
+            // Restricted Affectivity is reduced emotional expression; expressive suppression (Gross & John 2003)
+            double sp0 = suppression; suppression += (ra - 0.5) * 0.2;
+            ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "suppressionCapacity", sp0, suppression);
         }
         ctx.output("reappraisalCapacity", Math.max(0.0, Math.min(1.0, reappraisal)));
         ctx.output("socialRegulationTendency", Math.max(0.0, Math.min(1.0, social)));
@@ -886,6 +1001,7 @@ public final class CognitiveDerivationEngine {
     }
 
     public static CopingDefaults deriveCopingDefaults(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveCopingDefaults");
 
@@ -957,6 +1073,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static RecurringThoughtConfig deriveRecurringThoughtConfig(List<PersonalityFacet> facets, DispositionAxes axes, Ctx ctx) {
+        axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveRecurringThoughtConfig");
 
@@ -1080,6 +1197,9 @@ public final class CognitiveDerivationEngine {
         ctx.base(PersonalityFacet.RISK_TAKING, riskTaking);
 
         var styles = new HashMap<String, String>();
+        // Thresholds are symmetric about the 0.5 midpoint: high = score >= 0.7, low = score <= 0.3
+        // (PersonalityFacet.isHigh/isLow); anything in between takes the "else" (moderate) branch.
+        // Keys are character-drive categories (triumph, gloating, scheming, ...), not CAPS output categories.
 
         // McAdams (2001) Level 2 characteristic adaptations: same trait produces
         // different behavioral signatures depending on co-occurring traits
@@ -1192,6 +1312,7 @@ public final class CognitiveDerivationEngine {
 
     static SearchBudgetConfig deriveSearchBudgetDefaults(
             List<PersonalityFacet> facets, DispositionAxes axes, double connectiveBias, Ctx ctx) {
+        axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("deriveSearchBudgetDefaults");
 
@@ -1343,6 +1464,7 @@ public final class CognitiveDerivationEngine {
     }
 
     static CognitiveResourcePoolConfig derivePoolConfig(List<PersonalityFacet> facets, DispositionAxes axes, Ctx ctx) {
+        axes = canon(axes);
         if (facets == null || facets.isEmpty()) {return null;}
         ctx.stageStart("derivePoolConfig");
         double impulsivity = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
@@ -1383,6 +1505,7 @@ public final class CognitiveDerivationEngine {
 
     private static ChannelModulationConfig deriveChannelModulationDefaults(
             List<PersonalityFacet> facets, DispositionAxes axes) {
+        axes = canon(axes);
         double withdrawal = facetScore(facets, PersonalityFacet.WITHDRAWAL, 0.5);
         double intimacyAvoidance = facetScore(facets, PersonalityFacet.INTIMACY_AVOIDANCE, 0.5);
         double suspiciousness = facetScore(facets, PersonalityFacet.SUSPICIOUSNESS, 0.5);

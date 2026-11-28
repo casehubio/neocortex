@@ -51,11 +51,13 @@ public final class TemporalFocus {
     private static double baseScore(TemporalEntry entry, Instant now, TemporalFocusConfig config) {
         return switch (entry.source()) {
             case TemporalSource.FromMindMap(MindMapNode node) -> {
+                // Goal-derived per-subgraph weight (CognitiveDerivationEngine.deriveTemporalFocus).
+                double weight = config.subgraphProximityWeight(node.subgraphType());
                 if (node.validFrom() != null && node.validFrom().isAfter(now)) {
                     double daysUntil = Duration.between(now, node.validFrom()).toHours() / 24.0;
-                    yield 1.0 / (1.0 + daysUntil / config.proximityScale());
+                    yield weight / (1.0 + daysUntil / config.proximityScale());
                 }
-                yield recencyScore(entry.timestamp(), now);
+                yield weight * recencyScore(entry.timestamp(), now);
             }
             case TemporalSource.FromMemory ignored -> recencyScore(entry.timestamp(), now);
             case TemporalSource.FromCbr ignored -> recencyScore(entry.timestamp(), now);

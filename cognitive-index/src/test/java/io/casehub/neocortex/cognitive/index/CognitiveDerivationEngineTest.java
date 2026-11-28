@@ -112,7 +112,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.moodBaseline()).isNotNull();
-        assertThat(result.moodBaseline().dominance()).isGreaterThan(0.2);
+        assertThat(result.moodBaseline().dominance()).isGreaterThan(0.0);
     }
 
     @Test
@@ -167,7 +167,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.curiosity()).isNotNull();
-        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.3, within(0.01));
+        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.2, within(0.01));
         assertThat(result.curiosity().categoryWeight("QUALITY")).isCloseTo(1.0, within(0.01));
     }
 
@@ -179,7 +179,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.curiosity()).isNotNull();
-        assertThat(result.curiosity().categoryWeight("QUALITY")).isCloseTo(1.3, within(0.01));
+        assertThat(result.curiosity().categoryWeight("QUALITY")).isCloseTo(1.2, within(0.01));
     }
 
     @Test
@@ -202,7 +202,7 @@ class CognitiveDerivationEngineTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.curiosity()).isNotNull();
-        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.5, within(0.01));
+        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.4, within(0.01));
         assertThat(result.curiosity().categoryWeight("CENTRALITY")).isCloseTo(1.0, within(0.01));
     }
 
@@ -239,8 +239,8 @@ class CognitiveDerivationEngineTest {
         var result = EffectiveCognitiveDefaults.merge(explicit, CognitiveDerivationEngine.derive(explicit.descriptor()));
 
         assertThat(result.curiosity()).isNotNull();
-        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.3, within(0.01));
-        assertThat(result.curiosity().categoryWeight("QUALITY")).isCloseTo(1.3, within(0.01));
+        assertThat(result.curiosity().categoryWeight("STRUCTURAL")).isCloseTo(1.2, within(0.01));
+        assertThat(result.curiosity().categoryWeight("QUALITY")).isCloseTo(1.2, within(0.01));
     }
 
     @Test
@@ -312,7 +312,7 @@ class CognitiveDerivationEngineTest {
 
         assertThat(result.cbrStrategy()).isNotNull();
         assertThat(result.cbrStrategy().minSimilarity()).isCloseTo(0.35, within(0.01));
-        assertThat(result.cbrStrategy().temporalDecayDays()).isEqualTo(180);
+        assertThat(result.cbrStrategy().temporalDecayDays()).isEqualTo(120);
         assertThat(result.cbrStrategy().retrievalMode()).isEqualTo(RetrievalMode.SEMANTIC_ONLY);
     }
 
@@ -559,9 +559,10 @@ class CognitiveDerivationEngineTest {
         var w = CognitiveDerivationEngine.deriveAppraisalWeights(profile, null);
 
         assertThat(w).isNotNull();
-        assertThat(w.urgencyWeight()).isCloseTo(1.105, within(0.01));
-        assertThat(w.relationshipWeight()).isCloseTo(1.045, within(0.01));
-        assertThat(w.fearOnsetThreshold()).isCloseTo(0.745, within(0.01));
+        // Jungian terms are a small modifier (<= +-0.075) since the O5 recalibration.
+        assertThat(w.urgencyWeight()).isCloseTo(1.0035, within(0.001));
+        assertThat(w.relationshipWeight()).isCloseTo(1.00225, within(0.001));
+        assertThat(w.fearOnsetThreshold()).isCloseTo(0.9915, within(0.001));
     }
 
     @Test
@@ -572,9 +573,9 @@ class CognitiveDerivationEngineTest {
         var w = CognitiveDerivationEngine.deriveAppraisalWeights(profile, null);
 
         assertThat(w).isNotNull();
-        assertThat(w.urgencyWeight()).isCloseTo(0.805, within(0.01));
-        assertThat(w.relationshipWeight()).isCloseTo(0.955, within(0.01));
-        assertThat(w.fearOnsetThreshold()).isCloseTo(1.255, within(0.01));
+        assertThat(w.urgencyWeight()).isCloseTo(0.9935, within(0.001));
+        assertThat(w.relationshipWeight()).isCloseTo(0.99775, within(0.001));
+        assertThat(w.fearOnsetThreshold()).isCloseTo(1.0085, within(0.001));
     }
 
     @Test
@@ -585,20 +586,20 @@ class CognitiveDerivationEngineTest {
         var w = CognitiveDerivationEngine.deriveAppraisalWeights(profile, null);
 
         assertThat(w).isNotNull();
-        assertThat(w.urgencyWeight()).isCloseTo(1.195, within(0.01));
-        assertThat(w.relationshipWeight()).isCloseTo(0.831, within(0.02));
-        assertThat(w.fearOnsetThreshold()).isCloseTo(0.955, within(0.01));
+        assertThat(w.urgencyWeight()).isCloseTo(1.0065, within(0.001));
+        assertThat(w.relationshipWeight()).isCloseTo(0.99155, within(0.001));
+        assertThat(w.fearOnsetThreshold()).isCloseTo(0.9985, within(0.001));
     }
 
     @Test
-    void deriveAppraisalWeights_singleFunction_clampsToFloor() {
+    void deriveAppraisalWeights_singleFunction_onlySmallFearModifier() {
         var profile = List.of(new WeightedTerm("ni", 1.0));
         var w = CognitiveDerivationEngine.deriveAppraisalWeights(profile, null);
 
         assertThat(w).isNotNull();
         assertThat(w.urgencyWeight()).isCloseTo(1.0, within(0.001));
         assertThat(w.relationshipWeight()).isCloseTo(1.0, within(0.001));
-        assertThat(w.fearOnsetThreshold()).isCloseTo(0.1, within(0.001));
+        assertThat(w.fearOnsetThreshold()).isCloseTo(0.95, within(0.001));
     }
 
     @Test
@@ -637,8 +638,8 @@ class CognitiveDerivationEngineTest {
         var profile = List.of(new WeightedTerm("fi", 1.0));
         var axes    = new DispositionAxes("balanced", "strict", "measured", "balanced", "collaborating");
         var w       = CognitiveDerivationEngine.deriveAppraisalWeights(profile, axes);
-        assertThat(w.selfStandardsStrictness()).isCloseTo(1.6, within(0.01));
-        assertThat(w.otherStandardsStrictness()).isCloseTo(1.4, within(0.01));
+        assertThat(w.selfStandardsStrictness()).isCloseTo(1.15, within(0.01));
+        assertThat(w.otherStandardsStrictness()).isCloseTo(1.10, within(0.01));
     }
 
     @Test
@@ -646,8 +647,8 @@ class CognitiveDerivationEngineTest {
         var profile = List.of(new WeightedTerm("fi", 1.0));
         var axes    = new DispositionAxes("balanced", "flexible", "measured", "balanced", "collaborating");
         var w       = CognitiveDerivationEngine.deriveAppraisalWeights(profile, axes);
-        assertThat(w.selfStandardsStrictness()).isCloseTo(0.7, within(0.01));
-        assertThat(w.otherStandardsStrictness()).isCloseTo(0.6, within(0.01));
+        assertThat(w.selfStandardsStrictness()).isCloseTo(0.85, within(0.01));
+        assertThat(w.otherStandardsStrictness()).isCloseTo(0.90, within(0.01));
     }
 
     @Test
@@ -655,8 +656,8 @@ class CognitiveDerivationEngineTest {
         var profile = List.of(new WeightedTerm("fi", 1.0));
         var axes    = new DispositionAxes("collaborative", "strict", "measured", "balanced", "collaborating");
         var w       = CognitiveDerivationEngine.deriveAppraisalWeights(profile, axes);
-        assertThat(w.selfStandardsStrictness()).isCloseTo(1.6, within(0.01));
-        assertThat(w.otherStandardsStrictness()).isCloseTo(1.2, within(0.01));
+        assertThat(w.selfStandardsStrictness()).isCloseTo(1.15, within(0.01));
+        assertThat(w.otherStandardsStrictness()).isCloseTo(1.05, within(0.01));
     }
 
     @Test
@@ -664,7 +665,7 @@ class CognitiveDerivationEngineTest {
         var profile = List.of(new WeightedTerm("fi", 1.0));
         var axes    = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "collaborating");
         var w       = CognitiveDerivationEngine.deriveAppraisalWeights(profile, axes);
-        assertThat(w.otherStandardsStrictness()).isCloseTo(0.8, within(0.01));
+        assertThat(w.otherStandardsStrictness()).isCloseTo(0.95, within(0.01));
     }
 
     @Test
@@ -680,13 +681,14 @@ class CognitiveDerivationEngineTest {
         var profile = List.of(new WeightedTerm("fi", 1.0));
         var axes    = new DispositionAxes("collaborative", "strict", "measured", "semi-autonomous", "collaborating");
         var w       = CognitiveDerivationEngine.deriveAppraisalWeights(profile, axes);
-        assertThat(w.otherStandardsStrictness()).isCloseTo(1.2, within(0.01));
-        assertThat(w.otherStandardsStrictness()).isLessThanOrEqualTo(2.0);
+        assertThat(w.otherStandardsStrictness()).isCloseTo(1.05, within(0.01));
+        assertThat(w.otherStandardsStrictness()).isLessThanOrEqualTo(1.5);
     }
 
     @Test
     void deriveRegulationDefaults_reappraiserProfile() {
-        var axes = new DispositionAxes("collaborative", "strict", "measured", "autonomous", "compromising");
+        // Reappraisal goes with flexibility, not rule rigidity (Gross & John 2003).
+        var axes = new DispositionAxes("collaborative", "flexible", "bold", "autonomous", "collaborating");
         var rd   = CognitiveDerivationEngine.deriveRegulationDefaults(axes);
         assertThat(rd).isNotNull();
         assertThat(rd.reappraisalCapacity()).isGreaterThanOrEqualTo(0.85);

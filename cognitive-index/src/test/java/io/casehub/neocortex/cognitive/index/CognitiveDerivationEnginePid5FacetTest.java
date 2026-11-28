@@ -451,10 +451,11 @@ class CognitiveDerivationEnginePid5FacetTest {
     }
 
     @Test
-    void cbrStrategy_anhedoniaIncreasesTemporalDecay() {
+    void cbrStrategy_anhedoniaShortensTemporalHorizon() {
+        // Steeper delay discounting (Pulcu 2014; Manning 2014) -> recent cases dominate.
         var high = CognitiveDerivationEngine.deriveCbrStrategy(DEFAULT_AXES, facetsOf(PersonalityFacet.ANHEDONIA, 0.9));
         var low = CognitiveDerivationEngine.deriveCbrStrategy(DEFAULT_AXES, facetsOf(PersonalityFacet.ANHEDONIA, 0.1));
-        assertThat(high.temporalDecayDays()).isGreaterThanOrEqualTo(low.temporalDecayDays());
+        assertThat(high.temporalDecayDays()).isLessThan(low.temporalDecayDays());
     }
 
     @Test
@@ -551,10 +552,11 @@ class CognitiveDerivationEnginePid5FacetTest {
     }
 
     @Test
-    void cbrStrategy_irresponsibilityIncreasesTemporalDecay() {
+    void cbrStrategy_irresponsibilityShortensTemporalHorizon() {
+        // Steeper delay discounting (Pulcu 2014; Manning 2014) -> recent cases dominate.
         var high = CognitiveDerivationEngine.deriveCbrStrategy(DEFAULT_AXES, facetsOf(PersonalityFacet.IRRESPONSIBILITY, 0.9));
         var low = CognitiveDerivationEngine.deriveCbrStrategy(DEFAULT_AXES, facetsOf(PersonalityFacet.IRRESPONSIBILITY, 0.1));
-        assertThat(high.temporalDecayDays()).isGreaterThanOrEqualTo(low.temporalDecayDays());
+        assertThat(high.temporalDecayDays()).isLessThan(low.temporalDecayDays());
     }
 
     @Test

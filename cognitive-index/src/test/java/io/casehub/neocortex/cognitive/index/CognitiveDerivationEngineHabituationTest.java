@@ -19,7 +19,7 @@ class CognitiveDerivationEngineHabituationTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(0.3);
+        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate());
     }
 
     @Test
@@ -52,7 +52,7 @@ class CognitiveDerivationEngineHabituationTest {
         var result = CognitiveDerivationEngine.derive(descriptor);
 
         assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().repetitionTolerance()).isGreaterThan(7.0);
+        assertThat(result.habituationConfig().repetitionTolerance()).isGreaterThan(5.0);
     }
 
     @Test
@@ -112,6 +112,6 @@ class CognitiveDerivationEngineHabituationTest {
         var result = EffectiveCognitiveDefaults.merge(explicit, CognitiveDerivationEngine.derive(explicit.descriptor()));
 
         assertThat(result.habituationConfig()).isNotNull();
-        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(0.3);
+        assertThat(result.habituationConfig().habituationRate()).isGreaterThan(io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate());
     }
 }
