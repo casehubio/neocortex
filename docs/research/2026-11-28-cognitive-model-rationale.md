@@ -192,9 +192,24 @@ Basis: published model. The update is the delta rule (Widrow & Hoff 1960), which
 
 Limits: learning only adjusts existing connections. Regulation effectiveness is reported by the model that chose the strategy.
 
-### 4.5 Disposition
+### 4.5 Topology integrity
 
-Disposition axes set weights and accessibility at initialisation. Each axis has canonical terms and a neutral midpoint; unknown terms are logged and treated as neutral. Threat sensitivity is a gain on incoming threat weights, larger for conservative agents.
+Every mediating and output node must be reachable from an input and must feed something; a test fails otherwise. Six nodes that could never activate, or never fed anything, are now wired.
+
+| Node | Driven by | Basis |
+|---|---|---|
+| World predictability | Lowered by unpredictable danger, physical threat, betrayal; raised by secure attachment | Shattered assumptions (Janoff-Bulman 1992) |
+| Future outlook | Lowered by powerlessness and failure; raised by mastery | Learned helplessness (Seligman 1975) |
+| Escape assessment | Raised by available choice and removal of the aversive; lowered by powerlessness and being controlled. It raises flight and lowers freeze | Defensive distance: flight when escape is open, freezing when it is not (Blanchard & Blanchard 1989; Gray & McNaughton 2000) |
+| Autonomic activation | Physical threat, unpredictable danger, punishment | Design choice |
+| Vicarious learning | Observed success and failure of others | Social learning (Bandura 1977) |
+| Social comparison | Feeds assertion | Design choice |
+
+Basis: published finding for each direction. Every weight is a design choice, marked `provenance: estimated` in the topology. With these in place an escapable threat settles on flight and an inescapable one on freezing.
+
+### 4.6 Disposition
+
+Disposition axes set weights and accessibility at initialisation. One vocabulary (`DispositionVocabulary`) serves the derivation engine and the CAPS network. Each ordered axis has a neutral midpoint (principled, measured, semi-autonomous, compromising); unknown terms are logged and treated as neutral. Compromising is the midpoint of conflict mode because it is moderate on both assertiveness and cooperativeness in the Thomas–Kilmann scheme. Threat sensitivity is a gain on incoming threat weights, larger for conservative agents.
 
 Basis: design choice for every modifier size. The direction of each follows the trait it stands for.
 
@@ -300,7 +315,13 @@ Basis: published model for the two strengths (Bjork & Bjork 1992: retrieval stre
 
 An experience becomes a node in the knowledge graph when it is corroborated by other memories from the same agent about the same subject. The memory does not corroborate itself, and other agents' memories do not count. A memory waiting for corroboration is held in a pending set and re-checked when new evidence about its subject arrives.
 
-Basis: design choice. The corroboration requirement follows the general finding that repeated, consistent experience consolidates into semantic knowledge (McClelland, McNaughton & O'Reilly 1995, complementary learning systems); the count is a design choice.
+Below the corroboration gate (default 2) the score is zero. At or above it:
+
+    score = (1 − (1 − c) × 0.75ⁿ) × (0.5 + 0.5 × capacity)
+
+where `c` is the memory's confidence (0.5 when absent), `n` the number of corroborations, and `capacity` the agent's relational complexity. An ordinary observation with two corroborations graduates; with one it does not.
+
+Basis: the combination of independent pieces of evidence is noisy-OR (Pearl 1988). That repeated, consistent experience consolidates into semantic knowledge is complementary learning systems (McClelland, McNaughton & O'Reilly 1995). The gate of 2, the 0.75 retention of doubt per corroboration and the capacity term are design choices.
 
 ### 9.4 Reflection and temporal focus
 
@@ -325,6 +346,7 @@ Curiosity is a response to a gap in what one knows that one is aware of.
 - **Focus** is specific when one gap is at least twice the next, otherwise diversive.
 - **Hedonic tone** shifts toward deprivation when the dominant gap is goal-relevant or on the tip of the tongue.
 - **Comprehension** is the intensity-weighted completeness of the top gaps.
+- **Per agent.** Curiosity signals are computed for each agent with that agent's derived category and subgraph weights.
 
 Basis: published models. Loewenstein (1994), information-gap theory: curiosity peaks with partial knowledge. Berlyne (1960), specific versus diversive exploration. Litman (2005), interest-type versus deprivation-type curiosity. Silvia (2006), novelty with comprehensibility. The dominance ratio of 2, the salience floor of 0.3 and the weights are design choices.
 
@@ -345,6 +367,7 @@ Basis: published models. Perseverative cognition (Brosschot, Gerin & Thayer 2006
 - **Attention signals.** A goal that becomes urgent, or decays, is signalled when the condition starts and again only after it has cleared.
 - **Merging.** Sibling goals merge only when their names overlap on content words and neither carries a word the other lacks.
 - **Prompt selection.** Consolidation ranks crystallised attractors and keeps the top five, never two from one competition group.
+- **Recognition and decomposition.** Goals are recognised from experience and broken into sub-goals by a language model, given only the task and an output schema. With no model both return nothing.
 
 Basis: design choices. The cap of five is loosely motivated by the capacity of the focus of attention (Cowan 2001).
 
@@ -460,6 +483,8 @@ Nolen-Hoeksema, S. (1991). Responses to depression and their effects on the dura
 Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emotions*. Cambridge University Press.
 
 Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: interactive simulacra of human behavior. *Proceedings of UIST 2023*.
+
+Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann.
 
 Pearce, J. M., & Hall, G. (1980). A model for Pavlovian learning. *Psychological Review*, 87, 532–552.
 

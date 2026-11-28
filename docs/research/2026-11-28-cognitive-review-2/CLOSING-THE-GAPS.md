@@ -9,16 +9,17 @@ Test counts after the pass, each module run on its own, offline:
 | Module | Tests |
 |---|---|
 | cognition | 1,486 |
-| mindmap-intelligence | 774 |
+| mindmap-intelligence | 794 |
 | memory-api | 759 |
 | cognitive-index | 604 |
 | mindmap-api | 234 |
-| caps-engine | 133 |
+| caps-engine | 149 |
 | cognitive-runtime | 136 |
 | mindmap-sqlite / mindmap-inmem | 95 / 94 |
-| memory-seeding | 90 |
+| memory-seeding | 91 |
+| mindmap-core | 71 |
 | memory-sqlite / memory-inmem | 77 / 72 |
-| entity-token / entity-token-cdi | 76 / 39 |
+| entity-token / entity-token-cdi | 76 / 42 |
 | caps-testing | 75 |
 | memory | 52 |
 | caps-situation-cbr | 21 |
@@ -79,8 +80,8 @@ Not run: `memory-jpa` (needs Postgres), anything under Quarkus, any LLM-in-the-l
 | O10 | Theory of mind uses the agent's own appraisal for every subject | Fixed. Only the interaction partner, only on new evidence, never over an observed reading. |
 | O11 | Hostile exchange counted as neutral | Fixed. |
 | O12 | Mood fed twice per event | Fixed. |
-| O13 | Derived fields with no consumer | Partly. Now consumed: temporal-focus weights, habituation rate, CBR decay horizon. See section 3 for the rest. |
-| O14 | Vocabulary gaps | Fixed in the derivation engine and in CAPS, each with a contract test. Reconciling the two tables into one is in progress. |
+| O13 | Derived fields with no consumer | Fixed for temporal-focus weights, habituation rate, CBR decay horizon, curiosity category weights, extraction bias and inference style. Expression styles and habituation domain modulation still have none; see section 3. |
+| O14 | Vocabulary gaps | Fixed. One vocabulary serves the derivation engine and CAPS, with a contract test on each side. |
 
 ---
 
@@ -103,8 +104,10 @@ Not run: `memory-jpa` (needs Postgres), anything under Quarkus, any LLM-in-the-l
 | Mood history never recorded | Affect correlation and the gut-feeling fallback read history nobody wrote | Fixed in the factory |
 | Recurring-thought thresholds | Tuned against three symptoms stuck at maximum; flat average treated unmeasured symptoms as zero | Fixed: recurrence is necessary, severity scales it |
 | Strategy evidence | Limit applied before the agent filter; store order | Fixed |
-| Dead CAPS nodes | Five mediating nodes with no incoming connection, including `escape_assessment` which feeds flight and freeze | In progress |
-| Goal SPIs are no-ops | Recognizer, decomposer and lifecycle provider have only no-op implementations | In progress |
+| Dead CAPS nodes | Six nodes that could never activate or fed nothing, including `escape_assessment` which feeds flight and freeze | Fixed, with a topology integrity test |
+| Goal SPIs are no-ops | Recognizer and decomposer had only no-op implementations, so no goal was ever recognised or expanded | Fixed with model-backed implementations. The lifecycle provider syncs from an external goal owner and stays a no-op. |
+| Graduation threshold | An observation with no confidence scored 0.5 against a 0.5 threshold and could not graduate | Fixed |
+| Decay outside CDI | The plain decorator applied no use-dependent decay | Fixed |
 
 ---
 
@@ -114,6 +117,10 @@ Not run: `memory-jpa` (needs Postgres), anything under Quarkus, any LLM-in-the-l
 |---|---|
 | Memory hygiene has no production constructor | Nothing in neocortex or agency builds `MemoryHygieneOrchestratorImpl`. It governs CBR records in a domain and case types nobody has chosen; wiring it to the cognitive memories would evict user profiles. Needs a decision on what it should govern. |
 | Tenant registrar | No bean implements it and nothing sets it. |
+| Expression styles | Derived, never read. Their keys are character-drive categories; the lookup that used CAPS categories was removed. They may be behaviour instructions, so they are being reviewed before any wiring. |
+| Habituation domain modulation | Derived, never read. An observation carries no domain to modulate by. |
+| Things that build over time | Irritation, patience, repetition and tangents had no mechanism; habituation was the only response to repetition. In progress, see `2026-11-28-temporal-dynamics-rationale.md` when it lands. |
+| Hidden-role inference | No belief over who others are, updated across rounds. In progress, see `2026-11-28-hidden-role-inference-rationale.md` when it lands. |
 | Appraisal has no reward weight | `AppraisalWeights` has no joy or approach field, so Anhedonia reaches appraisal only through the mood baseline. |
 | Mood fallback echo | With no model, each interaction replays half the previous mood delta. Bounded, but it is a signal with no event behind it. |
 | Theory of mind evidence | The tick's inference is the agent's impression from its own appraisal of an exchange. Real evidence about another person comes only through the observation builder, which the host must call. For Traitors this is the gap that matters most. |
