@@ -45,6 +45,40 @@ public class RegulationCapacityModulator {
                 baseline.socialRegulationTendency());
     }
 
+    /**
+     * How many of a strategy's most recent uses must all have failed (effectiveness below
+     * {@link #FAILURE_EFFECTIVENESS_THRESHOLD}) before the disposition prior stops pinning it.
+     * Design choice.
+     */
+    public static final int PRIOR_YIELD_FAILURES = 3;
+
+    /**
+     * How many of the agent's most recent outcomes for an emotion are read to find a strategy's
+     * last uses. Design choice; it must not exceed what regulation history keeps per agent
+     * ({@code EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT}).
+     */
+    public static final int PRIOR_FEEDBACK_WINDOW = 20;
+
+    /**
+     * Whether the disposition prior should yield on {@code strategy} because the agent's own
+     * outcomes show it failing: its last {@link #PRIOR_YIELD_FAILURES} uses for this emotion all
+     * failed. Regulatory flexibility includes noticing that a strategy is not working and
+     * changing it (Bonanno &amp; Burton 2013, responsiveness to feedback; published model for the
+     * principle). Capacities degraded by failure change the prior's choice only where it compares
+     * capacities; for an uncontrollable emotion it pins attentional deployment without reading
+     * them, so without this the prior kept pinning a strategy that had failed every time, and the
+     * strategies it never chose were never tried. A single success of the strategy restores the
+     * prior.
+     *
+     * @param outcomes the agent's outcomes for the emotion, most recent first
+     */
+    public static boolean yieldsToFeedback(List<RegulationOutcome> outcomes, EmotionRegulationStrategy strategy) {
+        if (outcomes == null || strategy == null) {return false;}
+        var last = outcomes.stream().filter(o -> o.strategy() == strategy).limit(PRIOR_YIELD_FAILURES).toList();
+        return last.size() == PRIOR_YIELD_FAILURES
+               && last.stream().allMatch(o -> o.effectiveness() < FAILURE_EFFECTIVENESS_THRESHOLD);
+    }
+
     static double degrade(double baseline, double totalPenalty) {
         if (totalPenalty <= 0.0) return baseline;
         double modulator = Math.max(MODULATOR_FLOOR, 1.0 - totalPenalty);

@@ -153,6 +153,84 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private final ConcurrentHashMap<String, EmotionRegulationResult> results = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, String> historySubgraphByTenant = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, CopingState> copingStates = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, SettledSituation> settledSituations = new ConcurrentHashMap<>();
+
+    /**
+     * The CAPS network's response to the situation of one fresh appraisal.
+     *
+     * @param appraisal   the appraisal it was settled for (identity marks the tick)
+     * @param state       the agent's CAPS state it was settled with
+     * @param inputs      the situation and social-context inputs
+     * @param activations settled activation of every node
+     * @param rest        what the same state settles to with no input
+     * @param attractors  the settling result's attractors
+     */
+    public record SettledSituation(AppraisalResult appraisal, AgentCapsState state, Map<String, Double> inputs,
+                                   Map<String, Double> activations, Map<String, Double> rest,
+                                   List<CapsAttractor> attractors) {}
+
+    private @Nullable SettledSituation settleSituation(CognitionTickContext context, AppraisalResult appraisal) {
+        var key = context.agentId() + ":" + context.tenantId();
+        settledSituations.remove(key);
+        if (capsEngine == null) {return null;}
+        var state = capsEngine.loadState(context.tenantId(), context.agentId());
+        if (state == null) {return null;}
+        var inputs = assembleSocialContextInputs(context);
+        var settled = capsEngine.settle(state, inputs);
+        var rest = capsEngine.settle(state, Map.of()).activations();
+        var result = new SettledSituation(appraisal, state, inputs,
+                                          settled.activations() == null ? Map.of() : settled.activations(),
+                                          rest == null ? Map.of() : rest,
+                                          settled.attractors() == null ? List.of() : settled.attractors());
+        settledSituations.put(key, result);
+        return result;
+    }
+
+    /**
+     * The network's settled response to the situation appraised on this tick, if it has been
+     * settled; empty on a tick without a fresh appraisal (a settled state is of its moment).
+     */
+    public Optional<SettledSituation> settledSituation(String agentId, String tenantId) {
+        var cached = settledSituations.get(agentId + ":" + tenantId);
+        if (cached == null) {return Optional.empty();}
+        var fresh = appraisalParticipant.freshResult(agentId, tenantId).orElse(null);
+        return fresh == cached.appraisal() ? Optional.of(cached) : Optional.empty();
+    }
+
+    /**
+     * Strength of each regulation output the cascade can choose (one named by
+     * {@link EmotionRegulationStrategy}): settled activation above the no-input activation, as an
+     * attractor's strength is measured (§4.3), including outputs below the attractor margin.
+     */
+    Map<String, Double> regulationStrengths(SettledSituation s) {
+        var strengths = new java.util.TreeMap<String, Double>();
+        var topology = capsEngine != null ? capsEngine.topology() : null;
+        if (topology != null && topology.nodes() != null) {
+            for (var node : topology.nodes().values()) {
+                if (node.type() != io.casehub.neocortex.caps.NodeType.OUTPUT || !"regulation".equals(node.category())) {
+                    continue;
+                }
+                if (!isStrategy(node.id())) {continue;}
+                strengths.put(node.id(), s.activations().getOrDefault(node.id(), 0.0)
+                                         - s.rest().getOrDefault(node.id(), 0.0));
+            }
+        }
+        for (var a : s.attractors()) {
+            if ("regulation".equals(a.category()) && isStrategy(a.nodeId())) {
+                strengths.put(a.nodeId(), a.strength());
+            }
+        }
+        return strengths;
+    }
+
+    private static boolean isStrategy(String nodeId) {
+        try {
+            EmotionRegulationStrategy.valueOf(nodeId.toUpperCase(Locale.ROOT));
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
 
     public EmotionRegulationTickParticipant(AppraisalTickParticipant appraisalParticipant,
                                             CognitionConfig config) {
@@ -295,6 +373,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         if (appraisal.get().emotions().isEmpty()) {return;}
 
+        // The network's response to this situation, settled once per fresh appraisal whether or
+        // not regulation then acts: the CAPS cascade below and the situational-personality
+        // detector (CAPS mediating evidence) both read it.
+        var settledSituation = settleSituation(context, appraisal.get());
+
         // Normal regulation: non-positive-valence emotions drive maxDiscrepancy
         // Purely positive emotions skip regulation unless they hit the safety gate (intensity > 0.75)
         double maxDiscrepancy = appraisal.get().emotions().stream()
@@ -350,28 +433,22 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                          context.agentId(), currentFatigue, intensity));
         }
 
-        // Layer 2: CAPS settling — connectionist regulation attractor resolution
-        if (pinnedStrategy == null && capsEngine != null && cascadeConfig != null) {
-            capsState            = capsEngine.loadState(context.tenantId(), context.agentId());
-            capsInputActivations = assembleSocialContextInputs(context);
-            var regulationAttractors = (capsState == null ? List.<CapsAttractor>of()
-                                        : capsEngine.settle(capsState, capsInputActivations).attractors()).stream()
-                                                     .filter(a -> "regulation".equals(a.category()))
-                                                     .sorted(Comparator.comparingDouble(CapsAttractor::strength).reversed())
-                                                     .toList();
-            if (!regulationAttractors.isEmpty()) {
-                var top = regulationAttractors.get(0);
-                if (top.strength() >= cascadeConfig.regulationConfidenceThreshold()) {
-                    boolean dominant = regulationAttractors.size() < 2
-                                       || (top.strength() - regulationAttractors.get(1).strength())
-                                          >= cascadeConfig.regulationDominanceMargin();
-                    if (dominant) {
-                        pinnedStrategy = EmotionRegulationStrategy.valueOf(top.nodeId().toUpperCase());
-                        strategySource = "CAPS";
-                        var pinned = pinnedStrategy;
-                        LOG.fine(() -> String.format("CAPS cascade: agent=%s → %s (strength=%.3f)",
-                                                     context.agentId(), pinned, top.strength()));
-                    }
+        // Layer 2: CAPS settling — once the network engages a regulation output, it chooses among
+        // the regulation outputs in proportion to their learned strength (RegulationChoice).
+        if (pinnedStrategy == null && settledSituation != null && cascadeConfig != null) {
+            capsState            = settledSituation.state();
+            capsInputActivations = settledSituation.inputs();
+            var strengths = regulationStrengths(settledSituation);
+            double top = strengths.values().stream().mapToDouble(Double::doubleValue).max().orElse(0.0);
+            if (top >= cascadeConfig.regulationConfidenceThreshold()) {
+                double u = RegulationChoice.draw(context.agentId(), context.tenantId(), capsState.generation());
+                String chosen = RegulationChoice.choose(strengths, cascadeConfig.regulationChoiceTemperature(), u);
+                if (chosen != null) {
+                    pinnedStrategy = EmotionRegulationStrategy.valueOf(chosen.toUpperCase(Locale.ROOT));
+                    strategySource = "CAPS";
+                    var pinned = pinnedStrategy;
+                    LOG.fine(() -> String.format("CAPS cascade: agent=%s → %s (strengths=%s)",
+                                                 context.agentId(), pinned, strengths));
                 }
             }
         }
@@ -676,12 +753,15 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                    .orElse(null);
         if (peakEmotion == null) {return null;}
 
+        List<RegulationOutcome> recentOutcomes = List.of();
         if (rd != null && mindMapStore != null) {
-            var emotionOutcomes = EmotionRegulationMindMapAdapter.loadOutcomes(
-                    mindMapStore, context.agentId(), context.tenantId(), peakEmotion.type(), HISTORY_LIMIT,
-                    clock.instant());
+            recentOutcomes = EmotionRegulationMindMapAdapter.loadOutcomes(
+                    mindMapStore, context.agentId(), context.tenantId(), peakEmotion.type(),
+                    RegulationCapacityModulator.PRIOR_FEEDBACK_WINDOW, clock.instant());
+            var emotionOutcomes = recentOutcomes.subList(0, Math.min(HISTORY_LIMIT, recentOutcomes.size()));
             rd = RegulationCapacityModulator.modulate(rd, emotionOutcomes, clock.instant());
         }
+        final var feedback = recentOutcomes;
         if (rd != null && temper > 0 && interactionDynamics != null) {
             rd = new RegulationDefaults(rd.reappraisalCapacity(),
                                         rd.suppressionCapacity() * (1.0 - interactionDynamics.config().suppressionLeak() * temper),
@@ -708,7 +788,13 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             }
         }
 
-        return prediction.map(RegulationPrediction::strategy).orElse(null);
+        var predicted = prediction.map(RegulationPrediction::strategy).orElse(null);
+        if (predicted != null && RegulationCapacityModulator.yieldsToFeedback(feedback, predicted)) {
+            LOG.fine(() -> String.format("regulation predictor: agent=%s %s keeps failing for %s → not pinned",
+                                         context.agentId(), predicted, peakEmotion.type()));
+            return null;
+        }
+        return predicted;
     }
 
 
@@ -938,6 +1024,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         results.remove(key);
         failureSignals.remove(key);
         copingStates.remove(key);
+        settledSituations.remove(key);
         regulationMonitor.restore(agentId, tenantId, snapshot != null ? snapshot.monitor() : null);
         if (regulationTracker != null) {
             regulationTracker.restoreHistory(agentId, snapshot != null ? snapshot.trajectories() : Map.of());

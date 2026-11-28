@@ -81,8 +81,12 @@ class RegulationCascadeTest {
                 isNull(), eq(EmotionType.ANGER), isNull(), isNull(), isNull(), isNull());
     }
 
+    // Was capsAmbivalentFallsThrough: with two close strategies and no dominance margin met, the
+    // choice fell through to the later layers. The CAPS layer now makes a soft choice among the
+    // regulation outputs in proportion to their strength (RegulationChoice), so one of the two is
+    // chosen; long-run audit finding 13.
     @Test
-    void capsAmbivalentFallsThrough() {
+    void capsAmbivalentChoosesOneOfTheEngagedStrategies() {
         setupAppraisal(0.65);
         setupCapsSettling(
                 new CapsAttractor("regulation", "cognitive_change", 0.40, false, 1),
@@ -95,7 +99,8 @@ class RegulationCascadeTest {
 
         verify(generationPhase).generate(
                 eq(context), any(), any(), anyDouble(), anyDouble(), isNull(),
-                isNull(),
+                AdditionalMatchers.or(eq(EmotionRegulationStrategy.COGNITIVE_CHANGE),
+                                      eq(EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT)),
                 isNull(), eq(EmotionType.ANGER), isNull(), isNull(), isNull(), isNull());
     }
 
@@ -108,7 +113,9 @@ class RegulationCascadeTest {
                 capsEngine, RegulationCascadeConfig.defaults());
         participant.tick(context);
 
-        verify(capsEngine, never()).settle(any(), any());
+        // The network is still settled on the situation once (with and without input), because
+        // the situational-personality detector reads that settle; the gate's choice stands.
+        verify(capsEngine, org.mockito.Mockito.atMost(2)).settle(any(), any());
         verify(generationPhase).generate(
                 eq(context), any(), any(), anyDouble(), anyDouble(), isNull(),
                 eq(EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT),

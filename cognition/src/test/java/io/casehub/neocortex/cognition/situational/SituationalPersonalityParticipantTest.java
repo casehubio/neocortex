@@ -88,6 +88,52 @@ class SituationalPersonalityParticipantTest {
         assertThat(state.isEngaged(SituationalMode.STRESS)).isTrue();
     }
 
+    /**
+     * With the shipped configuration, 40% of the STRESS exogenous evidence is the rise of the CAPS
+     * mediating units (fear and inhibition systems, threat sensitivity). Without that evidence a
+     * severe attack could not engage STRESS (long-run audit, finding 7); with the network's own
+     * settled response it does, and a mild situation still does not.
+     */
+    @Test
+    void capsMediatingEvidenceFromTheSettledNetworkEngagesStressForASevereThreatOnly() {
+        var yaml = new SituationalPersonalityConfigLoader().loadFromClasspath("situational-personality.yaml");
+        var severeInputs = Map.of("physical_threat", 0.85, "psychological_threat", 0.6);
+        var severeSec = Map.of("relevance", 1.0, "conduciveness", -0.95, "controllability", 0.1);
+        var settledUnderThreat = Map.of("FFFS_activation", 0.75, "BIS_activation", 0.6, "threat_sensitivity", 0.7);
+        var rest = Map.of("FFFS_activation", 0.0, "BIS_activation", 0.0, "threat_sensitivity", 0.0);
+
+        java.util.function.BiFunction<Map<String, Double>, Map<String, Double>, DetectionResult> detect =
+                (caps, capsRest) -> new SituationalDetector(yaml).detect(SituationalEvidence.builder()
+                        .situationInputs(severeInputs).secDimensions(severeSec).mood(-0.3, 0.8, -0.2)
+                        .capsMediating(caps).capsRest(capsRest).build(), DetectionResult.initial(), 0.0);
+
+        assertThat(detect.apply(Map.of(), Map.of()).isEngaged(SituationalMode.STRESS)).isFalse();
+        assertThat(detect.apply(settledUnderThreat, rest).isEngaged(SituationalMode.STRESS)).isTrue();
+
+        var mild = new SituationalDetector(yaml).detect(SituationalEvidence.builder()
+                .situationInputs(Map.of("social_threat", 0.4)).secDimensions(Map.of("relevance", 0.55,
+                        "conduciveness", -0.4, "controllability", 0.6)).mood(-0.2, 0.35, 0.1)
+                .capsMediating(Map.of("FFFS_activation", 0.2, "BIS_activation", 0.25, "threat_sensitivity", 0.2))
+                .capsRest(rest).build(), DetectionResult.initial(), 0.0);
+        assertThat(mild.isEngaged(SituationalMode.STRESS)).isFalse();
+    }
+
+    @Test
+    void theParticipantHandsTheDetectorTheSettledCapsEvidence() {
+        var yaml = new SituationalPersonalityConfigLoader().loadFromClasspath("situational-personality.yaml");
+        var p = new SituationalPersonalityParticipant(stateService, new SituationalDetector(yaml),
+                new PersonalityStateIntegrator(yaml.dynamics()), yaml, effectiveDefaults,
+                appraisalAccessor, moodAccessor, journalEntries::add, clock);
+        appraisalAccessor.situationInputs = Map.of("physical_threat", 0.85, "psychological_threat", 0.6);
+        appraisalAccessor.secDimensions = Map.of("relevance", 1.0, "conduciveness", -0.95, "controllability", 0.1);
+        appraisalAccessor.capsActivations = Map.of("FFFS_activation", 0.75, "BIS_activation", 0.6, "threat_sensitivity", 0.7);
+        appraisalAccessor.capsRest = Map.of();
+        moodAccessor.pleasure = -0.3;
+        moodAccessor.arousal = 0.8;
+        p.tick(contextWith(descriptorWithStressProfile()));
+        assertThat(stateService.currentState(TENANT, AGENT).isEngaged(SituationalMode.STRESS)).isTrue();
+    }
+
     @Test
     void noSituationInputsNoModulation() {
         appraisalAccessor.situationInputs = Map.of();
@@ -473,6 +519,14 @@ class SituationalPersonalityParticipantTest {
     static class StubAppraisalAccessor implements SituationalPersonalityParticipant.AppraisalAccessor {
         Map<String, Double> situationInputs = Map.of();
         Map<String, Double> secDimensions   = Map.of();
+        Map<String, Double> capsActivations = Map.of();
+        Map<String, Double> capsRest        = Map.of();
+
+        @Override
+        public Map<String, Double> currentCapsActivations(String agentId, String tenantId) {return capsActivations;}
+
+        @Override
+        public Map<String, Double> currentCapsRest(String agentId, String tenantId) {return capsRest;}
 
         @Override
         public Map<String, Double> currentInputActivations(String agentId, String tenantId) {

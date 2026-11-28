@@ -659,6 +659,7 @@ class AgentSnapshotTest {
                 Map.entry("CompetenceDrive.lastTrendByAgent", "recomputed from the saved strategy state on every drive tick; only exposed by an accessor"),
                 Map.entry("AppraisalTickParticipant.contexts", "replaced by the same tick's appraisal before coping reads it; coping acts only on a fresh appraisal"),
                 Map.entry("EmotionRegulationTickParticipant.historySubgraphByTenant", "per-tenant lookup of a subgraph id in the MindMap store"),
+                Map.entry("EmotionRegulationTickParticipant.settledSituations", "the CAPS settle of this tick's fresh appraisal; made before it is read and read only on that tick"),
                 Map.entry("NarrativeOrchestrator.cache", "reloaded from the narrative memory (CBR store) on every narrative tick, before anything reads it"),
                 Map.entry("NarrativeOrchestrator.tickLocks", "locks"),
                 Map.entry("NarrativeOrchestrator.lastTickTimes", "idle eviction of the narrative cache, which is itself derived"),

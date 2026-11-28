@@ -286,4 +286,25 @@ class EmotionRegulationMindMapTest {
         EmotionRegulationMindMapAdapter.write(mindMapStore, agentId, "t1",
                                               cognitiveSubgraphId, result, null, null, source);
     }
+
+    @Test
+    void historyIsBoundedPerAgentKeepingTheMostRecent() {
+        var t0 = java.time.Instant.parse("2026-01-01T00:00:00Z");
+        int n = EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT + 30;
+        for (int i = 0; i < n; i++) {
+            var result = new EmotionRegulationResult(EmotionRegulationStrategy.COGNITIVE_CHANGE,
+                    List.of("FEAR"), List.of(), 0.6, 0.3, i / (double) n, "n" + i, null, null);
+            EmotionRegulationMindMapAdapter.write(mindMapStore, "a1", "t1", cognitiveSubgraphId, result,
+                    "FEAR", null, "LLM", t0.plusSeconds(60L * i));
+        }
+        EmotionRegulationMindMapAdapter.write(mindMapStore, "a2", "t1", cognitiveSubgraphId,
+                new EmotionRegulationResult(EmotionRegulationStrategy.RESPONSE_MODULATION, List.of("ANGER"), List.of(),
+                        0.6, 0.3, 0.5, "other", null, null), "ANGER", null, "LLM", t0);
+
+        var all = EmotionRegulationMindMapAdapter.loadHistory(mindMapStore, "a1", "t1", 10_000);
+        assertThat(all).hasSize(EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT);
+        assertThat(all.getFirst().narrative()).isEqualTo("n" + (n - 1));
+        assertThat(all.getLast().narrative()).isEqualTo("n" + (n - EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT));
+        assertThat(EmotionRegulationMindMapAdapter.loadHistory(mindMapStore, "a2", "t1", 10)).hasSize(1);
+    }
 }

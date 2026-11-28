@@ -17,8 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class S02SteadyStreamTest {
 
     static final int STREAM = 300, TOTAL = 600;
-    static Recorder pos, neg;
-    static LongRunPipeline negPipeline;
+    static Recorder pos, neg, regulated;
+    static LongRunPipeline negPipeline, regulatedPipeline;
 
     @BeforeAll
     static void run() {
@@ -29,6 +29,17 @@ class S02SteadyStreamTest {
         neg = Scenarios.run(negPipeline, "s02-mildneg", TOTAL, MINUTE, steady(MILD_NEG, T_MILD_NEG, STREAM), "sam");
         var after = StateCensus.take(negPipeline);
         Report.println("S02 neg census grown over 600 ticks " + StateCensus.grown(before, after));
+ // A stream strong enough to be regulated on every exchange (the mild one is below the
+        // regulation target since finding 8 was fixed, so it teaches CAPS nothing).
+        regulatedPipeline = pipeline(Profiles.NEUTRAL, null);
+        regulated = Scenarios.run(regulatedPipeline, "s02-regulated", TOTAL, MINUTE, steady(AVERSIVE, T_AVERSIVE, STREAM), "mara");
+        Report.println("S02 regulated stream: regulation log " + regulatedPipeline.model.regulationLog.size()
+                       + " largest CAPS weight at 0/100/200/250/300: " + regulated.d(0, "caps_max_w") + " / "
+                       + regulated.d(99, "caps_max_w") + " / " + regulated.d(199, "caps_max_w") + " / "
+                       + regulated.d(249, "caps_max_w") + " / " + regulated.d(STREAM - 1, "caps_max_w")
+                       + "; weight sum at 0/200/300: " + regulated.d(0, "caps_sum_w") + " / "
+                       + regulated.d(199, "caps_sum_w") + " / " + regulated.d(STREAM - 1, "caps_sum_w")
+                       + "; MindMap nodes after the run " + regulatedPipeline.mindMapNodeCount());
         Report.println("S02 neg model calls " + negPipeline.model.callCounts() + " regulation log size "
                        + negPipeline.model.regulationLog.size() + " memories " + negPipeline.memoryCount()
                        + " mindmap nodes " + negPipeline.mindMapNodeCount());
@@ -60,10 +71,8 @@ class S02SteadyStreamTest {
         assertNoPinnedDrive(pos);
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 5: under the mild negative stream AFFILIATION is 1.000 from exchange 2 to the end "
-            + "of the run, including all 300 quiet minutes. AffiliationDrive counts a relationship as neglected when its "
-            + "familiarity is below 0.3; familiarity is a count ratio with no time term, so it never recovers without "
-            + "new exchanges (end familiarity 0.242).")
+    // Was finding 5 of the audit; fixed by grading affiliation from the time since contact and the share of
+    // hostile exchanges (eased with time), instead of a threshold on familiarity.
     @Test
     void negativeStreamDrivesDoNotPin() {
         assertNoPinnedDrive(neg);
@@ -96,14 +105,33 @@ class S02SteadyStreamTest {
         assertThat(neg.lastD("pool")).as("pool 300 minutes after the stream").isLessThanOrEqualTo(neg.d(STREAM - 1, "pool") / 2);
     }
 
-    @org.junit.jupiter.api.Disabled("FINDING 6: CAPS weights do not converge under a steady stream. Regulation teaches "
-            + "cognitive_change at effectiveness 0.5 on every mild negative exchange; the largest weight goes 0.600 -> "
-            + "1.218 (exchange 226) -> 1.493 (300) and is still rising when the stream ends (+0.27 over the last 75).")
+    // Was finding 6 of the audit. After finding 8 the mild negative stream is no longer regulated, so it
+    // taught CAPS nothing and this passed trivially; it now runs on a stream that is regulated on every
+    // exchange, and passes because each episode teaches the strategy used toward its effectiveness.
     @Test
     void capsWeightsConverge() {
-        double change = neg.d(STREAM - 1, "caps_max_w") - neg.d(STREAM - 101, "caps_max_w");
+        assertThat(regulatedPipeline.model.regulationLog.size()).as("exchanges regulated").isGreaterThan(STREAM / 2);
+        assertThat(Math.abs(regulated.d(STREAM - 1, "caps_sum_w") - regulated.d(0, "caps_sum_w")))
+                .as("the stream teaches the network something").isGreaterThan(0.05);
+        double change = Math.abs(regulated.d(STREAM - 1, "caps_max_w") - regulated.d(STREAM - 101, "caps_max_w"));
         assertThat(change).as("largest CAPS weight change over the last 100 exchanges").isLessThan(0.05);
-        assertThat(neg.d(STREAM - 1, "caps_at_bound")).isZero();
+        double sumChange = Math.abs(regulated.d(STREAM - 1, "caps_sum_w") - regulated.d(STREAM - 101, "caps_sum_w"));
+        assertThat(sumChange).as("weight sum change over the last 100 exchanges").isLessThan(0.05);
+        assertThat(regulated.d(STREAM - 1, "caps_at_bound")).isZero();
+    }
+
+    /** Regulation history keeps the most recent outcomes per agent instead of one node per regulated exchange. */
+    @Test
+    void regulationHistoryIsBounded() {
+        assertThat(regulatedPipeline.mindMapNodeCount()).as("MindMap nodes after 300 regulated exchanges")
+                .isLessThanOrEqualTo(io.casehub.neocortex.cognition.regulation.EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT + 10);
+    }
+
+    /** The ratchet property of finding 2 on a stream that charges the resource pool. */
+    @Test
+    void regulatedStreamLeavesNoLastingFatigue() {
+        assertThat(regulated.max("pool", 0, STREAM)).as("the stream charges the pool").isGreaterThan(0.01);
+        assertThat(regulated.lastD("pool")).as("pool 300 minutes after the stream").isLessThan(0.05);
     }
 
     @Test

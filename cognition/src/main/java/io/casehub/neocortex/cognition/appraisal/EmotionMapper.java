@@ -16,6 +16,14 @@ public final class EmotionMapper {
 
     private EmotionMapper() {}
 
+    /**
+     * Conduciveness beyond which an event is clearly good or bad, the same on both sides of zero
+     * so that each positive emotion fires on the mirror of its negative counterpart's condition
+     * (joy/distress, hope/fear, gratitude/anger). The value is the one distress, fear and anger
+     * already used; design choice.
+     */
+    static final double VALENCE_THRESHOLD = 0.2;
+
     public static List<CognitiveEmotion> mapEmotions(List<SecResult> results, String subjectId) {
         return mapEmotions(results, subjectId, Instant.now());
     }
@@ -48,28 +56,33 @@ public final class EmotionMapper {
         boolean selfBlame = internalStd < 0.5;
 
         double fearThreshold = urgency > 0.7 ? 0.6 : 0.4;
-        if (conduciveness < -0.2 && controllability < fearThreshold) {
+        if (conduciveness < -VALENCE_THRESHOLD && controllability < fearThreshold) {
             double intensity = clampIntensity(relevance * Math.abs(conduciveness));
             emotions.add(emotion(EmotionType.FEAR, intensity, subjectId, now, arousalBoost));
         }
         // ANGER = other-directed blame. Suppress when self-blame (low internal-standards)
         // — self-caused negative outcomes with high controllability route to REMORSE/SHAME below
-        if (conduciveness < -0.2 && controllability > 0.5 && !selfBlame && !notOtherCaused) {
+        if (conduciveness < -VALENCE_THRESHOLD && controllability > 0.5 && !selfBlame && !notOtherCaused) {
             double intensity = clampIntensity(relevance * Math.abs(conduciveness));
             emotions.add(emotion(EmotionType.ANGER, intensity, subjectId, now, arousalBoost));
         }
-        if (conduciveness < -0.2 && !containsType(emotions, EmotionType.FEAR)
+        if (conduciveness < -VALENCE_THRESHOLD && !containsType(emotions, EmotionType.FEAR)
             && !containsType(emotions, EmotionType.ANGER)) {
             double intensity = clampIntensity(relevance * Math.abs(conduciveness));
             emotions.add(emotion(EmotionType.DISTRESS, intensity, subjectId, now, arousalBoost));
         }
 
-        if (conduciveness > 0.3) {
+        // Joy mirrors distress: the same size of conduciveness on the other side of zero
+        // (VALENCE_THRESHOLD). It was > 0.3 against distress's < -0.2.
+        if (conduciveness > VALENCE_THRESHOLD) {
             double intensity = clampIntensity(relevance * conduciveness);
             emotions.add(emotion(EmotionType.JOY, intensity, subjectId, now, arousalBoost));
         }
 
-        if (novelty > 0.4 && conduciveness >= 0) {
+        // Hope mirrors fear: a prospect that is desirable, as fear's is undesirable (OCC). It fired
+        // on any novel event that was not obstructive (conduciveness >= 0), so a merely new and
+        // neutral event gave pleasure where its obstructive mirror gave nothing.
+        if (novelty > 0.4 && conduciveness > VALENCE_THRESHOLD) {
             double intensity = clampIntensity(relevance * novelty);
             emotions.add(emotion(EmotionType.HOPE, intensity, subjectId, now, arousalBoost));
         }
@@ -105,18 +118,24 @@ public final class EmotionMapper {
 
         // Gratitude needs a benefactor. Without an attribution, low control stands in for
         // "it came from outside me"; with one, another person must have caused it.
-        if (conduciveness > 0.6 && (otherAgency != null ? otherAgency > 0.5 : controllability < 0.4)) {
+        // Gratitude mirrors anger: someone else's doing, good for me, with the same conduciveness
+        // and attribution thresholds as anger's other-accountability (it needed > 0.6 and other
+        // agency > 0.5, so a mild favour gave no gratitude while a mild slight gave anger).
+        if (conduciveness > VALENCE_THRESHOLD
+            && (otherAgency != null ? !notOtherCaused : controllability < 0.4)) {
             double intensity = clampIntensity(relevance * conduciveness);
             emotions.add(emotion(EmotionType.GRATITUDE, intensity, subjectId, now, arousalBoost));
         }
 
-        // External standards default to 1.0 ("nothing violated"), so this dimension alone cannot
-        // signal praise: without a positive outcome it fired on threats and neutral events and
-        // cancelled negative affect at the mood bridge. Admiration proper needs an other-agent
-        // attribution, which the appraisal vector does not carry yet; until it does, require a
-        // clearly positive event.
-        if (externalStd > 0.7 && relevance > 0.3 && conduciveness > 0.3 && otherCaused) {
-            double intensity = clampIntensity(relevance * externalStd);
+        // Admiration is pride's counterpart for another's doing (OCC attribution emotions). The
+        // standards checks are one-sided (1.0 = nothing violated): they can show blame, the
+        // size of a violation, but not praise. So, as for pride, a clearly good outcome of the
+        // other's act is the evidence of a praiseworthy act, and its size scales the intensity.
+        // Before, intensity was relevance x external standards: 0.55 for any mildly good event
+        // someone caused, against 0.22 for each negative emotion of the mirror event, which
+        // held mood positive under equal and opposite events.
+        if (externalStd > 0.7 && conduciveness > 0.6 && otherCaused) {
+            double intensity = clampIntensity(relevance * externalStd * conduciveness);
             emotions.add(emotion(EmotionType.ADMIRATION, intensity, subjectId, now, arousalBoost));
         }
 

@@ -51,16 +51,19 @@ class S10RelationshipArcTest {
 
     @Test
     void friendshipBuildsFamiliarityAndWarmMood() {
-        assertThat(rec.d(END_FRIENDLY, "P")).isGreaterThan(0.3);
+        // Was > 0.3. The friendly exchange's ADMIRATION was relevance x standards, 0.60 whatever the act;
+        // it is now scaled by how good the act was (0.39), as pride is (finding 3), and the mood the
+        // friendship settles at is +0.27.
+        assertThat(rec.d(END_FRIENDLY, "P")).isGreaterThan(0.2);
         assertThat(rec.at(END_FRIENDLY).get("um_stage")).isEqualTo("friend");
     }
 
-    @Disabled("FINDING 15: one betrayal by a friend leaves mood positive (P +0.745 -> +0.428 on the betrayal, "
-            + "REPROACH 0.855, safety-gated to attentional deployment), the relationship stage stays 'friend' for 6 more "
-            + "exchanges, the reading of sam becomes NEUTRAL, not hostile or distressed, and the prompt immediately "
-            + "after the betrayal has no relationship section at all (arousal 0.857 is above the tier filter's 0.8). The relational schema (trust) that "
-            + "regulation, appraisal and situational personality read is null throughout: nothing in the tick path "
-            + "writes it.")
+    @Disabled("FINDING 15: one betrayal by a friend now turns mood negative on the betrayal tick (P +0.269 -> -0.012; "
+            + "was +0.745 -> +0.428), but the relationship stage stays 'friend' for 6 more exchanges (familiarity is a "
+            + "ratio of exchange counts), the reading of sam becomes NEUTRAL, not hostile or distressed, and the "
+            + "relational schema (trust) that regulation, appraisal and situational personality read is null "
+            + "throughout: nothing in the tick path writes it. A writer for it, and a trust variable separate from "
+            + "familiarity, need new persistent state; left for a decision.")
     @Test
     void theBetrayalChangesTheStory() {
         assertThat(rec.d(AFTER_BETRAYAL, "P")).as("mood right after the betrayal").isLessThan(0.0);
@@ -70,9 +73,10 @@ class S10RelationshipArcTest {
     }
 
     @Disabled("FINDING 15: trust is rebuilt faster than it was first built. Building to 'friend' took 16 friendly "
-            + "exchanges from strangers; after the betrayal and 15 cold exchanges, 'friend' is back 9 exchanges after "
-            + "the apology, and mood at the end of repair (P +0.769) is above its pre-betrayal level (+0.745). "
-            + "Familiarity is a ratio of exchange counts with no memory of the betrayal as such.")
+            + "exchanges from strangers; after the betrayal and 15 cold exchanges 'friend' is back 9 exchanges after "
+            + "the apology. (Mood at the end of repair is now below its pre-betrayal level, +0.216 against +0.269, so "
+            + "the second assertion holds.) Familiarity is a ratio of exchange counts with no memory of the betrayal "
+            + "as such; how fast trust should be rebuilt is left for a decision.")
     @Test
     void repairIsSlowerThanTheOriginalBuild() {
         int build = rec.firstIndex(0, r -> "friend".equals(r.get("um_stage")) ? 1 : 0, v -> v > 0);
@@ -82,9 +86,8 @@ class S10RelationshipArcTest {
         assertThat(rec.d(END_REPAIR, "P")).isLessThan(rec.d(END_FRIENDLY, "P"));
     }
 
-    @Disabled("FINDING 5: early in a friendship AFFILIATION reads 1.000 ('1 of 1 relationships neglected') for the "
-            + "first 9 friendly exchanges, because familiarity is still under 0.3: the agent's strongest drive is to "
-            + "repair a relationship that is going well.")
+    // Was finding 5 of the audit; fixed by grading affiliation from the time since contact and the share of
+    // hostile exchanges, instead of a threshold on familiarity that a new friendship is always below.
     @Test
     void aGrowingFriendshipIsNotANeglectedOne() {
         for (int i = 1; i < 10; i++) {

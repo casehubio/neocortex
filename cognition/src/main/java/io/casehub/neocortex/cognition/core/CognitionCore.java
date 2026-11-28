@@ -706,13 +706,26 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     /**
      * Whether the exchange went well or badly for the agent. Valence decides the sign; arousal
      * says how strongly it was felt, not which way. A hostile exchange is unpleasant and
-     * arousing, and is negative.
+     * arousing, and is negative. The valence is the exchange's appraised conduciveness when it
+     * was appraised on this tick, otherwise the valence it moved mood by.
      */
     InteractionSignal deriveQualitySignal(String agentId, String tenantId,
                                           String userMessage) {
         Double pleasure = null;
         var    delta    = moodDelta(agentId, tenantId);
-        if (delta != null) {
+        // The event as appraised on this exchange: its conduciveness says whether it was good or
+        // bad for the agent before habituation weakens how strongly that is felt. A repeated
+        // insult is felt less each time but is still an insult; reading the faded felt valence
+        // counted it as neutral once it fell inside the band, and familiarity grew with each
+        // further insult (long-run audit, finding 9).
+        Double conduciveness = appraisalParticipant == null ? null
+                : appraisalParticipant.freshResult(agentId, tenantId)
+                                      .map(r -> r.secDimensions().get(io.casehub.neocortex.cognition.appraisal.SecDimensions.CONDUCIVENESS))
+                                      .filter(Double::isFinite)
+                                      .orElse(null);
+        if (conduciveness != null) {
+            pleasure = conduciveness;
+        } else if (delta != null) {
             pleasure = delta[0];
         } else if (appraisalParticipant != null) {
             // No separate mood appraisal ran: read valence from this exchange's own appraisal.
@@ -1385,6 +1398,24 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                         return appraisalParticipant.currentResult(agentId, tenantId)
                                                    .map(io.casehub.neocortex.cognition.appraisal.AppraisalResult::secDimensions)
                                                    .orElse(Map.of());
+                    }
+
+                    // Regulation settles the agent's CAPS network on this tick's situation; the
+                    // detector reuses that settle instead of settling a second time.
+                    @Override
+                    public java.util.Map<String, Double> currentCapsActivations(String agentId, String tenantId) {
+                        var r = regulationParticipant;
+                        return r == null ? Map.of() : r.settledSituation(agentId, tenantId)
+                                .map(io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.SettledSituation::activations)
+                                .orElse(Map.of());
+                    }
+
+                    @Override
+                    public java.util.Map<String, Double> currentCapsRest(String agentId, String tenantId) {
+                        var r = regulationParticipant;
+                        return r == null ? Map.of() : r.settledSituation(agentId, tenantId)
+                                .map(io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.SettledSituation::rest)
+                                .orElse(Map.of());
                     }
                 };
 

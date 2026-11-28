@@ -164,7 +164,9 @@ class AppraisalStatePropagationTest {
                                                                       SecDimensions.RELEVANCE, 0.7,
                                                                       SecDimensions.NOVELTY, 0.9),
                 SecResult.of("implication",
-                                                                      SecDimensions.CONDUCIVENESS, 0.1));
+                                                                      SecDimensions.CONDUCIVENESS, 0.3));
+        // Conduciveness was 0.1: hope now needs a desirable prospect (> 0.2, the mirror of fear's
+        // obstruction threshold); a merely novel event gives interest, not hope.
 
         var emotions = EmotionMapper.mapEmotions(secResults, "novel-discovery");
         assertThat(emotions).extracting("type").contains(EmotionType.HOPE);

@@ -52,6 +52,12 @@ class S05RepetitionTest {
         return io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.effort(peak, depletion);
     }
 
+    /** A mild insult (REPROACH 0.56 at most) is not a situation that engages the stress mode. */
+    @Test
+    void aMildInsultDoesNotEngageStress() {
+        assertThat(rec.max("sit_stress", 0, TOTAL)).isLessThan(0.5);
+    }
+
     @Test
     void theRepeatedResponseHabituates() {
         assertThat(rec.d(0, "peak_intensity")).isCloseTo(0.56, org.assertj.core.data.Offset.offset(0.001));
@@ -82,21 +88,22 @@ class S05RepetitionTest {
         assertThat(rec.d(N - 1, "reg_effort")).isLessThan(rec.d(0, "reg_effort") / 4);
     }
 
-    @Disabled("FINDING 9: an insult repeated 50 times makes the insulter more familiar. Once habituation brings the "
-            + "felt valence inside the +/-0.05 band, CognitionCore.deriveQualitySignal records each further insult as "
-            + "NEUTRAL; UserModelOrchestrator.computeFamiliarity rises with neutral exchanges. Negative signals stop at 14; "
-            + "familiarity goes 0.103 (insult 8) -> 0.356 (insult 50) -> 0.422 and the stage goes stranger -> acquaintance -> familiar during the insults "
-            + "and the following neutral events.")
+    @Disabled("FINDING 9 (partly fixed): every insult is now recorded as negative (50 of 50; was 14), because "
+            + "CognitionCore.deriveQualitySignal reads the exchange's appraised conduciveness instead of the habituated "
+            + "felt valence. What remains: familiarity still grows with exposure to someone who only insults. "
+            + "UserModelOrchestrator.computeFamiliarity maps the affect of an all-negative history (-negativeWeight = "
+            + "-0.5) to 0.25 and multiplies it by a volume factor that rises with every exchange: 0.023 (insult 1), "
+            + "0.083 (5), 0.208 (50), stage 'acquaintance' from the 40th insult. Whether familiarity, which is also the "
+            + "relationship stage and stands in for trust, should grow with exposure whatever the valence is the trust "
+            + "design question of finding 15, left for a decision.")
     @Test
     void aRepeatedInsultDoesNotBuildFamiliarity() {
         assertThat(rec.d(N - 1, "um_neg")).isGreaterThanOrEqualTo(N - 1);
         assertThat(rec.d(N - 1, "um_familiarity")).isLessThan(rec.d(5, "um_familiarity"));
     }
 
-    @Disabled("FINDING 10: the theory-of-mind impression reads the insulter as POSITIVE (dominant, positive 0.452) "
-            + " for all 50 insults. TheoryOfMindBridge.behaviorDistribution counts the agent's own ANTAGONISM "
-            + "and DOMINANCE tendencies as APPROACH_LIKE evidence about the other person, and approach maps to the other "
-            + "being in a positive state.")
+    // Was finding 10 of the audit; fixed by no longer counting the agent's own antagonism and dominance as
+    // evidence that the other person is approaching (TheoryOfMindBridge.APPROACH_LIKE).
     @Test
     void theInsulterIsNotReadAsPositive() {
         for (int i = 0; i < N; i++) {

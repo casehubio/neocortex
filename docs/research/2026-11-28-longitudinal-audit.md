@@ -740,6 +740,108 @@ Existing assertions changed, each with a comment: `S02SteadyStreamTest.resourceP
 (the regulation log counts the insults still above the target, not all 50); the harness's copy of the
 effort formula now calls the participant's.
 
+## Since this audit: the remaining findings
+
+A second pass on the sixteen findings still disabled after the section above. "Before" is a run of this
+module on the working tree just before these changes, "after" the run with them; scripted models only,
+nothing here was checked against a language model. The rationale for every rule is in the cognitive-model
+rationale (§2.2, §3, §5.2, §5.4, §7, §8, §10.3), where every constant is labelled.
+
+**Situational personality engages (finding 7, C1): fixed.** Mechanism: 40% of the stress mode's
+exogenous weight is the rise of the CAPS mediating units (fear and inhibition systems, threat
+sensitivity) above the agent's no-input state, and no caller of `SituationalEvidence.builder()` supplied
+it, so an armed attack could only reach 0.415 of the 0.50 needed. Change: regulation now settles the
+agent's network on the situation once per fresh appraisal, before any of its early returns, and keeps
+the settle together with the same state's no-input response (`EmotionRegulationTickParticipant.settledSituation`);
+the situational participant reads both through its appraisal accessor, so the network is not settled a
+second time and the CAPS cascade uses the same settle. Threshold and weights unchanged. S04: stress
+exogenous 0.306 → 0.503, total 0.415 → 0.674, intensity 0 → 0.674; it releases at +57 min (fade constant
+2 h, `threshold_off` 0.42) and the anxiousness displacement (peak 0.080) returns on the six-hour return
+constant (0.030 at +6 h). A repeated mild insult does not engage it (stress 0 over S05); the attack engages
+it for all four S07 profiles (0.59 to 0.81).
+
+**Affiliation does not pin (finding 5, B6): fixed.** Mechanism: a relationship counted as neglected when
+its familiarity was below a threshold, and the drive was the share neglected, so with one partner it was 0
+or 1; familiarity is low both for a hostile acquaintance and for a new friendship, and has no time term.
+Change: per relationship the unmet need is `1 − (1 − absence)(1 − strain)`, absence `1 − exp(−(Δt/stale)²)`
+from the time since contact, strain `0.5 × negative share × exp(−Δt/30 min)`; the drive is their mean
+(`AffiliationDrive.MAX_STRAIN` 0.5, `STRAIN_RECOVERY` 30 min, both design choices; the familiarity
+threshold is no longer read). S02 mild negative stream: ticks at 1.0 299 of 300 → 0, peak 0.742, 0.306 at
+minute 600 (was 1.000); S10 first nine friendly exchanges 1.000 → 0.635–0.645, all of it mood and
+disposition modulation. The drive's explanation now gives the time since contact and the share of hostile
+exchanges.
+
+**The regulation cascade discovers the strategy that works (finding 13): fixed.** Mechanisms: (1) the
+CAPS layer took the leader whenever it was 0.10 ahead; (2) otherwise the disposition prior (deprecated
+`RegulationStrategyPredictor`) pinned attentional deployment for every fear without reading the outcome-
+degraded capacities; (3) learning teaches only the strategy used, so cognitive change, whose strength
+under threat is −0.076 (anxiety inhibits reappraisal in the topology), was never tried and never learned.
+The safety gate was not the cause: fear was 0.56 and fatigue 0.01, inside its conditions. Changes: the CAPS
+layer chooses among the regulation outputs by softmax over their strength (`RegulationChoice`, temperature
+0.05, `RegulationCascadeConfig.DEFAULT_CHOICE_TEMPERATURE`; Sutton & Barto 1998 for the rule, the value a
+design choice), with the draw a hash of agent, tenant and the stored CAPS generation (no clock, no random
+generator, no new per-agent state); the prior does not pin a strategy whose last three uses for the emotion
+all failed (`RegulationCapacityModulator.yieldsToFeedback`, `PRIOR_YIELD_FAILURES` 3,
+`PRIOR_FEEDBACK_WINDOW` 20, design choices). S08-B: counts {attentional deployment 270, situation selection
+30} → {cognitive change 97, attentional deployment 64, situation selection 61, response modulation 43,
+situation modification 20, social strategies 15}; cognitive change share of the first / last 50 episodes
+0 / 0 → 0 / 1.0; its strength under threat −0.076 → 0.546.
+
+**Equal and opposite events balance (finding 3): fixed at the mapping.** Mechanism: admiration fired at
+relevance × external standards, 0.55 for any mildly good event another caused, because the standards check
+is one-sided (1.0 = nothing violated) and cannot show praise; checking each OCC pair also found gratitude at
+conduciveness > 0.6 against anger's < −0.2, joy at > 0.3 against distress's < −0.2, and hope on any novel
+event that was merely not obstructive. Change: each positive emotion fires on the mirror of its negative
+counterpart's condition (`EmotionMapper.VALENCE_THRESHOLD` 0.2, the value distress, fear and anger already
+used); admiration follows pride (standards met, clearly conducive above 0.6, other-caused, intensity
+relevance × standards × conduciveness). S03: good-event emotion total 0.77 → 0.44 (equal to the bad event's),
+mean P over 400 alternating events +0.213 → −0.078 (−0.029 after a good event, −0.124 after a bad one); the
+remaining tilt is the ALMA projection (anger −0.51 against joy and gratitude +0.40), not a firing condition.
+Side effect: the friendly exchange in S10 is appraised as less warm (admiration 0.60 → 0.39), and the mood the
+friendship settles at is +0.27 (was +0.33); `friendshipBuildsFamiliarityAndWarmMood` now asks for more than
++0.2 instead of +0.3, with a comment.
+
+**Regulation history is bounded (D3, first part): fixed.** Change: after each write the agent's regulation
+outcomes beyond the 100 most recent are erased through the store's erase operation
+(`EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT` 100, design choice; reads are of the last 5 and 20).
+A stream regulated on all of 300 exchanges (new in S02) leaves 101 MindMap nodes (without the bound one
+node per regulated exchange, about 301). History is in the store, not the agent snapshot.
+
+**Findings 2 and 6.** Finding 2 (S03 ratchet) genuinely holds and is enabled: pool 0 and CAPS weight sum
+65.715 throughout, because since finding 8 these mild events are below the regulation target; the same
+property is now also checked on the regulated stream, which charges the pool (peak 0.0115) and recovers
+(0 after 300 quiet minutes). Finding 6 passed trivially for the same reason; it now runs on the regulated
+stream and holds: weight sum 65.716 → 66.455 (exchange 200) → 66.472 (300), change over the last 100
+exchanges 0.017, nothing at the bound.
+
+**Others.** Finding 10 (ToM reads the insulter as positive): fixed; antagonism and dominance are no longer
+counted as approach evidence (`TheoryOfMindBridge.APPROACH_LIKE`); the insulter is read as NEUTRAL on all 50
+insults (was POSITIVE 0.452). Finding 9 (insults counted neutral): partly fixed; interaction quality is now
+the exchange's appraised conduciveness, so all 50 insults are negative (was 14), but familiarity still grows
+with exposure (0.023 → 0.208 over 50 insults, 'acquaintance' from the 40th) because `computeFamiliarity` maps
+an all-negative history to 0.25 of a growing volume factor; left disabled, a trust-design question. Finding 17
+(contradictions in one prompt): the listed contradictions are gone (stage now 'acquaintance' after 50 insults;
+the fading appraisal; the affiliation number is graded from the facts its wording gives) and the test is
+enabled, with its affiliation check moved to the new wording.
+
+Still disabled, each with its reason restated with current numbers: finding 9 (familiarity grows with
+exposure), 11 twice (personality moves the resting point, not the reaction: every profile's attack response
+is P −0.304, A +0.500, half-life 14 min; hostile-labile peaks at arousal 0.384 against neutral 0.459), 14
+(consolidation copies: 210 of 210 graduate), 15 twice (the betrayal now turns mood negative, P +0.269 →
+−0.012, but the stage stays 'friend' for six exchanges and nothing writes the relational schema; 'friend' is
+regained 9 exchanges after the apology against 16 to build), 16 (`DirectiveSection` framing addresses the
+actor). Left for a decision, with options: merging graduated experiences into a node of the same subject and
+kind, or graduating only what adds to it; bounding CBR cases per exchange (keep the most recent N per agent and
+case type, or fold into per-situation summaries); trust as its own variable with asymmetric update, and a writer
+for the relational schema (both new persistent state); rewording every section's framing as description.
+
+Test status: 62 tests in the module, 55 pass, 7 disabled (was 58 / 42 / 16). Enabled: findings 2, 3, 5 (two
+tests), 6, 7, 10, 13, 17. New: `S02SteadyStreamTest.regulatedStreamLeavesNoLastingFatigue`,
+`regulationHistoryIsBounded`, `S04ShockRecoveryTest.stressReleasesWithTime`,
+`S05RepetitionTest.aMildInsultDoesNotEngageStress`. Changed with a comment: `S04ShockRecoveryTest.detectorEvidenceForTheRecord`
+(records that the attack now engages stress), `S03AlternatingTest.theEmotionMapperAsymmetryBehindIt` (equal
+totals instead of 0.77 / 0.44), `S10RelationshipArcTest.friendshipBuildsFamiliarityAndWarmMood` (see finding 3).
+
 ## 5. Reproducing
 
 ```bash

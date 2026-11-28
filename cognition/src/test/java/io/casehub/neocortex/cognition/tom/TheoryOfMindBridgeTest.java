@@ -38,6 +38,19 @@ class TheoryOfMindBridgeTest {
         assertEquals("DISTRESSED", posterior.dominantValence());
     }
 
+    /** Long-run audit, finding 10: an insult made the insulter read as positive. */
+    @Test
+    void ownAntagonismAndDominanceAreNotReadAsTheOthersApproach() {
+        var insult = appraisalWith(
+                Map.of("conduciveness", -0.6, "controllability", 0.6),
+                List.of(new ActionTendency(ActionReadiness.ANTAGONISM, 0.6, ""),
+                        new ActionTendency(ActionReadiness.DOMINANCE, 0.7, "")));
+        var dist = TheoryOfMindBridge.behaviorDistribution(insult.actionTendencies());
+        assertEquals(0.0, dist[0], 1e-9, "no approach evidence");
+        var posterior = bridge.infer(insult);
+        assertTrue(!"POSITIVE".equals(posterior.dominantValence()), "was " + posterior.dominantValence());
+    }
+
     @Test
     void lowThreatApproachProducesPositive() {
         var appraisal = appraisalWith(

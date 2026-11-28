@@ -6,7 +6,6 @@ import io.casehub.neocortex.cognition.situational.SituationalEvidence;
 import io.casehub.neocortex.cognition.situational.SituationalMode;
 import io.casehub.neocortex.cognition.situational.SituationalPersonalityConfigLoader;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -61,7 +60,10 @@ class S04ShockRecoveryTest {
     static DetectionResult detectNow(LongRunPipeline p) {
         var app = p.appraisal();
         var mood = p.mood.currentMood(AGENT, LongRunPipeline.TENANT).orElseThrow();
+        var settled = p.core.regulationParticipant().settledSituation(AGENT, LongRunPipeline.TENANT);
         var evidence = SituationalEvidence.builder()
+                .capsMediating(settled.map(s -> s.activations()).orElse(java.util.Map.of()))
+                .capsRest(settled.map(s -> s.rest()).orElse(java.util.Map.of()))
                 .situationInputs(app.currentInputActivations(AGENT, LongRunPipeline.TENANT))
                 .secDimensions(app.currentResult(AGENT, LongRunPipeline.TENANT).orElseThrow().secDimensions())
                 .mood(mood.pleasure(), mood.arousal(), mood.dominance())
@@ -107,22 +109,30 @@ class S04ShockRecoveryTest {
                 .isCloseTo(1.0 / 3.0, org.assertj.core.data.Offset.offset(0.02));
     }
 
-    @Disabled("FINDING 7: situational personality cannot engage. Being attacked with a weapon gives the STRESS detector "
-            + "exogenous evidence 0.306, endogenous evidence 0.711, total 0.415 (shown in the output); threshold_on "
-            + "is 0.50. 40% of the STRESS exogenous weight is caps_mediating, which no caller "
-            + "of SituationalEvidence.builder() supplies, and the detector multiplies by exogenous evidence, so mood and "
-            + "appraisal alone can never engage a mode. In every scenario of this module sit_stress, sit_flow and every "
-            + "facet displacement stay 0.000.")
+    // Was finding 7 of the audit; fixed by handing the detector the agent's own CAPS network settled on
+    // the situation (the settle regulation already makes), so the caps_mediating evidence exists.
     @Test
     void anOverwhelmingThreatEngagesStressAndDisplacesTraits() {
         assertThat(rec.max("sit_stress", SHOCK, SHOCK + 10)).isGreaterThan(0.5);
         assertThat(rec.max("sit_anx_shift", SHOCK, SHOCK + 30)).isGreaterThan(0.0);
     }
 
+    // Changed with finding 7: this recorded that the detector could not engage (exogenous evidence at
+    // most 0.6, not engaged). With the CAPS mediating evidence supplied it records that the attack
+    // engages STRESS on its own evidence: exogenous 0.306 -> 0.503, total 0.415 -> 0.674.
     @Test
     void detectorEvidenceForTheRecord() {
-        assertThat(detectionAtShock.exogenousEvidence().get(SituationalMode.STRESS)).isLessThanOrEqualTo(0.6);
-        assertThat(detectionAtShock.isEngaged(SituationalMode.STRESS)).isFalse();
+        assertThat(detectionAtShock.exogenousEvidence().get(SituationalMode.STRESS)).isGreaterThan(0.4);
+        assertThat(detectionAtShock.isEngaged(SituationalMode.STRESS)).isTrue();
+    }
+
+    @Test
+    void stressReleasesWithTime() {
+        assertThat(rec.d(SHOCK + 120, "sit_stress")).as("STRESS two hours after the attack").isEqualTo(0.0);
+        // The trait displacement returns on the integrator's own 6-hour constant (DynamicsConfig.tauReturn).
+        double peak = rec.max("sit_anx_shift", SHOCK, SHOCK + 60);
+        assertThat(rec.d(SHOCK + 360, "sit_anx_shift")).as("anxiousness shift six hours after").isLessThan(peak / 2);
+        assertThat(rec.d(SHOCK + 600, "sit_anx_shift")).isLessThan(rec.d(SHOCK + 300, "sit_anx_shift"));
     }
 
     // Was finding 1 of the audit; fixed by fading the last appraisal with time.

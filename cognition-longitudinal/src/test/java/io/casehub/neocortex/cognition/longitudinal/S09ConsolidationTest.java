@@ -114,9 +114,10 @@ null, null, 100_000, null)).size());
     @Disabled("FINDING 14: consolidation copies instead of consolidating. 210 experiences about 8 recurring subjects "
             + "over 7 days: all 210 are kept, and all 210 graduate, one COGNITIVE node each (30 a day, 30 -> 210); "
             + "nothing merges repeated experiences of one subject, nothing supersedes the sources, and no memory "
-            + "hygiene orchestrator is constructed (CLOSING-THE-GAPS section 3). CAPS weights do not move at all over "
-            + "the 7 passes (sum 62.865 throughout): graduated plain experiences carry no emotion-type and a neutral "
-            + "valence, so BehavioralSynthesisPhase has nothing to teach.")
+            + "hygiene orchestrator is constructed. CAPS weights do not move over the 7 passes (sum 65.715 "
+            + "throughout): graduated plain experiences carry no emotion type and a neutral valence, so "
+            + "BehavioralSynthesisPhase has nothing to teach. Merging graduated experiences into existing nodes is left "
+            + "for a decision.")
     @Test
     void theExperienceStoreDoesNotGrowWithoutBound() {
         assertThat(rec.lastD("cognitive_nodes")).as("graduated nodes").isLessThan(SUBJECTS.length * 4);

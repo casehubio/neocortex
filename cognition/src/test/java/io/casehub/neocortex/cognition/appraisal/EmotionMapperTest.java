@@ -404,10 +404,11 @@ class EmotionMapperTest {
         assertThat(emotions).extracting("type").contains(EmotionType.RELIEF);
     }
 
+    // Conduciveness was 0.6; admiration now needs a clearly good outcome (> 0.6), as pride does.
     @Test
     void mapsAdmirationFromHighExternalStandards() {
         var results = List.of(SecResult.of("r", SecDimensions.RELEVANCE, 0.8,
-                                           SecDimensions.CONDUCIVENESS, 0.6),
+                                           SecDimensions.CONDUCIVENESS, 0.7),
                               SecResult.of("s", SecDimensions.EXTERNAL_STANDARDS, 0.8));
         var emotions = EmotionMapper.mapEmotions(results, "mentor");
         assertThat(emotions).extracting("type").contains(EmotionType.ADMIRATION);
@@ -544,5 +545,51 @@ class EmotionMapperTest {
                              SecDimensions.SELF_AGENCY, 0.0, SecDimensions.OTHER_AGENCY, 0.0);
         assertThat(typesFor(badLuck)).doesNotContain(EmotionType.ANGER, EmotionType.REPROACH)
                                      .contains(EmotionType.DISTRESS);
+    }
+
+    // --- symmetry: equal and opposite events (long-run audit, finding 3) ---
+
+    private static Map<String, Double> mild(double conduciveness) {
+        return Map.of(SecDimensions.RELEVANCE, 0.55, SecDimensions.CONDUCIVENESS, conduciveness,
+                      SecDimensions.CONTROLLABILITY, 0.6, SecDimensions.NOVELTY, 0.2, SecDimensions.URGENCY, 0.1,
+                      SecDimensions.INTERNAL_STANDARDS, 1.0, SecDimensions.EXTERNAL_STANDARDS, 1.0,
+                      SecDimensions.SELF_AGENCY, 0.3, SecDimensions.OTHER_AGENCY, 0.6);
+    }
+
+    private static double[] centre(Map<String, Double> dims) {
+        return io.casehub.neocortex.cognition.mood.EmotionCentre.of(
+                EmotionMapper.mapEmotions(List.of(new SecResult("t", dims)), "s"));
+    }
+
+    @Test
+    void equalAndOppositeMildEventsPullPleasureByEqualAmounts() {
+        double good = centre(mild(0.4))[0];
+        double bad = centre(mild(-0.4))[0];
+        assertThat(good).isPositive();
+        assertThat(bad).isNegative();
+        assertThat(Math.abs(good + bad)).as("good %.3f bad %.3f", good, bad).isLessThan(0.25 * Math.abs(bad));
+    }
+
+    @Test
+    void aMildFavourIsGratitudeAsAMildSlightIsAnger() {
+        assertThat(typesFor(mild(0.4))).contains(EmotionType.GRATITUDE).doesNotContain(EmotionType.ADMIRATION);
+        assertThat(typesFor(mild(-0.4))).contains(EmotionType.ANGER).doesNotContain(EmotionType.REPROACH);
+    }
+
+    @Test
+    void admirationScalesWithHowGoodTheOthersActWas() {
+        var modest = new java.util.HashMap<>(mild(0.7));
+        var great = new java.util.HashMap<>(mild(0.95));
+        double a = EmotionMapper.mapEmotions(List.of(new SecResult("t", modest)), "s").stream()
+                                .filter(e -> e.type() == EmotionType.ADMIRATION).findFirst().orElseThrow().intensity();
+        double b = EmotionMapper.mapEmotions(List.of(new SecResult("t", great)), "s").stream()
+                                .filter(e -> e.type() == EmotionType.ADMIRATION).findFirst().orElseThrow().intensity();
+        assertThat(b).isGreaterThan(a);
+    }
+
+    @Test
+    void aNovelNeutralEventIsInterestNotHope() {
+        var dims = Map.of(SecDimensions.RELEVANCE, 0.7, SecDimensions.NOVELTY, 0.8, SecDimensions.CONDUCIVENESS, 0.0);
+        assertThat(typesFor(dims)).contains(EmotionType.INTEREST).doesNotContain(EmotionType.HOPE);
     }
 }

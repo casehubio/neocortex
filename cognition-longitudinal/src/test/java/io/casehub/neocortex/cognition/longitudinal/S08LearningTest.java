@@ -9,7 +9,6 @@ import io.casehub.neocortex.cognitive.EmotionType;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.EmotionReinforcementMapper;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -99,6 +98,8 @@ class S08LearningTest {
         Report.println("S08B regulation attractors before learning: " + fresh.caps.settle(st0, inputs).attractors().stream()
                                   .filter(a -> "regulation".equals(a.category()))
                                   .map(a -> a.nodeId() + "=" + String.format(Locale.ROOT, "%.3f", a.strength())).toList());
+        Report.println("S08B regulation strengths (all outputs) before / after: "
+                           + regulationStrengths(fresh.caps, st0, inputs) + " / " + regulationStrengths(p.caps, st, inputs));
         Report.println("S08B first 20 " + regulationLog.subList(0, 20));
         Report.println("S08B last 20 " + regulationLog.subList(regulationLog.size() - 20, regulationLog.size()));
         Report.println("S08B cognitive_change share first/last 50: " + share(regulationLog.subList(0, 50))
@@ -107,6 +108,16 @@ class S08LearningTest {
                            + pinned(regulationLog.subList(regulationLog.size() - 50, regulationLog.size())));
         Report.println("S08B\n" + regulation.csv(0, EPISODES, 30, "tick", "peak_emotion", "peak_intensity",
                 "reg_strategy", "pool", "caps_max_w", "caps_sum_w", "caps_at_bound", "P", "A"));
+    }
+
+    static String regulationStrengths(io.casehub.neocortex.caps.CapsEngine engine, AgentCapsState st, Map<String, Double> inputs) {
+        var settled = engine.settle(st, inputs).activations();
+        var rest = engine.settle(st, Map.of()).activations();
+        var out = new java.util.TreeMap<String, String>();
+        engine.topology().nodes().values().stream().filter(n -> "regulation".equals(n.category()))
+              .forEach(n -> out.put(n.id(), String.format(Locale.ROOT, "%.3f",
+                      settled.getOrDefault(n.id(), 0.0) - rest.getOrDefault(n.id(), 0.0))));
+        return out.toString();
     }
 
     static double share(List<String> log) {
@@ -150,11 +161,9 @@ class S08LearningTest {
         }
     }
 
-    @Disabled("FINDING 13: the regulation cascade never tries the strategy that works. Over 300 threatening "
-            + "exchanges (FEAR 0.56) where COGNITIVE_CHANGE has effectiveness 0.9 and the other four 0.2, every episode "
-            + "is pinned before the model can choose: ATTENTIONAL_DEPLOYMENT 270 times, SITUATION_SELECTION 30 times, "
-            + "COGNITIVE_CHANGE 0. Learning lowers the attractors of the strategies used toward their 0.2 effectiveness "
-            + "(attentional_deployment 0.559 -> 0.148, situation_selection 0.522 -> 0.332) but nothing explores.")
+    // Was finding 13 of the audit; fixed by making the CAPS layer of the cascade a soft choice among the
+    // regulation outputs in proportion to their learned strength (RegulationChoice), and by letting the
+    // disposition prior yield once its pick has failed on each of its last three uses.
     @Test
     void theCascadeComesToPreferTheStrategyThatWorks() {
         assertThat(share(regulationLog.subList(regulationLog.size() - 50, regulationLog.size())))

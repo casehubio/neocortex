@@ -32,8 +32,16 @@ import java.util.Set;
  */
 public class TheoryOfMindBridge {
 
+    /**
+     * Readiness read as evidence of approach. Only moving toward counts. Antagonism (moving
+     * against) and dominance (seeking control under an urgent obstruction) are the agent's
+     * readiness under a negative appraisal, and distinct tendencies from approach in Frijda's
+     * (1986) list of action tendencies; counting them as approach made an insult read as evidence that the insulter was
+     * in a positive state (long-run audit, finding 10). They are not evidence on the network's
+     * approach–avoidance axis and are counted as neutral. Design choice for the bucketing.
+     */
     private static final Set<ActionReadiness> APPROACH_LIKE =
-            EnumSet.of(ActionReadiness.APPROACH, ActionReadiness.DOMINANCE, ActionReadiness.ANTAGONISM);
+            EnumSet.of(ActionReadiness.APPROACH);
     private static final Set<ActionReadiness> AVOIDANT_LIKE =
             EnumSet.of(ActionReadiness.AVOIDANCE, ActionReadiness.REJECTION, ActionReadiness.SUBMISSION);
 

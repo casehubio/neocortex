@@ -4,7 +4,6 @@ import io.casehub.neocortex.cognition.appraisal.EmotionMapper;
 import io.casehub.neocortex.cognition.appraisal.SecDimensions;
 import io.casehub.neocortex.cognition.appraisal.SecResult;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -40,12 +39,9 @@ class S03AlternatingTest {
         assertThat(Math.abs(rec.lastD("drive_composite") - 0.0809)).isLessThan(0.02);
     }
 
-    @Disabled("FINDING 3: equal numbers of equal-and-opposite mild events hold mood at P=+0.48 on average over the "
-            + "stream (mean of all 400 ticks; +0.537 after a good exchange, +0.42 after a bad one). The first good "
-            + "exchange moves P by +0.222, the first bad one by -0.056: a 4:1 positivity bias. Not designed: "
-            + "EmotionMapper gives ADMIRATION intensity relevance x external-standards (0.55 x 1.0, the default when "
-            + "nothing is violated) on any conducive event with another's agency, while the negative emotions scale "
-            + "with |conduciveness| (ANGER and DISAPPOINTMENT 0.22 each).")
+    // Was finding 3 of the audit; fixed by making each positive emotion fire on the mirror of its negative
+    // counterpart's condition in EmotionMapper (admiration scaled by the act's outcome, gratitude and hope at
+    // the same thresholds as anger and fear).
     @Test
     void equalAndOppositeEventsBalance() {
         assertThat(Math.abs(rec.mean("P", 0, STREAM))).as("mean pleasure over the stream").isLessThan(0.1);
@@ -64,14 +60,16 @@ class S03AlternatingTest {
                                         .mapToDouble(e -> e.intensity()).sum();
         double badTotal = EmotionMapper.mapEmotions(List.of(new SecResult("t", bad)), "s").stream()
                                        .mapToDouble(e -> e.intensity()).sum();
-        // measured, not a property the theory asks for: 0.77 against 0.44
-        assertThat(goodTotal).isCloseTo(0.77, org.assertj.core.data.Offset.offset(0.005));
-        assertThat(badTotal).isCloseTo(0.44, org.assertj.core.data.Offset.offset(0.005));
+        // Changed with finding 3: this recorded the asymmetry (0.77 against 0.44, ADMIRATION 0.55 on the
+        // good event). The good event is now JOY and GRATITUDE 0.22 each, the bad one ANGER and
+        // DISAPPOINTMENT 0.22 each.
+        assertThat(goodTotal).isCloseTo(badTotal, org.assertj.core.data.Offset.offset(0.005));
     }
 
-    @Disabled("FINDING 2 (ratchet): after the stream and 100 quiet minutes the resource pool is 0.3557 (from 0) and "
-            + "stays there; the CAPS weights moved and stay moved (largest 0.600 -> 1.094, sum 62.865 -> 63.709). Mood "
-            + "and drives do come back (P 0.0212 at +60 min).")
+    // Was finding 2 of the audit; fixed by letting the resource pool recover with the clock. Since finding 8
+    // the mild events of this stream are below the regulation target, so they neither charge the pool nor
+    // teach CAPS (pool 0, CAPS sum 65.715 throughout); S02SteadyStreamTest.regulatedStreamLeavesNoLastingFatigue
+    // checks the same property on a stream that does charge the pool.
     @Test
     void noLastingResidueInSlowStores() {
         assertThat(rec.lastD("pool")).isLessThan(0.05);

@@ -107,9 +107,11 @@ class S07PersonalityContrastTest {
     }
 
     @Disabled("FINDING 11: personality moves the resting point, not the reaction. The shock moves every profile by "
-            + "exactly the same amount (P -0.304, A +0.715, D -0.204 from each profile's own resting mood; half-time 14 "
-            + "minutes for all four), except where a profile's resting point is already near the boundary. Anxious-"
-            + "cautious habituates more slowly (0.458 vs 0.133 at the 10th insult), which passes.")
+            + "exactly the same amount from its own resting mood (P -0.304, A +0.500, D -0.204; was A +0.715 before "
+            + "regulation took back its share of the emotion centre), and the P half-life is 14 minutes for all four. "
+            + "Anxious-cautious habituates more slowly (0.461 vs 0.138 at the 10th insult), which passes. Letting "
+            + "disposition scale the response (a gain on the appraisal's mood signal, the decay, or the appraisal "
+            + "weights applied to the check vector) is a change to mood and appraisal across every profile, not local.")
     @Test
     void anxiousCautiousIsMoreArousedAndHabituatesMoreSlowly() {
         assertThat(v(Profiles.ANXIOUS_CAUTIOUS, "shock.A") - v(Profiles.ANXIOUS_CAUTIOUS, "idle.A"))
@@ -119,8 +121,9 @@ class S07PersonalityContrastTest {
     }
 
     @Disabled("FINDING 11: the hostile-labile profile reacts less to being mocked than the neutral profile: highest "
-            + "arousal 0.677 vs 0.827, because its derived habituation rate is 0.34 against 0.20 (0.130 vs 0.244 at the "
-            + "10th insult). Emotional lability 0.85 and hostility 0.85 have no other route to the response.")
+            + "arousal 0.384 vs 0.459 (was 0.677 vs 0.827), because its derived habituation rate is higher (0.135 vs "
+            + "0.249 at the 10th insult). Emotional lability 0.85 and hostility 0.85 have no other route to the "
+            + "response; same remaining mechanism as the test above.")
     @Test
     void hostileLabileReactsMoreToTheInsult() {
         assertThat(v(Profiles.HOSTILE_LABILE, "rep.A_max")).isGreaterThan(v(Profiles.NEUTRAL, "rep.A_max") + 0.05);

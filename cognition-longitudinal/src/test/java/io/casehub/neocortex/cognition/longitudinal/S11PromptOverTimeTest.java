@@ -73,12 +73,15 @@ class S11PromptOverTimeTest {
 
     static void checkContradictions(Sample s) {
         String all = String.join("\n", s.sections().values());
-        var m = Pattern.compile("Affiliation: ([0-9.]+) \\S+ 0 of (\\d+) relationships neglected").matcher(all);
-        if (m.find() && Double.parseDouble(m.group(1)) >= 0.5) {
+        // Since finding 5 the affiliation explanation gives the time since contact and the share of hostile
+        // exchanges; a strong need beside recent contact and no hostility would contradict it. (The check
+        // was on the old "0 of N relationships neglected" wording.)
+        var m = Pattern.compile("Affiliation: ([0-9.]+) \\S+ \\d+ relationships?; longest without contact "
+                                + "(under a minute|(\\d+) min); up to (\\d+)% of exchanges negative").matcher(all);
+        if (m.find() && Double.parseDouble(m.group(1)) >= 0.5 && Integer.parseInt(m.group(4)) <= 10) {
             contradictions.add(s.scenario() + "@" + s.row() + ": drive section 'Affiliation: " + m.group(1)
-                               + "' with '0 of " + m.group(2) + " relationships neglected'");
+                               + "' with contact " + m.group(2) + " ago and " + m.group(4) + "% hostile exchanges");
         }
-        m = Pattern.compile("Affiliation: ([0-9.]+) \\S+ (\\d+) of (\\d+) relationships neglected").matcher(all);
         Object neg = s.state().get("um_neg"), pos = s.state().get("um_pos");
         if (all.matches("(?s).*Relationship stage: (familiar|friend).*") && neg instanceof Integer n
             && pos instanceof Integer q && n > q) {
@@ -130,19 +133,23 @@ class S11PromptOverTimeTest {
         assertThat(max).isLessThan(4000);
     }
 
-    @Disabled("FINDING 16: the prompt instructs the actor. Every section carries a directive preface "
-            + "(DirectiveSection: 'Consider this context in your response', 'Adjust your tone and depth accordingly', "
-            + "'The strongest drive should steer what you choose to talk about', 'Foreground the channels marked "
-            + "below') and several bodies give behavioural instructions ('A quick scan for the socially relevant "
-            + "signal, then move.'). The full list, by emitting class, is in the output and the report.")
+    @Disabled("FINDING 16: the prompt instructs the actor. DirectiveSection gives each section a framing preface "
+            + "addressed to the actor ('Consider this context in your response:', 'The strongest drive should steer "
+            + "what you choose to talk about', 'Adjust your tone and depth accordingly', 'Foreground the channels "
+            + "marked below'), ChannelEmphasisPromptSection's lines are imperatives ('Foreground your somatic: ...'), "
+            + "and SearchBudgetPromptSection's affiliation wording ends 'A quick scan for the socially relevant signal, "
+            + "then move.' Rewriting the framing of every section changes what the actor model is told, which these "
+            + "runs (scripted models only) cannot check; left for a decision. The full list, by emitting class, is in "
+            + "the output and the report.")
     @Test
     void thePromptDescribesStateAndDoesNotInstruct() {
         assertThat(imperatives).isEmpty();
     }
 
-    @Disabled("FINDING 17: sections in one prompt contradict each other or the state: see the S11 CONTRADICTION lines "
-            + "('familiar' after 14 negative and 0 positive exchanges, 'does not hold your attention' beside an emotion "
-            + "at 0.6).")
+    // Was finding 17 of the audit. The contradictions it listed are gone: the insults are now counted as
+    // negative (finding 9), so the stage no longer reads 'familiar' after 14 negative and 0 positive
+    // exchanges; the appraisal fades (finding 1); the affiliation number is graded from the same facts its
+    // explanation gives (finding 5; the detector was moved to that wording).
     @Test
     void sectionsInOnePromptAgree() {
         assertThat(contradictions).isEmpty();

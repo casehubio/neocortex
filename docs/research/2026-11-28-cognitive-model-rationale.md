@@ -56,15 +56,18 @@ Basis: published model. Scherer (2001), component process model; the causal-attr
 | Fear | Obstructive and low control | OCC prospect emotion; low coping potential (Scherer) |
 | Anger | Obstructive, high control, not self-blame, not "nobody caused it" | Other-accountability (Roseman 1996; Lazarus 1991) |
 | Distress | Obstructive with neither fear nor anger | OCC well-being emotion |
-| Joy | Conducive | OCC well-being emotion |
-| Hope, interest | Novel and not obstructive | OCC prospect emotion; interest as a knowledge emotion (Silvia 2006) |
+| Joy | Conducive (> 0.2) | OCC well-being emotion |
+| Hope | Novel and desirable (conducive > 0.2) | OCC prospect emotion: the prospect of a desirable event |
+| Interest | Novel and not obstructive | Interest as a knowledge emotion (Silvia 2006) |
 | Shame, remorse | Internal standards violated; remorse when controllable | OCC attribution emotions |
 | Reproach | External standards violated by someone | OCC attribution emotion |
 | Pride | Standards met, clearly conducive, and self-caused | OCC: approving of one's own praiseworthy act |
-| Gratitude | Clearly conducive and other-caused | OCC compound emotion |
-| Admiration | External standards met, conducive, and other-caused | OCC attribution emotion |
+| Gratitude | Conducive (> 0.2) and other-caused | OCC compound emotion |
+| Admiration | External standards met, clearly conducive (> 0.6), and other-caused; intensity relevance × standards × conduciveness | OCC attribution emotion, the counterpart of pride for another's doing |
 
 When an appraisal supplies no agency values, the older conditions apply (standards and control stand in for attribution), so existing callers behave as before.
+
+**Each positive emotion fires on the mirror of its negative counterpart's condition.** Joy and distress, hope and fear, gratitude and anger use the same conduciveness threshold on either side of zero (`EmotionMapper.VALENCE_THRESHOLD`, 0.2, the value distress, fear and anger already used) and the same attribution test. The standards checks are one-sided (1.0 means nothing was violated): they measure blame, the size of a violation, and cannot show praise. Reproach and shame read the violation; pride and admiration need a clearly good outcome of one's own or another's act as the evidence of a praiseworthy act, and that outcome's size scales their intensity. The long-run audit found admiration at relevance × standards, 0.55 for any mildly good event someone caused, against 0.22 for each negative emotion of the mirror event, so that equal numbers of equal and opposite events held mood at P +0.48 (+0.21 after the saturation fixes); joy needed conduciveness above 0.3 where distress needed below −0.2, gratitude above 0.6 where anger needed below −0.2, and hope fired on any novel, merely non-obstructive event. Now the mild good and bad events of that scenario give JOY and GRATITUDE 0.22 against ANGER 0.22, emotion centres +0.088 and −0.112, and mean pleasure over 400 alternating events is −0.078 (−0.029 after a good event, −0.124 after a bad one). The remaining tilt is the ALMA projection itself (anger −0.51 against joy and gratitude +0.40, Gebhard 2005), not a firing condition. Distress is still replaced by fear or anger while joy is kept beside gratitude; because the mood signal is the intensity-weighted centre, the number of emotions does not change its size. The prior-less satisfaction and disappointment rules are not mirrors of each other; the prospect emotions proper are settled from priors (§2.3). Basis: published model for the pairs (OCC 1988); the shared threshold is a design choice.
 
 The thresholds on each condition are design choices.
 
@@ -169,7 +172,7 @@ Basis: published model for the PAD space and the ALMA projection. Treating persi
 
 Measured (long-run audit, scripted appraisals, one mild positive exchange a minute for 300 minutes): mood settled at P +0.854, A 0.914, D −0.615 before, and settles at P +0.347, A 0.382, D −0.129 now; the anxious-cautious profile reached A 1.000 and D −1.000 before and peaks at A 0.539, D −0.509 now; the bold-calm profile reached P 1.000 before and 0.745 now. A single attack still moves a rested mood by P −0.304. The mood memories written over 600 minutes after one attack went from 302 to 21.
 
-**Interaction quality.** An exchange is positive or negative by the sign of its valence; arousal says how strongly it was felt. A hostile exchange is unpleasant and arousing, and is negative. Basis: the circumplex reading of affect (Russell 1980). The 0.05 neutral band is a design choice.
+**Interaction quality.** An exchange is positive or negative by the sign of its valence; arousal says how strongly it was felt. A hostile exchange is unpleasant and arousing, and is negative. The valence is the exchange's appraised conduciveness when it was appraised on that tick (`CognitionCore.deriveQualitySignal`), otherwise the valence it moved mood by. Habituation weakens how strongly a repeated insult is felt, not whether it is an insult; reading the faded felt valence recorded 36 of 50 repeated insults as neutral in the long-run audit, and all 50 are now negative. Basis: the circumplex reading of affect (Russell 1980). The 0.05 neutral band is a design choice.
 
 ---
 
@@ -284,13 +287,15 @@ Basis: published model. Bosse, Pontier & Treur (2010), a computational form of G
 Strategies are Gross's (1998) five families plus social strategies. The choice is a cascade.
 
 1. **Safety gate.** High fatigue or overwhelming intensity pins attentional deployment. Basis: published finding (Sheppes et al. 2011: people prefer distraction at high intensity).
-2. **CAPS cascade.** The network settles on the situation and the social context. If one regulation output is at least 0.3 strong and ahead of the next by 0.10, it is chosen.
-3. **Predictor.** Disposition-derived capacities choose when one clearly dominates.
+2. **CAPS cascade.** The network settles on the situation and the social context, once per fresh appraisal (the settle is also the situational-personality evidence, §7). Once its strongest regulation output is at least 0.3 strong, the strategy is chosen among the regulation outputs with probability `exp(v/T) / Σ exp(v_j/T)`, `v` each output's strength (settled activation above the no-input activation, outputs below the attractor margin included) and `T = 0.05` (`RegulationChoice`, `RegulationCascadeConfig.DEFAULT_CHOICE_TEMPERATURE`). A strategy ahead by 0.10 is chosen e² ≈ 7.4 times as often as the one behind it. The draw is a hash of the agent, the tenant and the generation of the agent's stored CAPS state (which advances with every learning step), so runs replay exactly and no per-agent counter is needed.
+3. **Predictor.** Disposition-derived capacities choose when one clearly dominates, unless the agent's own outcomes show its pick failing: when the strategy's last three uses for this emotion all had effectiveness below 0.4 (among the agent's last 20 outcomes for it), the prior does not pin it (`RegulationCapacityModulator.yieldsToFeedback`). One success restores it.
 4. **Model.** Otherwise the language model chooses.
+
+Why. Regulation teaches the strategy that was used toward the effectiveness it had (§4.4), so learning can only lower a strategy that was tried and failed; a strategy never tried is never learned about. The cascade took the leader whenever it was 0.10 ahead and otherwise the prior pinned attentional deployment for every fear, whatever its outcomes. The long-run audit's 300 threatening exchanges (cognitive change effectiveness 0.9, every other strategy 0.2) were all pinned, attentional deployment 270 times and situation selection 30, and cognitive change was never tried; its strength under threat was −0.076, below everything else, because anxiety inhibits reappraisal in the topology. Now the tried strategies fall toward 0.2 and out of use, the prior yields after three failures, the model's choices include cognitive change, its strength rises (to 0.546 by the end), and the cascade chooses it: cognitive change was 0 of the first 50 episodes and 50 of the last 50 (counts over the run: cognitive change 97, attentional deployment 64, situation selection 61, response modulation 43, situation modification 20, social strategies 15).
 
 The CAPS cascade receives the appraisal's classification of the situation, the agent's reading of the other person's distress and its trajectory, its trust in them, and its own felt dominance. Every one of these is something the agent has observed or feels.
 
-Basis: the cascade order is a design choice. The 0.3 and 0.10 thresholds were set against the engine's own output (leader strength 0.29 to 0.87, lead 0.01 to 0.14 across reference dispositions and situations) and are design choices.
+Basis: the cascade order is a design choice. The 0.3 threshold was set against the engine's own output (leader strength 0.29 to 0.87, lead 0.01 to 0.14 across reference dispositions and situations) and is a design choice; the coping loop still uses the 0.10 dominance margin. Choosing in proportion to learned value is softmax action selection (Sutton & Barto 1998, §2.3; published model); the temperature, the three-failure rule and the window of 20 are design choices. Regulatory flexibility includes noticing that a strategy is not working and changing it (Bonanno & Burton 2013; published model for the principle). Effectiveness is still reported by the model that chose the strategy.
 
 ### 5.3 Coping
 
@@ -303,6 +308,8 @@ Basis: published model. Lazarus & Folkman (1984): coping is a cycle of appraisal
 ### 5.4 Effects of regulation
 
 A successful regulation records the outcome, replaces the felt-state wording, charges the shared resource pool, writes history, shifts mood by the change it makes to the appraisal's emotion centre (§3), and teaches the CAPS network.
+
+**History is bounded.** Each outcome is a node in the knowledge graph; the 100 most recent per agent are kept and older ones erased through the store's erase operation (`EmotionRegulationMindMapAdapter.MAX_HISTORY_PER_AGENT`, design choice). Regulation reads its last 5 and the prior its last 20 for an emotion, so what is read is unchanged. The long-run audit counted one node per regulated exchange for ever; over 300 regulated exchanges the graph now holds 101 nodes (the history and the personality-state node). The history lives in the store, not in the agent snapshot, so snapshot and restore are unaffected.
 
 Basis: published model for effort drawing on a limited resource (Hockey 1997, compensatory control). That regulation changes the emotion itself, and therefore mood, is Gross (1998).
 
@@ -332,6 +339,8 @@ With α = 0.30 per one-minute interval, displacement is halfway to target after 
 
 Basis: published finding. Within-person variation in trait expression across occasions is as large as between-person variation (Fleeson 2001). No time constant is published; the rate and interval are design choices.
 
+**What engages a mode.** The detector combines exogenous evidence (the situation's CAPS inputs, and how far the agent's own network has moved its mediating units from rest: the fear and inhibition systems and threat sensitivity for stress), endogenous evidence (the appraisal's checks, mood) and, for social modes, trust. The mediating evidence is the network's response to this situation as regulation settles it on a fresh appraisal (`EmotionRegulationTickParticipant.settledSituation`), with the same state's no-input response as the rest reference; it is not settled a second time. The long-run audit found that no caller supplied it, so 40% of the stress mode's exogenous weight was always zero and an armed attack scored 0.415 against the 0.50 needed. With it the attack scores exogenous 0.503, total 0.674, and stress engages; it releases below 0.42 after 57 minutes (fade time constant two hours), and the anxiousness displacement it caused (peak 0.080) returns on the six-hour return constant. A mild insult does not engage it (stress 0 over 50 repetitions). Across the four reference profiles the attack engages stress at 0.59 to 0.81. The yaml weights and thresholds are unchanged design choices.
+
 ---
 
 ## 8. Theory of mind
@@ -342,6 +351,8 @@ Two sources feed an agent's reading of another's emotional state.
 - **Impression.** With no observation, the tick infers a reading for the interaction partner from the agent's own appraisal of the exchange. It is made once per exchange and never overwrites an observed reading.
 
 Basis: published model for inferring mental states by Bayesian inversion of observed behaviour (Baker, Saxe & Tenenbaum 2009). The impression path is egocentric inference (Epley et al. 2004), labelled as such in the code. Personality modulation of the evidence (suspiciousness shifting ambiguous behaviour toward threat) follows Combs et al. (2007).
+
+**Only approach is evidence of approach.** On the impression path the agent's own action tendencies stand in for behaviour. Antagonism and dominance were counted with approach, and approach is the network's evidence that the other is in a positive state, so an insulter was read as positive (0.452) on every one of 50 insults. They are the agent's readiness under a negative appraisal and distinct tendencies from approach (Frijda 1986), and now count as neutral evidence; the insulter is read as neutral. The bucketing is a design choice.
 
 Limit: the impression path is weak evidence. An agent that must reason about hidden roles needs the observation path fed by the host.
 
@@ -424,6 +435,18 @@ A topic that does not recur is not a recurring thought, however dark. A topic th
 
 Basis: published models. Perseverative cognition (Brosschot, Gerin & Thayer 2006); rumination as passive, repetitive focus on distress (Nolen-Hoeksema 1991). The multiplicative form, the 0.5 ceiling and the thresholds (0.3, 0.6, 0.8) are design choices.
 
+### 10.3 Affiliation
+
+The affiliation drive is how far the need to belong is unmet, averaged over the agent's tracked relationships. For each relationship
+
+    unmet    = 1 − (1 − absence)(1 − strain)
+    absence  = 1 − exp(−(Δt / stale)²)
+    strain   = 0.5 × negative share × exp(−Δt / 30 min)
+
+with Δt the time since the last exchange and `stale` the configured staleness (a day by default). Absence is nil just after contact, barely there an hour later, 0.63 after a day and approaches 1 with diminishing increments. Strain rises with the share of hostile exchanges (each further one adding less), falls as pleasant ones are added, and eases once the hostility stops. One person's hostility leaves at most half the need unmet. The drive orchestrator then adds mood, disposition and appraisal modulation as for every drive.
+
+Basis: published model for the principle: the need to belong is met by frequent, pleasant contact and frustrated by its absence or by aversive contact (Baumeister & Leary 1995). The functional forms, the 0.5 ceiling and the 30 minutes (the easing time of irritation, `InteractionDynamicsConfig`) are design choices. The earlier rule counted a relationship as neglected when its familiarity was below a threshold; familiarity is low both for a new friendship and for a hostile acquaintance, so with one partner the drive was 0 or 1. The long-run audit found it at 1.0 for 299 of 300 mildly hostile exchanges and still 1.0 after 300 quiet minutes, and at 1.0 for the first nine exchanges of a friendship going well. Under the same mildly hostile stream the modulated drive now peaks at 0.74 and is 0.31 300 minutes after it; it is never at 1.0. A friendship going well reads 0.64 to 0.65, all of it mood and disposition modulation (raw unmet need near zero). The configured familiarity threshold is no longer read.
+
 ---
 
 ## 11. Goals
@@ -474,11 +497,15 @@ Anderson, J. R., & Schooler, L. J. (1991). Reflections of the environment in mem
 
 Baker, C. L., Saxe, R., & Tenenbaum, J. B. (2009). Action understanding as inverse planning. *Cognition*, 113, 329–349.
 
+Baumeister, R. F., & Leary, M. R. (1995). The need to belong: Desire for interpersonal attachments as a fundamental human motivation. *Psychological Bulletin*, 117, 497–529.
+
 Blackford, J. U., Allen, A. H., Cowan, R. L., & Avery, S. N. (2013). Amygdala and hippocampus fail to habituate to faces in individuals with an inhibited temperament. *Social Cognitive and Affective Neuroscience*, 8, 143–150.
 
 Berlyne, D. E. (1960). *Conflict, Arousal, and Curiosity*. McGraw-Hill.
 
 Bjork, R. A., & Bjork, E. L. (1992). A new theory of disuse and an old theory of stimulus fluctuation. In *From Learning Processes to Cognitive Processes*. Erlbaum.
+
+Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. *Perspectives on Psychological Science*, 8, 591–612.
 
 Bosse, T., Pontier, M., & Treur, J. (2010). A computational model based on Gross' emotion regulation theory. *Cognitive Systems Research*, 11, 211–230.
 
@@ -505,6 +532,8 @@ Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspective taking 
 Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press.
 
 Fleeson, W. (2001). Toward a structure- and process-integrated view of personality. *Journal of Personality and Social Psychology*, 80, 1011–1027.
+
+Frijda, N. H. (1986). *The Emotions*. Cambridge University Press.
 
 Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*.
 
@@ -575,6 +604,8 @@ Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and
 Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. In *Appraisal Processes in Emotion*. Oxford University Press.
 
 Sheppes, G., Scheibe, S., Suri, G., & Gross, J. J. (2011). Emotion-regulation choice. *Psychological Science*, 22, 1391–1396.
+
+Sutton, R. S., & Barto, A. G. (1998). *Reinforcement Learning: An Introduction*. MIT Press.
 
 Silvia, P. J. (2006). *Exploring the Psychology of Interest*. Oxford University Press.
 

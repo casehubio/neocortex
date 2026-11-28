@@ -247,6 +247,14 @@ class PipelineDeterminismTest {
             var budget = core.searchBudgetParticipant();
             if (budget != null) {sb.append("budget=").append(budget.currentBudget(AGENT, TENANT).orElse(null)).append('\n');}
             var ctx = new CognitionRenderContext(AGENT, TENANT, PARTNER, core.activatedDriveCategories(AGENT, TENANT));
+            // The search-budget wording on its own: it follows the drives (per-tick smoothing, by
+            // design) and is merged into the section of its source drive's block tag, so the
+            // stopped-clock test removes its lines wherever they appear.
+            if (budget != null) {
+                String budgetText = new io.casehub.neocortex.cognition.search.SearchBudgetPromptSection(budget, null, null,
+                        () -> appraisal.currentResult(AGENT, TENANT).orElse(null)).render(ctx);
+                if (budgetText != null) {sb.append("budgettext=").append(budgetText.replace('\n', '|')).append('\n');}
+            }
             for (CognitionPromptRenderer section : core.promptSections(AGENT, TENANT)) {
                 String text;
                 try {
@@ -305,11 +313,22 @@ class PipelineDeterminismTest {
      * and the search budget and drive section follow them.
      */
     static String timeDependent(Pipeline p) {
-        return p.observe().lines()
+        String observed = p.observe();
+        var budgetLines = observed.lines().filter(l -> l.startsWith("budgettext="))
+                .flatMap(l -> java.util.Arrays.stream(l.substring("budgettext=".length()).split("\\|")))
+                .toList();
+        return observed.lines()
                 .filter(l -> !l.startsWith("drives=") && !l.startsWith("evaluations=") && !l.startsWith("budget="))
                 .filter(l -> !l.startsWith("section:[DRIVES]") && !l.startsWith("section:[SEARCH_BUDGET]"))
+                // Was only "section:[SEARCH_BUDGET]": the section is merged into the block of its
+                // source drive (here [SOCIAL] once affiliation became graded), so its wording is
+                // removed wherever it appears.
+                .filter(l -> budgetLines.stream().noneMatch(b -> !b.isBlank() && l.trim().equals(b.trim())))
+                .filter(l -> !l.startsWith("budgettext="))
                 .filter(l -> !l.matches("^- (Curiosity|Competence|Affiliation|Autonomy): .*"))
                 .filter(l -> !l.startsWith("== Motivational State =="))
+                // The drive section's empty form, reached as smoothing brings the drives down tick by tick.
+                .filter(l -> !l.equals("No active drives."))
                 .collect(java.util.stream.Collectors.joining("\n"));
     }
 

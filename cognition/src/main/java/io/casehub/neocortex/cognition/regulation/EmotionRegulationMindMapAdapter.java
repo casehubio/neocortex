@@ -92,6 +92,42 @@ public final class EmotionRegulationMindMapAdapter {
                          .withProvenance("emotion-regulation")
                          .withProperties(props),
                 tenantId);
+        pruneHistory(store, agentId, tenantId, MAX_HISTORY_PER_AGENT);
+    }
+
+    /**
+     * How many regulation outcomes are kept per agent. Regulation reads its last 5 outcomes, and
+     * the disposition prior reads the last {@link RegulationCapacityModulator#PRIOR_FEEDBACK_WINDOW}
+     * of one emotion; 100 is comfortably above both, so what is read is unchanged while the
+     * history no longer grows by one node per regulated exchange for ever (the long-run audit
+     * counted 301 nodes after 300 regulated exchanges). Design choice.
+     */
+    public static final int MAX_HISTORY_PER_AGENT = 100;
+
+    /**
+     * Removes the agent's regulation outcomes beyond the {@code keep} most recent (by timestamp,
+     * then node id) through the store's erase operation. A store that cannot erase keeps them.
+     *
+     * @return how many were removed
+     */
+    static int pruneHistory(MindMapStore store, String agentId, String tenantId, int keep) {
+        var nodes = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+                         .stream()
+                         .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
+                         .filter(n -> agentId.equals(n.properties().get("agent-id")))
+                         .sorted(Comparator.comparing((MindMapNode n) -> n.properties().getOrDefault("timestamp", ""))
+                                           .thenComparing(MindMapNode::id)
+                                           .reversed())
+                         .toList();
+        int removed = 0;
+        for (int i = keep; i < nodes.size(); i++) {
+            try {
+                removed += store.eraseNode(nodes.get(i).id(), tenantId) > 0 ? 1 : 0;
+            } catch (RuntimeException e) {
+                return removed;   // the store does not support erasing nodes
+            }
+        }
+        return removed;
     }
 
 

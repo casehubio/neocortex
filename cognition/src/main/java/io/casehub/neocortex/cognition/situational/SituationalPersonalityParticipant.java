@@ -208,6 +208,11 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         var builder = SituationalEvidence.builder();
         builder.situationInputs(appraisalAccessor.currentInputActivations(agentId, tenantId));
         builder.secDimensions(appraisalAccessor.currentSecDimensions(agentId, tenantId));
+        // The agent's own CAPS network, settled on this situation (by regulation, on the tick of a
+        // fresh appraisal), and what the same network settles to with no input: the
+        // caps_mediating signals measure how far the situation moved the mediating units.
+        builder.capsMediating(appraisalAccessor.currentCapsActivations(agentId, tenantId));
+        builder.capsRest(appraisalAccessor.currentCapsRest(agentId, tenantId));
         builder.mood(
                 moodAccessor.pleasure(agentId, tenantId),
                 moodAccessor.arousal(agentId, tenantId),
@@ -317,6 +322,12 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
     public interface AppraisalAccessor {
         Map<String, Double> currentInputActivations(String agentId, String tenantId);
         Map<String, Double> currentSecDimensions(String agentId, String tenantId);
+
+        /** Settled CAPS activations for the current situation; empty when it was not settled. */
+        default Map<String, Double> currentCapsActivations(String agentId, String tenantId) {return Map.of();}
+
+        /** What the same CAPS state settles to with no input; empty when not settled. */
+        default Map<String, Double> currentCapsRest(String agentId, String tenantId) {return Map.of();}
     }
 
     public interface MoodAccessor {

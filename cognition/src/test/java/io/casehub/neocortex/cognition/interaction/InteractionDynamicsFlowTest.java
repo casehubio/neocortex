@@ -90,7 +90,9 @@ class InteractionDynamicsFlowTest {
         h.core.recordInteraction("alice", TENANT, "bob", DEMAND, "It will be ready on Friday.");
         pester(h, 3);
 
-        var last = seen.get(seen.size() - 1);
+        // The participant also settles once with no input (the no-input reference for strengths),
+        // so the situation it saw is the last non-empty input.
+        var last = seen.stream().filter(m -> !m.isEmpty()).reduce((x, y) -> y).orElseThrow();
         assertThat(last).containsKeys("controlled", "neglect", "punishment");
         assertThat(last.get("controlled")).isGreaterThan(0.3);
 
