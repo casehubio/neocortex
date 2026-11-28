@@ -80,7 +80,9 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
                 "novelty": <0.0-1.0, how new/surprising is this>,
                 "urgency": <0.0-1.0, how time-pressured is the response>,
                 "internal-standards": <0.0-1.0, does this align with self-standards (1.0=fine)>,
-                "external-standards": <0.0-1.0, does this align with social norms (1.0=fine)>
+                "external-standards": <0.0-1.0, does this align with social norms (1.0=fine)>,
+                "self-agency": <0.0-1.0, how far the character themself caused this>,
+                "other-agency": <0.0-1.0, how far another person caused this>
               },
               "action_targets": {
                 "<tendency>": "<what the tendency is directed at>"

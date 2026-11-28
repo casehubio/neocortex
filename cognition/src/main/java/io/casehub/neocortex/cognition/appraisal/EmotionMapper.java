@@ -29,6 +29,15 @@ public final class EmotionMapper {
         double internalStd     = dims.getOrDefault(SecDimensions.INTERNAL_STANDARDS, 1.0);
         double externalStd     = dims.getOrDefault(SecDimensions.EXTERNAL_STANDARDS, 1.0);
 
+        // Causal agency, when the appraisal supplies it. Attribution emotions (OCC: pride,
+        // gratitude, admiration, anger, reproach) are about who did it; without an attribution
+        // the older standards-only conditions apply.
+        Double selfAgency  = dims.get(SecDimensions.SELF_AGENCY);
+        Double otherAgency = dims.get(SecDimensions.OTHER_AGENCY);
+        boolean selfCaused      = selfAgency == null || selfAgency > 0.5;
+        boolean otherCaused     = otherAgency == null || otherAgency > 0.5;
+        boolean notOtherCaused  = otherAgency != null && otherAgency <= 0.3;
+
         if (relevance < 0.2) {return emotions;}
 
         double arousalBoost = urgency * 0.4 + novelty * 0.3;
@@ -41,7 +50,7 @@ public final class EmotionMapper {
         }
         // ANGER = other-directed blame. Suppress when self-blame (low internal-standards)
         // — self-caused negative outcomes with high controllability route to REMORSE/SHAME below
-        if (conduciveness < -0.2 && controllability > 0.5 && !selfBlame) {
+        if (conduciveness < -0.2 && controllability > 0.5 && !selfBlame && !notOtherCaused) {
             double intensity = clampIntensity(relevance * Math.abs(conduciveness));
             emotions.add(emotion(EmotionType.ANGER, intensity, subjectId, now, arousalBoost));
         }
@@ -74,12 +83,13 @@ public final class EmotionMapper {
             emotions.add(emotion(EmotionType.SHAME, intensity, subjectId, now, arousalBoost));
         }
 
-        if (externalStd < 0.5) {
+        if (externalStd < 0.5 && !notOtherCaused) {
             double intensity = clampIntensity(relevance * (1.0 - externalStd));
             emotions.add(emotion(EmotionType.REPROACH, intensity, subjectId, now, arousalBoost));
         }
 
-        if (internalStd > 0.6 && conduciveness > 0.6) {
+        // Pride is about one's own praiseworthy doing, not about good news in general.
+        if (internalStd > 0.6 && conduciveness > 0.6 && selfCaused) {
             double intensity = clampIntensity(relevance * internalStd * conduciveness);
             emotions.add(emotion(EmotionType.PRIDE, intensity, subjectId, now, arousalBoost));
         }
@@ -89,7 +99,9 @@ public final class EmotionMapper {
             emotions.add(emotion(EmotionType.RELIEF, intensity, subjectId, now, arousalBoost));
         }
 
-        if (conduciveness > 0.6 && controllability < 0.4) {
+        // Gratitude needs a benefactor. Without an attribution, low control stands in for
+        // "it came from outside me"; with one, another person must have caused it.
+        if (conduciveness > 0.6 && (otherAgency != null ? otherAgency > 0.5 : controllability < 0.4)) {
             double intensity = clampIntensity(relevance * conduciveness);
             emotions.add(emotion(EmotionType.GRATITUDE, intensity, subjectId, now, arousalBoost));
         }
@@ -99,7 +111,7 @@ public final class EmotionMapper {
         // cancelled negative affect at the mood bridge. Admiration proper needs an other-agent
         // attribution, which the appraisal vector does not carry yet; until it does, require a
         // clearly positive event.
-        if (externalStd > 0.7 && relevance > 0.3 && conduciveness > 0.3) {
+        if (externalStd > 0.7 && relevance > 0.3 && conduciveness > 0.3 && otherCaused) {
             double intensity = clampIntensity(relevance * externalStd);
             emotions.add(emotion(EmotionType.ADMIRATION, intensity, subjectId, now, arousalBoost));
         }
@@ -174,7 +186,7 @@ public final class EmotionMapper {
         return emotions.stream().anyMatch(e -> e.type() == type);
     }
 
-    private static CognitiveEmotion emotion(EmotionType type, double intensity,
+    static CognitiveEmotion emotion(EmotionType type, double intensity,
                                             String subjectId, Instant onset,
                                             double arousalBoost) {
         var basePad = AlmaPadTable.project(type, intensity);

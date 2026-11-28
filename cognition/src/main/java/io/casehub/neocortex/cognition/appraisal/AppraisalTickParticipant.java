@@ -191,6 +191,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                         disposition, targetSchema, personalityFacets, sitMode);
         var result = appraisalStrategy.appraise(appraisalContext);
 
+        // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was
+        // already fearing or hoping for, which only its previous appraisal knows.
+        result = ProspectEmotions.resolve(result, ProspectEmotions.Prior.from(results.get(agentKey)));
+
         // Habituation: the same stimulus met again draws a weaker response, unless it is strong
         // or enough time has passed. The count is kept here so it works for every strategy.
         String stimulusText = situation.narrative() != null ? situation.narrative() : observation;

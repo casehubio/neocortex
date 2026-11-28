@@ -5,6 +5,7 @@ import io.casehub.neocortex.cognitive.EmotionType;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -509,5 +510,39 @@ class EmotionMapperTest {
         double total = emotions.stream().mapToDouble(e -> e.intensity()).sum();
         if (total <= 0) return 0.0;
         return emotions.stream().mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / total;
+    }
+
+    private static List<EmotionType> typesFor(Map<String, Double> dims) {
+        return EmotionMapper.mapEmotions(List.of(new SecResult("test", dims)), "subject").stream()
+                            .map(io.casehub.neocortex.cognitive.CognitiveEmotion::type).toList();
+    }
+
+    @Test
+    void goodNewsSomeoneElseBroughtAboutIsNotPride() {
+        var windfall = Map.of(SecDimensions.RELEVANCE, 0.8, SecDimensions.CONDUCIVENESS, 0.8,
+                              SecDimensions.CONTROLLABILITY, 0.3, SecDimensions.INTERNAL_STANDARDS, 1.0,
+                              SecDimensions.EXTERNAL_STANDARDS, 1.0,
+                              SecDimensions.SELF_AGENCY, 0.1, SecDimensions.OTHER_AGENCY, 0.9);
+        assertThat(typesFor(windfall)).contains(EmotionType.GRATITUDE, EmotionType.ADMIRATION)
+                                      .doesNotContain(EmotionType.PRIDE);
+    }
+
+    @Test
+    void oneOwnAchievementIsPrideAndNotGratitude() {
+        var achievement = Map.of(SecDimensions.RELEVANCE, 0.8, SecDimensions.CONDUCIVENESS, 0.8,
+                                 SecDimensions.CONTROLLABILITY, 0.3, SecDimensions.INTERNAL_STANDARDS, 1.0,
+                                 SecDimensions.EXTERNAL_STANDARDS, 1.0,
+                                 SecDimensions.SELF_AGENCY, 0.9, SecDimensions.OTHER_AGENCY, 0.1);
+        assertThat(typesFor(achievement)).contains(EmotionType.PRIDE)
+                                         .doesNotContain(EmotionType.GRATITUDE, EmotionType.ADMIRATION);
+    }
+
+    @Test
+    void aSetbackNobodyCausedIsNotAnger() {
+        var badLuck = Map.of(SecDimensions.RELEVANCE, 0.8, SecDimensions.CONDUCIVENESS, -0.7,
+                             SecDimensions.CONTROLLABILITY, 0.7, SecDimensions.EXTERNAL_STANDARDS, 0.3,
+                             SecDimensions.SELF_AGENCY, 0.0, SecDimensions.OTHER_AGENCY, 0.0);
+        assertThat(typesFor(badLuck)).doesNotContain(EmotionType.ANGER, EmotionType.REPROACH)
+                                     .contains(EmotionType.DISTRESS);
     }
 }
