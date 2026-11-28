@@ -80,13 +80,25 @@ public class PersonalityStateIntegrator {
 
     public PersonalityState pull(PersonalityState state, Map<String, Double> compositeDeltas,
                                  double maxIntensity, boolean evidenceSustained, Instant now) {
-        return pull(state, compositeDeltas, maxIntensity, evidenceSustained, now, 1.0);
+        return pull(state, compositeDeltas, maxIntensity, evidenceSustained, now,
+                    config.pullInterval().toMillis() / 1000.0);
     }
 
+    /**
+     * Moves each facet's displacement toward the situation's target.
+     *
+     * @param dtSeconds seconds of evidence since the last pull (zero or less: one interval).
+     *                  The fraction of the gap closed
+     *                  is {@code 1 - (1 - alphaPull)^(dt / pullInterval)}, so the result does
+     *                  not depend on how often the host ticks.
+     */
     public PersonalityState pull(PersonalityState state, Map<String, Double> compositeDeltas,
                                  double maxIntensity, boolean evidenceSustained, Instant now,
-                                 double dt) {
-        double effectiveAlpha = dt > 0 ? 1.0 - Math.pow(1.0 - config.alphaPull(), dt) : config.alphaPull();
+                                 double dtSeconds) {
+        // No elapsed time means this is the first observation of the situation; it counts as
+        // one interval of evidence, since the event itself did not take zero time.
+        double intervals      = dtSeconds > 0 ? dtSeconds / (config.pullInterval().toMillis() / 1000.0) : 1.0;
+        double effectiveAlpha = 1.0 - Math.pow(1.0 - config.alphaPull(), intervals);
         var    facets         = new LinkedHashMap<>(state.facets());
         for (var entry : facets.entrySet()) {
             String     facetName = entry.getKey();

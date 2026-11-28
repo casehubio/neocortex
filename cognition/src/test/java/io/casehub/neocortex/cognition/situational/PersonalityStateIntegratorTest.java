@@ -41,6 +41,35 @@ class PersonalityStateIntegratorTest {
     }
 
     @Test
+    void aThirtySecondTickDoesNotSnapToTheTarget() {
+        // 0.30 of the gap per minute: half a minute closes about 16% of it, not all of it.
+        var state = PersonalityState.initial(FACETS, T0);
+        state = integrator.pull(state, Map.of(EL, 0.10), 1.0, true, T0, 30.0);
+        assertThat(state.facet(EL).displacement()).isCloseTo(0.10 * (1 - Math.sqrt(0.70)), offset(0.002));
+    }
+
+    @Test
+    void theResultDoesNotDependOnHowOftenTheHostTicks() {
+        var once = integrator.pull(PersonalityState.initial(FACETS, T0), Map.of(EL, 0.10), 1.0, true, T0, 60.0);
+        var sixTimes = PersonalityState.initial(FACETS, T0);
+        for (int i = 0; i < 6; i++) {
+            sixTimes = integrator.pull(sixTimes, Map.of(EL, 0.10), 1.0, true, T0, 10.0);
+        }
+        assertThat(sixTimes.facet(EL).displacement())
+                .isCloseTo(once.facet(EL).displacement(), offset(1e-9));
+    }
+
+    @Test
+    void sustainedEvidenceReachesTheTargetWithinTheHoldWindow() {
+        var state = PersonalityState.initial(FACETS, T0);
+        for (int i = 0; i < 20; i++) {
+            state = integrator.pull(state, Map.of(EL, 0.10), 1.0, true, T0, 30.0);
+        }
+        // Ten minutes of sustained evidence (the hold window): essentially at the target.
+        assertThat(state.facet(EL).displacement()).isCloseTo(0.10, offset(0.005));
+    }
+
+    @Test
     void repeatedPullsConvergeOnDelta() {
         var state = PersonalityState.initial(FACETS, T0);
         for (int i = 0; i < 20; i++) {

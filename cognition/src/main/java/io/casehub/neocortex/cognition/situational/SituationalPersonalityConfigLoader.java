@@ -205,7 +205,10 @@ public class SituationalPersonalityConfigLoader {
                 d.has("w_tail") ? d.get("w_tail").asDouble() : 0.1,
                 d.has("hold") ? Duration.parse(d.get("hold").asText()) : Duration.ofMinutes(10),
                 d.has("tau_setpoint") ? Duration.parse(d.get("tau_setpoint").asText()) : Duration.ofDays(180),
-                d.has("epsilon_publish") ? d.get("epsilon_publish").asDouble() : 0.01
+                d.has("epsilon_publish") ? d.get("epsilon_publish").asDouble() : 0.01,
+                0.8, Duration.ofDays(30), 0.20,
+                d.has("pull_interval") ? Duration.parse(d.get("pull_interval").asText())
+                                       : DynamicsConfig.DEFAULT_PULL_INTERVAL
         );
     }
 }
