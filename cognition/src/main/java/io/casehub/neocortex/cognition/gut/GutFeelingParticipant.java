@@ -103,9 +103,14 @@ public class GutFeelingParticipant implements CognitionTickParticipant {
         if (moodOpt.isEmpty()) return;
         var mood = moodOpt.get();
 
+        // The agent's own most recent affect, not the oldest fifty records of anyone's.
+        var self = io.casehub.platform.api.identity.PrincipalId.agent(agentId);
         var affectMemories = memoryStore.scan(
-            new MemoryScanRequest(tenantId, "affect", null, null, 50, null,
-                io.casehub.platform.api.identity.PrincipalId.agent(agentId)));
+            new MemoryScanRequest(tenantId, "affect", null, null, 50, null, self)
+                    .withOrder(MemoryScanRequest.Order.NEWEST_FIRST))
+            .stream()
+            .filter(m -> m.principalId() == null || self.equals(m.principalId()))
+            .toList();
         var affectWithPad = affectMemories.stream()
             .filter(m -> m.pleasure() != null && m.arousal() != null && m.dominance() != null)
             .toList();

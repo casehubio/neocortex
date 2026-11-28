@@ -50,6 +50,9 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                      .filter(n -> n.traits().contains("CapsGenerated"))
                                      .filter(n -> context.agentId().equals(n.property("agent-id").orElse(null)))
                                      .filter(n -> parseDouble(n, "strength") > minStrength())
+                                     // Consolidation ranks attractors and drops members of the same
+                                     // competition group; an attractor it excluded is not shown.
+                                     .filter(n -> !"false".equals(n.property(io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE).orElse(null)))
                                      .sorted(Comparator.<MindMapNode, Integer>comparing(n -> {
                                                            String cat = n.property("category").orElse("");
                                                            return context.isDriveActivated(cat) ? 0 : 1;

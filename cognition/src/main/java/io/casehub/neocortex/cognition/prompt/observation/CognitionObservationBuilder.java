@@ -278,6 +278,7 @@ public class CognitionObservationBuilder {
                                           .flatMap(s -> mindMapStore.nodesIn(s.id(), tenantId).stream())
                                           .filter(n -> n.traits().contains("CapsGenerated"))
                                           .filter(n -> agentId.equals(n.properties().get("agent-id")))
+                                          .filter(n -> !"false".equals(n.properties().get(io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE)))
                                           .filter(n -> {
                                               var str = n.properties().get("strength");
                                               return str != null && Double.parseDouble(str) > 0.1;

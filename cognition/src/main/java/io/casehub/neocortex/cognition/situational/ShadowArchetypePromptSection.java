@@ -110,11 +110,12 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
 
     private String resolveDominantAttractor(String agentId, String tenantId) {
         var nodes = store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10)
+                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
                                                          .withType(io.casehub.neocortex.mindmap.SubgraphTypes.BEHAVIORAL));
         return nodes.stream()
                     .filter(n -> n.traits().contains("CapsGenerated"))
                     .filter(n -> agentId.equals(n.properties().get("agent-id")))
+                    .filter(n -> !"false".equals(n.properties().get(io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE)))
                     .max(java.util.Comparator.comparingDouble(
                             n -> parseDouble(n.properties().get("strength"))))
                     .map(n -> n.properties().get("caps-node-id"))
@@ -123,7 +124,7 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
 
     private java.util.Optional<String> resolveArchetypeFamily(String agentId, String tenantId) {
         var nodes = store.search(
-                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 10)
+                io.casehub.neocortex.mindmap.MindMapQuery.of(tenantId, 200)
                                                          .withType(io.casehub.neocortex.mindmap.SubgraphTypes.PERSON)
                                                          .withText(agentId));
         if (nodes.isEmpty()) {return java.util.Optional.empty();}

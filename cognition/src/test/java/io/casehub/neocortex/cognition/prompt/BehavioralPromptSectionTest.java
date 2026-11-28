@@ -58,6 +58,30 @@ class BehavioralPromptSectionTest {
     }
 
     @Test
+    void anAttractorConsolidationExcludedIsNotShown() {
+        var sgId = store.createSubgraph(
+            new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("flight", sgId)
+            .withTraits(Set.of("CapsGenerated"))
+            .withProperties(Map.of(
+                "caps-node-id", "flight", "category", "approach_avoidance", "strength", "0.80",
+                "agent-id", "agent1", "source-count", "5", "source-names", "confrontations",
+                "prompt-eligible", "true", "prompt-rank", "1")),
+            "t1");
+        store.addNode(NodeInput.of("approach", sgId)
+            .withTraits(Set.of("CapsGenerated"))
+            .withProperties(Map.of(
+                "caps-node-id", "approach", "category", "approach_avoidance", "strength", "0.70",
+                "agent-id", "agent1", "source-count", "5", "source-names", "invitations",
+                "prompt-eligible", "false", "prompt-excluded-reason", "competition")),
+            "t1");
+
+        var rendered = section.render(context);
+        // Fleeing and approaching are rival tendencies; only the one selected is described.
+        assertThat(rendered).contains("flight").doesNotContain("approach");
+    }
+
+    @Test
     void rendersStrengtheningTrend() {
         var sgId = store.createSubgraph(
             new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
