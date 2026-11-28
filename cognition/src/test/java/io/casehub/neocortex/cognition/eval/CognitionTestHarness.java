@@ -260,7 +260,8 @@ public class CognitionTestHarness {
     }
 
     public Map<String, ContinuumPosition> continuumMap(String agentId) {
-        return CognitionTestAccess.lastContinuumMap(core);
+        var map = CognitionTestAccess.lastContinuumMap(core);
+        return map != null ? map : Map.of();
     }
 
     public ContinuumPosition continuumPosition(String agentId, String topic) {

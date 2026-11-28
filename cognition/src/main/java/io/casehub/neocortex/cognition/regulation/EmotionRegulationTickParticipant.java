@@ -291,8 +291,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         if (pinnedStrategy == null && capsEngine != null && cascadeConfig != null) {
             capsState            = capsEngine.loadState(context.tenantId(), context.agentId());
             capsInputActivations = assembleSocialContextInputs(context);
-            var settlingResult = capsEngine.settle(capsState, capsInputActivations);
-            var regulationAttractors = settlingResult.attractors().stream()
+            var regulationAttractors = (capsState == null ? List.<CapsAttractor>of()
+                                        : capsEngine.settle(capsState, capsInputActivations).attractors()).stream()
                                                      .filter(a -> "regulation".equals(a.category()))
                                                      .sorted(Comparator.comparingDouble(CapsAttractor::strength).reversed())
                                                      .toList();
@@ -621,21 +621,47 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     }
 
 
+    /**
+     * The situation as the CAPS network should see it when choosing how to regulate: what kind of
+     * situation this is (the appraisal's classification) together with the social context around
+     * it. Every social input comes from something the agent has itself observed or feels.
+     */
     private Map<String, Double> assembleSocialContextInputs(CognitionTickContext context) {
-        var    regCtx   = context.regulationContext();
-        double maxTrust = 0.0;
+        var    regCtx         = context.regulationContext();
+        double maxTrust       = 0.0;
+        double targetDistress = 0.0;
+        RegulationTracker.Trajectory worstTrajectory = null;
 
-        if (mindMapStore != null && regCtx != null && regCtx.interactingAgents() != null) {
+        if (regCtx != null && regCtx.interactingAgents() != null) {
             for (var targetId : regCtx.interactingAgents()) {
-                var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
-                if (schema != null) {
-                    maxTrust = Math.max(maxTrust, (schema.trust() + 1.0) / 2.0);
+                if (mindMapStore != null) {
+                    var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
+                    if (schema != null) {
+                        maxTrust = Math.max(maxTrust, (schema.trust() + 1.0) / 2.0);
+                    }
+                }
+                if (regulationTracker != null) {
+                    targetDistress = Math.max(targetDistress,
+                                              regulationTracker.latestDistress(context.agentId(), targetId).orElse(0.0));
+                    var trajectory = regulationTracker.computeTrajectory(context.agentId(), targetId)
+                                                      .map(RegulationTracker.TrajectoryResult::trajectory).orElse(null);
+                    if (trajectory != null
+                        && (worstTrajectory == null || trajectory.ordinal() > worstTrajectory.ordinal())) {
+                        worstTrajectory = trajectory;
+                    }
                 }
             }
         }
+        double ownDominance = moodOrchestrator != null
+                              ? moodOrchestrator.currentMood(context.agentId(), context.tenantId())
+                                                .map(m -> m.dominance()).orElse(0.0)
+                              : 0.0;
 
-        return SocialContextInputComputer.computeFromRawInputs(
-                regCtx, maxTrust, null, 0.0, 0.0, 0.0, 0.0, 0.0);
+        var inputs = new HashMap<String, Double>(
+                appraisalParticipant.currentInputActivations(context.agentId(), context.tenantId()));
+        SocialContextInputComputer.computeFromReadings(regCtx, maxTrust, worstTrajectory, targetDistress, ownDominance)
+                                  .forEach((node, value) -> inputs.merge(node, value, Math::max));
+        return Map.copyOf(inputs);
     }
 
     private @Nullable Map<String, RegulationTracker.TrajectoryResult> assembleDistressTrajectories(

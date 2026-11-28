@@ -27,6 +27,13 @@ public final class RegulationTracker {
         return computeTrajectory(key(observerId, targetId));
     }
 
+    /** How distressed {@code observerId} currently reads {@code targetId} to be, if they have a reading. */
+    public Optional<Double> latestDistress(String observerId, String targetId) {
+        var entries = history.get(key(observerId, targetId));
+        if (entries == null || entries.isEmpty()) {return Optional.empty();}
+        return Optional.of(entries.get(entries.size() - 1)[DISTRESSED_INDEX]);
+    }
+
     private static String key(String observerId, String targetId) {
         return observerId + "\u0000" + targetId;
     }

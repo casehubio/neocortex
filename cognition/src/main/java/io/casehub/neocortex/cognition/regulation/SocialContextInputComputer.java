@@ -56,6 +56,25 @@ public final class SocialContextInputComputer {
         );
     }
 
+    /**
+     * Social-context inputs from what the agent actually knows: how distressed it reads the other
+     * person to be (its own inference, not their private state), how that reading has been
+     * moving, how much it trusts them, and how much in control it feels itself.
+     *
+     * @param targetDistress the agent's reading of the other's distress in [0, 1]
+     * @param ownDominance   the agent's own felt dominance in [-1, 1] (mood)
+     */
+    public static Map<String, Double> computeFromReadings(RegulationContext ctx, double maxTrust,
+                                                          RegulationTracker.Trajectory trajectory,
+                                                          double targetDistress, double ownDominance) {
+        return Map.of(
+            "perceived_responsiveness", computeResponsiveness(maxTrust, trajectory),
+            "target_distress", clamp01(targetDistress),
+            "social_isolation", computeIsolation(ctx),
+            "power_asymmetry", computePowerAsymmetry(Math.max(0.0, ownDominance), Math.max(0.0, -ownDominance), 0.0)
+        );
+    }
+
     private static double clamp01(double x) {
         return Math.max(0, Math.min(1, x));
     }
