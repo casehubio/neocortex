@@ -41,6 +41,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private final ConcurrentHashMap<String, AppraisalResult> results = new ConcurrentHashMap<>();
     private final java.util.Set<String> freshThisTick = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<String, HabituationState> habituationStates = new ConcurrentHashMap<>();
+    /** When each stimulus was last met, per agent, for spontaneous recovery. */
+    private final ConcurrentHashMap<String, ConcurrentHashMap<String, java.time.Instant>> lastSeen = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Map<String, Double>> concernSaliences = new ConcurrentHashMap<>();
     private final @Nullable SituationClassifier                  situationClassifier;
     private volatile java.util.function.@Nullable BiFunction<String, String, Optional<io.casehub.neocortex.cognition.search.SearchBudget>> searchBudgetAccessor;
@@ -129,9 +131,12 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         freshThisTick.remove(agentKey);
         var observation = context.observation();
 
-        var profileOpt = driveOrchestrator.currentDrives(context.agentId(), context.tenantId());
-        if (profileOpt.isEmpty()) {return;}
-        var drives = new ArrayList<>(profileOpt.get().allDrives());
+        // An agent whose drives have not been evaluated yet still appraises what happens to it;
+        // it simply has no drive-based concerns to appraise against.
+        var profileOpt = driveOrchestrator != null
+                         ? driveOrchestrator.currentDrives(context.agentId(), context.tenantId())
+                         : java.util.Optional.<io.casehub.neocortex.cognition.drive.DriveProfile>empty();
+        var drives = new ArrayList<Drive>(profileOpt.map(p -> p.allDrives()).orElse(List.of()));
 
         List<MindMapNode>                        driveNodes     = List.of();
         List<io.casehub.neocortex.memory.Memory> activeConcerns = List.of();
@@ -185,6 +190,28 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         var appraisalContext = new AppraisalContext(context.agentId(), situation, drives, weights, habConfig, habituation, mood,
                         disposition, targetSchema, personalityFacets, sitMode);
         var result = appraisalStrategy.appraise(appraisalContext);
+
+        // Habituation: the same stimulus met again draws a weaker response, unless it is strong
+        // or enough time has passed. The count is kept here so it works for every strategy.
+        String stimulusText = situation.narrative() != null ? situation.narrative() : observation;
+        if (stimulusText != null && !stimulusText.isBlank()) {
+            String stimulus   = LlmAppraisalStrategy.normalizedHash(stimulusText);
+            var    now        = java.time.Instant.now();
+            int    priorCount = habituation.observationCounts().getOrDefault(stimulus, 0);
+            var    seenByStimulus = lastSeen.computeIfAbsent(agentKey, k -> new ConcurrentHashMap<>());
+            var    previously = seenByStimulus.put(stimulus, now);
+            double repetitions = HabituationResponse.effectiveRepetitions(
+                    priorCount, previously != null ? java.time.Duration.between(previously, now) : null);
+            double rate = habConfig != null ? habConfig.habituationRate()
+                                            : io.casehub.neocortex.cognitive.HabituationConfig.defaults().habituationRate();
+            result = HabituationResponse.apply(result, repetitions, rate);
+            if (result.updatedHabituation().observationCounts().getOrDefault(stimulus, 0) <= priorCount) {
+                double novelty = result.secDimensions().getOrDefault(SecDimensions.NOVELTY, 1.0);
+                result = new AppraisalResult(result.emotions(), result.actionTendencies(),
+                                             habituation.withObservation(stimulus, novelty),
+                                             result.narrative(), result.secDimensions());
+            }
+        }
 
         results.put(agentKey, result);
         // The regulated wording belongs to the appraisal it regulated; drop it only now that
@@ -287,6 +314,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                 freshThisTick.remove(key);
                 contexts.remove(key);
                 habituationStates.remove(key);
+                lastSeen.remove(key);
                 concernSaliences.remove(key);
                 channelWeights.remove(key);
                 regulatedNarratives.remove(key);

@@ -486,7 +486,8 @@ class AppraisalTickParticipantTest {
 
         assertThat(participant.currentResult("a1", "t1")).isPresent();
         assertThat(participant.currentContext("a1", "t1")).isPresent();
-        assertThat(participant.currentHabituation("a1", "t1")).isNull();
+        // The participant counts the stimulus itself, whatever the strategy returns.
+        assertThat(participant.currentHabituation("a1", "t1")).isNotNull();
 
         participant.evictIdle(Duration.ZERO);
 
@@ -496,6 +497,46 @@ class AppraisalTickParticipantTest {
         assertThat(participant.currentInputActivations("a1", "t1")).isEmpty();
     }
 
+
+    @Test
+    void anAgentWithNoDriveProfileStillAppraises() {
+        when(driveOrchestrator.currentDrives("a1", "t1")).thenReturn(Optional.empty());
+        var config = CognitionConfig.none().with("appraisal", true);
+        AppraisalStrategy strategy = ctx -> new AppraisalResult(List.of(emotion(0.5)), List.of(), null);
+        var participant = new AppraisalTickParticipant(
+                salienceStrategy, strategy, driveOrchestrator, moodOrchestrator, null, config);
+
+        participant.tick(contextWithObservation("Someone shouted at me"));
+
+        assertThat(participant.freshResult("a1", "t1")).isPresent();
+    }
+
+    @Test
+    void aRepeatedMildStimulusDrawsAWeakerResponseEachTime() {
+        var config = CognitionConfig.none().with("appraisal", true);
+        AppraisalStrategy strategy = ctx -> new AppraisalResult(List.of(emotion(0.5)), List.of(), null);
+        var participant = new AppraisalTickParticipant(
+                salienceStrategy, strategy, driveOrchestrator, moodOrchestrator, null, config);
+
+        double previous = Double.MAX_VALUE;
+        for (int i = 0; i < 5; i++) {
+            participant.tick(contextWithObservation("The tap is dripping again"));
+            double intensity = participant.freshResult("a1", "t1").orElseThrow().emotions().getFirst().intensity();
+            assertThat(intensity).isLessThan(previous);
+            previous = intensity;
+        }
+
+        // A different stimulus is met fresh.
+        participant.tick(contextWithObservation("The roof has fallen in"));
+        assertThat(participant.freshResult("a1", "t1").orElseThrow().emotions().getFirst().intensity()).isEqualTo(0.5);
+    }
+
+    private static io.casehub.neocortex.cognitive.CognitiveEmotion emotion(double intensity) {
+        return new io.casehub.neocortex.cognitive.CognitiveEmotion(
+                io.casehub.neocortex.cognitive.EmotionType.REPROACH, intensity, "s", java.time.Instant.now(),
+                io.casehub.neocortex.cognitive.EmotionSource.INTRINSIC,
+                io.casehub.neocortex.cognitive.PadProjection.NEUTRAL);
+    }
 
     private CognitionTickContext contextWithObservation(String observation) {
         return new CognitionTickContext("a1", "t1", null, (a, t) -> Set.of(), observation);
