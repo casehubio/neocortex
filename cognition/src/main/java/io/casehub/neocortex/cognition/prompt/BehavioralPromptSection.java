@@ -93,7 +93,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
         if (oscillating) {
             return String.format(
-                    "You feel a competing pull toward %s%s — this ambivalence is real, not a problem to resolve. Sit with it.",
+                    "You feel a competing pull toward %s%s — this ambivalence is real and it is not settled.",
                     attractorName, sourceContext);
         }
 

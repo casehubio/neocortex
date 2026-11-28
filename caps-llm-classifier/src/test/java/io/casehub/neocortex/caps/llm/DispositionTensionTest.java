@@ -59,12 +59,30 @@ class DispositionTensionTest {
     }
 
     @Test
-    void competitiveStrict_tension() {
+    void canonicalAndOlderWordsForTheSameProfileGiveTheSameTension() {
+        var older = Map.of("disposition.autonomy", "high", "disposition.conflictMode", "avoidant");
+        var canonical = Map.of("disposition.autonomy", "autonomous", "disposition.conflictMode", "avoiding");
+
+        assertThat(DispositionTension.maxTension(older)).isEqualTo(0.9);
+        assertThat(DispositionTension.maxTension(canonical)).isEqualTo(0.9);
+    }
+
+    @Test
+    void competitiveIsReadAsIndependentAndHasNoTensionWithStrict() {
+        // The canonical vocabulary has no competitive social orientation; it is read as
+        // independent, and the table holds no independent-versus-strict conflict.
         var meta = Map.of(
             "disposition.socialOrient", "competitive",
             "disposition.ruleFollowing", "strict");
 
-        assertThat(DispositionTension.maxTension(meta)).isEqualTo(0.6);
+        assertThat(DispositionTension.maxTension(meta)).isEqualTo(0.0);
+    }
+
+    @Test
+    void anUnknownWordMatchesNothing() {
+        var meta = Map.of("disposition.riskAppetite", "bold", "disposition.ruleFollowing", "no-such-term");
+
+        assertThat(DispositionTension.maxTension(meta)).isEqualTo(0.0);
     }
 
     @Test

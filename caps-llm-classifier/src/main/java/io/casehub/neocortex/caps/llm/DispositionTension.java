@@ -31,6 +31,22 @@ public final class DispositionTension {
 
     private DispositionTension() {}
 
+    /**
+     * The table is written in the canonical disposition terms. Hosts still send older words
+     * ({@code autonomy: high}, {@code avoidant}, {@code cooperative}); they are read through
+     * the one disposition vocabulary so the same profile gives the same tension either way.
+     * A word the vocabulary does not know matches nothing.
+     */
+    private static String canonical(String axisField, String raw) {
+        if (raw == null) {return null;}
+        for (var axis : io.casehub.neocortex.cognitive.index.DispositionVocabulary.Axis.values()) {
+            if (axis.field().equals(axisField)) {
+                return io.casehub.neocortex.cognitive.index.DispositionVocabulary.canonical(axis, raw).orElse(null);
+            }
+        }
+        return raw;
+    }
+
     public static double maxTension(Map<String, String> metadata) {
         return topTension(metadata).map(TensionEntry::score).orElse(0.0);
     }
@@ -40,8 +56,8 @@ public final class DispositionTension {
 
         TensionEntry best = null;
         for (TensionEntry entry : TABLE) {
-            String v1 = metadata.get("disposition." + entry.axis1);
-            String v2 = metadata.get("disposition." + entry.axis2);
+            String v1 = canonical(entry.axis1, metadata.get("disposition." + entry.axis1));
+            String v2 = canonical(entry.axis2, metadata.get("disposition." + entry.axis2));
             if (entry.value1.equals(v1) && entry.value2.equals(v2)) {
                 if (best == null || entry.score > best.score) {
                     best = entry;
