@@ -1542,7 +1542,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             scheduler.register(appraisalParticipant::evictIdle);
         }
         scheduler.register(mood::evictIdle);
-        scheduler.register(drives::evictIdle);
+        if (drives != null) {
+            scheduler.register(drives::evictIdle);
+        }
         if (goals != null) {
             scheduler.register(goals::evictIdle);
         }

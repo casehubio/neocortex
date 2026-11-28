@@ -64,6 +64,7 @@ public class CognitionCoreFactory {
     @Inject Instance<SessionPipeline> sessionPipeline;
     @Inject Instance<io.casehub.neocortex.caps.SituationClassifier> situationClassifier;
     @Inject Instance<io.casehub.neocortex.caps.CapsEngine> capsEngine;
+    @Inject Instance<io.casehub.neocortex.cognitive.observability.PipelineSnapshotStore> pipelineSnapshotStore;
     @Inject Instance<Consumer<EngagementEvent>> engagementPersister;
     @Inject
             Instance<io.casehub.neocortex.cognitive.index.CognitiveProfile> cognitiveProfile;
@@ -189,7 +190,31 @@ public class CognitionCoreFactory {
             builder.curiosity(curiosityDrive.get(), curiosityChannelComputer.get(), 0.0, 0.4);
         }
 
-        return builder.build();
+        // Per-agent caches are evicted when idle; without a scheduler they grow for the life of
+        // the process.
+        builder.cacheEviction(new CacheEvictionScheduler());
+
+        var core = builder.build();
+
+        // Mood history is what cross-domain affect correlation and the gut-feeling fallback
+        // read; nothing recorded it unless a host installed a persister.
+        if (memoryStore != null && memoryStore.isResolvable()) {
+            var store = memoryStore.get();
+            core.setMoodPersister(state -> {
+                try {
+                    store.store(io.casehub.neocortex.memory.mood.MoodEvents.toMemoryInput(state));
+                } catch (SecurityException e) {
+                    throw e;
+                } catch (RuntimeException e) {
+                    System.getLogger(CognitionCoreFactory.class.getName())
+                          .log(System.Logger.Level.DEBUG, "Mood state not persisted", e);
+                }
+            });
+        }
+        if (pipelineSnapshotStore != null && pipelineSnapshotStore.isResolvable()) {
+            core.configurePipelineSnapshotStore(pipelineSnapshotStore.get());
+        }
+        return core;
     }
 
     private static <T> T resolve(Instance<T> instance) {
