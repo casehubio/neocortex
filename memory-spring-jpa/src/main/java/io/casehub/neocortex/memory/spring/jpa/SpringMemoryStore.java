@@ -13,6 +13,7 @@ import io.casehub.neocortex.memory.MemoryOrder;
 import io.casehub.neocortex.memory.MemoryPermissions;
 import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.MemoryRetentionPolicy;
+import io.casehub.neocortex.memory.MonotonicId;
 import io.casehub.neocortex.memory.MemoryScanRequest;
 import io.casehub.neocortex.memory.StoreAllResult;
 import io.casehub.neocortex.memory.Subject;
@@ -29,7 +30,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 
 public class SpringMemoryStore implements CaseMemoryStore {
 
@@ -319,7 +319,7 @@ public class SpringMemoryStore implements CaseMemoryStore {
 
     private MemoryEntry toEntry(MemoryInput input) {
         MemoryEntry entry = new MemoryEntry();
-        entry.memoryId = UUID.randomUUID().toString();
+        entry.memoryId = MonotonicId.generate();
         entry.tenantId = input.tenantId();
         entry.entityId = input.subject().id();
         entry.domain = input.domain().name();
