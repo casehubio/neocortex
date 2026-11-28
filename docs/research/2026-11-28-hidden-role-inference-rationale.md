@@ -317,6 +317,34 @@ The observer is never signalled about itself. Testimony yields no signals, becau
 
 ---
 
+## 12. Connection to the agent's tick
+
+`SocialBeliefs` (module `cognition`, package `social`) joins this module to the cognitive pipeline. It acts while the `socialInference` flag is on, for agents registered with it (`CognitivePipelineBuilder.socialInference`, then `core.socialBeliefs().register(...)`). One `SocialInference` serves one group; an agent is known to it by its agent id.
+
+The host reports each event once, with `witness` or `hear`. That call updates the role beliefs and, through the readings callback, passes the character-state signals of §10 to the emotional theory-of-mind path. The two paths therefore see the same events.
+
+On each tick the agent's position is read once and used in four places.
+
+| Consumer | What it receives | Rule | Status |
+|---|---|---|---|
+| Mood | A standing fear named `exposure`, replaced each tick, removed below 0.05 | felt = ½·max + ½·mean over living players of (suspicion of me − base rate) / (1 − base rate); bias = ALMA fear at half that intensity | Design choice. Equal weight to the strongest accuser and to the room: one accuser is a worry, a room of them is a vote |
+| Regulation (CAPS inputs) | `social_threat` = felt exposure; `betrayal` = trust lost in a betrayal of this agent | A betrayal is an input in the round it happens and the next | Design choice. After that it persists in trust and in belief |
+| Regulation (trust) | Trust from what the person has done (§6) | Used alongside the standing trust in the relationship; the higher is taken, as for several partners | Design choice |
+| Prompt | `SocialBeliefsPromptSection` | Known traitors; up to three suspects with up to two distinct pieces of evidence each; up to two players thought safe; up to three who seem to suspect the agent; fresh betrayals; for a traitor, whether its account has been contradicted | Words, not probabilities. Describes belief and grounds; says nothing about what to do |
+
+`SocialBiasDerivation` sets the inference biases of §5 from the PID-5 facets: suspicion is Suspiciousness above its midpoint; truth bias is the default scaled by 2·(1 − Suspiciousness); confirmation is the default scaled by the mean of Rigid Perfectionism and Perseveration; primacy is unchanged. A neutral profile gives `HUMAN_DEFAULT`. All four are design choices.
+
+Not connected:
+
+- Appraisal does not read the position. A betrayal reaches emotion only if the observation text given to the tick leads the appraisal there.
+- Earned trust does not change the relationship record in the knowledge graph.
+- Belief state is in memory. `snapshot` and `restore` exist (§9) but the pipeline does not call them.
+- `TrustParameters` are not yet set from personality.
+
+`SocialBeliefsSequenceTest` follows a faithful player for four rounds with a scripted table. No language model is involved.
+
+---
+
 ## References
 
 Asch, S. E. (1946). Forming impressions of personality. *Journal of Abnormal and Social Psychology*, 41, 258–290.

@@ -335,6 +335,19 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    private io.casehub.neocortex.social.inference.@Nullable SocialInference socialInference;
+
+    /**
+     * Evidence-based belief about who the people around the agent are. Acts only while the
+     * {@code socialInference} subsystem flag is on, for agents registered with
+     * {@code core.socialBeliefs()}.
+     */
+    public CognitivePipelineBuilder socialInference(
+            io.casehub.neocortex.social.inference.@Nullable SocialInference socialInference) {
+        this.socialInference = socialInference;
+        return this;
+    }
+
     private io.casehub.neocortex.cognitive.index.prospect.@Nullable StandingProspects standingProspects;
     private java.time.Clock anticipationClock = java.time.Clock.systemUTC();
 
@@ -426,6 +439,9 @@ public final class CognitivePipelineBuilder {
         }
         if (standingProspects != null) {
             core.configureAnticipation(standingProspects, anticipationClock);
+        }
+        if (socialInference != null) {
+            core.configureSocialInference(socialInference);
         }
         if (interactionDynamics != null) {
             core.configureInteractionDynamics(interactionDynamics);

@@ -81,6 +81,17 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         this.interactionDynamics = dynamics;
     }
 
+    private volatile io.casehub.neocortex.cognition.social.@Nullable SocialBeliefs socialBeliefs;
+
+    /**
+     * Lets the agent's social position reach regulation: being suspected and being betrayed
+     * as situation inputs, and trust earned by what a person has done in place of the standing
+     * trust in the relationship. Off unless the social-inference flag is on.
+     */
+    public void setSocialBeliefs(io.casehub.neocortex.cognition.social.@Nullable SocialBeliefs socialBeliefs) {
+        this.socialBeliefs = socialBeliefs;
+    }
+
     /** Effective irritation toward the current partner, 0 when the dynamics are off. */
     double temper(CognitionTickContext context) {
         var dynamics = this.interactionDynamics;
@@ -696,6 +707,14 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                         maxTrust = Math.max(maxTrust, (schema.trust() + 1.0) / 2.0);
                     }
                 }
+                var social = this.socialBeliefs;
+                if (social != null) {
+                    // Trust on the evidence of what this person has done, where there is any.
+                    var earned = social.trust(context.agentId(), targetId);
+                    if (earned.isPresent()) {
+                        maxTrust = Math.max(maxTrust, earned.getAsDouble());
+                    }
+                }
                 if (regulationTracker != null) {
                     targetDistress = Math.max(targetDistress,
                                               regulationTracker.latestDistress(context.agentId(), targetId).orElse(0.0));
@@ -721,6 +740,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         if (dynamics != null && config.interactionDynamicsEnabled()) {
             dynamics.capsInputs(context.agentId(), context.tenantId(), context.targetAgentId())
                     .forEach((node, value) -> inputs.merge(node, value, Math::max));
+        }
+        var social = this.socialBeliefs;
+        if (social != null) {
+            social.capsInputs(context.agentId()).forEach((node, value) -> inputs.merge(node, value, Math::max));
         }
         return Map.copyOf(inputs);
     }

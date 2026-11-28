@@ -866,6 +866,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 case INTERACTION_DYNAMICS -> CapabilityStatus.flagged(subsystem, enabled,
                         interactionDynamics != null && appraisal,
                         "interaction dynamics + appraisal; acts on ticks that carry an observation and a target");
+                case SOCIAL_INFERENCE -> CapabilityStatus.flagged(subsystem, enabled,
+                        socialBeliefs != null,
+                        "social inference; acts for agents registered with it");
                 case ANTICIPATION -> CapabilityStatus.flagged(subsystem, enabled,
                         anticipationParticipant != null,
                         "standing prospects over the MindMap store; pulls on mood when mood is on");
@@ -1097,6 +1100,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (config.interactionDynamicsEnabled() && interactionDynamics != null) {
             sections.add(new io.casehub.neocortex.cognition.interaction.InteractionDynamicsPromptSection(interactionDynamics));
         }
+        if (config.socialInferenceEnabled() && socialBeliefs != null) {
+            sections.add(new io.casehub.neocortex.cognition.social.SocialBeliefsPromptSection(socialBeliefs));
+        }
         if (config.anticipationEnabled() && anticipationParticipant != null) {
             sections.add(new io.casehub.neocortex.cognition.anticipation.AnticipationPromptSection(
                     anticipationParticipant, anticipationClock));
@@ -1287,6 +1293,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood);
         if (interactionDynamics != null) {
             this.regulationParticipant.setInteractionDynamics(interactionDynamics);
+        }
+        if (socialBeliefs != null) {
+            this.regulationParticipant.setSocialBeliefs(socialBeliefs);
         }
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
@@ -1628,6 +1637,30 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
     public void configureTenantRegistrar(Consumer<String> registrar) {
         this.tenantRegistrar = registrar;
+    }
+
+    private volatile io.casehub.neocortex.cognition.social.@Nullable SocialBeliefs socialBeliefs;
+
+    /**
+     * Turns on hidden-role belief: who the agent suspects, who it thinks suspects it, whom it
+     * trusts and who has turned on it, kept from the evidence across rounds. Being suspected
+     * biases mood, being suspected or betrayed is a situation input to regulation, earned trust
+     * is the trust regulation uses, and the position is described in the prompt. Needs the
+     * {@code socialInference} subsystem flag; acts for agents registered through
+     * {@link io.casehub.neocortex.cognition.social.SocialBeliefs#register}. May be called
+     * before or after regulation is configured.
+     */
+    public void configureSocialInference(io.casehub.neocortex.social.inference.SocialInference inference) {
+        this.socialBeliefs = new io.casehub.neocortex.cognition.social.SocialBeliefs(inference, mood, config);
+        addParticipant(CognitionPhase.FOUNDATION, this.socialBeliefs);
+        if (regulationParticipant != null) {
+            regulationParticipant.setSocialBeliefs(socialBeliefs);
+        }
+    }
+
+    /** The agent-facing entry point for social events, or null when social inference is not configured. */
+    public io.casehub.neocortex.cognition.social.@Nullable SocialBeliefs socialBeliefs() {
+        return socialBeliefs;
     }
 
     private volatile io.casehub.neocortex.cognition.anticipation.@Nullable AnticipationTickParticipant anticipationParticipant;

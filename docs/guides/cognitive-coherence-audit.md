@@ -18,7 +18,7 @@ For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitiv
 | 4. Affective tagging | Mostly closed | Coarse relationship quality does not map to PAD; reflections and CBR records carry no affect |
 | 5. Future-facing knowledge | Mostly closed | No importance or certainty on nodes; no audit trail when a hope becomes a fact |
 | 6. Prospection | Mostly closed | Dated events are anticipated in the tick: held fear and hope bias mood, settle into outcome emotions, and are described in the prompt. No forecasting error |
-| 7. Behaviour over time | Partly closed | Irritation, patience, repetition and tangents are in the tick behind a flag; hidden-role belief is built but not yet connected |
+| 7. Behaviour over time | Partly closed | Irritation, patience, repetition, tangents and hidden-role belief are in the tick behind flags; none is persisted and the likelihoods are not fitted |
 
 ---
 
@@ -194,7 +194,7 @@ Added in this revision. The six dimensions above concern whether the stores and 
 | Fatigue shortens temper | Partly: regulation effort falls with depletion; nothing lowers the threshold for a sharp response |
 | A recurring topic escalates | Present (`RecurringThoughtScorer`; rationale §10.2) |
 | Learning what works in a situation | Present (CAPS learning; rationale §4.4) |
-| Belief about who others are, across rounds | Built, not connected. The `social-inference` module keeps evidence-based role beliefs, second-order beliefs, exposure and alliances across rounds, but the tick does not call it and its likelihoods are not fitted |
+| Belief about who others are, across rounds | Present behind the `socialInference` flag. `social-inference` keeps evidence-based role beliefs, second-order beliefs, exposure and alliances; `SocialBeliefs` feeds them to mood, regulation, theory of mind and the prompt (hidden-role rationale §12). Likelihoods are not fitted; appraisal does not read them; state is in memory only |
 
 A language model is patient without limit and content to repeat itself. The rows above work against that, but none has been checked against a language model's actual output.
 
@@ -206,8 +206,8 @@ The mechanisms are described in `docs/research/2026-11-28-temporal-dynamics-rati
 
 | Priority | Item | Dimension |
 |---|---|---|
-| High | Connect hidden-role belief to the tick and fit its likelihoods | 7 |
-| High | Keep irritation and interaction history across restarts | 7 |
+| High | Fit the hidden-role likelihoods to logged games; let appraisal read the social position | 7 |
+| High | Keep irritation, interaction history and role beliefs across restarts | 7 |
 | High | Injected clock everywhere, for deterministic replay | 2 |
 | Medium | Importance and certainty on graph nodes | 5 |
 | Medium | Event lifecycle that advances when a date passes | 5 |
