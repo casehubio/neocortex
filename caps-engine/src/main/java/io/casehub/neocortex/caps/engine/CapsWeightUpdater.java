@@ -118,7 +118,7 @@ public class CapsWeightUpdater {
                 double newExcitatory = Math.max(-2.0, Math.min(2.0, cw.excitatory() + deltaW));
 
                 double newPrecision = confirmed
-                                      ? cw.precision() + config.precisionGrowthRate()
+                                      ? Math.min(config.maxPrecision(), cw.precision() + config.precisionGrowthRate())
                                       : Math.max(config.minPrecision(),
                                                  cw.precision() * config.precisionDecayFactor());
 

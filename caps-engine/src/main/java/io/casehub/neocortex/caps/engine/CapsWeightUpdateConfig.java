@@ -21,8 +21,26 @@ public record CapsWeightUpdateConfig(
         double salienceAlphaScaling,
         double empiricalProvenancePrecision,
         double consensusProvenancePrecision,
-        double estimatedProvenancePrecision
+        double estimatedProvenancePrecision,
+        double maxPrecision
 ) {
+
+    /**
+     * Without a stated ceiling: twice the highest starting precision. A connection that keeps
+     * predicting well becomes harder to change, but never so hard that a long run of
+     * contrary experience cannot move it. The ceiling is a design choice; without one, 300
+     * confirming episodes took precision from 10 to 26.6 and the weight could no longer be
+     * unlearned.
+     */
+    public CapsWeightUpdateConfig(double precisionGrowthRate, double precisionDecayFactor, double confirmEpsilon,
+                                  double minPrecision, double salienceAlphaScaling,
+                                  double empiricalProvenancePrecision, double consensusProvenancePrecision,
+                                  double estimatedProvenancePrecision) {
+        this(precisionGrowthRate, precisionDecayFactor, confirmEpsilon, minPrecision, salienceAlphaScaling,
+             empiricalProvenancePrecision, consensusProvenancePrecision, estimatedProvenancePrecision,
+             2.0 * Math.max(empiricalProvenancePrecision,
+                            Math.max(consensusProvenancePrecision, estimatedProvenancePrecision)));
+    }
 
     public double provenancePrecision(io.casehub.neocortex.caps.WeightProvenance provenance) {
         return switch (provenance) {

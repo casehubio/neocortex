@@ -140,10 +140,48 @@ class CapsCalibrationTest {
     void repeatedFearUnderThreatDoesNotReduceTheThreatResponse() {
         var start = settler.settle(measured(), THREAT).activations();
         var end = afterFear(THREAT, 30);
-        for (String node : List.of("BIS_activation", "FFFS_activation", "flight")) {
+        for (String node : List.of("BIS_activation", "FFFS_activation", "punishment_expectation")) {
             assertThat(end.get(node)).as(node).isGreaterThan(start.get(node));
         }
         assertThat(end.get("FFFS_activation")).isCloseTo(0.7, within(0.05));
+        // Getting away takes two forms that compete: fleeing and pulling back. A learned
+        // expectation of harm strengthens pulling back, so the two are judged together.
+        assertThat(end.get("flight") + end.get("withdraw")).as("getting away")
+                .isGreaterThan(start.get("flight") + start.get("withdraw"));
+        assertThat(end.get("flight")).as("flight is still there").isGreaterThan(0.1);
+    }
+
+    @Test
+    void threatMetRepeatedlyWithGoodOutcomesExtinguishesTheFearItHadAcquired() {
+        var naive = settler.settle(measured(), THREAT).activations();
+        AgentCapsState s = measured();
+        for (int i = 0; i < 60; i++) {
+            var episode = settler.settle(s, THREAT).activations();
+            s = updater.update(s, WeightUpdateContext.forTargets(episode, FEAR_AT_0_7, 0.7, 1.0, "continuous", 1.0));
+        }
+        double acquired = settler.settle(s, THREAT).activations().get("FFFS_activation");
+        assertThat(acquired).isGreaterThan(naive.get("FFFS_activation"));
+        for (int i = 0; i < 60; i++) {
+            var episode = settler.settle(s, THREAT).activations();
+            s = updater.update(s, WeightUpdateContext.forTargets(episode, TeachingSignals.fromOutcome(0.6), 0.6, 1.0, "continuous", 1.0));
+        }
+        var after = settler.settle(s, THREAT).activations();
+        double rest = settler.settle(s, Map.of()).activations().get("FFFS_activation");
+        assertThat(after.get("FFFS_activation")).as("more than half of what was acquired is gone")
+                .isLessThan(acquired - 0.5 * (acquired - naive.get("FFFS_activation")));
+        assertThat(after.get("FFFS_activation")).as("not driven below rest").isGreaterThanOrEqualTo(rest - 1e-9);
+        assertThat(after.get("punishment_expectation")).isLessThan(0.1);
+    }
+
+    @Test
+    void precisionStopsRisingAtItsCeiling() {
+        AgentCapsState s = measured();
+        for (int i = 0; i < 400; i++) {
+            var episode = settler.settle(s, THREAT).activations();
+            s = updater.update(s, WeightUpdateContext.forTargets(episode, FEAR_AT_0_7, 0.7, 1.0, "continuous", 1.0));
+        }
+        double ceiling = CapsWeightUpdateConfig.defaults().maxPrecision();
+        assertThat(s.weights().values()).allSatisfy(w -> assertThat(w.precision()).isLessThanOrEqualTo(ceiling));
     }
 
     @Test

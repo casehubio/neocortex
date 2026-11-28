@@ -31,7 +31,11 @@ public final class TeachingSignals {
      *
      * <p>A good outcome is what the reward expectation and the approach system should have
      * predicted, and it is evidence that the punishment the cues might have signalled did not
-     * arrive (safety learning). A bad outcome is the mirror image. A neutral outcome says
+     * arrive (safety learning), so the punishment expectation, the inhibition system and the
+     * fear system are all taught zero. In the delta rule that is extinction as Rescorla and
+     * Wagner (1972) have it: the cue's weight falls when the predicted outcome is absent. It
+     * does not model extinction as new inhibitory learning that leaves the original
+     * association intact (Bouton 2004), so there is no spontaneous recovery or renewal. A bad outcome is the mirror image. A neutral outcome says
      * nothing and returns no teaching values.
      *
      * @param valence how the episode turned out, in [-1, 1]
@@ -42,10 +46,13 @@ public final class TeachingSignals {
             return Map.of();
         }
         if (v > 0) {
+            // The fear system is named too: a good outcome while threat cues were present is
+            // an extinction trial for those cues. Only cues active in the episode are credited.
             return Map.of(REINFORCEMENT_EXPECTATION, v,
                           BAS_ACTIVATION, v,
                           PUNISHMENT_EXPECTATION, 0.0,
-                          BIS_ACTIVATION, 0.0);
+                          BIS_ACTIVATION, 0.0,
+                          FFFS_ACTIVATION, 0.0);
         }
         return Map.of(REINFORCEMENT_EXPECTATION, v,
                       PUNISHMENT_EXPECTATION, -v,

@@ -227,6 +227,12 @@ Basis: published model. The update is the delta rule (Widrow & Hoff 1960), which
 | Regulation and coping | The output node of the strategy that was used, at its effectiveness | Instrumental learning: an action is strengthened in the context where it worked |
 | Biography seeding | None | A recurring pattern records no outcome, so there is nothing to learn from |
 
+**Extinction.** A good outcome teaches zero to the punishment expectation, the inhibition system and the fear system. Only cues active in the episode are credited, so a threat met repeatedly with good outcomes loses the fear it had acquired, and other cues are untouched. This is extinction as the Rescorla–Wagner rule has it: the weight falls when the predicted outcome is absent. It is not extinction as new inhibitory learning that leaves the original association in place (Bouton 2004), so the model shows no spontaneous recovery, renewal or reinstatement. Nor is there a floor at the weight the topology starts with: in the long-run scenario 300 safe episodes took the response to a physical threat from 0.80 after acquisition to 0.004, below the 0.51 an agent with no history shows. Enough safe experience removes the unlearned response as well as the learned one. The long-run audit found that before the fear system was named in the safety signal, 300 safe episodes left the acquired fear weight exactly where it was.
+
+**Precision has a ceiling.** Precision rises by a fixed step each time a connection predicts well and the learning rate is divided by it. Without a ceiling 300 confirming episodes took it from 10 to 26.6 and the weight could no longer be unlearned. It is now capped at twice the highest starting precision (20 with the defaults). The ceiling is a design choice.
+
+**Threat cues can carry a punishment expectation.** Physical, social and psychological threat each have a connection to punishment expectation, starting at 0.20 (design heuristic; direction from Gray & McNaughton 2000, fear as the response to cues of punishment). Before, punishment expectation was a teaching target of every fear episode with no active source to credit, so it stayed at zero. A learned expectation of harm strengthens pulling back, which competes with fleeing (§4.2); the two together rise with repeated fear, while flight alone can fall a little.
+
 Limits: learning only adjusts existing connections. Regulation effectiveness is reported by the model that chose the strategy.
 
 ### 4.5 Situation classification cache
@@ -472,6 +478,8 @@ Bosse, T., Pontier, M., & Treur, J. (2010). A computational model based on Gross
 Botvinick, M. M., Braver, T. S., Barch, D. M., Carter, C. S., & Cohen, J. D. (2001). Conflict monitoring and cognitive control. *Psychological Review*, 108, 624–652.
 
 Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis. *Journal of Psychosomatic Research*, 60, 113–124.
+
+Bouton, M. E. (2004). Context and behavioral processes in extinction. *Learning & Memory*, 11, 485–494. (Given from memory; not checked against the source in this revision.)
 
 Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies. *Journal of Personality and Social Psychology*, 56, 267–283.
 

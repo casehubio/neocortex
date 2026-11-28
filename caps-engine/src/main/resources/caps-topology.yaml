@@ -1070,6 +1070,29 @@ connections:
     provenance: empirical
     source: "Rescorla-Wagner"
     tags: []
+  # Threat cues as signals of coming harm. Fear is the response to cues of punishment (Gray &
+  # McNaughton 2000), so a threat cue has to be able to carry a punishment expectation for
+  # learning to raise or lower it; without these edges the expectation was a teaching target
+  # of every fear episode with no active source to credit. Starting weights are a design
+  # heuristic, set low so that experience decides.
+  - from: physical_threat
+    to: punishment_expectation
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Gray & McNaughton 2000, threat cue signals punishment; weight heuristic"
+    tags: [threat]
+  - from: social_threat
+    to: punishment_expectation
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Gray & McNaughton 2000, threat cue signals punishment; weight heuristic"
+    tags: [threat]
+  - from: psychological_threat
+    to: punishment_expectation
+    weight: 0.20
+    provenance: estimated
+    source: "theoretical: Gray & McNaughton 2000, threat cue signals punishment; weight heuristic"
+    tags: [threat]
   - from: reinforcement_expectation
     to: approach
     weight: 0.45

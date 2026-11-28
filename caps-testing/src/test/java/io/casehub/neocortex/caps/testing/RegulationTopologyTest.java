@@ -179,6 +179,6 @@ class RegulationTopologyTest {
 
     @Test
     void topologyConnectionCountIsCorrect() {
-        assertThat(topology.connections()).hasSize(197); // +10 from the three interaction inputs
+        assertThat(topology.connections()).hasSize(200); // +10 interaction inputs, +3 threat cues to punishment expectation
     }
 }
