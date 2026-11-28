@@ -558,6 +558,49 @@ public final class InteractionDynamics {
         }
     }
 
+    /**
+     * The agent's whole interaction state as plain values, or null when it has none. Together
+     * with {@link #restore} this is a save point: restoring it into this or another instance
+     * with the same clock reading gives the same behaviour from there on.
+     */
+    public @Nullable InteractionSnapshot snapshot(String agentId, String tenantId) {
+        var ledger = ledgers.get(key(agentId, tenantId));
+        if (ledger == null) {return null;}
+        synchronized (ledger) {
+            var partners = new LinkedHashMap<String, InteractionSnapshot.Partner>();
+            ledger.partners.forEach((id, ps) -> partners.put(id, new InteractionSnapshot.Partner(
+                    List.copyOf(ps.history), ps.irritation, ps.irritationAt, ps.patience, ps.patienceAt,
+                    ps.topicTokens, ps.pendingInterruption, ps.lastShortTempered, ps.lastTangentsWelcome,
+                    ps.lastInterrupted, ps.lastAversive)));
+            return new InteractionSnapshot(agentId, tenantId, ledger.general, ledger.generalAt, ledger.boredom,
+                                           ledger.boredomAt, ledger.lastActive, partners);
+        }
+    }
+
+    /** Replaces the agent's interaction state with a saved one. */
+    public void restore(InteractionSnapshot snapshot) {
+        var ledger = new Ledger(snapshot.agentId(), snapshot.tenantId(), snapshot.lastActive());
+        ledger.general = snapshot.generalIrritability();
+        ledger.generalAt = snapshot.generalAt();
+        ledger.boredom = snapshot.boredom();
+        ledger.boredomAt = snapshot.boredomAt();
+        snapshot.partners().forEach((id, saved) -> {
+            var ps = ledger.partner(id);
+            ps.history.addAll(saved.history());
+            ps.irritation = saved.irritation();
+            ps.irritationAt = saved.irritationAt();
+            ps.patience = saved.patience();
+            ps.patienceAt = saved.patienceAt();
+            ps.topicTokens = saved.topicTokens();
+            ps.pendingInterruption = saved.pendingInterruption();
+            ps.lastShortTempered = saved.lastShortTempered();
+            ps.lastTangentsWelcome = saved.lastTangentsWelcome();
+            ps.lastInterrupted = saved.lastInterrupted();
+            ps.lastAversive = saved.lastAversive();
+        });
+        ledgers.put(key(snapshot.agentId(), snapshot.tenantId()), ledger);
+    }
+
     public double generalIrritability(String agentId, String tenantId) {
         var ledger = ledgers.get(key(agentId, tenantId));
         if (ledger == null) {return 0.0;}

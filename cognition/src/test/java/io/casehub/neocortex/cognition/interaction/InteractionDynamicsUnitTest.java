@@ -97,6 +97,35 @@ class InteractionDynamicsUnitTest {
     }
 
     @Test
+    void aSavedStateRestoredIntoAFreshInstanceCarriesOnIdentically() {
+        var original = new InteractionHarness();
+        original.core.setConversationTopic("alice", TENANT, "bob", "finishing the quarterly budget forecast");
+        original.turn("alice", "bob", DEMAND);
+        original.core.recordInteraction("alice", TENANT, "bob", DEMAND, "Friday.");
+        original.turn("alice", "bob", DEMAND);
+        original.turn("alice", "bob", "My cat learned to open doors.");
+        var saved = original.dynamics.snapshot("alice", TENANT);
+        assertThat(saved).isNotNull();
+
+        // A what-if: the same point, played on in a second instance whose clock reads the same.
+        var fork = new InteractionHarness();
+        fork.clock.advance(Duration.between(fork.clock.instant(), original.clock.instant()));
+        fork.dynamics.restore(saved);
+        assertThat(fork.dynamics.snapshot("alice", TENANT)).isEqualTo(saved);
+        assertThat(fork.pattern("alice", "bob")).isEqualTo(original.pattern("alice", "bob"));
+
+        // Levels fade on read, so both lines of play see the same decay as time passes.
+        original.clock.advance(Duration.ofMinutes(20));
+        fork.clock.advance(Duration.ofMinutes(20));
+        assertThat(fork.pattern("alice", "bob")).isEqualTo(original.pattern("alice", "bob"));
+
+        // Playing on in the fork leaves the original where it was.
+        fork.turn("alice", "bob", DEMAND);
+        assertThat(fork.dynamics.history("alice", TENANT, "bob")).hasSize(saved.partners().get("bob").history().size() + 1);
+        assertThat(original.dynamics.snapshot("alice", TENANT)).isEqualTo(saved);
+    }
+
+    @Test
     void tangentsInterruptionAndBoredomAreSituationsForThePersonalityNetwork() {
         var h = new InteractionHarness();
         h.core.setConversationTopic("alice", TENANT, "bob", "finishing the quarterly budget forecast");

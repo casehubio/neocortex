@@ -215,6 +215,31 @@ public final class SocialBeliefs implements CognitionTickParticipant {
         return Double.isNaN(t) ? OptionalDouble.empty() : OptionalDouble.of(t);
     }
 
+    /**
+     * A save point for an agent's beliefs about the group.
+     *
+     * @param round the latest round the agent has seen anything from
+     */
+    public record Saved(GameSetup setup, io.casehub.neocortex.social.inference.SocialMindSnapshot mind, int round) {}
+
+    /** The agent's beliefs as plain values, or null when it is not registered. */
+    public @Nullable Saved snapshot(String agentId) {
+        var r = registered.get(agentId);
+        if (r == null) {return null;}
+        return new Saved(r.setup(), inference.snapshot(agentId), rounds.getOrDefault(agentId, 0));
+    }
+
+    /**
+     * Replaces the agent's beliefs with saved ones. Its position is read afresh on its next
+     * tick; until then it has none.
+     */
+    public void restore(String agentId, Saved saved) {
+        inference.restore(agentId, saved.mind());
+        registered.put(agentId, new Registration(saved.setup(), saved.mind().knowledge()));
+        rounds.put(agentId, saved.round());
+        positions.remove(agentId);
+    }
+
     /** The agent's own role and what it began knowing. */
     public @Nullable ObserverKnowledge knowledge(String agentId) {
         var r = registered.get(agentId);

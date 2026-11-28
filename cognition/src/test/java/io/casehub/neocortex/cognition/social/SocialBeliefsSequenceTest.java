@@ -156,6 +156,27 @@ class SocialBeliefsSequenceTest {
     }
 
     @Test
+    void aSavedGameCanBePlayedOnTwoWays() {
+        var social = core.socialBeliefs();
+        social.register("Alice", SETUP, ObserverKnowledge.faithful("Alice"), InferenceParameters.defaults());
+        for (int r = 1; r <= 3; r++) {round("Alice", r);}
+        var saved = social.snapshot("Alice");
+        double trusted = social.trust("Alice", "Dan").orElseThrow();
+
+        round("Alice", 4);                       // Dan turns
+        double afterBetrayal = social.trust("Alice", "Dan").orElseThrow();
+        assertThat(afterBetrayal).isLessThan(trusted - 0.3);
+
+        social.restore("Alice", saved);          // back to the end of round three
+        assertThat(social.position("Alice")).isNull();
+        sees("Alice", SocialEvent.defended(4, time++, "Dan", "Alice"));
+        core.tick("Alice", TENANT, null, (a, t) -> Set.of(), null, null, null);
+        assertThat(social.trust("Alice", "Dan").orElseThrow()).isGreaterThan(trusted);
+        assertThat(social.position("Alice").betrayalFelt()).isZero();
+        assertThat(prompt("Alice")).doesNotContain("turned on you");
+    }
+
+    @Test
     void twoPlayersWatchingTheSameEventsHoldTheirOwnPositions() {
         var social = core.socialBeliefs();
         social.register("Alice", SETUP, ObserverKnowledge.faithful("Alice"), InferenceParameters.defaults());

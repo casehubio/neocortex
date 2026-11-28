@@ -46,7 +46,7 @@ The prior is uniform over that set. Each assignment carries a log-weight and a c
 
 The marginal for a player is P(*i* ∈ *h*) = Σ_{h ∋ i} *w*(*h*) / Σ_h *w*(*h*). Pairwise marginals P(*i*, *j* ∈ *h*) come from the same sum. Because marginals are read from the joint, learning that one player is a traitor fills a slot and lowers everyone else. Revealed roles also re-read the past: a factor such as "Bob defended Carol" has weight 2.0 in assignments where both are traitors. When Carol is revealed, only assignments containing Carol survive, and Bob's marginal rises with no new event about Bob (`JointBeliefTest.revealPropagatesBackward…`).
 
-Basis: published model. Bayesian inversion of observed action, applied to a hidden discrete cause (Baker, Saxe & Tenenbaum 2009; Baker, Jara-Ettinger, Saxe & Tenenbaum 2017). A belief over role assignments updated by observed actions, with hard deductions from public outcomes, is the structure used for the hidden-role game Avalon by Serrino, Kleiman-Weiner, Parkes & Tenenbaum (2019). That work couples it with game-theoretic search; this module does not.
+Basis: published model for the update itself, which is exact Bayesian conditioning over a discrete hypothesis space. Bayesian models of action understanding infer hidden mental states by inverting a model of how a rational agent would act (Baker, Saxe & Tenenbaum 2009; Baker, Jara-Ettinger, Saxe & Tenenbaum 2017). This module shares their Bayesian framing but not their method: it does not invert a planner, and its likelihoods are the fixed tables of rule 2, which are design choices. Reasoning about joint beliefs over role assignments, with deduction from what is observed, is part of DeepRole, an agent for the hidden-role game Avalon (Serrino, Kleiman-Weiner, Parkes & Tenenbaum 2019). That work couples it with counterfactual regret minimisation and learned value networks; this module does not.
 
 **Why enumeration and not a junction tree.** The constraint "exactly *k* traitors" links every role variable, so any junction tree contains a clique over all *n* role variables. Enumerating the constrained support costs C(*n*−1, *k*) for a faithful observer and C(*n*, *k*) for the public joint. That is 10,626 and 12,650 at *n* = 25, *k* = 4, which is less than the 2^25 table a junction tree over that clique would need. `inference-bayes` is used in one test, `JunctionTreeCrossCheckTest`, which builds the same small game with the constraint as a deterministic child node. The enumeration agrees with junction-tree inference to 1e-9.
 
@@ -138,7 +138,7 @@ For each living holder X ≠ *o* and each player Y, the observer keeps an estima
 
 A traitor observer reads its exposure as B̂_X(*o*) for each living faithful X; a faithful observer gets the same quantity for every living X. The tests check that the estimate starts at the holder's constraint prior, rises with each vote X casts against Y, and leaves X's view of others nearly unchanged (`SecondOrderTest`).
 
-Basis: published finding for the idea that others' acts reveal their beliefs, and that people attribute second-order beliefs ("John thinks that Mary thinks…"; Perner & Wimmer 1985). The decomposition into a knowing branch and a displayed branch, the use of a public common-ground joint, and every offset are design choices.
+Basis: published finding that people attribute second-order beliefs: children from about age six can say what John thinks Mary thinks (Perner & Wimmer 1985). That study does not concern reading beliefs from acts; inferring beliefs from observed action is the Bayesian theory-of-mind approach of Baker et al. (2017). The decomposition into a knowing branch and a displayed branch, the use of a public common-ground joint, and every offset are design choices.
 
 **What is approximated.** Each holder is modelled as an ideal reader of public events plus act offsets, with marginals only and no joint per holder. The public joint stands in for every faithful holder's view, conditioned on that holder alone. Holders' private observations, biases and own second-order reasoning are not modelled, and a third order (what X thinks I think) is not kept. A traitor holder's acts are strategic. The mixture handles that by trusting the knowing branch in proportion to P(X is a traitor), but the displayed branch still reads a traitor's votes as sincere.
 
@@ -172,8 +172,8 @@ clamped to [0.1, 3]. Here *n*_focal counts earlier evidence about the focal play
 
 Basis:
 
-- *Exponent on the likelihood*: published model. Grether's (1980) descriptive Bayes rule weights the log likelihood ratio and the log prior odds by separate coefficients; Edwards (1968) documented conservatism, under-weighting of likelihoods. Applying the weight per factor is a design choice.
-- *Suspicion*: published finding. People high in suspiciousness read ambiguous acts as hostile (Combs et al. 2007, already used by the existing `TomPersonalityModulation`).
+- *Exponent on the likelihood*: published finding for the idea that people weight evidence other than as Bayes's rule prescribes: Edwards (1968) documented conservatism, revising beliefs less than Bayes's rule requires. Grether (1980) tested Bayes's rule as a descriptive model of belief revision; that he did so by weighting the log likelihood ratio and log prior odds with separate coefficients was not checked against the paper. The exponent form, and applying it per factor, are design choices.
+- *Suspicion*: published finding. People higher in paranoia attribute more hostility to others' acts, most consistently in ambiguous situations (Combs et al. 2007, the paper introducing the Ambiguous Intentions Hostility Questionnaire; already used by the existing `TomPersonalityModulation`). Treating that measure of paranoia as "suspicion" is a design choice.
 - *Truth bias*: published finding. People judge others as honest more often than not, and lie-detection accuracy is about 54% (Bond & DePaulo 2006). Truth-default theory explains the default (Levine 2014).
 - *Confirmation*: published finding (Nickerson 1998). The form, in which evidence against the current lean is read more weakly, is the one modelled by Rabin & Schrag (1999), where first impressions persist through confirmatory misreading.
 - *Primacy*: published finding (Asch 1946, primacy in impression formation).
@@ -338,7 +338,7 @@ Not connected:
 
 - Appraisal does not read the position. A betrayal reaches emotion only if the observation text given to the tick leads the appraisal there.
 - Earned trust does not change the relationship record in the knowledge graph.
-- Belief state is in memory. `snapshot` and `restore` exist (§9) but the pipeline does not call them.
+- Belief state is in memory. `SocialBeliefs.snapshot` and `restore` give a save point for one agent's beliefs, and a restored agent can be played on a different way (`aSavedGameCanBePlayedOnTwoWays`). Nothing writes the save anywhere: the host keeps it. The rest of the agent's state (mood, habituation, regulation history) is not part of it.
 - `TrustParameters` are not yet set from personality.
 
 `SocialBeliefsSequenceTest` follows a faithful player for four rounds with a scripted table. No language model is involved.

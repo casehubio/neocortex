@@ -207,7 +207,7 @@ The mechanisms are described in `docs/research/2026-11-28-temporal-dynamics-rati
 | Priority | Item | Dimension |
 |---|---|---|
 | High | Fit the hidden-role likelihoods to logged games; let appraisal read the social position | 7 |
-| High | Keep irritation, interaction history and role beliefs across restarts | 7 |
+| High | One save point for a whole agent. Interaction state and role beliefs can each be saved and restored (`InteractionDynamics.snapshot`, `SocialBeliefs.snapshot`); mood, habituation, regulation history and the resource pool cannot yet | 7 |
 | High | Injected clock everywhere, for deterministic replay | 2 |
 | Medium | Importance and certainty on graph nodes | 5 |
 | Medium | Event lifecycle that advances when a date passes | 5 |
