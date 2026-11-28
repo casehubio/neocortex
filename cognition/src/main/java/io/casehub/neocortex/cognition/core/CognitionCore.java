@@ -513,9 +513,13 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         if (config.moodEnabled()) {
             if (impact != null && impact.moodSignal() != null) {
                 var sig = impact.moodSignal();
-                lastMoodDelta.put(agentId, new double[]{sig.pleasureDelta(), sig.arousalDelta(), sig.dominanceDelta()});
+                lastMoodDelta.put(moodDeltaKey(agentId, tenantId),
+                                  new double[]{sig.pleasureDelta(), sig.arousalDelta(), sig.dominanceDelta()});
                 mood.record(sig, agentId, tenantId);
-            } else {
+            } else if (!(config.appraisalEnabled() && appraisalParticipant != null)) {
+                // One event, one mood input. When appraisal is live the tick has already moved
+                // mood for this exchange; a second, separate mood appraisal of the same exchange
+                // would count it twice.
                 safeRun(() -> appraiseMood(agentId, tenantId, userMessage, response));
             }
         }
@@ -601,6 +605,16 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         lastMoodDelta.put(agentId, new double[]{p, a, d});
     }
 
+    private static String moodDeltaKey(String agentId, String tenantId) {
+        return agentId + ":" + tenantId;
+    }
+
+    /** The last mood delta for this agent in this tenant; falls back to an agent-only seed. */
+    private double @Nullable [] moodDelta(String agentId, String tenantId) {
+        var scoped = lastMoodDelta.get(moodDeltaKey(agentId, tenantId));
+        return scoped != null ? scoped : lastMoodDelta.get(agentId);
+    }
+
     private void appraiseMood(String agentId, String tenantId,
                               String userMessage, String response) {
         if (sessionPipeline == null) {
@@ -633,7 +647,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                 p = Math.clamp(p, -0.3, 0.3);
                 a = Math.clamp(a, -0.3, 0.3);
                 d = Math.clamp(d, -0.3, 0.3);
-                lastMoodDelta.put(agentId, new double[]{p, a, d});
+                lastMoodDelta.put(moodDeltaKey(agentId, tenantId), new double[]{p, a, d});
                 mood.record(new MoodSignal.InteractionAppraisal(p, a, d,
                                                                 cause.isEmpty() ? "interaction" : cause),
                             agentId, tenantId);
@@ -651,7 +665,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     }
 
     private void applyMoodFallback(String agentId, String tenantId) {
-        double[] prior = lastMoodDelta.get(agentId);
+        double[] prior = moodDelta(agentId, tenantId);
         if (prior == null) {
             moodSkipped.incrementAndGet();
             return;
@@ -663,6 +677,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         prior[1] = a;
         prior[2] = d;
         if (Math.abs(p) < 0.01 && Math.abs(a) < 0.01 && Math.abs(d) < 0.01) {
+            lastMoodDelta.remove(moodDeltaKey(agentId, tenantId));
             lastMoodDelta.remove(agentId);
             moodSkipped.incrementAndGet();
             return;
@@ -671,21 +686,40 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         moodFallback.incrementAndGet();
     }
 
+    /**
+     * Whether the exchange went well or badly for the agent. Valence decides the sign; arousal
+     * says how strongly it was felt, not which way. A hostile exchange is unpleasant and
+     * arousing, and is negative.
+     */
     InteractionSignal deriveQualitySignal(String agentId, String tenantId,
                                           String userMessage) {
-        QualitySignal quality = QualitySignal.NEUTRAL;
-        var           delta   = lastMoodDelta.get(agentId);
+        Double pleasure = null;
+        var    delta    = moodDelta(agentId, tenantId);
         if (delta != null) {
-            double pleasure = delta[0];
-            double arousal  = delta[1];
-            if (arousal > 0.05 && pleasure > 0.05) {
+            pleasure = delta[0];
+        } else if (appraisalParticipant != null) {
+            // No separate mood appraisal ran: read valence from this exchange's own appraisal.
+            var emotions = appraisalParticipant.currentResult(agentId, tenantId)
+                                               .map(io.casehub.neocortex.cognition.appraisal.AppraisalResult::emotions)
+                                               .orElse(List.of());
+            double total = emotions.stream().mapToDouble(e -> e.intensity()).sum();
+            if (total > 0) {
+                pleasure = emotions.stream().mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / total;
+            }
+        }
+        QualitySignal quality = QualitySignal.NEUTRAL;
+        if (pleasure != null) {
+            if (pleasure > QUALITY_VALENCE_BAND) {
                 quality = QualitySignal.POSITIVE;
-            } else if (arousal < -0.05 && pleasure < -0.05) {
+            } else if (pleasure < -QUALITY_VALENCE_BAND) {
                 quality = QualitySignal.NEGATIVE;
             }
         }
         return new InteractionSignal.CustomSignal(userMessage, quality);
     }
+
+    /** Valence inside this band is too weak to call the exchange good or bad. */
+    private static final double QUALITY_VALENCE_BAND = 0.05;
 
     public void deferredBdiExtraction(String agentId, String subjectId,
                                        String tenantId, String utterance) {
