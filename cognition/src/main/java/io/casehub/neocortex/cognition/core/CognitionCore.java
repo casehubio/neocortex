@@ -127,6 +127,7 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
     private volatile @Nullable GutFeelingParticipant gutFeelingParticipant;
     private volatile io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant subThoughtParticipant;
     private volatile io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant regulationParticipant;
+    private volatile @Nullable CognitiveResourcePool cognitiveResourcePool;
     private volatile io.casehub.neocortex.cognition.situational.@org.jspecify.annotations.Nullable SituationalPersonalityParticipant situationalPersonalityParticipant;
     private volatile io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceDetectionPhase           dissonancePhase;
     private volatile io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceTickParticipant          dissonanceParticipant;
@@ -977,6 +978,11 @@ public @Nullable String lastTargetAgentId() {
         addParticipant(CognitionPhase.DERIVED, this.dissonanceParticipant);
     }
 
+    /** Sets the shared resource pool handed to regulation (and search budget). Call before configureRegulation. */
+    public void setCognitiveResourcePool(@Nullable CognitiveResourcePool cognitiveResourcePool) {
+        this.cognitiveResourcePool = cognitiveResourcePool;
+    }
+
     public void configureRegulation() {
         if (!config.regulationEnabled() || appraisalParticipant == null) {return;}
 
@@ -989,14 +995,17 @@ public @Nullable String lastTargetAgentId() {
 
         this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
-                effectiveDefaults, loadEstimator);
+                effectiveDefaults, loadEstimator, null, null, null, null, null,
+                drives, null, cognitiveResourcePool, mood);
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
 
     public void configureRegulation(io.casehub.neocortex.cognition.regulation.EmotionRegulationGenerationPhase generationPhase) {
         if (!config.regulationEnabled() || appraisalParticipant == null) {return;}
         this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
-                appraisalParticipant, config, generationPhase, mindMapStore, null);
+                appraisalParticipant, config, generationPhase, mindMapStore, null,
+                null, null, null, null, null, null, null,
+                drives, null, cognitiveResourcePool, mood);
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
 
@@ -1013,7 +1022,8 @@ public @Nullable String lastTargetAgentId() {
 
         this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
-                effectiveDefaults, loadEstimator, capsEngine, cascadeConfig);
+                effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, null, null, null,
+                drives, null, cognitiveResourcePool, mood);
         addParticipant(CognitionPhase.DERIVED, this.regulationParticipant);
     }
 

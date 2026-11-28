@@ -179,6 +179,7 @@ public class CognitionCoreFactory {
         if (dissonancePhase.isResolvable() && dissonanceConfig.isResolvable()) {
             builder.dissonance(dissonancePhase.get(), dissonanceConfig.get());
         }
+        builder.cognitiveResourcePool(resolve(cognitiveResourcePool));
         builder.searchBudget(resolve(curiosityDrive), resolve(cognitiveResourcePool));
         if (curiosityDrive.isResolvable() && curiosityChannelComputer.isResolvable()) {
             builder.curiosity(curiosityDrive.get(), curiosityChannelComputer.get(), 0.0, 0.4);

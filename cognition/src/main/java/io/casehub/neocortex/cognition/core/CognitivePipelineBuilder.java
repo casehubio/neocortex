@@ -283,6 +283,14 @@ public final class CognitivePipelineBuilder {
     }
 
 
+    /**
+     * Sets the shared cognitive resource pool used by both search budget and emotion regulation.
+     */
+    public CognitivePipelineBuilder cognitiveResourcePool(@Nullable CognitiveResourcePool cognitiveResourcePool) {
+        this.cognitiveResourcePool = cognitiveResourcePool;
+        return this;
+    }
+
     public CognitivePipelineBuilder searchBudget(
             io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive curiosityDrive,
             @Nullable CognitiveResourcePool cognitiveResourcePool) {
@@ -319,6 +327,7 @@ public final class CognitivePipelineBuilder {
             core.configureAppraisal(appraisalStrategy, salienceStrategy,
                                     effectiveDefaults, situationClassifier);
         }
+        core.setCognitiveResourcePool(cognitiveResourcePool);
         core.configureRegulation();
         core.configureRegulationGoals();
         if (cognitiveMemoryRetriever != null) {
