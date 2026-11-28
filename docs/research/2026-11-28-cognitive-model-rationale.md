@@ -98,7 +98,25 @@ Basis: published findings. Thompson & Spencer (1966) set out these properties of
 
 Limit: a stimulus is "the same" only if its normalised text matches. Two descriptions of one event do not habituate each other.
 
-### 2.5 Personality weights on appraisal
+### 2.5 Anticipation
+
+An agent feels something now about dated events that have not happened. `Anticipation` derives a prospect from each upcoming event the agent knows about.
+
+    proximity = 1 / (1 + timeUntil / scale)
+    intensity = |expected valence| × certainty × proximity
+
+- **Kind.** A dreaded event is a fear, a welcome one a hope. Expected valence is the event's own affect, or, for an event known only as threatening or aspirational, a fixed value of that sign.
+- **Growth.** The feeling grows as the event nears. Dread uses a shorter scale than hope (3.5 days against 7), so it rises more steeply close in.
+- **Persistence.** Prospects are derived from the knowledge graph and the clock on each read. A prospect is held for exactly as long as its event is ahead and needs no state of its own.
+- **History.** Each time a prospect's intensity moves by 0.05 the feeling is written against the event as anticipatory affect, separate from how the event itself is regarded. The build-up is then a trajectory that can be read back.
+- **Settling.** An outcome settles a prospect only when the observation is about that event.
+- **Mood.** Prospects project through the ALMA table, averaged by intensity and scaled by the strongest, so many weak prospects do not add up to one strong one.
+
+Basis: published findings. Emotion about the future is felt in the present (Gilbert & Wilson 2007; Loewenstein 1987). The hyperbolic form is the standard description of how value changes with delay (Mazur 1987). The steeper rise for dread follows the direction of Miller's (1944) approach and avoidance gradients. The scales, the product form and the 0.05 step are design choices.
+
+Status: implemented and tested in `cognitive-index` (`prospect` package). It is not yet called from the tick. Until it is, the prospect emotions of 2.3 still read only the previous appraisal, and mood does not feel an approaching event.
+
+### 2.6 Personality weights on appraisal
 
 `CognitiveDerivationEngine.deriveAppraisalWeights` produces five weights. Each is `1 + Σ coefficient × (facet − 0.5)` plus small disposition-axis terms, clamped to [0.5, 1.5]. A neutral profile gives 1.0 on all five.
 
@@ -448,6 +466,8 @@ Fleeson, W. (2001). Toward a structure- and process-integrated view of personali
 
 Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*.
 
+Gilbert, D. T., & Wilson, T. D. (2007). Prospection: experiencing the future. *Science*, 317, 1351–1354.
+
 Gray, J. A., & McNaughton, N. (2000). *The Neuropsychology of Anxiety* (2nd ed.). Oxford University Press.
 
 Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2, 271–299.
@@ -468,9 +488,13 @@ Lazarus, R. S., & Folkman, S. (1984). *Stress, Appraisal, and Coping*. Springer.
 
 Litman, J. A. (2005). Curiosity and the pleasures of learning. *Cognition and Emotion*, 19, 793–814.
 
+Loewenstein, G. (1987). Anticipation and the valuation of delayed consumption. *The Economic Journal*, 97, 666–684.
+
 Loewenstein, G. (1994). The psychology of curiosity. *Psychological Bulletin*, 116, 75–98.
 
 Manning, J., et al. (2014). Personality influences temporal discounting preferences: behavioral and brain evidence. *NeuroImage*, 98, 42–49.
+
+Mazur, J. E. (1987). An adjusting procedure for studying delayed reinforcement. In *Quantitative Analyses of Behavior, Vol. 5*. Erlbaum.
 
 McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*, 102, 419–457.
 
@@ -481,6 +505,8 @@ McGaugh, J. L. (2004). The amygdala modulates the consolidation of memories of e
 Mehrabian, A. (1996). Pleasure-arousal-dominance: a general framework for describing and measuring individual differences in temperament. *Current Psychology*, 14, 261–292.
 
 Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63, 81–97.
+
+Miller, N. E. (1944). Experimental studies of conflict. In *Personality and the Behavior Disorders*. Ronald Press.
 
 Mischel, W., & Shoda, Y. (1995). A cognitive-affective system theory of personality. *Psychological Review*, 102, 246–268.
 

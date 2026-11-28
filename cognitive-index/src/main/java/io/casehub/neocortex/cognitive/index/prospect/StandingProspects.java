@@ -1,0 +1,91 @@
+package io.casehub.neocortex.cognitive.index.prospect;
+
+import io.casehub.neocortex.cognitive.AffectType;
+import io.casehub.neocortex.cognitive.AlmaPadTable;
+import io.casehub.neocortex.memory.CaseMemoryStore;
+import io.casehub.neocortex.memory.mood.AffectEvents;
+import io.casehub.neocortex.mindmap.MindMapQuery;
+import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.platform.api.identity.PrincipalId;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * The prospects an agent is holding, read from the dated events it knows about.
+ *
+ * <p>Prospects are not stored: they are derived each time from the knowledge graph and the
+ * clock, so they persist exactly as long as the event is ahead and need no state to save.
+ * What is stored is the feeling: each time a prospect's intensity moves by a noticeable amount,
+ * an anticipatory affect entry is written against the event. That makes the build-up toward an
+ * event a trajectory that can be read back, separate from how the event itself is regarded.
+ */
+public final class StandingProspects {
+
+    /** A change in intensity smaller than this is not written to the affect history. */
+    static final double RECORD_STEP = 0.05;
+    private static final int QUERY_LIMIT = 200;
+
+    private final MindMapStore store;
+    private final CaseMemoryStore memoryStore;
+    private final Clock clock;
+    private final AnticipationConfig config;
+    private final Map<String, Double> lastRecorded = new ConcurrentHashMap<>();
+
+    /**
+     * @param memoryStore where anticipatory affect is written; may be null, in which case
+     *                    prospects are still derived but leave no history
+     */
+    public StandingProspects(MindMapStore store, CaseMemoryStore memoryStore, Clock clock,
+                             AnticipationConfig config) {
+        this.store = store;
+        this.memoryStore = memoryStore;
+        this.clock = clock;
+        this.config = config;
+    }
+
+    /** The agent's prospects now, strongest first. Reads only what the agent is allowed to see. */
+    public List<Prospect> current(String agentId, String tenantId) {
+        Instant now = clock.instant();
+        var upcoming = store.search(MindMapQuery.of(tenantId, QUERY_LIMIT)
+                                                .withValidAfter(now)
+                                                .withValidBefore(now.plus(config.horizon()))
+                                                .withCallerPrincipal(PrincipalId.agent(agentId)));
+        return Anticipation.anticipate(upcoming, now, config);
+    }
+
+    /**
+     * Reads the agent's prospects and writes anticipatory affect for those whose intensity has
+     * moved since it was last written.
+     */
+    public List<Prospect> currentAndRecord(String agentId, String tenantId) {
+        var prospects = current(agentId, tenantId);
+        if (memoryStore == null) {return prospects;}
+        for (Prospect prospect : prospects) {
+            String key = agentId + "\u0000" + tenantId + "\u0000" + prospect.nodeId();
+            Double previous = lastRecorded.get(key);
+            if (previous != null && Math.abs(prospect.intensity() - previous) < RECORD_STEP) {continue;}
+            var pad = AlmaPadTable.project(prospect.kind(), prospect.intensity());
+            try {
+                memoryStore.store(AffectEvents.toMemoryInput(prospect.nodeId(), tenantId,
+                                                             pad.pleasure(), pad.arousal(), pad.dominance(),
+                                                             AffectType.ANTICIPATORY, PrincipalId.agent(agentId)));
+                lastRecorded.put(key, prospect.intensity());
+            } catch (SecurityException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                // History is best effort; the prospect itself is unaffected.
+            }
+        }
+        return prospects;
+    }
+
+    /** Forgets what was last written for an agent, for example when it is evicted. */
+    public void forget(String agentId, String tenantId) {
+        String prefix = agentId + "\u0000" + tenantId + "\u0000";
+        lastRecorded.keySet().removeIf(k -> k.startsWith(prefix));
+    }
+}

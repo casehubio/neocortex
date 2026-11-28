@@ -17,7 +17,7 @@ For why each mechanism is built as it is, see `docs/research/2026-11-28-cognitiv
 | 3. Knowledge-graph time | Closed | Curiosity still scans every node instead of using the temporal query |
 | 4. Affective tagging | Mostly closed | Coarse relationship quality does not map to PAD; reflections and CBR records carry no affect |
 | 5. Future-facing knowledge | Mostly closed | No importance or certainty on nodes; no audit trail when a hope becomes a fact |
-| 6. Prospection | Partly closed | Anticipatory affect has a type but nothing produces it; affect does not intensify as an event nears |
+| 6. Prospection | Partly closed | Anticipation of dated events is built but not yet called from the tick |
 | 7. Behaviour over time | Open | Added in this revision; see below |
 
 ---
@@ -172,9 +172,7 @@ The original audit said affect on a node was a single overwritten value with no 
 
 | Gap | Detail |
 |---|---|
-| Anticipatory affect is never produced | `AffectType` distinguishes inherent from anticipatory affect, but every writer records `INHERENT`. How the agent feels now about a future event is not stored separately from the event's own character |
-| Affect does not intensify with proximity | Nearness raises an item's attention rank. It does not raise the anxiety or excitement attached to it |
-| Prospects last one tick | A fear or hope is carried only from the previous appraisal. A fear held for days about a dated event is not tracked as a standing prospect tied to that event |
+| Anticipation is not called from the tick | `Anticipation` and `StandingProspects` (`cognitive-index`) derive a held fear or hope from each dated event, growing with proximity, and record the build-up as anticipatory affect. They are implemented and tested but nothing in the pipeline calls them yet, so mood and the prospect emotions do not use them |
 | No forecasting error | The model does not predict how it will feel and later compare, so impact bias and focalism have no counterpart |
 
 ---
@@ -211,7 +209,7 @@ Work on these rows is in progress. When it lands it will be described in `docs/r
 | High | Behaviour that builds over time: sensitisation, patience, repetition, tangents | 7 |
 | High | Evidence-based belief about other agents across rounds | 7 |
 | High | Injected clock everywhere, for deterministic replay | 2 |
-| Medium | Standing prospects tied to dated events; anticipatory affect that is actually recorded and that intensifies with proximity | 6 |
+| Medium | Call anticipation from the tick: held prospects into mood and into the prospect emotions | 6 |
 | Medium | Importance and certainty on graph nodes | 5 |
 | Medium | Event lifecycle that advances when a date passes | 5 |
 | Low | Upper time bound and one name for the lower bound on memory and CBR queries | 2 |
