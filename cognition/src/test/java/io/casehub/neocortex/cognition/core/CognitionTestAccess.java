@@ -31,14 +31,7 @@ public class CognitionTestAccess {
 
     @SuppressWarnings("unchecked")
     public static Map<String, ContinuumPosition> lastContinuumMap(CognitionCore core) {
-        try {
-            var field = CognitionCore.class.getDeclaredField("lastContinuumMap");
-            field.setAccessible(true);
-            var map = (Map<String, ContinuumPosition>) field.get(core);
-            return map != null ? map : Map.of();
-        } catch (Exception e) {
-            throw new RuntimeException("Cannot access lastContinuumMap", e);
-        }
+        return core.lastContinuumMap();
     }
 
     public static RecurringThoughtPhase createRecurringThoughtPhase(

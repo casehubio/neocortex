@@ -117,10 +117,41 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
     private final @Nullable InnerLifeOrchestrator innerLife;
     private final @Nullable ConsolidationMediator consolidationMediator;
 
-    private volatile @Nullable AttentionBriefing lastBriefing;
-    private volatile @Nullable AgentDescriptor lastDescriptor;
-    private volatile @Nullable List<ConsolidationArtifact> lastConsolidationArtifacts;
-    private volatile @Nullable Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> lastContinuumMap;
+    /**
+     * What one agent's last tick left behind for prompt assembly. Immutable, so a reader sees
+     * one agent's state as a whole and never a mixture of two agents'.
+     */
+    private record AgentView(String agentId, String tenantId,
+                             @Nullable AgentDescriptor descriptor,
+                             @Nullable AttentionBriefing briefing,
+                             @Nullable List<ConsolidationArtifact> consolidationArtifacts,
+                             @Nullable Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> continuumMap,
+                             @Nullable String targetAgentId) {}
+
+    /** The agent the current call is about. Set for the length of a tick or a prompt assembly. */
+    private final ThreadLocal<AgentView> scopedView = new ThreadLocal<>();
+    /** The most recently ticked agent; used only by the legacy accessors that name no agent. */
+    private volatile @Nullable AgentView latestView;
+
+    private @Nullable AgentView view() {
+        var scoped = scopedView.get();
+        return scoped != null ? scoped : latestView;
+    }
+
+    private <T> T withView(@Nullable AgentView view, java.util.function.Supplier<T> body) {
+        var previous = scopedView.get();
+        scopedView.set(view);
+        try {
+            return body.get();
+        } finally {
+            if (previous == null) {scopedView.remove();} else {scopedView.set(previous);}
+        }
+    }
+
+    private @Nullable AgentView viewOf(String agentId, String tenantId) {
+        var state = agentState.get(new AgentKey(agentId, tenantId));
+        return state != null ? state.view : null;
+    }
 
     private UnaryOperator<List<CognitionPromptRenderer>> sectionCustomizer;
     private volatile @Nullable AppraisalTickParticipant  appraisalParticipant;
@@ -134,11 +165,8 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
 
 
     private volatile @Nullable Consumer<MoodState> moodPersister;
-    private volatile String lastAgentId;
-    private volatile String lastTenantId;
     private volatile io.casehub.neocortex.cognition.prompt.TierFilterCustomizer tierFilter;
     private volatile io.casehub.neocortex.cognitive.index.@Nullable EffectiveCognitiveDefaults effectiveDefaults;
-private volatile @Nullable String lastTargetAgentId;
 private volatile           io.casehub.neocortex.cognitive.index.@org.jspecify.annotations.Nullable CognitiveMemoryRetriever cognitiveMemoryRetriever;
 private volatile           io.casehub.neocortex.mindmap.intelligence.consolidation.@org.jspecify.annotations.Nullable BehavioralSynthesisPhase behavioralSynthesis;
 private volatile           io.casehub.neocortex.cognition.tom.@org.jspecify.annotations.Nullable TheoryOfMindBridge                            theoryOfMindBridge;
@@ -164,11 +192,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     private record AgentKey(String agentId, String tenantId) {}
 
     private static final class PerTickState {
-        volatile AgentDescriptor descriptor;
-        volatile AttentionBriefing briefing;
-        volatile List<ConsolidationArtifact> consolidationArtifacts;
-        volatile Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> continuumMap;
-        volatile String targetAgentId;
+        volatile @Nullable AgentView view;
     }
 
     private final java.util.concurrent.ConcurrentHashMap<AgentKey, PerTickState> agentState = new java.util.concurrent.ConcurrentHashMap<>();
@@ -260,7 +284,9 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
 
     @Override
     public void tick(String agentId, String tenantId, java.util.Set<String> activeSubjects) {
-        tick(agentId, tenantId, lastDescriptor, (aid, tid) -> activeSubjects);
+        // Reuse this agent's own descriptor from its previous tick, never another agent's.
+        var known = viewOf(agentId, tenantId);
+        tick(agentId, tenantId, known != null ? known.descriptor() : null, (aid, tid) -> activeSubjects);
     }
 
     public void tick(String agentId, String tenantId,
@@ -279,26 +305,22 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             registrar.accept(tenantId);
         }
 
-        this.lastDescriptor    = descriptor;
-        this.lastAgentId       = agentId;
-        this.lastTenantId      = tenantId;
-        this.lastTargetAgentId = targetAgentId;
-        this.lastBriefing      = null;
+        AttentionBriefing tickBriefing = null;
         if (attentionMediator != null) {
             var briefing = attentionMediator.drainAttention(agentId);
             if (config.attentionEnabled()) {
-                this.lastBriefing = briefing.orElse(null);
+                tickBriefing = briefing.orElse(null);
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.AttentionBriefed(
                         tenantId, agentId, tickEventRef, java.time.Instant.now(),
-                        this.lastBriefing != null ? this.lastBriefing.toString() : null));
+                        tickBriefing != null ? tickBriefing.toString() : null));
             }
         }
-        this.lastConsolidationArtifacts = null;
-        this.lastContinuumMap = null;
+        List<ConsolidationArtifact> tickArtifacts = null;
+        Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> tickContinuum = null;
         if (consolidationMediator != null && config.consolidationEnabled()) {
             var artifacts = consolidationMediator.drainForAgent(agentId, tenantId);
             if (!artifacts.isEmpty()) {
-                this.lastConsolidationArtifacts = artifacts;
+                tickArtifacts = artifacts;
                 var continuumMap = new java.util.HashMap<String, io.casehub.neocortex.mindmap.ContinuumPosition>();
                 for (var artifact : artifacts) {
                     if (artifact instanceof ConsolidationArtifact.RecurringThoughtDetected r) {
@@ -306,25 +328,25 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
                     }
                 }
                 if (!continuumMap.isEmpty()) {
-                    this.lastContinuumMap = java.util.Map.copyOf(continuumMap);
+                    tickContinuum = java.util.Map.copyOf(continuumMap);
                 }
             }
         }
         var agentKey = new AgentKey(agentId, tenantId);
         var perTick = agentState.computeIfAbsent(agentKey, k -> new PerTickState());
-        var previousDescriptor = perTick.descriptor;
-        perTick.descriptor = this.lastDescriptor;
-        perTick.briefing = this.lastBriefing;
-        perTick.consolidationArtifacts = this.lastConsolidationArtifacts;
-        perTick.continuumMap = this.lastContinuumMap;
-        perTick.targetAgentId = this.lastTargetAgentId;
+        var previousView = perTick.view;
+        var previousDescriptor = previousView != null ? previousView.descriptor() : null;
+        var tickView = new AgentView(agentId, tenantId, descriptor, tickBriefing, tickArtifacts, tickContinuum, targetAgentId);
+        perTick.view = tickView;
+        this.latestView = tickView;
+        scopedView.set(tickView);
         if (config.temporalFocusEnabled() && temporalFocus != null) {
             var subjects = resolver.relevantSubjects(agentId, tenantId);
             safeRun(() -> temporalFocus.tick(agentId, tenantId, subjects));
             cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.TemporalFocusTicked(
                     tenantId, agentId, tickEventRef, java.time.Instant.now(), subjects.size()));
         }
-        var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, this.lastBriefing, targetAgentId, regulationContext);
+        var context = new CognitionTickContext(agentId, tenantId, descriptor, resolver, observation, tickBriefing, targetAgentId, regulationContext);
 
         if (effectiveDefaults != null && descriptor != null && descriptor.disposition() != null) {
             if (previousDescriptor == null || !descriptor.disposition().equals(previousDescriptor.disposition())) {
@@ -454,6 +476,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         runCustomParticipants(CognitionPhase.TERMINAL, context);
 
         } finally {
+            scopedView.remove();
             if (cognitiveJournal instanceof ScopedCognitiveJournal scoped) scoped.endScope();
         }
 
@@ -821,13 +844,43 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     public @Nullable GoalProposalOrchestrator goals() { return goals; }
     public @Nullable MemoryHygieneOrchestrator memoryHygiene() { return memoryHygiene; }
     public @Nullable InnerLifeOrchestrator innerLife() { return innerLife; }
-    public @Nullable AttentionBriefing lastBriefing() { return lastBriefing; }
-    public @Nullable AgentDescriptor lastDescriptor() { return lastDescriptor; }
+    /** Briefing of the most recently ticked agent. Prefer {@link #briefing(String, String)}. */
+    public @Nullable AttentionBriefing lastBriefing() { var v = view(); return v != null ? v.briefing() : null; }
+    /** Descriptor of the most recently ticked agent. Prefer {@link #descriptor(String, String)}. */
+    public @Nullable AgentDescriptor lastDescriptor() { var v = view(); return v != null ? v.descriptor() : null; }
+
+    public @Nullable AttentionBriefing briefing(String agentId, String tenantId) {
+        var v = viewOf(agentId, tenantId);
+        return v != null ? v.briefing() : null;
+    }
+
+    public @Nullable AgentDescriptor descriptor(String agentId, String tenantId) {
+        var v = viewOf(agentId, tenantId);
+        return v != null ? v.descriptor() : null;
+    }
+
+    /** Drive categories currently activated for the given agent. */
+    public java.util.List<String> activatedDriveCategories(String agentId, String tenantId) {
+        return withView(viewOf(agentId, tenantId), this::activatedDriveCategories);
+    }
+
+    /** Drive intensities for the given agent. */
+    public java.util.Map<String, Double> driveIntensities(String agentId, String tenantId) {
+        return withView(viewOf(agentId, tenantId), this::driveIntensities);
+    }
+
+    /** Per-axis drive evaluations for the given agent. */
+    public java.util.List<io.casehub.neocortex.cognition.drive.DriveEvaluation> driveEvaluations(String agentId, String tenantId) {
+        return withView(viewOf(agentId, tenantId), this::driveEvaluations);
+    }
 
     public java.util.List<String> activatedDriveCategories() {
-        if (appraisalParticipant == null || lastAgentId == null || lastTenantId == null) {
+        var agentView = view();
+        if (appraisalParticipant == null || agentView == null) {
             return List.of();
         }
+        String lastAgentId = agentView.agentId();
+        String lastTenantId = agentView.tenantId();
         var thresholds = appraisalParticipant.thresholds();
         var activated  = new java.util.LinkedHashSet<String>();
 
@@ -851,9 +904,12 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     }
 
     public java.util.Map<String, Double> driveIntensities() {
-        if (drives == null || lastAgentId == null || lastTenantId == null) {
+        var agentView = view();
+        if (drives == null || agentView == null) {
             return Map.of();
         }
+        String lastAgentId = agentView.agentId();
+        String lastTenantId = agentView.tenantId();
         var profileOpt = drives.currentDrives(lastAgentId, lastTenantId);
         if (profileOpt.isEmpty()) return Map.of();
         var intensities = new java.util.LinkedHashMap<String, Double>();
@@ -864,9 +920,12 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     }
 
     public java.util.List<io.casehub.neocortex.cognition.drive.DriveEvaluation> driveEvaluations() {
-        if (drives == null || lastAgentId == null || lastTenantId == null) {
+        var agentView = view();
+        if (drives == null || agentView == null) {
             return List.of();
         }
+        String lastAgentId = agentView.agentId();
+        String lastTenantId = agentView.tenantId();
         double threshold = appraisalParticipant != null
                            ? appraisalParticipant.thresholds().driveActivationThreshold()
                            : io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults().driveActivationThreshold();
@@ -877,26 +936,27 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
 
 
     public List<CognitionPromptRenderer> promptSections(String agentId, String tenantId) {
-        var key = new AgentKey(agentId, tenantId);
-        var state = agentState.get(key);
-        if (state == null) return List.of();
-        this.lastDescriptor = state.descriptor;
-        this.lastAgentId = agentId;
-        this.lastTenantId = tenantId;
-        this.lastBriefing = state.briefing;
-        this.lastConsolidationArtifacts = state.consolidationArtifacts;
-        this.lastContinuumMap = state.continuumMap;
-        this.lastTargetAgentId = state.targetAgentId;
-        return promptSectionsInternal();
+        var agentView = viewOf(agentId, tenantId);
+        if (agentView == null) return List.of();
+        return withView(agentView, this::promptSectionsInternal);
     }
 
+    /**
+     * Sections for the most recently ticked agent. Only correct for a core that serves one
+     * agent; with several agents use {@link #promptSections(String, String)}.
+     */
     public List<CognitionPromptRenderer> promptSections() {
         return promptSectionsInternal();
     }
 
     private List<CognitionPromptRenderer> promptSectionsInternal() {
         var sections = new ArrayList<CognitionPromptRenderer>();
-        var desc     = lastDescriptor;
+        var agentView = view();
+        var desc     = agentView != null ? agentView.descriptor() : null;
+        var lastBriefing = agentView != null ? agentView.briefing() : null;
+        var lastConsolidationArtifacts = agentView != null ? agentView.consolidationArtifacts() : null;
+        String lastAgentId = agentView != null ? agentView.agentId() : null;
+        String lastTenantId = agentView != null ? agentView.tenantId() : null;
         if (desc != null && desc.constraints() != null && !desc.constraints().isEmpty()) {
             var softConstraints = desc.constraints().stream()
                                       .filter(c -> c.severity() != ConstraintSeverity.HARD)
@@ -943,7 +1003,7 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
         if (config.behavioralEnabled() && mindMapStore != null) {
             sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant));
         }
-        if (config.dissonanceEnabled() && dissonancePhase != null) {
+        if (config.dissonanceEnabled() && dissonancePhase != null && lastAgentId != null) {
             var tensions = dissonancePhase.activeTensionSnapshots(lastAgentId, lastTenantId);
             if (!tensions.isEmpty()) {
                 sections.add(new io.casehub.neocortex.cognition.dissonance.DissonancePromptSection(
@@ -968,13 +1028,15 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
             sections.add(new ConsolidationPromptSection(lastConsolidationArtifacts));
         }
         if (config.temporalFocusEnabled() && temporalFocus != null) {
-            var items = temporalFocus.lastFocus();
+            var items = lastAgentId != null ? temporalFocus.lastFocus(lastAgentId, lastTenantId) : temporalFocus.lastFocus();
             if (!items.isEmpty()) {
                 sections.add(new TemporalFocusPromptSection(items));
             }
         }
         if (config.reflectionEnabled() && reflectionOrchestrator != null) {
-            var reflections = reflectionOrchestrator.lastReflections();
+            var reflections = lastAgentId != null
+                              ? reflectionOrchestrator.lastReflections(lastAgentId, lastTenantId)
+                              : reflectionOrchestrator.lastReflections();
             if (!reflections.isEmpty()) {
                 sections.add(new ReflectionPromptSection(reflections));
             }
@@ -1010,9 +1072,10 @@ private volatile @org.jspecify.annotations.Nullable Consumer<String>            
     public @Nullable AppraisalTickParticipant appraisalParticipant() {
         return appraisalParticipant;
     }
-public @Nullable String lastTargetAgentId() {
-    return lastTargetAgentId;
-}
+    public @Nullable String lastTargetAgentId() {
+        var v = view();
+        return v != null ? v.targetAgentId() : null;
+    }
 
 
     public void configureAppraisal(
@@ -1286,11 +1349,14 @@ public @Nullable String lastTargetAgentId() {
         }
         chainSectionCustomizer(sections -> {
             var result = new java.util.ArrayList<>(sections);
+            // Bind to the agent these sections are being assembled for, not whoever ticks next.
+            var agentView = view();
             java.util.function.Supplier<io.casehub.neocortex.cognition.appraisal.AppraisalResult> appraisalSup =
-                    appraisalParticipant != null && lastAgentId != null && lastTenantId != null
-                            ? () -> appraisalParticipant.currentResult(lastAgentId, lastTenantId).orElse(null)
+                    appraisalParticipant != null && agentView != null
+                            ? () -> appraisalParticipant.currentResult(agentView.agentId(), agentView.tenantId()).orElse(null)
                             : () -> null;
-            result.add(new io.casehub.neocortex.cognition.search.SearchBudgetPromptSection(participant, mindMapStore, this.lastContinuumMap, appraisalSup));
+            result.add(new io.casehub.neocortex.cognition.search.SearchBudgetPromptSection(participant, mindMapStore,
+                    agentView != null ? agentView.continuumMap() : null, appraisalSup));
             return result;
         });
     }
@@ -1312,7 +1378,7 @@ public @Nullable String lastTargetAgentId() {
             var result = new java.util.ArrayList<>(sections);
             result.add(new io.casehub.neocortex.cognition.prompt.CuriosityPromptSection(
                     curiosityDrive, channelComputer, drives, mindMapStore,
-                    deprivationBias, baselineIntensity, this.lastContinuumMap));
+                    deprivationBias, baselineIntensity, continuumMapInView()));
             return result;
         });
     }
@@ -1475,7 +1541,23 @@ public @Nullable String lastTargetAgentId() {
 
     @Override
     public java.util.Optional<io.casehub.neocortex.cognition.trace.PipelineTrace> currentTrace(String agentId, String tenantId) {
-        if (lastAgentId == null) {return java.util.Optional.empty();}
+        var traceView = viewOf(agentId, tenantId);
+        if (traceView == null) {return java.util.Optional.empty();}
+        return withView(traceView, () -> buildTrace(agentId, tenantId));
+    }
+
+    /** Recurring-thought positions from the most recently ticked agent's last consolidation drain. */
+    @Nullable Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> lastContinuumMap() {
+        return continuumMapInView();
+    }
+
+    private @Nullable Map<String, io.casehub.neocortex.mindmap.ContinuumPosition> continuumMapInView() {
+        var v = view();
+        return v != null ? v.continuumMap() : null;
+    }
+
+    private java.util.Optional<io.casehub.neocortex.cognition.trace.PipelineTrace> buildTrace(String agentId, String tenantId) {
+        String lastTargetAgentId = lastTargetAgentId();
 
         io.casehub.neocortex.cognition.appraisal.AppraisalResult      appraisal       = null;
         Map<String, Double>                                           concernSalience = Map.of();
@@ -1562,16 +1644,18 @@ public @Nullable String lastTargetAgentId() {
         if (tierFilter != null) {return;}
         tierFilter = new io.casehub.neocortex.cognition.prompt.TierFilterCustomizer(
                 () -> {
-                    String aid = lastAgentId;
-                    String tid = lastTenantId;
+                    var agentView = view();
+                    String aid = agentView != null ? agentView.agentId() : null;
+                    String tid = agentView != null ? agentView.tenantId() : null;
                     if (aid == null || tid == null) {return 0.0;}
                     return mood.currentMood(aid, tid)
                                .map(io.casehub.neocortex.memory.mood.MoodState::arousal)
                                .orElse(0.0);
                 },
                 () -> {
-                    String aid = lastAgentId;
-                    String tid = lastTenantId;
+                    var agentView = view();
+                    String aid = agentView != null ? agentView.agentId() : null;
+                    String tid = agentView != null ? agentView.tenantId() : null;
                     if (aid == null || tid == null || effectiveDefaults == null) {return 0.5;}
                     var defaults = effectiveDefaults.forAgent(tid, aid);
                     if (defaults == null) return 0.5;
@@ -1590,8 +1674,9 @@ public @Nullable String lastTargetAgentId() {
         }
         tierFilter = new io.casehub.neocortex.cognition.prompt.TierFilterCustomizer(
                 () -> {
-                    String aid = lastAgentId;
-                    String tid = lastTenantId;
+                    var agentView = view();
+                    String aid = agentView != null ? agentView.agentId() : null;
+                    String tid = agentView != null ? agentView.tenantId() : null;
                     if (aid == null || tid == null) {return 0.0;}
                     return mood.currentMood(aid, tid)
                                .map(io.casehub.neocortex.memory.mood.MoodState::arousal)
@@ -1618,8 +1703,9 @@ public @Nullable String lastTargetAgentId() {
     }
 
     private boolean isEnabled(boolean configFlag, Set<SignalCategory> relevance) {
-        return configFlag || (lastBriefing != null && config.attentionEnabled()
-                              && AttentionRelevance.overrides(lastBriefing, relevance));
+        var briefing = lastBriefing();
+        return configFlag || (briefing != null && config.attentionEnabled()
+                              && AttentionRelevance.overrides(briefing, relevance));
     }
 
     public void addParticipant(CognitionPhase phase, CognitionTickParticipant participant) {

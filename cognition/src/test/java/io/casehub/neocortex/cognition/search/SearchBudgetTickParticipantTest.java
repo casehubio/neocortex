@@ -504,7 +504,7 @@ class SearchBudgetTickParticipantTest {
             CuriosityChannel channel,
             ChannelModulationConfig channelMod) {
         var curiosityDrive = mock(CuriosityDrive.class);
-        when(curiosityDrive.lastChannel()).thenReturn(channel);
+        when(curiosityDrive.lastChannel(org.mockito.ArgumentMatchers.anyString())).thenReturn(channel);
         var config = channelMod != null
                      ? new SearchBudgetConfig(6.0, 0.5, 6.0, 0.5, 0.7, 3.0, 0.5, 6.0, 0.5, 1.4, channelMod, 0.85, null, null)
                      : SearchBudgetConfig.defaults();

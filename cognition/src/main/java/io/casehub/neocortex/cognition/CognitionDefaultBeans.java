@@ -449,25 +449,35 @@ public class CognitionDefaultBeans {
         return io.casehub.neocortex.cognition.situational.ShadowFrameConfig.defaults();
     }
 
+    /**
+     * Temporal focus over the temporal index when one is available; otherwise nothing to rank.
+     */
     @Produces
     @DefaultBean
     @Singleton
-    io.casehub.neocortex.cognition.temporal.TemporalFocusOrchestrator temporalFocusOrchestrator() {
-        return new io.casehub.neocortex.cognition.temporal.TemporalFocusOrchestrator() {
-            @Override
-            public void tick(String agentId, String tenantId, java.util.Set<String> relevantSubjects) {}
-
-            @Override
-            public java.util.List<io.casehub.neocortex.cognitive.index.AttentionItem> lastFocus() {
-                return java.util.List.of();
-            }
-        };
+    io.casehub.neocortex.cognition.temporal.TemporalFocusOrchestrator temporalFocusOrchestrator(
+            Instance<io.casehub.neocortex.cognitive.index.TemporalIndex> temporalIndex,
+            Instance<io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults> effectiveDefaults) {
+        java.util.function.Function<io.casehub.neocortex.cognitive.index.TemporalQuery,
+                java.util.List<io.casehub.neocortex.cognitive.index.TemporalEntry>> index =
+                query -> temporalIndex.isResolvable() ? temporalIndex.get().query(query) : java.util.List.of();
+        return new io.casehub.neocortex.cognition.temporal.DefaultTemporalFocusOrchestrator(
+                index,
+                effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null,
+                java.time.Clock.systemUTC());
     }
 
+    /**
+     * Retrieves the agent's stored reflections when a memory store is available.
+     */
     @Produces
     @DefaultBean
     @Singleton
-    io.casehub.neocortex.cognition.temporal.ReflectionRetrievalOrchestrator reflectionRetrievalOrchestrator() {
+    io.casehub.neocortex.cognition.temporal.ReflectionRetrievalOrchestrator reflectionRetrievalOrchestrator(
+            Instance<io.casehub.neocortex.memory.CaseMemoryStore> memoryStore) {
+        if (memoryStore.isResolvable()) {
+            return new io.casehub.neocortex.cognition.temporal.DefaultReflectionRetrievalOrchestrator(memoryStore.get());
+        }
         return new io.casehub.neocortex.cognition.temporal.ReflectionRetrievalOrchestrator() {
             @Override
             public void tick(String agentId, String tenantId) {}

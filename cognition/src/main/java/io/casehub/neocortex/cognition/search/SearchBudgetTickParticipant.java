@@ -111,7 +111,7 @@ public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 
         // Channel modulation — additive, after base computation
         if (curiosityDrive != null && config.channelModulation() != null) {
-            var channel = curiosityDrive.lastChannel();
+            var channel = curiosityDrive.lastChannel(context.agentId());
             if (channel != null) {
                 var mod = config.channelModulation();
                 if (channel.focus() == CuriosityChannel.FocusType.SPECIFIC) {

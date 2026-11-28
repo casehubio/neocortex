@@ -71,7 +71,7 @@ public class CuriosityPromptSection implements CognitionPromptRenderer {
 
     @Override
     public @Nullable String render(CognitionRenderContext context) {
-        List<InformationGapScore> gaps = curiosityDrive.lastGaps();
+        List<InformationGapScore> gaps = curiosityDrive.lastGaps(context.agentId());
         if (gaps == null || gaps.isEmpty()) {return null;}
 
         String crystallised = readCrystallisedProse(context.agentId(), context.tenantId());
@@ -134,14 +134,14 @@ public class CuriosityPromptSection implements CognitionPromptRenderer {
             }
         }
 
-        appendBaselineDeviation(sb);
+        appendBaselineDeviation(sb, context.agentId());
         appendDriveRank(sb, context);
 
         return sb.toString().trim();
     }
 
-    private void appendBaselineDeviation(StringBuilder sb) {
-        double currentIntensity = curiosityDrive.lastGaps().stream()
+    private void appendBaselineDeviation(StringBuilder sb, String agentId) {
+        double currentIntensity = curiosityDrive.lastGaps(agentId).stream()
                                                 .limit(5)
                                                 .mapToDouble(InformationGapScore::gapIntensity)
                                                 .average().orElse(0.0);

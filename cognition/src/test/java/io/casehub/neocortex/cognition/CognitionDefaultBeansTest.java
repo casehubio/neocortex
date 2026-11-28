@@ -50,20 +50,27 @@ class CognitionDefaultBeansTest {
     }
 
     @Test
-    void temporalFocusOrchestratorProducesNoOp() {
+    void temporalFocusIsEmptyWithoutATemporalIndex() {
         var beans        = new CognitionDefaultBeans();
-        var orchestrator = beans.temporalFocusOrchestrator();
-        assertThat(orchestrator).isNotNull();
+        var orchestrator = beans.temporalFocusOrchestrator(unresolvable(), unresolvable());
         orchestrator.tick("agent", "tenant", Set.of());
-        assertThat(orchestrator.lastFocus()).isEmpty();
+        assertThat(orchestrator.lastFocus("agent", "tenant")).isEmpty();
     }
 
     @Test
-    void reflectionRetrievalOrchestratorProducesNoOp() {
+    void reflectionRetrievalIsEmptyWithoutAMemoryStore() {
         var beans        = new CognitionDefaultBeans();
-        var orchestrator = beans.reflectionRetrievalOrchestrator();
-        assertThat(orchestrator).isNotNull();
+        var orchestrator = beans.reflectionRetrievalOrchestrator(unresolvable());
         orchestrator.tick("agent", "tenant");
-        assertThat(orchestrator.lastReflections()).isEmpty();
+        assertThat(orchestrator.lastReflections("agent", "tenant")).isEmpty();
+    }
+
+    @Test
+    void reflectionRetrievalReadsTheStoreWhenOneExists() {
+        var beans = new CognitionDefaultBeans();
+        var store = mock(io.casehub.neocortex.memory.CaseMemoryStore.class);
+        var orchestrator = beans.reflectionRetrievalOrchestrator(resolvable(store));
+        assertThat(orchestrator)
+                .isInstanceOf(io.casehub.neocortex.cognition.temporal.DefaultReflectionRetrievalOrchestrator.class);
     }
 }
