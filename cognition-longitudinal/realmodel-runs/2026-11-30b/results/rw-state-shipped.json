@@ -1,0 +1,7 @@
+{
+  "trust" : 0.2700323223542058,
+  "wariness" : 0.569963837255023,
+  "prompt" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.46. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "block" : "Relationship with sam:\n- Trust: -0.46. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "matchesShipped" : true
+}

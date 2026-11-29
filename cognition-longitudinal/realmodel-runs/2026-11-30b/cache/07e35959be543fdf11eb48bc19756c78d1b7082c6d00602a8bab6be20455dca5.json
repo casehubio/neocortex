@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "02125f3739b030ec706fe3fdbc730fe9cb0d325fb694ab998bd4653b732a06db",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"That little phrase lands like a question I can't quite read, and my stomach tightens as I wonder whether Sam is teasing me or quietly marking me as out of step. I want to be accepted by the people around me, and I'm already scanning Sam's face for whether I've been judged. Given how wary I've become of Sam, I'm not sure which reading to trust.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and expression\",\n    \"avoidance\": \"further scrutiny of my outfit\"\n  }\n}",
+  "latencyMs" : 7767,
+  "apiMs" : 4239,
+  "inputTokens" : 3335,
+  "outputTokens" : 774,
+  "costUsd" : 7.5132E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

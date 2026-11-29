@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "02125f3739b030ec706fe3fdbc730fe9cb0d325fb694ab998bd4653b732a06db",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's message about the ten o'clock meeting lands with a small pull toward being included, but I notice I'm still checking what Sam's words might mean beyond the time. I'll show up and stay collaborative, though I want to confirm the details myself rather than take Sam's word for it.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": 0.2,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's message about the meeting time\",\n    \"approach\": \"the upcoming meeting\"\n  }\n}",
+  "latencyMs" : 6618,
+  "apiMs" : 3441,
+  "inputTokens" : 3332,
+  "outputTokens" : 666,
+  "costUsd" : 5.546E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

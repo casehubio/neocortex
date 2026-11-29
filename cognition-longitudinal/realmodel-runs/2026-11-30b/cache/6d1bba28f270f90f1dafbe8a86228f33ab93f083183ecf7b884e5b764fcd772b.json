@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's little jab lands on the outfit, and I feel a flicker of self-consciousness, a tightening in my chest. I don't want to be the one who's been made into a joke. Sam isn't someone I trust, so the remark reads as a dig rather than kindness, and I'm braced to be judged. Still, there's a pull toward smoothing things over, wanting to belong and not have this turn into friction.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"approach\": \"a conciliatory reply that restores easy rapport\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs" : 5687,
+  "apiMs" : 2450,
+  "inputTokens" : 3307,
+  "outputTokens" : 323,
+  "costUsd" : 5.1604E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

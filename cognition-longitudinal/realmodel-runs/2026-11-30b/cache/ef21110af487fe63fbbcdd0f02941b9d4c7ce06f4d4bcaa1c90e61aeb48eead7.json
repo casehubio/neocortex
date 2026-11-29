@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's little jab lands on the outfit, and my first flicker is a prickly sting, the sense that this is a dig wrapped in politeness. Given what Sam did before, I'm bracing rather than warming, and I feel a small pull to shrink back or to bristle a little. Mostly I just want to know what Sam actually means before I decide how much it matters.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"Sam's remark\", \"attending\": \"Sam's tone and intent\"}}",
+  "latencyMs" : 6290,
+  "apiMs" : 2243,
+  "inputTokens" : 3342,
+  "outputTokens" : 280,
+  "costUsd" : 3.6151E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

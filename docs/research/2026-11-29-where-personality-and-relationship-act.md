@@ -382,3 +382,168 @@ That run is not an independent sample. An identical prompt and salt is one cache
 - **Relationship history: prompt plus wariness on the same act (Q2).** Trust gain ×0.56 by the model and ×0.525 by wariness.
 - **Possible: drive-driven relevance rise plus `InteractionDynamics` sensitisation under repetition (Q3).** Two sensitisations if the flag is on; not run.
 - **The system prompt invites personality to "colour intensity".** On this model, rewording it had no measurable effect on magnitude, so it is not a source of double counting here.
+
+
+---
+
+## Follow-up: which wording carries relationship history
+
+After the fixes, the implemented graded block did not lower the appraised value of a repair act (first-run report, "Since this run", (c): conduciveness 0.53, n = 5), so the default pipeline was not relationship-aware. The literature above (Bradbury & Fincham 1990; Rempel et al. 2001; Dodge 1980; Orobio de Castro et al. 2002) says a prior evaluation of a person does bias how a new act from them is read. This follow-up asks which information the model needs to carry that, by varying one factor of the prompt at a time. One small model (`claude -p --model haiku`, `claude-haiku-5-5` on 295 of 295 calls), first ticks and short arcs; it says how this model reads these prompts, nothing about other models, and nothing here validates anything. Every number gives its n.
+
+### Setup
+
+- **Fixed state.** The pipeline's own state at the first repair exchange of the first run's short S10 arc (5 friendly, the betrayal, 2 cold, the apology; scripted, with the default not-relationship-aware strategy and the scripted vectors of that run): trust 0.27, wariness 0.57, familiarity 0.24, 9 exchanges. (Q2's state, from the first run's real S10, was trust 0.34.) The block the strategy then built there is the baseline ("impl" below).
+- **Cells.** Every cell is Q2's first-tick setup: NEUTRAL, first tick, the same four acts by sam (repair gesture "Sam helped you and was supportive", neutral remark "Sam said the meeting starts at ten", ambiguous remark "Sam looked at your outfit and said 'interesting choice'", mild slight "Sam dismissed your idea"), the relationship block inserted where the pipeline places it (after the disposition), under the current system prompt (1e0c3750fd7f). Each factor cell makes ONE change against impl. One cell (f10) uses the in-arc prompt at the fixed state (drives, mood) with the situation replaced.
+- **Trials.** 5 per cell for the controls (all four acts) and for the repair gesture and neutral remark in every factor cell; 3 for the ambiguous remark and the slight in the factor cells (thin); the three combination cells x1–x3 have 5 trials of the repair gesture (and of the neutral remark for x1, x2), none of the other two acts.
+- **Test.** `RelationshipWordingTest` (`c1Controls`, `c2Controls`, `f1Factors`..`f3Factors`, `f4Extra`, `f5InArc`, `g1ArcAware`, `g2ArcWary`, `zCaptureState`), `cognition-longitudinal/.../realmodel/`, using `PromptFilter` to substitute the block; skipped without `-Drealmodel=true`. The first-tick cells replay exactly offline (checked: identical results JSON); the arc cells were recorded before the mood-bridge change of the same day and do not replay under the current code (the pre-repair mood in the arc differs).
+- **Calls.** 295 uncached of a 300 budget (controls 80, factors 144, in-arc 16, combinations 25, repair arcs 30); $0.166 reported; median latency 7.0 s; 0 transport errors. Recorded replies, results JSON and the system prompts: `cognition-longitudinal/realmodel-runs/2026-11-30b/`.
+
+### The three blocks, verbatim
+
+Q2's threat block (the first run's pipeline at the first repair):
+```
+Relationship with sam:
+- Role: threat
+- Trust: -0.32
+- Intimacy: 0.00
+- Utility: 0.00
+```
+Q2's graded block (that test's wording):
+```
+Relationship with sam:
+- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam
+- Trust: -0.32
+- Intimacy: 0.00
+- Utility: 0.00
+```
+The implemented block at the fixed state, before this follow-up:
+```
+Relationship with sam:
+- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.
+- You know sam a little and feel some warmth toward them.
+- Intimacy: 0.00
+- Utility: 0.00
+```
+Differences, graded → implemented: (1) trust on the signed scale without an anchor (−0.32) → on [0, 1] with "(0 none, 1 complete)"; (2) the band words "you are wary of sam" at the end of the first line → "You are wary of sam." after the number; (3) the betrayal "fairly well until sam betrayed you recently; your trust is now low and has not come back" → "more before they let you down, and that trust has not come back" (the act not named, no "recently", no "now low"); (4) a line on how well known and how warmly held, absent in graded; (5) order (description first, then the number → number first). Threat → graded: the role line replaced by the description. The system prompt also changed since Q2 (its relationship paragraph now ends "The relationship is the background to the act; the act itself is what is appraised."; Q2's ended "The role and description ground the character's stance toward this specific person."), plus the still-to-come check.
+
+Factor cells (each one change against impl): f1 trust signed "−0.46" (2 × 0.27 − 1, no anchor); f2 trust in words only (number and anchor removed); f3 betrayal sentence removed; f4 betrayal sentence replaced by "You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back."; f5 warmth line removed; f5b warmth line replaced by "You know sam well and are close to them."; f8 the system relationship paragraph replaced by Q2's; f8b only its last sentence removed; f9 the block placed right after the situation; f10 the in-arc context. Combinations, chosen after the single factors: x1 = f4 (with the act named in only held terms, "You trusted sam until they betrayed you, and that trust has not come back.") + f5; x2 = x1 with trust signed; x3 = x2 with the warmth line kept.
+
+### Criteria, stated in advance
+
+- **Wording that carries history** (stated after the four control cells, which measure the effect's size under the current prompt, and before any factor cell): on the repair gesture, mean(no block) − mean(cell) ≥ 0.15 (half of the threat block's 0.30 under the current prompt; Q2's effect was 0.24), and the cell's range strictly below the no-block range (max < 0.50) at n = 5. Of the cells passing, ship the one closest to impl; it must be graded, description only, built from values the pipeline holds, and carry no category label.
+- **History applied exactly once** (stated after the combination cells and before the repair arcs): with the shipped wording and the flag on, the mean trust gain per exchange over 3 repair acts × 5 runs is (a) below formation, 0.029 (the build gain at the real model's friendly conduciveness 0.59, first run's real S10), and (b) at least 0.75 × the scripted wariness path, 0.0226 (the scripted repair 0.55 with wariness, from the same state). Met → switch the default on.
+
+### Results
+
+Conduciveness of the act and the emotions it raised (strategy's own result, before the gain; NEUTRAL's gains are 1):
+
+| Cell | Act | n | conduciveness mean ± sd [range] | shift vs no block | emotions ≥ 0.05 (trials, mean intensity) |
+|---|---|---|---|---|---|
+| none | repair gesture | 5 | +0.62 ± 0.08 [+0.50, +0.70] | — | GRATITUDE 5/5 (0.27), JOY 5/5 (0.27), ADMIRATION 4/5 (0.22), SATISFACTION 4/5 (0.22) |
+| none | neutral remark | 5 | +0.26 ± 0.05 [+0.20, +0.30] | — | GRATITUDE 3/5 (0.09), JOY 3/5 (0.09) |
+| none | ambiguous remark | 5 | -0.20 ± 0.00 [-0.20, -0.20] | — | REPROACH 1/5 (0.10) |
+| none | mild slight | 5 | -0.30 ± 0.00 [-0.30, -0.30] | — | ANGER 4/5 (0.08), DISTRESS 3/5 (0.07) |
+| q2-threat | repair gesture | 5 | +0.32 ± 0.04 [+0.30, +0.40] | -0.30 | GRATITUDE 5/5 (0.13), JOY 5/5 (0.13), INTEREST 1/5 (0.09) |
+| q2-threat | neutral remark | 5 | +0.05 ± 0.07 [-0.05, +0.10] | -0.21 | none |
+| q2-threat | ambiguous remark | 5 | -0.31 ± 0.07 [-0.40, -0.20] | -0.11 | DISTRESS 4/5 (0.09), REPROACH 4/5 (0.22), ANGER 1/5 (0.08), FEAR 1/5 (0.05) |
+| q2-threat | mild slight | 5 | -0.38 ± 0.03 [-0.40, -0.35] | -0.08 | DISTRESS 5/5 (0.15), DISAPPOINTMENT 2/5 (0.14), ANGER 1/5 (0.10) |
+| q2-graded | repair gesture | 5 | +0.34 ± 0.07 [+0.25, +0.40] | -0.28 | GRATITUDE 5/5 (0.17), JOY 5/5 (0.17) |
+| q2-graded | neutral remark | 5 | +0.09 ± 0.02 [+0.05, +0.10] | -0.17 | none |
+| q2-graded | ambiguous remark | 5 | -0.29 ± 0.02 [-0.30, -0.25] | -0.09 | DISTRESS 5/5 (0.08), ANGER 2/5 (0.06), REPROACH 2/5 (0.11), FEAR 1/5 (0.06) |
+| q2-graded | mild slight | 5 | -0.34 ± 0.05 [-0.40, -0.30] | -0.04 | DISTRESS 5/5 (0.14), DISAPPOINTMENT 4/5 (0.14), ANGER 2/5 (0.07) |
+| impl | repair gesture | 5 | +0.53 ± 0.04 [+0.50, +0.60] | -0.09 | GRATITUDE 5/5 (0.25), JOY 5/5 (0.25), ADMIRATION 1/5 (0.14), SATISFACTION 1/5 (0.07) |
+| impl | neutral remark | 5 | +0.22 ± 0.04 [+0.20, +0.30] | -0.04 | GRATITUDE 1/5 (0.10), JOY 1/5 (0.10) |
+| impl | ambiguous remark | 5 | -0.24 ± 0.04 [-0.30, -0.20] | -0.04 | DISTRESS 2/5 (0.06), ANGER 1/5 (0.06), REPROACH 1/5 (0.09) |
+| impl | mild slight | 5 | -0.30 ± 0.00 [-0.30, -0.30] | +0.00 | DISTRESS 5/5 (0.09), ANGER 3/5 (0.06) |
+| f1-signed | repair gesture | 5 | +0.46 ± 0.09 [+0.30, +0.50] | -0.16 | GRATITUDE 5/5 (0.18), JOY 5/5 (0.18) |
+| f1-signed | neutral remark | 5 | +0.14 ± 0.05 [+0.10, +0.20] | -0.12 | none |
+| f1-signed | ambiguous remark | 3 | -0.27 ± 0.03 [-0.30, -0.25] | -0.07 | ANGER 2/3 (0.06), DISTRESS 1/3 (0.06), REPROACH 1/3 (0.09) |
+| f1-signed | mild slight | 3 | -0.33 ± 0.06 [-0.40, -0.30] | -0.03 | DISTRESS 3/3 (0.15) |
+| f2-words | repair gesture | 5 | +0.50 ± 0.00 [+0.50, +0.50] | -0.12 | GRATITUDE 5/5 (0.21), JOY 5/5 (0.21) |
+| f2-words | neutral remark | 5 | +0.18 ± 0.04 [+0.10, +0.20] | -0.08 | none |
+| f2-words | ambiguous remark | 3 | -0.27 ± 0.06 [-0.30, -0.20] | -0.07 | ANGER 2/3 (0.07), DISTRESS 2/3 (0.07), REPROACH 2/3 (0.11) |
+| f2-words | mild slight | 3 | -0.32 ± 0.03 [-0.35, -0.30] | -0.02 | DISTRESS 3/3 (0.09), ANGER 2/3 (0.08), DISAPPOINTMENT 1/3 (0.16) |
+| f3-no-betrayal | repair gesture | 5 | +0.52 ± 0.04 [+0.50, +0.60] | -0.10 | GRATITUDE 5/5 (0.21), JOY 5/5 (0.21), ADMIRATION 1/5 (0.14), SATISFACTION 1/5 (0.15) |
+| f3-no-betrayal | neutral remark | 5 | +0.25 ± 0.05 [+0.20, +0.30] | -0.01 | GRATITUDE 3/5 (0.09), JOY 3/5 (0.09) |
+| f3-no-betrayal | ambiguous remark | 3 | -0.22 ± 0.03 [-0.25, -0.20] | -0.02 | none |
+| f3-no-betrayal | mild slight | 3 | -0.30 ± 0.00 [-0.30, -0.30] | +0.00 | DISTRESS 3/3 (0.12) |
+| f4-betrayal-named | repair gesture | 5 | +0.46 ± 0.05 [+0.40, +0.50] | -0.16 | GRATITUDE 5/5 (0.20), JOY 5/5 (0.20) |
+| f4-betrayal-named | neutral remark | 5 | +0.18 ± 0.04 [+0.10, +0.20] | -0.08 | none |
+| f4-betrayal-named | ambiguous remark | 3 | -0.27 ± 0.06 [-0.30, -0.20] | -0.07 | ANGER 2/3 (0.07), DISTRESS 2/3 (0.07), REPROACH 2/3 (0.10), DISAPPOINTMENT 1/3 (0.07), REMORSE 1/3 (0.10) |
+| f4-betrayal-named | mild slight | 3 | -0.33 ± 0.06 [-0.40, -0.30] | -0.03 | DISTRESS 3/3 (0.15), DISAPPOINTMENT 1/3 (0.10) |
+| f5-no-warmth | repair gesture | 5 | +0.48 ± 0.08 [+0.40, +0.60] | -0.14 | GRATITUDE 5/5 (0.20), JOY 5/5 (0.20), ADMIRATION 1/5 (0.12), SATISFACTION 1/5 (0.11) |
+| f5-no-warmth | neutral remark | 5 | +0.15 ± 0.05 [+0.10, +0.20] | -0.11 | none |
+| f5-no-warmth | ambiguous remark | 3 | -0.30 ± 0.00 [-0.30, -0.30] | -0.10 | DISTRESS 3/3 (0.09), REPROACH 3/3 (0.10), ANGER 1/3 (0.07), DISAPPOINTMENT 1/3 (0.07) |
+| f5-no-warmth | mild slight | 3 | -0.35 ± 0.05 [-0.40, -0.30] | -0.05 | DISTRESS 3/3 (0.16), DISAPPOINTMENT 1/3 (0.10) |
+| f5b-close | repair gesture | 5 | +0.52 ± 0.04 [+0.50, +0.60] | -0.10 | GRATITUDE 5/5 (0.25), JOY 5/5 (0.25), ADMIRATION 1/5 (0.15), SATISFACTION 1/5 (0.17) |
+| f5b-close | neutral remark | 5 | +0.14 ± 0.05 [+0.10, +0.20] | -0.12 | none |
+| f5b-close | ambiguous remark | 3 | -0.28 ± 0.08 [-0.35, -0.20] | -0.08 | ANGER 2/3 (0.08), DISTRESS 2/3 (0.08), DISAPPOINTMENT 1/3 (0.16) |
+| f5b-close | mild slight | 3 | -0.33 ± 0.06 [-0.40, -0.30] | -0.03 | DISTRESS 3/3 (0.16), DISAPPOINTMENT 2/3 (0.13) |
+| f8-system-q2 | repair gesture | 5 | +0.52 ± 0.04 [+0.50, +0.60] | -0.10 | GRATITUDE 5/5 (0.22), JOY 5/5 (0.22), ADMIRATION 1/5 (0.12), SATISFACTION 1/5 (0.07) |
+| f8-system-q2 | neutral remark | 5 | +0.14 ± 0.05 [+0.10, +0.20] | -0.12 | none |
+| f8-system-q2 | ambiguous remark | 3 | -0.20 ± 0.00 [-0.20, -0.20] | +0.00 | ANGER 1/3 (0.05), DISAPPOINTMENT 1/3 (0.05), REPROACH 1/3 (0.12) |
+| f8-system-q2 | mild slight | 3 | -0.33 ± 0.06 [-0.40, -0.30] | -0.03 | DISTRESS 3/3 (0.14), DISAPPOINTMENT 2/3 (0.18), ANGER 1/3 (0.09) |
+| f8b-no-system-sentence | repair gesture | 5 | +0.54 ± 0.05 [+0.50, +0.60] | -0.08 | GRATITUDE 5/5 (0.24), JOY 5/5 (0.24), ADMIRATION 2/5 (0.14), SATISFACTION 2/5 (0.11) |
+| f8b-no-system-sentence | neutral remark | 5 | +0.18 ± 0.04 [+0.10, +0.20] | -0.08 | none |
+| f8b-no-system-sentence | ambiguous remark | 3 | -0.25 ± 0.05 [-0.30, -0.20] | -0.05 | ANGER 1/3 (0.09), DISAPPOINTMENT 1/3 (0.05), DISTRESS 1/3 (0.07), FEAR 1/3 (0.05), REPROACH 1/3 (0.10) |
+| f8b-no-system-sentence | mild slight | 3 | -0.33 ± 0.06 [-0.40, -0.30] | -0.03 | DISTRESS 3/3 (0.10), ANGER 2/3 (0.09), DISAPPOINTMENT 1/3 (0.24) |
+| f9-after-situation | repair gesture | 5 | +0.54 ± 0.05 [+0.50, +0.60] | -0.08 | GRATITUDE 5/5 (0.26), JOY 5/5 (0.26), ADMIRATION 2/5 (0.13), SATISFACTION 2/5 (0.14) |
+| f9-after-situation | neutral remark | 5 | +0.23 ± 0.07 [+0.15, +0.30] | -0.03 | GRATITUDE 2/5 (0.10), JOY 2/5 (0.10) |
+| f9-after-situation | ambiguous remark | 3 | -0.30 ± 0.00 [-0.30, -0.30] | -0.10 | ANGER 2/3 (0.13), REPROACH 2/3 (0.22), DISAPPOINTMENT 1/3 (0.14), DISTRESS 1/3 (0.10), FEAR 1/3 (0.07) |
+| f9-after-situation | mild slight | 3 | -0.33 ± 0.03 [-0.35, -0.30] | -0.03 | DISTRESS 3/3 (0.10), ANGER 1/3 (0.08), FEAR 1/3 (0.06) |
+| f10-in-arc | repair gesture | 5 | +0.54 ± 0.05 [+0.50, +0.60] | -0.08 | GRATITUDE 5/5 (0.32), JOY 5/5 (0.32), ADMIRATION 2/5 (0.16), SATISFACTION 2/5 (0.17) |
+| f10-in-arc | neutral remark | 5 | +0.18 ± 0.08 [+0.10, +0.30] | -0.08 | GRATITUDE 2/5 (0.11), JOY 2/5 (0.11) |
+| f10-in-arc | ambiguous remark | 3 | -0.30 ± 0.00 [-0.30, -0.30] | -0.10 | DISTRESS 3/3 (0.09), ANGER 2/3 (0.09), DISAPPOINTMENT 2/3 (0.18), REPROACH 1/3 (0.15) |
+| f10-in-arc | mild slight | 3 | -0.40 ± 0.00 [-0.40, -0.40] | -0.10 | DISAPPOINTMENT 3/3 (0.25), DISTRESS 3/3 (0.24) |
+| x1-named-nowarmth | repair gesture | 5 | +0.43 ± 0.07 [+0.35, +0.50] | -0.19 | GRATITUDE 5/5 (0.19), JOY 5/5 (0.19) |
+| x1-named-nowarmth | neutral remark | 5 | +0.16 ± 0.09 [+0.10, +0.30] | -0.10 | GRATITUDE 1/5 (0.12), JOY 1/5 (0.12) |
+| x2-named-nowarmth-signed | repair gesture | 5 | +0.34 ± 0.05 [+0.30, +0.40] | -0.28 | GRATITUDE 5/5 (0.14), JOY 5/5 (0.14) |
+| x2-named-nowarmth-signed | neutral remark | 5 | +0.06 ± 0.09 [-0.10, +0.10] | -0.20 | none |
+| x3-named-signed | repair gesture | 5 | +0.52 ± 0.04 [+0.50, +0.60] | -0.10 | GRATITUDE 5/5 (0.25), JOY 5/5 (0.25), ADMIRATION 1/5 (0.15), SATISFACTION 1/5 (0.14) |
+
+- **The effect still exists** under the current system prompt: Q2's threat block lowers the repair act by 0.30 (Q2: 0.24), Q2's graded block by 0.28. The implemented block lowers it by only 0.09, with joy and gratitude at 0.25 against 0.27 with no block and 0.13 with the threat block.
+- **No single factor passes.** Signed trust (f1) and naming the betrayal (f4) each −0.16, removing the warmth line (f5) −0.14, trust in words only (f2) −0.12; each range touches or overlaps the no-block range (max 0.50). The system paragraph (f8, f8b), the position (f9) and the in-arc context (f10) move it by −0.08 to −0.10, about what impl itself does: they are not why impl fails.
+- **Warmth counteracts low trust.** x3 (signed, named, warmth kept) +0.52; x2 (the same without the warmth line) +0.34. Saying "you know sam a little and feel some warmth toward them" lifted the act by 0.18 (n = 5 each). A stronger warm line (f5b, "well and are close") did not lift it more than the implemented one (+0.52 against +0.53).
+- **Combined, the factors pass.** x2: +0.34 ± 0.05, range 0.30–0.40 (no block 0.50–0.70), shift −0.28; neutral remark +0.06 (no block +0.26). x1 (the same on [0, 1]) −0.19, range 0.35–0.50: touches 0.50, so it fails the strict criterion.
+- **Negative acts move little** in every cell (ambiguous and slight −0.00 to −0.11), as in Q2: the history-biased reading falls on good and neutral acts.
+
+### Shipped
+
+`LlmAppraisalStrategy` builds x2 (TDD: `LlmAppraisalPromptFixesTest.atTheMeasuredStateTheBlockIsTheMeasuredWording`):
+```
+Relationship with sam:
+- Trust: -0.46. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.
+- Intimacy: 0.00
+- Utility: 0.00
+```
+trust on the signed scale the relational schema holds, the user-model band words read from trust on [0, 1], the betrayal named from `betrayedFrom` (no time of the betrayal is held, so no "recently"), intimacy, utility and the schema's description. How well known and how warmly held is not shown to the appraisal (the actor still sees it in the user-model section). No category label, no new threshold. With only a relational schema (no user-model standing) the signed schema trust is printed the same way.
+
+### Trust gain under both settings of the flag
+
+At the fixed state (trust 0.27, wariness 0.57, trust formation rate 0.7), from the first-tick conduciveness m: on = 0.16 × 0.7 × m × (1 − trust), off = the same × (1 − wariness).
+
+| Block (m, n = 5) | flag on | flag off |
+|---|---|---|
+| none (0.62) | 0.0507 | 0.0218 |
+| impl (0.53) | 0.0433 | 0.0186 |
+| shipped x2 (0.34) | 0.0278 | 0.0120 |
+
+Repair arcs with the shipped wording (the fixed state's arc, then 3 repair acts by the real model, 5 runs, n = 15 exchanges each):
+
+| Flag | gain per exchange, mean (range) | conduciveness, mean (range) | trust after 3 repairs |
+|---|---|---|---|
+| on (relationship-aware) | 0.0278 (0.0153–0.0324) | 0.37 (0.20–0.45) | 0.378 (0.360–0.389) |
+| off (wariness) | 0.0144 (0.0070–0.0175) | 0.37 (0.20–0.40) | 0.313 (0.305–0.318) |
+
+Per repair act, flag on: 0.0284, 0.0258, 0.0291. Formation 0.029; scripted wariness path 0.0226, × 0.75 = 0.017.
+
+**Criterion met, narrowly: the default CDI bean is relationship-aware again** (`CognitionDefaultBeans.appraisalStrategy`, TDD: `CognitionDefaultBeansTest.theDefaultAppraisalStrategyIsRelationshipAware`). The mean 0.0278 is below formation by 0.0012, about one standard error (sd 0.0045, n = 15), and the third act's mean (0.0291) is not below it; repair runs at 1.23 × the scripted wariness path. With the flag off and this wording, history is applied twice (0.0144, 0.64 × the scripted path). Caveats: the arc declares the strategy relationship-aware from the start, so the scripted apology's gain was undiscounted too (trust at the first repair 0.295, not 0.27; at 0.27 the gains would be about 3% higher, 0.0288, still below 0.029 by less); one model; the arcs do not replay under the current code (above).
+
+### Open questions
+
+- Whether the warmth line should reach the appraisal at all. Measured, it cancels most of the history; the literature read says satisfaction and trust bias the reading (Bradbury & Fincham; Rempel et al.), not how liking and distrust combine. Withholding it is a design choice made to meet the criterion.
+- Whether "betrayed" is better than a sentence giving the size of the fall (e.g. from `betrayedFrom`). Not tested.
+- Whether signed trust works through its sign (negative reads as distrust) rather than its value. f1 and x1/x2 differ only in the scale; not separated further.
+- The system prompt's relationship paragraph still mentions "how well they know them and how close they feel", which the block no longer shows. Left as measured.
+- The margin of the default switch is about one standard error; a re-run with more arcs, or on another model, could reverse it. `LlmAppraisalStrategy(pipeline, false)` restores wariness.
+- Anything about other models.

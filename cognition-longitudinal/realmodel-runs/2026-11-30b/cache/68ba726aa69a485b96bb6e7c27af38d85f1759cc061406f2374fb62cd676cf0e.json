@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's little remark lands on me like a small prick. I feel my shoulders tighten and a flush of self-consciousness, though I'm not sure yet whether it's a jab or just a shrug. Sam is someone I like a bit, so I want to be understood, but I don't fully trust the tone, so I'm bracing to see where it goes.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam's tone and face, to read whether the comment was a jab\", \"approach\": \"a light, friendly reply that invites Sam to say more\", \"avoidance\": \"the sting of being judged for my outfit\"}}",
+  "latencyMs" : 5828,
+  "apiMs" : 2268,
+  "inputTokens" : 3338,
+  "outputTokens" : 314,
+  "costUsd" : 5.1774E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

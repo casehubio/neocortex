@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "7891fc67ba5d96d51201145f574cd2fa1176b26a17335853ba3c6844c2228561",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's comment stings a little, a flicker of exposure that I'm being looked at and found slightly off. I want to be liked by them and to stay in good standing with the group, so I feel a small pull to smooth it over and maybe explain or adjust. But with trust already dented, I'm not sure whether the remark was a jab or just honest curiosity, so I hold back a bit.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"repairing the warmth with Sam\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs" : 5560,
+  "apiMs" : 2357,
+  "inputTokens" : 3322,
+  "outputTokens" : 293,
+  "costUsd" : 3.6800000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.46. You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"That little comment lands in my chest like a small cold drop, and I feel my shoulders tighten as I wonder what Sam really meant. I want to be seen and accepted here, and 'interesting choice' sounds like a verdict I can't read. Given how Sam has let me down before, I'm not sure whether this was teasing or a quiet dig.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": -0.25,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.15,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.85,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and expression\",\n    \"avoidance\": \"further social judgment about my outfit\"\n  }\n}",
+  "latencyMs" : 7252,
+  "apiMs" : 3919,
+  "inputTokens" : 3346,
+  "outputTokens" : 728,
+  "costUsd" : 5.8498E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

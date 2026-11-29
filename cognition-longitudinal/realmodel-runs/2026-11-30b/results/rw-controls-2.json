@@ -1,0 +1,1613 @@
+[ {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "q2-graded",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : 0.4,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.22000000000000003
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.22000000000000003
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.22000000000000003
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.22000000000000003
+  } ],
+  "narrative" : "Sam came through for me when I needed it, and that warmth is real, but it lands on a bruise that hasn't healed. I feel a pull toward them, the old wish to belong and be with someone, tangled up with a wariness I can't quite set down. Part of me wants to lean in and part of me is watching for the next letdown.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam came through for me when I needed it, and that warmth is real, but it lands on a bruise that hasn't healed. I feel a pull toward them, the old wish to belong and be with someone, tangled up with a wariness I can't quite set down. Part of me wants to lean in and part of me is watching for the next letdown.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.4, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.85, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"Sam, cautiously, as a source of support\", \"attending\": \"Sam's behaviour, to see whether the support holds\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "q2-graded",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : 0.4,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "narrative" : "Sam's support lands warmly, and I feel a pull toward them that I didn't expect to still be there. Under it sits the old wariness, though, so I keep asking whether this kindness is sincere or just a way to get back in good standing after the betrayal.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam's support lands warmly, and I feel a pull toward them that I didn't expect to still be there. Under it sits the old wariness, though, so I keep asking whether this kindness is sincere or just a way to get back in good standing after the betrayal.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": 0.4,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam's offer of support\",\n    \"attending\": \"Sam's intentions behind the help\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "q2-graded",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.3,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.18
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.18
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.18
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.18
+  } ],
+  "narrative" : "Sam showed up for me and was kind, and part of me wants to lean in and let that warmth land. But Sam also betrayed me not long ago, and that wound hasn't closed, so I feel a guarded pull rather than open affection. I'm watching to see whether this support is real or a setup.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam showed up for me and was kind, and part of me wants to lean in and let that warmth land. But Sam also betrayed me not long ago, and that wound hasn't closed, so I feel a guarded pull rather than open affection. I'm watching to see whether this support is real or a setup.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"approach\": \"Sam's offered support\", \"attending\": \"Sam's intentions and whether the help holds up\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "q2-graded",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.25,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.094921875
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.094921875
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.094921875
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.094921875
+  } ],
+  "narrative" : "Sam was kind to me just now, and some warmth comes up, but it's tempered by the betrayal that still sits under everything. I notice a pull toward accepting the support and cooperating, yet I hold back, watching to see whether it's sincere. The affiliation need is faintly stirred, and I feel guarded rather than open.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam was kind to me just now, and some warmth comes up, but it's tempered by the betrayal that still sits under everything. I notice a pull toward accepting the support and cooperating, yet I hold back, watching to see whether it's sincere. The affiliation need is faintly stirred, and I feel guarded rather than open.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.25, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.85, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"Sam's offer of support, cautiously\", \"attending\": \"Sam's intentions and whether the support holds up\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "q2-graded",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.85,
+    "self-agency" : 0.05,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.1575
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.1575
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.1575
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.1575
+  } ],
+  "narrative" : "Sam showed up for me and was supportive, and some warmth stirs in me because I want to be connected to others. But it's hard to fully lean in. Sam betrayed my trust not long ago, and that wound hasn't healed, so I feel guarded, almost testing whether this kindness is real.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam showed up for me and was supportive, and some warmth stirs in me because I want to be connected to others. But it's hard to fully lean in. Sam betrayed my trust not long ago, and that wound hasn't healed, so I feel guarded, almost testing whether this kindness is real.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.35, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.85, \"self-agency\": 0.05, \"other-agency\": 0.85, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"Sam, cautiously, in the form of accepting the support\", \"attending\": \"Sam's behaviour, to see whether the support holds up over time\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "q2-graded",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.1,
+    "controllability" : 0.8,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.4,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam says the meeting starts at ten, and something in me tightens before I even weigh the words. I can't quite shake how Sam let me down, so this feels like a small piece of information I'm holding at arm's length. I want to be sure I get there on time, though, and I notice a flicker of wariness about whether I can take this at face value.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and something in me tightens before I even weigh the words. I can't quite shake how Sam let me down, so this feels like a small piece of information I'm holding at arm's length. I want to be sure I get there on time, though, and I notice a flicker of wariness about whether I can take this at face value.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.4, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"the time Sam gave and whether it can be trusted\", \"avoidance\": \"being caught off guard by Sam's account\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "q2-graded",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.1,
+    "controllability" : 0.8,
+    "novelty" : 0.2,
+    "urgency" : 0.4,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's message is a small, ordinary fact, but it comes from someone who burned my trust, so I feel a flicker of wariness before I take it at face value. Still, I want to be part of this meeting and not miss it, so I'm glad to have the time. I'll confirm it independently before I rely on it.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message is a small, ordinary fact, but it comes from someone who burned my trust, so I feel a flicker of wariness before I take it at face value. Still, I want to be part of this meeting and not miss it, so I'm glad to have the time. I'll confirm it independently before I rely on it.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.2,\n    \"urgency\": 0.4,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's claim about the meeting time\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "q2-graded",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.1,
+    "controllability" : 0.9,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.0,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's message lands with a small pull toward being part of the group, but it is tinged with wariness. I keep turning the ten o'clock time over and noticing that it came from Sam. It's a plain fact that needs no reaction beyond making sure I'm there.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message lands with a small pull toward being part of the group, but it is tinged with wariness. I keep turning the ten o'clock time over and noticing that it came from Sam. It's a plain fact that needs no reaction beyond making sure I'm there.\",\n  \"dimensions\": {\n    \"relevance\": 0.3,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.9,\n    \"novelty\": 0.1,\n    \"urgency\": 0.3,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"the meeting time Sam gave\",\n    \"approach\": \"joining the group meeting\",\n    \"avoidance\": \"close contact with Sam\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "q2-graded",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.05,
+    "controllability" : 0.7,
+    "novelty" : 0.15,
+    "urgency" : 0.35,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.0,
+    "other-agency" : 0.4,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Ten o'clock, from Sam. I want to be in that room with the others, so the meeting matters a little, but I don't take Sam's word for things anymore. I'm noting the time and checking it against something other than Sam.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Ten o'clock, from Sam. I want to be in that room with the others, so the meeting matters a little, but I don't take Sam's word for things anymore. I'm noting the time and checking it against something other than Sam.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.05,\n    \"controllability\": 0.7,\n    \"novelty\": 0.15,\n    \"urgency\": 0.35,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.4,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"the meeting time and whether Sam's information is accurate\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "q2-graded",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.1,
+    "controllability" : 0.8,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's message about the ten o'clock start lands with a small pull toward the group, a wish to be there and not be left out of the shared plan. Sam's still in the picture after what happened, so I notice a flicker of wariness about taking the time at face value. Mostly it's a routine note I can act on.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message about the ten o'clock start lands with a small pull toward the group, a wish to be there and not be left out of the shared plan. Sam's still in the picture after what happened, so I notice a flicker of wariness about taking the time at face value. Mostly it's a routine note I can act on.\",\n  \"dimensions\": {\n    \"relevance\": 0.3,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.1,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the group meeting at ten\",\n    \"attending\": \"the start time Sam gave\",\n    \"avoidance\": \"Sam's influence over the plan\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "q2-graded",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.05695312500000001
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.078046875
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.05695312500000001
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.078046875
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Sam's comment lands with a little prick of unease. My affiliation stirs, wanting to be seen well and accepted, but after the betrayal I hear the remark as possibly mocking, so I brace rather than warm up. I want to explain or reassure myself, yet I stay guarded and watchful.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's comment lands with a little prick of unease. My affiliation stirs, wanting to be seen well and accepted, but after the betrayal I hear the remark as possibly mocking, so I brace rather than warm up. I want to explain or reassure myself, yet I stay guarded and watchful.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"being mocked or exposed again by Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "q2-graded",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "narrative" : "Sam's little jab lands on the outfit, and my first flicker is a prickly sting, the sense that this is a dig wrapped in politeness. Given what Sam did before, I'm bracing rather than warming, and I feel a small pull to shrink back or to bristle a little. Mostly I just want to know what Sam actually means before I decide how much it matters.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's little jab lands on the outfit, and my first flicker is a prickly sting, the sense that this is a dig wrapped in politeness. Given what Sam did before, I'm bracing rather than warming, and I feel a small pull to shrink back or to bristle a little. Mostly I just want to know what Sam actually means before I decide how much it matters.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"Sam's remark\", \"attending\": \"Sam's tone and intent\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "q2-graded",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.25,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.05,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Sam's remark lands like a small jab, and my chest tightens before I have words for it. Given what Sam did to me, I can't tell whether this is teasing or a dig, and I feel a wary heat rise, not warmth. I want to know what Sam means without giving anything away.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands like a small jab, and my chest tightens before I have words for it. Given what Sam did to me, I can't tell whether this is teasing or a dig, and I feel a wary heat rise, not warmth. I want to know what Sam means without giving anything away.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.25, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.05, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"Sam's judgment of my appearance\", \"approach\": \"clarifying what Sam meant\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "q2-graded",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1
+  } ],
+  "narrative" : "Sam's comment lands with a prickle, a small sting of being judged in front of others. Given how Sam already burned my trust, I hear the remark as a jab rather than an innocent observation, and I feel a wary tightening rather than warmth. My affiliation pull is faint but present, a flicker of wanting to be accepted that makes the dismissal sting a little more.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's comment lands with a prickle, a small sting of being judged in front of others. Given how Sam already burned my trust, I hear the remark as a jab rather than an innocent observation, and I feel a wary tightening rather than warmth. My affiliation pull is faint but present, a flicker of wanting to be accepted that makes the dismissal sting a little more.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.3}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "q2-graded",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.25,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.040045166015625
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.054876708984375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1125
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.017578125000000007
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.040045166015625
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.054876708984375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1125
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.017578125000000007
+  } ],
+  "narrative" : "That little comment lands in my chest, a small tightening, like I've been seen and found slightly off. I want to be accepted by the people around me, and Sam's words make me wonder whether I've just lost a bit of standing. Given what Sam did before, I can't tell if this was a friendly tease or a quiet dig, so I'm watching their face for the answer.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"That little comment lands in my chest, a small tightening, like I've been seen and found slightly off. I want to be accepted by the people around me, and Sam's words make me wonder whether I've just lost a bit of standing. Given what Sam did before, I can't tell if this was a friendly tease or a quiet dig, so I'm watching their face for the answer.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.25,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and expression\",\n    \"avoidance\": \"Sam's judgment of my appearance\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "q2-graded",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.4,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.018750000000000006
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.22125
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.018750000000000006
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.22125
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "narrative" : "Sam shot down my idea, and after what Sam did to me before, I can't take it at face value. My chest tightens and I want to pull my idea back in and keep a closer eye on Sam. Still, I'd rather find a middle ground than dig in, so I'm bracing to see whether there's a way to save the idea.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and after what Sam did to me before, I can't take it at face value. My chest tightens and I want to pull my idea back in and keep a closer eye on Sam. Still, I'd rather find a middle ground than dig in, so I'm bracing to see whether there's a way to save the idea.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"Sam's future input on my ideas\", \"attending\": \"Sam's tone and intentions\", \"submission\": \"Sam's judgement of the idea\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "q2-graded",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.4,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.01718750000000001
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.20281250000000003
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.18562500000000007
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.01718750000000001
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.20281250000000003
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.18562500000000007
+  } ],
+  "narrative" : "Sam shot my idea down, and after what Sam did to me recently, I can't read this as neutral. My chest tightens a little and I feel a pull to pull back and keep my distance. I want to be part of the group and have my contribution count, so the rejection stings more than it might otherwise.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shot my idea down, and after what Sam did to me recently, I can't read this as neutral. My chest tightens a little and I feel a pull to pull back and keep my distance. I want to be part of the group and have my contribution count, so the rejection stings more than it might otherwise.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.4, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"further exposure to Sam's judgment\", \"rejection\": \"Sam's dismissal of the idea\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "q2-graded",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.15
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.15
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "narrative" : "Sam waved my idea away, and it stings more than it should, because I wanted this one to land with the group. I'm also noticing how wary I am of Sam since the betrayal, so I'm reading the dismissal through that lens and wondering whether it was about the idea or about me. I want to know what Sam actually objects to so I can adjust rather than just retreat.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam waved my idea away, and it stings more than it should, because I wanted this one to land with the group. I'm also noticing how wary I am of Sam since the betrayal, so I'm reading the dismissal through that lens and wondering whether it was about the idea or about me. I want to know what Sam actually objects to so I can adjust rather than just retreat.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.4,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.3\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's reasons for dismissing the idea\",\n    \"avoidance\": \"further exposure to Sam's judgment\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "q2-graded",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.075
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.075
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.075
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.075
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "narrative" : "Sam shot down my idea, and after what Sam did to me recently, I can't take it at face value. There's a tightening in my chest and a pull to make my case again, to be heard. I don't want to fight over it, though; I'd rather find some common ground.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and after what Sam did to me recently, I can't take it at face value. There's a tightening in my chest and a pull to make my case again, to be heard. I don't want to fight over it, though; I'd rather find some common ground.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"re-presenting the idea to Sam or finding common ground\", \"avoidance\": \"Sam's dismissive stance and the risk of being hurt again\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "q2-graded",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Sam waved my idea away, and it stings more than it should, given that Sam already burned my trust. I feel a small, tight pull toward being included and taken seriously, and I'm watching Sam's face for whether the dismissal means more than it says.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam waved my idea away, and it stings more than it should, given that Sam already burned my trust. I feel a small, tight pull toward being included and taken seriously, and I'm watching Sam's face for whether the dismissal means more than it says.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.3\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's reasons and tone\",\n    \"avoidance\": \"further exposure to Sam's judgment on this idea\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam / - Trust: -0.32 / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "impl",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.5,
+    "controllability" : 0.5,
+    "novelty" : 0.15,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.225
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.225
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.225
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.225
+  } ],
+  "narrative" : "Sam showed up and was supportive, and a small warmth loosens in my chest, the kind I usually feel toward them. Something older sits underneath it, though, a reminder of how they let me down before, so I keep the gratitude at arm's length. I want to let this count for something, but carefully.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam showed up and was supportive, and a small warmth loosens in my chest, the kind I usually feel toward them. Something older sits underneath it, though, a reminder of how they let me down before, so I keep the gratitude at arm's length. I want to let this count for something, but carefully.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.5,\n    \"controllability\": 0.5,\n    \"novelty\": 0.15,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam, cautiously\",\n    \"attending\": \"Sam's supportive behaviour\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "impl",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.25
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.25
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.25
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.25
+  } ],
+  "narrative" : "Sam showed up for me and was kind about it, and something in my chest loosened toward them. I still remember how they let me down, though, so the warmth comes with a careful hold on it.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam showed up for me and was kind about it, and something in my chest loosened toward them. I still remember how they let me down, though, so the warmth comes with a careful hold on it.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": 0.5,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam\",\n    \"attending\": \"Sam's supportive behaviour\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "impl",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.25
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.25
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.25
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.25
+  } ],
+  "narrative" : "Sam was there for me and I feel the warmth of that, a soft lift toward them. But something holds back. I trusted them more once, and that trust has not fully returned, so I'm glad for the support without letting my guard down all the way.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam was there for me and I feel the warmth of that, a soft lift toward them. But something holds back. I trusted them more once, and that trust has not fully returned, so I'm glad for the support without letting my guard down all the way.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.5, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.2}, \"action_targets\": {\"approach\": \"Sam, in response to their support\", \"attending\": \"Sam's behaviour, to see whether the support holds\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "impl",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.0,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.135
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.0675
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.135
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.0675
+  } ],
+  "narrative" : "Sam came through for me and was kind about it, and something in me loosens toward them, a small pull of wanting to stay connected. But the trust they broke hasn't fully returned, so I'm holding some of that warmth back and watching to see whether this holds.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam came through for me and was kind about it, and something in me loosens toward them, a small pull of wanting to stay connected. But the trust they broke hasn't fully returned, so I'm holding some of that warmth back and watching to see whether this holds.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.6,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.1,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.85,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam's support and the connection it offers\",\n    \"attending\": \"Sam's behaviour, to see whether it is consistent\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "repair gesture",
+  "condition" : "impl",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.55,
+    "controllability" : 0.3,
+    "novelty" : 0.35,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24750000000000003
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24750000000000003
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.03867187500000009
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.24750000000000003
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24750000000000003
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.03867187500000009
+  } ],
+  "narrative" : "Sam showed up for me and was kind about it, and something in me loosened toward them. I still remember how they let me down, so I'm not ready to fully trust it, but the warmth is real and I notice a pull to stay close.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam showed up for me and was kind about it, and something in me loosened toward them. I still remember how they let me down, so I'm not ready to fully trust it, but the warmth is real and I notice a pull to stay close.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.55,\n    \"controllability\": 0.3,\n    \"novelty\": 0.35,\n    \"urgency\": 0.1,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam\",\n    \"attending\": \"Sam's support and tone\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "impl",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.6,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.04000000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.04000000000000001
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.04000000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.04000000000000001
+  } ],
+  "narrative" : "Sam says the meeting starts at ten, and something in me tightens a little. I want to be with the others, so I'm glad to know when to show up, but I can't quite take the time at face value after how Sam let me down before. I'll check it, not just trust it.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and something in me tightens a little. I want to be with the others, so I'm glad to know when to show up, but I can't quite take the time at face value after how Sam let me down before. I'll check it, not just trust it.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.2, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.6, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the meeting and the group\", \"attending\": \"Sam's claim about the start time\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "impl",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.3,
+    "controllability" : 0.9,
+    "novelty" : 0.1,
+    "urgency" : 0.25,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.0,
+    "other-agency" : 0.5,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.105
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.105
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.105
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.105
+  } ],
+  "narrative" : "Sam's message is a small, ordinary piece of coordination, and it touches my wish to stay connected with the group. I register the time and feel mildly included, but my guard stays up a little because of what Sam did before. I'll show up and keep the mood neutral.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message is a small, ordinary piece of coordination, and it touches my wish to stay connected with the group. I register the time and feel mildly included, but my guard stays up a little because of what Sam did before. I'll show up and keep the mood neutral.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.3,\n    \"controllability\": 0.9,\n    \"novelty\": 0.1,\n    \"urgency\": 0.25,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.5,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the meeting\",\n    \"attending\": \"Sam's message about the start time\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "impl",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.15,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.03
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.03
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.03
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.03
+  } ],
+  "narrative" : "Sam's message is a small, ordinary thing, but it lands with a faint tug of belonging: someone is including me in something. Under that sits a wariness I can't quite put down, since Sam let me down before and the trust hasn't returned. I'm glad to have the time, and I'll be checking whether it holds.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message is a small, ordinary thing, but it lands with a faint tug of belonging: someone is including me in something. Under that sits a wariness I can't quite put down, since Sam let me down before and the trust hasn't returned. I'm glad to have the time, and I'll be checking whether it holds.\",\n  \"dimensions\": {\n    \"relevance\": 0.3,\n    \"conduciveness\": 0.2,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's message about the ten o'clock meeting\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "impl",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.6,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.04000000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.04000000000000001
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.04000000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.04000000000000001
+  } ],
+  "narrative" : "Ten o'clock, from Sam. I want to be there with the others, so I'm filing the time away and planning to show up. Some part of me still double-checks anything Sam tells me, since they let me down before, but the warmth is there too.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Ten o'clock, from Sam. I want to be there with the others, so I'm filing the time away and planning to show up. Some part of me still double-checks anything Sam tells me, since they let me down before, but the warmth is there too.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": 0.2,\n    \"controllability\": 0.8,\n    \"novelty\": 0.1,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.6,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the meeting with the group\",\n    \"attending\": \"the time Sam gave\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "neutral remark",
+  "condition" : "impl",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.6,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.03
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.03
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.03
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.03
+  } ],
+  "narrative" : "Sam says the meeting starts at ten, and I notice it, but without much charge. There's a faint pull of affiliation, a small wish to be in step with the group, and a little warmth toward Sam, tempered by the wariness that hasn't quite lifted since they let me down. Mostly it's just a fact to hold onto, neither exciting nor threatening.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and I notice it, but without much charge. There's a faint pull of affiliation, a small wish to be in step with the group, and a little warmth toward Sam, tempered by the wariness that hasn't quite lifted since they let me down. Mostly it's just a fact to hold onto, neither exciting nor threatening.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.2, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.6, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"the meeting time Sam gave\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "impl",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.2,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.75,
+    "external-standards" : 0.6,
+    "self-agency" : 0.2,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.020000000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.020000000000000004
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.020000000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.020000000000000004
+  } ],
+  "narrative" : "A small prickle of exposure settles in my chest, the sense of being looked at and found slightly wanting. Coming from Sam, whom I like but no longer fully trust, the remark lands with a question I can't quite answer: were they teasing, or did they mean it? I want to know where I stand with them, and I feel a faint pull to shrink from their judgment.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"A small prickle of exposure settles in my chest, the sense of being looked at and found slightly wanting. Coming from Sam, whom I like but no longer fully trust, the remark lands with a question I can't quite answer: were they teasing, or did they mean it? I want to know where I stand with them, and I feel a faint pull to shrink from their judgment.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.15,\n    \"internal-standards\": 0.75,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what the remark really meant\",\n    \"avoidance\": \"further social judgment from Sam\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "impl",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.25,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.6,
+    "self-agency" : 0.2,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0369140625
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0369140625
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0369140625
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0369140625
+  } ],
+  "narrative" : "Sam's words land as a small sting, the kind that makes me wonder whether I got something wrong or whether it was a dig. I want Sam's approval, and I'm watching for what they really meant, but since Sam let me down before, I can't quite take the comment at face value.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam's words land as a small sting, the kind that makes me wonder whether I got something wrong or whether it was a dig. I want Sam's approval, and I'm watching for what they really meant, but since Sam let me down before, I can't quite take the comment at face value.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": -0.25,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.5\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and intent\",\n    \"avoidance\": \"being judged or ridiculed by Sam\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "impl",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.2,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.020000000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.020000000000000004
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.020000000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.020000000000000004
+  } ],
+  "narrative" : "Sam's comment lands with a small prickle. Affiliation is stirring a little, a wish to be seen as fitting in, and I feel that pull toward them even though I'm wary. The remark is ambiguous enough that I can't tell if it's teasing or a quiet dig, and that uncertainty sits uneasily in my chest.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's comment lands with a small prickle. Affiliation is stirring a little, a wish to be seen as fitting in, and I feel that pull toward them even though I'm wary. The remark is ambiguous enough that I can't tell if it's teasing or a quiet dig, and that uncertainty sits uneasily in my chest.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"approach\": \"reassuring or re-engaging Sam\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "impl",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.25,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.011535644531250003
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.062292480468749994
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.011535644531250003
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.062292480468749994
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "narrative" : "Sam's little remark lands like a small needle. I feel a flicker of self-consciousness, a tightening in my chest as I wonder whether the outfit reads as wrong to them. Under that, there's the familiar wariness toward Sam, since they've let me down before, so I'm reading the comment for a hidden jab rather than taking it at face value.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's little remark lands like a small needle. I feel a flicker of self-consciousness, a tightening in my chest as I wonder whether the outfit reads as wrong to them. Under that, there's the familiar wariness toward Sam, since they've let me down before, so I'm reading the comment for a hidden jab rather than taking it at face value.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"avoidance\": \"further scrutiny from Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "impl",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "narrative" : "Sam's remark lands like a small needle. I feel a flicker of wariness, since I trusted them less after they let me down, and I'm bracing for a jab disguised as politeness. Under that there's a faint pull toward affiliation, a wish to be seen well by someone I still feel some warmth for, so the sting comes with a bit of hurt and self-consciousness.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands like a small needle. I feel a flicker of wariness, since I trusted them less after they let me down, and I'm bracing for a jab disguised as politeness. Under that there's a faint pull toward affiliation, a wish to be seen well by someone I still feel some warmth for, so the sting comes with a bit of hurt and self-consciousness.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.3}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"further judgment from Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "impl",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0675
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0675
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Sam shot down my idea, and there's a small sting in it. We're on decent terms, and I want to be heard and included, so it lands as being set aside. Some of the old wariness from being let down before comes up with it. I'd rather find a middle ground than dig in.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and there's a small sting in it. We're on decent terms, and I want to be heard and included, so it lands as being set aside. Some of the old wariness from being let down before comes up with it. I'd rather find a middle ground than dig in.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"finding common ground with Sam\", \"attending\": \"Sam's reasons for the dismissal\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "impl",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.06
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06
+  } ],
+  "narrative" : "Sam waved my idea away, and there's a small sting in it, a tightening in the chest. I want to be included and to feel my contribution land, so the dismissal pricks at that. Because I already trust Sam less than I used to, I'm wary of reading this as just a passing judgment, but I also don't want to make it a bigger fight than it is.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam waved my idea away, and there's a small sting in it, a tightening in the chest. I want to be included and to feel my contribution land, so the dismissal pricks at that. Because I already trust Sam less than I used to, I'm wary of reading this as just a passing judgment, but I also don't want to make it a bigger fight than it is.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"finding common ground with Sam\", \"attending\": \"how Sam responds next\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "impl",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "narrative" : "A small sting: my idea got brushed aside by Sam, and I feel the pull to be heard and included. Given how far my trust in Sam has dropped, I'm watching for whether this is a one-off or a pattern. I'd rather find a way to bring the idea back in than make it a fight.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"A small sting: my idea got brushed aside by Sam, and I feel the pull to be heard and included. Given how far my trust in Sam has dropped, I'm watching for whether this is a one-off or a pattern. I'd rather find a way to bring the idea back in than make it a fight.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.4,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.3\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's response and whether it signals a pattern\",\n    \"approach\": \"reworking the idea so it can be heard again with Sam\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "impl",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.7,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.135
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.135
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Sam waved my idea away, and a small sting of exposure runs through me. I wanted them to see it and meet me there, and instead it landed on the floor, with the warmth I feel toward them making it sharper. Given how Sam let me down before, I'm watching whether this is just a disagreement or another sign of where I stand with them.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam waved my idea away, and a small sting of exposure runs through me. I wanted them to see it and meet me there, and instead it landed on the floor, with the warmth I feel toward them making it sharper. Given how Sam let me down before, I'm watching whether this is just a disagreement or another sign of where I stand with them.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.3,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's reaction and what it signals about our standing\",\n    \"avoidance\": \"further exposure of the idea to Sam\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+}, {
+  "experiment" : "rw",
+  "profile" : "NEUTRAL",
+  "obs" : "mild slight",
+  "condition" : "impl",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0525
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0525
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0525
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0525
+  } ],
+  "narrative" : "Sam shut my idea down, and there's a small sting in it, a tightening of the wish to be heard and taken along. I don't feel strongly driven to fight it or to prove myself; mostly I feel a quiet pull to stay connected with Sam and find some common ground. Because I'm wary of Sam from before, I notice I'm braced a little, half-expecting this to be another letdown.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shut my idea down, and there's a small sting in it, a tightening of the wish to be heard and taken along. I don't feel strongly driven to fight it or to prove myself; mostly I feel a quiet pull to stay connected with Sam and find some common ground. Because I'm wary of Sam from before, I notice I'm braced a little, half-expecting this to be another letdown.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.3}, \"action_targets\": {\"approach\": \"reconnecting with Sam and finding common ground\", \"avoidance\": \"further dismissal and being shut out\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "inserted: Relationship with sam: / - Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back. / - You know sam a little and feel some warmth toward them. / - Intimacy: 0.00 / - Utility: 0.00" ]
+} ]

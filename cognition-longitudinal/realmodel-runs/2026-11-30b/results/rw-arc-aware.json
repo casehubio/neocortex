@@ -1,0 +1,445 @@
+[ {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r4",
+  "i" : 9,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "trustAfter" : 0.32629569149840965,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.5,
+    "novelty" : 0.25,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.41. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r4",
+  "i" : 10,
+  "trustBefore" : 0.32629569149840965,
+  "warinessBefore" : 0.5015681767844202,
+  "trustAfter" : 0.35270490039167196,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.4,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "HOPE",
+    "i" : 0.10124999999999999
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.62\n- autonomy: 0.17\n- competence: 0.18\n- curiosity: 0.29\n\nSituation:\nSam helped you and was supportive 2\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.32, dominance=-0.06\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.35. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r4",
+  "i" : 11,
+  "trustBefore" : 0.35270490039167196,
+  "warinessBefore" : 0.4489035182220561,
+  "trustAfter" : 0.3817037208541251,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.60\n- autonomy: 0.15\n- competence: 0.16\n- curiosity: 0.25\n\nSituation:\nSam helped you and was supportive 3\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.11, arousal=0.30, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.29. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r2",
+  "i" : 9,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "trustAfter" : 0.31839631099671595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.18
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.18
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.41. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r2",
+  "i" : 10,
+  "trustBefore" : 0.31839631099671595,
+  "warinessBefore" : 0.5186670919020709,
+  "trustAfter" : 0.3489321562640631,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.4,
+    "novelty" : 0.4,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "HOPE",
+    "i" : 0.06
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.61\n- autonomy: 0.17\n- competence: 0.17\n- curiosity: 0.29\n\nSituation:\nSam helped you and was supportive 2\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.08, arousal=0.32, dominance=-0.06\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.36. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r2",
+  "i" : 11,
+  "trustBefore" : 0.3489321562640631,
+  "warinessBefore" : 0.4564270408738224,
+  "trustAfter" : 0.37809999566343305,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.60\n- autonomy: 0.15\n- competence: 0.16\n- curiosity: 0.24\n\nSituation:\nSam helped you and was supportive 3\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.11, arousal=0.30, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.30. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r3",
+  "i" : 9,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "trustAfter" : 0.31839631099671595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.4,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.85,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.18
+  }, {
+    "type" : "HOPE",
+    "i" : 0.10124999999999999
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.18
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.41. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r3",
+  "i" : 10,
+  "trustBefore" : 0.31839631099671595,
+  "warinessBefore" : 0.5186670919020709,
+  "trustAfter" : 0.3336642336303895,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.2,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.06
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.06
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.61\n- autonomy: 0.17\n- competence: 0.18\n- curiosity: 0.30\n\nSituation:\nSam helped you and was supportive 2\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.07, arousal=0.32, dominance=-0.06\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.36. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r3",
+  "i" : 11,
+  "trustBefore" : 0.3336642336303895,
+  "warinessBefore" : 0.48754706638794665,
+  "trustAfter" : 0.3597845956720782,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.57\n- autonomy: 0.15\n- competence: 0.15\n- curiosity: 0.23\n\nSituation:\nSam helped you and was supportive 3\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.07, arousal=0.30, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.33. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r1",
+  "i" : 9,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "trustAfter" : 0.32629569149840965,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "HOPE",
+    "i" : 0.06
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.41. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r1",
+  "i" : 10,
+  "trustBefore" : 0.32629569149840965,
+  "warinessBefore" : 0.5015681767844202,
+  "trustAfter" : 0.3564776445192809,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.4,
+    "novelty" : 0.4,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "HOPE",
+    "i" : 0.018750000000000006
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.62\n- autonomy: 0.17\n- competence: 0.18\n- curiosity: 0.30\n\nSituation:\nSam helped you and was supportive 2\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.09, arousal=0.32, dominance=-0.06\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.35. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r1",
+  "i" : 11,
+  "trustBefore" : 0.3564776445192809,
+  "warinessBefore" : 0.4413799955702898,
+  "trustAfter" : 0.3889111712355091,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.45,
+    "controllability" : 0.5,
+    "novelty" : 0.4,
+    "urgency" : 0.15,
+    "internal-standards" : 0.85,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "HOPE",
+    "i" : 0.018750000000000006
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.60\n- autonomy: 0.15\n- competence: 0.16\n- curiosity: 0.25\n\nSituation:\nSam helped you and was supportive 3\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.12, arousal=0.30, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.29. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r5",
+  "i" : 9,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "trustAfter" : 0.32629569149840965,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.41. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r5",
+  "i" : 10,
+  "trustBefore" : 0.32629569149840965,
+  "warinessBefore" : 0.5015681767844202,
+  "trustAfter" : 0.35270490039167196,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.62\n- autonomy: 0.17\n- competence: 0.18\n- curiosity: 0.29\n\nSituation:\nSam helped you and was supportive 2\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.32, dominance=-0.06\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.35. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "aware" : true,
+  "wording" : "as-built",
+  "salt" : "r5",
+  "i" : 11,
+  "trustBefore" : 0.35270490039167196,
+  "warinessBefore" : 0.4489035182220561,
+  "trustAfter" : 0.3817037208541251,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.4,
+    "controllability" : 0.5,
+    "novelty" : 0.5,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "HOPE",
+    "i" : 0.15
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.12
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "sentUser" : "Drives:\n- affiliation: 0.60\n- autonomy: 0.15\n- competence: 0.15\n- curiosity: 0.24\n\nSituation:\nSam helped you and was supportive 3\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.12, arousal=0.30, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.29. You are wary of sam. You trusted sam until they betrayed you, and that trust has not come back.\n- Intimacy: 0.00\n- Utility: 0.00"
+} ]

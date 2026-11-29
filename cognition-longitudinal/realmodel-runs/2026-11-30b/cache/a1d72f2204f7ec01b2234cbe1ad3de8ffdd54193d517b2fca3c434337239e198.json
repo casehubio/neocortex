@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and there's a small sting of hurt in it, since I do feel some warmth toward them. Because our trust was already dented, I'm bracing a little, wondering whether this was a real judgment or another letdown. I'd rather find a way forward together than dig in, so my pull is toward talking it through.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"talking through the idea with Sam\", \"attending\": \"Sam's reasons and tone\"}}",
+  "latencyMs" : 7570,
+  "apiMs" : 2106,
+  "inputTokens" : 3348,
+  "outputTokens" : 270,
+  "costUsd" : 3.5619000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -73,4 +73,19 @@ class CognitionDefaultBeansTest {
         assertThat(orchestrator)
                 .isInstanceOf(io.casehub.neocortex.cognition.temporal.DefaultReflectionRetrievalOrchestrator.class);
     }
+
+    /**
+     * The default appraisal strategy declares that it reads the relationship, so a good exchange's trust gain is
+     * not discounted by wariness a second time (rationale §10.4). Switched after the follow-up wording run: with
+     * the measured wording, repair per exchange came out slower than formation and within the stated tolerance
+     * of the scripted wariness path (one small model, 3 repairs × 5 runs).
+     */
+    @Test
+    void theDefaultAppraisalStrategyIsRelationshipAware() {
+        var beans = new CognitionDefaultBeans();
+        beans.sessionPipelineInstance = resolvable(mock(io.casehub.platform.agent.session.SessionPipeline.class));
+        var strategy = beans.appraisalStrategy(java.time.Clock.systemUTC());
+        assertThat(strategy).isInstanceOf(io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy.class);
+        assertThat(((io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy) strategy).relationshipAware()).isTrue();
+    }
 }

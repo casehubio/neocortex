@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "02125f3739b030ec706fe3fdbc730fe9cb0d325fb694ab998bd4653b732a06db",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and it stings more because I already felt wary of them after they let me down before. There's a small pull toward them, a wish to be heard and to find common ground, but it's tangled up with a flat sense that my contribution didn't land. I want to smooth it over and find a way to bring the idea back in a form Sam can accept.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"finding common ground with Sam\", \"attending\": \"Sam's reasons for dismissing the idea\", \"submission\": \"Sam's judgment\"}}",
+  "latencyMs" : 5878,
+  "apiMs" : 2189,
+  "inputTokens" : 3324,
+  "outputTokens" : 292,
+  "costUsd" : 3.6657000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

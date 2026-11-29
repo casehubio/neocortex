@@ -360,14 +360,24 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
 
     /**
      * The relationship with the interaction partner, in graded terms (fix of first real-model run finding 6;
-     * report Q2). Trust as a number in [0, 1] with the banded wording the user-model section uses
-     * ({@link io.casehub.neocortex.cognition.prompt.UserModelPromptSection#describeTrust}, bands at the stage
-     * cut points), and whether a betrayal has not yet been recovered from; how well the other is known and
-     * how warmly held ({@code describeAcquaintance}); intimacy, utility and the schema's description as
-     * before. The category word of the relational schema's role ("threat", "ally", ...) is not shown: it
-     * is sticky (it changes only at distant trust thresholds) and, measured, added a negative reading of
-     * good and neutral acts beyond what the numbers said and doubled the between-trial noise. No new
-     * thresholds; description only.
+     * report Q2), in the wording measured to carry relationship history into the appraisal of an act
+     * (report {@code 2026-11-29-where-personality-and-relationship-act.md}, "Follow-up: which wording carries
+     * relationship history"; one small model, n = 5 per cell):
+     * <ul>
+     *   <li>trust on the signed scale the relational schema holds ({@code 2 × trust − 1}), followed by the
+     *       user-model band wording ({@link io.casehub.neocortex.cognition.prompt.UserModelPromptSection#describeTrust},
+     *       bands at the stage cut points, read from trust on [0, 1]);</li>
+     *   <li>an unrecovered betrayal named as what happened: the last bad exchange came from trust above the
+     *       prior and trust is still below what it was ({@link io.casehub.neocortex.cognition.usermodel.RelationalTrust#recovered});</li>
+     *   <li>intimacy, utility and the schema's description as before.</li>
+     * </ul>
+     * How well the other is known and how warmly held is not shown here (it is shown to the actor by the
+     * user-model section): measured, that line lifted the appraised value of a repair act from a partner who
+     * had betrayed the character back to about the level of no relationship block (0.52 with it against 0.34
+     * without, no block 0.62). The category word of the relational schema's role ("threat", "ally", ...) is
+     * not shown: it is sticky (it changes only at distant trust thresholds) and, measured, added a negative
+     * reading of good and neutral acts beyond what the numbers said and doubled the between-trial noise. No
+     * new thresholds; description only.
      */
     private static void appendRelationship(StringBuilder sb, AppraisalContext context) {
         if (!hasRelationship(context)) {return;}
@@ -377,16 +387,11 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
         sb.append("\n\nRelationship with ").append(who).append(":");
         var trust = standing != null ? standing.evidencedTrust() : null;
         if (trust != null) {
-            sb.append("\n- Trust: ").append(num(trust.value())).append(" (0 none, 1 complete). ")
-              .append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection.describeTrust(who, trust));
+            sb.append("\n- Trust: ").append(num(trust.signed())).append(". ")
+              .append(describeTrust(who, trust.value(), trust.recovered()));
         } else if (rel != null) {
             double t = (rel.trust() + 1.0) / 2.0;
-            sb.append("\n- Trust: ").append(num(t)).append(" (0 none, 1 complete). ")
-              .append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection.describeTrust(who, t, true));
-        }
-        if (standing != null && standing.profile() != null) {
-            sb.append("\n- ").append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection
-                                             .describeAcquaintance(standing.profile()));
+            sb.append("\n- Trust: ").append(num(rel.trust())).append(". ").append(describeTrust(who, t, true));
         }
         if (rel != null) {
             sb.append("\n- Intimacy: ").append(num(rel.intimacy()));
@@ -395,6 +400,19 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
                 sb.append("\n- ").append(rel.description());
             }
         }
+    }
+
+    /**
+     * The trust band in the user-model wording and, after a betrayal not yet recovered from, that sentence in
+     * the measured form: "You trusted X until they betrayed you, and that trust has not come back." The
+     * user-model section's "let you down" form did not lower the appraised value of a repair act at n = 5.
+     */
+    static String describeTrust(String who, double t, boolean recovered) {
+        String level = io.casehub.neocortex.cognition.prompt.UserModelPromptSection.describeTrust(who, t, true);
+        if (!recovered) {
+            level += " You trusted " + who + " until they betrayed you, and that trust has not come back.";
+        }
+        return level;
     }
 
     private static double clamp(double v) {

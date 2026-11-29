@@ -2,7 +2,6 @@ package io.casehub.neocortex.cognition.longitudinal;
 
 import io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -53,7 +52,7 @@ class S10RelationshipArcTest {
     void friendshipBuildsFamiliarityAndWarmMood() {
         // Was > 0.3. The friendly exchange's ADMIRATION was relevance x standards, 0.60 whatever the act;
         // it is now scaled by how good the act was (0.39), as pride is (finding 3), and the mood the
-        // friendship settles at is +0.27.
+        // friendship settles at was +0.27 (+0.20 on the re-based vectors).
         assertThat(rec.d(END_FRIENDLY, "P")).isGreaterThan(0.2);
         assertThat(rec.at(END_FRIENDLY).get("um_stage")).isEqualTo("friend");
     }
@@ -67,14 +66,15 @@ class S10RelationshipArcTest {
         assertThat(schemaAtEnd).as("relational schema").isNotNull();
     }
 
-    // FINDING 21 (emotion-mapper ramps, fix 5): mood right after the betrayal is +0.048, not below zero (it was
-    // -0.012, barely). The scripted betrayal's controllability 0.40 is exactly the fear limit, so since the
-    // ramps its bad share is half fear and half distress (0.40 each, with reproach 0.855) instead of distress
-    // 0.81; the mood bridge weights each emotion by intensity squared (pad scaled by intensity, averaged by
-    // intensity), so two halves push mood less than one whole (centre P -0.237 against -0.289). The drop from
-    // the friendly plateau is -0.21 (was -0.28). A real-model betrayal sits at controllability 0.32, outside
-    // the ramp (first real-model run).
-    @Disabled("FINDING 21: mood right after the betrayal +0.048 > 0; a threshold-split emotion pushes mood less (see comment)")
+    // Was FINDING 21 (emotion-mapper ramps, fix 5): mood right after the betrayal was +0.048, above the resting
+    // level. Two causes, measured separately. (1) The mood bridge weighted each emotion by its own intensity, so a
+    // response split by a ramp pushed mood less than the same response felt whole: the scripted betrayal's
+    // controllability 0.40 sat on the fear limit, half fear and half distress. Pooling the members of one
+    // partition before the centre is taken (EmotionCentre.pooled) gives -0.089 here on the old vectors. (2) The
+    // scripted betrayal was unlike a real one (novelty 0.90 against 0.35, internal standards 1.0 against 0.55);
+    // re-based on the recorded replies (controllability 0.35, inside the ramp but off its centre) it is -0.146.
+    // The property: a betrayal by a friend takes mood below its resting level (0.0 for the neutral profile, S01),
+    // undoing the friendship's warmth (P +0.20 at the end of the friendly run), not only lowering it.
     @Test
     void moodIsBelowZeroRightAfterTheBetrayal() {
         assertThat(rec.d(AFTER_BETRAYAL, "P")).as("mood right after the betrayal").isLessThan(0.0);

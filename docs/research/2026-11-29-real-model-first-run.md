@@ -343,3 +343,5 @@ Carried forward from the second report's unsettled list, updated:
 - **New: threshold blends and mood.** A blended emotion moves mood less than a whole one (FINDING 21). Whether the mood bridge should weight by intensity rather than intensity squared is undecided.
 - **New: the peak label.** It flips more often with ramps. Consumers that read a single label (prompt wording, theory of mind) see more near-ties.
 - **Anything about other models.**
+
+Followed up since (one small model): the graded wording in `2026-11-29-where-personality-and-relationship-act.md`, "Follow-up: which wording carries relationship history" (a wording that lowers the repair act was found and shipped; the default bean is relationship-aware again, by a narrow margin); threshold blends and mood in rationale §3, "Split responses" (the bridge pools a split response; S10 FINDING 21 closed); the scripted vectors re-based on these recorded replies in the longitudinal audit, "Since this audit: scripted vectors re-based on recorded replies".

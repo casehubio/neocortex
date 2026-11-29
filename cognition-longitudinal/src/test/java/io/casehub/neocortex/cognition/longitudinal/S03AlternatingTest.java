@@ -26,7 +26,11 @@ class S03AlternatingTest {
 
     @BeforeAll
     static void run() {
-        var p = pipeline(Profiles.NEUTRAL, null);
+        // Equal and opposite by construction. Since the scripted vectors were re-based on recorded real-model
+        // replies the praise (conduciveness +0.55) and the dismissal (-0.30) are no longer mirrors, so the good
+        // event here is the re-based dismissal with the sign of its conduciveness flipped (Situations.register).
+        var p = pipeline(Profiles.NEUTRAL, m -> m.situation(Situations.MILD_POS,
+                new ScriptedModel.Dims(0.35, 0.30, 0.55, 0.20, 0.20, 0.80, 0.80, 0.10, 0.80)));
         capsAtStart = Scenarios.capsSummary(p);
         rec = Scenarios.run(p, "s03-alternating", TOTAL, MINUTE, alternating(STREAM), "sam");
     }

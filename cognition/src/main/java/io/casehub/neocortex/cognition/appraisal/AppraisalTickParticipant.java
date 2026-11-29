@@ -817,18 +817,9 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
     private void bridgeToMood(AppraisalResult result, CognitionTickContext context) {
-        if (result.emotions().isEmpty()) return;
-
-        double totalIntensity = result.emotions().stream()
-                .mapToDouble(CognitiveEmotion::intensity).sum();
-        if (totalIntensity <= 0) return;
-
-        double p = result.emotions().stream()
-                .mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / totalIntensity;
-        double a = result.emotions().stream()
-                .mapToDouble(e -> e.intensity() * e.pad().arousal()).sum() / totalIntensity;
-        double d = result.emotions().stream()
-                .mapToDouble(e -> e.intensity() * e.pad().dominance()).sum() / totalIntensity;
+        var centre = io.casehub.neocortex.cognition.mood.EmotionCentre.signal(result.emotions());
+        if (centre == null) return;
+        double p = centre[0], a = centre[1], d = centre[2];
 
         moodOrchestrator.record(
                 new MoodSignal.DirectShift(clamp(p), clamp(a), clamp(d), "appraisal-emotions"),

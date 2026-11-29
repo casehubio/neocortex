@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting. My affiliation is stirred a little, a quick wish to be seen as belonging and not as the odd one out. The words are ambiguous enough that I can't tell whether it's teasing or a dig, so there's a faint flush of self-consciousness and a pull to check how I'm coming across. Nothing about it threatens my goals or my sense of competence, so the feeling stays low and mostly social.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by it\", \"approach\": \"a friendly clarifying exchange with Sam\", \"avoidance\": \"the moment of being singled out\"}}",
+  "latencyMs" : 5750,
+  "apiMs" : 2463,
+  "inputTokens" : 3258,
+  "outputTokens" : 331,
+  "costUsd" : 3.8617E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

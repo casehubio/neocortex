@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's dismissal lands as a small sting, a tightening in my chest that they didn't want what I offered. I feel a pull to find out whether the idea is actually lost or whether I can get back on common ground with them. Sam already feels like someone to be wary of, so the moment makes me watch them more closely.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.4,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.3\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's reaction and what they actually object to\",\n    \"submission\": \"Sam's judgment of the idea\",\n    \"avoidance\": \"further exposure to Sam's rejection\"\n  }\n}",
+  "latencyMs" : 9900,
+  "apiMs" : 5862,
+  "inputTokens" : 3289,
+  "outputTokens" : 1131,
+  "costUsd" : 7.851500000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

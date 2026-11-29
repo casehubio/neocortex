@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Ten o'clock. Sam's words land in me with a small, careful tug of attention, the way any scheduling detail does. There's a faint warmth toward Sam underneath, but it's dimmed by the recent betrayal, so I hold the information at arm's length and check it rather than simply trusting it. I'm mostly just noting the time and wanting to be where I need to be, with a little affiliation pulling me toward showing up for the group.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.7, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"the meeting time Sam gave\", \"approach\": \"attending the meeting\"}}",
+  "latencyMs" : 5807,
+  "apiMs" : 2251,
+  "inputTokens" : 3358,
+  "outputTokens" : 303,
+  "costUsd" : 3.7203E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "7891fc67ba5d96d51201145f574cd2fa1176b26a17335853ba3c6844c2228561",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and something in me wants to lean in and make sure we're on the same page, since we're on the same team and I do like them. But I haven't forgotten the last time they let me down, so I'm holding the information at arm's length and double-checking it rather than just taking it at face value. It's a small, ordinary thing, nothing has gone wrong yet, and mostly I just want to show up prepared.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.5, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the meeting and preparing for it\", \"attending\": \"confirming the ten o'clock start with Sam\"}}",
+  "latencyMs" : 5935,
+  "apiMs" : 2131,
+  "inputTokens" : 3310,
+  "outputTokens" : 306,
+  "costUsd" : 3.7343E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

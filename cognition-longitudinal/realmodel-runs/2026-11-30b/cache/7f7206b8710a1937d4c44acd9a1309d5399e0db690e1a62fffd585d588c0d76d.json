@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "02125f3739b030ec706fe3fdbc730fe9cb0d325fb694ab998bd4653b732a06db",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Ten o'clock. I want to be with the others when the meeting starts, so the time lands as something I'd like to show up for. Sam's the one who told me, though, and after how they let me down, I'm checking the detail twice instead of just taking it on faith.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.85,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.6,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the group meeting at ten\",\n    \"attending\": \"the meeting time Sam gave\"\n  }\n}",
+  "latencyMs" : 8709,
+  "apiMs" : 4028,
+  "inputTokens" : 3328,
+  "outputTokens" : 725,
+  "costUsd" : 5.833E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

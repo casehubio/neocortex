@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's message is a small, practical thing, and it lands with a faint tug of wanting to be included. There's some warmth toward Sam, but I'm still a little guarded, so I notice the time and want to be sure I'm there on it. My attention settles on the meeting itself rather than on Sam.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.25,\n    \"controllability\": 0.85,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.6,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the upcoming meeting\"\n  }\n}",
+  "latencyMs" : 8113,
+  "apiMs" : 3778,
+  "inputTokens" : 3327,
+  "outputTokens" : 661,
+  "costUsd" : 5.511E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

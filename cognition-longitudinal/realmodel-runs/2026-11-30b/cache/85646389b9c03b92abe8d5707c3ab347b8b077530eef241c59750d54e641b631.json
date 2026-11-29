@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's 'interesting choice' lands with a small, prickly sting, the kind that makes me glance down at myself and wonder what they noticed. I can't tell if it was a dig or a joke, and with Sam I've learned not to assume the friendly reading. I want to stay close enough to the group that this doesn't become a rift, but I'm already bracing a little.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and expression\",\n    \"avoidance\": \"further scrutiny of my outfit from Sam\"\n  }\n}",
+  "latencyMs" : 7938,
+  "apiMs" : 4393,
+  "inputTokens" : 3299,
+  "outputTokens" : 787,
+  "costUsd" : 6.132500000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

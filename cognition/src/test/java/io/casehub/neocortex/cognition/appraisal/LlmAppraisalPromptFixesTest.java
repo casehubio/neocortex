@@ -127,12 +127,41 @@ class LlmAppraisalPromptFixesTest {
         String user = r.users.get(0);
         assertThat(user).contains("Relationship with sam:");
         assertThat(user).doesNotContain("Role").doesNotContain("threat");
-        assertThat(user).contains(String.format(java.util.Locale.ROOT, "- Trust: %.2f", standing.trust().value()));
-        assertThat(user).contains("You are wary of sam.")
-                        .contains("You trusted sam more before they let you down, and that trust has not come back.");
-        assertThat(user).contains("You know sam a little and feel some warmth toward them.");
+        // Trust on the signed scale the relational schema holds (2 × trust − 1), with the band wording.
+        assertThat(user).contains(String.format(java.util.Locale.ROOT, "- Trust: %.2f. You are wary of sam.",
+                                                standing.trust().signed()));
+        // The betrayal is named: a bad exchange from trust above the prior, not yet recovered from.
+        assertThat(user).contains("You trusted sam until they betrayed you, and that trust has not come back.");
+        assertThat(user).doesNotContain("let you down").doesNotContain("(0 none, 1 complete)");
+        // How well known and how warmly held is not shown to the appraisal (it lifted the appraised value of a
+        // good act from a distrusted partner back to the no-relationship level; follow-up wording run).
+        assertThat(user).doesNotContain("You know sam").doesNotContain("warmth");
         assertThat(EmergentLint.checkSubModelPrompt("appraisal", user, null).findings()).isEmpty();
         assertThat(r.systems.get(0)).doesNotContain("The role");
+    }
+
+    /**
+     * The block is the wording measured, on one small model, to lower the appraised value of a repair act from a
+     * partner who betrayed the character (follow-up wording run, cell x2: conduciveness 0.34 against 0.62 with no
+     * block, n = 5 each), at the state it was measured on.
+     */
+    @Test
+    void atTheMeasuredStateTheBlockIsTheMeasuredWording() {
+        var r = new Recording(REPLY, true);
+        var t = new RelationalTrust(0.27, 0.57, 9, T0, 0.62);
+        var profile = new UserProfile("ava", "sam", "t", "acquaintance", 0.24, 9, 6, 3, 0, T0, T0, null, null, null,
+                                      null, null, Map.of(), t);
+        var schema = new RelationalSchema("sam", "threat", t.signed(), 0.0, 0.0, null);
+        r.strategy.appraise(context(List.of(), null, null, schema, new PartnerStanding("sam", profile, t)));
+        String user = r.users.get(0);
+        String block = user.substring(user.indexOf("Relationship with sam:"));
+        int end = block.indexOf("\n\n");
+        if (end >= 0) {block = block.substring(0, end);}
+        assertThat(block).isEqualTo("Relationship with sam:\n"
+                                    + "- Trust: -0.46. You are wary of sam. You trusted sam until they betrayed you, "
+                                    + "and that trust has not come back.\n"
+                                    + "- Intimacy: 0.00\n"
+                                    + "- Utility: 0.00");
     }
 
     @Test
@@ -142,7 +171,7 @@ class LlmAppraisalPromptFixesTest {
                                                                                "She inherited everything you built."), null));
         String user = r.users.get(0);
         assertThat(user).doesNotContain("prey").doesNotContain("Role");
-        assertThat(user).contains("- Trust: 0.55").contains("You are unsure how far penelope can be trusted.");
+        assertThat(user).contains("- Trust: 0.10. You are unsure how far penelope can be trusted.");
         assertThat(user).contains("She inherited everything you built.");
     }
 

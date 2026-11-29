@@ -220,9 +220,10 @@ class LlmAppraisalStrategyTest {
         strategy.appraise(ctx);
 
         assertThat(capturedMessage[0]).contains("Relationship with penelope:");
-        // Graded description, no role word (fix 3a): signed trust 0.10 is 0.55 on [0, 1].
+        // Graded description, no role word (fix 3a): the signed trust the schema holds, with the band
+        // wording read from 0.55 on [0, 1].
         assertThat(capturedMessage[0]).doesNotContain("Role").doesNotContain("prey");
-        assertThat(capturedMessage[0]).contains("Trust: 0.55");
+        assertThat(capturedMessage[0]).contains("Trust: 0.10. You are unsure how far penelope can be trusted.");
         assertThat(capturedMessage[0]).contains("She inherited everything you built.");
     }
 

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's remark lands like a small jab, and my chest tightens a little. I want to be accepted by Sam, and this reads as a judgment on how I look, which stings more given that Sam has already let me down once. I don't want to lash out, but I feel guarded and a bit exposed.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs" : 5664,
+  "apiMs" : 1849,
+  "inputTokens" : 3369,
+  "outputTokens" : 261,
+  "costUsd" : 3.5190000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

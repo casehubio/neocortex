@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam came through for me when I needed it, and that warmth is real, but it lands on a bruise that hasn't healed. I feel a pull toward them, the old wish to belong and be with someone, tangled up with a wariness I can't quite set down. Part of me wants to lean in and part of me is watching for the next letdown.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.4, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.85, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"Sam, cautiously, as a source of support\", \"attending\": \"Sam's behaviour, to see whether the support holds\"}}",
+  "latencyMs" : 5423,
+  "apiMs" : 2357,
+  "inputTokens" : 3332,
+  "outputTokens" : 281,
+  "costUsd" : 5.0004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

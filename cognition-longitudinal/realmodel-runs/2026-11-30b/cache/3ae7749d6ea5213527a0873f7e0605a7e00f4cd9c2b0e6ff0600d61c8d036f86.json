@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Ten o'clock. Sam said it, and I hear it, but there's a flicker of wariness underneath, since Sam let me down recently and that hasn't fully healed. Still, a meeting time is a meeting time; I just want to note it and keep my footing. Some warmth lingers, and I'd rather not let the old hurt color a simple logistics message.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.7, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"Sam's message and the meeting time\", \"approach\": \"confirming the ten o'clock slot\"}}",
+  "latencyMs" : 5812,
+  "apiMs" : 2046,
+  "inputTokens" : 3358,
+  "outputTokens" : 285,
+  "costUsd" : 5.0724E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

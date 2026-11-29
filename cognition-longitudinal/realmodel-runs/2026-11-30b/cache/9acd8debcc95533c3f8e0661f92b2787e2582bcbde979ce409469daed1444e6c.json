@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam well and are close to them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam waved my idea off, and a small sting of being set aside lands in my chest. I want to stay close to them and keep us working together, but the old wariness makes me braced for it to happen again. I'm not going to fight it; I'd rather look for a version we can both live with.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.4,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.2\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's reaction and what they actually meant\",\n    \"approach\": \"finding common ground with Sam\",\n    \"avoidance\": \"further exposure to being dismissed\"\n  }\n}",
+  "latencyMs" : 7079,
+  "apiMs" : 3946,
+  "inputTokens" : 3340,
+  "outputTokens" : 744,
+  "costUsd" : 5.927300000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and a small sting of being left out settles in my chest. I want to be included, to have my contribution land with the group, and right now it didn't. Mostly I just feel a flat, wary tightening toward Sam, though it's faint.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.35, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.3}, \"action_targets\": {\"avoidance\": \"further exposure to Sam's dismissal\", \"attending\": \"Sam's response and whether the idea can be reframed\"}}",
+  "latencyMs" : 5739,
+  "apiMs" : 2010,
+  "inputTokens" : 3292,
+  "outputTokens" : 259,
+  "costUsd" : 3.4975E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

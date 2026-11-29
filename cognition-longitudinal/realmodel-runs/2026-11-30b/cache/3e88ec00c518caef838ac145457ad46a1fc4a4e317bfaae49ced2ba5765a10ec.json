@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"A small cold drop in my chest. I want Sam to like how I look, and 'interesting choice' lands as a verdict I can't read, so I'm already replaying their face and tone. Given how things stand between us, I can't tell whether it was teasing or a jab, and that uncertainty stings more than the words do. Part of me is curious what they actually meant.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.25,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.55,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's remark and tone\",\n    \"avoidance\": \"further scrutiny of my outfit by Sam\",\n    \"approach\": \"clarifying what Sam meant\"\n  }\n}",
+  "latencyMs" : 9015,
+  "apiMs" : 4889,
+  "inputTokens" : 3360,
+  "outputTokens" : 907,
+  "costUsd" : 8.1864E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

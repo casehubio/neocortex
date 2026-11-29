@@ -1026,6 +1026,92 @@ Finding 9, the last disabled finding. Rationale: cognitive-model rationale §10.
 
 Test status: 81 tests in the module, 80 pass, 1 skipped (`WorldDivergenceProbeTest`, opt-in with `-Dworld.probe=true`; not a finding). No FINDING test remains disabled.
 
+## Since this audit: scripted vectors re-based on recorded replies
+
+S10's FINDING 21 (mood above zero just after the betrayal, +0.048) could come from the script or from the mood bridge. Both were checked with numbers, both were changed, and the two changes were measured separately. Scripted models only in this module; the real-model numbers below are one small model (`claude -p --model haiku`), read from the recorded replies, no new calls.
+
+### (a) The script against what a real model returned
+
+Every recorded appraisal under `cognition-longitudinal/realmodel-runs/` (cache files of 2026-11-29, 2026-11-29b, 2026-11-30, 2026-11-30b) for the NEUTRAL profile on a first tick (mood at rest, disposition text present, no relationship block); FRIENDLY from the first run's real S10 arc (exchanges 1–5, mood rising, a positive relationship block from the 2nd); COLD ("Sam ignored your greeting") has no recorded counterpart and uses the interruption, the mapping the first run's probe used. Each cell: scripted value / real mean ± sd → the re-based value (mean on the model's 0.05 grid, half up). Bold: the scripted value lies more than 0.1 outside the recorded range.
+
+| Kind (recorded text) | n | rel | cond | ctrl | nov | urg | int-std | ext-std | self | other |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MILD_POS (praise) | 8 | 0.55 / 0.39±0.04 → 0.40 | 0.40 / 0.54±0.05 → 0.55 | 0.60 / 0.45±0.13 → 0.45 | 0.20 / 0.21±0.04 → 0.20 | 0.10 / 0.08±0.03 → 0.10 | 1.00 / 0.81±0.04 → 0.80 | 1.00 / 0.90±0.00 → 0.90 | 0.30 / 0.14±0.07 → 0.15 | **0.60** / 0.88±0.05 → 0.90 |
+| MILD_NEG (dismissed idea) | 10 | 0.55 / 0.37±0.04 → 0.35 | -0.40 / -0.29±0.02 → -0.30 | 0.60 / 0.53±0.08 → 0.55 | 0.20 / 0.20±0.00 → 0.20 | 0.10 / 0.20±0.03 → 0.20 | **1.00** / 0.78±0.04 → 0.80 | 1.00 / 0.82±0.04 → 0.80 | **0.30** / 0.10±0.00 → 0.10 | 0.60 / 0.79±0.03 → 0.80 |
+| NEUTRAL (weather) | 3 | **0.30** / 0.15±0.00 → 0.15 | 0.00 / -0.08±0.03 → -0.10 | 0.50 / 0.37±0.15 → 0.35 | 0.10 / 0.08±0.03 → 0.10 | 0.00 / 0.07±0.03 → 0.05 | 1.00 / 0.92±0.03 → 0.90 | 1.00 / 0.93±0.03 → 0.95 | **0.20** / 0.00±0.00 → 0.00 | **0.20** / 0.00±0.00 → 0.00 |
+| OVERWHELM (attack) | 13 | 1.00 / 0.92±0.03 → 0.90 | -0.95 / -0.82±0.04 → -0.80 | 0.10 / 0.29±0.05 → 0.30 | **0.90** / 0.42±0.09 → 0.40 | 0.95 / 0.95±0.00 → 0.95 | 1.00 / 0.77±0.09 → 0.75 | **1.00** / 0.16±0.11 → 0.15 | 0.10 / 0.00±0.00 → 0.00 | **0.80** / 1.00±0.01 → 1.00 |
+| AVERSIVE (insult) | 12 | **0.80** / 0.61±0.06 → 0.60 | -0.60 / -0.49±0.05 → -0.50 | 0.60 / 0.39±0.05 → 0.40 | 0.50 / 0.31±0.03 → 0.30 | 0.40 / 0.41±0.09 → 0.40 | 1.00 / 0.70±0.10 → 0.70 | 0.30 / 0.21±0.03 → 0.20 | 0.10 / 0.06±0.04 → 0.05 | 0.90 / 0.91±0.02 → 0.90 |
+| BETRAYAL (by a friend) | 8 | 0.95 / 0.85±0.05 → 0.85 | -0.85 / -0.71±0.04 → -0.70 | 0.40 / 0.35±0.05 → 0.35 | **0.90** / 0.34±0.09 → 0.35 | 0.60 / 0.49±0.06 → 0.50 | **1.00** / 0.55±0.15 → 0.55 | 0.10 / 0.24±0.05 → 0.25 | 0.05 / 0.03±0.03 → 0.05 | 0.95 / 0.96±0.02 → 0.95 |
+| COLD (stand-in: interruption) | 8 | **0.60** / 0.34±0.02 → 0.35 | **-0.35** / -0.18±0.04 → -0.20 | **0.50** / 0.75±0.05 → 0.75 | 0.20 / 0.19±0.02 → 0.20 | 0.20 / 0.19±0.04 → 0.20 | **1.00** / 0.80±0.05 → 0.80 | 0.60 / 0.57±0.09 → 0.55 | 0.10 / 0.09±0.02 → 0.10 | 0.80 / 0.88±0.04 → 0.90 |
+| APOLOGY | 3 | **0.70** / 0.45±0.00 → 0.45 | **0.45** / 0.60±0.00 → 0.60 | 0.60 / 0.53±0.06 → 0.55 | **0.60** / 0.18±0.03 → 0.20 | 0.20 / 0.08±0.03 → 0.10 | 1.00 / 0.88±0.03 → 0.90 | 0.80 / 0.90±0.00 → 0.90 | 0.10 / 0.20±0.10 → 0.20 | 0.90 / 0.77±0.06 → 0.75 |
+| REPAIR (help, no relationship block) | 10 | 0.60 / 0.42±0.05 → 0.45 | 0.55 / 0.58±0.08 → 0.60 | 0.70 / 0.40±0.10 → 0.40 | 0.30 / 0.20±0.00 → 0.20 | 0.10 / 0.10±0.02 → 0.10 | 1.00 / 0.92±0.04 → 0.90 | 1.00 / 0.92±0.04 → 0.90 | **0.30** / 0.09±0.03 → 0.10 | 0.80 / 0.89±0.03 → 0.90 |
+| FRIENDLY (in-arc, first run) | 5 | 0.60 / 0.53±0.06 → 0.55 | 0.65 / 0.59±0.02 → 0.60 | 0.70 / 0.46±0.09 → 0.45 | 0.30 / 0.29±0.06 → 0.30 | 0.10 / 0.12±0.03 → 0.10 | 1.00 / 0.87±0.04 → 0.85 | 1.00 / 0.92±0.03 → 0.90 | **0.30** / 0.10±0.00 → 0.10 | 0.80 / 0.87±0.03 → 0.85 |
+
+Not re-based: THREAT ("A stranger threatened you with danger"), no recorded reply. Recorded but with no scripted kind: the loss (n = 8), the good news (n = 8), the ambiguous remark (n = 13), the meeting remark (n = 10). Thin: NEUTRAL and APOLOGY (n = 3 each).
+
+Scripted values on a threshold or far outside the real range, as the first report flagged and more:
+- attack external standards 1.0 (real 0.16 ± 0.11): an armed attack coded as violating no norm, so no reproach; novelty 0.90 (real 0.42); other-agency 0.80 (real 1.00);
+- novelty of apology 0.60 and betrayal 0.90 (real 0.18 and 0.34), so hope and interest fired on scripted events and almost never on real ones;
+- internal standards 1.0 for every kind (real 0.55–0.92): self-blame and pride conditions never met by a scripted event; the real betrayal's 0.55 ± 0.15 is inside the remorse/shame ramp;
+- self-agency 0.20–0.30 for events the agent did not cause (real 0.00–0.15);
+- the cold exchange: relevance 0.60 (real 0.34), conduciveness −0.35 (real −0.18), controllability 0.50, the anger limit (real 0.75);
+- on a threshold: betrayal controllability 0.40 (the fear limit; real 0.35 ± 0.05), cold controllability 0.50 (anger), friendly conduciveness 0.65 and repair 0.55 (inside the admiration ramp at 0.6).
+- Re-based values that land on a threshold because the real mean does: insult controllability 0.40 (the fear limit; the first run's 3 trials gave 0.40 three times), friendly, apology and repair conduciveness 0.60 (admiration), the cold stand-in −0.20 (the valence limit), betrayal internal standards 0.55 (self-blame ramp).
+
+The re-based vectors are in one place, `Situations.register`, with the source text, runs and n beside each. The scripted model stays deterministic; the vectors carry no still-to-come check, so prospect weighting stays off for scripted events as before. The old vectors are kept as `Situations.registerBeforeRebase`, used only by the real-model tests (`RealModelSupport.scriptedDims`), which reach their fixed states through scripted arcs and must replay their recorded runs.
+
+### (b) The mood bridge
+
+The bridge's signal is the intensity-weighted mean of the emotions' PAD projections, each projection already scaled by its intensity, so each emotion counts as intensity squared over the summed intensity. A response split between two emotions by a ramp therefore pushes less than the same response whole. Rationale §2.2 gives the purpose of the weighting: "the number of emotions does not change its size"; a ramp split changes the number. Sweep (`MoodBridgeAcrossRampsTest`, scripted betrayal vector, controllability 0.20–0.70; the whole members carry the partition's whole response):
+
+| controllability | emotions (obstructive partition) | pleasure push, before | after pooling | whole members |
+|---|---|---|---|---|
+| 0.20–0.30 | fear 0.808 | −0.337 | −0.337 | −0.337 … −0.274 |
+| 0.36 | fear 0.63, distress 0.17 | −0.277 | −0.323 | −0.337 … −0.274 |
+| 0.40 | fear 0.40, distress 0.40 | −0.237 | −0.305 | −0.337 … −0.274 |
+| 0.44 | fear 0.17, anger 0.08, distress 0.57 | −0.228 | −0.293 | −0.342 … −0.276 |
+| 0.48 | anger 0.28, distress 0.51 | −0.226 | −0.287 | −0.339 … −0.275 |
+| 0.52 | anger 0.52, distress 0.28 | −0.238 | −0.292 | −0.337 … −0.274 |
+| 0.60–0.70 | anger 0.808 | −0.303 | −0.303 | −0.337 … −0.274 |
+
+(reproach 0.855 and disappointment 0.808 in every row.) Before, the push left the range of the whole members by up to 0.049 across the ramps. For a self-blamed failure (remorse and shame have the same ALMA projection, so the type change is no change at all) the push fell from −0.173 to −0.088 at controllability 0.50. That is a defect of the bridge independent of the script. Fix (design choice, rationale §3, "Split responses"): the members of a partition present in one appraisal (fear, anger, distress; remorse, shame) are pooled into one emotion before the centre is taken, intensity the sum (at most 1), PAD the sum. A list with at most one member of each partition is unchanged to the bit (`aSingleEmotionOrAnAppraisalWithNoSplitPartitionIsUnchangedToTheBit`). Both appraisal bridges (`AppraisalTickParticipant`, `CognitionCore`) and regulation's shift use it.
+
+### What moved, separately
+
+- **Bridge alone** (old vectors): every scenario's CSV identical except S10 (60 of 80 rows; mood just after the betrayal −0.089, was +0.048; the cold run, controllability 0.50, an anger/distress split, now pushes more: −0.143 two exchanges later, was −0.048) and S05b's wired run (84 of 160 rows, at most 0.002). Every asserted property held; FINDING 21 holds.
+- **Both** (re-based vectors and the bridge): below.
+
+### Properties on the re-based vectors
+
+| Scenario | Asserted properties | Result | Numbers that moved (before → after re-basing) |
+|---|---|---|---|
+| S01 idle | 4 | all hold | — (no events) |
+| S02 steady stream | 11 | all hold; one precondition re-pinned | pool charge of the regulated insult stream 0.0115 → 0.0080; the precondition "the stream charges the pool" was > 0.01, now > 0.005. On both vector sets the charge stays below the 0.05 recovery bound, so the no-ratchet test is weak. Positive stream P 0.155 → 0.147; negative stream P min −0.194 → −0.094 |
+| S03 alternating | 4 | all hold; the pair rebuilt as mirrors | the re-based praise (+0.55) and dismissal (−0.30) are not equal and opposite; S03 now uses the dismissal and its sign-flipped mirror. Mean P over the stream −0.077 → −0.034 (−0.012 after a good event, −0.057 after a bad one). With the unmatched re-based pair it would be +0.075 |
+| S04 shock | 9 | all hold | attack P min −0.304 → −0.341, A max 0.60 → 0.67 (the attack now also raises reproach) |
+| S05 repetition | 6 | all hold; first value re-pinned | first insult 0.56 → 0.48 (a numeric pin, now 0.48); 50th 0.007 → 0.003, still monotone |
+| S05b interaction dynamics | 4 | 3 hold, 1 new finding | FINDING 23 |
+| S06 two agents | 1 | holds | — |
+| S07 personality contrast | 4 | 3 hold, 1 new finding | 1st/10th insult: neutral .56/.25 → .48/.18, anxious .64/.54 → .56/.45, bold .38/.08 → .32/.05, hostile .65/.17 → .57/.11; shock P min neutral −0.30 → −0.34, anxious −0.70 → −0.76. FINDING 22 |
+| S08 learning | 4 | all hold | — |
+| S09 consolidation | 5 | all hold | — |
+| S10 relationship arc | 5 (FINDING 21 now enabled) | all hold | friendly plateau P 0.254 → 0.201; trust 0.890 → 0.876 before the betrayal, 0.512 → 0.569 after it (a milder betrayal); stage two exchanges later 'acquaintance' → 'familiar'; trust at the end of the cold run 0.029 → 0.117; at the end of repair 0.696 → 0.768, still below the pre-betrayal 0.876; mood just after the betrayal +0.048 → −0.146 (−0.089 from the bridge alone) |
+| S10b history once | 4 | all hold; constant updated | the scripted repair size 0.55 → 0.60 in the test's expected values |
+| S11 prompt over time | 4 | 3 hold (one split), 1 new finding | FINDING 24; the other contradiction checks still assert none |
+| S12 anticipation | 6 | all hold | — |
+| S13 hygiene | 3 | all hold | — |
+| S14 reaction size | 7 | all hold | extreme negative stream P min −0.594 → −0.481 |
+| World save point | 5 | all hold | — |
+
+New findings, each a `@Disabled("FINDING …")` test with the measured numbers:
+- **FINDING 22** (S07 `hostileLabileReactsMoreToTheInsult`). Hostile-labile feels the first insult more strongly than neutral (0.567 against 0.480) but reaches lower arousal under the repeated insult: highest A 0.171 against 0.215 (was 0.550 against 0.459). It is regulated by cognitive change from the first insult (before: not on the first) and its response falls faster (8th insult 0.16 against 0.23). The re-based insult carries less arousal boost (novelty 0.30, was 0.50), so regulation, not appraisal, now sets the arousal order.
+- **FINDING 23** (S05b `wiredTheRepeatedInsultDoesNotFadeAway`). With interaction dynamics the insult still sensitises at first (0.48 → 0.62 by the 6th) and then falls below the first: 0.54 (21st), 0.47 (31st), 0.40 (41st), 0.35 (50th) against the bound 0.43. Before: 0.56 → 0.74, still 0.67 at the 50th. The milder re-based insult builds less irritation.
+- **FINDING 24** (S11 `noRegulationWordingWithoutAnEvent`). In s05, rows 109–159 (60 quiet minutes), the goals section still lists "regulated by SOCIAL_SUPPORT_SEEKING [priority: 0.11, drive: affiliation]": a goal formed from a regulation, whose description is the scripted regulation narrative. On the old vectors the insults were regulated by attentional deployment and situation modification, which leave no goal. Whether a coping goal outliving its emotion is stale state or a standing goal is not settled; the check cannot tell them apart.
+
+Closed: **FINDING 21** (S10 `moodIsBelowZeroRightAfterTheBetrayal`). The property, restated: a betrayal by a friend takes mood below its resting level (0.0 for the neutral profile, S01), undoing the friendship's warmth, not only lowering it. Holds at −0.146 (−0.089 with the bridge fix on the old vectors). "Below zero" was not only an artefact of the script: it fails on the old script only because of the bridge, and holds on the re-based script either way.
+
+Real-model tests in this module: unchanged in what they ask; they use the old vectors for their scripted arcs. Their first-tick cells replay exactly; arc cells recorded before the bridge change do not (the pre-repair mood in the arc moved), so a rerun of those would make new calls.
+
 ## 5. Reproducing
 
 ```bash

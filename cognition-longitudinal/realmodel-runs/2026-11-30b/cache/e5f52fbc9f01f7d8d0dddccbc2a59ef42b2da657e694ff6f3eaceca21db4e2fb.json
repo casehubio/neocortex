@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam is the one telling me about the meeting, and I don't trust Sam much, so I'm bracing a little rather than warming to it. Ten o'clock is a plain fact, nothing is threatened and nothing is mine to decide, so there's only a faint pull toward noting it and moving on. Mostly I feel a flat wariness about whether the time is even accurate.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.0, \"controllability\": 0.4, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.5, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"Sam's claim about the meeting time\", \"avoidance\": \"being caught out by a wrong time\"}}",
+  "latencyMs" : 5787,
+  "apiMs" : 2051,
+  "inputTokens" : 3291,
+  "outputTokens" : 290,
+  "costUsd" : 3.6448000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

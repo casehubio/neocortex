@@ -2509,16 +2509,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
     private void bridgeAppraisalToMood(io.casehub.neocortex.cognition.appraisal.AppraisalResult result,
                                        String agentId, String tenantId) {
-        if (result.emotions().isEmpty()) {return;}
-        double totalIntensity = result.emotions().stream()
-                                      .mapToDouble(io.casehub.neocortex.cognitive.CognitiveEmotion::intensity).sum();
-        if (totalIntensity <= 0) {return;}
-        double p = result.emotions().stream()
-                         .mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / totalIntensity;
-        double a = result.emotions().stream()
-                         .mapToDouble(e -> e.intensity() * e.pad().arousal()).sum() / totalIntensity;
-        double d = result.emotions().stream()
-                         .mapToDouble(e -> e.intensity() * e.pad().dominance()).sum() / totalIntensity;
+        var centre = io.casehub.neocortex.cognition.mood.EmotionCentre.signal(result.emotions());
+        if (centre == null) {return;}
+        double p = centre[0], a = centre[1], d = centre[2];
         mood.record(new MoodSignal.DirectShift(
                 Math.max(-2.0, Math.min(2.0, p)),
                 Math.max(-2.0, Math.min(2.0, a)),

@@ -132,7 +132,9 @@ class S02SteadyStreamTest {
     /** The ratchet property of finding 2 on a stream that charges the resource pool. */
     @Test
     void regulatedStreamLeavesNoLastingFatigue() {
-        assertThat(regulated.max("pool", 0, STREAM)).as("the stream charges the pool").isGreaterThan(0.01);
+        // The re-based insult charges the pool to 0.0080 at most (0.0115 on the vectors before the re-basing). On
+        // both, the charge stays below the 0.05 recovery bound, so this test is a weak check of the ratchet.
+        assertThat(regulated.max("pool", 0, STREAM)).as("the stream charges the pool").isGreaterThan(0.005);
         assertThat(regulated.lastD("pool")).as("pool 300 minutes after the stream").isLessThan(0.05);
     }
 

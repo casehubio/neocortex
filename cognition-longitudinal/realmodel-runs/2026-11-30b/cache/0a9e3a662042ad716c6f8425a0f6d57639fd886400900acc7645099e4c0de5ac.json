@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh. A little prickle, a small drop in my chest. Sam's remark is vague enough that I can't tell if it's a jab or just an honest reaction, and I want to belong with them, so the ambiguity itself tugs at me. I feel a faint urge to smooth it over and check where I stand.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.7, \"still-to-come\": 0.6}, \"action_targets\": {\"approach\": \"Sam, to clarify what they meant\", \"attending\": \"Sam's tone and expression\"}}",
+  "latencyMs" : 5979,
+  "apiMs" : 2109,
+  "inputTokens" : 3256,
+  "outputTokens" : 265,
+  "costUsd" : 3.5277E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and something in me tightens before I even weigh the words. I can't quite shake how Sam let me down, so this feels like a small piece of information I'm holding at arm's length. I want to be sure I get there on time, though, and I notice a flicker of wariness about whether I can take this at face value.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.4, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"the time Sam gave and whether it can be trusted\", \"avoidance\": \"being caught off guard by Sam's account\"}}",
+  "latencyMs" : 5595,
+  "apiMs" : 2095,
+  "inputTokens" : 3333,
+  "outputTokens" : 282,
+  "costUsd" : 5.0074E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Ten o'clock, from Sam. I want to be in that room with the others, so the meeting matters a little, but I don't take Sam's word for things anymore. I'm noting the time and checking it against something other than Sam.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.05,\n    \"controllability\": 0.7,\n    \"novelty\": 0.15,\n    \"urgency\": 0.35,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.4,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"the meeting time and whether Sam's information is accurate\"\n  }\n}",
+  "latencyMs" : 6904,
+  "apiMs" : 4102,
+  "inputTokens" : 3332,
+  "outputTokens" : 724,
+  "costUsd" : 5.8284E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

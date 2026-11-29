@@ -234,11 +234,14 @@ public class CognitionDefaultBeans {
                     "SessionPipeline is required for cognitive appraisal — " +
                     "you cannot run a cognitive neocortex without an LLM");
         }
-        // Not declared relationship-aware: in the real-model re-check (2026-11-30, one small model, n = 5)
-        // the graded relationship description did not lower the appraised size of a repair act, so the
-        // history is not carried by the appraisal and wariness must still discount the trust gain
-        // (rationale §10.4). The flag stays available for a model shown to carry it.
-        var strategy = new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get(), false);
+        // Declared relationship-aware: the appraisal carries relationship history, so wariness does not discount
+        // a good exchange's trust gain a second time (rationale §10.4). Switched after the follow-up wording run
+        // (one small model): with the measured wording a repair act from a partner who betrayed the character was
+        // appraised at conduciveness 0.34 against 0.62 with no relationship block (n = 5 each), and over 3
+        // repairs × 5 runs the trust gain per exchange was 0.0278, below formation (0.029) and above 0.75 × the
+        // scripted wariness path (0.0226), the criterion stated before the runs. The margin to formation is
+        // narrow (about one standard error). `new LlmAppraisalStrategy(pipeline, false)` restores wariness.
+        var strategy = new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get(), true);
         strategy.setClock(clock);
         return strategy;
     }

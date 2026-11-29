@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and I feel a small pull toward it. Someone I'm a little wary of is giving me a plain logistical fact, and I want to take it in and be ready, not make anything of it. My affiliation stirs faintly, the way it does when a colleague includes me in something.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.3, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.6, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the meeting and Sam's coordination\"}}",
+  "latencyMs" : 5300,
+  "apiMs" : 1774,
+  "inputTokens" : 3331,
+  "outputTokens" : 250,
+  "costUsd" : 4.8434E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

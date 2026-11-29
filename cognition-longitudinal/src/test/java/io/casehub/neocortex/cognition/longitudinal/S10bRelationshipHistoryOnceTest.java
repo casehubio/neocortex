@@ -27,7 +27,7 @@ class S10bRelationshipHistoryOnceTest {
     static double rate;
     static final int FIRST_REPAIR = ARC_APOLOGY + 1;
     /** The scripted repair act's conduciveness ({@code Situations.REPAIR}), the size trust is updated by. */
-    static final double REPAIR_SIZE = 0.55;
+    static final double REPAIR_SIZE = 0.60;
 
     static Recorder run(boolean declared) {
         var p = pipeline(Profiles.NEUTRAL, null);
@@ -87,8 +87,9 @@ class S10bRelationshipHistoryOnceTest {
 
     @Test
     void repairIsStillSlowerThanTheOriginalBuildWhenDeclared() {
-        // With one discount, repair still runs below formation speed on these vectors: the repair act (0.55)
-        // is smaller than the friendly one (0.65). With a real model the appraised size is smaller still.
+        // With one discount, repair still ends below the trust the build reached on these vectors: the repair act
+        // and the friendly one are both 0.60 since the re-basing, so the scripted repair is not smaller per act.
+        // With a real model that reads the relationship the appraised size is smaller (follow-up wording run).
         double buildGain = aware.d(1, "um_trust") - aware.d(0, "um_trust");
         double repairGain = aware.d(FIRST_REPAIR, "um_trust") - aware.d(FIRST_REPAIR - 1, "um_trust");
         assertThat(repairGain).isGreaterThan(0.0);

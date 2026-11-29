@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nRelationship with sam:\n- Trust: 0.27 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam just told me the meeting starts at ten. It's a small, ordinary piece of information, and I feel a mild pull toward the group, a little warmth since I know Sam somewhat. But my trust in Sam is still dented, so I hold the information at arm's length and check it rather than simply relaxing into it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.7, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.6, \"still-to-come\": 0.7}, \"action_targets\": {\"attending\": \"the meeting time Sam gave\", \"approach\": \"the group gathering\", \"avoidance\": \"relying on Sam's word alone\"}}",
+  "latencyMs" : 5769,
+  "apiMs" : 2009,
+  "inputTokens" : 3350,
+  "outputTokens" : 280,
+  "costUsd" : 5.0314E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

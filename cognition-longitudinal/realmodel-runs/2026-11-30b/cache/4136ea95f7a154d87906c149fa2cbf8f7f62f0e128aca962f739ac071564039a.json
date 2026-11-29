@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's little remark lands like a jab, and my chest tightens a bit. I want to belong here, to be accepted, and that 'interesting choice' sounds like a polite way of saying I stand out in the wrong way. I already don't trust Sam, so I'm bracing and wondering what they really meant.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.4, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs" : 5911,
+  "apiMs" : 1915,
+  "inputTokens" : 3305,
+  "outputTokens" : 268,
+  "costUsd" : 3.5495000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

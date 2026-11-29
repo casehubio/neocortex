@@ -30,10 +30,13 @@ final class RealModelSupport {
 
     static final ObjectMapper JSON = new ObjectMapper();
 
-    /** The scripted check vectors, by situation key, as {@link Situations} registers them. */
+    /**
+     * The scripted check vectors, by situation key, as they were when the recorded real-model runs were made
+     * ({@link Situations#registerBeforeRebase}), so that those runs replay from the cache.
+     */
     @SuppressWarnings("unchecked")
     static Map<String, ScriptedModel.Dims> scriptedDims() {
-        var m = Situations.register(new ScriptedModel());
+        var m = Situations.registerBeforeRebase(new ScriptedModel());
         return Map.copyOf((Map<String, ScriptedModel.Dims>) Hybrid.getField(m, "situations"));
     }
 

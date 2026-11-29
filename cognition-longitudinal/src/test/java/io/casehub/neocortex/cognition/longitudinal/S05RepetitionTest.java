@@ -59,7 +59,9 @@ class S05RepetitionTest {
 
     @Test
     void theRepeatedResponseHabituates() {
-        assertThat(rec.d(0, "peak_intensity")).isCloseTo(0.56, org.assertj.core.data.Offset.offset(0.001));
+        // 0.48 on the re-based insult (reproach: relevance 0.60 × (1 − external standards 0.20)); was 0.56 on the
+        // vector before the re-basing (Situations.registerBeforeRebase). The property is the fall, not the number.
+        assertThat(rec.d(0, "peak_intensity")).isCloseTo(0.48, org.assertj.core.data.Offset.offset(0.001));
         assertThat(rec.d(N - 1, "peak_intensity")).isLessThan(0.02);
         // monotone fall
         for (int i = 1; i < N; i++) {
