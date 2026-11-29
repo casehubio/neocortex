@@ -754,6 +754,113 @@ public abstract class MindMapStoreContractTest {
         assertThat(results).hasSize(2);
     }
 
+    @Test
+    void search_byPropertyFilter_matchesSingleProperty() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("agent-id", "a1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId).withProperty("agent-id", "a2"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100).withPropertyFilter("agent-id", "a1"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byPropertyFilter_multipleFiltersMustAllMatch() {
+        store.addNode(NodeInput.of("Alice", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("cognitiveKind", "regulation"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyFilter("agent-id", "a1")
+                                               .withPropertyFilter("cognitiveKind", "drive-intensity"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byPropertyFilter_nonMatchingReturnsEmpty() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("agent-id", "a1"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100).withPropertyFilter("agent-id", "a999"));
+        assertThat(results).isEmpty();
+    }
+
+    @Test
+    void search_byPropertyFilter_combinedWithOtherQueryFields() {
+        String peopleSg = store.createSubgraph(
+                new SubgraphInput("People", SubgraphTypes.PERSON, null), TENANT);
+        store.addNode(NodeInput.of("Alice", peopleSg).withProperty("agent-id", "a1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId).withProperty("agent-id", "a1"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withType(SubgraphTypes.PERSON)
+                                               .withPropertyFilter("agent-id", "a1"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byPropertyFilter_respectsLimit() {
+        for (int i = 0; i < 5; i++) {
+            store.addNode(NodeInput.of("Node" + i, subgraphId).withProperty("kind", "target"), TENANT);
+        }
+        store.addNode(NodeInput.of("Other", subgraphId).withProperty("kind", "other"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 3).withPropertyFilter("kind", "target"));
+        assertThat(results).hasSize(3);
+    }
+
+    @Test
+    void search_byPropertyFilter_nodeWithoutPropertyExcluded() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("agent-id", "a1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100).withPropertyFilter("agent-id", "a1"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byRequiredProperty_matchesNodesWithProperty() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("agent-id", "a1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100).withRequiredProperty("agent-id"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byRequiredProperties_allKeysMustExist() {
+        store.addNode(NodeInput.of("Alice", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("source-memory-id", "m1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId)
+                               .withProperty("agent-id", "a2"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withRequiredProperty("agent-id")
+                                               .withRequiredProperty("source-memory-id"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byRequiredProperty_combinedWithPropertyFilter() {
+        store.addNode(NodeInput.of("Alice", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("source-memory-id", "m1"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId)
+                               .withProperty("agent-id", "a2").withProperty("source-memory-id", "m2"), TENANT);
+        store.addNode(NodeInput.of("Carol", subgraphId)
+                               .withProperty("agent-id", "a1"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyFilter("agent-id", "a1")
+                                               .withRequiredProperty("source-memory-id"));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
 
     @Test
     void tenantIsolation_edgeInvisibleAcrossTenants() {

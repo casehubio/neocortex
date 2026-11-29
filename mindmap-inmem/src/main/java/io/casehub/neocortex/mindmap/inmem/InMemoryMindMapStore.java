@@ -391,6 +391,8 @@ public class InMemoryMindMapStore implements MindMapStore,
             .filter(n -> query.validBefore() == null || (n.validFrom != null && n.validFrom.isBefore(query.validBefore())))
             .filter(n -> query.updatedAfter() == null || (n.updatedAt != null && n.updatedAt.isAfter(query.updatedAfter())))
             .filter(n -> query.callerPrincipal() == null || PrincipalVisibility.isVisible(query.callerPrincipal().value(), n.principalId != null ? n.principalId.value() : null, n.sharedWith))
+            .filter(n -> query.propertyFilters() == null || query.propertyFilters().entrySet().stream().allMatch(e -> e.getValue().equals(n.properties.get(e.getKey()))))
+            .filter(n -> query.requiredProperties() == null || query.requiredProperties().stream().allMatch(k -> n.properties.containsKey(k)))
             .limit(query.limit())
             .map(n -> (MindMapNode) n)
             .toList();

@@ -759,6 +759,21 @@ public class SqliteMindMapStore implements MindMapStore {
             params.add("%," + caller + ",%");
         }
 
+        if (query.propertyFilters() != null && !query.propertyFilters().isEmpty()) {
+            for (var entry : query.propertyFilters().entrySet()) {
+                sql.append(" AND json_extract(n.properties, '$.' || ?) = ?");
+                params.add(entry.getKey());
+                params.add(entry.getValue());
+            }
+        }
+
+        if (query.requiredProperties() != null && !query.requiredProperties().isEmpty()) {
+            for (var key : query.requiredProperties()) {
+                sql.append(" AND json_extract(n.properties, '$.' || ?) IS NOT NULL");
+                params.add(key);
+            }
+        }
+
         if (query.traits() != null && !query.traits().isEmpty()) {
             var placeholders = new StringBuilder();
             for (int i = 0; i < query.traits().size(); i++) {
