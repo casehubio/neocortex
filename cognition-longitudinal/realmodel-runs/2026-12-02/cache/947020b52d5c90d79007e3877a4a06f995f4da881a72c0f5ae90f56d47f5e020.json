@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.44\n- competence: 0.49\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.94, arousal=0.91, dominance=-0.62\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -0.96. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 4 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is wearing thin. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and my chest tightens. Mara made a joke of me in front of everyone, and every eye in the room is on me now. I want to pull back and disappear, and under that there's a hard anger at Mara that I can't put down.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being seen by the room and the exposure of the moment\",\n    \"rejection\": \"Mara\",\n    \"antagonism\": \"Mara\"\n  }\n}",
+  "latencyMs" : 9665,
+  "apiMs" : 5430,
+  "inputTokens" : 3516,
+  "outputTokens" : 999,
+  "costUsd" : 8.958400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

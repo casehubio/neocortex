@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.69\n- autonomy: 0.27\n- competence: 0.35\n- curiosity: 0.06\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.65, arousal=0.76, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Trust: -0.93. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 6 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is wearing thin. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"Mara mocked me in front of everyone, and the heat rises in my chest right away. Being laughed at in front of the group stings where I need to belong, and it makes me feel small and less capable. I'm still raw from my own sharp words, and I know I didn't start this, but I can't shake the urge to hit back.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery and her standing with the group\",\n    \"attending\": \"how the group is reacting to the exchange\",\n    \"dominance\": \"restoring my standing in front of the group\"\n  }\n}",
+  "latencyMs" : 8681,
+  "apiMs" : 4747,
+  "inputTokens" : 3401,
+  "outputTokens" : 823,
+  "costUsd" : 7.8484E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

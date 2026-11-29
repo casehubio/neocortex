@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.25\n- autonomy: 0.38\n- competence: 0.31\n- curiosity: 0.32\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.47, arousal=0.77, dominance=0.57\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.89. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 5 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"Mara made a fool of me in front of everyone, and the heat rises in my chest before any thought forms. I feel the sting of being seen as small, and I won't let it stand unanswered. Every repeated jab from them stokes the urge to hit back harder and reclaim the room.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"dominance\": \"reasserting my standing in front of the group\",\n    \"rejection\": \"Mara's mockery and the way they keep pressing it\"\n  }\n}",
+  "latencyMs" : 9169,
+  "apiMs" : 4736,
+  "inputTokens" : 3495,
+  "outputTokens" : 847,
+  "costUsd" : 8.156400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.64\n- autonomy: 0.54\n- competence: 0.52\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.94, arousal=0.93, dominance=-0.56\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -1.00. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 8 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara did it again, in front of everyone, and I feel the heat rise in my chest and face. I'm not going to trust a word from them now, and I just want to pull back and get away from this. Every repeat of the same jab sharpens the sting, and I'm too wound up to think straight.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.2, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"avoidance\": \"the public setting and Mara's repeated jabs\", \"rejection\": \"Mara\", \"antagonism\": \"Mara\", \"attending\": \"the audience's reaction\"}}",
+  "latencyMs" : 6088,
+  "apiMs" : 1937,
+  "inputTokens" : 3503,
+  "outputTokens" : 282,
+  "costUsd" : 5.3474E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

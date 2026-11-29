@@ -2,6 +2,8 @@
 
 Design for three gaps the reaction-size change (rationale §2.8) left unchanged. G1: recovery speed is the same for every personality. G2: action tendencies are not scaled by reactivity. G3: anticipation is not scaled by personality. Labels: **published model**, **published finding (direction only)**, **design choice**. Every number below is a design choice unless a row in §5 says otherwise. Read-only design; nothing in the repository was changed.
 
+**Status (2026-11-29, after the sustained-provocation diagnosis; cognitive-model rationale §2.12).** None of G1, G2 or G3 is implemented. G1 (persistence) was considered for the convergence of profiles under sustained provocation and not implemented: that convergence was traced to the anger gain and floor (sensitisation, which carries no personality, filling a shared bound), fixed there without a personality term; the anger-specific literature for duration points to trait anger and rumination (Wilkowski & Robinson 2010; Bettencourt et al. 2006), which already act on irritation's leak, and the duration evidence for trait anger is contested (one laboratory study found trait variables largely unrelated to the time course); this note's persistence terms rest on neuroticism and mood inertia, a different question. G2 and G3 were out of scope.
+
 ## 0. Sources confirmed in this task
 
 Each was confirmed by WebSearch on 2026-11-29 (bibliographic record or abstract; full texts were not read). "Supports" says what it is used for here, and nothing more.

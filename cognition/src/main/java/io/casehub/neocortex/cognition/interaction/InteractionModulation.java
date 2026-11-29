@@ -25,18 +25,19 @@ import java.util.List;
  *       more pressing. Boredom lowers relevance. When the appraisal carries its check vector, the
  *       emotions are re-derived from the shifted checks and any negative emotion the shift
  *       strengthens or creates is merged in.</li>
- *   <li>{@link #amplify} — after habituation. The anger family is raised by sensitisation, by
- *       accumulated irritation and, under provocation, by depletion, sharing one bounded extra
- *       gain and scaled relative to each emotion's own intensity, so a faint emotion stays
- *       faint; when a provoking act meets standing irritation, irritation itself is expressed as
- *       anger, at most as strong as the act's provocation, as a floor on the anger the act
- *       produces (whatever other anger-family emotion the appraisal holds). Interest and joy are
- *       damped by boredom.</li>
+ *   <li>{@link #amplify} — after habituation. The anger family is raised by accumulated
+ *       irritation and, under provocation, by depletion, sharing one bounded extra gain and
+ *       scaled relative to each emotion's own intensity, so a faint emotion stays faint; when a
+ *       provoking act meets standing irritation, irritation itself is expressed as anger, its
+ *       share of the act's provocation ({@code p·E}), as a floor on the anger the act produces
+ *       (whatever other anger-family emotion the appraisal holds). Sensitisation acts on the
+ *       response through the weakened habituation decrement. Interest and joy are damped by
+ *       boredom.</li>
  * </ol>
  */
 public final class InteractionModulation {
 
-    /** Sensitisation scale: half the ceiling is reached at S = 2 ln 2 / this rate. */
+    /** Sensitisation scale of the bounded state {@code σ = 1 − exp(−rate·S)} read by the sensitising weight. */
     static final double SENSITISATION_RATE = 0.5;
     /** Interest and joy lost at full boredom. */
     static final double BOREDOM_DAMPING = 0.5;
@@ -88,7 +89,7 @@ public final class InteractionModulation {
     }
 
     /**
-     * Largest extra gain the three amplifiers together may add to the anger family: the gain is
+     * Largest extra gain the amplifiers together may add to the anger family: the gain is
      * at most {@code 1 + AMPLIFICATION_HEADROOM}. Design choice (one, so that with the raise form
      * an emotion of intensity {@code i} becomes at most {@code 1 - (1 - i)^2}: a 0.56 reproach at
      * most 0.81, a 0.1 one at most 0.19).
@@ -96,21 +97,37 @@ public final class InteractionModulation {
     static final double AMPLIFICATION_HEADROOM = 1.0;
 
     /**
-     * Gain on the anger family from sensitisation, irritation and (under provocation) depletion.
+     * Gain on the anger family from accumulated irritation and (under provocation) depletion.
      *
-     * <p>The three do not multiply. Each contributes an extra gain no larger than its configured
+     * <p>The two do not multiply. Each contributes an extra gain no larger than its configured
      * maximum, and the extras share one headroom: {@code extra = H·(1 − Π(1 − e_k/H))} with
-     * {@code H = AMPLIFICATION_HEADROOM}. One source alone gives its own extra; several together
-     * approach {@code H} without passing it. Multiplying them (the earlier form) let three moderate
-     * states compound to a gain near six, which turned any anger-family emotion into one near the
-     * ceiling. The composition rule is a design choice.
+     * {@code H = AMPLIFICATION_HEADROOM}. One source alone gives its own extra; both together
+     * approach {@code H} without passing it. Multiplying them (an earlier form) let moderate
+     * states compound to a gain near six. The composition rule is a design choice.
+     *
+     * <p>Sensitisation is not a source here. Until 2026-11-29 it was a third one, and under
+     * sustained provocation it filled the shared headroom on its own (its share
+     * {@code 1 − exp(−0.5·S)} was 0.92 by the tenth insult a minute apart, and S carries no
+     * personality), so a higher irritation, the state that carries the agent's Hostility,
+     * Emotional Lability and reappraisal capacity, changed the gain by almost nothing (0.0014
+     * against 0.0199 unsensitised for irritation 0.75 against 0.85, {@code IrritationPassThroughTest}).
+     * A share of a common headroom cannot both stay large while irritation is low and give way to
+     * irritation later without making the anger fall as irritation rises over part of the range
+     * (any such weighting was non-monotone). S and irritation are leaky sums of the same partner's
+     * provocations, so the sensitisation term also counted that history a second time. Each state
+     * now acts once on the felt response: sensitisation through the weakened habituation decrement
+     * ({@link InteractionDynamics#provocation}; the decremental side of dual-process theory, Groves
+     * &amp; Thompson 1970), irritation through this gain or the floor in {@link #amplify},
+     * whichever is larger. Basis: published finding for the direction (trait anger acts under
+     * provocation, Bettencourt et al. 2006; high trait anger, more state anger across provocations,
+     * Deffenbacher et al. 1996; both abstracts); counting each state once is a first-principles
+     * design choice, no new constant.
      */
     public static double angerGain(InteractionDynamics.Assessment a, InteractionDynamics.Provocation p,
                                    InteractionDynamicsConfig config) {
-        double sens = config.sensitisationCeiling() * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation()));
         double irr = config.irritationAngerGain() * a.effectiveIrritation();
         double dep = config.depletionAngerGain() * a.depletion() * p.provocation();
-        double g = 1.0 + sharedExtra(sens, irr, dep);
+        double g = 1.0 + sharedExtra(irr, dep);
         return Double.isFinite(g) ? g : 1.0;
     }
 
@@ -142,17 +159,19 @@ public final class InteractionModulation {
         }
         if (p.provocation() >= INJECT_PROVOCATION && a.effectiveIrritation() >= INJECT_IRRITATION) {
             // Standing irritation voiced as anger, no stronger than the act that provoked it: the
-            // provocation sets the scale and irritation (raised by sensitisation) the share of it.
-            // It is a floor on the anger the act produces, whatever else the appraisal holds: the
-            // state process contributes to the response alongside the habituating pathway (dual-
-            // process theory, Groves & Thompson 1970), so a stimulus-specific emotion that has
-            // habituated does not take the standing anger with it. Before, the floor applied only
-            // when the appraisal gave no anger-family emotion, so a weak reproach suppressed it
-            // (finding 23). A floor, not a sum: the amplified pathway already carries irritation
-            // in its gain, and adding the two would count irritation twice. Design choice.
-            double sens = 1.0 + sharedExtra(config.sensitisationCeiling()
-                                            * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation())));
-            double intensity = p.provocation() * raise(a.effectiveIrritation(), sens);
+            // provocation sets the scale and irritation the share of it, p·E. It is a floor on the
+            // anger the act produces, whatever else the appraisal holds: the state process
+            // contributes to the response alongside the habituating pathway (dual-process theory,
+            // Groves & Thompson 1970), so a stimulus-specific emotion that has habituated does not
+            // take the standing anger with it (finding 23). A floor, not a sum: the amplified
+            // pathway already carries irritation in its gain, and adding the two would count
+            // irritation twice. Design choice. Irritation is not raised by sensitisation here
+            // (until 2026-11-29 it was, p·(1 − (1 − E)^(1 + e_S))): both are sums of the same
+            // provocations, and the raise mapped every irritation above about 0.7 to 0.93-0.98 of
+            // the provocation once sensitisation had built up, compressing the irritation
+            // difference between personalities out of the floor (audit, "personality under
+            // sustained provocation").
+            double intensity = p.provocation() * Math.max(0.0, Math.min(1.0, a.effectiveIrritation()));
             if (intensity > 0.01) {
                 int at = -1;
                 for (int k = 0; k < out.size(); k++) {

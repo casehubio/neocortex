@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.83\n- autonomy: 0.30\n- competence: 0.15\n- curiosity: 0.30\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.32, arousal=0.05, dominance=0.65\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with mara:\n- Trust: -0.18. You are unsure how far mara can be trusted.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting lands hard on my need to belong. I feel exposed and a little hot in the chest, wanting the room to stop looking at me and wanting to be seen as capable again. Under that there is a flicker of wanting to understand what she was doing, though I don't trust her enough to just let it go.\",\"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.55, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5},\"action_targets\": {\"approach\": \"repairing my standing with the group\", \"avoidance\": \"further exposure in front of everyone\", \"attending\": \"Mara's intent and what the room thinks\", \"rejection\": \"Mara's mockery\"}}",
+  "latencyMs" : 6332,
+  "apiMs" : 2309,
+  "inputTokens" : 3338,
+  "outputTokens" : 309,
+  "costUsd" : 5.1524E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

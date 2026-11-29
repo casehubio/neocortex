@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.41\n- competence: 0.17\n- curiosity: 0.28\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.11, arousal=0.29, dominance=0.12\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing",
+  "reply" : "{\"narrative\": \"I can work out the next step on my own, and that feels good. Nobody needs to direct me; the path is mine to choose, and I'm mildly keyed up to start moving on it. The pull is more about freedom to decide than about a particular thing to learn or prove.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.4, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.8, \"other-agency\": 0.1, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the next step I've chosen\", \"dominance\": \"deciding the course of the work myself\"}}",
+  "latencyMs" : 6208,
+  "apiMs" : 1964,
+  "inputTokens" : 3247,
+  "outputTokens" : 248,
+  "costUsd" : 4.6654E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

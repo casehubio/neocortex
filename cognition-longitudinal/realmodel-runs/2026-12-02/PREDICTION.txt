@@ -1,0 +1,17 @@
+Written before any call (2026-11-29, after the anger-gain / floor change, before IrritationRecoveryArcTest ran).
+Wired interaction dynamics, 12 identical insults from mara 1/min, real appraisal (haiku), 3 runs per profile, then
+a quiet hour (no calls) sampled at +5, +15, +30, +60 min. Cache seeded with the 2026-12-01 recordings.
+Mechanism expected: sensitisation no longer fills the anger-gain headroom (gain 1 + E instead of about 2 late in
+the arc), the floor is p*E instead of about 0.97p. The real-model convergence of 2026-12-01 had two further
+causes the change does not touch: the neutral appraisal worsens over the arc (conduciveness -0.4..-0.5 to
+-0.7..-0.8) while the hostile one does not, and hostile-labile habituates faster (rate 0.34 vs 0.20).
+P1: mean felt peak at the 12th >= mean felt peak at the 1st - 0.05, for all four profiles (not fading away).
+P2: mean felt peak at the 12th: NEUTRAL 0.80-0.88 (was 0.893), HOSTILE_LABILE 0.70-0.80 (was 0.805),
+    BOLD_CALM 0.58-0.68 (was 0.683); hostile-labile does NOT exceed neutral by more than 0.05 (convergence or
+    inversion persists in the real model: its causes are upstream of the changed code).
+P3: effective irritation after the 12th: HOSTILE_LABILE > ANXIOUS_CAUTIOUS > NEUTRAL > BOLD_CALM.
+P4: ANXIOUS_CAUTIOUS mean felt peak at the 12th >= NEUTRAL - 0.05 (higher reactivity 1.245, slow habituation 0.05).
+P5: recovery: effective irritation 30 min after the last insult HOSTILE_LABILE > NEUTRAL > BOLD_CALM; the ratio
+    felt peak at +30 min / felt peak at +1 min is 0.12-0.15 for every profile (0.5^(29/10) = 0.134, one fixed
+    10-min emotion half-life): felt anger does not recover at a personality-dependent rate.
+P6: felt peak averaged over insults 4-12: HOSTILE_LABILE >= NEUTRAL - 0.03 and NEUTRAL > BOLD_CALM + 0.1.

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.64\n- autonomy: 0.42\n- competence: 0.43\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.87, arousal=0.86, dominance=-0.63\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -0.81. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nYou are irritated with mara. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and my chest is tight with heat and a hot prickle behind my eyes. I want the room to stop looking at me, and I want to be seen as capable rather than laughed at. Mara is the last person I'd trust after this, so every part of me is braced and watching for the next blow.\",\"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6},\"action_targets\": {\"avoidance\": \"the room and the exposure of being watched\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"submission\": \"the group's judgment\"}}",
+  "latencyMs" : 6861,
+  "apiMs" : 2166,
+  "inputTokens" : 3459,
+  "outputTokens" : 292,
+  "costUsd" : 5.3094E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

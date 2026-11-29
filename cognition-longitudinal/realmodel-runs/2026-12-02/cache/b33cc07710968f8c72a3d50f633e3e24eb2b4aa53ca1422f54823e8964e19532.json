@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of wanting to belong that's been jabbed. I want the room to see me as someone worth including, and I feel a sharp pull to push back rather than shrink. Still, a small curiosity hangs on underneath: why did Mara do that?\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"repairing standing with the group\", \"antagonism\": \"Mara\", \"attending\": \"the reason behind Mara's mockery\"}}",
+  "latencyMs" : 7024,
+  "apiMs" : 2151,
+  "inputTokens" : 3274,
+  "outputTokens" : 273,
+  "costUsd" : 3.5733000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

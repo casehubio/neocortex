@@ -225,7 +225,7 @@ Only facets enter the two gains (no axis or Jungian terms): an agent with no PID
 | Felt intensity of the event's emotions | `ReactivityGain` | Anxiousness, Emotional Lability, Hostility, Depressivity (negative); Anhedonia, Withdrawal (positive) |
 | Per-repetition habituation decrement | derived habituation rate (§2.4) | Impulsivity, Perseveration, Rigid Perfectionism, Anxiousness. The decrement is computed from the appraisal's own intensity, before the reactivity gain, so the gain does not feed back into it. |
 | Irritation increment (interaction dynamics) | `InteractionDynamics.personality().gain` | Hostility, Emotional Lability (and reappraisal capacity). Provocation is read from the appraisal before the reactivity gain is applied. |
-| Anger-family intensity under interaction dynamics | `InteractionModulation.angerGain` | none: a function of sensitisation, irritation and depletion. Facets reach it only through the irritation they built (row above). At the first insult irritation is zero and the felt intensity is exactly `1 − (1 − i)^g` with or without interaction dynamics (`S14ReactionSizeTest.theComposedGainIsTheSingleDerivedGain`). |
+| Anger-family intensity under interaction dynamics | `InteractionModulation.angerGain` and the floor `p·E` | none: a function of irritation and depletion (since 2026-11-29 not of sensitisation, which carries no personality and had filled the shared headroom; §2.12). Facets reach it only through the irritation they built (row above). At the first insult irritation is zero and the felt intensity is exactly `1 − (1 − i)^g` with or without interaction dynamics (`S14ReactionSizeTest.theComposedGainIsTheSingleDerivedGain`). |
 | Mood push | none | follows the intensity-weighted emotion centre of the scaled emotions |
 | Regulation effort and coping window | none | functions of the scaled intensity |
 | Relief, fears-confirmed, satisfaction, disappointment | none | settled from the previous appraisal's fear or hope, which already carries the gain |
@@ -252,6 +252,54 @@ Every hard threshold of `EmotionMapper.mapEmotions` is now the centre of a ramp:
 Width: design choice, `RAMP_HALF_WIDTH = 0.10`, from the evidence: the model's values lie on a 0.05 grid (99.3%), repeated asks differ by about 0.05 per dimension, and 10% of conduciveness values sat exactly on ±0.20, so emotions appeared and vanished between identical trials. 0.10 is two grid steps and about two trial differences. Measured after the change (290 within-cell trial pairs; old step mapper and new mapper applied to the same replies): on the 24 pairs whose conduciveness crossed ±0.2, the largest jump of a valence-family emotion fell from 0.132 to 0.081 on average (max 0.193 to 0.150); a valence-family emotion on in one trial and off in the other by more than 0.1 in 25% of pairs before and 15% after. The peak label differs more often (31% → 36%): blends create near-ties, so a label is a poorer summary than the intensities.
 
 A consequence on the scripted fixtures: mood moved by the intensity-weighted centre of the emotions with each projection already scaled by intensity, so an emotion split into two halves pushed mood less than one whole. The scripted betrayal (controllability 0.40, exactly the fear limit) left mood at +0.048 just after it, not −0.012 (S10, FINDING 21). Fixed in the mood bridge (§3, "Split responses"): the members of a ramp partition are pooled before the centre is taken.
+
+### 2.12 Personality under sustained provocation
+
+Under fifty identical insults a minute apart (scripted appraisal, interaction dynamics wired) the felt
+response of the four profiles converged: 0.53 to 0.71 at the fiftieth insult, hostile-labile 0.617
+against neutral 0.587; with a real model (12 insults, n = 3) neutral caught up with hostile-labile by
+the fourth insult. The stage-by-stage trace (`SustainedProvocationTraceTest`) separates three things.
+(i) The states differ in the expected direction: irritation at the fifth insult 0.76 / 0.66 / 0.45
+(hostile-labile / neutral / bold-calm), patience at the fiftieth 0.16 / 0.26 / 0.41. (ii) The
+differences did not reach what was felt: sensitisation, which carries no personality, filled the
+anger gain's shared headroom by itself (gain 1.95 to 1.99 for every profile from about the tenth
+insult), and the floor's raise of irritation by sensitisation put it at 0.96 to 0.98 of the
+provocation for every irritation above 0.7. (iii) Part of the convergence is in the states
+themselves: irritation's asymptote is compressed (0.87 / 0.84 / 0.75 at the fiftieth), because each
+provocation adds a share of a shrinking headroom; and with a real model the neutral appraisal itself
+worsens over the arc (conduciveness −0.4 to −0.8) while the hostile one does not, and hostile-labile
+habituates faster (rate 0.34 against 0.20).
+
+Literature (searched 2026-11-29, abstracts; full texts not read). Established: high trait anger goes
+with more state anger across many provocations and in daily life, and more frequent and intense
+consequences (Deffenbacher et al. 1996, *J. Counseling Psychology* 43, 131–148); trait anger, Type A
+and dissipation-rumination predict aggression only under provocation, trait aggressiveness and
+irritability under both (Bettencourt et al. 2006, *Psychological Bulletin* 132, 751–777: personality
+differences are revealed by provocation, not erased by it); trait anger rests on hostile
+interpretation (frequency), rumination (sustains and intensifies) and weaker effortful control
+(Wilkowski & Robinson 2010, *J. Personality* 78, 9–38); low agreeableness lets aggression-related
+cues raise aggression (Meier, Robinson & Wilkowski 2006, *Psychological Science* 17, 136–142).
+Contested: whether high trait anger lasts longer (an adolescent study and a trait-rumination thesis
+say yes; a laboratory study with a modified Taylor paradigm, n = 82, found trait variables largely
+unrelated to the time course; Verduyn & Brans 2012 relate neuroticism to duration, not intensity).
+Not found: any study of whether different people's anger converges under extreme, sustained
+provocation. Situational strength (Meyer, Dalal & Hermida 2010) concerns constraints on behaviour
+and does not settle felt intensity; a secondary report that escalating provocation steepens
+aggression more for high trait aggression (Anderson et al. 2008) was not confirmed and is not cited.
+
+The process × facet matrix is in the temporal-dynamics rationale (§9a). Diagnosis: (b) for (ii),
+fixed by counting each state once: sensitisation acts through the habituation decrement, irritation
+through the anger gain `1 + H·(1 − (1 − E)(1 − e_d))` or the floor `p·E`, whichever is larger; no
+facet was added or moved; (c) for (iii), so the properties asserted are about onset, the mid-arc
+level, a state difference reaching the felt response, and how long irritation lasts, not the
+asymptote. The persistence terms of the personality-dynamics design note (Depressivity and
+Anxiousness lengthening mood and emotion recovery) were not implemented: the literature for anger
+under provocation points to trait anger and rumination, which already act on irritation's leak, and
+gives contested evidence on duration; the design note's terms rest on neuroticism and mood inertia.
+Measured (scripted, 50th insult, before → after): neutral 0.587 → 0.498, hostile-labile 0.617 →
+0.538, bold-calm 0.528 → 0.419, anxious-cautious 0.707 → 0.680; an "irritable" profile that reacts
+to one insult exactly as neutral does (Hostility 70, Depressivity 20) now feels its higher irritation
+(10th insult +0.016 against +0.009, at least half of `p·ΔE` from the tenth insult on).
 
 ## 3. Mood
 

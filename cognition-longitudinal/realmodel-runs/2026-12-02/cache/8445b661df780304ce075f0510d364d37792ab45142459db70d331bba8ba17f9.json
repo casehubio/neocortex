@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.22\n- autonomy: 0.39\n- competence: 0.27\n- curiosity: 0.30\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.54, arousal=0.69, dominance=0.59\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing",
+  "reply" : "{\n  \"narrative\": \"There's a settling feeling of having my own footing again: I can see the next move and decide it myself, without waiting on anyone. Part of me is already leaning toward the open question, curious what the answer will look like and sure I can get there. It's a small, steady pull forward.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": 0.6,\n    \"controllability\": 0.9,\n    \"novelty\": 0.3,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.7,\n    \"other-agency\": 0.1,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"approach\": \"the next step of the work\",\n    \"dominance\": \"the course of the task\"\n  }\n}",
+  "latencyMs" : 7724,
+  "apiMs" : 4037,
+  "inputTokens" : 3247,
+  "outputTokens" : 778,
+  "costUsd" : 7.3154E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

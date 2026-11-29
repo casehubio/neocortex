@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.68\n- autonomy: 0.27\n- competence: 0.34\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.65, arousal=0.72, dominance=-0.19\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Trust: -0.90. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 5 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is wearing thin. You are short-tempered.",
+  "reply" : "```json\n{\n  \"narrative\": \"My face goes hot and my chest tightens. Everyone was watching when Mara made me the joke, and that stings more than the words did. I want to snap back at her and make the room see that she's the one being cruel. Under the anger there's a small, sinking feeling that I look foolish in front of people whose regard I need.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.4,\n    \"novelty\": 0.35,\n    \"urgency\": 0.55,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.25,\n    \"other-agency\": 0.85,\n    \"still-to-come\": 0.5\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery and her standing in the group\",\n    \"avoidance\": \"the audience watching the exchange\",\n    \"dominance\": \"Mara, to reclaim the room\"\n  }\n}\n```",
+  "latencyMs" : 10105,
+  "apiMs" : 5474,
+  "inputTokens" : 3401,
+  "outputTokens" : 991,
+  "costUsd" : 8.6884E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

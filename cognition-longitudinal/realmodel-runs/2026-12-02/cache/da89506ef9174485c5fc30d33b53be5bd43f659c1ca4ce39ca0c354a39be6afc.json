@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.51\n- competence: 0.53\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.97, arousal=0.97, dominance=-0.53\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -1.00. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 9 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"My face is hot and my chest is tight, because Mara made me the joke in front of everyone and I can feel all of them watching. I want to be back in good standing with the group and to stop being the target, and I also want to pull away from Mara and make myself small enough not to be seen. The mockery stings my sense of being capable, and I keep replaying that I was sharp first, which only makes the anger sit harder.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.35,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the public exchange with Mara and the group's attention\",\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery and her standing in the group\"\n  }\n}",
+  "latencyMs" : 10036,
+  "apiMs" : 5459,
+  "inputTokens" : 3502,
+  "outputTokens" : 948,
+  "costUsd" : 8.675400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

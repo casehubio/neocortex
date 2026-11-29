@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.71\n- autonomy: 0.20\n- competence: 0.18\n- curiosity: 0.03\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.27, arousal=0.33, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Figuring out my next step feels like a small, settled relief rather than a rush. I want to stay connected to whoever I'm working with and keep things moving smoothly, and I'm not looking for anything bigger than that. There's a faint flatness underneath, but nothing is pressing on me.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.4, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1, \"still-to-come\": 0.6}, \"action_targets\": {\"approach\": \"the next step and the people involved in it\"}}",
+  "latencyMs" : 4821,
+  "apiMs" : 1835,
+  "inputTokens" : 3250,
+  "outputTokens" : 243,
+  "costUsd" : 4.6464E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.25\n- autonomy: 0.40\n- competence: 0.15\n- curiosity: 0.30\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.29, arousal=0.51, dominance=0.13\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.59. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara turned sharp right after you were sharp with them. You are irritated with mara. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my chest the moment the laughter lands, and I can feel everyone's eyes on me, which makes my standing in the room feel suddenly shaky. Mara went for me right after I snapped at them, and I hate being made the joke, especially in front of people I'd like to keep respecting me. Under the anger there's a small, nagging question about why they turned on me so fast, but mostly I want to stand up straight and not let them have the last word.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.4,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"dominance\": \"Mara, in front of the group\",\n    \"rejection\": \"Mara's mockery\",\n    \"attending\": \"Mara's reaction and the room's reaction\",\n    \"avoidance\": \"further public humiliation\"\n  }\n}",
+  "latencyMs" : 8904,
+  "apiMs" : 4987,
+  "inputTokens" : 3447,
+  "outputTokens" : 894,
+  "costUsd" : 8.2954E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

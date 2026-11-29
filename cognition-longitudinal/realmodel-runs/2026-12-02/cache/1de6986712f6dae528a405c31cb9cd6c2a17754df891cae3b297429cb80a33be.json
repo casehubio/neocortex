@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.71\n- autonomy: 0.15\n- competence: 0.19\n- curiosity: 0.02\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.24, arousal=0.26, dominance=-0.04\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"There's a settled feeling of having a direction now, a small lift of competence as the next step comes into focus. I also feel a pull to bring someone else into the decision rather than settle it alone, since my attention keeps drifting toward whoever this affects. The choice is still ahead, so I'm leaning forward a little, without much urgency or resistance.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": 0.35,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.8,\n    \"other-agency\": 0.1,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"the next step I've identified\",\n    \"attending\": \"how the choice will affect the people involved\"\n  }\n}",
+  "latencyMs" : 8077,
+  "apiMs" : 4125,
+  "inputTokens" : 3249,
+  "outputTokens" : 728,
+  "costUsd" : 7.069400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

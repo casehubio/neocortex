@@ -176,3 +176,17 @@ Nothing in this section was searched in this audit or the 2026-11-28 passes. The
 **Documents.** The reference list of `2026-11-28-cognitive-model-rationale.md` now marks each unchecked entry "(not checked against the source)". Older research documents (`era*`, `2026-09-*` to `2026-11-11-*`, `CHARACTER-EMERGENCE-FINDINGS.md`, `UNIFIED-PERSONALITY-MODEL-SYNTHESIS.md`, `interpersonal-relationship-models.md`, `psychopathy-models-research.md`, `schema-therapy-research-2026-10-07.md`, `structured-personality-composition-in-llm-agents.md`, `tiered-memory-architecture-research-2026-10-31.md`, `memory-retrieval-models-research.md`, `llm-autonomy-landscape-2026.md` and the others), `docs/guides/*` and `docs/specs/*` cite several hundred further works. They were not checked source by source; only the items in §1 that also appear there were corrected. Their numbers should be treated as unchecked.
 
 **Specific numbers in code left unchecked:** Nikolin 2021 d = 0.34–0.65; Xie 2019 k = 12; Barańczuk 2019 correlations; Connor-Smith & Flachsbart 2007 correlations; Gross & John 2003 O → reappraisal r = .36; Multon 1991 14%; Tamada 2025 ρ = 0.24; Felitti 1998 OR 12.2; McCrae & Costa 1989 "T/F with Agreeableness r ~ .3"; Bosse et al. 2010 0.3 level; Grajzel 2023 r = 0.20; Marsella & Gratch 2009 "16 strategies".
+
+## Added 2026-11-29: personality under sustained provocation
+
+Confirmed by WebSearch (bibliographic record and abstract; full texts not read), cited in the temporal-dynamics rationale §9–9a and the cognitive-model rationale §2.12:
+
+| Source | Confirmed | Used for |
+|---|---|---|
+| Deffenbacher, Oetting, Thwaites et al. (1996), *J. Counseling Psychology* 43, 131–148, doi 10.1037/0022-0167.43.2.131 | abstract (citation-index mirror) | high trait anger: more anger across many provocations and in daily life, more arousal, more frequent and intense consequences. No duration result found in the abstract |
+| Bettencourt, Talley, Benjamin & Valentine (2006), *Psychological Bulletin* 132(5), 751–777 | abstract, press release | trait anger, Type A and dissipation-rumination predict aggression only under provocation; trait aggressiveness and irritability under both |
+| Wilkowski & Robinson (2010), *J. Personality* 78, 9–38 | abstract, lab publication list | hostile interpretation (frequency), rumination (sustains, intensifies), effortful control (dampens). Distinct from their 2008 *PSPR* 12(1) review, cited earlier |
+| Meier, Robinson & Wilkowski (2006), *Psychological Science* 17(2), 136–142 | abstract (PubMed 16466421) | aggression-related primes raised aggression only in low-agreeable people |
+| Meyer, Dalal & Hermida (2010), *J. Management* 36(1), 121–140 | abstract | situational strength restricts expression of individual differences in behaviour; not used as evidence on felt intensity |
+
+Searched and not cited: Anderson et al. (2008) on steeper escalation for high trait aggression (found only as a secondary description); studies of anger duration by trait anger (supportive adolescent study and a trait-rumination thesis, a null laboratory study with a modified Taylor paradigm, n = 82; found as snippets, so recorded as contested, not cited by name); any study of whether different people's anger converges under extreme sustained provocation (none found).

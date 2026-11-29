@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.64\n- autonomy: 0.52\n- competence: 0.53\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.96, arousal=0.96, dominance=-0.54\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -1.00. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 10 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"My face is hot and my chest is tight, and everyone saw it: Mara laughed at me in front of the group, and I can't pretend it didn't happen. I feel exposed and small, and I want to be seen as capable again, so I'm bristling and wanting to push back, though part of me wants to disappear. Mara has said the same thing ten times, and I'm done being the one who absorbs it.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.7,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara and her mockery\",\n    \"avoidance\": \"the group's attention and further exposure\"\n  }\n}",
+  "latencyMs" : 8805,
+  "apiMs" : 4777,
+  "inputTokens" : 3501,
+  "outputTokens" : 894,
+  "costUsd" : 8.4034E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

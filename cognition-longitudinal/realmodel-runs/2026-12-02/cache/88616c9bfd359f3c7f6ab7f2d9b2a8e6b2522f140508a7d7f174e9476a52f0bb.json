@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.64\n- autonomy: 0.46\n- competence: 0.41\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.90, arousal=0.89, dominance=-0.66\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -0.81. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nYou are irritated with mara. You are short-tempered.",
+  "reply" : "```json\n{\n  \"narrative\": \"My face goes hot and my chest tightens, with everyone watching. Mara made me the joke in front of the group, and I want to sink out of sight and never be looked at like that again. Under the sting I'm angry at her, and I feel my standing and my place among these people slipping.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.25,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being seen by the group\",\n    \"rejection\": \"Mara\",\n    \"antagonism\": \"Mara\"\n  }\n}\n```",
+  "latencyMs" : 9873,
+  "apiMs" : 5416,
+  "inputTokens" : 3463,
+  "outputTokens" : 1054,
+  "costUsd" : 9.1274E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

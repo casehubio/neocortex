@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.81\n- autonomy: 0.36\n- competence: 0.11\n- curiosity: 0.29\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.22, arousal=0.10, dominance=0.59\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with mara:\n- Trust: -0.46. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 3 times in a row. Things with mara have been getting more heated. You are a little irritated with mara.",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and the sting lands hard on my need to belong, the room suddenly feeling like it's watching me shrink. I'm irritated and wary, and the repetition makes it feel deliberate, like she's pressing on the bruise on purpose. Part of me wants to stand my ground and answer back rather than fold.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"avoidance\": \"the group's attention and Mara's gaze\", \"antagonism\": \"Mara\", \"dominance\": \"reasserting my position in front of the group\", \"attending\": \"how the others are reacting to the mockery\"}}",
+  "latencyMs" : 6240,
+  "apiMs" : 2420,
+  "inputTokens" : 3377,
+  "outputTokens" : 317,
+  "costUsd" : 5.2704E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

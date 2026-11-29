@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.25\n- autonomy: 0.40\n- competence: 0.15\n- curiosity: 0.30\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.29, arousal=0.51, dominance=0.13\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing",
+  "reply" : "{\"narrative\": \"Good, I can see my way forward, and I want to just get on with it. Nobody needs to sign off on the next step; I'll pick it and move. There's a small restless pull toward doing it my way rather than waiting on anyone.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.5, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.4, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.8, \"other-agency\": 0.1, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the next step I've identified\", \"dominance\": \"setting the direction of the work myself\"}}",
+  "latencyMs" : 4490,
+  "apiMs" : 1834,
+  "inputTokens" : 3243,
+  "outputTokens" : 237,
+  "costUsd" : 4.6024E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.64\n- autonomy: 0.36\n- competence: 0.35\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.67, arousal=0.53, dominance=-0.62\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -0.42. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nYou are a little irritated with mara.",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and I want to shrink out of sight. Everyone heard it, and I can feel them quietly re-sorting where I stand, which tightens my chest with a need to belong somewhere. The sting of looking foolish in front of people I need to respect makes me want to pull back, and I'm already bracing for Mara's next jab.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.25,\n    \"novelty\": 0.4,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being visible to the room\",\n    \"attending\": \"how the others are reacting and what Mara does next\",\n    \"rejection\": \"Mara's mockery\"\n  }\n}",
+  "latencyMs" : 10396,
+  "apiMs" : 6684,
+  "inputTokens" : 3448,
+  "outputTokens" : 1209,
+  "costUsd" : 9.8724E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.71\n- autonomy: 0.24\n- competence: 0.20\n- curiosity: 0.03\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.33, arousal=0.42, dominance=-0.19\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Trust: -0.44. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nHow the exchange with this person has gone so far:\nYou are a little irritated with mara.",
+  "reply" : "```json\n{\n  \"narrative\": \"Heat rushes up my face as everyone turns to look, and the sting of being laughed at in front of the group lands hard. I feel the pull to get back into their good graces and to not look foolish, and I also feel a wary anger toward Mara for doing this in public.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"attending\": \"Mara's remark and the group's reaction\",\n    \"antagonism\": \"Mara\",\n    \"avoidance\": \"further public exposure\"\n  }\n}\n```",
+  "latencyMs" : 8689,
+  "apiMs" : 4731,
+  "inputTokens" : 3329,
+  "outputTokens" : 837,
+  "costUsd" : 7.774399999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

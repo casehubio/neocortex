@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.10\n- competence: 0.14\n- curiosity: 0.02\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.08, arousal=0.12, dominance=-0.02\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"I can see my way forward here, and that settles something in me. Nothing is pulling hard against me, and I feel a small, steady relief at having a plan. The pull toward connection is quiet but present, so I want to move the next step in a way that keeps the people around me in view.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.4, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1, \"still-to-come\": 0.6}, \"action_targets\": {\"approach\": \"the next step I've identified\", \"attending\": \"how my next step will affect the people I work with\"}}",
+  "latencyMs" : 5194,
+  "apiMs" : 2008,
+  "inputTokens" : 3251,
+  "outputTokens" : 250,
+  "costUsd" : 4.6834000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

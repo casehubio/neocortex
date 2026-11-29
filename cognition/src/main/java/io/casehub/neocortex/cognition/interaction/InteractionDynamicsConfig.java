@@ -28,7 +28,9 @@ import java.time.Duration;
  * @param aversiveCost              patience drawn by an aversive, other-caused turn at full aversiveness
  * @param patienceRestore           fraction of lost patience a fair, relevant, responsive turn restores
  * @param repairPatienceRestore     fraction of lost patience a repair restores
- * @param sensitisationCeiling      largest extra gain sensitisation can add to the anger family
+ * @param sensitisationCeiling      not read since 2026-11-29: sensitisation no longer adds to the anger-family
+ *                                  gain or floor (it acts through the habituation decrement; see
+ *                                  {@code InteractionModulation.angerGain}); kept so existing configurations load
  * @param irritationAngerGain       extra anger-family gain per unit of effective irritation
  * @param depletionAngerGain        extra anger-family gain per unit of depletion, scaled by provocation
  * @param shortTemperThreshold      effective irritation at which the agent is short-tempered (fresh pool)

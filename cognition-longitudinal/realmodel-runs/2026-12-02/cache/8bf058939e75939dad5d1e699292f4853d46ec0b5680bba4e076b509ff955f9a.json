@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.70\n- autonomy: 0.41\n- competence: 0.39\n- curiosity: 0.06\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.70, arousal=0.80, dominance=-0.14\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Trust: -0.99. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 9 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my chest and my face goes hot, because everyone watched Mara make me the joke. Being laughed at in front of the group stings where I need to belong, and it also makes me feel exposed as someone who can't hold my ground. I want to hit back, and I don't want to be pushed around on my own terms.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery and the framing she put on me\",\n    \"dominance\": \"reasserting my standing in front of the group\",\n    \"interruption\": \"Mara's repeated line and the public exchange\"\n  }\n}",
+  "latencyMs" : 8963,
+  "apiMs" : 5104,
+  "inputTokens" : 3388,
+  "outputTokens" : 912,
+  "costUsd" : 8.267400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

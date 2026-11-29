@@ -102,9 +102,8 @@ class StandingIrritationAsAngerTest {
     void withoutAnyAngerFamilyEmotionTheResultIsAsBefore() {
         // The branch that already voiced irritation as anger when the appraisal gave no anger-family emotion.
         var r = amplify(appraisal(e(EmotionType.DISTRESS, 0.05)), 0.5, 2.0, 0.4);
-        double sens = 1.0 + InteractionModulation.sharedExtra(InteractionDynamicsConfig.defaults().sensitisationCeiling()
-                                                              * (1.0 - Math.exp(-InteractionModulation.SENSITISATION_RATE * 2.0)));
-        assertThat(anger(r)).isEqualTo(0.4 * InteractionModulation.raise(0.5, sens));
+        // The floor is irritation's share of the provocation, p·E, whatever the sensitisation (IrritationPassThroughTest).
+        assertThat(anger(r)).isEqualTo(0.4 * 0.5);
         var list = new ArrayList<>(r.emotions());
         assertThat(list).hasSize(2);
     }

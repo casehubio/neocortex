@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.41\n- competence: 0.15\n- curiosity: 0.29\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.11, arousal=0.31, dominance=0.12\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.27. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nYou are a little irritated with mara.",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot flush of anger that wants to strike back rather than shrink away. I don't trust her, so the sting lands sharper, and I'm already keen to keep my footing and not let her have the last word.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"mara\", \"dominance\": \"mara, to reclaim the room\", \"rejection\": \"mara's mockery\", \"attending\": \"how the room is reacting\"}}",
+  "latencyMs" : 5619,
+  "apiMs" : 2018,
+  "inputTokens" : 3433,
+  "outputTokens" : 270,
+  "costUsd" : 5.147400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

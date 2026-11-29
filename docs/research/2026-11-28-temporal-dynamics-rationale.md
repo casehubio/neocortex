@@ -114,7 +114,7 @@ intensity))^repetitions`) and adds two things.
    over the partner's earlier turns (their provocations, not their sensitising weights, so the
    state does not feed itself). The similarity term makes it generalise: a dissimilar act
    from the same source still receives half. It decays with time away (spontaneous recovery).
-   It enters the anger-family gain (section 4).
+   It acts on the felt response through `w` only (since 2026-11-29; section 9).
 
 Basis: published model for the two processes and their properties (Groves & Thompson 1970;
 Thompson & Spencer 1966 and Rankin et al. 2009 for habituation). Using `1 − w` to weaken the
@@ -278,19 +278,41 @@ Design choice for every threshold.
 
 After habituation, for anger, reproach, hate and resentment:
 
-    e_S = 1.0·(1 − exp(−0.5·S)),  e_E = 1.0·E,  e_d = 0.5·d·p
-    gain = 1 + H·(1 − (1 − e_S/H)(1 − e_E/H)(1 − e_d/H)),   H = 1
+    e_E = 1.0·E,  e_d = 0.5·d·p
+    gain = 1 + H·(1 − (1 − e_E/H)(1 − e_d/H)),   H = 1
     intensity ← 1 − (1 − intensity)^gain
 
-The three sources share one extra gain of at most `H`: one alone gives its own extra, several
-together approach `H` without passing it. The earlier form multiplied them,
-`(1 + e_S)(1 + e_E)(1 + e_d)`, which three moderate states compounded to a gain near six and which
-took a 0.56 reproach to 0.99. The raise form scales an emotion relative to its own intensity, so at
-the largest gain a 0.56 emotion becomes at most 0.81 and a faint one stays faint. When a provoking
-act (`p ≥ 0.1`) meets standing irritation (`E ≥ 0.15`), irritation is voiced as anger at
-`p · (1 − (1 − E)^(1 + e_S))`: never stronger than the act's own provocation. This is a floor on the
-anger the act produces: an ANGER emotion below it is raised to it, and one is added when there is
-none; an appraised anger above it keeps its amplified value.
+The sources share one extra gain of at most `H`: one alone gives its own extra, both together
+approach `H` without passing it. An earlier form multiplied them, which compounded moderate states
+to a gain near six and took a 0.56 reproach to 0.99. The raise form scales an emotion relative to
+its own intensity, so at the largest gain a 0.56 emotion becomes at most 0.81 and a faint one stays
+faint. When a provoking act (`p ≥ 0.1`) meets standing irritation (`E ≥ 0.15`), irritation is voiced
+as anger at `p · E`: irritation's share of the act's provocation, never stronger than the
+provocation. This is a floor on the anger the act produces: an ANGER emotion below it is raised to
+it, and one is added when there is none; an appraised anger above it keeps its amplified value.
+
+**Sensitisation is counted once, in the decrement (2026-11-29).** Until then sensitisation was a
+third source of the gain (`e_S = 1 − exp(−0.5·S)`) and raised irritation in the floor
+(`p · (1 − (1 − E)^(1 + e_S))`). Under sustained provocation (one insult a minute) `S` reaches 3 by
+the tenth insult and 4.9 by the fiftieth for every profile, so `e_S` was 0.78 to 0.92 and filled the
+shared headroom on its own: the gain was 1.95 to 1.99 for every profile whatever its irritation, and
+the floor was 0.96 to 0.98 of the provocation. `S` carries no personality; `E` carries Hostility,
+Emotional Lability and reappraisal capacity in its accrual and leak (§4). Both are leaky sums of the
+same partner's provocations (15 and 30 × leak minutes), so the history was also counted twice. A
+fixed irritation difference (0.75 against 0.85) moved the amplified anger by 0.0014 with
+sensitisation built up against 0.0199 without, and the floor by 0.026 against 0.060
+(`IrritationPassThroughTest`). Now `S` acts on the felt response only through the sensitising weight
+`w` that weakens the habituation decrement (§3, the decremental side of dual-process theory), and `E`
+through the gain or the floor, whichever is larger. A share of a common headroom that stayed large
+while irritation is low and gave way as it built was tried (`e_S·(1 − E)`) and rejected: any such
+weighting made the anger fall as irritation rose over part of the range. Cost: the transient
+increment sensitisation gave the second of a run of demands is gone (FINDING 25: 0.2985 against
+0.3000 for the first, thirty seconds apart; rising from the third on). `sensitisationCeiling` is no
+longer read. Basis: published finding for the direction (trait anger acts on aggression under
+provocation, Bettencourt, Talley, Benjamin & Valentine 2006; high trait anger goes with more state
+anger across provocations, Deffenbacher et al. 1996; hostile rumination sustains and intensifies
+anger, Wilkowski & Robinson 2010; abstracts); counting each state once is a first-principles design
+choice; no new constant.
 
 **Why a floor, and why not only when the appraisal has no anger (finding 23).** Until 2026-11-29 the
 floor applied only when the appraisal held no anger-family emotion. The long-run trace (re-based
@@ -315,8 +337,50 @@ already carries irritation in its gain and summing the two would count irritatio
 holds no state of its own (nothing new in the save point); outside interaction dynamics nothing
 changes (every unwired long-run CSV is identical to the bit). The headroom `H = 1` and the composition rule are design choices. Basis: published finding for the direction
 (an angry internal state makes aggressive responding more likely, Anderson & Bushman 2002;
-residual arousal intensifies the next reaction, Zillmann 1971; sensitisation raises the response
-to later stimuli, Groves & Thompson 1970); the form and constants are design choices.
+residual arousal intensifies the next reaction, Zillmann 1971); the form and constants are design
+choices. (The floor's form at the time of finding 23, `p · (1 − (1 − E)^(1 + e_S))`, was replaced
+by `p · E` on 2026-11-29, above.)
+
+### 9a. Personality under sustained provocation: where each trait acts
+
+Each trait acts once per process on the path from an insult to what is felt. "Should" is what the
+literature confirmed on 2026-11-29 supports (abstracts; full texts not read). Coefficients are the
+code's; all are design choices.
+
+| Process | Facets acting now (coefficient, where) | Should personality act here? |
+|---|---|---|
+| Appraisal (real model reads the profile) | prompt only: Hostility on other-standards (+0.4), Lability/Impulsivity/Anxiousness on urgency (`deriveAppraisalWeights`) | yes: hostile interpretation drives elicitation (Wilkowski & Robinson 2010) |
+| Reaction size | negativeReactivity: Anxiousness +0.5, Lability +0.5, Hostility +0.3, Depressivity +0.2 (`deriveAppraisalWeights`, `ReactivityGain`) | yes: more intense state anger (Deffenbacher et al. 1996); contested for neuroticism (Verduyn & Brans 2012) |
+| Habituation rate | Impulsivity, Anxiousness, Perseveration, Rigid Perfectionism, risk axis (`deriveHabituationConfig`) | not established for provocation; kept |
+| Sensitisation (S, w) | none | no source found; none |
+| Irritation accrual | Hostility +1.2, Lability +0.8, reappraisal −0.4 (`InteractionDynamics.personality().gain`) | yes (Deffenbacher; Bettencourt: provocation-sensitive traits) |
+| Irritation recovery | Hostility +0.8 (slower), Lability −0.4, reappraisal −0.4 (`.leak`) | yes: rumination sustains (Wilkowski & Robinson 2010; Bushman et al. 2005); duration evidence contested |
+| Patience depletion | the same personality gain (Hostility, Lability, reappraisal) | yes (frequency of anger, Deffenbacher) |
+| Patience recovery | none (30 min) | no source found |
+| Amplification headroom | none (a function of E and depletion only) | no: the trait reaches it through E; a facet here would be a second application |
+| Expression floor `p·E` | none (E carries the trait) | as above |
+| Regulation | reappraisal / suppression capacities (`deriveRegulationDefaults`) | yes for willingness (Gross & John 2003; Wilkowski & Robinson 2008), not for success |
+| Mood resting level | Lability, Depressivity, Anxiousness, axes (`deriveMoodBaseline`) | yes (home base, DynAffect) |
+| Mood / emotion persistence | none (20 min, 10 min) | for anger: the trait-anger route is irritation's leak (above); the neuroticism inertia terms of the design note were not implemented (see the design note's status) |
+
+Hostility therefore acts on four quantities: reaction size, irritation accrual, irritation leak and
+patience depletion (and, with a real model, the appraisal). They are four processes, not one
+quantity counted four times: the response to this event, the state built from earlier events, how
+long that state lasts, and how fast patience goes. No quantity receives a facet twice: the anger gain
+and the floor read irritation, not a facet; the reactivity gain applies before the anger gain, to
+the appraised emotion only, and the floor (irritation voiced as anger) does not receive it.
+
+**Diagnosis of the convergence (trace: `SustainedProvocationTraceTest`, `-Dtrace=true`).** The
+states differ by personality in the expected direction: irritation at the 5th insult hostile-labile
+0.76, neutral 0.66, bold-calm 0.45; patience at the 50th 0.16, 0.26, 0.41. They did not reach the
+felt response, for two reasons of form (case (b), a shared bound erasing an upstream difference):
+sensitisation filled the gain's headroom, and the floor's raise compressed every irritation above
+0.7 to almost the whole provocation. Both are removed above. One part is case (c): the irritation
+states themselves converge at the asymptote (50th insult 0.87, 0.84, 0.75) because each provocation
+adds a share of a shrinking headroom; whether people's asymptotes under extreme sustained
+provocation should differ is not established, so the properties asserted are about onset, the
+mid-arc level, irritation reaching what is felt, and how long irritation lasts
+(`S07bSustainedProvocationTest`).
 
 ## 10. Regulation
 
@@ -386,7 +450,7 @@ table; no existing section declared one.
 |---|---|---|
 | Exchange history | `InteractionDynamics.assess/commit/recordOwnTurn` | repeat, answered, tangent and run detection; prompt; appraisal context (`historyIsBounded…`, `theAppraisalIsToldWhatHasBeenBuildingUp`) |
 | Sensitising weight `w` | `provocation` | habituation decrement (`AppraisalTickParticipant`), anger gain (`pesteredTenTimes…`, `neutralBackground…`) |
-| Sensitisation `S` | partner history | anger gain (`sensitisationGeneralises…`) |
+| Sensitisation `S` | partner history | sensitising weight `w` (`sensitisationGeneralises…`); not the anger gain or floor since 2026-11-29 (`IrritationPassThroughTest`) |
 | Partner irritation `I`, effective `E` | `commit` | anger gain and injection; regulation load, suppression capacity and leak; CAPS `punishment`; mood bias; prompt; journal (`irritationMakesSuppressionLeak…`, `persistingIrritationHoldsMood…`, `eachAppraisedPartnerTurnIsJournalled`) |
 | General irritability `G` | `commit` | effective irritation toward everyone (displacement); mood bias; prompt (`thePesteringPartnerIsAffectedMost…`) |
 | Patience `P` | `commit` | SEC shift and re-derived emotions; provocation boost; short-temper rule; CAPS `controlled`; prompt (`lowPatienceShiftsTheAppraisal…`, `aHostileLabileAgentLosesPatience…`) |
@@ -426,11 +490,15 @@ Anderson, C. A., & Bushman, B. J. (2002). Human aggression. *Annual Review of Ps
 
 Berkowitz, L. (1989). Frustration-aggression hypothesis: examination and reformulation. *Psychological Bulletin*, 106, 59–73.
 
+Bettencourt, B. A., Talley, A., Benjamin, A. J., & Valentine, J. (2006). Personality and aggressive behavior under provoking and neutral conditions: a meta-analytic review. *Psychological Bulletin*, 132, 751–777.
+
 Berlyne, D. E. (1960). *Conflict, Arousal, and Curiosity*. McGraw-Hill.
 
 Bradbury, T. N., & Fincham, F. D. (1990). Attributions in marriage: review and critique. *Psychological Bulletin*, 107, 3–33.
 
 Broder, A. Z. (1997). On the resemblance and containment of documents. *Proceedings of Compression and Complexity of Sequences 1997*, 21–29. IEEE Computer Society.
+
+Deffenbacher, J. L., Oetting, E. R., Thwaites, G. A., et al. (1996). State–trait anger theory and the utility of the Trait Anger Scale. *Journal of Counseling Psychology*, 43, 131–148.
 
 DeWall, C. N., Baumeister, R. F., Stillman, T. F., & Gailliot, M. T. (2007). Violence restrained: effects of self-regulation and its depletion on aggression. *Journal of Experimental Social Psychology*, 43, 62–76.
 
@@ -471,6 +539,8 @@ Richards, J. M., & Gross, J. J. (2000). Emotion regulation and memory: the cogni
 Roseman, I. J. (1996). Appraisal determinants of emotions: constructing a more accurate and comprehensive theory. *Cognition and Emotion*, 10, 241–277.
 
 Thompson, R. F., & Spencer, W. A. (1966). Habituation: a model phenomenon for the study of neuronal substrates of behavior. *Psychological Review*, 73, 16–43.
+
+Wilkowski, B. M., & Robinson, M. D. (2010). The anatomy of anger: an integrative cognitive model of trait anger and reactive aggression. *Journal of Personality*, 78, 9–38.
 
 Zillmann, D. (1971). Excitation transfer in communication-mediated aggressive behavior. *Journal of Experimental Social Psychology*, 7, 419–434.
 

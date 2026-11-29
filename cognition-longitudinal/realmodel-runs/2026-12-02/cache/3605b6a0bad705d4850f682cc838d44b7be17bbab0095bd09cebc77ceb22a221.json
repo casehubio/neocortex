@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.79\n- autonomy: 0.37\n- competence: 0.19\n- curiosity: 0.31\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.02, arousal=0.34, dominance=0.71\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with mara:\n- Trust: -0.77. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 6 times in a row. mara turned sharp right after you were sharp with them. You are irritated with mara. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara did it again, the same jab over and over, and it landed in front of everyone. I feel the sting of being made small in front of people I want to belong with, and it comes out hot and impatient. I'm done giving Mara the benefit of the doubt; I want to push back hard and be seen holding my ground.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.55, \"novelty\": 0.2, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.15, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"rejection\": \"Mara's mocking remark\", \"antagonism\": \"Mara\", \"dominance\": \"reasserting myself in front of the group\", \"attending\": \"how the group is reacting\"}}",
+  "latencyMs" : 7011,
+  "apiMs" : 2233,
+  "inputTokens" : 3394,
+  "outputTokens" : 289,
+  "costUsd" : 5.1644E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

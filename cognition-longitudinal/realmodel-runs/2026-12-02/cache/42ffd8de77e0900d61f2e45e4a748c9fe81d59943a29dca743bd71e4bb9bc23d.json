@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.68\n- autonomy: 0.30\n- competence: 0.37\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.68, arousal=0.77, dominance=-0.09\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Trust: -0.99. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 9 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"My face went hot in front of everyone, and the sting is about standing, not just the words. Mara has repeated the same jab nine times and I snapped back first, but that doesn't make the mockery land any softer. I want them to stop looking at me like I'm the joke, and I want to stop feeling this small in front of the room.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"antagonism\": \"mara\",\n    \"rejection\": \"mara's mockery\",\n    \"dominance\": \"the audience's perception of me\"\n  }\n}",
+  "latencyMs" : 9631,
+  "apiMs" : 5183,
+  "inputTokens" : 3379,
+  "outputTokens" : 957,
+  "costUsd" : 8.4744E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

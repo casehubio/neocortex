@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.70\n- autonomy: 0.56\n- competence: 0.50\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.93, arousal=0.90, dominance=-0.62\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with mara:\n- Trust: -0.97. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 4 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is wearing thin. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara did it again, in front of everyone, and I feel the heat rise in my chest and face. I'm done being patient with them; they keep repeating the same jab and I don't trust a word they say anymore. Part of me wants to pull back and disappear, but the sting of being exposed in front of the group is too sharp to just swallow.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.2, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.2, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"rejection\": \"Mara\", \"avoidance\": \"the group and the exchange with Mara\", \"antagonism\": \"Mara\"}}",
+  "latencyMs" : 5789,
+  "apiMs" : 1931,
+  "inputTokens" : 3518,
+  "outputTokens" : 280,
+  "costUsd" : 5.3674E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

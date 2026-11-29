@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.30\n- autonomy: 0.53\n- competence: 0.22\n- curiosity: 0.30\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.52, arousal=0.67, dominance=0.02\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.89. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 5 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is running low. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara did it again, in front of everyone, and my face goes hot. I've heard the same thing five times and I'm sick of it, and now they've made me the joke. I want to hit back hard and be done with them; I don't care about their approval or whether they think I'm a fool.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.2, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"Mara\", \"rejection\": \"Mara\", \"attending\": \"Mara's mocking remarks\"}}",
+  "latencyMs" : 6902,
+  "apiMs" : 1965,
+  "inputTokens" : 3495,
+  "outputTokens" : 268,
+  "costUsd" : 5.2614E-4,
+  "transportError" : false,
+  "stderr" : ""
+}
