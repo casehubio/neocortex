@@ -82,9 +82,10 @@ class S09ConsolidationTest {
             row.put("day", day);
             row.put("experiences", p.memory.scan(new MemoryScanRequest(LongRunPipeline.TENANT, ExperienceEvents.DOMAIN.name(),
 null, null, 100_000, null)).size());
-            row.put("retired", p.memory.scan(new MemoryScanRequest(LongRunPipeline.TENANT,
-                    io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl.RETIRED_DOMAIN.name(),
-                    null, null, 100_000, null)).size());
+            // Retired = superseded by hygiene in the experience domain (the store supersedes; nothing is moved).
+            row.put("retired", p.memory.findSupersededMemories(ExperienceEvents.DOMAIN, LongRunPipeline.TENANT).stream()
+                    .filter(st -> io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl.RETIREMENT_REASON.equals(st.reason()))
+                    .count());
             row.put("cognitive_nodes", count(p, SubgraphTypes.COGNITIVE));
             row.put("behavioral_nodes", count(p, SubgraphTypes.BEHAVIORAL));
             row.put("all_nodes", p.mindMapNodeCount());

@@ -56,6 +56,8 @@ public class MoodCongruentGoalAppraisal implements GoalAppraisal {
                 weights.relationshipWeight(),
                 weights.fearOnsetThreshold() * fearMult,
                 weights.selfStandardsStrictness(),
-                weights.otherStandardsStrictness());
+                weights.otherStandardsStrictness(),
+                weights.negativeReactivity(),
+                weights.positiveReactivity());
     }
 }

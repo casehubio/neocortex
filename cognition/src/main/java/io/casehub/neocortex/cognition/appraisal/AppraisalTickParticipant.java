@@ -338,6 +338,13 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             }
         }
 
+        // Personality: how strongly this event is felt. Applied after habituation (whose decrement is
+        // computed from the appraisal's own intensity) and after provocation was read (whose irritation
+        // increment carries the hostility / lability gain of interaction dynamics), so neither of those
+        // quantities gets the trait a second time; the anger gain below is a function of irritation, not
+        // of a facet. See ReactivityGain.
+        result = ReactivityGain.apply(result, weights);
+
         if (assessment != null) {
             result = io.casehub.neocortex.cognition.interaction.InteractionModulation.amplify(
                     result, assessment, provocation, dynamics.config(), partner, clock.instant());

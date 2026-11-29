@@ -56,4 +56,18 @@ public class MemoryEntry {
 
     @Column(name = "shared_with", columnDefinition = "TEXT")
     public String sharedWith;
+
+    /** When the memory was superseded; null when it is not (CaseMemoryStore.supersede). */
+    @Column(name = "superseded_at")
+    public Instant supersededAt;
+
+    @Column(name = "superseding_memory_id", length = 36)
+    public String supersedingMemoryId;
+
+    @Column(name = "supersession_reason", columnDefinition = "TEXT")
+    public String supersessionReason;
+
+    /** When the memory was last reinstated, if ever. */
+    @Column(name = "reinstated_at")
+    public Instant reinstatedAt;
 }

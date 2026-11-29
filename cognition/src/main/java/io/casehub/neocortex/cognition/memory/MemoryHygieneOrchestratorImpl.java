@@ -30,13 +30,17 @@ import java.util.logging.Logger;
  *
  * <p><b>Experience memories</b> (constructed with a {@link CaseMemoryStore} and an
  * {@link ExperienceRetention}): each {@link #tick} retires the agent's experience memories that no
- * registered reader can still read, as {@link ExperienceRetention} describes. Retiring moves a
- * memory into {@link #RETIRED_DOMAIN} with its text, attributes and affect, plus who retired it,
- * when and why ({@link #RETIRED_FROM}, {@link #RETIRED_AT}, {@link #RETIRED_REASON},
- * {@link #ORIGINAL_CREATED_AT}), and then erases it from the experience domain; {@link #reinstate}
- * moves it back. The case memory store has no supersede operation, so this move is how
- * retirement keeps an audit trail and a way back. Formative memories and goal-surfacing events
- * (which the surfacing aggregation reads in full) are never retired.
+ * registered reader can still read, as {@link ExperienceRetention} describes. When the store declares
+ * {@link io.casehub.neocortex.memory.MemoryCapability#SUPERSESSION}, retiring supersedes the memory
+ * with reason {@link #RETIREMENT_REASON}: it keeps its id, text, attributes, affect and created time,
+ * default queries and scans leave it out, the store's supersession status is the audit trail (when,
+ * why), and {@link #reinstate} restores it unchanged under the same id. A store without supersession
+ * gets the older path: the memory is moved into {@link #RETIRED_DOMAIN} with who retired it, when and
+ * why ({@link #RETIRED_FROM}, {@link #RETIRED_AT}, {@link #RETIRED_REASON},
+ * {@link #ORIGINAL_CREATED_AT}) and erased from the experience domain, and {@link #reinstate} moves it
+ * back under a new id. Readers of the experience domain see the same memories on either path.
+ * Formative memories and goal-surfacing events (which the surfacing aggregation reads in full) are
+ * never retired.
  *
  * <p><b>CBR records</b> (constructed with a {@link CbrRecordStore} and case types): records whose
  * retention score falls below the threshold are superseded, and similar survivors are consolidated
@@ -62,7 +66,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
     static final double LOW_RETENTION_THRESHOLD = 0.3;
     static final String EVICTION_REASON = "hygiene-retention";
 
-    /** Domain retired experience memories are moved to. */
+    /** Domain retired experience memories are moved to when the store cannot supersede. */
     public static final io.casehub.neocortex.memory.MemoryDomain RETIRED_DOMAIN =
             new io.casehub.neocortex.memory.MemoryDomain("experience-retired");
     /** On a retired memory: the id it had in the experience domain. */
@@ -75,7 +79,8 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
     public static final String ORIGINAL_CREATED_AT = "original-created-at";
     /** On a reinstated memory: the id the experience had before it was retired. */
     public static final String REINSTATED_FROM = "reinstated-from-id";
-    static final String RETIREMENT_REASON = "hygiene-retention: no reader can still read it";
+    /** Supersession reason of a retired experience; {@link #reinstate} reinstates only memories with this reason. */
+    public static final String RETIREMENT_REASON = "hygiene-retention: no reader can still read it";
     /** Read by the surfacing aggregation in full: never retired. */
     static final String COGNITIVE_EVENT = "cognitive-event";
     private static final int SCAN_PAGE = 500;
@@ -285,8 +290,10 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
                                   Instant now, List<RetentionScore> scores) {
         var mem = experiences.store();
         var retention = experiences.retention();
-        if (!mem.capabilities().contains(io.casehub.neocortex.memory.MemoryCapability.SCAN)
-            || !mem.capabilities().contains(io.casehub.neocortex.memory.MemoryCapability.ERASE_BY_ID)) {
+        var caps = mem.capabilities();
+        boolean supersede = caps.contains(io.casehub.neocortex.memory.MemoryCapability.SUPERSESSION);
+        if (!caps.contains(io.casehub.neocortex.memory.MemoryCapability.SCAN)
+            || !(supersede || caps.contains(io.casehub.neocortex.memory.MemoryCapability.ERASE_BY_ID))) {
             return 0;
         }
         // The agent's experiences, oldest first.
@@ -332,6 +339,13 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
         for (var score : toRetire) {
             var m = byId.get(score.caseId());
             try {
+                if (supersede) {
+                    if (mem.supersede(m.memoryId(), null, RETIREMENT_REASON, tenantId)) {
+                        eventSink.accept(new HygieneEvent.MemoryEvicted(m.memoryId(), score));
+                        retired++;
+                    }
+                    continue;
+                }
                 var attrs = new HashMap<>(m.attributes());
                 attrs.put(RETIRED_FROM, m.memoryId());
                 attrs.put(RETIRED_AT, now.toString());
@@ -353,15 +367,27 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
     }
 
     /**
-     * Moves a retired experience back into the experience domain, with its text, attributes and affect,
-     * and returns its new memory id (the store assigns ids). The id it had before retirement is kept
-     * as {@link #REINSTATED_FROM}, and when it was first recorded as {@link #ORIGINAL_CREATED_AT}.
+     * Brings a retired experience back and returns its memory id. A memory retired by supersession is
+     * reinstated unchanged and keeps its id, so the returned id is {@code retiredMemoryId}. A memory retired
+     * by the fallback move is moved back into the experience domain with its text, attributes and affect
+     * under a new id (the store assigns ids); the id it had before retirement is kept as
+     * {@link #REINSTATED_FROM}, and when it was first recorded as {@link #ORIGINAL_CREATED_AT}.
      *
      * @throws IllegalArgumentException when {@code retiredMemoryId} is not a retired experience
      */
     public String reinstate(String retiredMemoryId, String tenantId) {
         if (experiences == null) {throw new IllegalStateException("no experience store");}
         var mem = experiences.store();
+        if (mem.capabilities().contains(io.casehub.neocortex.memory.MemoryCapability.SUPERSESSION)) {
+            var status = mem.getSupersessionStatus(retiredMemoryId, tenantId);
+            if (status.superseded() && RETIREMENT_REASON.equals(status.reason())) {
+                if (!mem.reinstate(retiredMemoryId, tenantId)) {
+                    throw new IllegalArgumentException("not a retired experience: " + retiredMemoryId);
+                }
+                return retiredMemoryId;
+            }
+            // Otherwise it may have been moved before the store could supersede: try the retired domain.
+        }
         io.casehub.neocortex.memory.Memory found = null;
         String after = null;
         outer:

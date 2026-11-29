@@ -186,6 +186,60 @@ public interface CaseMemoryStore {
         throw new MemoryCapabilityException(MemoryCapability.DISCOVER_TENANTS, getClass());
     }
 
+    // --- supersession (MemoryCapability.SUPERSESSION) ---
+
+    /**
+     * Marks a memory superseded. Mirrors {@code CbrRecordLifecycle.supersede}.
+     *
+     * <p>A superseded memory keeps its id, text, attributes, affect and {@code createdAt}. Default
+     * {@link #query} and {@link #scan} (and so full-text and semantic search through {@code query})
+     * leave it out; {@link MemoryQuery#withIncludeSuperseded(boolean)} and
+     * {@link MemoryScanRequest#withIncludeSuperseded(boolean)} return it, under the same principal
+     * visibility rule as every other memory. Every erase operation removes superseded memories too,
+     * so privacy erasure reaches them. Adapters MUST call {@link MemoryPermissions#assertTenant}.
+     *
+     * @param memoryId            the memory to supersede
+     * @param supersedingMemoryId the memory that replaces it, or {@code null}
+     * @param reason              why; kept for the audit trail
+     * @param tenantId            the memory's tenant
+     * @return {@code true} if the memory was superseded by this call; {@code false} if the tenant
+     *         holds no such memory or it is already superseded
+     * @throws MemoryCapabilityException when the adapter does not declare {@link MemoryCapability#SUPERSESSION}
+     */
+    default boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) {
+        throw new MemoryCapabilityException(MemoryCapability.SUPERSESSION, getClass());
+    }
+
+    /**
+     * Reinstates a superseded memory unchanged: same id, text, attributes and {@code createdAt}.
+     *
+     * @return {@code true} if it was superseded and is now reinstated; {@code false} otherwise
+     * @throws MemoryCapabilityException when the adapter does not declare {@link MemoryCapability#SUPERSESSION}
+     */
+    default boolean reinstate(String memoryId, String tenantId) {
+        throw new MemoryCapabilityException(MemoryCapability.SUPERSESSION, getClass());
+    }
+
+    /**
+     * The memory's supersession state; {@link MemorySupersessionStatus#NOT_SUPERSEDED} when the tenant
+     * holds no such memory.
+     *
+     * @throws MemoryCapabilityException when the adapter does not declare {@link MemoryCapability#SUPERSESSION}
+     */
+    default MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) {
+        throw new MemoryCapabilityException(MemoryCapability.SUPERSESSION, getClass());
+    }
+
+    /**
+     * Every currently superseded memory of a domain in a tenant (cross-principal: an audit operation).
+     *
+     * @throws MemoryCapabilityException when the adapter does not declare {@link MemoryCapability#SUPERSESSION}
+     */
+    default List<MemorySupersessionStatus> findSupersededMemories(MemoryDomain domain, String tenantId) {
+        throw new MemoryCapabilityException(MemoryCapability.SUPERSESSION, getClass());
+    }
+
+
     /**
      * Convenience bulk store. Returns a {@link StoreAllResult} carrying the IDs of
      * successfully stored inputs and any backend failures.

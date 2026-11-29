@@ -786,11 +786,21 @@ public final class CognitiveDerivationEngine {
      * <li>otherStandardsStrictness (reproach, the anger-like other-blame path): Hostility +0.4 (trait
      *     anger and other-blame appraisal, Kuppens et al. 2007), Rigid Perfectionism +0.2 (other-oriented
      *     perfectionism, Hewitt &amp; Flett 1991), Suspiciousness +0.1 (hostile attribution, Crick &amp; Dodge 1994).</li>
+     * <li>negativeReactivity (gain on negative-valence felt emotion): Anxiousness +0.5, Emotional
+     *     Lability +0.5, Hostility +0.3, Depressivity +0.2. Published finding for the direction only:
+     *     neuroticism goes with stronger negative-affect reactivity (Larsen &amp; Ketelaar 1991) and BIS
+     *     sensitivity with stronger response to punishment cues (Carver &amp; White 1994). Which PID-5
+     *     facets stand in for neuroticism / BIS, and every magnitude, are design choices.</li>
+     * <li>positiveReactivity (gain on positive-valence felt emotion): Anhedonia -0.5, Withdrawal -0.3.
+     *     Published finding for the direction only: extraversion goes with stronger positive-affect
+     *     reactivity (Larsen &amp; Ketelaar 1991) and BAS sensitivity with stronger response to reward cues
+     *     (Carver &amp; White 1994). Low Detachment (low Anhedonia, low Withdrawal) standing in for
+     *     extraversion / BAS, and every magnitude, are design choices.</li>
      * </ul>
-     * Coefficients are per unit facet score centred at 0.5. Their relative order follows the cited
-     * effect sizes; absolute magnitudes are a design choice. Axis and Jungian terms are at most +-0.15
-     * and +-0.075. There is no joy/reward weight in {@link AppraisalWeights}, so BAS and Anhedonia act
-     * through the mood baseline, not here.
+     * Coefficients are per unit facet score centred at 0.5. For the first five weights their relative
+     * order follows the cited effect sizes; absolute magnitudes are a design choice. Axis and Jungian
+     * terms are at most +-0.15 and +-0.075 and do not enter the two reactivity gains (facets only), so
+     * a profile with no PID-5 facets reacts at gain 1.0.
      */
     static AppraisalWeights deriveAppraisalWeights(List<WeightedTerm> profile, DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
         axes = canon(axes);
@@ -849,13 +859,28 @@ public final class CognitiveDerivationEngine {
         other = term(ctx, f, PersonalityFacet.RIGID_PERFECTIONISM, 0.2, "otherStandardsStrictness", other);
         other = term(ctx, f, PersonalityFacet.SUSPICIOUSNESS, 0.1, "otherStandardsStrictness", other);
 
+        double negative = 1.0;
+        ctx.base("negativeReactivity", negative);
+        negative = term(ctx, f, PersonalityFacet.ANXIOUSNESS, 0.5, "negativeReactivity", negative);
+        negative = term(ctx, f, PersonalityFacet.EMOTIONAL_LABILITY, 0.5, "negativeReactivity", negative);
+        negative = term(ctx, f, PersonalityFacet.HOSTILITY, 0.3, "negativeReactivity", negative);
+        negative = term(ctx, f, PersonalityFacet.DEPRESSIVITY, 0.2, "negativeReactivity", negative);
+
+        double positive = 1.0;
+        ctx.base("positiveReactivity", positive);
+        positive = term(ctx, f, PersonalityFacet.ANHEDONIA, -0.5, "positiveReactivity", positive);
+        positive = term(ctx, f, PersonalityFacet.WITHDRAWAL, -0.3, "positiveReactivity", positive);
+
         var w = new AppraisalWeights(clampAppraisal(urgency), clampAppraisal(rel), clampAppraisal(fear),
-                                     clampAppraisal(self), clampAppraisal(other));
+                                     clampAppraisal(self), clampAppraisal(other),
+                                     clampAppraisal(negative), clampAppraisal(positive));
         ctx.output("urgencyWeight", w.urgencyWeight());
         ctx.output("relationshipWeight", w.relationshipWeight());
         ctx.output("fearOnsetThreshold", w.fearOnsetThreshold());
         ctx.output("selfStandardsStrictness", w.selfStandardsStrictness());
         ctx.output("otherStandardsStrictness", w.otherStandardsStrictness());
+        ctx.output("negativeReactivity", w.negativeReactivity());
+        ctx.output("positiveReactivity", w.positiveReactivity());
         ctx.stageEnd();
         return w;
     }

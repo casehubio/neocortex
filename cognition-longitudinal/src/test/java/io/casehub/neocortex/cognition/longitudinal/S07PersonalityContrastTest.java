@@ -1,7 +1,6 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -18,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Scenario 7: scenarios 2, 4 and 5 for four profiles. The appraisal model is scripted, so every profile is
  * handed the same check vector for the same event (a real model is given the personality as prompt text;
- * the numeric appraisal weights have no other consumer in the tick path). What differs between profiles
+ * the derived negative / positive reactivity gains scale felt emotion intensity mechanically). What differs between profiles
  * is therefore only what the deterministic pipeline derives from personality.
  */
 class S07PersonalityContrastTest {
@@ -106,12 +105,11 @@ class S07PersonalityContrastTest {
         assertThat(v(Profiles.ANXIOUS_CAUTIOUS, "shock.P")).isLessThan(v(Profiles.BOLD_CALM, "shock.P") - 0.05);
     }
 
-    @Disabled("FINDING 11: personality moves the resting point, not the reaction. The shock moves every profile by "
-            + "exactly the same amount from its own resting mood (P -0.304, A +0.500, D -0.204; was A +0.715 before "
-            + "regulation took back its share of the emotion centre), and the P half-life is 14 minutes for all four. "
-            + "Anxious-cautious habituates more slowly (0.461 vs 0.138 at the 10th insult), which passes. Letting "
-            + "disposition scale the response (a gain on the appraisal's mood signal, the decay, or the appraisal "
-            + "weights applied to the check vector) is a change to mood and appraisal across every profile, not local.")
+    // Finding 11 (enabled). Before the reaction-size gain the shock moved every profile by exactly the same
+    // amount from its own resting mood (A +0.500 for all four, P -0.304) and hostile-labile's highest arousal
+    // under mockery was 0.384 against neutral 0.459. With the derived negative / positive reactivity applied to
+    // felt intensity (ReactivityGain): shock A change anxious-cautious +0.502, bold-calm +0.432, neutral +0.500;
+    // 10th insult 0.536 vs 0.082; hostile-labile highest arousal 0.550 vs neutral 0.459.
     @Test
     void anxiousCautiousIsMoreArousedAndHabituatesMoreSlowly() {
         assertThat(v(Profiles.ANXIOUS_CAUTIOUS, "shock.A") - v(Profiles.ANXIOUS_CAUTIOUS, "idle.A"))
@@ -120,10 +118,6 @@ class S07PersonalityContrastTest {
                 .isGreaterThan(v(Profiles.BOLD_CALM, "rep.intensity_10") + 0.05);
     }
 
-    @Disabled("FINDING 11: the hostile-labile profile reacts less to being mocked than the neutral profile: highest "
-            + "arousal 0.384 vs 0.459 (was 0.677 vs 0.827), because its derived habituation rate is higher (0.135 vs "
-            + "0.249 at the 10th insult). Emotional lability 0.85 and hostility 0.85 have no other route to the "
-            + "response; same remaining mechanism as the test above.")
     @Test
     void hostileLabileReactsMoreToTheInsult() {
         assertThat(v(Profiles.HOSTILE_LABILE, "rep.A_max")).isGreaterThan(v(Profiles.NEUTRAL, "rep.A_max") + 0.05);

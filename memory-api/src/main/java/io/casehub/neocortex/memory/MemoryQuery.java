@@ -15,7 +15,8 @@ public record MemoryQuery(
         int limit,
         Instant since,
         MemoryOrder order,
-        PrincipalId callerPrincipalId
+        PrincipalId callerPrincipalId,
+        boolean includeSuperseded
 ) {
     public static final int MAX_SUBJECTS = 25;
 
@@ -33,6 +34,13 @@ public record MemoryQuery(
         }
         if (limit < 1) {throw new IllegalArgumentException("limit must be >= 1, got: " + limit);}
         subjects = List.copyOf(subjects);
+    }
+
+    /** As the canonical constructor, leaving superseded memories out. */
+    public MemoryQuery(List<Subject> subjects, MemoryDomain domain, String tenantId, String caseId,
+                       String question, int limit, Instant since, MemoryOrder order,
+                       PrincipalId callerPrincipalId) {
+        this(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, false);
     }
 
     @Deprecated(forRemoval = true)
@@ -66,26 +74,34 @@ public record MemoryQuery(
     }
 
     public MemoryQuery withCaseId(String caseId) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 
     public MemoryQuery withQuestion(String question) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 
     public MemoryQuery withLimit(int limit) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 
     public MemoryQuery withSince(Instant since) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 
     public MemoryQuery withOrder(MemoryOrder order) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 
     public MemoryQuery withCallerPrincipalId(PrincipalId callerPrincipalId) {
-        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId);
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
+    }
+
+    /**
+     * Whether superseded memories are returned ({@link CaseMemoryStore#supersede}). Default {@code false}.
+     * Principal visibility applies unchanged.
+     */
+    public MemoryQuery withIncludeSuperseded(boolean includeSuperseded) {
+        return new MemoryQuery(subjects, domain, tenantId, caseId, question, limit, since, order, callerPrincipalId, includeSuperseded);
     }
 }

@@ -52,7 +52,8 @@ public class JpaMemoryStore implements CaseMemoryStore {
             MemoryCapability.SCAN,
             MemoryCapability.DISCOVER_TENANTS,
             MemoryCapability.PURGE,
-            MemoryCapability.UPDATE_TEXT
+            MemoryCapability.UPDATE_TEXT,
+            MemoryCapability.SUPERSESSION
         );
     }
 
@@ -139,6 +140,7 @@ public class JpaMemoryStore implements CaseMemoryStore {
     private List<Memory> queryChronological(MemoryQuery query) {
         var jpql = new StringBuilder(
             "FROM MemoryEntry WHERE tenantId = :tenantId AND entityId IN (:entityIds) AND domain = :domain");
+        if (!query.includeSuperseded()) jpql.append(" AND supersededAt IS NULL");
         if (query.caseId() != null) jpql.append(" AND caseId = :caseId");
         if (query.since()  != null) jpql.append(" AND createdAt >= :since");
         if (query.callerPrincipalId() != null) jpql.append(" AND (principalId IS NULL OR principalId = :callerPid OR sharedWith LIKE :sharedPattern)");
@@ -168,6 +170,7 @@ public class JpaMemoryStore implements CaseMemoryStore {
               AND to_tsvector(CAST(:lang AS regconfig), text)
                   @@ websearch_to_tsquery(CAST(:lang AS regconfig), :question)
             """);
+        if (!query.includeSuperseded()) sql.append("  AND superseded_at IS NULL\n");
         if (query.caseId() != null) sql.append("  AND case_id = :caseId\n");
         if (query.since()  != null) sql.append("  AND created_at >= :since\n");
         if (query.callerPrincipalId() != null) sql.append("  AND (principal_id IS NULL OR principal_id = :callerPid OR shared_with LIKE :sharedPattern)\n");
@@ -289,6 +292,7 @@ public class JpaMemoryStore implements CaseMemoryStore {
 
         var sql = new StringBuilder("SELECT * FROM memory_entry WHERE tenant_id = :tenantId");
         if (request.domain() != null) sql.append(" AND domain = :domain");
+        if (!request.includeSuperseded()) sql.append(" AND superseded_at IS NULL");
         if (request.attributeKey() != null) {
             // Detect dialect: FTS enabled → PostgreSQL, disabled → H2
             boolean isPostgres = config.fts().enabled();
@@ -464,5 +468,72 @@ public class JpaMemoryStore implements CaseMemoryStore {
         if (rows == 0) {
             throw new IllegalArgumentException("Memory not found: " + memoryId);
         }
+    }
+
+    // --- supersession --- times from the JVM clock (Instant.now()), as createdAt; not the database clock.
+
+    @Transactional(TxType.REQUIRED)
+    @Override
+    public boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        var e = findEntry(memoryId, tenantId);
+        if (e == null || e.supersededAt != null) {return false;}
+        e.supersededAt = Instant.now();
+        e.supersedingMemoryId = supersedingMemoryId;
+        e.supersessionReason = reason;
+        return true;
+    }
+
+    @Transactional(TxType.REQUIRED)
+    @Override
+    public boolean reinstate(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        var e = findEntry(memoryId, tenantId);
+        if (e == null || e.supersededAt == null) {return false;}
+        e.supersededAt = null;
+        e.supersedingMemoryId = null;
+        e.supersessionReason = null;
+        e.reinstatedAt = Instant.now();
+        return true;
+    }
+
+    @Transactional(TxType.REQUIRED)
+    @Override
+    public io.casehub.neocortex.memory.MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        var e = findEntry(memoryId, tenantId);
+        return e == null ? io.casehub.neocortex.memory.MemorySupersessionStatus.NOT_SUPERSEDED : toStatus(e);
+    }
+
+    @Transactional(TxType.REQUIRED)
+    @Override
+    public List<io.casehub.neocortex.memory.MemorySupersessionStatus> findSupersededMemories(MemoryDomain domain, String tenantId) {
+        java.util.Objects.requireNonNull(domain, "domain required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        return em.createQuery("FROM MemoryEntry m WHERE m.tenantId = :tenant AND m.domain = :domain"
+                              + " AND m.supersededAt IS NOT NULL ORDER BY m.memoryId ASC", MemoryEntry.class)
+                 .setParameter("tenant", tenantId)
+                 .setParameter("domain", domain.name())
+                 .getResultList().stream().map(e -> toStatus(e)).toList();
+    }
+
+    private MemoryEntry findEntry(String memoryId, String tenantId) {
+        var found = em.createQuery("FROM MemoryEntry m WHERE m.memoryId = :id AND m.tenantId = :tenant", MemoryEntry.class)
+                      .setParameter("id", memoryId)
+                      .setParameter("tenant", tenantId)
+                      .getResultList();
+        return found.isEmpty() ? null : found.getFirst();
+    }
+
+    private static io.casehub.neocortex.memory.MemorySupersessionStatus toStatus(MemoryEntry e) {
+        return new io.casehub.neocortex.memory.MemorySupersessionStatus(e.memoryId, e.supersededAt != null,
+                e.supersededAt, e.supersedingMemoryId, e.supersessionReason, e.reinstatedAt);
     }
 }

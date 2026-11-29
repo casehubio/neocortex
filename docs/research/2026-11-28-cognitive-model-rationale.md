@@ -162,6 +162,42 @@ An appraisal is of a moment. What it left is felt less as time passes.
 
 Status: that emotion is the short-lived state and mood the longer one is the ALMA layering (Gebhard 2005). The half-life of ten minutes and the floor are design choices; the half-life is set below the time mood takes to recover (`AppraisalTickParticipant.setEmotionHalfLife`). The long-run audit found that without this the last appraisal stayed the agent's current emotion indefinitely: ten hours after an attack the agent was still at fear 0.95, its search was still narrowed and its prompt still described regulating.
 
+### 2.8 Reaction size
+
+Personality also scales how strongly an appraised event is felt. The appraisal resolves the situation into stimulus-evaluation numbers and the emotion mapper turns them into intensities; then the agent's derived gains scale those intensities (`ReactivityGain`, applied in `AppraisalTickParticipant` after habituation):
+
+    i' = 1 − (1 − i) ^ g
+
+with `g` = `AppraisalWeights.negativeReactivity` for emotions whose ALMA pleasure is negative and `positiveReactivity` for those whose pleasure is positive. A gain above 1 raises an intensity by a share of its headroom (the form `InteractionModulation.raise` uses for the anger gain), so a strong response approaches 1 and never reaches it; a gain below 1 lowers it; at `g = 1` the result is returned untouched, so a neutral profile is bit-for-bit what it was. The emotion's PAD projection is scaled with it, so the mood push (§3) and regulation effort (§5.1) follow.
+
+The two gains are derived with the other appraisal weights (§2.6), in the same form `1 + Σ coefficient × (facet − 0.5)`, clamped to [0.5, 1.5]:
+
+| Gain | Terms | Basis |
+|---|---|---|
+| negativeReactivity | Anxiousness +0.5, Emotional Lability +0.5, Hostility +0.3, Depressivity +0.2 | Published finding for the direction: neuroticism goes with stronger negative-affect reactivity (Larsen & Ketelaar 1991); BIS sensitivity with stronger response to punishment cues (Carver & White 1994). Which PID-5 facets stand in for neuroticism / BIS, and every magnitude, are design choices. |
+| positiveReactivity | Anhedonia −0.5, Withdrawal −0.3 | Published finding for the direction: extraversion goes with stronger positive-affect reactivity (Larsen & Ketelaar 1991); BAS sensitivity with stronger response to reward cues (Carver & White 1994). Low Detachment standing in for extraversion / BAS, and every magnitude, are design choices. |
+| the form `1 − (1 − i)^g` | — | Design choice |
+
+Only facets enter the two gains (no axis or Jungian terms): an agent with no PID-5 facets reacts at gain 1.
+
+**Where a personality gain now multiplies an appraisal-derived quantity.** Each quantity gets each facet at most once.
+
+| Quantity | Gain | Facets |
+|---|---|---|
+| Felt intensity of the event's emotions | `ReactivityGain` | Anxiousness, Emotional Lability, Hostility, Depressivity (negative); Anhedonia, Withdrawal (positive) |
+| Per-repetition habituation decrement | derived habituation rate (§2.4) | Impulsivity, Perseveration, Rigid Perfectionism, Anxiousness. The decrement is computed from the appraisal's own intensity, before the reactivity gain, so the gain does not feed back into it. |
+| Irritation increment (interaction dynamics) | `InteractionDynamics.personality().gain` | Hostility, Emotional Lability (and reappraisal capacity). Provocation is read from the appraisal before the reactivity gain is applied. |
+| Anger-family intensity under interaction dynamics | `InteractionModulation.angerGain` | none: a function of sensitisation, irritation and depletion. Facets reach it only through the irritation they built (row above). At the first insult irritation is zero and the felt intensity is exactly `1 − (1 − i)^g` with or without interaction dynamics (`S14ReactionSizeTest.theComposedGainIsTheSingleDerivedGain`). |
+| Mood push | none | follows the intensity-weighted emotion centre of the scaled emotions |
+| Regulation effort and coping window | none | functions of the scaled intensity |
+| Relief, fears-confirmed, satisfaction, disappointment | none | settled from the previous appraisal's fear or hope, which already carries the gain |
+
+Situational personality displaces facets for a while (§7); the gains are derived from the current facets, so a stressed agent reacts more for as long as the displacement lasts. That is one application of the displaced facet, not a second gain.
+
+Limits. Recovery speed (how fast mood returns) is not touched; it is still the mood decay constant for every profile. Action tendencies are not scaled. Prospects held from anticipation (§2.5) are not scaled. With a real model the appraisal prompt still describes the personality to the sub-model, so a model that also lets personality move the check numbers would count it twice; nothing here measured that, all models are scripted.
+
+Measured (long-run harness, scripted appraisals; before → after): the attack moved arousal by +0.500 for every profile; now +0.502 anxious-cautious, +0.432 bold-calm, +0.500 neutral, +0.501 hostile-labile (the attack's fear is 0.95, near the ceiling, so the reactive agent's response grows little and most of the contrast is the calm agent's smaller one). Tenth insult 0.461 → 0.536 anxious-cautious, 0.138 → 0.082 bold-calm. Highest arousal under mockery, hostile-labile 0.384 → 0.550 against neutral 0.459. A neutral agent is regulated from a slight of conduciveness −0.60 on a graded series, an agent with Emotional Lability and Hostility at 0.9 from −0.50. The most reactive profile (gain 1.5) over 300 insults, 300 mild slights and an attack peaks at intensity 0.989 and arousal 0.929, with pleasure no lower than −0.720.
+
 ## 3. Mood
 
 Mood is a point in pleasure–arousal–dominance space (Mehrabian 1996). Emotions project to PAD through the ALMA table (Gebhard 2005).
@@ -440,6 +476,20 @@ Reflection on what worked uses the agent's own evidence, newest first, within th
 
 Basis: design choice. The half-life is personality-derived; the cut at three half-lives is where weight falls under an eighth.
 
+### 9.5a Superseding a memory
+
+`CaseMemoryStore` (memory-api) has supersession with the shape of the CBR store's lifecycle API: `supersede(memoryId, supersedingMemoryId, reason, tenantId)`, `reinstate(memoryId, tenantId)`, `getSupersessionStatus(memoryId, tenantId)` (`MemorySupersessionStatus`, the counterpart of the CBR `SupersessionStatus`) and `findSupersededMemories(domain, tenantId)`, gated by `MemoryCapability.SUPERSESSION`. The defaults throw `MemoryCapabilityException`, so stores outside this repository keep compiling.
+
+- **What it keeps.** A superseded memory keeps its id, text, attributes, affect and created time. `reinstate` restores it unchanged.
+- **Who sees it.** Default `query` and `scan` leave it out; `MemoryQuery.withIncludeSuperseded(true)` and `MemoryScanRequest.withIncludeSuperseded(true)` return it, under the same principal visibility rule as any memory.
+- **Erasure.** Every erase operation removes superseded memories, so privacy erasure reaches them.
+- **Tenancy.** The operations check the tenant like every other write; a memory of one tenant cannot be superseded through another.
+- **Time.** The in-memory store stamps supersession from its own clock. SQLite, JPA (Quarkus) and Spring JPA stamp it from the JVM clock (`Instant.now()`), as they stamp `createdAt`; none uses the database clock.
+- **Backends.** In-memory, SQLite (migration V4), JPA (shared migration V4 in memory-jpa-common) and Spring JPA declare the capability. The Mem0 and Graphiti adapters do not: their REST clients have no operation that marks a memory inactive without deleting it (Mem0: create, list, search, get, delete; Graphiti: messages, search, episodes, delete), and filtering superseded memories on the client would be a fake.
+- **Events.** `SupersessionNotificationCaseMemoryStore` (memory, `@Decorator @Priority(44)`, beside `ErasureNotificationCaseMemoryStore`) fires `MemorySuperseded` / `MemoryReinstated`, as the CBR store's notification decorator does.
+
+Basis: design choice. It is the CBR store's supersession (§9.3a) applied to the case memory store, and it implements forgetting as loss of access with storage intact (Bjork & Bjork 1992), as §9.1 already describes for forgotten memories.
+
 ### 9.6 Retiring experience memories
 
 Experience memories are evidence, and evidence is kept as long as anything can still read it. `MemoryHygieneOrchestratorImpl` (constructed by `CognitivePipelineBuilder.experienceHygiene` when the `memoryHygiene` flag is on, ticked by the core on every tick, on the pipeline clock, one agent at a time with a lock per agent) retires one of an agent's experiences only when all of these hold:
@@ -452,7 +502,7 @@ Experience memories are evidence, and evidence is kept as long as anything can s
 
 Rule 5 orders eligible memories and never makes an ineligible one eligible. With these defaults an unimportant consolidated episode lasts about 40 hours; an episode at arousal 0.95 about seven times longer.
 
-Retiring moves the memory into the `experience-retired` domain of the same store, with its text, attributes and affect and with `retired-from-id`, `retired-at`, `retired-reason` and `original-created-at`, and erases it from the experience domain; `reinstate` moves it back (the store assigns it a new id; `reinstated-from-id` keeps the old one). The case memory store has no supersede operation, so this move is how retirement keeps an audit trail and a way back. Nothing in the pipeline reads the `experience-retired` domain.
+Retiring supersedes the memory in the case memory store (`CaseMemoryStore.supersede`, reason `MemoryHygieneOrchestratorImpl.RETIREMENT_REASON`) when the store declares `MemoryCapability.SUPERSESSION`. A superseded memory keeps its id, text, attributes, affect and created time; default `query` and `scan` (and so text and semantic search) leave it out; `getSupersessionStatus` is the audit trail (when, why); `reinstate` restores it unchanged under the same id, so its recency is not restarted. Erasure reaches superseded memories. A store without the capability gets the earlier path as a fallback: the memory is copied into the `experience-retired` domain with `retired-from-id`, `retired-at`, `retired-reason` and `original-created-at`, erased from the experience domain, and reinstated under a new id with `reinstated-from-id`. Readers of the experience domain see the same memories on either path (`ExperienceRetirementTest.bothPathsGiveReadersTheSameView`: scan, newest-first scan, query and text search). Nothing in the pipeline reads superseded experiences or the `experience-retired` domain.
 
 The readers of experience memories, and what protects a memory from each:
 
@@ -613,6 +663,8 @@ Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition
 
 Bouton, M. E. (2004). Context and behavioral processes in extinction. *Learning & Memory*, 11, 485–494. (Given from memory; not checked against the source in this revision.)
 
+Carver, C. S., & White, T. L. (1994). Behavioral inhibition, behavioral activation, and affective responses to impending reward and punishment: The BIS/BAS scales. *Journal of Personality and Social Psychology*, 67, 319–333.
+
 Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies. *Journal of Personality and Social Psychology*, 56, 267–283.
 
 Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire. *Cognitive Neuropsychiatry*, 12, 128–143.
@@ -650,6 +702,8 @@ Joormann, J., & Gotlib, I. H. (2010). Emotion regulation in depression: relation
 Kamin, L. J. (1969). Predictability, surprise, attention, and conditioning. In *Punishment and Aversive Behavior*. Appleton-Century-Crofts.
 
 Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine*, 42, 1879–1890.
+
+Larsen, R. J., & Ketelaar, T. (1991). Personality and susceptibility to positive and negative emotional states. *Journal of Personality and Social Psychology*, 61, 132–140.
 
 Lazarus, R. S. (1991). *Emotion and Adaptation*. Oxford University Press.
 

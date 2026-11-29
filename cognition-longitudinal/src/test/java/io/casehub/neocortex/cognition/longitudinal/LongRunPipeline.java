@@ -226,6 +226,12 @@ public final class LongRunPipeline {
 
     // ------------------------------------------------------------------ agents
 
+    /** An agent from a descriptor built by the test (no {@link Profiles} entry). */
+    public AgentDescriptor addAgent(String agentId, AgentDescriptor descriptor) {
+        descriptors.put(agentId, descriptor);
+        return descriptor;
+    }
+
     public AgentDescriptor addAgent(String agentId, Profiles profile) {
         var descriptor = profile.descriptor(agentId, TENANT);
         descriptors.put(agentId, descriptor);

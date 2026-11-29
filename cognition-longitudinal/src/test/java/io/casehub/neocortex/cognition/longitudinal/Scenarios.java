@@ -42,6 +42,17 @@ public final class Scenarios {
         return p;
     }
 
+    /** A pipeline for one agent described by {@code descriptor}, with or without interaction dynamics. */
+    public static LongRunPipeline pipeline(io.casehub.eidos.api.AgentDescriptor descriptor, Consumer<ScriptedModel> modelSetup,
+                                           boolean interactionDynamics) {
+        var model = Situations.register(new ScriptedModel());
+        if (modelSetup != null) {modelSetup.accept(model);}
+        var p = new LongRunPipeline(model, io.casehub.neocortex.cognition.core.CognitionConfig.all(), interactionDynamics);
+        p.addAgent(AGENT, descriptor);
+        p.initialiseCaps(AGENT);
+        return p;
+    }
+
     /** One event per tick from {@code stream} (null = idle), recording after every tick. */
     public static Recorder run(LongRunPipeline p, String name, int ticks, Duration step,
                                IntFunction<String> stream, String partner) {

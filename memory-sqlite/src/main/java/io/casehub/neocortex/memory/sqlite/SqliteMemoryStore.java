@@ -66,7 +66,8 @@ public class SqliteMemoryStore implements CaseMemoryStore {
             MemoryCapability.SCAN,
             MemoryCapability.DISCOVER_TENANTS,
             MemoryCapability.PURGE,
-            MemoryCapability.UPDATE_TEXT
+            MemoryCapability.UPDATE_TEXT,
+            MemoryCapability.SUPERSESSION
         );
     }
 
@@ -295,6 +296,7 @@ public class SqliteMemoryStore implements CaseMemoryStore {
 
         var sql = new StringBuilder("SELECT * FROM memory_entry WHERE tenant_id = ?");
         if (request.domain() != null) sql.append(" AND domain = ?");
+        if (!request.includeSuperseded()) sql.append(" AND superseded_at IS NULL");
         if (request.attributeKey() != null) {
             sql.append(" AND json_extract(attributes, ?) = ?");
         }
@@ -368,6 +370,99 @@ public class SqliteMemoryStore implements CaseMemoryStore {
         }
     }
 
+    // --- supersession ---
+    // Times come from the JVM clock (Instant.now()), as created_at does; this store takes no Clock.
+
+    @Override
+    public boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        String sql = "UPDATE memory_entry SET superseded_at = ?, superseding_memory_id = ?, supersession_reason = ?"
+                     + " WHERE memory_id = ? AND tenant_id = ? AND superseded_at IS NULL";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, Instant.now().truncatedTo(ChronoUnit.MILLIS).toString());
+            ps.setString(2, supersedingMemoryId);
+            ps.setString(3, reason);
+            ps.setString(4, memoryId);
+            ps.setString(5, tenantId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new IllegalStateException("supersede() failed", e);
+        }
+    }
+
+    @Override
+    public boolean reinstate(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        String sql = "UPDATE memory_entry SET superseded_at = NULL, superseding_memory_id = NULL,"
+                     + " supersession_reason = NULL, reinstated_at = ?"
+                     + " WHERE memory_id = ? AND tenant_id = ? AND superseded_at IS NOT NULL";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, Instant.now().truncatedTo(ChronoUnit.MILLIS).toString());
+            ps.setString(2, memoryId);
+            ps.setString(3, tenantId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new IllegalStateException("reinstate() failed", e);
+        }
+    }
+
+    @Override
+    public io.casehub.neocortex.memory.MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        String sql = "SELECT memory_id, superseded_at, superseding_memory_id, supersession_reason, reinstated_at"
+                     + " FROM memory_entry WHERE memory_id = ? AND tenant_id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, memoryId);
+            ps.setString(2, tenantId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {return io.casehub.neocortex.memory.MemorySupersessionStatus.NOT_SUPERSEDED;}
+                return toStatus(rs);
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("getSupersessionStatus() failed", e);
+        }
+    }
+
+    @Override
+    public List<io.casehub.neocortex.memory.MemorySupersessionStatus> findSupersededMemories(MemoryDomain domain, String tenantId) {
+        java.util.Objects.requireNonNull(domain, "domain required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        String sql = "SELECT memory_id, superseded_at, superseding_memory_id, supersession_reason, reinstated_at"
+                     + " FROM memory_entry WHERE tenant_id = ? AND domain = ? AND superseded_at IS NOT NULL"
+                     + " ORDER BY memory_id ASC";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, tenantId);
+            ps.setString(2, domain.name());
+            var out = new ArrayList<io.casehub.neocortex.memory.MemorySupersessionStatus>();
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) out.add(toStatus(rs));
+            }
+            return List.copyOf(out);
+        } catch (SQLException e) {
+            throw new IllegalStateException("findSupersededMemories() failed", e);
+        }
+    }
+
+    private static io.casehub.neocortex.memory.MemorySupersessionStatus toStatus(ResultSet rs) throws SQLException {
+        String at = rs.getString("superseded_at");
+        String re = rs.getString("reinstated_at");
+        return new io.casehub.neocortex.memory.MemorySupersessionStatus(
+                rs.getString("memory_id"), at != null, at != null ? Instant.parse(at) : null,
+                rs.getString("superseding_memory_id"), rs.getString("supersession_reason"),
+                re != null ? Instant.parse(re) : null);
+    }
+
     // --- private helpers ---
 
     private List<Memory> queryChronological(MemoryQuery query) {
@@ -375,6 +470,7 @@ public class SqliteMemoryStore implements CaseMemoryStore {
             "SELECT * FROM memory_entry WHERE tenant_id = ? AND entity_id IN (")
             .append(placeholders(query.subjects().size()))
             .append(") AND domain = ?");
+        if (!query.includeSuperseded()) sql.append(" AND superseded_at IS NULL");
         if (query.caseId() != null) sql.append(" AND case_id = ?");
         if (query.since()  != null) sql.append(" AND created_at >= ?");
         if (query.callerPrincipalId() != null) sql.append(" AND (principal_id IS NULL OR principal_id = ? OR EXISTS (SELECT 1 FROM json_each(shared_with) WHERE value = ?))");
@@ -417,6 +513,7 @@ public class SqliteMemoryStore implements CaseMemoryStore {
             "SELECT m.* FROM memory_entry m JOIN memory_fts ON memory_fts.rowid = m.rowid WHERE m.tenant_id = ? AND m.entity_id IN (")
             .append(placeholders(query.subjects().size()))
             .append(") AND m.domain = ? AND memory_fts MATCH ?");
+        if (!query.includeSuperseded()) sql.append(" AND m.superseded_at IS NULL");
         if (query.caseId() != null) sql.append(" AND m.case_id = ?");
         if (query.since()  != null) sql.append(" AND m.created_at >= ?");
         if (query.callerPrincipalId() != null) sql.append(" AND (m.principal_id IS NULL OR m.principal_id = ? OR EXISTS (SELECT 1 FROM json_each(m.shared_with) WHERE value = ?))");

@@ -84,8 +84,11 @@ class S13ExperienceHygieneTest {
         }
         rec.write();
         var kept = current(p);
-        int retired = p.memory.scan(new MemoryScanRequest(LongRunPipeline.TENANT, MemoryHygieneOrchestratorImpl.RETIRED_DOMAIN.name(),
-                                                          null, null, 1_000_000, null)).size();
+        // Retired = superseded by hygiene in the experience domain (the store supersedes; nothing is moved).
+        int retired = (int) p.memory.findSupersededMemories(io.casehub.neocortex.memory.experience.ExperienceEvents.DOMAIN,
+                                                            LongRunPipeline.TENANT).stream()
+                                    .filter(st -> MemoryHygieneOrchestratorImpl.RETIREMENT_REASON.equals(st.reason()))
+                                    .count();
         var tail = kept.subList(Math.max(0, kept.size() - 20), kept.size()).stream().map(Memory::text).toList();
         return new Result(name, rec, kept.size(), retired, tail);
     }

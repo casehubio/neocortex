@@ -57,6 +57,16 @@ public class CaseEnrichmentPipeline implements CaseMemoryStore {
     @Override public int purge(MemoryRetentionPolicy policy) { return delegate.purge(policy); }
 
     @Override
+    public void enrichAttributes(String memoryId, java.util.Map<String, String> additionalAttributes, String tenantId) {
+        delegate.enrichAttributes(memoryId, additionalAttributes, tenantId);
+    }
+
+    @Override public boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) { return delegate.supersede(memoryId, supersedingMemoryId, reason, tenantId); }
+    @Override public boolean reinstate(String memoryId, String tenantId) { return delegate.reinstate(memoryId, tenantId); }
+    @Override public io.casehub.neocortex.memory.MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) { return delegate.getSupersessionStatus(memoryId, tenantId); }
+    @Override public List<io.casehub.neocortex.memory.MemorySupersessionStatus> findSupersededMemories(io.casehub.neocortex.memory.MemoryDomain domain, String tenantId) { return delegate.findSupersededMemories(domain, tenantId); }
+
+    @Override
     public void updateText(String memoryId, String newText, String tenantId) {delegate.updateText(memoryId, newText, tenantId);}
 
 

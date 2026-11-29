@@ -64,6 +64,24 @@ class CaseEnrichmentPipelineTest {
         assertThat(delegate.lastInput.attributes()).doesNotContainKey("applied");
     }
 
+    @Test void supersession_isForwardedToTheDelegate() {
+        var calls = new ArrayList<String>();
+        CaseMemoryStore delegate = new RecordingStore() {
+            @Override public boolean supersede(String id, String by, String reason, String t) { calls.add("s:" + id); return true; }
+            @Override public boolean reinstate(String id, String t) { calls.add("r:" + id); return true; }
+            @Override public MemorySupersessionStatus getSupersessionStatus(String id, String t) { calls.add("g:" + id); return MemorySupersessionStatus.NOT_SUPERSEDED; }
+            @Override public List<MemorySupersessionStatus> findSupersededMemories(MemoryDomain d, String t) { calls.add("f"); return List.of(); }
+            @Override public void enrichAttributes(String id, Map<String, String> a, String t) { calls.add("e:" + id); }
+        };
+        var pipeline = new CaseEnrichmentPipeline(delegate, List.of());
+        assertThat(pipeline.supersede("m", null, "why", "t1")).isTrue();
+        assertThat(pipeline.reinstate("m", "t1")).isTrue();
+        pipeline.getSupersessionStatus("m", "t1");
+        pipeline.findSupersededMemories(DOMAIN, "t1");
+        pipeline.enrichAttributes("m", Map.of("k", "v"), "t1");
+        assertThat(calls).containsExactly("s:m", "r:m", "g:m", "f", "e:m");
+    }
+
     @Test void query_delegatesDirectly() {
         var delegate = new RecordingStore();
         var pipeline = new CaseEnrichmentPipeline(delegate, List.of());

@@ -53,6 +53,17 @@ public enum Profiles {
     }
 
     public AgentDescriptor descriptor(String agentId, String tenantId) {
+        return descriptor(agentId, tenantId, socialOrient, ruleFollowing, riskAppetite, autonomy, conflictMode, facets);
+    }
+
+    /** The neutral profile's axes with the given PID-5 facets (scores 0-100), for reaction-size scenarios. */
+    public static AgentDescriptor withFacets(String agentId, String tenantId, List<AmpdFacet> facets) {
+        return descriptor(agentId, tenantId, "collaborative", "principled", "measured", "semi-autonomous",
+                          "compromising", facets);
+    }
+
+    static AgentDescriptor descriptor(String agentId, String tenantId, String socialOrient, String ruleFollowing,
+                                      String riskAppetite, String autonomy, String conflictMode, List<AmpdFacet> facets) {
         var stress = new SituationalProfile("stress", List.of(
                 new AmpdFacetShift("Anxiousness", 15),
                 new AmpdFacetShift("Emotional Lability", 10),

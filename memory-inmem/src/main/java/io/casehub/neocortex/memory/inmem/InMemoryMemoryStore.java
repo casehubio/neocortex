@@ -52,7 +52,8 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             MemoryCapability.DISCOVER_TENANTS,
             MemoryCapability.PURGE,
             MemoryCapability.ENRICH_ATTRIBUTES,
-            MemoryCapability.UPDATE_TEXT
+            MemoryCapability.UPDATE_TEXT,
+            MemoryCapability.SUPERSESSION
         );
     }
 
@@ -61,6 +62,18 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
         = new ConcurrentHashMap<>();
     private final CurrentPrincipal principal;
     private volatile java.time.Clock clock;
+
+    /** Supersession state by memoryId (ids are unique across tenants); entries of erased memories are dropped. */
+    private record Supersession(String tenantId, Instant supersededAt, String supersedingMemoryId,
+                                String reason, Instant reinstatedAt) {
+        boolean active() { return supersededAt != null; }
+    }
+    private final ConcurrentHashMap<String, Supersession> supersession = new ConcurrentHashMap<>();
+
+    private boolean isSuperseded(Memory m) {
+        var s = supersession.get(m.memoryId());
+        return s != null && s.active();
+    }
 
     @Inject
     public InMemoryMemoryStore(CurrentPrincipal principal) {
@@ -119,6 +132,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
                                              new CopyOnWriteArrayList<>()
                                                                   ).stream()
                                     )
+                            .filter(m -> query.includeSuperseded() || !isSuperseded(m))
                             .filter(m -> query.caseId() == null || query.caseId().equals(m.caseId()))
                             .filter(m -> query.since() == null || !m.createdAt().isBefore(query.since()))
                             .filter(m -> query.question() == null
@@ -151,6 +165,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             removed.set(memories.size() - remaining.size());
             return remaining;
         });
+        dropSupersessionOfErased();
         return removed.get();
     }
 
@@ -162,6 +177,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
              .filter(e -> e.getKey().tenantId().equals(tenantId)
                           && e.getKey().subjectId().equals(subject.id()))
              .forEach(e -> e.getValue().removeIf(m -> m.memoryId().equals(memoryId)));
+        dropSupersessionOfErased();
     }
 
     @Deprecated(forRemoval = true)
@@ -182,6 +198,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             }
             return false;
         });
+        dropSupersessionOfErased();
         return count.get();
     }
 
@@ -203,6 +220,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             }
             return false;
         });
+        dropSupersessionOfErased();
         return count.get();
     }
 
@@ -223,6 +241,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             if (!entry.getKey().tenantId().equals(request.tenantId())) {continue;}
             if (request.domain() != null && !entry.getKey().domain().name().equals(request.domain())) {continue;}
             for (Memory m : entry.getValue()) {
+                if (!request.includeSuperseded() && isSuperseded(m)) {continue;}
                 if (request.attributeKey() != null
                     && !request.attributeValue().equals(m.attributes().get(request.attributeKey()))) {continue;}
                 if (request.callerPrincipalId() != null
@@ -260,6 +279,91 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     }
 
 
+    // --- supersession ---
+
+    private java.util.Optional<Memory> find(String memoryId, String tenantId) {
+        for (var entry : store.entrySet()) {
+            if (!entry.getKey().tenantId().equals(tenantId)) {continue;}
+            for (Memory m : entry.getValue()) {
+                if (m.memoryId().equals(memoryId)) {return java.util.Optional.of(m);}
+            }
+        }
+        return java.util.Optional.empty();
+    }
+
+    /** Supersession times are read from this store's clock. */
+    @Override
+    public boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        if (find(memoryId, tenantId).isEmpty()) {return false;}
+        var changed = new java.util.concurrent.atomic.AtomicBoolean();
+        supersession.compute(memoryId, (k, old) -> {
+            if (old != null && old.active()) {return old;}
+            changed.set(true);
+            return new Supersession(tenantId, clock.instant(), supersedingMemoryId, reason,
+                                    old != null ? old.reinstatedAt() : null);
+        });
+        return changed.get();
+    }
+
+    @Override
+    public boolean reinstate(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        if (find(memoryId, tenantId).isEmpty()) {return false;}
+        var changed = new java.util.concurrent.atomic.AtomicBoolean();
+        supersession.computeIfPresent(memoryId, (k, old) -> {
+            if (!old.active() || !old.tenantId().equals(tenantId)) {return old;}
+            changed.set(true);
+            return new Supersession(tenantId, null, null, null, clock.instant());
+        });
+        return changed.get();
+    }
+
+    @Override
+    public io.casehub.neocortex.memory.MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) {
+        java.util.Objects.requireNonNull(memoryId, "memoryId required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        if (find(memoryId, tenantId).isEmpty()) {return io.casehub.neocortex.memory.MemorySupersessionStatus.NOT_SUPERSEDED;}
+        var s = supersession.get(memoryId);
+        if (s == null) {return new io.casehub.neocortex.memory.MemorySupersessionStatus(memoryId, false, null, null, null, null);}
+        return new io.casehub.neocortex.memory.MemorySupersessionStatus(memoryId, s.active(), s.supersededAt(),
+                                                                         s.supersedingMemoryId(), s.reason(), s.reinstatedAt());
+    }
+
+    @Override
+    public List<io.casehub.neocortex.memory.MemorySupersessionStatus> findSupersededMemories(
+            io.casehub.neocortex.memory.MemoryDomain domain, String tenantId) {
+        java.util.Objects.requireNonNull(domain, "domain required");
+        java.util.Objects.requireNonNull(tenantId, "tenantId required");
+        MemoryPermissions.assertTenant(tenantId, principal, requestContextActive());
+        var out = new java.util.ArrayList<io.casehub.neocortex.memory.MemorySupersessionStatus>();
+        for (var entry : store.entrySet()) {
+            if (!entry.getKey().tenantId().equals(tenantId) || !entry.getKey().domain().equals(domain)) {continue;}
+            for (Memory m : entry.getValue()) {
+                var s = supersession.get(m.memoryId());
+                if (s != null && s.active()) {
+                    out.add(new io.casehub.neocortex.memory.MemorySupersessionStatus(m.memoryId(), true, s.supersededAt(),
+                                                                                      s.supersedingMemoryId(), s.reason(), s.reinstatedAt()));
+                }
+            }
+        }
+        out.sort(Comparator.comparing(io.casehub.neocortex.memory.MemorySupersessionStatus::memoryId));
+        return List.copyOf(out);
+    }
+
+    /** Drops supersession entries whose memory has been erased, so erasure leaves nothing behind. */
+    private void dropSupersessionOfErased() {
+        if (supersession.isEmpty()) {return;}
+        var live = new java.util.HashSet<String>();
+        store.values().forEach(list -> list.forEach(m -> live.add(m.memoryId())));
+        supersession.keySet().retainAll(live);
+    }
+
     private static double salience(Memory m, Instant now) {
         double confidenceValue = m.confidence() != null ? m.confidence().value() : 1.0;
         long   ageSeconds      = java.time.Duration.between(m.createdAt(), now).toSeconds();
@@ -290,6 +394,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
             });
             removed += before - memories.size();
         }
+        dropSupersessionOfErased();
         return removed;}
 
     @Override

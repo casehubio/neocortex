@@ -29,6 +29,11 @@ public abstract class DelegatingCaseMemoryStore implements CaseMemoryStore {
     public void updateText(String memoryId, String newText, String tenantId) {delegate.updateText(memoryId, newText, tenantId);}
 
 
+    @Override public boolean supersede(String memoryId, String supersedingMemoryId, String reason, String tenantId) { return delegate.supersede(memoryId, supersedingMemoryId, reason, tenantId); }
+    @Override public boolean reinstate(String memoryId, String tenantId) { return delegate.reinstate(memoryId, tenantId); }
+    @Override public MemorySupersessionStatus getSupersessionStatus(String memoryId, String tenantId) { return delegate.getSupersessionStatus(memoryId, tenantId); }
+    @Override public List<MemorySupersessionStatus> findSupersededMemories(MemoryDomain domain, String tenantId) { return delegate.findSupersededMemories(domain, tenantId); }
+
     @Override public Set<MemoryCapability> capabilities() { return delegate.capabilities(); }
     @Override public List<Memory> scan(MemoryScanRequest request) { return delegate.scan(request); }
     @Override public int purge(MemoryRetentionPolicy policy) { return delegate.purge(policy); }

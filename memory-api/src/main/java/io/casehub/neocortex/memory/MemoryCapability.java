@@ -33,5 +33,12 @@ public enum MemoryCapability {
 
     ENRICH_ATTRIBUTES,
 
-    UPDATE_TEXT
+    UPDATE_TEXT,
+
+    /**
+     * {@code supersede} / {@code reinstate} / {@code getSupersessionStatus} / {@code findSupersededMemories}:
+     * a superseded memory keeps its id, text, attributes and created time, is left out of default
+     * {@code query} and {@code scan}, and is erased by every erase operation.
+     */
+    SUPERSESSION
 }

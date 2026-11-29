@@ -22,7 +22,11 @@ import io.casehub.platform.api.identity.PrincipalId;
  * A caller that wants only one agent's own memories must additionally check
  * {@link Memory#principalId()} or {@link Memory#subject()}.
  *
+ * <p><b>Superseded memories</b> ({@link CaseMemoryStore#supersede}) are left out unless
+ * {@code includeSuperseded} is set.
+ *
  * @param order result order; {@code null} is treated as {@link Order#OLDEST_FIRST}
+ * @param includeSuperseded whether superseded memories are returned; default {@code false}
  */
 public record MemoryScanRequest(
         String tenantId,
@@ -32,7 +36,8 @@ public record MemoryScanRequest(
         int limit,
         String afterMemoryId,
         PrincipalId callerPrincipalId,
-        Order order
+        Order order,
+        boolean includeSuperseded
 ) {
     /** Scan order over {@code memoryId}. */
     public enum Order {
@@ -54,6 +59,13 @@ public record MemoryScanRequest(
         if (order == null) {order = Order.OLDEST_FIRST;}
     }
 
+    /** As the canonical constructor, leaving superseded memories out. */
+    public MemoryScanRequest(String tenantId, String domain, String attributeKey,
+                             String attributeValue, int limit, String afterMemoryId,
+                             PrincipalId callerPrincipalId, Order order) {
+        this(tenantId, domain, attributeKey, attributeValue, limit, afterMemoryId, callerPrincipalId, order, false);
+    }
+
     public MemoryScanRequest(String tenantId, String domain, String attributeKey,
                              String attributeValue, int limit, String afterMemoryId,
                              PrincipalId callerPrincipalId) {
@@ -73,17 +85,23 @@ public record MemoryScanRequest(
 
     public MemoryScanRequest withOrder(Order newOrder) {
         return new MemoryScanRequest(tenantId, domain, attributeKey, attributeValue, limit,
-                                     afterMemoryId, callerPrincipalId, newOrder);
+                                     afterMemoryId, callerPrincipalId, newOrder, includeSuperseded);
     }
 
     public MemoryScanRequest withCursor(String cursor) {
         return new MemoryScanRequest(tenantId, domain, attributeKey, attributeValue, limit,
-                                     cursor, callerPrincipalId, order);
+                                     cursor, callerPrincipalId, order, includeSuperseded);
     }
 
     public MemoryScanRequest withCallerPrincipal(PrincipalId principal) {
         return new MemoryScanRequest(tenantId, domain, attributeKey, attributeValue, limit,
-                                     afterMemoryId, principal, order);
+                                     afterMemoryId, principal, order, includeSuperseded);
+    }
+
+    /** Whether superseded memories are returned ({@link CaseMemoryStore#supersede}). */
+    public MemoryScanRequest withIncludeSuperseded(boolean include) {
+        return new MemoryScanRequest(tenantId, domain, attributeKey, attributeValue, limit,
+                                     afterMemoryId, callerPrincipalId, order, include);
     }
 
     public boolean newestFirst() {

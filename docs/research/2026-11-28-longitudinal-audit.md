@@ -953,6 +953,35 @@ Both S10 finding tests are enabled. S05 (fifty insults): trust 0.350 → 0.084 (
 
 Test status: 68 tests in the module, 65 pass, 3 disabled (was 64 / 57 / 7). Enabled: findings 14 (remaining part), 15 (two tests), 16. New: S09 `hygieneDoesNotChangeWhatIsConsolidated`, S13 (three tests). Still disabled: finding 9 (familiarity grows with exposure to someone who only insults) and finding 11 twice (personality moves the resting point, not the reaction), each with its measured reason.
 
+## Since this audit: memory supersede, reaction size
+
+Two changes, with their rationale and labels in the cognitive-model rationale (§9.5a, §9.6, §2.8). Scripted models only; nothing here says how a real model appraises or reads the prompt. "Before" is a run of this module on the working tree just before each change, "after" the run with it.
+
+**Memory supersede.** Root cause of the copy-and-erase retirement: `CaseMemoryStore` had no supersede operation, so `MemoryHygieneOrchestratorImpl` retired an experience by copying it into an `experience-retired` domain and erasing the original; reinstating gave it a new id and restarted its recency. Change: `CaseMemoryStore` now has `supersede` / `reinstate` / `getSupersessionStatus` / `findSupersededMemories` (capability `SUPERSESSION`, defaults throw), and `MemoryQuery` / `MemoryScanRequest` an `includeSuperseded` flag (default false). In-memory, SQLite, JPA and Spring JPA implement it; Mem0 and Graphiti do not declare it (their REST clients cannot mark a memory inactive without deleting it). Hygiene supersedes when the store can and keeps the move only as the fallback; both paths give readers of the experience domain the same memories. Every reader in rationale §9.6 reads through default `query` or `scan`, which leave superseded memories out, so none of them starts seeing retired memories.
+
+| Long run | before | after |
+|---|---|---|
+| S09: current / retired experiences after each pass | 30 / 60 / 80 / 80 / 80 / 80 / 80; 130 retired at the end | same: 80 kept, 130 retired (now counted as superseded with the hygiene reason; nothing in the retired domain) |
+| S09: graduated nodes, observation counts | 8, summing to 210 | 8, summing to 210 (the order of the counts varies from run to run, as before) |
+| S13-B: current experiences at the end of each day | 144, 240, 240, 240, 240, 240, 240 | same |
+| a reinstated experience | new id, `reinstated-from-id`, recency restarted | same id, same created time, unchanged |
+
+**Reaction size (finding 11, both S07 tests): fixed.** Root cause: the derived `AppraisalWeights` reached the tick path only as prompt text for the appraisal sub-model (`LlmAppraisalStrategy.appendWeightBiases` and the facet list), which a scripted model ignores and which is not a mechanism. `EmotionMapper`, the appraisal-to-mood bridge (`CognitionCore.bridgeAppraisalToMood`, the intensity-weighted emotion centre) and `MoodOrchestrator.push` had no personality term, so the same check vector gave every profile the same intensities and the same mood push; personality moved only the resting points and the habituation rate. Change: two derived gains, `negativeReactivity` (Anxiousness, Emotional Lability, Hostility, Depressivity) and `positiveReactivity` (Anhedonia, Withdrawal), in `AppraisalWeights` and `CognitiveDerivationEngine.deriveAppraisalWeights` (same form and clamp as the other weights), applied to felt intensity as `1 − (1 − i)^g` after habituation (`ReactivityGain`). Mood and regulation follow through the intensity.
+
+| S07 | before | after |
+|---|---|---|
+| shock: arousal change, anxious-cautious / bold-calm / neutral / hostile-labile | +0.500 / +0.500 / +0.500 / +0.500 | +0.502 / +0.432 / +0.500 / +0.501 |
+| shock: pleasure, anxious-cautious / bold-calm | −0.689 / +0.141 | −0.699 / +0.183 |
+| first insult intensity, all four | 0.560 | 0.560 / 0.640 (anxious-cautious) / 0.379 (bold-calm) / 0.650 (hostile-labile) |
+| 10th insult, anxious-cautious / bold-calm | 0.461 / 0.138 | 0.536 / 0.082 |
+| highest arousal under mockery, hostile-labile / neutral | 0.384 / 0.459 | 0.550 / 0.459 |
+
+`anxiousCautiousIsMoreArousedAndHabituatesMoreSlowly` and `hostileLabileReactsMoreToTheInsult` are enabled. The attack's fear is 0.95, close to the ceiling, so most of the shock contrast is the calm agent's smaller response; the reactive agent's grows by 0.002. New S14 (`S14ReactionSizeTest`, seven tests): midpoint facets reproduce the no-facet run exactly; first insult 0.482 / 0.522 / 0.560 / 0.595 / 0.627 for Emotional Lability 10 / 30 / 50 / 70 / 90 and first praise 0.258 / 0.239 / 0.220 / 0.200 / 0.180 for Anhedonia at the same scores; the most reactive profile (gain 1.5) peaks at intensity 0.989 and arousal 0.929 over 300 insults, 300 slights and an attack; on a graded series of slights a neutral agent is regulated from conduciveness −0.60, an agent with Emotional Lability and Hostility at 0.9 from −0.50; runs replay exactly; the first insult is exactly `1 − (1 − i)^g` with and without interaction dynamics, so no second facet gain acts on it.
+
+Other scenarios: the neutral-profile scenarios did not move (S01–S05, S08–S13 byte-identical apart from the run-to-run noise already present: the CAPS weight sum in S02 in the fourteenth decimal and the order of S09's observation counts, both seen between two runs of the same build). S06 changed only for ben (hostile-labile) and the shared counts; ava's trajectory is unchanged and the isolation test passes. Recovery speed was not touched: the shock P half-life is still 14 minutes for every profile.
+
+Test status: 75 tests in the module, 74 pass, 1 disabled (was 68 / 65 / 3). Still disabled: finding 9 (familiarity grows with exposure to someone who only insults).
+
 ## 5. Reproducing
 
 ```bash
