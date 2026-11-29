@@ -129,6 +129,15 @@ public final class LongRunPipeline {
 
     /** With {@code interactionDynamics} the subsystem added in 05a4529 is wired, on the simulated clock. */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics) {
+        this(model, config, interactionDynamics, true);
+    }
+
+    /**
+     * With {@code experienceHygiene} the core gets the experience-memory hygiene the builder wires
+     * for the {@code memoryHygiene} flag; without it a no-op hygiene (as before the hygiene wiring).
+     */
+    public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics,
+                           boolean experienceHygiene) {
         this.model = model;
         var pipeline = model.pipeline();
         ReflectionOrchestrator noReflections = (agentId, tenantId, since, max) -> List.of();
@@ -182,7 +191,9 @@ public final class LongRunPipeline {
 
         core = CognitivePipelineBuilder.create(mood, drives)
                 .userModel(userModel).mentalModel(mentalModel).strategy(strategy).narrative(narrative)
-                .goals(goals).memoryHygiene(noHygiene).innerLife(innerLife).config(config)
+                .goals(goals).memoryHygiene(experienceHygiene ? null : noHygiene).innerLife(innerLife).config(config)
+                // As CognitionCoreFactory does: hygiene of experience memories, on the pipeline clock.
+                .experienceHygiene(memory, null)
                 .mindMapStore(mindMap)
                 .attentionMediator(new CognitiveAttentionMediator())
                 .temporalFocus(new DefaultTemporalFocusOrchestrator(q -> List.of(), defaults, clock))
@@ -358,6 +369,9 @@ public final class LongRunPipeline {
             row.put("um_stage", profile != null ? profile.relationshipStage() : "");
             row.put("um_pos", profile != null ? profile.positiveSignals() : 0);
             row.put("um_neg", profile != null ? profile.negativeSignals() : 0);
+            var trust = userModel.relationalTrust(agentId, partner, TENANT);
+            row.put("um_trust", trust != null ? trust.value() : Double.NaN);
+            row.put("um_wariness", trust != null ? trust.wariness() : Double.NaN);
         }
         var g = gut() != null ? gut().currentResult(agentId, TENANT) : Optional.<io.casehub.neocortex.cognition.gut.GutFeeling>empty();
         row.put("gut", g.map(x -> x.valence().name() + String.format(java.util.Locale.ROOT, "%.2f", x.intensity())).orElse(""));

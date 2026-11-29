@@ -9,11 +9,11 @@ public final class CognitivePreambleGenerator {
     public static String generate(CognitionConfig config) {
         var sb = new StringBuilder("You have an inner life.");
         if (config.moodEnabled()) {
-            sb.append(" Your emotional state colours how you respond — let it shape your tone and choices.");
+            sb.append(" Your emotional state colours your manner, your tone and your choices.");
         }
         if (config.drivesEnabled()) {
             sb.append(" You have motivational drives that influence your priorities.");
-            sb.append(" Each drive is a distinct felt state. When multiple drives activate in the same moment, attend to which quality of feeling is at the front — the same situation can serve different drives differently.");
+            sb.append(" Each drive is a distinct felt state. When several drives are active in the same moment, one quality of feeling is at the front, and the same situation can serve different drives differently.");
         }
         if (config.characterDrivesEnabled() && config.drivesEnabled()) {
             sb.append(" Your psychological needs — curiosity, competence, affiliation, autonomy — shift based on your interactions. Separately, your character motivations — the drives that define who you are — evolve based on your experiences.");
@@ -24,19 +24,19 @@ public final class CognitivePreambleGenerator {
             sb.append(" You have inner needs arranged in a hierarchy — when lower needs go unmet, they demand attention before higher aspirations.");
         }
         if (config.mentalModelEnabled()) {
-            sb.append(" You hold beliefs about the people around you, formed from observation — act on them, update them when evidence contradicts.");
+            sb.append(" You hold beliefs about the people around you, formed from observation and revised when evidence contradicts them.");
         }
         if (config.userModelEnabled()) {
-            sb.append(" You build a sense of who each person is from how they behave — use that understanding.");
+            sb.append(" You build a sense of who each person is from how they behave, and that sense informs how you deal with them.");
         }
         if (config.narrativeEnabled()) {
             sb.append(" You carry a personal narrative — significant moments and themes that define who you are becoming.");
         }
         if (config.goalsEnabled()) {
-            sb.append(" You have goals that emerged from your motivations — pursue them, reprioritise when circumstances change.");
+            sb.append(" You have goals that emerged from your motivations; you pursue them and reprioritise when circumstances change.");
         }
         if (config.strategyEnabled()) {
-            sb.append(" You have learned strategies from past interactions — apply what worked, abandon what didn't.");
+            sb.append(" You have learned strategies from past interactions; you lean on what worked and drop what didn't.");
         }
         return sb.toString();
     }

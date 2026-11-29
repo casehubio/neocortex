@@ -88,14 +88,14 @@ class S05RepetitionTest {
         assertThat(rec.d(N - 1, "reg_effort")).isLessThan(rec.d(0, "reg_effort") / 4);
     }
 
-    @Disabled("FINDING 9 (partly fixed): every insult is now recorded as negative (50 of 50; was 14), because "
-            + "CognitionCore.deriveQualitySignal reads the exchange's appraised conduciveness instead of the habituated "
-            + "felt valence. What remains: familiarity still grows with exposure to someone who only insults. "
-            + "UserModelOrchestrator.computeFamiliarity maps the affect of an all-negative history (-negativeWeight = "
-            + "-0.5) to 0.25 and multiplies it by a volume factor that rises with every exchange: 0.023 (insult 1), "
-            + "0.083 (5), 0.208 (50), stage 'acquaintance' from the 40th insult. Whether familiarity, which is also the "
-            + "relationship stage and stands in for trust, should grow with exposure whatever the valence is the trust "
-            + "design question of finding 15, left for a decision.")
+    @Disabled("FINDING 9 (partly fixed): every insult is recorded as negative (50 of 50), and since trust is its "
+            + "own variable the relationship no longer moves on with exposure: trust in mara falls 0.350 (insult 1) -> "
+            + "0.084 (5) -> 0.000 (40) and the stage, the lesser of familiarity and trust, stays 'stranger' throughout "
+            + "(was 'acquaintance' from the 40th insult). What this test asks is stricter: familiarity itself still "
+            + "grows with exposure, 0.071 (insult 5) -> 0.208 (50) -> 0.339 (after the 50 neutral remarks), because "
+            + "computeFamiliarity maps an all-negative history to 0.25 of a volume factor that rises with every "
+            + "exchange. Familiarity now means how well the agent knows the other, not how close they are; whether it "
+            + "should fall under insults is left for a decision.")
     @Test
     void aRepeatedInsultDoesNotBuildFamiliarity() {
         assertThat(rec.d(N - 1, "um_neg")).isGreaterThanOrEqualTo(N - 1);

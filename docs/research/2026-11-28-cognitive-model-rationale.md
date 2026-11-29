@@ -37,6 +37,12 @@ Three rules hold across the tick.
 
 Basis: design choice. These are engineering invariants, not psychology.
 
+### 1.1 Prompt framing
+
+Every prompt section, the preamble (`CognitivePreambleGenerator`) and every section preface (`DirectiveSection`) states what is the case for the character. Second person describing the character ("You feel strong fear", "You trust sam deeply") is description; nothing addresses the actor or the model with what to do ("Consider this context in your response", "The strongest drive should steer…", "Adjust your tone…", "Foreground the channels…", "let it shape your tone", "apply what worked", "do not comment on or explain it"). A section without a preface of its own is introduced as "This is part of your present state:". What the actor does with the state is the actor's business. `PromptFraming.instructionsIn` is the check: modal instructions anywhere ("should", "must", "make sure", "in your response") and an imperative verb at the start of a sentence, a clause after a dash, semicolon or colon, or a bullet. `PromptFramingTest` applies it to every preface, the preamble, the channel lines and every string literal in the prompt-rendering sources; S11 applies it to the prompts rendered over S05 and S10. It is a pattern check and finds only the forms it lists. Prompts that instruct a sub-model to do a task (the appraisal, synthesis, summarisation and classification calls) are task prompts, not character state, and are not covered.
+
+Basis: design choice. Whether a described state steers a real model better or worse than an instructed one was not checked: all models in these runs are scripted.
+
 ---
 
 ## 2. Appraisal
@@ -374,7 +380,7 @@ Importance slows the fade; it does not gate retention. With the default threshol
 
 Basis: published findings. Availability follows recency and use (Anderson & Schooler 1991). Emotional arousal slows forgetting (McGaugh 2004). Forgetting as loss of access with storage intact is Bjork & Bjork (1992). The protection factor of 0.9 is a design choice.
 
-Open: nothing in neocortex or agency constructs the hygiene orchestrator. See `CLOSING-THE-GAPS.md`.
+The pipeline builder now constructs the hygiene orchestrator for experience memories when the `memoryHygiene` flag is on; §9.6 says what it retires and when.
 
 ### 9.2 Confidence decay in the knowledge graph
 
@@ -421,7 +427,7 @@ Three kinds of thing are stored, each bounded by what it is for.
 
 - **State** (what is currently true: a user profile, a mental model of someone, a strategy profile, a narrative state). Identity: who or what it is about. One current record per identity; storing a new one supersedes the previous through the CBR store's lifecycle API, so retrieval returns only the current one and the audit trail is kept (`StateRecords`). The `KEEP_SUPERSEDED_VERSIONS` = 3 most recent superseded versions per identity are kept; older ones are erased record by record. Label: design choice.
 - **Knowledge** (a graduated node). Identity: what it says, about whom (§9.3). One node per proposition; further evidence strengthens it.
-- **Evidence** (something that happened: an episode memory, engagement evidence for one conversation, a disposition transition). Identity: the occurrence. Kept for as long as something reads it. Engagement evidence is retired past the horizon its only reader uses, three of the agent's derived CBR decay half-lives (§9.5); with no derived defaults there is no horizon and nothing is retired. Disposition transition audit records have no reader in this repository; the newest `DispositionEvolutionPhase.KEEP_TRANSITIONS` = 20 per agent are kept. Label: design choice. Episode memories in the experience store are not retired by this design (see the longitudinal audit, finding 14).
+- **Evidence** (something that happened: an episode memory, engagement evidence for one conversation, a disposition transition). Identity: the occurrence. Kept for as long as something reads it. Engagement evidence is retired past the horizon its only reader uses, three of the agent's derived CBR decay half-lives (§9.5); with no derived defaults there is no horizon and nothing is retired. Disposition transition audit records have no reader in this repository; the newest `DispositionEvolutionPhase.KEEP_TRANSITIONS` = 20 per agent are kept. Label: design choice. Episode memories in the experience store are retired by memory hygiene once no reader can still read them (§9.6).
 
 ### 9.4 Reflection and temporal focus
 
@@ -433,6 +439,51 @@ Three kinds of thing are stored, each bounded by what it is for.
 Reflection on what worked uses the agent's own evidence, newest first, within three of its derived decay half-lives.
 
 Basis: design choice. The half-life is personality-derived; the cut at three half-lives is where weight falls under an eighth.
+
+### 9.6 Retiring experience memories
+
+Experience memories are evidence, and evidence is kept as long as anything can still read it. `MemoryHygieneOrchestratorImpl` (constructed by `CognitivePipelineBuilder.experienceHygiene` when the `memoryHygiene` flag is on, ticked by the core on every tick, on the pipeline clock, one agent at a time with a lock per agent) retires one of an agent's experiences only when all of these hold:
+
+1. it is older than the longest window of the registered readers (`ExperienceRetention.horizon`);
+2. it is not among the agent's newest N, for the largest N any reader reads (`keepNewest`);
+3. no reader still needs it: experience consolidation has read it (its id is at or before the phase's cursor), it is not pending corroboration, and it is not corroborating evidence (same agent and subject) for a pending one; the same for every other cursor reader the host runs;
+4. it is not formative and not a goal-surfacing event (the surfacing aggregation reads those in full);
+5. its retention score (§9.1, with a recency half-life of 12 hours and its arousal as importance) is below the retention threshold (0.1).
+
+Rule 5 orders eligible memories and never makes an ineligible one eligible. With these defaults an unimportant consolidated episode lasts about 40 hours; an episode at arousal 0.95 about seven times longer.
+
+Retiring moves the memory into the `experience-retired` domain of the same store, with its text, attributes and affect and with `retired-from-id`, `retired-at`, `retired-reason` and `original-created-at`, and erases it from the experience domain; `reinstate` moves it back (the store assigns it a new id; `reinstated-from-id` keeps the old one). The case memory store has no supersede operation, so this move is how retirement keeps an audit trail and a way back. Nothing in the pipeline reads the `experience-retired` domain.
+
+The readers of experience memories, and what protects a memory from each:
+
+| Reader | Module | Reads | Window used by hygiene | Registered by |
+|---|---|---|---|---|
+| `ExperienceConsolidationPhase` (graduation, corroboration, pending set) | mindmap-intelligence | cursor over all; newest 100 per (agent, subject) as evidence for pending ones | needs: beyond cursor, pending, evidence for a pending one | builder (with a MindMap store; without one nothing is retired) |
+| `SubThoughtConsolidationPhase` | mindmap-intelligence | cursor over all | needs: beyond cursor | factory, when the phase is a bean |
+| `GoalRecognitionPhase` | mindmap-intelligence | cursor over all | needs: beyond cursor | factory, when the phase is a bean |
+| `RecurringThoughtPhase` / `RecurringThoughtScorer` | mindmap-intelligence | agent's newest 200; per topic newest 200 within the recurrence window (7 days by default, derived per agent) | newest 200 and the agent's recurrence window | factory, when the phase is a bean |
+| `EdgeInferencePhase` | mindmap-intelligence | tenant's newest 500 (off by default) | newest 500 per agent (at least as many) | factory, when the phase is a bean |
+| `SurfacingAggregationPhase` | mindmap-intelligence | every goal-surfacing / goal-progress event, no bound | never retired (rule 4) | always |
+| `GoalProposalOrchestrator` | cognition | agent's newest 10 | newest 10 | builder |
+| `UserModelOrchestrator`, `MentalModelOrchestrator`, `StrategyLearningOrchestrator` (synthesis context), `NarrativeContentSummariser` | cognition | agent's newest 5 | newest 5 | builder |
+| `GutFeelingParticipant` layer 1 | cognition | top 3 by similarity over what is kept | none (searches the kept set) | — |
+| `GutFeelingParticipant` layer 2 | cognition | affect domain, not experience | — | — |
+| `DomainActivationParticipant` / `DomainActivation` / `EventTriggeredAnalyzer` | cognition, cognitive-index | last 7 days | 7 days | builder, when domain activation is wired and on |
+| `StrategyLearningOrchestrator` reflection | cognition | engagement evidence in the CBR store, not experience | — | — |
+| `ReflectionOrchestratorCore` | memory-core | since a caller-chosen instant (24 hours in `MemoryHygieneScheduler`) | host registers a window reader if it reflects over a fixed span | host |
+| `CognitiveProfile` | cognitive-index | per entity, newest `memoryLimit` per domain | none registered | — |
+| `TemporalIndex` | cognitive-index | per entity, since a caller-chosen instant | none registered | — |
+| `MemoryCapability` (cognitive runtime) | cognitive-runtime | agent's newest 10 | newest 10 is kept by the builder's goal-proposal reader only when goals are wired | — |
+
+Readers that take the best matches over what is kept (gut feeling layer 1, cognitive profile, temporal index) are not given a window: with hygiene on they see the kept set, so which old episodes they can still find changes. That is the behavioural change hosts take on with the flag.
+
+Constants: `ExperienceRetention.DEFAULT_HALF_LIFE` 12 hours (design choice), `DEFAULT_MAX_PER_PASS` 1000 (design choice), the retention threshold 0.1 and the importance protection 0.9 (§9.1).
+
+Basis: design choice for the eligibility rules and the half-life. That availability falls with recency and use is Anderson & Schooler (1991), and that arousal slows forgetting is McGaugh (2004), as in §9.1.
+
+**Default.** On whenever the `memoryHygiene` flag is on (it is in `CognitionConfig.all()`) and the host gives the builder a memory store (the factory does). A store that grows without bound is a defect; retiring changes what similarity readers can find among old episodes, which the rules above limit to episodes already consolidated and outside every window. Hosts that want the old behaviour turn the flag off or pass their own `MemoryHygieneOrchestrator`.
+
+The CBR part of the orchestrator (retention eviction and consolidation of CBR records of configured case types) is not wired by the builder: it has no reader-window rule, and state records and evidence in the CBR store are bounded by §9.3a.
 
 ---
 
@@ -471,6 +522,28 @@ The affiliation drive is how far the need to belong is unmet, averaged over the 
 with Δt the time since the last exchange and `stale` the configured staleness (a day by default). Absence is nil just after contact, barely there an hour later, 0.63 after a day and approaches 1 with diminishing increments. Strain rises with the share of hostile exchanges (each further one adding less), falls as pleasant ones are added, and eases once the hostility stops. One person's hostility leaves at most half the need unmet. The drive orchestrator then adds mood, disposition and appraisal modulation as for every drive.
 
 Basis: published model for the principle: the need to belong is met by frequent, pleasant contact and frustrated by its absence or by aversive contact (Baumeister & Leary 1995). The functional forms, the 0.5 ceiling and the 30 minutes (the easing time of irritation, `InteractionDynamicsConfig`) are design choices. The earlier rule counted a relationship as neglected when its familiarity was below a threshold; familiarity is low both for a new friendship and for a hostile acquaintance, so with one partner the drive was 0 or 1. The long-run audit found it at 1.0 for 299 of 300 mildly hostile exchanges and still 1.0 after 300 quiet minutes, and at 1.0 for the first nine exchanges of a friendship going well. Under the same mildly hostile stream the modulated drive now peaks at 0.74 and is 0.31 300 minutes after it; it is never at 1.0. A friendship going well reads 0.64 to 0.65, all of it mood and disposition modulation (raw unmet need near zero). The configured familiarity threshold is no longer read.
+
+### 10.4 Trust
+
+Trust in a specific other is one value per (agent, other) in [0, 1], held by the user model (`RelationalTrust`), saved with the agent (`UserModelSnapshot.Subject.trust`) and persisted with the profile (`UserProfileSchema`). It changes only on an exchange the agent observed, at the pipeline clock's time; with no exchange it does not move (no drift toward a neutral prior). An exchange's size is its appraised conduciveness (`|conduciveness|`), or 0.5 when the signal carries only good / bad / neutral.
+
+    good:  trust += 0.16 × trustFormationRate × size × (1 − wariness) × (1 − trust)
+    bad:   trust −= 0.5 × conflict × size × trust
+           wariness += (1 − wariness) × size × trust before
+    good:  wariness ×= (1 − 0.3 × size)
+
+`trustFormationRate` and `conflict` (REPAIR 0.6, INFORMATION 0.9, NEUTRAL 1.0, DISENGAGE 1.4, the multipliers the familiarity overload and the relational-schema phase already used) come from the agent's derived social-cognition defaults; no new personality constants. A bad exchange from someone trusted above the neutral prior (0.5) is a betrayal: the trust held before it is kept until trust is back at that level, and the prompt says the character has not recovered.
+
+- **Asymmetry.** A bad exchange moves trust more than a good one of the same size. Basis: published finding for the direction (Slovic 1993, the asymmetry principle: trust is easier to destroy than to create); the gains 0.16 and 0.5 are design choices. Because a loss is a share of what is held and a gain a share of what is missing, close to zero trust (below 0.14 at a trust formation rate of 0.5, 0.18 at 0.7) a good exchange adds more than a bad one takes: there is little left to lose.
+- **Betrayal costs more from higher trust.** The loss is proportional to trust held. Design choice.
+- **Repair is slower than formation.** Wariness discounts every later gain and heals with good exchanges, so one act does not undo a betrayal. Design choice; no repo-cited source gives a repair rate.
+- **One value, not three bases.** Mayer, Davis & Schoorman (1995) separate ability, benevolence and integrity; the exchanges the pipeline observes carry one appraised valence and nothing about which basis an act bears on, so one value is what the evidence supports. Published model for the three bases only; using one value is a design choice.
+
+**Relationship stage.** The stage tiers (stranger 0, acquaintance 0.2, familiar 0.4, friend 0.6, confidant 0.8) are read against closeness = min(familiarity, trust): a relationship is no closer than trust allows. Familiarity is how well the agent knows the other, folded in on the user-model tick; trust moves at the exchange and the stage with it. Design choice. In S10 (one exchange every two minutes) 'friend' is reached at the 16th friendly exchange as before (familiarity holds it back while trust is already 0.85), trust falls 0.890 → 0.512 at the betrayal, the stage is 'familiar' on the betrayal exchange and 'acquaintance' two exchanges later, trust ends the cold run at 0.029, and 'friend' returns 19 exchanges after the apology (was 9), with trust 0.696 at the end of repair, below its pre-betrayal 0.890.
+
+**One source.** `UserModelOrchestrator.trust` is the value. After each user-model tick the core writes it, on the [-1, 1] scale (`2 × trust − 1`), into the observer's relational schema (`RelationalSchemaWriter`, marked `rel.trust-source=user-model`), which the appraisal, regulation, situational personality, interaction dynamics and the observation builder read; the relational-schema and relationship-stage consolidation phases leave a user-model trust alone and read stage against it. Social inference (`SocialBeliefs.trust`) is a different quantity: how far the agent believes, from the roles evidence, that the other is on its side in a hidden-role group. Regulation uses it where it exists and the relational trust otherwise (it took the larger of the two before). The two are not merged.
+
+**Prompt.** The user-model section states how far the character trusts the other ("You trust sam deeply.", "You are wary of sam.") and, after a betrayal, "You trusted sam more before they let you down, and that trust has not come back." The wording bands use the stage cut points (design choice).
 
 ---
 
@@ -590,6 +663,8 @@ Loewenstein, G. (1994). The psychology of curiosity. *Psychological Bulletin*, 1
 
 Manning, J., et al. (2014). Personality influences temporal discounting preferences: behavioral and brain evidence. *NeuroImage*, 98, 42–49.
 
+Mayer, R. C., Davis, J. H., & Schoorman, F. D. (1995). An integrative model of organizational trust. *Academy of Management Review*, 20, 709–734.
+
 Mazur, J. E. (1987). An adjusting procedure for studying delayed reinforcement. In *Quantitative Analyses of Behavior, Vol. 5*. Erlbaum.
 
 McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*, 102, 419–457.
@@ -629,6 +704,8 @@ Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and
 Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. In *Appraisal Processes in Emotion*. Oxford University Press.
 
 Sheppes, G., Scheibe, S., Suri, G., & Gross, J. J. (2011). Emotion-regulation choice. *Psychological Science*, 22, 1391–1396.
+
+Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 675–682.
 
 Sutton, R. S., & Barto, A. G. (1998). *Reinforcement Learning: An Introduction*. MIT Press.
 

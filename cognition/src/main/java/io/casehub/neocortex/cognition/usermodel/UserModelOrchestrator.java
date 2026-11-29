@@ -78,6 +78,57 @@ public class UserModelOrchestrator {
         return clock;
     }
 
+    /** The agent's derived trust disposition: how fast it comes to trust, and how it reads conflict. */
+    public record TrustDisposition(double trustFormationRate, io.casehub.neocortex.cognitive.index.ConflictInterpretation conflictInterpretation) {
+        public static final TrustDisposition NEUTRAL =
+                new TrustDisposition(0.5, io.casehub.neocortex.cognitive.index.ConflictInterpretation.NEUTRAL);
+    }
+
+    /** Supplies an agent's derived trust disposition; null answers mean {@link TrustDisposition#NEUTRAL}. */
+    @FunctionalInterface
+    public interface TrustDispositionSource {
+        @Nullable TrustDisposition forAgent(String agentId, String tenantId);
+    }
+
+    private volatile TrustDispositionSource trustDisposition = (a, t) -> TrustDisposition.NEUTRAL;
+
+    /**
+     * Where the agent's trust formation rate and conflict interpretation come from (the core wires its
+     * derived cognitive defaults here). Without it every agent has the neutral disposition.
+     */
+    public void setTrustDisposition(TrustDispositionSource source) {
+        this.trustDisposition = java.util.Objects.requireNonNull(source, "source");
+    }
+
+    private TrustDisposition dispositionOf(String agentId, String tenantId) {
+        try {
+            var d = trustDisposition.forAgent(agentId, tenantId);
+            return d != null ? d : TrustDisposition.NEUTRAL;
+        } catch (RuntimeException e) {
+            return TrustDisposition.NEUTRAL;
+        }
+    }
+
+    /**
+     * How far {@code agentId} trusts {@code subjectId}, in [0, 1], on the evidence of the good and bad
+     * exchanges it has observed with them; empty before the first. This is the one trust value: the
+     * relationship stage, the relational schema the appraisal, regulation and situational personality
+     * read, and the prompt all take it from here.
+     */
+    public java.util.OptionalDouble trust(String agentId, String subjectId, String tenantId) {
+        var t = relationalTrust(agentId, subjectId, tenantId);
+        return t == null ? java.util.OptionalDouble.empty() : java.util.OptionalDouble.of(t.value());
+    }
+
+    /** The full trust state for one other person, or null before the first good or bad exchange. */
+    public @Nullable RelationalTrust relationalTrust(String agentId, String subjectId, String tenantId) {
+        var state = states.get(stateKey(agentId, subjectId, tenantId));
+        if (state == null) {return null;}
+        synchronized (state) {
+            return state.trust;
+        }
+    }
+
     public void record(InteractionSignal signal,
                        String agentId, String subjectId, String tenantId) {
         var key = stateKey(agentId, subjectId, tenantId);
@@ -94,6 +145,24 @@ public class UserModelOrchestrator {
             state.bufferedSignals++;
             state.pendingInteractions++;
             var now = clock.instant();
+            if (signal.quality() != io.casehub.neocortex.memory.relationship.QualitySignal.NEUTRAL) {
+                var d = dispositionOf(agentId, tenantId);
+                var held = state.trust != null ? state.trust : RelationalTrust.prior();
+                state.trust = held.after(signal.quality(), signal.magnitude(), d.trustFormationRate(),
+                                         d.conflictInterpretation(), now);
+                // Trust moves with the event itself, and the stage with it: the relationship is no
+                // closer than trust allows from this exchange on, not only from the next tick.
+                // Familiarity is folded in on the tick, as before.
+                var p = state.currentProfile;
+                if (p != null) {
+                    String stage = config.stageConfig().resolveStage(closeness(p.familiarityScore(), state.trust));
+                    state.currentProfile = new UserProfile(
+                            p.agentId(), p.subjectId(), p.tenantId(), stage, p.familiarityScore(),
+                            p.totalInteractions(), p.positiveSignals(), p.negativeSignals(), p.neutralSignals(),
+                            p.lastInteraction(), p.profileCreated(), p.lastSynthesised(), p.communicationStyle(),
+                            p.topicsOfInterest(), p.preferences(), p.synthesisNotes(), p.metadata(), state.trust);
+                }
+            }
             state.lastInteractionTimestamp = now;
             state.lastActivityTimestamp = now;
         }
@@ -143,6 +212,7 @@ public class UserModelOrchestrator {
         state.cumulativeNegative       = profile.negativeSignals();
         state.cumulativeNeutral        = profile.neutralSignals();
         state.lastInteractionTimestamp = profile.lastInteraction();
+        state.trust                    = profile.trust();
         states.put(key, state);
     }
 
@@ -236,13 +306,18 @@ public class UserModelOrchestrator {
         double familiarity = computeFamiliarity(
                 state.cumulativePositive, state.cumulativeNegative,
                 state.cumulativeNeutral, stageConfig, ticksSinceInteraction);
-        String stage = stageConfig.resolveStage(familiarity);
+        RelationalTrust trust;
+        synchronized (state) {
+            trust = state.trust;
+        }
+        String stage = stageConfig.resolveStage(closeness(familiarity, trust));
 
         var previousProfile = state.currentProfile;
         boolean stageChanged = previousProfile == null
                 || !stage.equals(previousProfile.relationshipStage());
         boolean scoreChanged = previousProfile == null
-                || Math.abs(familiarity - previousProfile.familiarityScore()) > 0.001;
+                || Math.abs(familiarity - previousProfile.familiarityScore()) > 0.001
+                || !java.util.Objects.equals(trust, previousProfile.trust());
 
         if (!stageChanged && !scoreChanged && snapInteractions == 0) {
             return new UserModelTick.Unchanged(null);
@@ -282,7 +357,7 @@ public class UserModelOrchestrator {
                 state.cumulativePositive, state.cumulativeNegative, state.cumulativeNeutral,
                 state.lastInteractionTimestamp != null ? state.lastInteractionTimestamp : now,
                 profileCreated, lastSynthesised,
-                commStyle, topics, prefs, notes, Map.of());
+                commStyle, topics, prefs, notes, Map.of(), trust);
 
         state.currentProfile = profile;
         state.lastActivityTimestamp = now;
@@ -298,6 +373,17 @@ public class UserModelOrchestrator {
             return new UserModelTick.Synthesised(profile, previousProfile);
         }
         return new UserModelTick.Updated(profile);
+    }
+
+    /**
+     * How close the relationship is, the score the stage tiers are read against: the lesser of how
+     * well the agent knows the other (familiarity) and how far it trusts them. A relationship is no
+     * closer than the agent's trust allows, so a betrayal can move the stage back and repair can move
+     * it forward again on the same tiers. With no trust held yet the stage is familiarity alone.
+     * Design choice.
+     */
+    public static double closeness(double familiarity, @Nullable RelationalTrust trust) {
+        return trust == null ? familiarity : Math.min(familiarity, trust.value());
     }
 
     private static final int MAX_BUFFER_SIZE = 50;
@@ -464,7 +550,7 @@ public class UserModelOrchestrator {
                         st.pendingPositive, st.pendingNegative, st.pendingNeutral, st.pendingInteractions,
                         st.textBuffer.toString(), st.bufferedSignals, st.cumulativePositive, st.cumulativeNegative,
                         st.cumulativeNeutral, st.totalInteractions, st.lastInteractionTimestamp,
-                        st.lastSynthesisTimestamp, st.lastActivityTimestamp, st.currentProfile));
+                        st.lastSynthesisTimestamp, st.lastActivityTimestamp, st.currentProfile, st.trust));
             }
         }
         return subjects.isEmpty() ? null : new io.casehub.neocortex.cognition.snapshot.UserModelSnapshot(subjects);
@@ -491,6 +577,8 @@ public class UserModelOrchestrator {
             st.lastSynthesisTimestamp = saved.lastSynthesis();
             st.lastActivityTimestamp = saved.lastActivity();
             st.currentProfile = saved.currentProfile();
+            st.trust = saved.trust() != null ? saved.trust()
+                       : saved.currentProfile() != null ? saved.currentProfile().trust() : null;
             states.put(stateKey(agentId, subjectId, tenantId), st);
         });
     }
@@ -545,6 +633,8 @@ public class UserModelOrchestrator {
         @Nullable Instant lastSynthesisTimestamp;
         @Nullable Instant lastActivityTimestamp;
         @Nullable UserProfile currentProfile;
+        /** Trust in this person; null before the first good or bad exchange. */
+        @Nullable RelationalTrust trust;
 
         SubjectState(String agentId, String subjectId, String tenantId, Instant createdAt) {
             this.agentId = agentId;
@@ -562,6 +652,7 @@ public class UserModelOrchestrator {
             state.lastInteractionTimestamp = profile.lastInteraction();
             state.lastSynthesisTimestamp = profile.lastSynthesised();
             state.currentProfile = profile;
+            state.trust = profile.trust();
             return state;
         }
     }

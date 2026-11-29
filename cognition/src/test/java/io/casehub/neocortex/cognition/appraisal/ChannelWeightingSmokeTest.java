@@ -40,9 +40,9 @@ class ChannelWeightingSmokeTest {
                 List.of(new SituationActivation("physical_threat", 0.8)));
 
         assertThat(result).isNotNull();
-        assertThat(result).contains("Foreground your somatic");
-        assertThat(result).contains("Foreground your action tendency");
-        assertThat(result).contains("Background your attentional");
+        assertThat(result).contains("Vivid — your somatic");
+        assertThat(result).contains("Vivid — your action tendency");
+        assertThat(result).contains("Faint — your attentional");
     }
 
     @Test
@@ -52,9 +52,9 @@ class ChannelWeightingSmokeTest {
                 List.of(new SituationActivation("acceptance", 0.9)));
 
         assertThat(result).isNotNull();
-        assertThat(result).contains("Foreground your attentional");
-        assertThat(result).contains("Foreground your action tendency");
-        assertThat(result).contains("Background your temporal");
+        assertThat(result).contains("Vivid — your attentional");
+        assertThat(result).contains("Vivid — your action tendency");
+        assertThat(result).contains("Faint — your temporal");
     }
 
     @Test
@@ -64,9 +64,9 @@ class ChannelWeightingSmokeTest {
                 List.of(new SituationActivation("competition", 0.8)));
 
         assertThat(result).isNotNull();
-        assertThat(result).contains("Foreground your temporal");
-        assertThat(result).contains("Foreground your action tendency");
-        assertThat(result).contains("Background your somatic");
+        assertThat(result).contains("Vivid — your temporal");
+        assertThat(result).contains("Vivid — your action tendency");
+        assertThat(result).contains("Faint — your somatic");
     }
 
     @Test
@@ -76,8 +76,8 @@ class ChannelWeightingSmokeTest {
                 List.of(new SituationActivation("powerlessness", 0.7)));
 
         assertThat(result).isNotNull();
-        assertThat(result).contains("Foreground your action tendency");
-        assertThat(result).contains("Background your attentional");
+        assertThat(result).contains("Vivid — your action tendency");
+        assertThat(result).contains("Faint — your attentional");
     }
 
     @Test
@@ -88,7 +88,7 @@ class ChannelWeightingSmokeTest {
                         new SituationActivation("acceptance", 0.4)));
 
         assertThat(result).isNotNull();
-        assertThat(result).contains("Foreground your action tendency");
+        assertThat(result).contains("Vivid — your action tendency");
     }
 
     @Test

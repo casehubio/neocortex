@@ -23,7 +23,8 @@ public record UserProfile(
         @Nullable String topicsOfInterest,
         @Nullable String preferences,
         @Nullable String synthesisNotes,
-        Map<String, String> metadata) {
+        Map<String, String> metadata,
+        @Nullable RelationalTrust trust) {
 
     public UserProfile {
         Objects.requireNonNull(agentId, "agentId required");
@@ -34,5 +35,17 @@ public record UserProfile(
         Objects.requireNonNull(profileCreated, "profileCreated required");
         Objects.requireNonNull(metadata, "metadata required");
         metadata = Map.copyOf(metadata);
+    }
+
+    /** A profile with no trust held yet (no good or bad exchange observed). */
+    public UserProfile(String agentId, String subjectId, String tenantId, String relationshipStage,
+                       double familiarityScore, int totalInteractions, int positiveSignals, int negativeSignals,
+                       int neutralSignals, Instant lastInteraction, Instant profileCreated,
+                       @Nullable Instant lastSynthesised, @Nullable String communicationStyle,
+                       @Nullable String topicsOfInterest, @Nullable String preferences,
+                       @Nullable String synthesisNotes, Map<String, String> metadata) {
+        this(agentId, subjectId, tenantId, relationshipStage, familiarityScore, totalInteractions, positiveSignals,
+             negativeSignals, neutralSignals, lastInteraction, profileCreated, lastSynthesised, communicationStyle,
+             topicsOfInterest, preferences, synthesisNotes, metadata, null);
     }
 }

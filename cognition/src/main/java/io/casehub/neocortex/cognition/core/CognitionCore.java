@@ -272,6 +272,37 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.reflectionOrchestrator = reflectionOrchestrator;
         this.consolidationMediator = consolidationMediator;
         this.sessionPipeline = sessionPipeline;
+        if (userModel != null) {
+            // Trust forms at the agent's derived rate and reads conflict as its derived interpretation.
+            userModel.setTrustDisposition(this::trustDisposition);
+        }
+    }
+
+    private UserModelOrchestrator.@Nullable TrustDisposition trustDisposition(String agentId, String tenantId) {
+        var defaults = this.effectiveDefaults;
+        if (defaults == null) {return null;}
+        var profile = defaults.restingFor(tenantId, agentId);
+        if (profile == null) {return null;}
+        return new UserModelOrchestrator.TrustDisposition(
+                profile.trustFormationRate() != null ? profile.trustFormationRate() : 0.5,
+                profile.conflictInterpretation() != null ? profile.conflictInterpretation()
+                        : io.casehub.neocortex.cognitive.index.ConflictInterpretation.NEUTRAL);
+    }
+
+    /**
+     * Writes the relational schema the appraisal, regulation, situational personality and interaction
+     * dynamics read, from the user model's trust in {@code subjectId}: one source, projected.
+     */
+    private void writeRelationalSchema(String agentId, String subjectId, String tenantId) {
+        var store = this.mindMapStore;
+        var um = this.userModel;
+        if (store == null || um == null || subjectId.equals(agentId)) {return;}
+        var trust = um.relationalTrust(agentId, subjectId, tenantId);
+        if (trust == null) {return;}
+        var defaults = this.effectiveDefaults;
+        var facets = defaults != null ? defaults.restingFor(tenantId, agentId).facets() : null;
+        io.casehub.neocortex.cognition.relationship.RelationalSchemaWriter.write(
+                store, agentId, subjectId, tenantId, trust, facets);
     }
 
     public void tick(String agentId, String tenantId,
@@ -412,6 +443,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         for (String subjectId : resolver.relevantSubjects(agentId, tenantId)) {
             if (config.userModelEnabled() && userModel != null) {
                 safeRun(() -> userModel.tick(agentId, subjectId, tenantId));
+                safeRun(() -> writeRelationalSchema(agentId, subjectId, tenantId));
                 cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.UserModelUpdated(
                         tenantId, agentId, tickEventRef, clock.instant(), subjectId));
             }
@@ -744,6 +776,11 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             } else if (pleasure < -QUALITY_VALENCE_BAND) {
                 quality = QualitySignal.NEGATIVE;
             }
+        }
+        // How good or bad the exchange was is the size trust is updated by: the appraised
+        // conduciveness when there is one, otherwise the default size.
+        if (conduciveness != null) {
+            return new InteractionSignal.CustomSignal(userMessage, quality, Math.abs(conduciveness));
         }
         return new InteractionSignal.CustomSignal(userMessage, quality);
     }
@@ -1834,7 +1871,10 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 int total = profile.positiveSignals() + profile.negativeSignals() + profile.neutralSignals();
                 double balance = total == 0 ? 0.0
                         : (double) (profile.positiveSignals() - profile.negativeSignals()) / (total + 1);
-                return new io.casehub.neocortex.cognition.interaction.InteractionDynamics.Standing(0.0, 0.0, balance);
+                // Trust on the relational-schema scale [-1, 1], from the one trust value.
+                var trust = profile.trust();
+                return new io.casehub.neocortex.cognition.interaction.InteractionDynamics.Standing(
+                        trust != null ? trust.signed() : 0.0, 0.0, balance);
             });
         }
         var appraisal = this.appraisalParticipant;

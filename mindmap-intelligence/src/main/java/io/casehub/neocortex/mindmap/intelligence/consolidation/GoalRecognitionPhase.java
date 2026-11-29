@@ -164,6 +164,18 @@ public class GoalRecognitionPhase implements ConsolidationPhase {
         return null;
     }
 
+    /**
+     * The last experience memory id goal recognition has read in {@code tenantId}; every experience after it
+     * is still to be read. Null before the first pass.
+     */
+    public static @org.jspecify.annotations.Nullable String cursor(MindMapStore store, String tenantId) {
+        return store.search(MindMapQuery.of(tenantId, 100).withType(SubgraphTypes.TYPE_SYSTEM)).stream()
+                    .filter(n -> SENTINEL_NAME.equals(n.name()))
+                    .findFirst()
+                    .flatMap(n -> n.property(CURSOR_PROPERTY))
+                    .orElse(null);
+    }
+
     private String loadCursor(String tenantId) {
         return findSentinelNode(tenantId)
             .flatMap(n -> n.property(CURSOR_PROPERTY))

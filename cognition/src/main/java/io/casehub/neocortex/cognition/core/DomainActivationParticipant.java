@@ -40,7 +40,8 @@ public class DomainActivationParticipant implements CognitionTickParticipant {
     }
 
     private static final int MAX_PAIRS = 5;
-    private static final Duration DEFAULT_WINDOW = Duration.ofDays(7);
+    /** How far back cross-domain affect correlation reads (memory hygiene keeps experiences this long when it is wired). */
+    static final Duration DEFAULT_WINDOW = Duration.ofDays(7);
 
     private final DomainActivation domainActivation;
     private final MindMapStore mindMapStore;

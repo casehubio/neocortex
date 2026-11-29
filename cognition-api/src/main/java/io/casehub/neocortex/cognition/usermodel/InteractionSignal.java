@@ -12,6 +12,14 @@ public sealed interface InteractionSignal {
 
     QualitySignal quality();
 
+    /**
+     * How good or bad the exchange was for the agent, in [0, 1]; the size trust is updated by. Signals
+     * that carry only a quality report {@link RelationalTrust#DEFAULT_EVENT_SIZE}.
+     */
+    default double magnitude() {
+        return RelationalTrust.DEFAULT_EVENT_SIZE;
+    }
+
     record RelationshipSignal(RelationshipEvent event) implements InteractionSignal {
         public RelationshipSignal {
             Objects.requireNonNull(event, "event required");
@@ -40,10 +48,17 @@ public sealed interface InteractionSignal {
         }
     }
 
-    record CustomSignal(String description, QualitySignal quality) implements InteractionSignal {
+    /** @param magnitude how good or bad the exchange was, in [0, 1] (see {@link #magnitude()}) */
+    record CustomSignal(String description, QualitySignal quality, double magnitude) implements InteractionSignal {
         public CustomSignal {
             Objects.requireNonNull(description, "description required");
             Objects.requireNonNull(quality, "quality required");
+            magnitude = Double.isFinite(magnitude) ? Math.max(0.0, Math.min(1.0, Math.abs(magnitude)))
+                                                   : RelationalTrust.DEFAULT_EVENT_SIZE;
+        }
+
+        public CustomSignal(String description, QualitySignal quality) {
+            this(description, quality, RelationalTrust.DEFAULT_EVENT_SIZE);
         }
     }
 }

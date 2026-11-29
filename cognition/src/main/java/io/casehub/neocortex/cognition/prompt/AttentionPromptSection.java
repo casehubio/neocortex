@@ -15,7 +15,7 @@ public class AttentionPromptSection implements CognitionPromptRenderer {
     public @Nullable String render(CognitionRenderContext context) {
         var signals = briefing.signals();
         if (signals.isEmpty()) return null;
-        var sb = new StringBuilder("Attention required:");
+        var sb = new StringBuilder("What has caught your attention:");
         for (var signal : signals) {
             sb.append("\n- [").append(signal.category().name()).append("] ")
               .append(signal.sourceName());

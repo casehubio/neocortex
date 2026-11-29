@@ -811,20 +811,22 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         if (regCtx != null && regCtx.interactingAgents() != null) {
             for (var targetId : regCtx.interactingAgents()) {
-                if (mindMapStore != null) {
-                    var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
-                    if (schema != null) {
-                        maxTrust = Math.max(maxTrust, (schema.trust() + 1.0) / 2.0);
-                    }
-                }
+                // One trust per person. In a hidden-role group the social-inference view (how far the
+                // agent believes this person is on its side, from what they have done) is the trust
+                // that decides whether their support can be relied on, and it is used where it exists.
+                // Otherwise it is the relational trust the user model holds, which the relational
+                // schema carries on the [-1, 1] scale.
+                double trust = Double.NaN;
                 var social = this.socialBeliefs;
                 if (social != null) {
-                    // Trust on the evidence of what this person has done, where there is any.
                     var earned = social.trust(context.agentId(), targetId);
-                    if (earned.isPresent()) {
-                        maxTrust = Math.max(maxTrust, earned.getAsDouble());
-                    }
+                    if (earned.isPresent()) {trust = earned.getAsDouble();}
                 }
+                if (Double.isNaN(trust) && mindMapStore != null) {
+                    var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
+                    if (schema != null) {trust = (schema.trust() + 1.0) / 2.0;}
+                }
+                if (!Double.isNaN(trust)) {maxTrust = Math.max(maxTrust, trust);}
                 if (regulationTracker != null) {
                     targetDistress = Math.max(targetDistress,
                                               regulationTracker.latestDistress(context.agentId(), targetId).orElse(0.0));

@@ -146,6 +146,53 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    private @Nullable CaseMemoryStore experienceHygieneStore;
+    private io.casehub.neocortex.cognition.memory.ExperienceRetention experienceRetention =
+            io.casehub.neocortex.cognition.memory.ExperienceRetention.defaults();
+
+    /**
+     * Memory hygiene of the agents' experience memories in {@code store}: with the
+     * {@code memoryHygiene} flag on and no orchestrator given to {@link #memoryHygiene}, the core
+     * gets a {@code MemoryHygieneOrchestratorImpl} that retires, on every tick and on the pipeline
+     * clock, the experiences no reader can still read. The readers are those in {@code retention}
+     * (the host's: consolidation phases it runs, any reader with a window of its own) plus the ones
+     * this builder wires: experience consolidation's progress in the MindMap store (without a
+     * MindMap store nothing counts as consolidated and nothing is retired), the newest ten
+     * experiences the model-facing orchestrators read, and cross-domain affect correlation's seven
+     * days when it is wired.
+     */
+    public CognitivePipelineBuilder experienceHygiene(@Nullable CaseMemoryStore store,
+                                                      io.casehub.neocortex.cognition.memory.@Nullable ExperienceRetention retention) {
+        this.experienceHygieneStore = store;
+        this.experienceRetention = retention != null ? retention
+                                                     : io.casehub.neocortex.cognition.memory.ExperienceRetention.defaults();
+        return this;
+    }
+
+    /** The readers of experience memories this builder wires, as hygiene must respect them. */
+    private io.casehub.neocortex.cognition.memory.ExperienceRetention pipelineRetention() {
+        var readers = new java.util.ArrayList<io.casehub.neocortex.cognition.memory.ExperienceReader>();
+        if (mindMapStore != null) {
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.graduation(mindMapStore));
+        } else {
+            readers.add(new io.casehub.neocortex.cognition.memory.ExperienceReader() {
+                @Override public String name() {return "experience-consolidation (no MindMap store: nothing is consolidated)";}
+                @Override public boolean stillNeeds(io.casehub.neocortex.memory.Memory m, String tenantId) {return true;}
+            });
+        }
+        // GoalProposalOrchestrator reads the newest 10; the user, mental-model, strategy and narrative
+        // syntheses read the newest 5.
+        if (goals != null) {readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.newest("goal-proposal", 10));}
+        if (userModel != null || mentalModel != null || strategy != null || narrative != null) {
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.newest("model-synthesis context", 5));
+        }
+        if (domainActivation != null && config.domainActivationEnabled()) {
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.window(
+                    "domain-activation", DomainActivationParticipant.DEFAULT_WINDOW));
+        }
+        return experienceRetention.withReaders(readers);
+    }
+
     public CognitivePipelineBuilder innerLife(@Nullable InnerLifeOrchestrator innerLife) {
         this.innerLife = innerLife;
         return this;
@@ -377,9 +424,16 @@ public final class CognitivePipelineBuilder {
     }
 
     public CognitionCore build() {
+        var hygiene = memoryHygiene;
+        if (hygiene == null && experienceHygieneStore != null && config.memoryHygieneEnabled()) {
+            hygiene = new io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl(
+                    experienceHygieneStore, pipelineRetention(),
+                    () -> io.casehub.neocortex.cognition.memory.RetentionConfig.DEFAULT, e -> {},
+                    clock != null ? clock : java.time.Clock.systemUTC());
+        }
         var core = new CognitionCore(
                 mood, drives, userModel, mentalModel, strategy, narrative,
-                goals, memoryHygiene, innerLife, config,
+                goals, hygiene, innerLife, config,
                 mindMapStore, needTierMappingProvider, attentionMediator,
                 engagementPersister, temporalFocus, reflectionOrchestrator,
                 consolidationMediator, sessionPipeline);

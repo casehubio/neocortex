@@ -891,6 +891,68 @@ Readers of graduated nodes checked with fewer, stronger nodes:
   (reads Belieflike nodes and attractors) do not count graduated nodes as episodes; with fewer near-duplicate
   nodes merge detection simply finds fewer candidates.
 
+## Since this audit: prompt framing, trust, hygiene
+
+Three changes, each with its rationale and labels in the cognitive-model rationale (§1.1, §10.4, §9.6). Scripted models only; nothing here says how a real model reads the prompt. "Before" is a run of this module on the working tree just before these changes, "after" the run with them.
+
+**Finding 16 (the prompt instructs the actor): fixed.** Every section preface, the preamble and the channel and search-budget lines now state what is the case for the character. Strings changed (before → after):
+
+| Where | Before | After |
+|---|---|---|
+| `DirectiveSection` default | "Consider this context in your response:" | "This is part of your present state:" |
+| `DirectiveSection` mood | "Your emotional state shapes how you speak — warmth shows in generosity of thought, arousal in the pace and intensity of your words, dominance in whether you assert or defer. Let these feelings color your response naturally:" | "Your emotional state shapes your manner — warmth in generosity of thought, arousal in the pace and intensity of your words, dominance in whether you assert or defer:" |
+| `DirectiveSection` drives | "These motivations pull at you right now. The strongest drive should steer what you choose to talk about — high curiosity means you ask probing questions, high affiliation means you seek connection, high competence means you demonstrate mastery:" | "These motivations pull at you right now. The strongest of them most shapes what you want to talk about — high curiosity draws you toward probing questions, high affiliation toward connection, high competence toward demonstrating mastery:" |
+| `DirectiveSection` mental model | "This is what you have come to believe about the person you are speaking with, based on what they have said and done. Reference these beliefs naturally — build on shared values, probe where you sense their desires, respond to their intentions:" | "This is what you have come to believe about the person in front of you, from what they have said and done — the values you share, the desires you sense in them, the intentions you read in them:" |
+| `DirectiveSection` user model | "This is your sense of who this person is and how your relationship has developed. Adjust your tone and depth accordingly — strangers get careful formality, familiar companions get directness and warmth:" | "This is your sense of who this person is and how your relationship has developed — how much of a stranger or a familiar companion they are to you:" |
+| `DirectiveSection` narrative | "… the themes that emerged. Draw on these memories naturally in conversation — reference past moments, build on established themes:" | "… the themes that emerged from them:" |
+| `DirectiveSection` goals, emergent goals | "These goals have emerged from your inner motivations. Actively work toward them in the conversation — steer discussion toward goal-relevant topics, ask questions that advance your goals, share insights that serve them:" | "These goals have emerged from your inner motivations. They are what you are working toward, and they draw your interest to the topics and questions that bear on them:" |
+| `DirectiveSection` strategy | "These are interaction strategies you have learned work well. Apply them:" | "These are interaction strategies you have learned tend to work well for you:" |
+| `DirectiveSection` behavioural | "… shaped by accumulated experience — let them color your responses naturally. Transient signals … and may not apply. When they conflict, established patterns take precedence:" | "… shaped by accumulated experience. Transient signals … and they may not apply. Where the two conflict, the established patterns are the stronger pull:" |
+| `DirectiveSection` channel emphasis | "… most vivid right now. Foreground the channels marked below — let them shape your internal monologue and what you notice:" | "… most vivid right now, and so what you notice:" |
+| `ChannelEmphasisPromptSection` lines | "- Foreground your somatic: …", "- Background your attentional: …" | "- Vivid — your somatic: …", "- Faint — your attentional: …" |
+| `CognitivePreambleGenerator` mood | "Your emotional state colours how you respond — let it shape your tone and choices." | "Your emotional state colours your manner, your tone and your choices." |
+| `CognitivePreambleGenerator` drives | "When multiple drives activate in the same moment, attend to which quality of feeling is at the front — …" | "When several drives are active in the same moment, one quality of feeling is at the front, and …" |
+| `CognitivePreambleGenerator` mental model | "… formed from observation — act on them, update them when evidence contradicts." | "… formed from observation and revised when evidence contradicts them." |
+| `CognitivePreambleGenerator` user model | "… from how they behave — use that understanding." | "… from how they behave, and that sense informs how you deal with them." |
+| `CognitivePreambleGenerator` goals | "… — pursue them, reprioritise when circumstances change." | "…; you pursue them and reprioritise when circumstances change." |
+| `CognitivePreambleGenerator` strategy | "… — apply what worked, abandon what didn't." | "…; you lean on what worked and drop what didn't." |
+| `SearchBudgetPromptSection` | "A quick scan for the socially relevant signal, then move." | "It holds your attention as far as the socially relevant signal in it, and no further." |
+| `SearchBudgetPromptSection` | "The urgency is real — act first, reflect later." | "The urgency is real — the pull is to act first and reflect later." |
+| `SearchBudgetPromptSection` | "… Time to execute, not explore." | "… This feels like a moment for execution, not exploration." |
+| `ShadowArchetypePromptSection` | "This is your current reality — do not comment on or explain it." | "This is simply your current reality; it does not feel like a change to you." |
+| `AttentionPromptSection` | "Attention required:" | "What has caught your attention:" |
+
+S11: sections with an instruction over the S05 and S10 prompts, 5 (appraisal, channel emphasis, drives, search budget, user model) → 0, by S11's own pattern and by `PromptFraming`. `S11PromptOverTimeTest.thePromptDescribesStateAndDoesNotInstruct` is enabled. `PromptFramingTest` (cognition) scans every string literal in the prompt-rendering sources, so a new instruction fails the build.
+
+**Finding 15 (trust; stage that does not move on betrayal and repair): fixed.** Root cause: the relationship stage was familiarity alone, `affect × volume` over cumulative counts, so one betrayal among twenty good exchanges barely moved the affect term while the volume term kept rising, and after the betrayal the larger volume made 'friend' come back faster than it was first reached; the personality-aware `computeFamiliarity` overloads were never called by the user model; and the relational schema (trust) read by appraisal, regulation and situational personality was written only by a consolidation phase, onto overlay nodes nothing in the tick path creates. Change: trust is its own per-(agent, other) value in the user model, updated asymmetrically by observed exchanges with the agent's derived trust formation rate and conflict interpretation, saved with the agent and with the profile; the stage is read on the same tiers against min(familiarity, trust); the core writes the trust into the relational schema after each user-model tick. S10:
+
+| | before | after |
+|---|---|---|
+| 'friend' first reached | 16th friendly exchange | 16th friendly exchange (trust 0.851 then) |
+| trust at the end of the friendly run / after the betrayal | — | 0.890 / 0.512 |
+| stage on the betrayal exchange / two exchanges later | friend / friend (left 'friend' 6 exchanges after) | familiar / acquaintance |
+| trust at the end of the cold run | — | 0.029 (wariness 0.91) |
+| 'friend' regained after the apology | 9 exchanges | 19 exchanges |
+| trust at the end of repair | — | 0.696 (below 0.890: not recovered) |
+| relational schema for sam at the end | null | role obstacle, trust 0.353 (= 2 × 0.676 − 1: the schema is written on the user-model tick, before the tick's exchange is recorded, so after the last repair exchange it holds the trust of the one before; the quiet ticks resolve no subject and do not rewrite it. Readers in a tick read it after that tick's user-model step, so they see every exchange recorded before the tick.) |
+| prompt after the betrayal | "Relationship stage: friend" | "Relationship stage: familiar", "You are unsure how far sam can be trusted. You trusted sam more before they let you down, and that trust has not come back." |
+
+Both S10 finding tests are enabled. S05 (fifty insults): trust 0.350 → 0.084 (5th) → 0.000 (40th), stage 'stranger' throughout (was 'acquaintance' from the 40th insult); finding 9 stays disabled with its reason restated (familiarity itself still grows with exposure, 0.071 → 0.208 → 0.339).
+
+**Finding 14, remaining part (the experience store grows without bound): fixed.** Root cause: `MemoryHygieneOrchestratorImpl` worked only on CBR records and nothing constructed it; the core ticked a hygiene orchestrator only when one was given. Change: the orchestrator also retires experience memories, under the rules of rationale §9.6 (older than every registered reader's window, outside every newest-N, consolidated or past the pending window, not formative, then by retention score), moving them to an `experience-retired` domain that can be reinstated; the builder wires it when the `memoryHygiene` flag is on and the factory gives it a memory store, with the readers it wires and those of the consolidation phases the application runs; the lock is per agent (it was one of sixteen stripes shared across agents). The harness now wires it as the factory does.
+
+| Long run | before | after |
+|---|---|---|
+| S09: 210 experiences about 8 subjects over 105 hours, current experiences at the end | 210 | 80 (130 retired; 30 / 60 / 80 / 80 / 80 / 80 / 80 after each pass) |
+| S09: graduated nodes and observation counts | 8, summing to 210 | 8, summing to 210 |
+| S02: experience memories after its 300 exchanges | 0 (the core does not record experience memories; hosts do) | 0 |
+| S13-A: S02's 300 exchanges with one experience recorded per exchange, then 300 quiet minutes | 300 | 300 (ten hours is shorter than an episode lasts; mood identical tick for tick) |
+| S13-B: one exchange every 10 minutes for 7 days, consolidation every 6 hours | 1008 | 240 from day 2 on (144, 240, 240, 240, 240, 240, 240 at the end of each day) |
+
+`S09ConsolidationTest.theExperienceStoreDoesNotGrowWithoutBound` is enabled; `hygieneDoesNotChangeWhatIsConsolidated` and `S13ExperienceHygieneTest` are new.
+
+Test status: 68 tests in the module, 65 pass, 3 disabled (was 64 / 57 / 7). Enabled: findings 14 (remaining part), 15 (two tests), 16. New: S09 `hygieneDoesNotChangeWhatIsConsolidated`, S13 (three tests). Still disabled: finding 9 (familiarity grows with exposure to someone who only insults) and finding 11 twice (personality moves the resting point, not the reaction), each with its measured reason.
+
 ## 5. Reproducing
 
 ```bash

@@ -6,47 +6,46 @@ import java.util.Map;
 
 public class DirectiveSection implements CognitionPromptRenderer {
 
+    /**
+     * The preface of a section without one of its own. Every preface states what the section is for the
+     * character; none addresses the actor (audit finding 16, {@link PromptFraming}). Design choice.
+     */
+    private static final String DEFAULT_DIRECTIVE = "This is part of your present state:";
+
+    private static final String GOALS_PREFACE =
+            "These goals have emerged from your inner motivations. They are what you are working "
+            + "toward, and they draw your interest to the topics and questions that bear on them:";
+
     private static final Map<String, String> DIRECTIVES = Map.ofEntries(
             Map.entry("MoodPromptSection",
-            "Your emotional state shapes how you speak — warmth shows in generosity of thought, "
-                    + "arousal in the pace and intensity of your words, dominance in whether you assert or defer. "
-                    + "Let these feelings color your response naturally:"),
+            "Your emotional state shapes your manner — warmth in generosity of thought, "
+                    + "arousal in the pace and intensity of your words, dominance in whether you assert or defer:"),
             Map.entry("DrivePromptSection",
-            "These motivations pull at you right now. The strongest drive should steer what you "
-                    + "choose to talk about — high curiosity means you ask probing questions, high affiliation "
-                    + "means you seek connection, high competence means you demonstrate mastery:"),
+            "These motivations pull at you right now. The strongest of them most shapes what you want "
+                    + "to talk about — high curiosity draws you toward probing questions, high affiliation "
+                    + "toward connection, high competence toward demonstrating mastery:"),
             Map.entry("MentalModelPromptSection",
-            "This is what you have come to believe about the person you are speaking with, based on "
-                    + "what they have said and done. Reference these beliefs naturally — build on shared values, "
-                    + "probe where you sense their desires, respond to their intentions:"),
+            "This is what you have come to believe about the person in front of you, from what they "
+                    + "have said and done — the values you share, the desires you sense in them, the "
+                    + "intentions you read in them:"),
             Map.entry("UserModelPromptSection",
-            "This is your sense of who this person is and how your relationship has developed. "
-                    + "Adjust your tone and depth accordingly — strangers get careful formality, "
-                    + "familiar companions get directness and warmth:"),
+            "This is your sense of who this person is and how your relationship has developed — "
+                    + "how much of a stranger or a familiar companion they are to you:"),
             Map.entry("NarrativePromptSection",
             "These are the significant moments from your shared history — the episodes that "
-                    + "defined your relationship and the themes that emerged. Draw on these memories "
-                    + "naturally in conversation — reference past moments, build on established themes:"),
-            Map.entry("GoalPromptSection",
-            "These goals have emerged from your inner motivations. Actively work toward them "
-                    + "in the conversation — steer discussion toward goal-relevant topics, ask questions "
-                    + "that advance your goals, share insights that serve them:"),
-            Map.entry("EmergentGoalPromptSection",
-            "These goals have emerged from your inner motivations. Actively work toward them "
-                    + "in the conversation — steer discussion toward goal-relevant topics, ask questions "
-                    + "that advance your goals, share insights that serve them:"),
+                    + "defined your relationship and the themes that emerged from them:"),
+            Map.entry("GoalPromptSection", GOALS_PREFACE),
+            Map.entry("EmergentGoalPromptSection", GOALS_PREFACE),
             Map.entry("StrategyPromptSection",
-            "These are interaction strategies you have learned work well. Apply them:"),
+            "These are interaction strategies you have learned tend to work well for you:"),
             Map.entry("BehavioralPromptSection",
             "These are your behavioral patterns. Established patterns are deep "
-                    + "tendencies shaped by accumulated experience — let them color your "
-                    + "responses naturally. Transient signals are gut reactions to the "
-                    + "current situation — weaker, contextual, and may not apply. When they "
-                    + "conflict, established patterns take precedence:"),
+                    + "tendencies shaped by accumulated experience. Transient signals are gut "
+                    + "reactions to the current situation — weaker, contextual, and they may "
+                    + "not apply. Where the two conflict, the established patterns are the stronger pull:"),
             Map.entry("ChannelEmphasisPromptSection",
             "This situation shifts which channels of your inner experience are most "
-                    + "vivid right now. Foreground the channels marked below — let them "
-                    + "shape your internal monologue and what you notice:"),
+                    + "vivid right now, and so what you notice:"),
             Map.entry("DissonancePromptSection",
             "Internal tension from contradictory beliefs or values — this shapes your "
                     + "emotional state and may surface in conversation:")
@@ -110,6 +109,16 @@ public class DirectiveSection implements CognitionPromptRenderer {
         return delegate;
     }
 
+    /** The preface given to a section whose class has this simple name. */
+    static String directiveFor(String sectionSimpleName) {
+        return DIRECTIVES.getOrDefault(sectionSimpleName, DEFAULT_DIRECTIVE);
+    }
+
+    /** The section class names that have a preface of their own. */
+    static java.util.Set<String> knownSections() {
+        return DIRECTIVES.keySet();
+    }
+
     public static CognitionPromptRenderer wrap(CognitionPromptRenderer section) {
         var target = section;
         while (target instanceof DirectiveSection ds) {
@@ -119,8 +128,7 @@ public class DirectiveSection implements CognitionPromptRenderer {
             target = ers.delegate();
         }
         var name = target.getClass().getSimpleName();
-        var directive = DIRECTIVES.getOrDefault(name,
-                "Consider this context in your response:");
+        var directive = directiveFor(name);
         var tag = section.blockTag() != null
                   ? section.blockTag()
                   : TAGS.get(name);

@@ -97,7 +97,7 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
                   .append(s.publishedCount() == 1 ? " personality trait has" : " personality traits have")
                   .append(" shifted from baseline.");
             }
-            sb.append(" This is your current reality — do not comment on or explain it.");
+            sb.append(" This is simply your current reality; it does not feel like a change to you.");
         }
 
         return sb.toString().trim();

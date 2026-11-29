@@ -20,6 +20,11 @@ final class UserProfileSchema {
     static final String COMMUNICATION_STYLE = "communication_style";
     static final String TOPICS_OF_INTEREST = "topics_of_interest";
     static final String PREFERENCES = "preferences";
+    static final String TRUST = "trust";
+    static final String TRUST_WARINESS = "trust_wariness";
+    static final String TRUST_EVENTS = "trust_events";
+    static final String TRUST_LAST_EVENT_MS = "trust_last_event_ms";
+    static final String TRUST_BETRAYED_FROM = "trust_betrayed_from";
 
     private UserProfileSchema() {}
 
@@ -40,6 +45,18 @@ final class UserProfileSchema {
         }
         if (profile.preferences() != null) {
             features.put(PREFERENCES, FeatureValue.string(profile.preferences()));
+        }
+        var trust = profile.trust();
+        if (trust != null) {
+            features.put(TRUST, FeatureValue.number(trust.value()));
+            features.put(TRUST_WARINESS, FeatureValue.number(trust.wariness()));
+            features.put(TRUST_EVENTS, FeatureValue.number(trust.events()));
+            if (trust.lastEvent() != null) {
+                features.put(TRUST_LAST_EVENT_MS, FeatureValue.number(trust.lastEvent().toEpochMilli()));
+            }
+            if (trust.betrayedFrom() != null) {
+                features.put(TRUST_BETRAYED_FROM, FeatureValue.number(trust.betrayedFrom()));
+            }
         }
         return Map.copyOf(features);
     }
@@ -73,7 +90,18 @@ final class UserProfileSchema {
                 stringVal(features, TOPICS_OF_INTEREST, null),
                 stringVal(features, PREFERENCES, null),
                 null,
-                Map.of());
+                Map.of(),
+                trustOf(features));
+    }
+
+    private static @org.jspecify.annotations.Nullable RelationalTrust trustOf(Map<String, FeatureValue> features) {
+        if (!(features.get(TRUST) instanceof FeatureValue.NumberVal v)) {return null;}
+        Instant last = features.get(TRUST_LAST_EVENT_MS) instanceof FeatureValue.NumberVal ms
+                       ? Instant.ofEpochMilli((long) ms.value()) : null;
+        Double from = features.get(TRUST_BETRAYED_FROM) instanceof FeatureValue.NumberVal b ? b.value() : null;
+        return new RelationalTrust(Math.max(0.0, Math.min(1.0, v.value())),
+                                   Math.max(0.0, Math.min(1.0, numberVal(features, TRUST_WARINESS, 0.0))),
+                                   (int) Math.max(0, numberVal(features, TRUST_EVENTS, 0)), last, from);
     }
 
     private static String stringVal(Map<String, FeatureValue> features, String key, String defaultVal) {

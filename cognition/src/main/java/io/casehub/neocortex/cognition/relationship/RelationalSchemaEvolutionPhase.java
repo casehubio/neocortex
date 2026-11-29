@@ -180,7 +180,11 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
         trustDelta += computeIntentBias(observerId, targetAgentId, tenantId);
 
         double trustCeiling = 1.0 - avoidance;
-        double newTrust = clamp(currentTrust + trustDelta, -1.0, trustCeiling);
+        // Trust has one source: when the user model wrote it, this phase evolves intimacy and role
+        // around it and leaves the value alone.
+        double newTrust = RelationalSchemaWriter.trustFromUserModel(overlay.properties())
+                          ? currentTrust
+                          : clamp(currentTrust + trustDelta, -1.0, trustCeiling);
 
         double intimacyDelta = trustFormationRate * Math.max(0, valence) * (1.0 - avoidance);
         intimacyDelta *= (1.0 + 0.5 * anxiety);

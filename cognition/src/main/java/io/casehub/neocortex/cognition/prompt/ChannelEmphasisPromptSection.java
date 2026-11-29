@@ -53,10 +53,10 @@ public class ChannelEmphasisPromptSection implements CognitionPromptRenderer {
     private void appendChannel(StringBuilder sb, String name, double weight,
                                 String emphasisDesc, String suppressDesc) {
         if (weight >= EMPHASIS_THRESHOLD) {
-            sb.append("- Foreground your ").append(name).append(": ")
+            sb.append("- Vivid — your ").append(name).append(": ")
               .append(emphasisDesc).append(".\n");
         } else if (weight <= SUPPRESS_THRESHOLD) {
-            sb.append("- Background your ").append(name).append(": ")
+            sb.append("- Faint — your ").append(name).append(": ")
               .append(suppressDesc).append(".\n");
         }
     }

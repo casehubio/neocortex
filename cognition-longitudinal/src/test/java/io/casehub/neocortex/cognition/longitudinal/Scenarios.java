@@ -32,6 +32,16 @@ public final class Scenarios {
         return p;
     }
 
+    /** As {@link #pipeline(Profiles, Consumer)}, with or without experience-memory hygiene. */
+    public static LongRunPipeline pipeline(Profiles profile, Consumer<ScriptedModel> modelSetup, boolean experienceHygiene) {
+        var model = Situations.register(new ScriptedModel());
+        if (modelSetup != null) {modelSetup.accept(model);}
+        var p = new LongRunPipeline(model, io.casehub.neocortex.cognition.core.CognitionConfig.all(), false, experienceHygiene);
+        p.addAgent(AGENT, profile);
+        p.initialiseCaps(AGENT);
+        return p;
+    }
+
     /** One event per tick from {@code stream} (null = idle), recording after every tick. */
     public static Recorder run(LongRunPipeline p, String name, int ticks, Duration step,
                                IntFunction<String> stream, String partner) {

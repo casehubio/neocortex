@@ -38,6 +38,28 @@ public class UserModelPromptSection implements CognitionPromptRenderer {
         if (profile.preferences() != null) {
             sb.append("\n- Preferences: ").append(profile.preferences());
         }
+        var trust = profile.trust();
+        if (trust != null && trust.events() > 0) {
+            sb.append("\n- ").append(describeTrust(profile.subjectId(), trust));
+        }
         return sb.toString();
+    }
+
+    /**
+     * How far the character trusts the other, in words, and whether it has recovered from a betrayal.
+     * The bands use the same cut points as the relationship stage tiers (0.2, 0.4, 0.6, 0.8); design
+     * choice. Description only.
+     */
+    static String describeTrust(String who, io.casehub.neocortex.cognition.usermodel.RelationalTrust trust) {
+        double t = trust.value();
+        String level = t >= 0.8 ? "You trust " + who + " deeply."
+                       : t >= 0.6 ? "You trust " + who + "."
+                       : t >= 0.4 ? "You are unsure how far " + who + " can be trusted."
+                       : t >= 0.2 ? "You are wary of " + who + "."
+                       : "You have no trust left in " + who + ".";
+        if (!trust.recovered()) {
+            level += " You trusted " + who + " more before they let you down, and that trust has not come back.";
+        }
+        return level;
     }
 }

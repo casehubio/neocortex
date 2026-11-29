@@ -306,4 +306,25 @@ class CognitivePipelineBuilderTest {
     }
 
 
+
+    @Test
+    void theMemoryHygieneFlagWiresExperienceHygiene() {
+        var store = createMemoryStore();
+        var on = CognitivePipelineBuilder.create(mood, drives)
+                                         .mindMapStore(new io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore())
+                                         .experienceHygiene(store, null)
+                                         .build();
+        assertThat(on.memoryHygiene()).isInstanceOf(io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl.class);
+        var retention = ((io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl) on.memoryHygiene())
+                .experienceRetention();
+        assertThat(retention).isNotNull();
+        assertThat(retention.readers()).extracting(io.casehub.neocortex.cognition.memory.ExperienceReader::name)
+                                       .contains("experience-consolidation");
+
+        var off = CognitivePipelineBuilder.create(mood, drives)
+                                          .config(CognitionConfig.all().without(CognitionConfig.Subsystem.MEMORY_HYGIENE))
+                                          .experienceHygiene(store, null)
+                                          .build();
+        assertThat(off.memoryHygiene()).isNull();
+    }
 }

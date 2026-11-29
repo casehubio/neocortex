@@ -739,6 +739,44 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         return ids;
     }
 
+    /**
+     * What this phase has finished with, as saved on its sentinel node: the cursor (every
+     * experience at or before it has been read and graduated, merged into a node, or failed the
+     * gate) and the pending set (memories waiting for corroboration, by agent and subject).
+     *
+     * @param cursor  the last experience memory id read; null before the first pass
+     * @param pending pending memory id to {@code agentId + U+001F + subject}
+     */
+    public record Progress(@org.jspecify.annotations.Nullable String cursor, Map<String, String> pending) {
+        public Progress {
+            pending = Map.copyOf(pending);
+        }
+
+        /**
+         * Whether this phase may still read the memory: it is beyond the cursor (not read yet), it is
+         * pending, or it is evidence for a pending memory (same agent and subject).
+         */
+        public boolean stillNeeds(Memory memory) {
+            if (cursor == null || memory.memoryId().compareTo(cursor) > 0) {return true;}
+            if (pending.containsKey(memory.memoryId())) {return true;}
+            PendingKey key = PendingKey.of(memory);
+            return key != null && pending.containsValue(key.encode());
+        }
+    }
+
+    /** This phase's progress in {@code tenantId}, read from the MindMap store. */
+    public static Progress progress(MindMapStore store, String tenantId) {
+        var sentinel = store.search(MindMapQuery.of(tenantId, 100).withType(SubgraphTypes.TYPE_SYSTEM)).stream()
+                            .filter(n -> SENTINEL_NAME.equals(n.name()))
+                            .findFirst();
+        if (sentinel.isEmpty()) {return new Progress(null, Map.of());}
+        var pending = new HashMap<String, String>();
+        sentinel.get().properties().forEach((k, v) -> {
+            if (k.startsWith(PENDING_PREFIX)) {pending.put(k.substring(PENDING_PREFIX.length()), v);}
+        });
+        return new Progress(sentinel.get().property(CURSOR_PROPERTY).orElse(null), pending);
+    }
+
     private String loadCursor(String tenantId) {
         return findSentinelNode(tenantId)
             .flatMap(n -> n.property(CURSOR_PROPERTY))

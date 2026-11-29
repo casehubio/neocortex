@@ -24,11 +24,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Scenario 9, the part that can be driven without CDI: 210 experiences over seven simulated days, about eight
  * recurring subjects, with experience consolidation (graduation into the knowledge graph) and behavioural
- * synthesis (CAPS settling, attractor crystallisation) run once a day.
+ * synthesis (CAPS settling, attractor crystallisation) run once a day, then memory hygiene (the host drives
+ * it after consolidation, as it drives the consolidation passes). The run is made twice: with the
+ * experience-memory hygiene the pipeline builder wires for the {@code memoryHygiene} flag, and without it.
  *
  * <p>Not driven: confidence decay ({@code ConfidenceDecayCdiDecorator} is a CDI decorator and the in-memory
  * store does not apply it), goal lifecycle phases, recurring-thought positions over days (their inputs are
- * the tick-time appraisals and memories written by host recorders), memory hygiene (nothing constructs it).
+ * the tick-time appraisals and memories written by host recorders).
  */
 class S09ConsolidationTest {
 
@@ -38,19 +40,30 @@ class S09ConsolidationTest {
             {"rent", "The landlord threatened me about the rent"}, {"lena", "Lena welcomed me to her table"},
             {"exam", "I failed the certification exam"}, {"river", "We shared bread by the river"}};
     static final int DAYS = 7, PER_DAY = 30;
-    static Recorder rec;
+    static Recorder rec, withoutHygiene;
     static LongRunPipeline p;
 
     @BeforeAll
     static void run() {
-        p = pipeline(Profiles.NEUTRAL, null);
+        withoutHygiene = run(false).rec;
+        var withHygiene = run(true);
+        rec = withHygiene.rec;
+        p = withHygiene.p;
+        Report.println("S09\n" + rec.csv(0, DAYS, 1));
+        Report.println("S09 without hygiene\n" + withoutHygiene.csv(0, DAYS, 1));
+    }
+
+    record Run(Recorder rec, LongRunPipeline p) {}
+
+    static Run run(boolean hygiene) {
+        var p = pipeline(Profiles.NEUTRAL, null, hygiene);
         var experience = LongitudinalConsolidationAccess.experienceConsolidation(p.memory, p.mindMap);
         var behavioural = new BehavioralSynthesisPhase(p.mindMap, p.caps,
                 new RuleBasedSituationClassifier(p.caps.topology()), 20, p.cbr, p.defaults);
         // As ConsolidationScheduler.setClock does for the phases it runs.
         experience.setClock(p.clock);
         behavioural.setClock(p.clock);
-        rec = new Recorder("s09-consolidation");
+        var rec = new Recorder(hygiene ? "s09-consolidation" : "s09-consolidation-no-hygiene");
         int n = 0;
         for (int day = 0; day < DAYS; day++) {
             for (int k = 0; k < PER_DAY; k++, n++) {
@@ -64,12 +77,16 @@ class S09ConsolidationTest {
                 phase.beginTick();
                 phase.run(LongRunPipeline.TENANT, List.of());
             }
+            p.core.memoryHygiene().tick(AGENT, LongRunPipeline.TENANT);
             var row = new LinkedHashMap<String, Object>();
             row.put("day", day);
             row.put("experiences", p.memory.scan(new MemoryScanRequest(LongRunPipeline.TENANT, ExperienceEvents.DOMAIN.name(),
 null, null, 100_000, null)).size());
-            row.put("cognitive_nodes", count(SubgraphTypes.COGNITIVE));
-            row.put("behavioral_nodes", count(SubgraphTypes.BEHAVIORAL));
+            row.put("retired", p.memory.scan(new MemoryScanRequest(LongRunPipeline.TENANT,
+                    io.casehub.neocortex.cognition.memory.MemoryHygieneOrchestratorImpl.RETIRED_DOMAIN.name(),
+                    null, null, 100_000, null)).size());
+            row.put("cognitive_nodes", count(p, SubgraphTypes.COGNITIVE));
+            row.put("behavioral_nodes", count(p, SubgraphTypes.BEHAVIORAL));
             row.put("all_nodes", p.mindMapNodeCount());
             row.putAll(capsSummary(p));
             behavioural.lastSettlingResult(LongRunPipeline.TENANT, AGENT).ifPresent(r -> {
@@ -79,10 +96,14 @@ null, null, 100_000, null)).size());
             rec.add(row);
         }
         rec.write();
-        Report.println("S09\n" + rec.csv(0, DAYS, 1));
+        return new Run(rec, p);
     }
 
     static int count(String type) {
+        return count(p, type);
+    }
+
+    static int count(LongRunPipeline p, String type) {
         return p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 100_000).withType(type)).size();
     }
 
@@ -130,13 +151,21 @@ null, null, 100_000, null)).size());
                 .as("every experience counted once").isEqualTo(DAYS * PER_DAY);
     }
 
-    @Disabled("FINDING 14 (remaining part): the experience store itself keeps all 210 episodes. Experiences are "
-            + "evidence: their bound is how far back anything still reads them. Graduation reads them through the "
-            + "cursor and a bounded per-subject evidence window, recurring-thought and gut-feeling probes read them "
-            + "by recency, and no memory hygiene orchestrator is constructed in this pipeline, so nothing retires "
-            + "old episodes. Retiring them needs the horizon of every reader, which is outside storage by kind.")
+    // Was the remaining part of finding 14: the experience store kept all 210 episodes, because nothing
+    // constructed memory hygiene. With the hygiene the builder wires, an experience is retired once no
+    // reader can still read it (consolidated, outside every window and newest-N) and its retention score
+    // has fallen below the threshold.
     @Test
     void theExperienceStoreDoesNotGrowWithoutBound() {
+        assertThat(withoutHygiene.lastD("experiences")).as("without hygiene").isEqualTo(DAYS * PER_DAY);
         assertThat(rec.lastD("experiences")).as("experiences kept").isLessThan(DAYS * PER_DAY);
+        assertThat(rec.lastD("experiences") + rec.lastD("retired")).as("retired, not lost").isEqualTo(DAYS * PER_DAY);
+        // Over the last days the count no longer rises with the number recorded.
+        assertThat(rec.lastD("experiences") - rec.d(3, "experiences")).isLessThan((DAYS - 1 - 3) * PER_DAY);
+    }
+
+    @Test
+    void hygieneDoesNotChangeWhatIsConsolidated() {
+        assertThat(rec.lastD("cognitive_nodes")).isEqualTo(withoutHygiene.lastD("cognitive_nodes"));
     }
 }

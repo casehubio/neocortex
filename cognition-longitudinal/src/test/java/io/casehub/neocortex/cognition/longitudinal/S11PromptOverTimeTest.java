@@ -1,7 +1,6 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -133,17 +132,23 @@ class S11PromptOverTimeTest {
         assertThat(max).isLessThan(4000);
     }
 
-    @Disabled("FINDING 16: the prompt instructs the actor. DirectiveSection gives each section a framing preface "
-            + "addressed to the actor ('Consider this context in your response:', 'The strongest drive should steer "
-            + "what you choose to talk about', 'Adjust your tone and depth accordingly', 'Foreground the channels "
-            + "marked below'), ChannelEmphasisPromptSection's lines are imperatives ('Foreground your somatic: ...'), "
-            + "and SearchBudgetPromptSection's affiliation wording ends 'A quick scan for the socially relevant signal, "
-            + "then move.' Rewriting the framing of every section changes what the actor model is told, which these "
-            + "runs (scripted models only) cannot check; left for a decision. The full list, by emitting class, is in "
-            + "the output and the report.")
+    // Was finding 16 of the audit: every section preface addressed the actor ("Consider this context in
+    // your response:", "The strongest drive should steer...", "Adjust your tone...", "Foreground the
+    // channels..."), and the channel and search-budget lines were imperatives. The prefaces now state what
+    // the section is for the character; cognition's PromptFramingTest scans every literal in the
+    // prompt-rendering sources with PromptFraming, which this test also applies to the rendered samples.
     @Test
     void thePromptDescribesStateAndDoesNotInstruct() {
         assertThat(imperatives).isEmpty();
+        var framing = new ArrayList<String>();
+        for (var smp : samples) {
+            for (var e : smp.sections().entrySet()) {
+                for (var hit : io.casehub.neocortex.cognition.prompt.PromptFraming.instructionsIn(e.getValue())) {
+                    framing.add(e.getKey() + ": " + hit);
+                }
+            }
+        }
+        assertThat(framing).isEmpty();
     }
 
     // Was finding 17 of the audit. The contradictions it listed are gone: the insults are now counted as

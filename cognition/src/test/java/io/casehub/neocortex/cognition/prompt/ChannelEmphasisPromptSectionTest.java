@@ -37,9 +37,9 @@ class ChannelEmphasisPromptSectionTest {
 
         var rendered = section.render(context);
         assertThat(rendered).isNotNull();
-        assertThat(rendered).contains("Foreground your somatic");
-        assertThat(rendered).contains("Foreground your action tendency");
-        assertThat(rendered).contains("Background your attentional");
+        assertThat(rendered).contains("Vivid — your somatic");
+        assertThat(rendered).contains("Vivid — your action tendency");
+        assertThat(rendered).contains("Faint — your attentional");
     }
 
     @Test
@@ -51,9 +51,9 @@ class ChannelEmphasisPromptSectionTest {
 
         var rendered = section.render(context);
         assertThat(rendered).isNotNull();
-        assertThat(rendered).contains("Foreground your attentional");
-        assertThat(rendered).contains("Foreground your action tendency");
-        assertThat(rendered).contains("Background your temporal");
+        assertThat(rendered).contains("Vivid — your attentional");
+        assertThat(rendered).contains("Vivid — your action tendency");
+        assertThat(rendered).contains("Faint — your temporal");
     }
 
     @Test
@@ -65,9 +65,9 @@ class ChannelEmphasisPromptSectionTest {
 
         var rendered = section.render(context);
         assertThat(rendered).isNotNull();
-        assertThat(rendered).contains("Foreground your temporal");
-        assertThat(rendered).contains("Foreground your action tendency");
-        assertThat(rendered).contains("Background your somatic");
+        assertThat(rendered).contains("Vivid — your temporal");
+        assertThat(rendered).contains("Vivid — your action tendency");
+        assertThat(rendered).contains("Faint — your somatic");
     }
 
     @Test
@@ -79,8 +79,8 @@ class ChannelEmphasisPromptSectionTest {
         var context = new CognitionRenderContext("a1", "t1", null);
 
         var rendered = section.render(context);
-        assertThat(rendered).contains("Foreground your somatic");
-        assertThat(rendered).contains("Background your action tendency");
+        assertThat(rendered).contains("Vivid — your somatic");
+        assertThat(rendered).contains("Faint — your action tendency");
         // Attentional (0.25) and temporal (0.25) should not appear
         assertThat(rendered).doesNotContain("attentional");
         assertThat(rendered).doesNotContain("temporal");

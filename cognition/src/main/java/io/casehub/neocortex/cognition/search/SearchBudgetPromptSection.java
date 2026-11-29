@@ -171,7 +171,7 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
             return "This is not idle — something is wrong and demands your attention. " + base;
         }
         if (urgency > URGENCY_THRESHOLD && peakTendencyIntensity > TENDENCY_URGENCY_THRESHOLD) {
-            return "The urgency is real — act first, reflect later. " + base;
+            return "The urgency is real — the pull is to act first and reflect later. " + base;
         }
         if (urgency > URGENCY_THRESHOLD) {
             return "This carries weight — your attention sharpens. " + base;
@@ -203,7 +203,7 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
     }
 
     private String renderAffiliation(SearchBudget b) {
-        return "This matters to someone you're connected to. A quick scan for the socially relevant signal, then move.";
+        return "This matters to someone you're connected to. It holds your attention as far as the socially relevant signal in it, and no further.";
     }
 
     private String renderAutonomy(SearchBudget b) {
@@ -219,7 +219,7 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
 
     private String renderGoal(SearchBudget b) {
         if (b.convergence() > 0.6) {
-            return "The goal is close and the path is clear. Time to execute, not explore.";
+            return "The goal is close and the path is clear. This feels like a moment for execution, not exploration.";
         }
         return "There's a specific outcome to reach. Exploration serves the goal, not the other way around.";
     }

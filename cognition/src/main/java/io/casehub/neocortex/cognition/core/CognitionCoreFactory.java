@@ -102,6 +102,46 @@ public class CognitionCoreFactory {
     Instance<CognitiveResourcePool>                                                   cognitiveResourcePool;
     @Inject
     Instance<java.time.Clock>                                                         clock;
+    @Inject
+    Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.SubThoughtConsolidationPhase> subThoughtConsolidation;
+    @Inject
+    Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.GoalRecognitionPhase>        goalRecognition;
+    @Inject
+    Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.RecurringThoughtPhase>       recurringThought;
+    @Inject
+    Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.EdgeInferencePhase>          edgeInference;
+
+    /**
+     * The readers of experience memories among the consolidation phases this application runs (the
+     * ones resolvable as beans), for memory hygiene to respect. The pipeline builder adds the readers
+     * it wires itself.
+     */
+    private io.casehub.neocortex.cognition.memory.ExperienceRetention experienceRetention() {
+        var readers = new java.util.ArrayList<io.casehub.neocortex.cognition.memory.ExperienceReader>();
+        var store = mindMapStore != null && mindMapStore.isResolvable() ? mindMapStore.get() : null;
+        if (store != null && subThoughtConsolidation != null && subThoughtConsolidation.isResolvable()) {
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.subThoughtConsolidation(store));
+        }
+        if (store != null && goalRecognition != null && goalRecognition.isResolvable()) {
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.goalRecognition(store));
+        }
+        if (recurringThought != null && recurringThought.isResolvable()) {
+            // RecurringThoughtPhase reads the agent's newest 200; the scorer counts recurrences within
+            // the agent's derived recurrence window.
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.newest("recurring-thought", 200));
+            var defaults = effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null;
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.window("recurring-thought", (agentId, tenantId) -> {
+                var config = defaults != null ? defaults.forAgentOrDefaults(tenantId, agentId).recurringThoughtConfig() : null;
+                return config != null ? config.recurrenceWindow()
+                                      : io.casehub.neocortex.cognitive.RecurringThoughtConfig.defaults().recurrenceWindow();
+            }));
+        }
+        if (edgeInference != null && edgeInference.isResolvable()) {
+            // Reads the tenant's newest 500; kept per agent here, which keeps at least as many.
+            readers.add(io.casehub.neocortex.cognition.memory.ExperienceReaders.newest("edge-inference", 500));
+        }
+        return io.casehub.neocortex.cognition.memory.ExperienceRetention.defaults().withReaders(readers);
+    }
 
 
     public CognitionCore create(CognitionConfig config) {
@@ -117,6 +157,7 @@ public class CognitionCoreFactory {
                                               .narrative(resolve(narrative))
                                               .goals(resolve(goals))
                                               .memoryHygiene(resolve(memoryHygiene))
+                                              .experienceHygiene(resolve(memoryStore), experienceRetention())
                                               .innerLife(resolve(innerLife))
                                               .config(config)
                                               .mindMapStore(resolve(mindMapStore))

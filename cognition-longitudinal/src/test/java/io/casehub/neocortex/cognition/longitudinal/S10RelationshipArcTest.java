@@ -43,7 +43,7 @@ class S10RelationshipArcTest {
         rec.write();
         schemaAtEnd = new RelationalSchemaResolver(p.mindMap).resolve(AGENT, "sam", LongRunPipeline.TENANT);
         Report.println("S10\n" + rec.csv(0, 80, 1, "tick", "P", "A", "D", "peak_emotion", "peak_intensity",
-                "tom_valence", "tom_positive", "tom_distressed", "um_familiarity", "um_stage", "um_pos", "um_neg",
+                "tom_valence", "tom_positive", "tom_distressed", "um_familiarity", "um_trust", "um_wariness", "um_stage", "um_pos", "um_neg",
                 "drive_affiliation", "drive_autonomy", "reg_strategy", "gut"));
         promptAt.forEach((k, v) -> Report.println("S10 PROMPT " + k + "\n" + v + "\n----"));
         Report.println("S10 relational schema for sam at the end: " + schemaAtEnd);
@@ -58,12 +58,7 @@ class S10RelationshipArcTest {
         assertThat(rec.at(END_FRIENDLY).get("um_stage")).isEqualTo("friend");
     }
 
-    @Disabled("FINDING 15: one betrayal by a friend now turns mood negative on the betrayal tick (P +0.269 -> -0.012; "
-            + "was +0.745 -> +0.428), but the relationship stage stays 'friend' for 6 more exchanges (familiarity is a "
-            + "ratio of exchange counts), the reading of sam becomes NEUTRAL, not hostile or distressed, and the "
-            + "relational schema (trust) that regulation, appraisal and situational personality read is null "
-            + "throughout: nothing in the tick path writes it. A writer for it, and a trust variable separate from "
-            + "familiarity, need new persistent state; left for a decision.")
+    // FINDING 15 (first test): enabled after trust became its own variable.
     @Test
     void theBetrayalChangesTheStory() {
         assertThat(rec.d(AFTER_BETRAYAL, "P")).as("mood right after the betrayal").isLessThan(0.0);
@@ -72,11 +67,7 @@ class S10RelationshipArcTest {
         assertThat(schemaAtEnd).as("relational schema").isNotNull();
     }
 
-    @Disabled("FINDING 15: trust is rebuilt faster than it was first built. Building to 'friend' took 16 friendly "
-            + "exchanges from strangers; after the betrayal and 15 cold exchanges 'friend' is back 9 exchanges after "
-            + "the apology. (Mood at the end of repair is now below its pre-betrayal level, +0.216 against +0.269, so "
-            + "the second assertion holds.) Familiarity is a ratio of exchange counts with no memory of the betrayal "
-            + "as such; how fast trust should be rebuilt is left for a decision.")
+    // FINDING 15 (second test): enabled after trust became its own variable.
     @Test
     void repairIsSlowerThanTheOriginalBuild() {
         int build = rec.firstIndex(0, r -> "friend".equals(r.get("um_stage")) ? 1 : 0, v -> v > 0);

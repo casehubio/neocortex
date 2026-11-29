@@ -25,6 +25,26 @@ import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Memory hygiene for one agent at a time, on the pipeline clock.
+ *
+ * <p><b>Experience memories</b> (constructed with a {@link CaseMemoryStore} and an
+ * {@link ExperienceRetention}): each {@link #tick} retires the agent's experience memories that no
+ * registered reader can still read, as {@link ExperienceRetention} describes. Retiring moves a
+ * memory into {@link #RETIRED_DOMAIN} with its text, attributes and affect, plus who retired it,
+ * when and why ({@link #RETIRED_FROM}, {@link #RETIRED_AT}, {@link #RETIRED_REASON},
+ * {@link #ORIGINAL_CREATED_AT}), and then erases it from the experience domain; {@link #reinstate}
+ * moves it back. The case memory store has no supersede operation, so this move is how
+ * retirement keeps an audit trail and a way back. Formative memories and goal-surfacing events
+ * (which the surfacing aggregation reads in full) are never retired.
+ *
+ * <p><b>CBR records</b> (constructed with a {@link CbrRecordStore} and case types): records whose
+ * retention score falls below the threshold are superseded, and similar survivors are consolidated
+ * through the {@link ConsolidationSummariser}. The pipeline builder does not wire this part; state
+ * records and evidence in the CBR store are bounded by {@code StateRecords} and their own writers.
+ *
+ * <p>Ticks for one agent are serialised by a lock per agent; different agents run concurrently.
+ */
 public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator {
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
@@ -42,7 +62,26 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
     static final double LOW_RETENTION_THRESHOLD = 0.3;
     static final String EVICTION_REASON = "hygiene-retention";
 
-    private final CbrRecordStore store;
+    /** Domain retired experience memories are moved to. */
+    public static final io.casehub.neocortex.memory.MemoryDomain RETIRED_DOMAIN =
+            new io.casehub.neocortex.memory.MemoryDomain("experience-retired");
+    /** On a retired memory: the id it had in the experience domain. */
+    public static final String RETIRED_FROM = "retired-from-id";
+    /** On a retired memory: when it was retired, on the pipeline clock (ISO-8601). */
+    public static final String RETIRED_AT = "retired-at";
+    /** On a retired memory: why. */
+    public static final String RETIRED_REASON = "retired-reason";
+    /** On a retired or reinstated memory: when the original experience was recorded. */
+    public static final String ORIGINAL_CREATED_AT = "original-created-at";
+    /** On a reinstated memory: the id the experience had before it was retired. */
+    public static final String REINSTATED_FROM = "reinstated-from-id";
+    static final String RETIREMENT_REASON = "hygiene-retention: no reader can still read it";
+    /** Read by the surfacing aggregation in full: never retired. */
+    static final String COGNITIVE_EVENT = "cognitive-event";
+    private static final int SCAN_PAGE = 500;
+
+    private final @org.jspecify.annotations.Nullable CbrRecordStore store;
+    private final @org.jspecify.annotations.Nullable CaseMemoryStoreRef experiences;
     private final ConfidenceScorer confidenceScorer;
     private final TemporalDecay temporalDecay;
     private final ScopeDecay scopeDecay;
@@ -54,12 +93,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
     private final double crossLinkSimilarityThreshold;
     private final Consumer<HygieneEvent> eventSink;
 
-    private static final int LOCK_STRIPES = 16;
-    private final ReentrantLock[] tickLocks;
-    {
-        tickLocks = new ReentrantLock[LOCK_STRIPES];
-        for (int i = 0; i < LOCK_STRIPES; i++) tickLocks[i] = new ReentrantLock();
-    }
+    private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, KnowledgeGapSummary> gapStates = new ConcurrentHashMap<>();
 
     public MemoryHygieneOrchestratorImpl(
@@ -85,6 +119,46 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
         this.consolidationBatchSize = consolidationBatchSize;
         this.crossLinkSimilarityThreshold = crossLinkSimilarityThreshold;
         this.eventSink = eventSink;
+        this.experiences = null;
+    }
+
+    /** The store of experience memories and how to retire them. */
+    private record CaseMemoryStoreRef(io.casehub.neocortex.memory.CaseMemoryStore store, ExperienceRetention retention) {}
+
+    /**
+     * Hygiene of experience memories only: retires what no reader in {@code retention} can still
+     * read (see the class description).
+     *
+     * @param experiences    the case memory store holding the experience domain
+     * @param retention      readers, half-life and pass size
+     * @param configSupplier retention threshold per agent
+     * @param eventSink      receives a {@link HygieneEvent.MemoryEvicted} per retired memory
+     * @param clock          the pipeline clock
+     */
+    public MemoryHygieneOrchestratorImpl(io.casehub.neocortex.memory.CaseMemoryStore experiences,
+                                         ExperienceRetention retention,
+                                         RetentionConfigSupplier configSupplier,
+                                         Consumer<HygieneEvent> eventSink,
+                                         java.time.Clock clock) {
+        this.store = null;
+        this.confidenceScorer = (m, now) -> 0.0;
+        this.temporalDecay = new TemporalDecay.HalfLife(retention.halfLife());
+        this.scopeDecay = null;
+        this.summariser = texts -> "";
+        this.domain = io.casehub.neocortex.memory.experience.ExperienceEvents.DOMAIN;
+        this.caseTypes = List.of();
+        this.configSupplier = java.util.Objects.requireNonNull(configSupplier, "configSupplier");
+        this.consolidationBatchSize = 0;
+        this.crossLinkSimilarityThreshold = 1.0;
+        this.eventSink = java.util.Objects.requireNonNull(eventSink, "eventSink");
+        this.experiences = new CaseMemoryStoreRef(java.util.Objects.requireNonNull(experiences, "experiences"),
+                                                  java.util.Objects.requireNonNull(retention, "retention"));
+        setClock(clock);
+    }
+
+    /** The experience readers and retention this orchestrator applies, or null when it has none. */
+    public @org.jspecify.annotations.Nullable ExperienceRetention experienceRetention() {
+        return experiences != null ? experiences.retention() : null;
     }
 
     @Override
@@ -117,7 +191,7 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
 
     HygieneTick doTick(String agentId, String tenantId) {
         var key = agentId + ":" + tenantId;
-        var lock = tickLocks[Math.floorMod(key.hashCode(), LOCK_STRIPES)];
+        var lock = tickLocks.computeIfAbsent(key, k -> new ReentrantLock());
         lock.lock();
         try {
             return doTickInternal(agentId, tenantId);
@@ -136,7 +210,11 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
         int totalEvicted = 0;
         int totalConsolidated = 0;
 
-        for (var caseType : caseTypes) {
+        if (experiences != null) {
+            totalEvicted += retireExperiences(agentId, tenantId, retentionConfig, now, allScores);
+        }
+
+        for (var caseType : store == null ? List.<String>of() : caseTypes) {
             var query = CbrQuery.of(tenantId, domain, Path.root(), caseType,
                             Map.of(), consolidationBatchSize)
                     .withMinSimilarity(0.0);
@@ -196,6 +274,118 @@ public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator 
                 new KnowledgeGapSummary(lowRetention, totalConsolidated, allScores.size()));
 
         return new HygieneTick.Completed(totalConsolidated, totalEvicted, allScores.size(), allScores);
+    }
+
+    /**
+     * Retires the agent's experience memories that no reader can still read and whose retention score
+     * is below the threshold; returns how many. Adds the score of every eligible memory to
+     * {@code scores}.
+     */
+    private int retireExperiences(String agentId, String tenantId, RetentionConfig retentionConfig,
+                                  Instant now, List<RetentionScore> scores) {
+        var mem = experiences.store();
+        var retention = experiences.retention();
+        if (!mem.capabilities().contains(io.casehub.neocortex.memory.MemoryCapability.SCAN)
+            || !mem.capabilities().contains(io.casehub.neocortex.memory.MemoryCapability.ERASE_BY_ID)) {
+            return 0;
+        }
+        // The agent's experiences, oldest first.
+        var own = new ArrayList<io.casehub.neocortex.memory.Memory>();
+        String after = null;
+        while (true) {
+            var page = mem.scan(new io.casehub.neocortex.memory.MemoryScanRequest(
+                    tenantId, io.casehub.neocortex.memory.experience.ExperienceEvents.DOMAIN.name(),
+                    null, null, SCAN_PAGE, after));
+            for (var m : page) {
+                if (m.subject() != null && agentId.equals(m.subject().id())) {own.add(m);}
+            }
+            if (page.size() < SCAN_PAGE) {break;}
+            after = page.get(page.size() - 1).memoryId();
+        }
+        int keepNewest = retention.keepNewest();
+        if (own.size() <= keepNewest) {return 0;}
+        var cutoff = now.minus(retention.horizon(agentId, tenantId));
+        var needs = retention.readers().stream().map(r -> r.needsForPass(tenantId)).toList();
+
+        var eligible = new ArrayList<RetentionScore>();
+        var byId = new HashMap<String, io.casehub.neocortex.memory.Memory>();
+        for (var m : own.subList(0, own.size() - keepNewest)) {
+            if (m.createdAt() == null || !m.createdAt().isBefore(cutoff)) {continue;}
+            if ("formative".equals(m.attributes().get(io.casehub.neocortex.memory.experience.ExperienceAttributeKeys.EVENT_TYPE))) {continue;}
+            if (m.attributes().containsKey(COGNITIVE_EVENT)) {continue;}
+            if (needs.stream().anyMatch(p -> p.test(m))) {continue;}
+            double importance = m.arousal() != null && Double.isFinite(m.arousal())
+                                ? Math.min(1.0, Math.abs(m.arousal())) : 0.0;
+            var score = RetentionScore.compute(m.memoryId(), agentId, importance,
+                                               temporalDecay.factor(m.createdAt(), now), 0.0, 1.0, retentionConfig);
+            eligible.add(score);
+            byId.put(m.memoryId(), m);
+        }
+        scores.addAll(eligible);
+        var toRetire = eligible.stream()
+                               .filter(s -> s.composite() < retentionConfig.retentionThreshold())
+                               .sorted(java.util.Comparator.comparingDouble(RetentionScore::composite)
+                                                           .thenComparing(RetentionScore::caseId))
+                               .limit(retention.maxPerPass())
+                               .toList();
+        int retired = 0;
+        for (var score : toRetire) {
+            var m = byId.get(score.caseId());
+            try {
+                var attrs = new HashMap<>(m.attributes());
+                attrs.put(RETIRED_FROM, m.memoryId());
+                attrs.put(RETIRED_AT, now.toString());
+                attrs.put(RETIRED_REASON, RETIREMENT_REASON);
+                attrs.putIfAbsent(ORIGINAL_CREATED_AT, m.createdAt().toString());
+                mem.store(new io.casehub.neocortex.memory.MemoryInput(
+                        m.subject(), RETIRED_DOMAIN, tenantId, m.caseId(), m.text(), attrs,
+                        m.confidence(), m.pleasure(), m.arousal(), m.dominance(), m.principalId(), m.sharedWith()));
+                mem.eraseById(m.memoryId(), m.subject(), tenantId);
+                eventSink.accept(new HygieneEvent.MemoryEvicted(m.memoryId(), score));
+                retired++;
+            } catch (SecurityException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                LOG.log(Level.WARNING, "Retiring experience " + m.memoryId() + " failed", e);
+            }
+        }
+        return retired;
+    }
+
+    /**
+     * Moves a retired experience back into the experience domain, with its text, attributes and affect,
+     * and returns its new memory id (the store assigns ids). The id it had before retirement is kept
+     * as {@link #REINSTATED_FROM}, and when it was first recorded as {@link #ORIGINAL_CREATED_AT}.
+     *
+     * @throws IllegalArgumentException when {@code retiredMemoryId} is not a retired experience
+     */
+    public String reinstate(String retiredMemoryId, String tenantId) {
+        if (experiences == null) {throw new IllegalStateException("no experience store");}
+        var mem = experiences.store();
+        io.casehub.neocortex.memory.Memory found = null;
+        String after = null;
+        outer:
+        while (true) {
+            var page = mem.scan(new io.casehub.neocortex.memory.MemoryScanRequest(
+                    tenantId, RETIRED_DOMAIN.name(), null, null, SCAN_PAGE, after));
+            for (var m : page) {
+                if (m.memoryId().equals(retiredMemoryId)) {found = m; break outer;}
+            }
+            if (page.size() < SCAN_PAGE) {break;}
+            after = page.get(page.size() - 1).memoryId();
+        }
+        if (found == null) {throw new IllegalArgumentException("not a retired experience: " + retiredMemoryId);}
+        var attrs = new HashMap<>(found.attributes());
+        String original = attrs.remove(RETIRED_FROM);
+        attrs.remove(RETIRED_AT);
+        attrs.remove(RETIRED_REASON);
+        if (original != null) {attrs.put(REINSTATED_FROM, original);}
+        String id = mem.store(new io.casehub.neocortex.memory.MemoryInput(
+                found.subject(), io.casehub.neocortex.memory.experience.ExperienceEvents.DOMAIN, tenantId,
+                found.caseId(), found.text(), attrs, found.confidence(), found.pleasure(), found.arousal(),
+                found.dominance(), found.principalId(), found.sharedWith()));
+        mem.eraseById(found.memoryId(), found.subject(), tenantId);
+        return id;
     }
 
     private int consolidate(List<CbrMatch<CbrRecord>> survivors, String tenantId, String caseType) {

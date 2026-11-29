@@ -169,7 +169,14 @@ public class RelationshipStagePhase implements ConsolidationPhase {
         double score = UserModelOrchestrator.computeFamiliarity(
             positive, negative, neutral, stageConfig, ticksSinceLastInteraction,
             trustRate, conflictMode);
-        String stage = stageConfig.resolveStage(score);
+        // The stage is read against closeness, as in the user model: no closer than trust allows,
+        // when the user model has written the trust.
+        var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
+        double closeness = score;
+        if (schema != null && RelationalSchemaWriter.trustFromUserModel(overlay.properties())) {
+            closeness = Math.min(score, (schema.trust() + 1.0) / 2.0);
+        }
+        String stage = stageConfig.resolveStage(closeness);
 
         mindMapStore.updateNode(overlay.id(),
             NodeUpdate.empty().withPropertiesToSet(Map.of(
