@@ -38,18 +38,47 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 
 @Alternative
 @Priority(2)
 @ApplicationScoped
-public class InMemoryMindMapStore implements MindMapStore {
+public class InMemoryMindMapStore implements MindMapStore,
+        io.casehub.neocortex.cognitive.world.Snapshottable<io.casehub.neocortex.mindmap.MindMapStoreSnapshot> {
 
-    private final Map<String, StoredNode> nodes = new ConcurrentHashMap<>();
-    private final Map<String, MindMapSubgraph> subgraphs = new ConcurrentHashMap<>();
-    private final Map<String, Map<String, String>> aliasesByTenant = new ConcurrentHashMap<>();
-    private final Map<String, String> canonicalEdgeTypes = new ConcurrentHashMap<>();
-    private final Map<String, EdgeTypeDefinition> edgeTypeDefinitions = new ConcurrentHashMap<>();
-    private final Map<String, StoredEdge> edges = new ConcurrentHashMap<>();
+    // Sorted maps: iteration (search, traversal, merge) follows id order, which is creation order
+    // when the store counts its ids, so a run over this store replays exactly.
+    private final Map<String, StoredNode> nodes = new ConcurrentSkipListMap<>();
+    private final Map<String, MindMapSubgraph> subgraphs = new ConcurrentSkipListMap<>();
+    private final Map<String, Map<String, String>> aliasesByTenant = new ConcurrentSkipListMap<>();
+    private final Map<String, String> canonicalEdgeTypes = new ConcurrentSkipListMap<>();
+    private final Map<String, EdgeTypeDefinition> edgeTypeDefinitions = new ConcurrentSkipListMap<>();
+    private final Map<String, StoredEdge> edges = new ConcurrentSkipListMap<>();
+    private volatile java.time.Clock clock;
+    private volatile io.casehub.neocortex.cognitive.world.IdSource ids;
+
+    /** On the system clock, with random UUID ids. */
+    public InMemoryMindMapStore() {
+        this(java.time.Clock.systemUTC(), io.casehub.neocortex.cognitive.world.IdSource.randomUuid());
+    }
+
+    /**
+     * With {@code clock} for every time the store stamps (created, updated, superseded, reinstated,
+     * default confidence) and {@code ids} for the ids of nodes, edges and subgraphs. A simulated
+     * clock and a {@link io.casehub.neocortex.cognitive.world.SequenceIdSource} make a run replayable.
+     */
+    public InMemoryMindMapStore(java.time.Clock clock, io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+        this.ids = java.util.Objects.requireNonNull(ids, "ids");
+    }
+
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.ids = java.util.Objects.requireNonNull(ids, "ids");
+    }
 
     public void clearAll() {
         nodes.clear();
@@ -98,8 +127,8 @@ public class InMemoryMindMapStore implements MindMapStore {
 
     @Override
     public String addNode(NodeInput input, String tenantId) {
-        String  id  = UUID.randomUUID().toString();
-        Instant now = Instant.now();
+        String  id  = ids.next();
+        Instant now = clock.instant();
         Confidence confidence = input.confidence() != null
                                 ? input.confidence()
                                 : MindMapConfidenceDefaults.forOrigin(ConfidenceOrigin.STATED, now);
@@ -110,9 +139,9 @@ public class InMemoryMindMapStore implements MindMapStore {
                                          confidence, input.provenance(),
                                          now, now,
                                          input.validFrom(), input.validUntil(),
-                                         new HashSet<>(input.traits()), new HashSet<>(input.refs()),
+                                         new java.util.TreeSet<>(input.traits()), new java.util.LinkedHashSet<>(input.refs()),
                                          input.pleasure(), input.arousal(), input.dominance(),
-                                         new HashMap<>(input.properties()), tenantId,
+                                         new java.util.TreeMap<>(input.properties()), tenantId,
                                          input.principalId(), input.sharedWith(),
                                          null, null, null, null);
         nodes.put(id, node);
@@ -147,13 +176,13 @@ public class InMemoryMindMapStore implements MindMapStore {
         update.propertiesToSet().forEach((k, v) -> node.properties.put(k, v));
         update.propertiesToRemove().forEach(k -> node.properties.remove(k));
 
-        node.updatedAt = Instant.now();}
+        node.updatedAt = clock.instant();}
 
     @Override
     public String createSubgraph(SubgraphInput input, String tenantId) {
-        String id = UUID.randomUUID().toString();
+        String id = ids.next();
         subgraphs.put(id, new MindMapSubgraph(id, input.name(), input.type(),
-            input.rootNodeId(), tenantId, Instant.now()));
+            input.rootNodeId(), tenantId, clock.instant()));
         return id;
     }
 
@@ -211,7 +240,7 @@ public class InMemoryMindMapStore implements MindMapStore {
         StoredNode node = nodes.get(nodeId);
         if (node == null || !node.tenantId.equals(tenantId))
             throw new IllegalArgumentException("Node not found: " + nodeId);
-        aliasesByTenant.computeIfAbsent(tenantId, k -> new ConcurrentHashMap<>())
+        aliasesByTenant.computeIfAbsent(tenantId, k -> new ConcurrentSkipListMap<>())
             .put(alias.toLowerCase(), nodeId);
     }
 
@@ -250,8 +279,8 @@ public class InMemoryMindMapStore implements MindMapStore {
 
     @Override
     public String addEdge(EdgeInput input, String tenantId) {
-        String  id           = UUID.randomUUID().toString();
-        Instant now          = Instant.now();
+        String  id           = ids.next();
+        Instant now          = clock.instant();
         String  resolvedType = canonicalEdgeTypes.getOrDefault(input.edgeType(), input.edgeType());
         ValidationTier tier = edgeTypeDefinitions.containsKey(resolvedType)
                               ? ValidationTier.REGISTERED : ValidationTier.UNVALIDATED;
@@ -264,7 +293,7 @@ public class InMemoryMindMapStore implements MindMapStore {
                                          input.provenance(), now, now,
                                          input.validFrom(), input.validUntil(),
                                          input.pleasure(), input.arousal(), input.dominance(),
-                                         new HashMap<>(input.properties()), tenantId);
+                                         new java.util.TreeMap<>(input.properties()), tenantId);
         edges.put(id, edge);
         return id;}
 
@@ -465,7 +494,7 @@ public class InMemoryMindMapStore implements MindMapStore {
         }
 
         nodes.remove(removeNodeId);
-        keep.updatedAt = Instant.now();
+        keep.updatedAt = clock.instant();
 
         return new MergeResult(keepNodeId, edgesRepointed, aliasesMerged,
             duplicateEdgesRemoved, mergedTraits, propertyConflicts);
@@ -478,7 +507,7 @@ public class InMemoryMindMapStore implements MindMapStore {
         StoredNode node = nodes.get(targetId);
         if (node == null || !node.tenantId.equals(tenantId))
             throw new IllegalArgumentException("Node not found: " + targetId);
-        node.supersededAt = Instant.now();
+        node.supersededAt = clock.instant();
         node.supersedingId = supersedingId;
         node.supersessionReason = reason;
         node.reinstatedAt = null;
@@ -489,7 +518,7 @@ public class InMemoryMindMapStore implements MindMapStore {
         StoredNode node = nodes.get(targetId);
         if (node == null || !node.tenantId.equals(tenantId))
             throw new IllegalArgumentException("Node not found: " + targetId);
-        node.reinstatedAt = Instant.now();
+        node.reinstatedAt = clock.instant();
     }
 
     @Override
@@ -589,6 +618,134 @@ public class InMemoryMindMapStore implements MindMapStore {
         return EnumSet.allOf(MindMapCapability.class);
     }
 
+    // --- Save point ---
+
+    @Override
+    public Class<io.casehub.neocortex.mindmap.MindMapStoreSnapshot> snapshotType() {
+        return io.casehub.neocortex.mindmap.MindMapStoreSnapshot.class;
+    }
+
+    /** The tenant's subgraphs, nodes (superseded ones too), edges and aliases, and the store's edge types. */
+    @Override
+    public synchronized io.casehub.neocortex.mindmap.MindMapStoreSnapshot snapshot(String tenantId) {
+        java.util.Objects.requireNonNull(tenantId, "tenantId");
+        var sgs = new ArrayList<io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Subgraph>();
+        for (var sg : subgraphs.values()) {
+            if (sg.tenantId().equals(tenantId)) {
+                sgs.add(new io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Subgraph(
+                        sg.id(), sg.name(), sg.type(), sg.rootNodeId(), sg.createdAt()));
+            }
+        }
+        var ns = new ArrayList<io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Node>();
+        for (var n : nodes.values()) {
+            if (!n.tenantId.equals(tenantId)) {continue;}
+            var refs = new ArrayList<>(n.refs);
+            refs.sort(REF_ORDER);
+            ns.add(new io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Node(
+                    n.id, n.name, n.subgraphId, n.subgraphType, n.confidence, n.provenance, n.createdAt, n.updatedAt,
+                    n.validFrom, n.validUntil, List.copyOf(new java.util.TreeSet<>(n.traits)), refs,
+                    n.pleasure, n.arousal, n.dominance, n.properties,
+                    n.principalId != null ? n.principalId.value() : null,
+                    List.copyOf(new java.util.TreeSet<>(n.sharedWith)),
+                    n.supersededAt, n.supersedingId, n.supersessionReason, n.reinstatedAt));
+        }
+        var es = new ArrayList<io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Edge>();
+        for (var e : edges.values()) {
+            if (!e.tenantId.equals(tenantId)) {continue;}
+            es.add(new io.casehub.neocortex.mindmap.MindMapStoreSnapshot.Edge(
+                    e.id, e.sourceNodeId, e.targetNodeId, e.edgeType, e.tier, e.confidence, e.provenance,
+                    e.createdAt, e.updatedAt, e.validFrom, e.validUntil, e.pleasure, e.arousal, e.dominance,
+                    e.properties));
+        }
+        var types = new ArrayList<io.casehub.neocortex.mindmap.MindMapStoreSnapshot.EdgeType>();
+        for (var def : edgeTypeDefinitions.values()) {
+            types.add(new io.casehub.neocortex.mindmap.MindMapStoreSnapshot.EdgeType(
+                    def.canonical(), List.copyOf(new java.util.TreeSet<>(def.aliases())), def.defaultDecayHalfLifeDays()));
+        }
+        var aliases = aliasesByTenant.getOrDefault(tenantId, Map.of());
+        return new io.casehub.neocortex.mindmap.MindMapStoreSnapshot(
+                tenantId, io.casehub.neocortex.cognitive.world.IdSource.positionOf(ids), sgs, ns, es, aliases, types);
+    }
+
+    /**
+     * Replaces the tenant's subgraphs, nodes, edges and aliases with the snapshot's, registers the
+     * snapshot's edge types (keeping types already registered) and moves the id sequence to the
+     * snapshot's position. Other tenants are untouched.
+     *
+     * @throws IllegalArgumentException if an id in the snapshot belongs to another tenant here,
+     *                                  or its edge types conflict with the registered ones; the
+     *                                  store is then left as it was
+     */
+    @Override
+    public synchronized void restore(io.casehub.neocortex.mindmap.MindMapStoreSnapshot snapshot) {
+        java.util.Objects.requireNonNull(snapshot, "snapshot");
+        String tenantId = snapshot.tenantId();
+        for (var n : snapshot.nodes()) {
+            var existing = nodes.get(n.id());
+            if (existing != null && !existing.tenantId.equals(tenantId)) {
+                throw new IllegalArgumentException("node id " + n.id() + " belongs to tenant " + existing.tenantId);
+            }
+        }
+        for (var e : snapshot.edges()) {
+            var existing = edges.get(e.id());
+            if (existing != null && !existing.tenantId.equals(tenantId)) {
+                throw new IllegalArgumentException("edge id " + e.id() + " belongs to tenant " + existing.tenantId);
+            }
+        }
+        for (var sg : snapshot.subgraphs()) {
+            var existing = subgraphs.get(sg.id());
+            if (existing != null && !existing.tenantId().equals(tenantId)) {
+                throw new IllegalArgumentException("subgraph id " + sg.id() + " belongs to tenant " + existing.tenantId());
+            }
+        }
+        var vocabulary = new ArrayList<EdgeTypeDefinition>();
+        for (var t : snapshot.edgeTypes()) {
+            vocabulary.add(new EdgeTypeDefinition(t.canonical(), new java.util.LinkedHashSet<>(t.aliases()),
+                                                  t.defaultDecayHalfLifeDays()));
+        }
+        // Validated against a scratch copy of the registry so a conflict changes nothing here.
+        var scratch = new InMemoryMindMapStore();
+        scratch.canonicalEdgeTypes.putAll(canonicalEdgeTypes);
+        scratch.edgeTypeDefinitions.putAll(edgeTypeDefinitions);
+        scratch.registerVocabulary(new MindMapVocabulary(vocabulary));
+
+        nodes.values().removeIf(n -> n.tenantId.equals(tenantId));
+        edges.values().removeIf(e -> e.tenantId.equals(tenantId));
+        subgraphs.values().removeIf(sg -> sg.tenantId().equals(tenantId));
+        aliasesByTenant.remove(tenantId);
+        canonicalEdgeTypes.putAll(scratch.canonicalEdgeTypes);
+        edgeTypeDefinitions.putAll(scratch.edgeTypeDefinitions);
+        for (var sg : snapshot.subgraphs()) {
+            subgraphs.put(sg.id(), new MindMapSubgraph(sg.id(), sg.name(), sg.type(), sg.rootNodeId(), tenantId, sg.createdAt()));
+        }
+        for (var n : snapshot.nodes()) {
+            nodes.put(n.id(), new StoredNode(n.id(), n.name(), n.subgraphId(), n.subgraphType(), n.confidence(),
+                    n.provenance(), n.createdAt(), n.updatedAt(), n.validFrom(), n.validUntil(),
+                    new java.util.TreeSet<>(n.traits()), new java.util.LinkedHashSet<>(n.refs()),
+                    n.pleasure(), n.arousal(), n.dominance(), new java.util.TreeMap<>(n.properties()), tenantId,
+                    n.principalId() != null ? PrincipalId.parse(n.principalId()) : null, Set.copyOf(n.sharedWith()),
+                    n.supersededAt(), n.supersedingId(), n.supersessionReason(), n.reinstatedAt()));
+        }
+        for (var e : snapshot.edges()) {
+            edges.put(e.id(), new StoredEdge(e.id(), e.sourceNodeId(), e.targetNodeId(), e.edgeType(), e.tier(),
+                    e.confidence(), e.provenance(), e.createdAt(), e.updatedAt(), e.validFrom(), e.validUntil(),
+                    e.pleasure(), e.arousal(), e.dominance(), new java.util.TreeMap<>(e.properties()), tenantId));
+        }
+        if (!snapshot.aliases().isEmpty()) {
+            aliasesByTenant.put(tenantId, new ConcurrentSkipListMap<>(snapshot.aliases()));
+        }
+        var held = new ArrayList<String>();
+        nodes.forEach((id, n) -> {if (!n.tenantId.equals(tenantId)) {held.add(id);}});
+        edges.forEach((id, e) -> {if (!e.tenantId.equals(tenantId)) {held.add(id);}});
+        subgraphs.forEach((id, sg) -> {if (!sg.tenantId().equals(tenantId)) {held.add(id);}});
+        io.casehub.neocortex.cognitive.world.IdSource.seek(ids, snapshot.idPosition(), held);
+    }
+
+    private static final java.util.Comparator<NodeRef> REF_ORDER = java.util.Comparator
+            .comparing((NodeRef r) -> String.valueOf(r.scheme()))
+            .thenComparing(r -> String.valueOf(r.id()))
+            .thenComparing(r -> String.valueOf(r.qualifier()));
+
     // --- Internal storage types ---
 
     static class StoredNode implements MindMapNode {
@@ -686,7 +843,7 @@ public class InMemoryMindMapStore implements MindMapStore {
         public Instant validUntil()    {return validUntil;}
 
         @Override
-        public Set<String> traits()    {return Set.copyOf(traits);}
+        public Set<String> traits()    {return java.util.Collections.unmodifiableSet(new java.util.TreeSet<>(traits));}
 
         @Override
         public Set<NodeRef> refs()     {return Set.copyOf(refs);}
@@ -707,7 +864,7 @@ public class InMemoryMindMapStore implements MindMapStore {
 
         @Override
         public Map<String, String> properties() {
-            return Map.copyOf(properties);
+            return java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(properties));
         }
 
         @Override
@@ -809,7 +966,7 @@ public class InMemoryMindMapStore implements MindMapStore {
 
         @Override
         public Map<String, String> properties() {
-            return Map.copyOf(properties);
+            return java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(properties));
         }
     }
 }

@@ -53,6 +53,13 @@ public class NarrativeContentSummariser
     private final Clock clock;
     private final @Nullable SessionPipeline sessionPipeline;
     private final io.casehub.neocortex.cognitive.index.@Nullable CognitiveMemoryRetriever memoryRetriever;
+    private volatile io.casehub.neocortex.cognitive.world.IdSource ids =
+            io.casehub.neocortex.cognitive.world.IdSource.randomUuid();
+
+    /** Where episode and theme ids come from; random UUIDs unless set. */
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.ids = java.util.Objects.requireNonNull(ids, "ids");
+    }
 
     public NarrativeContentSummariser(NarrativeConfig config, Clock clock,
                                 @Nullable SessionPipeline sessionPipeline,
@@ -336,7 +343,7 @@ public class NarrativeContentSummariser
                     }
                 }
                 episodes.add(new IndividualEpisode(
-                        UUID.randomUUID().toString(), now, null,
+                        ids.next(), now, null,
                         spec.thematicTags(), spec.description(),
                         valence, sourceIds));
             } catch (Exception e) {
@@ -379,7 +386,7 @@ public class NarrativeContentSummariser
                     }
                 }
                 themes.add(new DerivedTheme(
-                        UUID.randomUUID().toString(), now, null,
+                        ids.next(), now, null,
                         spec.thematicTags(), spec.label(),
                         salience, axisWeights, supportingIds));
             } catch (Exception e) {

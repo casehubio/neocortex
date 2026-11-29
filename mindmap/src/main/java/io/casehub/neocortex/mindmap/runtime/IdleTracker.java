@@ -10,7 +10,21 @@ import java.time.Instant;
 import java.util.Objects;
 
 @ApplicationScoped
-public class IdleTracker {
+public class IdleTracker
+        implements io.casehub.neocortex.cognitive.world.Snapshottable<IdleTracker.Saved> {
+
+    /** The time of the last write. The tracker is store-wide; {@code tenantId} names the world. */
+    public record Saved(String tenantId, Instant lastWrite) {}
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public Saved snapshot(String tenantId) {return new Saved(tenantId, lastWrite);}
+
+    @Override
+    public void restore(Saved saved) {lastWrite = Objects.requireNonNull(saved.lastWrite(), "lastWrite");}
+
 
     private volatile Instant lastWrite = Instant.EPOCH;
     private volatile Clock clock;

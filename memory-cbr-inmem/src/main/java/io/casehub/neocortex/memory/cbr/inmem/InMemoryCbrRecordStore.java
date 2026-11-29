@@ -40,10 +40,35 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Alternative
 @Priority(2)
 @ApplicationScoped
-public class InMemoryCbrRecordStore implements CbrRecordStore {
+public class InMemoryCbrRecordStore implements CbrRecordStore,
+        io.casehub.neocortex.cognitive.world.Snapshottable<io.casehub.neocortex.memory.cbr.CbrStoreSnapshot> {
 
-    private final Map<String, CbrRecordSchema> schemas = new ConcurrentHashMap<>();
+    private final Map<String, CbrRecordSchema> schemas = new java.util.concurrent.ConcurrentSkipListMap<>();
     private final List<StoredCase>             cases   = new CopyOnWriteArrayList<>();
+    private volatile java.time.Clock clock;
+    private volatile io.casehub.neocortex.cognitive.world.IdSource ids;
+
+    /** On the system clock, with random UUID ids. */
+    public InMemoryCbrRecordStore() {
+        this(java.time.Clock.systemUTC(), io.casehub.neocortex.cognitive.world.IdSource.randomUuid());
+    }
+
+    /**
+     * With {@code clock} for every time the store stamps (stored, superseded, reinstated, purge cut-off)
+     * and {@code ids} for its internal case ids.
+     */
+    public InMemoryCbrRecordStore(java.time.Clock clock, io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.clock = Objects.requireNonNull(clock, "clock");
+        this.ids = Objects.requireNonNull(ids, "ids");
+    }
+
+    public void setClock(java.time.Clock clock) {
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
+
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.ids = Objects.requireNonNull(ids, "ids");
+    }
 
     @Override
     public void registerSchema(CbrRecordSchema schema) {
@@ -63,8 +88,8 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
             CbrRecordValidator.validateStoreFeatures(cbrRecord.features(), schema);
         }
         java.util.Objects.requireNonNull(scope, "scope required");
-        String id = UUID.randomUUID().toString();
-        cases.add(new StoredCase(id, cbrRecord, caseType, entityId, domain, tenantId, caseId, Instant.now(), null, null, null, null, scope, null));
+        String id = ids.next();
+        cases.add(new StoredCase(id, cbrRecord, caseType, entityId, domain, tenantId, caseId, clock.instant(), null, null, null, null, scope, null));
         return id;
     }
 
@@ -248,7 +273,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
     public int purge(CbrRetentionPolicy policy) {
         int before = cases.size();
         if (policy.maxAgeDays() != null) {
-            Instant cutoff = Instant.now().minus(java.time.Duration.ofDays(policy.maxAgeDays()));
+            Instant cutoff = clock.instant().minus(java.time.Duration.ofDays(policy.maxAgeDays()));
             cases.removeIf(sc -> sc.tenantId().equals(policy.tenantId())
                                  && sc.domain().equals(policy.domain())
                                  && (policy.caseType() == null || sc.caseType().equals(policy.caseType()))
@@ -350,7 +375,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
                 if (sc.supersededAt() != null) {
                     return false;
                 }
-                cases.set(i, sc.withSupersession(Instant.now(), supersedingCaseId, reason));
+                cases.set(i, sc.withSupersession(clock.instant(), supersedingCaseId, reason));
                 return true;
             }
         }
@@ -367,7 +392,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
                 if (sc.supersededAt() == null) {
                     return false;
                 }
-                cases.set(i, sc.withReinstatement(Instant.now()));
+                cases.set(i, sc.withReinstatement(clock.instant()));
                 return true;
             }
         }
@@ -426,7 +451,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
             if (!stored.caseType().equals(caseType)) continue;
             if (stored.supersededAt() != null) continue;
             if (!filters.isEmpty() && !matchesFilters(stored.cbrRecord(), filters, schema)) continue;
-            cases.set(i, stored.withSupersession(Instant.now(), null, reason));
+            cases.set(i, stored.withSupersession(clock.instant(), null, reason));
             count++;
         }
         return count;
@@ -469,7 +494,7 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
             if (!stored.caseType().equals(caseType)) continue;
             if (stored.supersededAt() == null) continue;
             if (!filters.isEmpty() && !matchesFilters(stored.cbrRecord(), filters, schema)) continue;
-            cases.set(i, stored.withReinstatement(Instant.now()));
+            cases.set(i, stored.withReinstatement(clock.instant()));
             count++;
         }
         return count;
@@ -488,6 +513,55 @@ public class InMemoryCbrRecordStore implements CbrRecordStore {
         return count;
     }
 
+
+    // --- save point ---
+
+    @Override
+    public Class<io.casehub.neocortex.memory.cbr.CbrStoreSnapshot> snapshotType() {
+        return io.casehub.neocortex.memory.cbr.CbrStoreSnapshot.class;
+    }
+
+    /** The tenant's cases in storage order, superseded ones included, and every registered schema. */
+    @Override
+    public synchronized io.casehub.neocortex.memory.cbr.CbrStoreSnapshot snapshot(String tenantId) {
+        Objects.requireNonNull(tenantId, "tenantId");
+        var out = new ArrayList<io.casehub.neocortex.memory.cbr.CbrStoreSnapshot.Case>();
+        for (StoredCase sc : cases) {
+            if (!sc.tenantId().equals(tenantId)) {continue;}
+            out.add(new io.casehub.neocortex.memory.cbr.CbrStoreSnapshot.Case(sc.id(), sc.cbrRecord(), sc.caseType(),
+                    sc.subjectId(), sc.domain().name(), sc.caseId(), sc.storedAt(), sc.lastOutcomeAt(),
+                    sc.supersededAt(), sc.supersedingCaseId(), sc.supersessionReason(), sc.scope(), sc.reinstatedAt()));
+        }
+        return new io.casehub.neocortex.memory.cbr.CbrStoreSnapshot(tenantId,
+                io.casehub.neocortex.cognitive.world.IdSource.positionOf(ids), List.copyOf(schemas.values()), out);
+    }
+
+    /**
+     * Replaces the tenant's cases with the snapshot's (in its order, after the other tenants'),
+     * registers its schemas and moves the id sequence to the saved position. Records are immutable
+     * values, so the store and the snapshot share no mutable structure.
+     */
+    @Override
+    public synchronized void restore(io.casehub.neocortex.memory.cbr.CbrStoreSnapshot snapshot) {
+        Objects.requireNonNull(snapshot, "snapshot");
+        String tenantId = snapshot.tenantId();
+        var held = new ArrayList<String>();
+        for (StoredCase sc : cases) {if (!sc.tenantId().equals(tenantId)) {held.add(sc.id());}}
+        var heldSet = new java.util.HashSet<>(held);
+        var restored = new ArrayList<StoredCase>();
+        for (var c : snapshot.cases()) {
+            if (heldSet.contains(c.id())) {
+                throw new IllegalArgumentException("CBR case id " + c.id() + " belongs to another tenant");
+            }
+            restored.add(new StoredCase(c.id(), c.record(), c.caseType(), c.subjectId(), new MemoryDomain(c.domain()),
+                    tenantId, c.caseId(), c.storedAt(), c.lastOutcomeAt(), c.supersededAt(), c.supersedingCaseId(),
+                    c.supersessionReason(), c.scope(), c.reinstatedAt()));
+        }
+        cases.removeIf(sc -> sc.tenantId().equals(tenantId));
+        cases.addAll(restored);
+        for (var schema : snapshot.schemas()) {schemas.put(schema.caseType(), schema);}
+        io.casehub.neocortex.cognitive.world.IdSource.seek(ids, snapshot.idPosition(), held);
+    }
 
     @SuppressWarnings("unchecked")
     private boolean matchesFilters(CbrRecord storedCase, Map<String, CbrFilter> filters,

@@ -34,7 +34,32 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-public class ConsolidationScheduler {
+public class ConsolidationScheduler
+        implements io.casehub.neocortex.cognitive.world.Snapshottable<ConsolidationScheduler.Saved> {
+
+    /**
+     * The scheduler's pass count, whether it knows the tenant, and the pass the tenant last ran in
+     * (which decides when a starved tenant runs next). The phases' own state is saved by the phases
+     * (cursors and pending sets live on sentinel nodes in the MindMap store).
+     */
+    public record Saved(String tenantId, int tickCount, boolean known, Integer lastRunTick) {}
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public synchronized Saved snapshot(String tenantId) {
+        return new Saved(tenantId, tickCount, knownTenants.contains(tenantId), lastRunTick.get(tenantId));
+    }
+
+    @Override
+    public synchronized void restore(Saved saved) {
+        tickCount = saved.tickCount();
+        if (saved.known()) {knownTenants.add(saved.tenantId());} else {knownTenants.remove(saved.tenantId());}
+        if (saved.lastRunTick() != null) {lastRunTick.put(saved.tenantId(), saved.lastRunTick());}
+        else {lastRunTick.remove(saved.tenantId());}
+    }
+
 
     private static final Logger LOG = Logger.getLogger(
         ConsolidationScheduler.class.getName());

@@ -597,7 +597,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                             new EngagementSignal.TurnOutcome(
                                     new EngagementEvent(agentId, subjectId,
                                                         tenantId, caseId,
-                                                        UUID.randomUUID().toString(),
+                                                        idSource.next(),
                                                         clock.instant(),
                                                         userMessage.isBlank()
                                                         ? "[interaction]"
@@ -616,7 +616,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                                               tenantId,
                                               (impact != null && impact.conversationId() != null)
                                                   ? impact.conversationId() : null,
-                                              UUID.randomUUID().toString(),
+                                              idSource.next(),
                                               clock.instant(),
                                               userMessage.isBlank() ? "[interaction]" : userMessage,
                                               null, Map.of(), true, null,
@@ -1763,6 +1763,51 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     private volatile java.time.@Nullable Clock anticipationClock;
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+    private volatile io.casehub.neocortex.cognitive.world.IdSource idSource =
+            io.casehub.neocortex.cognitive.world.IdSource.randomUuid();
+
+    /**
+     * Where the ids the core mints come from (the turn ids of the engagement events it records).
+     * Random UUIDs unless set; a {@link io.casehub.neocortex.cognitive.world.SequenceIdSource} makes
+     * a run replayable, and its position is part of a world save point.
+     */
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource idSource) {
+        this.idSource = java.util.Objects.requireNonNull(idSource, "idSource");
+    }
+
+    public io.casehub.neocortex.cognitive.world.IdSource idSource() {
+        return idSource;
+    }
+
+    private final java.util.Map<String, Object> worldComponents = new java.util.LinkedHashMap<>();
+
+    /**
+     * Names a store or tracker as part of this pipeline's world, so a world save point
+     * ({@code CognitiveWorld.of(core, tenant)}) finds it without the host listing it again. The
+     * builder registers the stores it was given ({@code mindmap}, {@code memory}, {@code caps}),
+     * the effective defaults ({@code defaults}) and the memory hygiene it built ({@code hygiene}).
+     */
+    public void registerWorldComponent(String name, Object component) {
+        java.util.Objects.requireNonNull(name, "name");
+        java.util.Objects.requireNonNull(component, "component");
+        synchronized (worldComponents) {worldComponents.put(name, component);}
+    }
+
+    /** The world components registered with this core, in registration order. */
+    public java.util.Map<String, Object> worldComponents() {
+        synchronized (worldComponents) {return java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(worldComponents));}
+    }
+
+    /** How many ticks this core has run, over all agents (the tick event references count from it). */
+    public int tickCount() {
+        return tickCounter.get();
+    }
+
+    /** Sets the tick count, so a restored core numbers its next tick as the original would have. */
+    public void setTickCount(int ticks) {
+        if (ticks < 0) {throw new IllegalArgumentException("ticks must not be negative: " + ticks);}
+        tickCounter.set(ticks);
+    }
 
     /**
      * The clock the pipeline tells time by. Set it before the configure calls (the builder

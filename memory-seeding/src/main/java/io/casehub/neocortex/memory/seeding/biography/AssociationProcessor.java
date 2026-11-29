@@ -15,6 +15,12 @@ public final class AssociationProcessor {
 
     public static void process(List<Association> associations, String sourceNodeId,
                                MindMapStore store, String tenantId) {
+        process(associations, sourceNodeId, store, tenantId, Instant.now());
+    }
+
+    /** As {@link #process(List, String, MindMapStore, String)}, with {@code now} as the confidence reference time. */
+    public static void process(List<Association> associations, String sourceNodeId,
+                               MindMapStore store, String tenantId, Instant now) {
         if (associations == null) return;
         for (var assoc : associations) {
             String targetId = resolveAcrossSubgraphs(assoc.entityRef(), store, tenantId);
@@ -23,7 +29,7 @@ public final class AssociationProcessor {
                 .withProvenance("biographical-import");
             if (assoc.confidence() != null) {
                 edge = edge.withConfidence(
-                    new Confidence(ConfidenceOrigin.STATED, assoc.confidence(), Instant.now()));
+                    new Confidence(ConfidenceOrigin.STATED, assoc.confidence(), now));
             }
             store.addEdge(edge, tenantId);
         }

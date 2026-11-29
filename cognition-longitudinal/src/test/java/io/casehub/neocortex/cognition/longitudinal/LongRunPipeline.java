@@ -118,6 +118,7 @@ public final class LongRunPipeline {
     private final Map<String, AgentDescriptor> descriptors = new LinkedHashMap<>();
     private final Map<String, Profiles> profiles = new LinkedHashMap<>();
     private int tick;
+    public final boolean deterministicIds;
 
     public LongRunPipeline(ScriptedModel model) {
         this(model, CognitionConfig.all());
@@ -138,6 +139,38 @@ public final class LongRunPipeline {
      */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics,
                            boolean experienceHygiene) {
+        this(model, config, new Options(interactionDynamics, experienceHygiene, false, false));
+    }
+
+    /**
+     * Which optional subsystems the pipeline wires.
+     *
+     * @param anticipation   standing prospects over the MindMap store, on the simulated clock
+     * @param socialInference hidden-role inference ({@code InMemorySocialInference})
+     */
+    public record Options(boolean interactionDynamics, boolean experienceHygiene, boolean anticipation,
+                          boolean socialInference) {
+        /** Every optional subsystem on. */
+        public static Options all() {return new Options(true, true, true, true);}
+    }
+
+    public LongRunPipeline(ScriptedModel model, CognitionConfig config, Options options) {
+        this(model, config, options, false);
+    }
+
+    /** With {@code deterministicIds} every store and id source of the pipeline counts ids from one. */
+    public LongRunPipeline(ScriptedModel model, CognitionConfig config, Options options, boolean deterministicIds) {
+        this.deterministicIds = deterministicIds;
+        if (deterministicIds) {
+            // Every store on the simulated clock and counting its ids: the run replays exactly.
+            mindMap.setClock(clock);
+            mindMap.setIdSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("node"));
+            memory.setIdSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("mem"));
+            cbr.setClock(clock);
+            cbr.setIdSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("case"));
+        }
+        boolean interactionDynamics = options.interactionDynamics();
+        boolean experienceHygiene = options.experienceHygiene();
         this.model = model;
         var pipeline = model.pipeline();
         ReflectionOrchestrator noReflections = (agentId, tenantId, since, max) -> List.of();
@@ -189,7 +222,7 @@ public final class LongRunPipeline {
                 d.renderingThreshold(), d.maxRendered(), d.arousalWeight(), d.arousalCap(), d.pleasureWeight(),
                 d.pleasureCap(), d.dominanceWeight(), d.dominanceCap(), d.copingTriggerThreshold());
 
-        core = CognitivePipelineBuilder.create(mood, drives)
+        var builder = CognitivePipelineBuilder.create(mood, drives)
                 .userModel(userModel).mentalModel(mentalModel).strategy(strategy).narrative(narrative)
                 .goals(goals).memoryHygiene(experienceHygiene ? null : noHygiene).innerLife(innerLife).config(config)
                 // As CognitionCoreFactory does: hygiene of experience memories, on the pipeline clock.
@@ -216,12 +249,34 @@ public final class LongRunPipeline {
                         ? new io.casehub.neocortex.cognition.interaction.InteractionDynamics(
                                 io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(), clock)
                         : null)
-                .clock(clock)
-                .build();
+                .clock(clock);
+        if (options.anticipation()) {
+            builder.anticipation(new io.casehub.neocortex.cognitive.index.prospect.StandingProspects(
+                    mindMap, memory, clock, io.casehub.neocortex.cognitive.index.prospect.AnticipationConfig.defaults()), clock);
+        }
+        if (deterministicIds) {
+            builder.idSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("core"));
+        }
+        if (options.socialInference()) {
+            builder.socialInference(new io.casehub.neocortex.social.inference.InMemorySocialInference());
+        }
+        core = builder.build();
 
         // As CognitionCoreFactory does: mood history is what affect correlation and the gut-feeling
         // fallback read.
         core.setMoodPersister(state -> memory.store(io.casehub.neocortex.memory.mood.MoodEvents.toMemoryInput(state)));
+    }
+
+    // ------------------------------------------------------------------ world
+
+    /**
+     * The world save point over this pipeline: the stores the builder registered (MindMap, memory,
+     * CAPS, defaults, hygiene) plus the CBR store, the agents added, and the simulated clock. Hosts
+     * add the consolidation phases and trackers they run with {@code with(name, component)}.
+     */
+    public io.casehub.neocortex.cognition.world.CognitiveWorld world() {
+        return io.casehub.neocortex.cognition.world.CognitiveWorld.of(core, TENANT)
+                .with("cbr", cbr).agents(descriptors.keySet()).clock(clock);
     }
 
     // ------------------------------------------------------------------ agents

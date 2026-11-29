@@ -44,6 +44,12 @@ public class BiographyImportRunner {
         this.preprocessor = preprocessor;
     }
 
+    /** Gives every handler {@code clock} for the times it stamps on imported state. */
+    public void setClock(java.time.Clock clock) {
+        java.util.Objects.requireNonNull(clock, "clock");
+        handlers.forEach(h -> h.setClock(clock));
+    }
+
     public void run(BiographyProfile profile, String agentId, String tenantId) {
         if (seededAgents.contains(agentId)) {
             throw new IllegalStateException("Agent " + agentId + " already has biographical data");

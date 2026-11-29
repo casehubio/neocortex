@@ -16,6 +16,13 @@ import java.util.Set;
 @ApplicationScoped
 public class CurrentStateHandler implements BiographyHandler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final CaseMemoryStore memoryStore;
 
     @Inject
@@ -30,7 +37,7 @@ public class CurrentStateHandler implements BiographyHandler {
         for (var entry : profile.currentStates()) {
             if (entry.mood() != null) {
                 var moodState = new MoodState(
-                    agentId, tenantId, Instant.now(),
+                    agentId, tenantId, clock.instant(),
                     entry.mood().pleasure(), entry.mood().arousal(), entry.mood().dominance(),
                     "biographical-import", null, Set.of(), Map.of());
                 memoryStore.store(MoodEvents.toMemoryInput(moodState));

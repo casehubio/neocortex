@@ -17,6 +17,13 @@ import java.util.Set;
 @ApplicationScoped
 public class BeliefHandler implements BiographyHandler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final MindMapStore store;
 
     @Inject
@@ -44,7 +51,7 @@ public class BeliefHandler implements BiographyHandler {
 
             String nodeId = store.addNode(
                 NodeInput.of(entry.description(), subgraphId)
-                    .withConfidence(new Confidence(origin, confidence, Instant.now()))
+                    .withConfidence(new Confidence(origin, confidence, clock.instant()))
                     .withProvenance("biographical-import")
                     .withProperties(props),
                 tenantId);
@@ -59,7 +66,7 @@ public class BeliefHandler implements BiographyHandler {
                 }
             }
 
-            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId);
+            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId, clock.instant());
         }
     }
 

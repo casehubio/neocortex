@@ -26,7 +26,39 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-public class EffectiveCognitiveDefaults {
+public class EffectiveCognitiveDefaults
+        implements io.casehub.neocortex.cognitive.world.Snapshottable<EffectiveCognitiveDefaults.Saved> {
+
+    /**
+     * The base descriptor views the tenant's agents were given through {@link #updateBase}. The
+     * derived defaults are not saved: restore recomputes them from these views, the explicit layer
+     * and the personality state source, as {@code updateBase} does.
+     */
+    public record Saved(String tenantId, java.util.Map<String, DescriptorView> baseViews) {
+        public Saved {
+            baseViews = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(baseViews));
+        }
+    }
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public Saved snapshot(String tenantId) {
+        var views = new java.util.TreeMap<String, DescriptorView>();
+        slots.forEach((key, slot) -> {
+            if (key.tenantId().equals(tenantId) && slot.baseView != null) {views.put(key.agentId(), slot.baseView);}
+        });
+        return new Saved(tenantId, views);
+    }
+
+    /** Forgets the tenant's derived defaults and derives them again from the saved base views. */
+    @Override
+    public void restore(Saved saved) {
+        slots.keySet().removeIf(k -> k.tenantId().equals(saved.tenantId()));
+        saved.baseViews().forEach((agentId, view) -> updateBase(saved.tenantId(), view, "restore"));
+    }
+
 
     private final CognitiveDefaultsRegistry explicitLayer;
     private final DescriptorViewSource viewSource;

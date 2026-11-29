@@ -80,18 +80,8 @@ class PipelineDeterminismTest {
     static final String PARTNER = "ben";
 
     /** A clock moved by hand. */
-    static final class StepClock extends Clock {
-        private volatile Instant now;
-
-        StepClock(Instant start) {this.now = start;}
-
-        void advance(Duration d) {now = now.plus(d);}
-
-        @Override public ZoneId getZone() {return ZoneOffset.UTC;}
-
-        @Override public Clock withZone(ZoneId zone) {return this;}
-
-        @Override public Instant instant() {return now;}
+    static final class StepClock extends io.casehub.neocortex.cognitive.world.SimulatedClock {
+        StepClock(Instant start) {super(start);}
     }
 
     /** Answers every model call from the text it is given, never from time or call order. */

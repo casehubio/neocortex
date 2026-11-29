@@ -113,18 +113,34 @@ class AgentSnapshotTest {
     static final class Stores {
         final FollowingClock clock;
         final InMemoryMemoryStore memory;
-        final InMemoryMindMapStore mindMap = new InMemoryMindMapStore();
-        final InMemoryCbrRecordStore cbr = new InMemoryCbrRecordStore();
+        final InMemoryMindMapStore mindMap;
+        final InMemoryCbrRecordStore cbr;
+        /** Whether the stores (and the core built over them) count their ids and read the pipeline clock. */
+        final boolean deterministic;
 
         Stores(Clock owner) {
+            this(owner, false);
+        }
+
+        Stores(Clock owner, boolean deterministic) {
             this.clock = new FollowingClock(owner);
+            this.deterministic = deterministic;
+            if (deterministic) {
+                mindMap = new InMemoryMindMapStore(clock, io.casehub.neocortex.cognitive.world.IdSource.sequence("node"));
+                cbr = new InMemoryCbrRecordStore(clock, io.casehub.neocortex.cognitive.world.IdSource.sequence("case"));
+            } else {
+                mindMap = new InMemoryMindMapStore();
+                cbr = new InMemoryCbrRecordStore();
+            }
             var principal = new CurrentPrincipal() {
                 @Override public String actorId() {return "snapshot-test";}
                 @Override public Set<String> groups() {return Set.of();}
                 @Override public String tenancyId() {return TENANT;}
                 @Override public boolean isCrossTenantAdmin() {return true;}
             };
-            this.memory = new InMemoryMemoryStore(principal, clock);
+            this.memory = deterministic
+                          ? new InMemoryMemoryStore(principal, clock, io.casehub.neocortex.cognitive.world.IdSource.sequence("mem"))
+                          : new InMemoryMemoryStore(principal, clock);
             // A dated event two days ahead of the start, for anticipation.
             var sg = mindMap.createSubgraph(new SubgraphInput("events", SubgraphTypes.ACTIVITY, null), TENANT);
             mindMap.addNode(NodeInput.of("project review", sg).withValidFrom(START.plus(Duration.ofDays(2)))
@@ -153,10 +169,15 @@ class AgentSnapshotTest {
          * @param extras also wire anticipation and social inference
          */
         Rig(Instant start, Stores stores, boolean extras) {
+            this(start, stores, extras, false);
+        }
+
+        /** As the three-argument form; with {@code deterministic}, new stores and the core count their ids. */
+        Rig(Instant start, Stores stores, boolean extras, boolean deterministic) {
             this.clock = new StepClock(start);
             this.extras = extras;
             if (stores == null) {
-                stores = new Stores(clock);
+                stores = new Stores(clock, deterministic);
             } else {
                 stores.clock.target = clock;
             }
@@ -223,6 +244,9 @@ class AgentSnapshotTest {
                     .curiosity(curiosity, channels, 0.0, 0.4)
                     .interactionDynamics(new InteractionDynamics(InteractionDynamicsConfig.defaults(), clock))
                     .clock(clock);
+            if (stores.deterministic) {
+                builder.idSource(io.casehub.neocortex.cognitive.world.IdSource.sequence("core"));
+            }
             if (extras) {
                 builder.anticipation(new StandingProspects(mindMap, memory, clock, AnticipationConfig.defaults()), clock)
                        .socialInference(new InMemorySocialInference());
@@ -653,6 +677,7 @@ class AgentSnapshotTest {
         Map<String, String> derived = Map.ofEntries(
                 Map.entry("CognitionCore.agentState", "the view each tick builds from its arguments and the mediators; rebuilt by the next tick"),
                 Map.entry("CognitionCore.customParticipants", "wiring, not agent state"),
+                Map.entry("CognitionCore.worldComponents", "wiring: the stores a world save point covers, not agent state"),
                 Map.entry("CognitionCore.needTierMapping", "configuration, not agent state"),
                 Map.entry("AffiliationDrive.lastProfilesByAgent", "recomputed from the saved user model on every drive tick; only exposed by an accessor"),
                 Map.entry("AutonomyDrive.lastSnapshotsByAgent", "recomputed from the saved mental model on every drive tick; only exposed by an accessor"),

@@ -43,7 +43,12 @@ import java.util.stream.Collectors;
 
 @ApplicationScoped
 @Priority(19)
-public class BehavioralSynthesisPhase implements ConsolidationPhase {
+public class BehavioralSynthesisPhase implements ConsolidationPhase,
+        io.casehub.neocortex.cognitive.world.Snapshottable<BehavioralSynthesisPhase.Saved> {
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
 
     private static final Logger LOG = Logger.getLogger(
         BehavioralSynthesisPhase.class.getName());
@@ -79,6 +84,39 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase {
 
 
     private final java.util.concurrent.ConcurrentHashMap<String, io.casehub.neocortex.caps.SettlingResult> lastSettlingResults = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * The last pass's settling result and input activations per agent of the tenant: the core reads
+     * them at tick time (CAPS inputs and attractors for the prompt) until the next pass replaces them.
+     */
+    public record Saved(String tenantId, Map<String, io.casehub.neocortex.caps.SettlingResult> settling,
+                        Map<String, Map<String, Double>> inputs) {
+        public Saved {
+            settling = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(settling));
+            var copy = new java.util.TreeMap<String, Map<String, Double>>();
+            inputs.forEach((k, v) -> copy.put(k, java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(v))));
+            inputs = java.util.Collections.unmodifiableMap(copy);
+        }
+    }
+
+    @Override
+    public Saved snapshot(String tenantId) {
+        String prefix = tenantId + ":";
+        var settling = new java.util.TreeMap<String, io.casehub.neocortex.caps.SettlingResult>();
+        lastSettlingResults.forEach((k, v) -> {if (k.startsWith(prefix)) {settling.put(k.substring(prefix.length()), v);}});
+        var inputs = new java.util.TreeMap<String, Map<String, Double>>();
+        lastInputActivations.forEach((k, v) -> {if (k.startsWith(prefix)) {inputs.put(k.substring(prefix.length()), v);}});
+        return new Saved(tenantId, settling, inputs);
+    }
+
+    @Override
+    public void restore(Saved saved) {
+        String prefix = saved.tenantId() + ":";
+        lastSettlingResults.keySet().removeIf(k -> k.startsWith(prefix));
+        lastInputActivations.keySet().removeIf(k -> k.startsWith(prefix));
+        saved.settling().forEach((agent, r) -> lastSettlingResults.put(prefix + agent, r));
+        saved.inputs().forEach((agent, a) -> lastInputActivations.put(prefix + agent, a));
+    }
     private final java.util.concurrent.ConcurrentHashMap<String, Map<String, Double>>                      lastInputActivations = new java.util.concurrent.ConcurrentHashMap<>();
 
 

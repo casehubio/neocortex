@@ -49,7 +49,36 @@ import java.util.logging.Logger;
  *
  * <p>Ticks for one agent are serialised by a lock per agent; different agents run concurrently.
  */
-public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator {
+public class MemoryHygieneOrchestratorImpl implements MemoryHygieneOrchestrator,
+        io.casehub.neocortex.cognitive.world.Snapshottable<MemoryHygieneOrchestratorImpl.Saved> {
+
+    /** The knowledge-gap summary of each of the tenant's agents after its last hygiene tick. */
+    public record Saved(String tenantId, java.util.Map<String, KnowledgeGapSummary> gaps) {
+        public Saved {
+            gaps = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(gaps));
+        }
+    }
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public Saved snapshot(String tenantId) {
+        String suffix = ":" + tenantId;
+        var gaps = new java.util.TreeMap<String, KnowledgeGapSummary>();
+        gapStates.forEach((k, v) -> {
+            if (k.endsWith(suffix)) {gaps.put(k.substring(0, k.length() - suffix.length()), v);}
+        });
+        return new Saved(tenantId, gaps);
+    }
+
+    @Override
+    public void restore(Saved saved) {
+        String suffix = ":" + saved.tenantId();
+        gapStates.keySet().removeIf(k -> k.endsWith(suffix));
+        saved.gaps().forEach((agentId, summary) -> gapStates.put(agentId + suffix, summary));
+    }
+
 
     private volatile java.time.Clock clock = java.time.Clock.systemUTC();
 

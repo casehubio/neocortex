@@ -18,7 +18,29 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @ApplicationScoped
-public class SignificanceAccumulator {
+public class SignificanceAccumulator
+        implements io.casehub.neocortex.cognitive.world.Snapshottable<SignificanceAccumulator.Saved> {
+
+    /** The tenant's significance accumulated since the last consolidation, and whether it has triggered one. */
+    public record Saved(String tenantId, double accumulated, boolean triggered) {}
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public Saved snapshot(String tenantId) {
+        var adder = perTenant.get(tenantId);
+        return new Saved(tenantId, adder != null ? adder.sum() : 0.0, triggered.containsKey(tenantId));
+    }
+
+    @Override
+    public void restore(Saved saved) {
+        var adder = new DoubleAdder();
+        adder.add(saved.accumulated());
+        if (saved.accumulated() != 0.0) {perTenant.put(saved.tenantId(), adder);} else {perTenant.remove(saved.tenantId());}
+        if (saved.triggered()) {triggered.put(saved.tenantId(), Boolean.TRUE);} else {triggered.remove(saved.tenantId());}
+    }
+
 
     private static final Logger LOG = Logger.getLogger(
         SignificanceAccumulator.class.getName());

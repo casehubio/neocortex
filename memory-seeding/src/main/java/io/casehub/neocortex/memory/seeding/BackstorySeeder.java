@@ -25,6 +25,12 @@ public class BackstorySeeder {
     private final MindMapStore mindMapStore;
     private final Path catalogueDir;
     private final Set<String> seededAgents = Collections.synchronizedSet(new HashSet<>());
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    /** The clock need-satisfaction nodes take their confidence reference time from. */
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
 
     public BackstorySeeder(CatalogueLoader catalogueLoader,
                            ExperienceRecorder recorder,
@@ -118,7 +124,7 @@ public class BackstorySeeder {
 
     private void seedNeedSatisfaction(BackstoryProfile profile) {
         String  subgraphId = "beliefs-" + profile.agentId();
-        Instant now        = Instant.now();
+        Instant now        = clock.instant();
         for (var entry : profile.needSatisfaction().entrySet()) {
             NeedTier tier         = entry.getKey();
             double   satisfaction = entry.getValue();

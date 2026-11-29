@@ -18,6 +18,13 @@ import java.util.logging.Logger;
 @ApplicationScoped
 public class GoalHandler implements BiographyHandler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
 
     private static final Logger LOG = Logger.getLogger(GoalHandler.class.getName());
     private final MindMapStore store;
@@ -73,7 +80,7 @@ public class GoalHandler implements BiographyHandler {
 
             var origin = PlaceHandler.resolveOrigin(entry.confidenceOrigin());
             var input = NodeInput.of(entry.name(), subgraphId)
-                .withConfidence(new Confidence(origin, 0.8, Instant.now()))
+                .withConfidence(new Confidence(origin, 0.8, clock.instant()))
                 .withProvenance("biographical-import")
                 .withProperties(props);
 
@@ -90,7 +97,7 @@ public class GoalHandler implements BiographyHandler {
                     if (sub.tier() != null) subProps.put("tier", sub.tier());
                     String subGoalId = store.addNode(
                         NodeInput.of(sub.description(), subgraphId)
-                            .withConfidence(Confidence.stated(0.7, Instant.now()))
+                            .withConfidence(Confidence.stated(0.7, clock.instant()))
                             .withProvenance("biographical-import")
                             .withProperties(subProps),
                         tenantId);
@@ -109,7 +116,7 @@ public class GoalHandler implements BiographyHandler {
                 }
             }
 
-            AssociationProcessor.process(entry.associations(), goalId, store, tenantId);
+            AssociationProcessor.process(entry.associations(), goalId, store, tenantId, clock.instant());
         }
     }
 }

@@ -17,6 +17,13 @@ import java.util.Set;
 @ApplicationScoped
 public class PlaceHandler implements BiographyHandler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final MindMapStore store;
 
     @Inject
@@ -40,7 +47,7 @@ public class PlaceHandler implements BiographyHandler {
 
             var origin = resolveOrigin(entry.confidenceOrigin());
             var input = NodeInput.of(entry.name(), subgraphId)
-                .withConfidence(new Confidence(origin, 0.8, Instant.now()))
+                .withConfidence(new Confidence(origin, 0.8, clock.instant()))
                 .withProvenance("biographical-import")
                 .withProperties(props);
 
@@ -50,7 +57,7 @@ public class PlaceHandler implements BiographyHandler {
 
             String nodeId = store.addNode(input, tenantId);
 
-            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId);
+            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId, clock.instant());
         }
     }
 

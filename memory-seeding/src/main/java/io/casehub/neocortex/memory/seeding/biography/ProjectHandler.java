@@ -15,6 +15,13 @@ import java.util.Set;
 @ApplicationScoped
 public class ProjectHandler implements BiographyHandler {
 
+    private volatile java.time.Clock clock = java.time.Clock.systemUTC();
+
+    @Override
+    public void setClock(java.time.Clock clock) {
+        this.clock = java.util.Objects.requireNonNull(clock, "clock");
+    }
+
     private final MindMapStore store;
 
     @Inject
@@ -39,11 +46,11 @@ public class ProjectHandler implements BiographyHandler {
 
             String nodeId = store.addNode(
                 NodeInput.of(entry.name(), subgraphId)
-                    .withConfidence(Confidence.stated(0.8, Instant.now()))
+                    .withConfidence(Confidence.stated(0.8, clock.instant()))
                     .withProvenance("biographical-import")
                     .withProperties(props),
                 tenantId);
-            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId);
+            AssociationProcessor.process(entry.associations(), nodeId, store, tenantId, clock.instant());
         }
     }
 }

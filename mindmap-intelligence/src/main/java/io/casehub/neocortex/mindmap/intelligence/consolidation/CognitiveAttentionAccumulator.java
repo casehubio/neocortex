@@ -29,7 +29,72 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
 
 @ApplicationScoped
-public class CognitiveAttentionAccumulator {
+public class CognitiveAttentionAccumulator
+        implements io.casehub.neocortex.cognitive.world.Snapshottable<CognitiveAttentionAccumulator.Saved> {
+
+    /**
+     * The tenant's pending attention signals per principal, with the time of the last push and the
+     * urgency percentile, and the PAD readings the accumulator compares the next affect change with
+     * (keyed by node id, store-wide).
+     */
+    public record Saved(String tenantId, List<Principal> principals, List<Pad> pads) {
+        public Saved {
+            principals = List.copyOf(principals);
+            pads = List.copyOf(pads);
+        }
+    }
+
+    public record Principal(String principalId, List<AttentionSignal> pending, Instant lastPushAt, double urgencyP75) {
+        public Principal {
+            pending = List.copyOf(pending);
+        }
+    }
+
+    public record Pad(String nodeId, List<Double> pad, Instant updatedAt) {
+        public Pad {
+            pad = List.copyOf(pad);
+        }
+    }
+
+    @Override
+    public Class<Saved> snapshotType() {return Saved.class;}
+
+    @Override
+    public Saved snapshot(String tenantId) {
+        var principals = new java.util.ArrayList<Principal>();
+        new java.util.TreeMap<>(perPrincipal).forEach((key, pa) -> {
+            if (tenantFromKey(key).equals(tenantId)) {
+                principals.add(new Principal(principalFromKey(key), List.copyOf(pa.pending), pa.lastPushAt, pa.urgencyP75));
+            }
+        });
+        var pads = new java.util.ArrayList<Pad>();
+        new java.util.TreeMap<>(padCache).forEach((nodeId, e) -> {
+            var values = new java.util.ArrayList<Double>();
+            for (double v : e.pad()) {values.add(v);}
+            pads.add(new Pad(nodeId, values, e.updatedAt()));
+        });
+        return new Saved(tenantId, principals, pads);
+    }
+
+    /** Replaces the tenant's pending signals and every cached PAD reading with the snapshot's. */
+    @Override
+    public void restore(Saved saved) {
+        perPrincipal.keySet().removeIf(key -> tenantFromKey(key).equals(saved.tenantId()));
+        for (var p : saved.principals()) {
+            var pa = new PrincipalAttention();
+            pa.pending.addAll(p.pending());
+            pa.lastPushAt = p.lastPushAt();
+            pa.urgencyP75 = p.urgencyP75();
+            perPrincipal.put(compositeKey(p.principalId(), saved.tenantId().isEmpty() ? null : saved.tenantId()), pa);
+        }
+        padCache.clear();
+        for (var p : saved.pads()) {
+            double[] values = new double[p.pad().size()];
+            for (int i = 0; i < values.length; i++) {values[i] = p.pad().get(i);}
+            padCache.put(p.nodeId(), new PadEntry(values, p.updatedAt()));
+        }
+    }
+
 
     private final ConcurrentHashMap<String, PrincipalAttention> perPrincipal =
         new ConcurrentHashMap<>();

@@ -34,7 +34,8 @@ import java.util.stream.Collectors;
 @Alternative
 @Priority(10)
 @ApplicationScoped
-public class InMemoryMemoryStore implements CaseMemoryStore {
+public class InMemoryMemoryStore implements CaseMemoryStore,
+        io.casehub.neocortex.cognitive.world.Snapshottable<io.casehub.neocortex.memory.MemoryStoreSnapshot> {
 
     @Override
     public java.util.Set<MemoryCapability> capabilities() {
@@ -58,8 +59,12 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     }
 
 
-    private final ConcurrentHashMap<BucketKey, CopyOnWriteArrayList<Memory>> store
-        = new ConcurrentHashMap<>();
+    // Sorted by tenant, subject and domain, so iteration over buckets is the same in every run.
+    private final java.util.concurrent.ConcurrentSkipListMap<BucketKey, CopyOnWriteArrayList<Memory>> store
+        = new java.util.concurrent.ConcurrentSkipListMap<>(java.util.Comparator
+                .comparing(BucketKey::tenantId).thenComparing(BucketKey::subjectId)
+                .thenComparing(k -> k.domain().name()));
+    private volatile io.casehub.neocortex.cognitive.world.IdSource ids = io.casehub.neocortex.memory.MonotonicId::generate;
     private final CurrentPrincipal principal;
     private volatile java.time.Clock clock;
 
@@ -86,6 +91,22 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
+    /**
+     * As {@link #InMemoryMemoryStore(CurrentPrincipal, java.time.Clock)}, with memory ids from {@code ids}
+     * instead of {@code MonotonicId}. Ids must sort in the order they are handed out (scan order is
+     * id order), as a {@link io.casehub.neocortex.cognitive.world.SequenceIdSource}'s do.
+     */
+    public InMemoryMemoryStore(CurrentPrincipal principal, java.time.Clock clock,
+                               io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this(principal, clock);
+        this.ids = java.util.Objects.requireNonNull(ids, "ids");
+    }
+
+    /** Replaces the source of memory ids (see the three-argument constructor). */
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.ids = java.util.Objects.requireNonNull(ids, "ids");
+    }
+
     /** Replaces the clock that stamps {@code createdAt} and drives salience and purge cut-offs. */
     public void setClock(java.time.Clock clock) {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
@@ -100,7 +121,7 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
     @Override
     public String store(MemoryInput input) {
         MemoryPermissions.assertTenant(input.tenantId(), principal, requestContextActive());
-        String memoryId = io.casehub.neocortex.memory.MonotonicId.generate();
+        String memoryId = ids.next();
         Memory memory = new Memory(
                 memoryId, input.subject(), input.domain(), input.tenantId(),
                 input.caseId(), input.text(), input.attributes(), clock.instant(),
@@ -362,6 +383,78 @@ public class InMemoryMemoryStore implements CaseMemoryStore {
         var live = new java.util.HashSet<String>();
         store.values().forEach(list -> list.forEach(m -> live.add(m.memoryId())));
         supersession.keySet().retainAll(live);
+    }
+
+    // --- save point ---
+
+    @Override
+    public Class<io.casehub.neocortex.memory.MemoryStoreSnapshot> snapshotType() {
+        return io.casehub.neocortex.memory.MemoryStoreSnapshot.class;
+    }
+
+    /** Every memory of the tenant, superseded ones included, ordered by id. */
+    @Override
+    public synchronized io.casehub.neocortex.memory.MemoryStoreSnapshot snapshot(String tenantId) {
+        java.util.Objects.requireNonNull(tenantId, "tenantId");
+        var entries = new java.util.ArrayList<io.casehub.neocortex.memory.MemoryStoreSnapshot.Entry>();
+        for (var e : store.entrySet()) {
+            if (!e.getKey().tenantId().equals(tenantId)) {continue;}
+            for (Memory m : e.getValue()) {
+                var sup = supersession.get(m.memoryId());
+                entries.add(new io.casehub.neocortex.memory.MemoryStoreSnapshot.Entry(
+                        m.memoryId(), m.subject().type(), m.subject().id(), m.domain().name(), m.caseId(), m.text(),
+                        m.attributes(), m.createdAt(), m.confidence(), m.pleasure(), m.arousal(), m.dominance(),
+                        m.principalId() != null ? m.principalId().value() : null, List.copyOf(m.sharedWith()),
+                        sup != null ? sup.supersededAt() : null, sup != null ? sup.supersedingMemoryId() : null,
+                        sup != null ? sup.reason() : null, sup != null ? sup.reinstatedAt() : null));
+            }
+        }
+        entries.sort(Comparator.comparing(io.casehub.neocortex.memory.MemoryStoreSnapshot.Entry::memoryId));
+        return new io.casehub.neocortex.memory.MemoryStoreSnapshot(
+                tenantId, io.casehub.neocortex.cognitive.world.IdSource.positionOf(ids), entries);
+    }
+
+    /**
+     * Replaces every memory of the snapshot's tenant with the snapshot's and moves the id sequence
+     * to the saved position. Other tenants are untouched.
+     *
+     * @throws IllegalArgumentException if a memory id in the snapshot is held by another tenant here;
+     *                                  the store is then left as it was
+     */
+    @Override
+    public synchronized void restore(io.casehub.neocortex.memory.MemoryStoreSnapshot snapshot) {
+        java.util.Objects.requireNonNull(snapshot, "snapshot");
+        String tenantId = snapshot.tenantId();
+        var held = new java.util.ArrayList<String>();
+        for (var e : store.entrySet()) {
+            if (e.getKey().tenantId().equals(tenantId)) {continue;}
+            e.getValue().forEach(m -> held.add(m.memoryId()));
+        }
+        var heldSet = new java.util.HashSet<>(held);
+        var built = new java.util.ArrayList<Memory>();
+        for (var en : snapshot.memories()) {
+            if (heldSet.contains(en.memoryId())) {
+                throw new IllegalArgumentException("memory id " + en.memoryId() + " belongs to another tenant");
+            }
+            built.add(new Memory(en.memoryId(), Subject.of(en.subjectType(), en.subjectId()),
+                    new io.casehub.neocortex.memory.MemoryDomain(en.domain()), tenantId, en.caseId(), en.text(),
+                    en.attributes(), en.createdAt(), en.confidence(), en.pleasure(), en.arousal(), en.dominance(),
+                    en.principalId() != null ? io.casehub.platform.api.identity.PrincipalId.parse(en.principalId()) : null,
+                    java.util.Set.copyOf(en.sharedWith())));
+        }
+        store.keySet().removeIf(k -> k.tenantId().equals(tenantId));
+        supersession.values().removeIf(sup -> sup.tenantId().equals(tenantId));
+        for (int i = 0; i < built.size(); i++) {
+            Memory m = built.get(i);
+            var en = snapshot.memories().get(i);
+            store.computeIfAbsent(new BucketKey(tenantId, m.subject().id(), m.domain()),
+                                  k -> new CopyOnWriteArrayList<>()).add(m);
+            if (en.supersededAt() != null || en.reinstatedAt() != null) {
+                supersession.put(m.memoryId(), new Supersession(tenantId, en.supersededAt(), en.supersedingMemoryId(),
+                                                                en.supersessionReason(), en.reinstatedAt()));
+            }
+        }
+        io.casehub.neocortex.cognitive.world.IdSource.seek(ids, snapshot.idPosition(), held);
     }
 
     private static double salience(Memory m, Instant now) {

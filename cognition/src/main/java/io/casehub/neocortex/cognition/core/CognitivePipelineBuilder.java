@@ -418,6 +418,18 @@ public final class CognitivePipelineBuilder {
      * used. Parts built by the caller and passed in (mood, drives, interaction dynamics,
      * anticipation) should be given the same clock.
      */
+    private io.casehub.neocortex.cognitive.world.@Nullable IdSource idSource;
+
+    /**
+     * Where the ids the core mints come from. Without it random UUIDs; with a
+     * {@link io.casehub.neocortex.cognitive.world.SequenceIdSource} (and sequence id sources on the
+     * stores) a run is exactly replayable.
+     */
+    public CognitivePipelineBuilder idSource(io.casehub.neocortex.cognitive.world.IdSource idSource) {
+        this.idSource = idSource;
+        return this;
+    }
+
     public CognitivePipelineBuilder clock(java.time.Clock clock) {
         this.clock = clock;
         return this;
@@ -437,6 +449,16 @@ public final class CognitivePipelineBuilder {
                 mindMapStore, needTierMappingProvider, attentionMediator,
                 engagementPersister, temporalFocus, reflectionOrchestrator,
                 consolidationMediator, sessionPipeline);
+        if (idSource != null) {
+            core.setIdSource(idSource);
+        }
+        // What a world save point of this pipeline covers (CognitiveWorld.of(core, tenant)).
+        if (mindMapStore != null) {core.registerWorldComponent("mindmap", mindMapStore);}
+        var memoryStore = experienceHygieneStore != null ? experienceHygieneStore : gutFeelingMemoryStore;
+        if (memoryStore != null) {core.registerWorldComponent("memory", memoryStore);}
+        if (capsEngine != null) {core.registerWorldComponent("caps", capsEngine);}
+        if (effectiveDefaults != null) {core.registerWorldComponent("defaults", effectiveDefaults);}
+        if (hygiene != null) {core.registerWorldComponent("hygiene", hygiene);}
         if (clock != null) {
             core.setClock(clock);
         }

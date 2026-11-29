@@ -31,11 +31,11 @@ public record CbrQuery(
         Objects.requireNonNull(domain, "domain required");
         Objects.requireNonNull(caseTypeScope, "caseTypeScope required");
         Objects.requireNonNull(features, "features required");
-        features = Map.copyOf(features);
+        features = StableMaps.sorted(features);
         Objects.requireNonNull(filters, "filters required");
-        filters = Map.copyOf(filters);
+        filters = StableMaps.sorted(filters);
         Objects.requireNonNull(weights, "weights required");
-        weights = Map.copyOf(weights);
+        weights = StableMaps.sorted(weights);
         if (topK < 1) {throw new IllegalArgumentException("topK must be >= 1, got: " + topK);}
         if (minSimilarity < 0.0 || minSimilarity > 1.0) {
             throw new IllegalArgumentException("minSimilarity must be in [0,1], got: " + minSimilarity);

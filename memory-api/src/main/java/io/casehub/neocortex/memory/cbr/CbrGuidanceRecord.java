@@ -25,7 +25,7 @@ public record CbrGuidanceRecord(String problem, String solution,
             throw new IllegalArgumentException("trustScore must be in [0,1], got: " + trustScore);
         }
         Objects.requireNonNull(features, "features required");
-        features = Map.copyOf(features);
+        features = StableMaps.sorted(features);
         steps = steps == null ? List.of() : List.copyOf(steps);
     }
 

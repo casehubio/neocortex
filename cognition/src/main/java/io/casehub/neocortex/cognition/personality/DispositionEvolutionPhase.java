@@ -53,6 +53,13 @@ public class DispositionEvolutionPhase implements ConsolidationPhase {
     private final DispositionSignalWriter    signalWriter;
     private final DispositionEvolutionConfig config;
     private final Clock                      clock;
+    private volatile io.casehub.neocortex.cognitive.world.IdSource intentIds =
+            io.casehub.neocortex.cognitive.world.IdSource.randomUuid();
+
+    /** Where evolution intent ids come from; random UUIDs unless set. */
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.intentIds = java.util.Objects.requireNonNull(ids, "ids");
+    }
     private       CognitiveJournal           journal        = CognitiveJournal.NOOP;
     private final List<AttentionSignal>      pendingSignals = new ArrayList<>();
 
@@ -349,7 +356,7 @@ public class DispositionEvolutionPhase implements ConsolidationPhase {
                                 .map(dv -> new WeightedTerm(dv.term(), dv.weight()))
                                 .toList();
         var livedProfile = new LivedProfile(livedTerms, LivedComposition.fingerprint(authoredTerms));
-        var intentId     = UUID.randomUUID().toString();
+        var intentId     = intentIds.next();
 
         var caseFeatures = Map.of(
                 "previousLabel", evolved.previousLabel(),

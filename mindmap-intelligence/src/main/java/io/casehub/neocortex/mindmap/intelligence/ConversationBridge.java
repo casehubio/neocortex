@@ -53,6 +53,14 @@ public class ConversationBridge {
     }
 
     /** Clock used for every time-dependent decision; replace it to replay deterministically. */
+    private volatile io.casehub.neocortex.cognitive.world.IdSource batchIds =
+            io.casehub.neocortex.cognitive.world.IdSource.randomUuid();
+
+    /** Where extraction batch ids come from; random UUIDs unless set. */
+    public void setIdSource(io.casehub.neocortex.cognitive.world.IdSource ids) {
+        this.batchIds = java.util.Objects.requireNonNull(ids, "ids");
+    }
+
     public void setClock(java.time.Clock clock) {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
@@ -93,7 +101,7 @@ public class ConversationBridge {
                 createdNodeIds.forEach(accessTracker::recordAccess);
             }
 
-            String batchId        = java.util.UUID.randomUUID().toString();
+            String batchId        = batchIds.next();
             String ownerSubjectId = principalId != null ? principalId.id() : null;
             String agentId        = MutationContext.agentId();
 

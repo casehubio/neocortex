@@ -593,7 +593,7 @@ core.tick(agentId, tenantId, descriptor, subjectResolver,
 
 **Prompts with several agents.** Use `promptSections(agentId, tenantId)`. Each agent's tick state is kept separately; the no-argument `promptSections()` and the other no-argument accessors answer for whichever agent ticked last.
 
-**Time.** The pipeline reads time only from a `java.time.Clock`. `CognitivePipelineBuilder.clock(clock)` puts everything the builder and core construct on it; `CognitionCoreFactory` uses the application's `Clock` bean (`CognitionDefaultBeans` supplies a system-UTC `@DefaultBean`, so producing your own moves the whole CDI pipeline). Orchestrators you build yourself take a clock through a constructor overload or `setClock` (`MoodOrchestrator(config, clock)`, `UserModelOrchestrator(..., clock)`, `AffiliationDrive(..., clock)`, `NarrativeOrchestrator(memory, clock)`, `InnerLifeOrchestrator(..., clock)`, `InMemoryMemoryStore(principal, clock)`, `IdleTracker(clock)`). Two pipelines on clocks that start at the same instant and advance alike end every tick in the same state, so a run can be replayed or run on a simulated clock. Store-generated ids (`MonotonicId`, random UUIDs) and the in-memory MindMap and CBR stores' own timestamps are not on the clock.
+**Time.** The pipeline reads time only from a `java.time.Clock`. `CognitivePipelineBuilder.clock(clock)` puts everything the builder and core construct on it; `CognitionCoreFactory` uses the application's `Clock` bean (`CognitionDefaultBeans` supplies a system-UTC `@DefaultBean`, so producing your own moves the whole CDI pipeline). Orchestrators you build yourself take a clock through a constructor overload or `setClock` (`MoodOrchestrator(config, clock)`, `UserModelOrchestrator(..., clock)`, `AffiliationDrive(..., clock)`, `NarrativeOrchestrator(memory, clock)`, `InnerLifeOrchestrator(..., clock)`, `InMemoryMemoryStore(principal, clock)`, `IdleTracker(clock)`). Two pipelines on clocks that start at the same instant and advance alike end every tick in the same state, so a run can be replayed or run on a simulated clock. For a run that replays byte for byte, ids included, give the stores the same clock and a counted id source as well (`InMemoryMindMapStore(clock, ids)`, `InMemoryMemoryStore(principal, clock, ids)`, `InMemoryCbrRecordStore(clock, ids)`, `CognitivePipelineBuilder.idSource(ids)`; see "Saving, restoring and forking a world" below). Without them the stores keep their production behaviour: random UUIDs, `MonotonicId` memory ids, and the MindMap and CBR stores' times from the system clock.
 
 **Mood.** When appraisal is live, the exchange has already moved mood, so the separate post-turn mood appraisal does not run. An explicit mood signal from the host still applies.
 
@@ -626,7 +626,7 @@ otherCore.tick("ada", tenantId, descriptor, resolver, observation, partnerId, re
 
 **What is saved.** `AgentSnapshot` (package `io.casehub.neocortex.cognition.snapshot`) holds everything the pipeline keeps in memory for one agent, one component per subsystem: mood (current mood, baseline, signals not yet applied, standing biases), drives (profile, last evaluations, smoothing baseline, pending appraisal modulations), the curiosity drive's last reading, appraisal (last appraisal, habituation counts, when each stimulus was last met, concern salience, channel weights, regulated wording, CAPS input activations), regulation (last outcome, pending strategy-failure signal, last coping episode, the effectiveness run, the agent's readings of others' distress), the resource pool, the mental models and theory-of-mind readings of others, the user model per person, strategy learning, goal proposals and the goals written to the graph, goal surfacing cooldowns, gut feeling, search budget, situational-personality detection, sub-thoughts, dissonance, anticipation, interaction dynamics and social beliefs, and what the composition root holds itself (the last mood delta, and which people the agent has read by direct observation). A component is null when that subsystem is not wired.
 
-**What the host saves itself.** The stores belong to the host: the case memory store, the MindMap store, the CBR record store, and the CAPS engine's per-agent state. A full save of an agent is those stores plus the snapshot, taken at the same moment. Saved state refers to the stores by id (event nodes, goal nodes, tension nodes), so restore the snapshot over stores saved at the same moment; stores rebuilt by replaying the same inputs hold the same content under different ids. The snapshot does not include state the next tick rebuilds: the descriptor, attention briefing and consolidation artifacts the last tick left for prompt assembly, the narrative, temporal-focus and reflection caches, and the last readings of the affiliation, autonomy and competence drive sources. After a restore the agent has no prompt sections until its next tick, and that tick must carry the agent's descriptor. The inner-life orchestrator, which the host drives directly, is not saved; neither is anything held by host-side objects such as `CognitionObservationBuilder`.
+**What the host saves itself.** (For in-memory stores, `CognitiveWorld` saves the stores and every agent in one save point; see the next section.) The stores belong to the host: the case memory store, the MindMap store, the CBR record store, and the CAPS engine's per-agent state. A full save of an agent is those stores plus the snapshot, taken at the same moment. Saved state refers to the stores by id (event nodes, goal nodes, tension nodes), so restore the snapshot over stores saved at the same moment; stores rebuilt by replaying the same inputs hold the same content under different ids. The snapshot does not include state the next tick rebuilds: the descriptor, attention briefing and consolidation artifacts the last tick left for prompt assembly, the narrative, temporal-focus and reflection caches, and the last readings of the affiliation, autonomy and competence drive sources. After a restore the agent has no prompt sections until its next tick, and that tick must carry the agent's descriptor. The inner-life orchestrator, which the host drives directly, is not saved; neither is anything held by host-side objects such as `CognitionObservationBuilder`.
 
 **How the stores are bounded.** Each kind of stored thing has its own identity and bound. *State* (user profiles, mental models, strategy profiles, narrative states in the CBR store) is one current record per identity: `UserProfileMemory`, `MentalModelMemory`, `StrategyMemory` (profiles) and `NarrativeMemory` store through `io.casehub.neocortex.cognition.memory.StateRecords`, which supersedes the previous record with the store's lifecycle API and keeps the three most recent superseded versions (`StateRecords.KEEP_SUPERSEDED_VERSIONS`). `lookup`, `load` and `findByAgent` return exactly one record per identity, the current one; `eraseSubject` removes the superseded versions too. State records carry a caseId of the form `state/<caseType>/<identity>#v<n>`; records written before this convention carry none and are read only while an identity has no record in the new form. *Knowledge* (graduated nodes in the MindMap) is one node per proposition, strengthened by further evidence (`observationCount`, `lastObserved`, raised confidence, a bounded `recent-source-memory-ids` list). *Evidence* (engagement evidence per conversation, disposition transitions, episode memories) is one record per occurrence, kept while something reads it: engagement evidence older than the agent's strategy-reflection horizon is erased when new evidence is stored (`StrategyMemory.storeEvidence(evidence, horizon, now)`), and the newest twenty disposition transitions per agent are kept. Episode memories in the case memory store are retired by memory hygiene once nothing can still read them (see "Memory hygiene" above).
 
@@ -647,6 +647,77 @@ AgentSnapshot back = mapper.readValue(json, AgentSnapshot.class);   // equals(sa
 `formatVersion()` is `AgentSnapshot.FORMAT_VERSION` (currently 1). `restore` refuses a snapshot with a newer version than the code knows, with an `IllegalArgumentException`. Several components reuse the pipeline's own value records (`MoodState`, `DriveProfile`, `AppraisalResult`, `UserProfile` and others), so a change to one of those records changes the JSON and should come with a new format version. Exception made within version 1: `UserProfile.trust` and `UserModelSnapshot.Subject.trust` were added; a snapshot written before them restores with no trust held (or the profile's), and code from before them cannot read a snapshot that has them unless its mapper ignores unknown properties.
 
 The parts can also be saved one at a time: each stateful component has `snapshot(agentId, tenantId)` and `restore(agentId, tenantId, part)` (`InteractionDynamics.restore` and `SocialBeliefs.restore` take the part alone), and `CognitiveResourcePool` has default methods that implementations other than `DefaultCognitiveResourcePool` may override.
+
+### Saving, restoring and forking a world (cognition)
+
+A simulated world (a game such as Traitors, a multi-agent test, a what-if study) is the core, every agent in it and the stores they run over. `CognitiveWorld` (package `io.casehub.neocortex.cognition.world`) takes one save point of all of it, `WorldSnapshot`, and puts it back: into the same world, or into a world built afresh ("load a saved game"). With a simulated clock and counted ids, a run replays byte for byte, and a world restored and continued is byte-identical to one that never stopped.
+
+```java
+// 1. One clock and counted ids for everything.
+var clock = new SimulatedClock(Instant.parse("2026-01-05T08:00:00Z"));
+var mindMap = new InMemoryMindMapStore(clock, IdSource.sequence("node"));
+var memory  = new InMemoryMemoryStore(principal, clock, IdSource.sequence("mem"));
+var cbr     = new InMemoryCbrRecordStore(clock, IdSource.sequence("case"));
+var caps    = new InMemoryCapsEngine();
+// ... orchestrators built on `clock` (mood, drives, user model, ...) and over `cbr` ...
+var core = CognitivePipelineBuilder.create(mood, drives)
+        /* ... */
+        .mindMapStore(mindMap).experienceHygiene(memory, null).gutFeeling(memory).capsEngine(caps)
+        .socialInference(new InMemorySocialInference())
+        .clock(clock).idSource(IdSource.sequence("core"))
+        .build();
+var behavioural = new BehavioralSynthesisPhase(mindMap, caps, classifier, 20, cbr, defaults);
+behavioural.setClock(clock);                       // consolidation phases on the same clock
+
+CognitiveWorld world = CognitiveWorld.of(core, tenant)  // the stores the builder was given
+        .with("cbr", cbr)                               // stores handed to orchestrators directly
+        .with("behavioural-synthesis", behavioural)     // phases and trackers the host runs
+        .agents("ava", "ben")
+        .clock(clock);
+
+// 2. Run: advance the clock, tick, record exchanges, run consolidation passes.
+// 3. Save.
+WorldSnapshot save = world.capture();              // between ticks, between passes
+Files.writeString(file, WorldJson.write(save));
+
+// 4. Load: build the same pipeline again (new stores, new core, same names), then
+freshWorld.restore(WorldJson.read(Files.readString(file)));
+// the clock now reads save.takenAt(); continue with the next tick, which carries the agent's descriptor.
+
+// 5. Fork: restore the same save point into two fresh worlds and play different events.
+branchA.restore(save);  branchB.restore(save);
+// ... play X into A and Y into B; each branch is independent, and the same branch twice is identical.
+String diff = WorldJson.canonical(branchA.capture());   // diff against WorldJson.canonical(branchB.capture())
+```
+
+**What is captured.** Every agent's `AgentSnapshot` (see the previous section; deep-copied, ordered by agent id); for each named component that implements `io.casehub.neocortex.cognitive.world.Snapshottable`, its snapshot for the tenant; the core's tick count and id-source position (`WorldSnapshot.CoreCounters`); the clock reading (`takenAt`). The components that implement it:
+
+| Component | Snapshot type | Holds |
+|---|---|---|
+| `InMemoryMindMapStore` | `MindMapStoreSnapshot` (mindmap-api) | subgraphs, nodes (superseded too, with supersession state), edges, aliases, registered edge types, id position. Consolidation cursors and pending sets live on sentinel nodes here. |
+| `InMemoryMemoryStore` | `MemoryStoreSnapshot` (memory-api) | every memory, superseded ones with their supersession state, id position |
+| `InMemoryCbrRecordStore` | `CbrStoreSnapshot` (memory-api) | cases in storage order (records carry outcome and confidence), superseded cases, schemas, id position |
+| `InMemoryCapsEngine` | `CapsEngineSnapshot` (caps-api) | each agent's learned weights, node states and generation |
+| `EffectiveCognitiveDefaults` | its `Saved` | the base descriptor views; restore re-derives the defaults from them |
+| `MemoryHygieneOrchestratorImpl` | its `Saved` | each agent's knowledge-gap summary |
+| `BehavioralSynthesisPhase` | its `Saved` | the last pass's settling result and CAPS inputs per agent (the core reads them at tick time) |
+| `RetrievalAccessTracker`, `SignificanceAccumulator`, `CognitiveAttentionAccumulator`, `IdleTracker`, `ConsolidationScheduler` | their `Saved` | pending accesses, accumulated significance, pending attention signals and PAD readings, last write, pass count and starvation bookkeeping |
+
+`CognitiveWorld.of(core, tenant)` already includes what the builder registered (`mindmap`, `memory`, `caps`, `defaults`, `hygiene`; see `CognitionCore.worldComponents()`). Add the rest with `with(name, component)`, under the same names in every world that should read the save point.
+
+**What is derived, not saved.** Restore recomputes it, or the next tick or pass replaces it before it is read: the effective defaults (from the saved base views), `ExperienceConsolidationPhase`'s and `RecurringThoughtPhase`'s per-pass signal and artifact buffers (empty between passes) and the recurring-thought cache (recomputed at the start of each pass), and everything the agent snapshot lists as rebuilt by the next tick. Standing prospects and social inference are saved inside each agent's snapshot.
+
+**What is not captured.** A component the world is given that does not implement `Snapshottable` is listed by name and class in `WorldSnapshot.notCaptured()`, never silently skipped. That is the case for the durable backends (`SqliteMindMapStore`, `SqliteMemoryStore`, `JpaMemoryStore`, `SqliteCapsEngine`, `QdrantCbrRecordStore`, ...): they persist themselves, so back up their database at the moment you take the save point, and restore the database together with the save point. Also not saved: metrics counters, the inner-life orchestrator's buffer (host-driven), `DomainActivationParticipant`'s one shared recompute gate, and host-side objects such as `CognitionObservationBuilder`.
+
+**Restore.** `restore` replaces the world's state with the save point's; nothing is merged. Before anything changes it checks the format version, the tenant, that the save point and the world have the same snapshottable components by name (a mismatch names both sets), that each component's JSON reads as its snapshot type, and the agent snapshots' versions; each store then validates its own content before changing anything (an id held by another tenant, a conflicting edge type). A failure in those checks leaves the world as it was. Agents the world names that the save point does not hold are forgotten. A `SimulatedClock` given with `clock(...)` is set to `takenAt`; any other clock is left alone, and the agents then show the time that has passed. Id sequences move to the saved position, or past the highest id another tenant of the same store still holds, so no id is handed out twice; with one tenant per store (a simulated world) that is exactly the saved position.
+
+**Exact replay.** What makes a run replay byte for byte: one `Clock` for the builder, every store, every consolidation phase (`setClock`) and anything else you construct; an `IdSource.sequence(...)` for each store and for the core; and stable iteration, which the in-memory stores now have (sorted by id, so creation order when ids are counted), as do `AgentCapsState` (weights and node states sorted by key; with `Map.copyOf` the weight sum differed in its last bits between JVMs), `Memory.attributes` and the CBR records' and queries' feature, weight and filter maps. Hosts must also pass explicit timestamps to `Observation`, `Action`, `Outcome`, `FormativeExperience`, `MoodState`, `RelationshipEvent`, `EngagementEvent` and `ReflectionEvent`: a null timestamp still defaults to the system clock.
+
+**Canonical JSON.** `WorldJson.canonical(value)` writes a save point (or any part of one) with object keys sorted at every level, map entries sorted, set elements sorted and lists in their own stable order, pretty-printed: equal worlds give byte-identical text, so a host can diff two worlds or two branches with any text diff. `WorldJson.write` / `WorldJson.read` are the compact form and its reader; `WorldJson.mapper()` is the Jackson mapper they use (the `JavaTimeModule` setup of `AgentSnapshot`, plus an `"@type"` property on the polymorphic store values `CbrRecord`, `FeatureValue`, `FeatureField`, `SimilaritySpec`, `WarpingConstraint`). The cognition module declares Jackson databind and jsr310 as provided: put them on your runtime classpath.
+
+**Versioning.** `WorldSnapshot.FORMAT_VERSION` is 1. A save point with a newer version is refused with an `IllegalArgumentException` naming both versions; so is an agent snapshot inside it with a newer agent format. The component snapshot types are records in the API modules; changing one changes the JSON and should come with a new format version. Unknown JSON properties are ignored on read, so an added field with a null default reads old save points.
+
+**Writing your own snapshottable component.** Implement `Snapshottable<S>`: `snapshotType()`, `snapshot(tenantId)` returning plain values in a stable order that share nothing with the live component, and `restore(S)` replacing that tenant's part after validating it. Register it with `with(name, component)` or `core.registerWorldComponent(name, component)`. The world-level completeness guard (`WorldSnapshotCompletenessTest` in cognition) lists every stateful field of the built-in world classes as saved, derived, configuration or not saved; extend it when you add one.
 
 ---
 

@@ -20,8 +20,10 @@ public record Memory(
         PrincipalId principalId,
         Set<String> sharedWith) {
     public Memory {
-        attributes = Map.copyOf(attributes);
-        sharedWith = sharedWith != null ? Set.copyOf(sharedWith) : Set.of();
+        // Sorted, so iteration over a memory's attributes is the same in every run and every JVM.
+        attributes = java.util.Collections.unmodifiableMap(new java.util.TreeMap<>(Map.copyOf(attributes)));
+        sharedWith = sharedWith != null
+                     ? java.util.Collections.unmodifiableSet(new java.util.TreeSet<>(Set.copyOf(sharedWith))) : Set.of();
     }
 
     @Deprecated(forRemoval = true)

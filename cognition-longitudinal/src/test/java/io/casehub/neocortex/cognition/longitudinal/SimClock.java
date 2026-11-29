@@ -1,27 +1,16 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
-import java.time.Clock;
-import java.time.Duration;
+import io.casehub.neocortex.cognitive.world.SimulatedClock;
+
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
 
-/** A clock the harness advances by hand. Only code that accepts a {@link Clock} sees it. */
-public final class SimClock extends Clock {
-
-    private volatile Instant now;
+/**
+ * A clock the harness advances by hand (a {@link SimulatedClock}, so a world save point sets it back
+ * on restore). Only code that accepts a {@link java.time.Clock} sees it.
+ */
+public final class SimClock extends SimulatedClock {
 
     public SimClock(Instant start) {
-        this.now = start;
+        super(start);
     }
-
-    public void advance(Duration step) {
-        now = now.plus(step);
-    }
-
-    @Override public ZoneId getZone() {return ZoneOffset.UTC;}
-
-    @Override public Clock withZone(ZoneId zone) {return this;}
-
-    @Override public Instant instant() {return now;}
 }
