@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a tightening in my chest around wanting to belong, to be seen as part of the group rather than the butt of a joke. I want to smooth this over and get back into the room with people, not make a scene of it. It doesn't feel like a crisis, just a small, humiliating pinch that I'd like to see resolved so the connection can settle again.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.4, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.35, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"approach\": \"repairing standing with the group and easing the tension with Mara\", \"avoidance\": \"further public exposure to ridicule\"}}",
+  "latencyMs" : 6925,
+  "apiMs" : 2382,
+  "inputTokens" : 3254,
+  "outputTokens" : 299,
+  "costUsd" : 3.7070000000000007E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

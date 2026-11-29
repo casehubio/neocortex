@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.78\n- autonomy: 0.40\n- competence: 0.20\n- curiosity: 0.31\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.12, arousal=0.45, dominance=0.51\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating",
+  "reply" : "{\"narrative\": \"I can see the path forward, and that feels like a small lift in my chest. I want to move on it with others rather than alone, so I'm already looking for who to bring along. There's a steady pull to act now, though the flat mood underneath keeps the excitement modest.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.5, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.4, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.1, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the next step I've identified\", \"attending\": \"who I can coordinate with on it\"}}",
+  "latencyMs" : 4625,
+  "apiMs" : 1870,
+  "inputTokens" : 3253,
+  "outputTokens" : 245,
+  "costUsd" : 4.6624000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -65,6 +65,14 @@ class S07PersonalityContrastTest {
             m.put("rep.A_max", rep.max("A", 0, 50));
             m.put("rep.pool", rep.d(49, "pool"));
             m.put("rep.familiarity", rep.d(49, "um_familiarity"));
+            // The same repetition with interaction dynamics wired: where hostility and lability act on repeated
+            // provocation (irritation gain and leak), which the unwired pipeline does not have.
+            var repw = Scenarios.run(Scenarios.pipeline(profile.descriptor(AGENT, LongRunPipeline.TENANT), null, true),
+                                     "s07-" + profile + "-rep-wired", 60, MINUTE, repetition(50), "mara");
+            m.put("repw.intensity_1", repw.d(0, "peak_intensity"));
+            m.put("repw.intensity_10", repw.d(9, "peak_intensity"));
+            m.put("repw.intensity_50", repw.d(49, "peak_intensity"));
+            m.put("repw.A_max", repw.max("A", 0, 50));
             metrics.put(profile, m);
         }
         var sb = new StringBuilder("metric");
@@ -118,16 +126,35 @@ class S07PersonalityContrastTest {
                 .isGreaterThan(v(Profiles.BOLD_CALM, "rep.intensity_10") + 0.05);
     }
 
-    // FINDING 22 (scripted vectors re-based on recorded real-model replies): the hostile-labile agent feels the
-    // first insult more strongly than the neutral one (0.567 against 0.480) but reaches lower arousal under the
-    // repeated insult: highest A 0.171 against 0.215 (was 0.550 against 0.459 on the vector before the
-    // re-basing). It is regulated by cognitive change from the first insult on (before: not on the first) and
-    // its response falls faster (8th insult 0.16 against 0.23). The re-based insult carries less arousal boost
-    // (novelty 0.30, was 0.50), so regulation, not the appraisal, now sets the arousal ordering. Not settled
-    // whether hostile lability should show as arousal or as felt intensity here.
-    @org.junit.jupiter.api.Disabled("FINDING 22: hostile-labile highest arousal 0.171 against neutral 0.215 under the re-based insult (see comment)")
+    // Was FINDING 22: hostile-labile's highest arousal under the repeated insult was 0.171 against neutral's 0.215
+    // (0.550 against 0.459 on the vectors before the re-basing). Trace (Findings2223TraceTest): the order is the same
+    // with regulation off (0.181 against 0.225), so regulation does not invert it; regulation takes about 0.010 of
+    // arousal from each. The two profiles rest at different arousal (hostile-labile 0.040, neutral 0.100, from the
+    // disposition axes), and the assertion compared levels. As a change from its own resting level hostile-labile's
+    // arousal rises more (0.131 against 0.115) and it feels the insult more (0.567 against 0.480, the derived negative
+    // reactivity). The old pass came from the first tick only: the hostile reproach (0.650) crossed the coping
+    // opportunity threshold (0.6), and the scripted coping reply, listing no remaining emotions, removed the
+    // low-arousal reproach from the mood centre and left anger: arousal 0.351 without regulation, 0.550 with.
+    // Property, restated from the source (Larsen & Ketelaar 1991, confirmed: neuroticism goes with a stronger
+    // response to negative induction, a change, not a level): the hostile-labile agent feels the insult more and its
+    // arousal rises further above its own resting level. The difference in arousal rise is small in this unwired run
+    // (0.016), because hostile-labile habituates faster (rate 0.34 from the bold axis and impulsivity, against 0.20).
     @Test
     void hostileLabileReactsMoreToTheInsult() {
-        assertThat(v(Profiles.HOSTILE_LABILE, "rep.A_max")).isGreaterThan(v(Profiles.NEUTRAL, "rep.A_max") + 0.05);
+        assertThat(v(Profiles.HOSTILE_LABILE, "rep.intensity_1")).isGreaterThan(v(Profiles.NEUTRAL, "rep.intensity_1") + 0.05);
+        assertThat(v(Profiles.HOSTILE_LABILE, "rep.A_max") - v(Profiles.HOSTILE_LABILE, "idle.A"))
+                .isGreaterThan(v(Profiles.NEUTRAL, "rep.A_max") - v(Profiles.NEUTRAL, "idle.A"));
+    }
+
+    // With interaction dynamics wired, hostility and lability raise irritation faster and hold it longer (rationale,
+    // temporal dynamics section 4). Under continued provocation by the same person the high-trait-anger agent should
+    // stay angrier: high trait anger goes with ruminative attention to hostile thoughts and less effortful control of
+    // them (Wilkowski & Robinson 2008, abstract), and rumination about a provocation sustains anger (Bushman et al.
+    // 2005). So the 50th insult is felt more by hostile-labile than by neutral, and its arousal rises further.
+    @Test
+    void wiredHostileLabileStaysAngrierUnderRepeatedProvocation() {
+        assertThat(v(Profiles.HOSTILE_LABILE, "repw.intensity_50")).isGreaterThan(v(Profiles.NEUTRAL, "repw.intensity_50"));
+        assertThat(v(Profiles.HOSTILE_LABILE, "repw.A_max") - v(Profiles.HOSTILE_LABILE, "idle.A"))
+                .isGreaterThan(v(Profiles.NEUTRAL, "repw.A_max") - v(Profiles.NEUTRAL, "idle.A"));
     }
 }

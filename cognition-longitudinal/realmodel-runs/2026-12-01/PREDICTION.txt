@@ -1,0 +1,5 @@
+Written before any call (2026-11-29, before IrritationArcTest run). Wired interaction dynamics, 12 identical insults from mara 1/min, real appraisal (haiku), 3 runs per profile.
+P1: mean felt peak at the 12th insult >= mean felt peak at the 1st - 0.05, for NEUTRAL and HOSTILE_LABILE.
+P2: mean felt peak at the 12th: HOSTILE_LABILE > NEUTRAL > BOLD_CALM.
+P3: effective irritation toward mara after the 12th: HOSTILE_LABILE > NEUTRAL > BOLD_CALM.
+P4: from the 8th insult on, the peak emotion is ANGER (the standing-irritation floor or appraised anger) in >= 2 of 3 runs for each profile.

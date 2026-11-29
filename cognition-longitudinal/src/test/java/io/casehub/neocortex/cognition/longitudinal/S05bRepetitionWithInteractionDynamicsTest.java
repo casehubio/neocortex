@@ -81,14 +81,15 @@ class S05bRepetitionWithInteractionDynamicsTest {
         assertThat(a.d(N - 1, "peak_intensity")).isLessThan(0.02);
     }
 
-    // FINDING 23 (scripted vectors re-based on recorded real-model replies): with interaction dynamics the insult
-    // still sensitises at first (0.48 -> 0.62 by the 6th, 0.60 at the 11th) but then falls below the first:
-    // 0.54 at the 21st, 0.47 at the 31st, 0.40 at the 41st, 0.35 at the 50th (first - 0.05 = 0.43). On the vector
-    // before the re-basing it went 0.56 -> 0.74 and was still 0.67 at the 50th. The re-based insult is milder
-    // (relevance 0.60 against 0.80, novelty 0.30 against 0.50, conduciveness -0.50 against -0.60), so the
-    // irritation it builds no longer holds the response up against habituation over 50 repetitions. Whether the
-    // property should hold for a milder insult is not settled; no source read gives a size for sensitisation.
-    @org.junit.jupiter.api.Disabled("FINDING 23: wired, the 50th re-based insult is felt at 0.35 against 0.48 for the first (see comment)")
+    // Was FINDING 23 (scripted vectors re-based on recorded real-model replies): the 50th insult was felt at 0.35
+    // against 0.48 for the first. Trace (Findings2223TraceTest): irritation built (0.15 -> 0.84) and patience wore
+    // (1.0 -> 0.26), but the felt response is the anger family, and standing irritation reached it only as a gain on
+    // the habituating reproach (and as anger when the appraisal held no anger-family emotion at all), so a reproach
+    // habituated to 0.35 took the standing anger down with it; the agent would have felt 0.59 anger with no reproach
+    // at all. Fixed: irritation voiced as anger is a floor on the anger the act produces (InteractionModulation.amplify).
+    // The property, as dual-process theory and the triggered-displaced-aggression findings support it: the specific
+    // evaluation may habituate, but under continued provocation the standing state holds the response up, so the
+    // 50th insult from the same person is not felt less than the first; it is felt as the anger of the standing state.
     @Test
     void wiredTheRepeatedInsultDoesNotFadeAway() {
         // sensitisation: the 50th insult from the same person is felt at least as strongly as the first
@@ -123,5 +124,30 @@ class S05bRepetitionWithInteractionDynamicsTest {
         assertThat(c.d(N - 1, "irritation")).isGreaterThan(c.d(4, "irritation") + 0.1).isLessThan(0.9);
         assertThat(c.d(N - 1, "patience")).isLessThan(c.d(4, "patience")).isGreaterThan(0.05);
         assertThat(c.d(N - 1, "peak_intensity")).isLessThan(0.9);
+    }
+
+    // The slow state, not only the spike: after a run of insults a mild provocation from the same person is felt
+    // more than the same mild provocation met with no history. Provocation lowers the threshold for the next one:
+    // a mild trigger after a provocation produces more aggression than the same trigger alone (triggered displaced
+    // aggression, Miller, Pedersen, Earleywine & Pollock 2003; rumination about the provocation strengthens it,
+    // Bushman, Bonacci, Pedersen, Vasquez & Miller 2005, where the trigger had no effect on unprovoked participants).
+    @Test
+    void wiredAMildProvocationAfterTheInsultsIsFeltMoreThanWithoutThem() {
+        double fresh = mildAfter(0);
+        double after = mildAfter(20);
+        Report.println(String.format(Locale.ROOT, "S05b mild provocation: fresh %.3f, after 20 insults %.3f", fresh, after));
+        assertThat(after).isGreaterThan(fresh + 0.05);
+    }
+
+    static double mildAfter(int insults) {
+        var model = Situations.register(new ScriptedModel());
+        var p = new LongRunPipeline(model, CognitionConfig.all(), true);
+        p.addAgent(AGENT, Profiles.NEUTRAL);
+        p.initialiseCaps(AGENT);
+        for (int i = 0; i < insults; i++) {
+            p.step(AGENT, MINUTE, Situations.same(Situations.AVERSIVE, Situations.T_AVERSIVE), "mara");
+        }
+        p.step(AGENT, MINUTE, Situations.same(Situations.MILD_NEG, Situations.T_MILD_NEG), "mara");
+        return ((Number) p.snapshot(AGENT, "mara").get("peak_intensity")).doubleValue();
     }
 }

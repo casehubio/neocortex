@@ -28,9 +28,10 @@ import java.util.List;
  *   <li>{@link #amplify} — after habituation. The anger family is raised by sensitisation, by
  *       accumulated irritation and, under provocation, by depletion, sharing one bounded extra
  *       gain and scaled relative to each emotion's own intensity, so a faint emotion stays
- *       faint; when a provoking act meets standing irritation and the appraisal produced no
- *       anger-family emotion, irritation itself is expressed as anger, at most as strong as the
- *       act's provocation. Interest and joy are damped by boredom.</li>
+ *       faint; when a provoking act meets standing irritation, irritation itself is expressed as
+ *       anger, at most as strong as the act's provocation, as a floor on the anger the act
+ *       produces (whatever other anger-family emotion the appraisal holds). Interest and joy are
+ *       damped by boredom.</li>
  * </ol>
  */
 public final class InteractionModulation {
@@ -130,10 +131,8 @@ public final class InteractionModulation {
         double gain = angerGain(a, p, config);
         double damp = 1.0 - BOREDOM_DAMPING * a.boredom();
         var out = new ArrayList<CognitiveEmotion>(result.emotions().size() + 1);
-        boolean anyAnger = false;
         for (var e : result.emotions()) {
             if (InteractionDynamics.ANGER_FAMILY.contains(e.type())) {
-                anyAnger = true;
                 out.add(scaled(e, raise(e.intensity(), gain)));
             } else if ((e.type() == EmotionType.INTEREST || e.type() == EmotionType.JOY) && damp < 1.0) {
                 out.add(scaled(e, e.intensity() * damp));
@@ -141,16 +140,34 @@ public final class InteractionModulation {
                 out.add(e);
             }
         }
-        if (!anyAnger && p.provocation() >= INJECT_PROVOCATION
-            && a.effectiveIrritation() >= INJECT_IRRITATION) {
-            // Irritation voiced as anger is no stronger than the act that provoked it: the
+        if (p.provocation() >= INJECT_PROVOCATION && a.effectiveIrritation() >= INJECT_IRRITATION) {
+            // Standing irritation voiced as anger, no stronger than the act that provoked it: the
             // provocation sets the scale and irritation (raised by sensitisation) the share of it.
+            // It is a floor on the anger the act produces, whatever else the appraisal holds: the
+            // state process contributes to the response alongside the habituating pathway (dual-
+            // process theory, Groves & Thompson 1970), so a stimulus-specific emotion that has
+            // habituated does not take the standing anger with it. Before, the floor applied only
+            // when the appraisal gave no anger-family emotion, so a weak reproach suppressed it
+            // (finding 23). A floor, not a sum: the amplified pathway already carries irritation
+            // in its gain, and adding the two would count irritation twice. Design choice.
             double sens = 1.0 + sharedExtra(config.sensitisationCeiling()
                                             * (1.0 - Math.exp(-SENSITISATION_RATE * a.sensitisation())));
             double intensity = p.provocation() * raise(a.effectiveIrritation(), sens);
             if (intensity > 0.01) {
-                out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
-                                             EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));
+                int at = -1;
+                for (int k = 0; k < out.size(); k++) {
+                    if (out.get(k).type() == EmotionType.ANGER && (at < 0 || out.get(k).intensity() > out.get(at).intensity())) {
+                        at = k;
+                    }
+                }
+                if (at < 0) {
+                    out.add(new CognitiveEmotion(EmotionType.ANGER, intensity, subjectId, now,
+                                                 EmotionSource.INTRINSIC, AlmaPadTable.project(EmotionType.ANGER, intensity)));
+                } else if (out.get(at).intensity() < intensity) {
+                    var existing = out.get(at);
+                    out.set(at, new CognitiveEmotion(EmotionType.ANGER, intensity, existing.subjectId(), existing.onset(),
+                                                     existing.source(), AlmaPadTable.project(EmotionType.ANGER, intensity)));
+                }
             }
         }
         return new AppraisalResult(out, result.actionTendencies(), result.updatedHabituation(),

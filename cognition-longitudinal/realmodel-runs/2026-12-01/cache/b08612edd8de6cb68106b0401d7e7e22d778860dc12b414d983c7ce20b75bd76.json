@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.71\n- autonomy: 0.24\n- competence: 0.20\n- curiosity: 0.03\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.33, arousal=0.42, dominance=-0.19\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"There's a small loosening in my chest, like a knot easing before I've fully named it. I can see the way forward, and that matters more to me than I expected, given how stuck I've been feeling. I'd like to share the next step with the people I'm working with rather than settle it alone.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": 0.55,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.7,\n    \"other-agency\": 0.1,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"approach\": \"the next step\",\n    \"attending\": \"the plan and how it fits with others' input\"\n  }\n}",
+  "latencyMs" : 8721,
+  "apiMs" : 4760,
+  "inputTokens" : 3252,
+  "outputTokens" : 859,
+  "costUsd" : 7.7304E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.78\n- autonomy: 0.37\n- competence: 0.21\n- curiosity: 0.31\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.08, arousal=0.40, dominance=0.73\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating",
+  "reply" : "{\"narrative\": \"I can feel my footing here, a settled sense that the next step is mine to find. There's a quiet pull toward working it out with others rather than alone, but I'm not reaching for anyone yet. It's a calm, slightly eager readiness to move forward.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.5, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.35, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.1, \"still-to-come\": 0.8}, \"action_targets\": {\"approach\": \"the next step to take\", \"attending\": \"the options available for what to do next\"}}",
+  "latencyMs" : 4684,
+  "apiMs" : 1832,
+  "inputTokens" : 3250,
+  "outputTokens" : 240,
+  "costUsd" : 4.6314E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.78\n- autonomy: 0.37\n- competence: 0.19\n- curiosity: 0.31\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.03, arousal=0.35, dominance=0.63\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating",
+  "reply" : "{\"narrative\": \"I feel a settled, slightly energised pull to just keep moving: I have a sense of where to go next and I want to get on with it. I'd rather be doing this with someone than alone, but I don't need anyone's sign-off to take the next step.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.45, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.35, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.8, \"other-agency\": 0.1, \"still-to-come\": 0.7}, \"action_targets\": {\"approach\": \"the next step in the work\", \"attending\": \"the next step and whoever I'm working with\"}}",
+  "latencyMs" : 5340,
+  "apiMs" : 1872,
+  "inputTokens" : 3254,
+  "outputTokens" : 241,
+  "costUsd" : 4.6444E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

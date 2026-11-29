@@ -54,6 +54,23 @@ class BoundedInteractionDynamicsTest {
     }
 
     @Test
+    void standingAngerStaysBoundedOverThreeHundredProvocations() {
+        // The floor on anger from standing irritation (finding 23) is bounded by the act's provocation and below 1.
+        var h = new InteractionHarness();
+        double strongest = 0.0;
+        for (int i = 0; i < 300; i++) {
+            AppraisalResult r = h.turn("alice", "bob", DEMAND, Duration.ofMinutes(1));
+            for (var e : r.emotions()) {
+                assertThat(e.intensity()).as("turn %d %s", i + 1, e.type()).isFinite().isBetween(0.0, 0.999);
+            }
+            strongest = Math.max(strongest, angerFamily(r));
+        }
+        System.out.printf("[bounded] 300 demands: strongest anger-family %.3f%n", strongest);
+        assertThat(h.pattern("alice", "bob").effectiveIrritation()).isLessThan(1.0);
+        assertThat(strongest).isLessThan(0.999);
+    }
+
+    @Test
     void aNeutralRemarkRepeatedAfterAStreamOfProvocationsNeverBecomesAnger() {
         var h = new InteractionHarness();
         for (int i = 0; i < 30; i++) {h.turn("alice", "bob", DEMAND, Duration.ofMinutes(1));}

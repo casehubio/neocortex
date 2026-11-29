@@ -1112,6 +1112,65 @@ Closed: **FINDING 21** (S10 `moodIsBelowZeroRightAfterTheBetrayal`). The propert
 
 Real-model tests in this module: unchanged in what they ask; they use the old vectors for their scripted arcs. Their first-tick cells replay exactly; arc cells recorded before the bridge change do not (the pre-repair mood in the arc moved), so a rerun of those would make new calls.
 
+## Since this audit: findings 22 and 23
+
+Both traced tick by tick before anything was changed (`Findings2223TraceTest`, run with `-Dtrace=true`: NEUTRAL, HOSTILE_LABILE and ANXIOUS_CAUTIOUS; vectors before and after the re-basing; interaction dynamics off and on; regulation and coping on and off).
+
+### Finding 22 (S07, hostile-labile less aroused than neutral under the insult)
+
+**Trace.** The re-based insult (controllability 0.40, on the fear limit) maps to FEAR 0.15 + DISTRESS 0.15 + REPROACH 0.48 for neutral; the negative reactivity gain (1.28) takes hostile-labile to 0.188 / 0.188 / 0.567. No anger for any profile (before the re-basing: ANGER 0.48 / 0.567 at controllability 0.60). Habituation: neutral rate 0.20, hostile-labile 0.34 (bold axis, Impulsivity), so by the 8th insult 0.23 against 0.16 (unwired). Mood: hostile-labile rests at A 0.040, P +0.10; neutral at A 0.100, P 0.0. Regulation: neutral pinned to attentional deployment by the CAPS cascade (strongest output 0.394 ≥ 0.3); hostile-labile below it (0.260), predictor no pick, the scripted model's free default (cognitive change); every scripted strategy has effectiveness 0.5. Effort 0.129 / 0.191 on the first insult; pool charge 0.008 / 0.013.
+
+| run (re-based, unwired, 12 insults) | A max | P min | arousal rise from rest |
+|---|---|---|---|
+| neutral, regulation on | 0.215 | −0.150 | 0.115 |
+| neutral, regulation off | 0.225 | −0.193 | 0.125 |
+| hostile-labile, regulation on | 0.171 | −0.071 | 0.131 |
+| hostile-labile, regulation off | 0.181 | −0.115 | 0.141 |
+
+Regulation does not invert the order: it takes about 0.010 of arousal from each. The order comes from the resting levels. The old pass (0.550 against 0.459) came from the first tick alone: the hostile reproach (0.650, old vector) crossed the coping window (0.6) and the scripted coping reply (PLANNING, no remaining emotions) was read as the reproach gone; removing it from the mood centre left anger, arousal 0.351 → 0.550. Neutral's reproach (0.56) never entered coping.
+
+**Real model, from the recordings (no new calls).** Personality acts inside a real appraisal: the hostile-labile insult has controllability +0.22 and urgency +0.31 and is anger in 4 of 5 trials (fear 5 of 5 with the personality text removed; one small model, n = 5 per cell). The scripted S07 gives every profile the same vector, so it cannot show that.
+
+**Literature (searched 2026-11-29).** Confirmed earlier: Larsen & Ketelaar 1991 (stronger response to negative induction, a change), Gross & John 2003 (less habitual reappraisal in high neuroticism), Sheppes et al. 2011. Found now: Wilkowski & Robinson 2008 (*PSPR* 12(1), 3–21; abstract: high trait anger, less effortful control of hostile thoughts); Ng & Diener 2009 (*J. Individual Differences* 30(2); abstract-level, secondary: high neuroticism, less mood repair). Not found: any study showing that high neuroticism lowers the success of instructed reappraisal; one laboratory study (n = 76) found none (r ≈ −0.05). Established: personality changes how much and how willingly people regulate. Not established: that it changes how well a strategy works.
+
+**Diagnosis.** (c) and (d). The assertion compared absolute arousal across profiles that rest at different levels; the scripted scenario has no appraisal bias, and runs without interaction dynamics, where hostility acts on repeated provocation. Not (a): neither the onset threshold nor regulation effectiveness produces the order. No regulation code changed. The note "high neuroticism → higher α" on `DEFAULT_ALPHA` had no source and contradicts Ng & Diener; it is removed (α stays one design constant).
+
+**Restated properties (enabled).** `hostileLabileReactsMoreToTheInsult`: felt first insult 0.567 > 0.480 + 0.05, and arousal rise from rest 0.131 > 0.115 (small, 0.016; stated in the test). New, `wiredHostileLabileStaysAngrierUnderRepeatedProvocation` (Wilkowski & Robinson 2008; Bushman et al. 2005): with interaction dynamics wired, the 50th insult felt 0.617 against neutral 0.587, arousal rise 0.721 against 0.659. It failed before the fix for 23 (0.268 against 0.350).
+
+### Finding 23 (S05b, the repeated insult fading under interaction dynamics)
+
+**Trace** (NEUTRAL, re-based, wired; provocation `p`, sensitising weight `w`, irritation E, patience): insult 1: `p` 0.450, `w` 0.450, E 0 → 0.152, patience 1.0 → 0.965, felt 0.480; 6th: `p` 0.512, `w` 0.667, E 0.709, felt 0.616; 20th: `p` 0.595, `w` 0.812, E 0.832, patience 0.323, felt 0.544; 50th: `p` 0.612, `w` 0.829, E 0.838, patience 0.255, felt 0.350. The slow state builds and stays; the felt response falls because the reproach habituates with effective repetitions `0.98·n·(1 − w)` (8 by the 50th) and standing irritation reached the response only as a bounded gain on that habituating reproach (and as anger only when the appraisal held no anger-family emotion). On the vectors before the re-basing the same happens more slowly (`w` 0.925, 0.748 at the 10th, 0.641 at the 50th). The CAPS inputs and regulation do not enter the felt intensity; the pool stays below 0.013.
+
+**Real model, from the recordings.** Across 8 identical insults (unwired, 12 arcs, 2026-11-29b Q3) the raw appraisal does not weaken: conduciveness −0.53 → −0.70, controllability 0.42 → 0.30, raw peak 0.46–0.51 at the 1st, 0.64–0.68 from the 2nd. The fall in the felt response (about −0.03 per step) is downstream: habituation. The input is flat or worsening; the mechanics bring it down.
+
+**Literature.** Dual-process theory (Groves & Thompson 1970, *Psych. Review* 77(5), 419–450; content from secondary descriptions): the response combines a decremental pathway process and a state process; for a strong enough stimulus habituation may be preceded by transient sensitisation or replaced by enduring sensitisation. Triggered displaced aggression (Miller, Pedersen, Earleywine & Pollock 2003, *PSPR* 7(1), 75–97; secondary): a mild trigger after a provocation draws more aggression. Rumination sustains it (Bushman, Bonacci, Pedersen, Vasquez & Miller 2005, *JPSP* 88, 969–983; abstract-level). Established: the state process contributes on its own, and provocation lowers the threshold for the next. Not given by any source read: whether the 50th identical insult is felt more than the 1st; the theory allows both a rise-then-fall and an enduring rise.
+
+**Diagnosis.** (a): standing irritation could not outlast the habituation of the emotion it was attached to, and adding a weak anger-family emotion lowered the anger (no reproach: anger 0.592; with a 0.2 reproach: 0.36, same state). Principle violated: the state process contributes alongside the pathway, and more appraised anger never means less felt anger. Also (c) in part: the "50th ≥ 1st" property is not given by the literature as such.
+
+**Fix** (`InteractionModulation.amplify`). Irritation voiced as anger, `p · (1 − (1 − E)^(1 + e_S))`, is a floor on ANGER whatever else the appraisal holds (before: only when it held no anger-family emotion). Bounded by `p` and below 1; continuous in E and `p` above the existing gates (`p` ≥ 0.1, E ≥ 0.15); a stronger appraised anger keeps its amplified value; irritation counted once (the larger of the two routes, not a sum). Labels: direction from Groves & Thompson, Miller et al., Bushman et al.; floor-not-sum a design choice; no new constant. No new state (save point unchanged). No new personality term, so no neutral-profile identity to keep beyond: every unwired CSV is identical to the bit.
+
+**Tests** (written first and seen failing: `StandingIrritationAsAngerTest.aWeakReproachDoesNotLowerTheAngerStandingIrritationProduces` failed at 0.000 against 0.592; S05b `wiredTheRepeatedInsultDoesNotFadeAway` and S07 `wiredHostileLabileStaysAngrierUnderRepeatedProvocation` were run with the change reverted and failed: 0.350 against 0.43, 0.268 against 0.350). Also: monotone in E and `p` and bounded by `p`; stronger appraised anger unchanged; the no-anger-family branch unchanged to the bit; nothing below the gates; 300 provocations bounded (strongest anger-family 0.947 < 0.999). New in S05b: `wiredAMildProvocationAfterTheInsultsIsFeltMoreThanWithoutThem` (Miller et al. 2003): the dismissal from mara felt 0.089 fresh, 0.298 after 20 insults (0.230 before the fix; it already held).
+
+**Before → after (S05b C, wired, neutral).** Felt insult 1st 0.480 → 0.480; 6th 0.616 → 0.616; 21st 0.537 → 0.571 (now ANGER); 31st 0.469 → 0.583; 41st 0.404 → 0.586; 50th 0.350 → 0.587. Irritation and patience unchanged (0.838, 0.255 at the 50th). Arousal max 0.440 → 0.736; pleasure min −0.335 → −0.616 (the added anger moves the mood centre: ALMA anger arousal +0.59 against reproach −0.1). Pool at the 50th 0.0013 → 0.0074. Memories +15. During the neutral remarks after the insults nothing changed in the asserted properties.
+
+**S07 wired, 50th insult (before → after).** Neutral 0.350 → 0.587, hostile-labile 0.268 → 0.617, bold-calm 0.085 → 0.528, anxious-cautious 0.707 → 0.707. Arousal rise from rest: 0.348 → 0.659, 0.374 → 0.721, 0.237 → 0.425, 0.427 → 0.656. Personality stays ordered, but the spread at the 50th narrows (0.08–0.71 → 0.53–0.71): under 50 provocations a minute apart every profile's irritation approaches the same level, and the floor follows irritation and provocation.
+
+### Real-model check (2026-12-01 run)
+
+12 identical insults from mara one a minute, interaction dynamics wired, real appraisal, everything else scripted; NEUTRAL, HOSTILE_LABILE, BOLD_CALM; 3 runs each (`IrritationArcTest`, skipped without `-Drealmodel=true`). 140 uncached calls (108 appraisals, 32 coping re-appraisals); one small model (`claude -p --model haiku`). Recordings in `cognition-longitudinal/realmodel-runs/2026-12-01/` with the prediction written before the run (`PREDICTION.txt`).
+
+| profile | felt 1st | felt 4th | felt 8th | felt 12th | irritation 12th | runs with ANGER the peak at ≥ 1 row from the 8th |
+|---|---|---|---|---|---|---|
+| neutral | 0.405 ± 0.068 | 0.803 | 0.875 | 0.893 ± 0.015 | 0.856 | 2 of 3 (1 row of 5 in each) |
+| hostile-labile | 0.703 ± 0.037 | 0.855 | 0.869 | 0.805 ± 0.045 | 0.882 | 3 of 3 (1–2 rows) |
+| bold-calm | 0.406 ± 0.058 | 0.591 | 0.643 | 0.683 ± 0.006 | 0.744 | 3 of 3 (1–4 rows) |
+
+Prediction → outcome: P1 (12th ≥ 1st − 0.05 for neutral and hostile-labile) held (0.893 vs 0.405; 0.805 vs 0.703). P2 (12th: hostile > neutral > bold) did not hold: neutral 0.893 > hostile 0.805 > bold 0.683; over insults 4–12 hostile 0.859, neutral 0.843, bold 0.629. P3 (irritation hostile > neutral > bold) held. P4 (ANGER the peak from the 8th insult on) did not hold: the peak stays REPROACH in most rows (amplified to 0.8–0.9 by the gain); the floor shows as an ANGER beside it (neutral 0.72 at the 8th, 0.91 at the 12th, with a raw appraisal that gave no anger). Read: with a real appraiser the response does not fade and the agents are not endlessly patient; hostile-labile starts far above neutral (0.70 vs 0.41) but neutral catches up by the 4th insult, because both reach the shared amplification headroom (a reproach of 0.64 raw at a gain near 2 is 0.87). Bold-calm stays lower throughout. n = 3, one model; not validation.
+
+### Every longitudinal property that moved
+
+Only S05b's wired run and S07's new wired runs changed; every other scenario CSV is identical to the bit. Enabled: finding 22 (restated), finding 23. New: S05b `wiredAMildProvocationAfterTheInsultsIsFeltMoreThanWithoutThem`, S07 `wiredHostileLabileStaysAngrierUnderRepeatedProvocation`. Nothing stopped holding. Remaining disabled: FINDING 24 (S11, a regulation-derived goal kept after its emotion). Open, not a test: in the real-model run, hostile-labile and neutral converge after a few insults (shared amplification headroom); the scripted coping outcome that reads an empty list of remaining emotions as the peak emotion gone (finding 22's old pass) is a scripted-reply artefact whose handling in `applyDirectCopingOutcome` (absent ≠ zero) was not changed.
+
 ## 5. Reproducing
 
 ```bash

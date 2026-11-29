@@ -122,7 +122,11 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     static final double BASELINE_INTENSITY = 0.3;
     // Bosse et al. 2010 — maximum possible discrepancy from baseline
     static final double D_MAX = 1.0 - BASELINE_INTENSITY;
-    // Default willingness to regulate (α_n in Bosse). Personality-dependent: high neuroticism → higher α.
+    // Default willingness to regulate (α_n in Bosse). The same for every agent: a design choice. The earlier note here
+    // ("high neuroticism → higher α") had no source and the reading found points the other way: high neuroticism goes
+    // with less repair of negative mood (Ng & Diener 2009, abstract-level), and high trait anger with less effortful
+    // control of hostile thoughts (Wilkowski & Robinson 2008, abstract). Not implemented: the trace of finding 22
+    // showed regulation is not what orders the profiles (longitudinal audit, "findings 22 and 23").
     static final double DEFAULT_ALPHA = 0.5;
     /**
      * How far an emotion is above the intensity regulation is trying to bring it to. In Bosse,

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.22\n- autonomy: 0.39\n- competence: 0.27\n- curiosity: 0.30\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.54, arousal=0.69, dominance=0.59\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -1.00. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 11 times in a row. mara turned sharp right after you were sharp with them. You are angry with mara. Your patience with mara is nearly gone. You are short-tempered.",
+  "reply" : "{\n  \"narrative\": \"Mara made a fool of me in front of everyone, and the heat goes straight up my neck. Part of me wants to make them pay for it right now, and part of me is stung that my standing in this room just slipped. Eleven repeats of the same line is grating, and I'm still a little curious what Mara is actually after.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara\",\n    \"dominance\": \"the public exchange with Mara\",\n    \"attending\": \"Mara's repeated line and what Mara wants\"\n  }\n}",
+  "latencyMs" : 7707,
+  "apiMs" : 4322,
+  "inputTokens" : 3483,
+  "outputTokens" : 839,
+  "costUsd" : 8.0924E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

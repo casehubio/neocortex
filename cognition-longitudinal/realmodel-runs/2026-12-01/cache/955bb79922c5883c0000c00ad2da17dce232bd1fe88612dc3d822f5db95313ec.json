@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.39\n- competence: 0.31\n- curiosity: 0.33\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.44, arousal=0.80, dominance=0.33\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.73. You have no trust left in mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nmara has said the same thing 3 times in a row. mara turned sharp right after you were sharp with them. Things with mara have been getting more heated. You are angry with mara. Your patience with mara is wearing thin. You are short-tempered.",
+  "reply" : "{\"narrative\": \"Mara did it again, the same line three times, and then the public jab, in front of everyone. My chest is hot and tight and I want to snap back and make them feel small. I don't trust a word from them now, and I'm not going to sit quietly and take it.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.7, \"internal-standards\": 0.5, \"external-standards\": 0.3, \"self-agency\": 0.2, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"Mara's standing in front of the group\", \"rejection\": \"Mara and their remarks\", \"approach\": \"a sharp counter that restores my standing\"}}",
+  "latencyMs" : 6289,
+  "apiMs" : 2021,
+  "inputTokens" : 3498,
+  "outputTokens" : 275,
+  "costUsd" : 5.302400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

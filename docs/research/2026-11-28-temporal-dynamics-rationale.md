@@ -287,9 +287,33 @@ together approach `H` without passing it. The earlier form multiplied them,
 `(1 + e_S)(1 + e_E)(1 + e_d)`, which three moderate states compounded to a gain near six and which
 took a 0.56 reproach to 0.99. The raise form scales an emotion relative to its own intensity, so at
 the largest gain a 0.56 emotion becomes at most 0.81 and a faint one stays faint. When a provoking
-act (`p ≥ 0.1`) meets standing irritation (`E ≥ 0.15`) and the appraisal produced no anger-family
-emotion, irritation is voiced as anger at `p · (1 − (1 − E)^(1 + e_S))`: never stronger than the
-act's own provocation. The headroom `H = 1` and the composition rule are design choices. Basis: published finding for the direction
+act (`p ≥ 0.1`) meets standing irritation (`E ≥ 0.15`), irritation is voiced as anger at
+`p · (1 − (1 − E)^(1 + e_S))`: never stronger than the act's own provocation. This is a floor on the
+anger the act produces: an ANGER emotion below it is raised to it, and one is added when there is
+none; an appraised anger above it keeps its amplified value.
+
+**Why a floor, and why not only when the appraisal has no anger (finding 23).** Until 2026-11-29 the
+floor applied only when the appraisal held no anger-family emotion. The long-run trace (re-based
+insult, NEUTRAL, wired, one a minute) showed irritation building 0.15 → 0.84 by the 20th insult and
+patience 1.0 → 0.26, while the felt response went 0.48 → 0.62 (6th) → 0.35 (50th): the reproach
+habituates (effective repetitions grow as `0.98·n·(1 − w)`, `w` ≤ 0.83 here because `p` ≤ 0.61), and
+the bounded gain (at most 2 in the raise form) cannot hold a habituating pathway up. The standing
+state reached the response only as a gain on that pathway, so a weak reproach suppressed it: with the
+same state (`E` 0.84, `S` 5.2, `p` 0.61) an appraisal with no anger-family emotion gave anger 0.592,
+one that also held a 0.2 reproach gave 0.36 (`StandingIrritationAsAngerTest`). Adding a weak emotion
+lowered the anger: a defect of form, independent of the vectors. Dual-process theory describes the
+response as the combination of a decremental, stimulus-specific process and a state process, and for a
+sufficiently strong stimulus habituation may be preceded by transient sensitisation or replaced by
+enduring sensitisation (Groves & Thompson 1970; confirmed bibliographically, content from secondary
+descriptions found 2026-11-29). Provocation lowers the threshold for the next provocation (triggered
+displaced aggression, Miller, Pedersen, Earleywine & Pollock 2003, PSPR 7, 75–97, bibliographic and
+secondary) and rumination about it sustains anger (Bushman, Bonacci, Pedersen, Vasquez & Miller 2005,
+JPSP 88, 969–983, abstract-level: a mild trigger produced displaced aggression only after a
+provocation). Basis for the floor: published model and findings for the direction (the state
+contributes on its own); a floor rather than a sum is a design choice, because the amplified pathway
+already carries irritation in its gain and summing the two would count irritation twice. The floor
+holds no state of its own (nothing new in the save point); outside interaction dynamics nothing
+changes (every unwired long-run CSV is identical to the bit). The headroom `H = 1` and the composition rule are design choices. Basis: published finding for the direction
 (an angry internal state makes aggressive responding more likely, Anderson & Bushman 2002;
 residual arousal intensifies the next reaction, Zillmann 1971; sensitisation raises the response
 to later stimuli, Groves & Thompson 1970); the form and constants are design choices.

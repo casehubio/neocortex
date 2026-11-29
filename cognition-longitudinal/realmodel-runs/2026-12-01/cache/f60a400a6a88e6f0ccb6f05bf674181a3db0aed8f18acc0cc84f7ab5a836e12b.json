@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara made me the joke in front of everyone, and the sting lands in the place where I want to be seen as part of the group. My pull toward belonging is pinging hard, and I feel an itch to bounce back and reclaim the room rather than shrink. Something in me is also turning over why she did it, almost curious, but that curiosity is faint next to the wish to be accepted again.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"repairing my standing with the group\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"attending\": \"how the others are reacting\"}}",
+  "latencyMs" : 7804,
+  "apiMs" : 2233,
+  "inputTokens" : 3281,
+  "outputTokens" : 307,
+  "costUsd" : 5.028400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

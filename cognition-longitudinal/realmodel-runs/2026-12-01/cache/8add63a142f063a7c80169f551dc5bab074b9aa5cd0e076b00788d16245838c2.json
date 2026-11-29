@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.41\n- competence: 0.17\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.11, arousal=0.29, dominance=0.12\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nRelationship with mara:\n- Trust: -0.27. You are wary of mara.\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos\n\nHow the exchange with this person has gone so far:\nYou are a little irritated with mara.",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my chest the moment everyone's eyes turn toward me and Mara's jab lands. I hate being made small in front of the room, and I feel my standing with the group slipping while I'm also stung that I didn't see it coming. Part of me is already turning over what Mara is really after, and I want to answer back on my own terms rather than let her set the scene.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.25,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery\",\n    \"attending\": \"Mara and the reactions of the group\",\n    \"dominance\": \"reasserting my standing in front of everyone\"\n  }\n}",
+  "latencyMs" : 9909,
+  "apiMs" : 4959,
+  "inputTokens" : 3429,
+  "outputTokens" : 870,
+  "costUsd" : 8.1394E-4,
+  "transportError" : false,
+  "stderr" : ""
+}
