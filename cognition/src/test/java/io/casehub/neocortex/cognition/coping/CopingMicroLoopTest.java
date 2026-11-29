@@ -323,4 +323,42 @@ class CopingMicroLoopTest {
             }
         };
     }
+
+    // A re-appraisal that states nothing (failed or empty reply: no checks, no emotions) is no
+    // evidence that the emotion is gone; absent is not zero. The emotion keeps its pre-coping
+    // intensity (longitudinal audit, finding 22's old pass: a 0.650 reproach vanished on the
+    // first tick because the re-appraisal came back empty).
+    @Test
+    void aReappraisalThatStatesNothingLeavesTheEmotionAsItWas() {
+        var stubPhase = stubGenerationPhase("I will plan around this.", CopingStrategy.PLANNING);
+        AppraisalStrategy silent = ctx -> AppraisalResult.empty();
+        var loop = new CopingMicroLoop(new CopingStrategyPredictor(), stubPhase, silent);
+
+        var state = loop.execute(
+                context("blocked and frustrated"),
+                result(List.of(emotion(EmotionType.REPROACH, 0.65)), HIGH_CTRL_DIMS),
+                PLANFUL, null, null);
+
+        assertThat(state).isNotNull();
+        assertThat(state.strategiesAttempted()).isNotEmpty();
+        assertThat(state.workingEmotions()).extracting(CognitiveEmotion::type).containsExactly(EmotionType.REPROACH);
+        assertThat(state.workingEmotions().getFirst().intensity()).isEqualTo(0.65);
+        assertThat(state.secDimensions()).isEqualTo(HIGH_CTRL_DIMS);
+    }
+
+    // A re-appraisal that states its checks and maps to no emotion does say the emotion is gone.
+    @Test
+    void aReappraisalThatStatesChecksWithNoEmotionIsTheEmotionGone() {
+        var stubPhase = stubGenerationPhase("I will plan around this.", CopingStrategy.PLANNING);
+        AppraisalStrategy calm = ctx -> new AppraisalResult(List.of(), List.of(), HabituationState.empty(), null,
+                                                            Map.of("relevance", 0.1, "conduciveness", 0.0));
+        var loop = new CopingMicroLoop(new CopingStrategyPredictor(), stubPhase, calm);
+
+        var state = loop.execute(
+                context("blocked and frustrated"),
+                result(List.of(emotion(EmotionType.REPROACH, 0.65)), HIGH_CTRL_DIMS),
+                PLANFUL, null, null);
+
+        assertThat(state.workingEmotions()).isEmpty();
+    }
 }

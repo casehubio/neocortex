@@ -465,6 +465,17 @@ Basis: published model for effort drawing on a limited resource (Hockey 1997, co
 
 **The effort pool recovers with the clock.** Effort spent on regulation and on intense search accumulates in one pool (motivated by Hockey's 1997 compensatory-control framework; the single shared pool is a design choice). The pool restores `recoveryRate` units per minute of clock time, default 0.5, so a fully spent pool of 10 is restored in twenty minutes. Recovery does not depend on how often the host ticks or on which code path a tick takes. The minute as the unit is a design choice. The long-run audit found the earlier per-call recovery never ran for some agents: fatigue of 0.44 was unchanged after 300 quiet minutes.
 
+**How long a regulation lasts (finding 24, 2026-11-29).** A regulation strategy in use is a state of the emotion it
+regulates, not a standing goal. It is current until the next appraised event (which it does not describe) or until its
+emotion is no longer felt (the appraisal's own fading, ten-minute half-life, on the pipeline clock); no new duration.
+A goal formed from a social or environmental strategy ends with it. The social goal is worded as plain description
+("wanting comfort or advice from mara"), not with the regulation narrative (already the appraisal section's felt-state
+wording) or the strategy's enum name. Remaining: the environmental goal's text is the model-supplied
+`environmentalDirective`, which the regulation prompt does not ask to be descriptive.
+
+**Coping re-appraisal that states nothing (2026-11-29).** A re-appraisal with no checks (failed or empty reply) leaves
+the coping state as it was: absent is not zero. One that states its checks and maps to no emotion does end the emotion.
+
 ### 5.5 Who regulates: personality and regulation (finding 22)
 
 The long-run audit's finding 22: under the repeated (re-based) insult the hostile-labile agent's highest arousal was 0.171 against neutral's 0.215, although it felt the insult more (0.567 against 0.480). The candidates were a regulation ceiling (a fixed onset reached sooner by a reactive agent) and a regulation effectiveness that ignores personality. The trace (`Findings2223TraceTest`, `-Dtrace=true`) rules both out as the cause:
@@ -720,6 +731,21 @@ Trust in a specific other is one value per (agent, other) in [0, 1], held by the
 **Graded relationship in the appraisal prompt (shipped).** The appraisal is told the relationship in graded terms, not by the relational schema's role word, in that measured wording: trust on the signed scale the relational schema holds (`2 × trust − 1`, two decimals) followed by the user-model band wording read from trust on [0, 1]; an unrecovered betrayal named as what happened ("You trusted sam until they betrayed you, and that trust has not come back."; held as `betrayedFrom`, no time of the betrayal is held, so no "recently"); intimacy, utility and the schema's description. How well the other is known and how warmly held (§10.5) is not shown to the appraisal; it is shown to the actor by the user-model section. No new thresholds. The role word ("threat" from signed trust ≤ −0.3 until ≥ 0.5) was sticky, added −0.07 to −0.09 of conduciveness beyond the numbers on good and neutral acts, and doubled the between-trial noise (Q2). `resolveRole` and its hysteresis stay for the role's other readers: `RelationalSchemaWriter` and `RelationalSchemaEvolutionPhase` (which maintain it); `EmotionRegulationTickParticipant` (shame context: the regulation sub-model prompt names the role in "Relationally charged shame: The subject (role, intimacy=…)" when intimacy ≥ 0.5 — not changed: it names before whom the shame is felt, not how far they are trusted); `CognitionObservationBuilder` (drive targeting and role-keyed drive descriptions, not printed as a word); and, in `mindmap-intelligence`, `DriveDescriptionGenerationPhase` (role-keyed drive descriptions generated at consolidation; another module, not changed). The system prompt's relationship paragraph was left as measured; it still says the relationship describes "how well they know them and how close they feel", which the block no longer shows (open). Basis: design choice; the direction from the sources above.
 
 **The default switched back to relationship-aware.** Criterion stated before the repair arcs: over 3 repair acts × 5 runs with the shipped wording and the flag on, the mean trust gain per exchange must be below formation (0.029, the build gain at the real model's friendly conduciveness 0.59) and at least 0.75 × the scripted wariness path (0.0226, the scripted repair 0.55 with wariness from the same state). Measured: flag on 0.0278 per exchange (0.0153–0.0324, n = 15; conduciveness 0.20–0.45, mean 0.37); flag off 0.0144 (0.0070–0.0175, n = 15; history applied twice). Met, narrowly: the mean is 0.0012 below formation, about one standard error, and the third repair act (0.0291) is not below it. The default CDI bean is therefore built with `true`. Caveats: the arc declares the strategy relationship-aware from the start, so the scripted apology's gain was also undiscounted (trust at the first repair 0.295 against 0.27); the arcs were recorded before the mood-bridge change (§3), which lowers the pre-repair mood in that arc (P −0.02 against +0.06), so they do not replay under the current code; one model.
+
+**Open: is a binary flag the right design?** Current state: the default is relationship-aware (wariness dropped on a
+good exchange the appraisal sized while reading the relationship); it passed its criterion by about one standard error
+at n = 15 (repair gain per exchange 0.0278 against formation 0.029). The intended single discount is about 0.0226; the
+two settings bracket it (on 0.0278, off 0.0144), so the appraisal carries part of the history, not all or none.
+Derivation: let `f` be the share of the discount the appraisal already applied, `f = (size without relationship −
+size with) / (intended discount)`. The principled design would have wariness supply only `1 − f`. The pipeline cannot
+observe the counterfactual no-relationship appraisal per exchange, so `f` is not estimable online; a per-exchange
+estimate would be a fudge. A fixed complement (`(1 − f̄)·wariness`, `f̄` measured offline from recorded repair arcs and
+stated as a design constant) is honest only if `f̄` is stable across acts and trust levels; otherwise the binary flag
+is the defensible choice. Experiment for a later session (no calls made 2026-11-29): repair arcs re-sampled to n ≥ 30
+per setting (on/off) with the shipped wording; pre-stated criterion: "on" stays only if its mean gain is below
+formation by more than one standard error; then estimate `f̄` per repair act from the same recordings against the
+no-relationship appraisal, and test the fixed complement only if `f̄` varies by less than its own standard error
+across acts.
 
 **Prompt.** The user-model section states how far the character trusts the other ("You trust sam deeply.", "You are wary of sam.") and, after a betrayal, "You trusted sam more before they let you down, and that trust has not come back." The wording bands use the stage cut points (design choice).
 

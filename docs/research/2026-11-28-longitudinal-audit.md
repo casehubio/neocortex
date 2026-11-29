@@ -1218,6 +1218,54 @@ Prediction → outcome (n = 3 per profile): P1 (12th ≥ 1st − 0.05, all four)
 
 **Not settled.** Whether asymptotes under extreme sustained provocation should differ (no source). Whether hostile-labile should habituate to a provocation faster than neutral (the derived rate comes from the bold axis and Impulsivity; no source for provocation). Whether anger duration should differ beyond irritation's leak (contested). FINDING 25.
 
+## Since this audit: findings 24 and 25, coping absent-not-zero, appraisal prompt wording; convergence and relationship history left open
+
+Narrowed session (2026-11-29): bug fixes and analysis only; no model calls.
+
+**Finding 24 (S11, enabled).** Trace: `EmotionRegulationGoalParticipant` turned a social or environmental regulation into a
+goal in the goal orchestrator's per-participant slot and never cleared it (an empty regulation returned early), so the
+goal outlived its emotion for the rest of the run; and `EmotionRegulationTickParticipant.currentResult` kept the last
+regulation while any later appraisal was felt, so the insult's regulation was still "current" through the neutral
+remarks. The goal text was the regulation narrative plus "[target: …]" (with the scripted model, "regulated by
+SOCIAL_SUPPORT_SEEKING"). Fix (first principles: a strategy in use is a state of the emotion it regulates): a fresh
+appraisal ends the earlier regulation (replaced if this one is regulated); the goal is cleared when there is no current
+regulation or the strategy forms none; the social goal is plain description ("wanting comfort or advice from mara",
+one wording per social strategy). No new duration: the end is the next event or the emotion's own fading. Checked: the
+environmental goal's text is the model-supplied directive (not an enum, but not asked to be descriptive; left).
+Tests seen failing first: `aLaterUnregulatedAppraisalEndsTheEarlierRegulation`, `doesNothingWhenNoRegulationResult` /
+`doesNotRegisterGoalForInternalStrategy` (now expect the goal cleared), `socialGoalDescriptionsArePlainDescriptions`;
+`CognitionCoreSocialGoalIntegrationTest` pinned the old wording and was updated.
+
+**Finding 25 (cognition, restated, not a defect).** By the model's own measure the first of the demands is mild
+(provocation 0.24 = anger 0.30 × other-agency 0.80; the second, 0.495, is provoking only because it is asked again).
+Dual-process theory requires an early rise only for a strong stimulus. Restated: a mild repeated demand resists
+habituation (second 0.2985 wired against 0.2580 with plain habituation) without an early rise; a strong provocation
+(anger 0.8, other-agency 1.0, provocation 0.80) is felt more at its second repetition (0.800, 0.866, 0.894, 0.910,
+0.920), through irritation in the anger gain. No code change; both restated tests pass on the current code (not seen
+failing: they characterise, they do not drive a change).
+
+**Coping: absent is not zero.** A coping re-appraisal that states nothing (no checks: failed or empty reply) set the
+working emotions to none, which `applyDirectCopingOutcome` read as the peak emotion gone (finding 22's old pass: a
+0.650 reproach vanished). `CopingMicroLoop.reEvaluate` now leaves the state as it was when the re-appraisal states no
+checks; a re-appraisal that states checks and maps to no emotion still ends it. (The regulation path has no handling to
+copy: a missing `regulatedIntensity` parses as 0.0; noted, not changed.) Test seen failing first.
+
+**Appraisal prompt.** Facet origins that are only a one-word provenance tag (": eidos") are no longer printed; the
+situational marker and real descriptions still are. The system prompt's relationship sentence now matches the block
+(trust from −1 to 1 with a sentence, an unrecovered betrayal, intimacy, utility, a description), and the traits line no
+longer promises grounding descriptions. Both change the user message or system prompt, so **every recorded real-model
+reply before this change will not replay from the cache** (new keys). Tests seen failing first.
+
+**Left open, analysis only:** hostile/neutral convergence (temporal-dynamics rationale §9b: habituation rate is
+per-agent and applies to provocation; the neutral appraisal's worsening coincides with an affiliation jump 0.26 → 0.71,
+falling mood and negative dominance, not separable from the recordings; experiments listed); relationship history in
+the appraisal (cognitive-model rationale §10.4, "Open: is a binary flag the right design?").
+
+**Scenario numbers.** The fixes act only where a regulation was followed by an unregulated appraisal, where a goal came
+from regulation, or where a coping re-appraisal stated nothing; before/after CSVs were not diffed in this session. All
+133 tests in the module pass (40 skipped: real-model tests without `-Drealmodel=true` and the opt-in world probe). No
+`@Disabled("FINDING …")` test remains in `cognition` or `cognition-longitudinal`.
+
 ## 5. Reproducing
 
 ```bash

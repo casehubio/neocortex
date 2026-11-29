@@ -190,3 +190,14 @@ Confirmed by WebSearch (bibliographic record and abstract; full texts not read),
 | Meyer, Dalal & Hermida (2010), *J. Management* 36(1), 121–140 | abstract | situational strength restricts expression of individual differences in behaviour; not used as evidence on felt intensity |
 
 Searched and not cited: Anderson et al. (2008) on steeper escalation for high trait aggression (found only as a secondary description); studies of anger duration by trait anger (supportive adolescent study and a trait-rumination thesis, a null laboratory study with a modified Taylor paradigm, n = 82; found as snippets, so recorded as contested, not cited by name); any study of whether different people's anger converges under extreme sustained provocation (none found).
+
+## Added 2026-11-29: habituation by stimulus class, affiliation after rejection
+
+Searched by WebSearch (quick; bibliographic records and abstracts), cited in the temporal-dynamics rationale §9b:
+
+| Source | Confirmed | Used for |
+|---|---|---|
+| Maner, DeWall, Baumeister & Schaller (2007), *JPSP* 92(1), 42–55, doi 10.1037/0022-3514.92.1.42 | abstract (PubMed 17201541) | exclusion raises the wish to connect with new partners, not with the perpetrators |
+| Suarez & Williams (1989), *Psychosomatic Medicine* 51(4), 404–418, doi 10.1097/00006842-198907000-00004 | bibliographic record | hostility × harassment and reactivity; slower habituation to harassment NOT confirmed |
+
+Not confirmed: Zuckerman 1994 as cited in `CognitiveDerivationEngine` (sensation seeking habituates faster) stays UNVERIFIED; secondary sources describe stronger orienting in high sensation seekers and faster electrodermal habituation to repeated tones (Zuckerman 1979, secondary only), and describe personality correlates of habituation as elusive. No source found for impulsivity or boldness speeding habituation to provocation.

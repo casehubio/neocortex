@@ -79,7 +79,8 @@ class CognitionCoreSocialGoalIntegrationTest {
             assertThat(trace.regulationResult().strategy()).isEqualTo(EmotionRegulationStrategy.SOCIAL_SUPPORT_SEEKING);
             assertThat(goals.currentProposals("agent", "tenant").orElseThrow()).singleElement().satisfies(goal -> {
                 assertThat(goal.goalName()).isEqualTo("social-regulation-social-support-seeking");
-                assertThat(goal.goalDescription()).contains("reassurance", "[target: friend]");
+                // Plain description since finding 24 (was the regulation narrative plus "[target: friend]").
+                assertThat(goal.goalDescription()).isEqualTo("wanting comfort or advice from friend");
                 assertThat(goal.axis()).isEqualTo(DriveAxis.AFFILIATION);
             });
         } else {

@@ -211,4 +211,34 @@ class LlmAppraisalPromptFixesTest {
             assertThat(r.emotions()).extracting("type").contains(EmotionType.FEAR);
         }
     }
+
+    // ------------------------------------------------------------------ origin tags and the system prompt
+
+    // A facet's origin that is only a provenance tag ("eidos") is not a description of the trait and is
+    // not printed; a real description (several words, e.g. the situational marker) still is.
+    @Test
+    void aFacetOriginThatIsOnlyATagIsNotPrinted() {
+        var r = new Recording(REPLY, false);
+        r.strategy.appraise(context(List.of(), List.of(new PersonalityFacet("Hostility", 0.81, "eidos"),
+                                                       new PersonalityFacet("Anxiousness", 0.7, "situational [usual 0.62]"),
+                                                       new PersonalityFacet("Callousness", 0.6, " ")),
+                                    null, null, null));
+        String user = r.users.get(0);
+        assertThat(user).containsPattern("- Hostility \\(0\\.81\\)(\\n|$)").doesNotContain("eidos");
+        assertThat(user).contains("- Anxiousness (0.70): situational [usual 0.62]");
+        assertThat(user).containsPattern("- Callousness \\(0\\.60\\)(\\n|$)");
+    }
+
+    // The system prompt describes the relationship block as it is shown: signed trust with a sentence, an
+    // unrecovered betrayal, intimacy, utility and a description; how well the other is known and how close
+    // the character feels are not shown (follow-up of the where-it-acts report).
+    @Test
+    void theSystemPromptDescribesTheRelationshipBlockAsShown() {
+        var r = new Recording(REPLY, true);
+        r.strategy.appraise(context(List.of(), List.of(), null, null, afterBetrayal()));
+        String system = r.systems.get(0);
+        assertThat(system).doesNotContain("how well they know them").doesNotContain("how close they feel");
+        assertThat(system).contains("intimacy").contains("utility").contains("betrayal");
+        assertThat(system).doesNotContain("grounding descriptions");
+    }
 }

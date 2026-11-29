@@ -74,6 +74,7 @@ class EmotionRegulationGoalParticipantTest {
         verify(goalOrchestrator).registerParticipantGoals(eq("emotion-regulation"), eq("a1"), eq("t1"), any());
     }
 
+    // An intrapersonal strategy forms no goal, and ends one an earlier strategy formed.
     @Test
     void doesNotRegisterGoalForInternalStrategy() {
         var result = new EmotionRegulationResult(
@@ -88,8 +89,11 @@ class EmotionRegulationGoalParticipantTest {
         participant.tick(context);
 
         verify(goalOrchestrator, never()).registerParticipantGoals(any(), any(), any(), any());
+        verify(goalOrchestrator).clearParticipantGoals("emotion-regulation", "a1", "t1");
     }
 
+    // FINDING 24: a goal formed by regulating an emotion ends when that emotion is no longer felt
+    // (no current regulation), on the pipeline clock, instead of staying for the rest of the run.
     @Test
     void doesNothingWhenNoRegulationResult() {
         when(regulationParticipant.currentResult("a1", "t1"))
@@ -99,6 +103,30 @@ class EmotionRegulationGoalParticipantTest {
         participant.tick(context);
 
         verify(goalOrchestrator, never()).registerParticipantGoals(any(), any(), any(), any());
+        verify(goalOrchestrator).clearParticipantGoals("emotion-regulation", "a1", "t1");
+    }
+
+    // FINDING 24: the goal text is a plain description of what the agent wants, not the
+    // regulation narrative (already in the appraisal section) and not an internal enum name.
+    @Test
+    void socialGoalDescriptionsArePlainDescriptions() {
+        for (var strategy : EmotionRegulationStrategy.values()) {
+            var result = new EmotionRegulationResult(strategy, List.of("ANGER"), List.of(),
+                    0.8, 0.4, 0.5, "regulated by " + strategy.name(), DriveAxis.AFFILIATION, null, "sam");
+            if (!result.isSocialStrategy()) {continue;}
+            var orch = mock(GoalProposalOrchestrator.class);
+            when(regulationParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(result));
+            new EmotionRegulationGoalParticipant(regulationParticipant, orch).tick(context);
+            var captor = ArgumentCaptor.forClass(List.class);
+            verify(orch).registerParticipantGoals(eq("emotion-regulation"), eq("a1"), eq("t1"), captor.capture());
+            @SuppressWarnings("unchecked")
+            List<DriveGoalProposal> goals = captor.getValue();
+            String text = goals.getFirst().goalDescription();
+            assertThat(text).as(strategy.name()).doesNotContain(strategy.name()).doesNotContain("regulated by")
+                            .doesNotContain("[").contains("sam");
+            assertThat(goals.getFirst().formationReason()).as(strategy.name()).doesNotContain(strategy.name());
+            assertThat(io.casehub.neocortex.cognition.prompt.PromptFraming.instructionsIn(text)).as(text).isEmpty();
+        }
     }
 
     @Test

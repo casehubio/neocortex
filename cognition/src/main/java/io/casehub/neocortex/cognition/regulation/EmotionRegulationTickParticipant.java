@@ -376,6 +376,12 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                 context.agentId(), context.tenantId());
         if (appraisal.isEmpty()) {return;}
 
+        // A regulation is of the emotion appraised when it ran. This tick appraised something
+        // new, so the earlier regulation no longer describes the current state; it is replaced
+        // below if this appraisal is regulated, and otherwise there is none (FINDING 24: a
+        // regulation of an insult was still current, and fed a goal, after later neutral remarks).
+        results.remove(context.agentId() + ":" + context.tenantId());
+
         if (appraisal.get().emotions().isEmpty()) {return;}
 
         // The network's response to this situation, settled once per fresh appraisal whether or

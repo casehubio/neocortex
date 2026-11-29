@@ -192,6 +192,12 @@ public class GoalProposalOrchestrator {
         state.namespacedGoals.put(participantId, List.copyOf(goals));
     }
 
+    /** Removes the goals a participant registered, when what they depended on has ended. */
+    public void clearParticipantGoals(String participantId, String agentId, String tenantId) {
+        GoalProposalState state = states.get(agentId + ":" + tenantId);
+        if (state != null) {state.namespacedGoals.remove(participantId);}
+    }
+
 
     public List<DriveGoalProposal> registeredGoals(String agentId, String tenantId) {
         GoalProposalState state = states.get(agentId + ":" + tenantId);

@@ -52,6 +52,8 @@ final class InteractionHarness {
     static final String SMALL_TALK = "The weather is mild today.";
     static final String APOLOGY = "Sorry, I was wrong to keep pushing you.";
     static final String NEUTRAL_REMARK = "A neutral remark about the canteen menu.";
+    /** A strong provocation: an intense, deliberate attack (anger 0.8, fully other-caused). */
+    static final String THREAT = "I will ruin you, you worthless fool.";
 
     final MutableClock clock = new MutableClock(Instant.parse("2026-11-28T10:00:00Z"));
     final MoodOrchestrator mood = MoodTestClocks.create(MoodConfig.defaults(), clock);
@@ -137,6 +139,12 @@ final class InteractionHarness {
             }
             if (text.toLowerCase().contains("sorry")) {
                 return new AppraisalResult(List.of(emotion(EmotionType.JOY, 0.3)), List.of(), null);
+            }
+            if (text.contains("ruin you")) {
+                return new AppraisalResult(List.of(emotion(EmotionType.ANGER, 0.8)), List.of(), null, null,
+                        Map.of(SecDimensions.RELEVANCE, 0.9, SecDimensions.CONDUCIVENESS, -0.8,
+                               SecDimensions.CONTROLLABILITY, 0.6, SecDimensions.OTHER_AGENCY, 1.0,
+                               SecDimensions.URGENCY, 0.7, SecDimensions.NOVELTY, 0.4));
             }
             if (text.contains("insult")) {
                 return new AppraisalResult(List.of(emotion(EmotionType.ANGER, 0.5)), List.of(), null);

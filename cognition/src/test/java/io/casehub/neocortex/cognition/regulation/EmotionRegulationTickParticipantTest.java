@@ -491,4 +491,35 @@ class EmotionRegulationTickParticipantTest {
         verify(generationPhase).generate(any(), any(), any(), anyDouble(), anyDouble(), any(),
                                          eq(EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT), any(), any(), any(), any(), any(), any());
     }
+
+    // FINDING 24: a regulation is of the emotion appraised when it ran. A later event that is
+    // appraised but not regulated (too mild) is the current state now; the earlier regulation no
+    // longer describes it and must not be reported as current (it fed a goal for an hour).
+    @Test
+    void aLaterUnregulatedAppraisalEndsTheEarlierRegulation() {
+        var config = CognitionConfig.none().with("regulation", true).with("appraisal", true);
+        var joy = new CognitiveEmotion(EmotionType.JOY, 0.9, "subject1",
+                                       Instant.now(), EmotionSource.INTRINSIC,
+                                       new PadProjection(0.9, 0.5, 0.4));
+        var strong = new AppraisalResult(List.of(joy), List.of(), null);
+        var generationPhase = mock(EmotionRegulationGenerationPhase.class);
+        when(generationPhase.generate(any(), any(), any(), anyDouble(), anyDouble(), any(),
+                                      eq(EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT), any(), any(), any(), any(), any(), any()))
+                .thenReturn(new EmotionRegulationResult(
+                        EmotionRegulationStrategy.ATTENTIONAL_DEPLOYMENT, List.of("JOY"), List.of(),
+                        0.9, 0.5, 0.5, "safety gate", null, null));
+        var participant = new EmotionRegulationTickParticipant(appraisalParticipant, config, generationPhase);
+
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(strong));
+        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(strong));
+        participant.tick(context);
+        assertThat(participant.currentResult("a1", "t1")).isPresent();
+
+        var mild = new AppraisalResult(List.of(new CognitiveEmotion(EmotionType.DISTRESS, 0.1, "subject1",
+                Instant.now(), EmotionSource.INTRINSIC, new PadProjection(-0.1, 0.0, 0.0))), List.of(), null);
+        when(appraisalParticipant.freshResult("a1", "t1")).thenReturn(Optional.of(mild));
+        when(appraisalParticipant.currentResult("a1", "t1")).thenReturn(Optional.of(mild));
+        participant.tick(context);
+        assertThat(participant.currentResult("a1", "t1")).isEmpty();
+    }
 }

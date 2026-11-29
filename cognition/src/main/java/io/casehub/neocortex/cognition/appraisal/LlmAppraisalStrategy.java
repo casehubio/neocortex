@@ -39,15 +39,15 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
             - The character's current mood (if available)
             - The character's disposition (personality axes that shape how they appraise events)
             - The character's relationship with the person they are interacting with (if known)
-            - The character's personality traits with grounding descriptions (if available)
+            - The character's personality traits with their scores (if available)
 
             The disposition tells you WHO this character is — how they naturally react. \
             An assertive risk-taker appraises threats differently than a cautious rule-follower. \
             Let disposition colour intensity and direction, not override the drives.
 
             When a relationship is provided, it describes how this character views the other person: \
-            how far they trust them, how well they know them and how close they feel, and whether an \
-            earlier betrayal still weighs. Trust, intimacy, and utility shape the emotional response — \
+            how far they trust them (from -1 to 1, with a sentence), whether an earlier betrayal still \
+            weighs, how intimate and how useful the relationship is, and a short description of it. Trust, intimacy, and utility shape the emotional response — \
             low trust with high utility produces vigilant instrumentalism, not warmth. The relationship \
             is the background to the act; the act itself is what is appraised.
 
@@ -327,8 +327,8 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
                 for (var f : significant) {
                     sb.append("\n- ").append(f.facet())
                       .append(" (").append(num(f.score())).append(")");
-                    if (f.origin() != null) {
-                        sb.append(": ").append(f.origin());
+                    if (describesTheTrait(f.origin())) {
+                        sb.append(": ").append(f.origin().strip());
                     }
                 }
             }
@@ -379,6 +379,15 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
      * reading of good and neutral acts beyond what the numbers said and doubled the between-trial noise. No
      * new thresholds; description only.
      */
+    /**
+     * Whether a facet's origin describes the trait. An origin that is only a provenance tag (one word, such
+     * as "eidos") says where the score came from, not what the trait is like, and is not printed; nor is a
+     * blank one. A description has more than one word (the situational marker, a grounding phrase).
+     */
+    static boolean describesTheTrait(@org.jspecify.annotations.Nullable String origin) {
+        return origin != null && !origin.isBlank() && origin.strip().contains(" ");
+    }
+
     private static void appendRelationship(StringBuilder sb, AppraisalContext context) {
         if (!hasRelationship(context)) {return;}
         var rel = context.targetSchema();

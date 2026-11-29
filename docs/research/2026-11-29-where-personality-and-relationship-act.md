@@ -547,3 +547,11 @@ Per repair act, flag on: 0.0284, 0.0258, 0.0291. Formation 0.029; scripted warin
 - The system prompt's relationship paragraph still mentions "how well they know them and how close they feel", which the block no longer shows. Left as measured.
 - The margin of the default switch is about one standard error; a re-run with more arcs, or on another model, could reverse it. `LlmAppraisalStrategy(pipeline, false)` restores wariness.
 - Anything about other models.
+
+### Follow-up (2026-11-29): flag or remainder
+
+Not sampled. The derivation (the two settings bracket the intended single discount, so the appraisal carries part of
+the history; the share is not estimable per exchange; a fixed complement is honest only if stable) and the experiment
+(n ≥ 30 per setting, criterion stated in advance) are in the cognitive-model rationale §10.4, "Open: is a binary flag
+the right design?". Current state: default on, passed by about one standard error at n = 15.
+

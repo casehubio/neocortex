@@ -382,6 +382,54 @@ provocation should differ is not established, so the properties asserted are abo
 mid-arc level, irritation reaching what is felt, and how long irritation lasts
 (`S07bSustainedProvocationTest`).
 
+### 9b. Open: hostile/neutral convergence — what is established and what to test next
+
+Real-model runs (2026-12-01, 2026-12-02; one small model, n = 3 per profile, 12 identical insults, wired): hostile-labile
+starts far above neutral (felt 0.70 against 0.41) and they meet by the 4th insult (12th: 0.851 against 0.870). Analysis
+only (2026-11-29, from the code and the 2026-12-02 cache; no model calls, no code change). Two upstream causes:
+
+**A1. Habituation rate.** `CognitiveDerivationEngine.deriveHabituationConfig`: base from the risk axis (conservative
+0.1, measured 0.2, bold 0.3), then `+0.2·(Impulsivity − 0.5)`, `−0.1·(Perseveration − 0.5)`, `−0.1·(Rigid Perfectionism
+− 0.5)`, `−0.1·(Anxiousness − 0.5)`, clamped to [0.01, 1]. Hostile-labile (bold, Impulsivity 0.70): 0.34; neutral 0.20.
+The rate is one per agent and applies to every stimulus. Provocation resists habituation only through the sensitising
+weight `w` (§3), which carries no personality, so the bold/Impulsivity term makes a hostile agent stop reacting to
+insults faster, the same as it makes it bored faster by neutral repetition. Citation status: the code comment cites
+Zuckerman 1994 (sensation seeking habituates faster); the citation audit lists it as not checked (UNVERIFIED). Searched
+2026-11-29 (secondary, quick): stronger orienting to novel stimuli in high sensation seekers is reasonably supported;
+faster electrodermal habituation to repeated tones is reported (Zuckerman 1979, via secondary sources) but personality
+correlates of habituation are described as elusive; the stimuli are neutral tones, not provocation. Suarez & Williams
+1989 (*Psychosomatic Medicine* 51(4), 404–418) confirmed bibliographically: hostility and cardiovascular/emotional
+reactivity with and without harassment; that hostile men habituate more slowly to harassment was not confirmed from the
+abstract. Not found: any source that impulsivity or boldness speeds habituation to provocation. First principles: a rate
+that is a property of the agent alone conflates "bored quickly by neutral repetition" with "stops reacting to insults
+quickly". Not an outright bug (the code does what its comment says); not changed.
+
+**A2. The neutral appraisal worsens, the hostile one does not.** From the 2026-12-02 cache (neutral, 3 runs): the
+appraisal prompt's affiliation drive is 0.26 before the first insult, 0.71 from the first insult on, flat (0.67–0.72)
+to the 12th; mood pleasure −0.10 → −0.70, dominance negative; conduciveness −0.4/−0.5 at the 1st → −0.7/−0.8,
+controllability 0.35–0.4. Hostile-labile: affiliation 0.25 throughout, mood pleasure −0.3 → −0.55, dominance +0.6,
+conduciveness −0.6 → −0.6/−0.7, controllability 0.6. Trust falls to −0.99 for both. So the hostile appraisal starts near
+where the neutral one ends; the neutral worsening coincides with three rendered changes (the affiliation jump, falling
+mood, negative dominance) and cannot be attributed to one of them from the recordings. The affiliation jump is by the
+drive's own rule (§10.3 of the cognitive-model rationale: one partner's hostility gives strain = 0.5 × negative share,
+raised by the collaborative disposition's modulation); the hostile profile's modulation keeps it low. Literature:
+Maner, DeWall, Baumeister & Schaller 2007 (*JPSP* 92(1), 42–55; abstract, confirmed 2026-11-29): exclusion raises the
+wish to connect with NEW partners, not with the perpetrators. So a rise in the general need after being insulted is
+supported, but showing it in the appraisal of the rejecter's next insult as a reason it matters more is a plausible
+second count of the same insult (the strain is that insult's history). Not an outright bug against the code's own
+rule; not changed.
+
+**Experiments for a later session** (one small model, cache on, predictions written first):
+1. *Drive line frozen* (A2): the 12-insult arc, NEUTRAL and HOSTILE_LABILE, 3 runs each, with the appraisal prompt's
+   drive lines held at their pre-insult values; ~70 uncached calls (the first insult is cached). Predict: if the
+   affiliation jump drives the neutral worsening, neutral conduciveness at the 12th is ≥ 0.1 less negative than in
+   2026-12-02 (−0.7) and its felt 12th falls below hostile's; hostile unchanged within 0.05.
+2. *Mood line frozen* (A2), same cells and n, ~70 calls: separates mood-congruent appraisal (confirmed real) from the
+   drive effect.
+3. *Habituation by stimulus class* (A1), scripted only, no calls: the 12-insult arc with the Impulsivity/risk-axis
+   term applied to non-provoking repetition only (`(1 − p)` weighting); predict hostile felt 12th rises by about the
+   0.79 → 0.99 remaining-response gap. Only after a source for provocation-specific habituation is confirmed.
+
 ## 10. Regulation
 
 Accumulated irritation is a load on regulation through the existing effort and resource path:

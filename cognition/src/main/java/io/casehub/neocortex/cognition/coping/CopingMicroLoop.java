@@ -186,6 +186,10 @@ public class CopingMicroLoop {
                 originalContext.dispositionAxes());
 
         var result = appraisalStrategy.appraise(syntheticContext);
+        // A re-appraisal that states nothing (no checks: a failed or empty reply) is no evidence
+        // about the emotion; absent is not zero, so the state stays as it was. A re-appraisal that
+        // states its checks and maps to no emotion does say the emotion is gone.
+        if (result.secDimensions() == null || result.secDimensions().isEmpty()) {return state;}
         return state.withDimensions(result.secDimensions()).withEmotions(result.emotions());
     }
 }

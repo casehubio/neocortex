@@ -157,21 +157,19 @@ class S11PromptOverTimeTest {
     // explanation gives (finding 5; the detector was moved to that wording).
     @Test
     void sectionsInOnePromptAgree() {
-        // The "regulation wording without an event" check has its own (disabled) test below, FINDING 24.
+        // The "regulation wording without an event" check has its own test below (was FINDING 24).
         assertThat(contradictions.stream().filter(c -> !c.contains(STALE_REGULATION)).toList()).isEmpty();
     }
 
     static final String STALE_REGULATION = "no event this tick, prompt still carries the last regulation wording";
 
-    // FINDING 24 (scripted vectors re-based on recorded real-model replies): in s05, rows 109 to 159 (the 60
-    // quiet minutes after the insults and the neutral remarks), the goals section still lists "regulated by
-    // SOCIAL_SUPPORT_SEEKING [priority: 0.11, drive: affiliation]": a goal formed from a regulation whose
-    // description is the scripted regulation narrative. On the vectors before the re-basing the insults were
-    // regulated by attentional deployment and situation modification, which left no goal; the re-based insult
-    // settles CAPS so that social-support seeking is chosen once, and its goal outlives the emotion. Whether a
-    // coping goal that outlives the emotion is a contradiction (stale state) or right (a standing goal) is not
-    // settled; the check cannot tell a goal from regulation wording.
-    @org.junit.jupiter.api.Disabled("FINDING 24: s05@109-159 the goals section keeps a regulation-derived goal for 60 quiet minutes (see comment)")
+    // Was FINDING 24: in s05, rows 109 to 159 (the 60 quiet minutes after the insults and the neutral remarks), the
+    // goals section still listed "regulated by SOCIAL_SUPPORT_SEEKING [priority: 0.11, drive: affiliation]": a goal
+    // formed from one regulation episode, worded with the regulation narrative (here the scripted model's
+    // "regulated by <strategy>"). A regulation strategy in use is a short-lived state of an emotion, not a standing
+    // goal. Fixed 2026-11-29: a regulation is current only until the next appraised event or until its emotion is no
+    // longer felt (EmotionRegulationTickParticipant), the goal it formed ends with it (EmotionRegulationGoalParticipant
+    // clears it), and the goal text is a plain description ("wanting comfort or advice from mara"), not the narrative.
     @Test
     void noRegulationWordingWithoutAnEvent() {
         assertThat(contradictions.stream().filter(c -> c.contains(STALE_REGULATION)).toList()).isEmpty();
