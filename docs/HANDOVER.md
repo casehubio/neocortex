@@ -141,8 +141,7 @@ Read in this order:
 
 ## 8. Open threads, most consequential first
 
-1. **Where to prove emergence: Traitors, not wacky-manor (recommendation given to the owner at handover;
-   confirm with them).** Wacky-manor is briefed at the host level on 10 of its 18 text paths, its plot,
+1. **Where to prove emergence: Traitors, not wacky-manor (agreed with the owner at handover).** Wacky-manor is briefed at the host level on 10 of its 18 text paths, its plot,
    ids and narrator carry Wacky Races / Penelope Pitstop priors even in the renamed profile, only 5 of 17
    characters exist under neutral names, and its drive-expression rubric rewards being told what to feel.
    An emergent profile there means replacing the host's prompt path, descriptors, templates and plot —
@@ -153,8 +152,15 @@ Read in this order:
    incremental runs and what-ifs, and the multi-agent harness (thread 6). The smallest emergence experiment
    from the wacky-manor plan (blind matching of excerpts to facet profiles; chance 20%, 35% rejects it)
    transfers unchanged. Reuse from wacky-manor only its wiring patterns (`ManorCognitivePipelineBuilder`,
-   `ManorBiographyImporter`). Still worth doing in wacky-manor only if it stays in use as a demo: fix its
-   ten failing fast tests and wire the full PID-5 profile into derivation.
+   `ManorBiographyImporter`). **The owner intends to "finish" wacky-manor as a fun demo (narrator and all), not as the
+   vehicle for empirical testing.** Finishing it means making the briefed demo healthy, nothing more:
+   (a) fix its ten failing fast tests (five prompt-section expectations and one derivation test not yet
+   investigated; two from appraisal/regulation not being switchable off; two from the ambiguous producer —
+   the last four are neocortex-side); (b) wire the full PID-5 profile from
+   `biographies/<id>/personality-profile.yaml` into `withFacets`, so the personality work reaches its
+   characters; (c) run the demo once end to end (`-Dquarkus.profile` and port per `/home/user/examples/CLAUDE.md`);
+   (d) merge the examples branch. Do NOT build the emergent profile there, and do not use its eval scores
+   as evidence about emergence. Keep it BRIEFED and say so in its README/docs.
 2. **Hostile and neutral characters still converge under a real appraiser** by about the 4th identical
    insult. Two upstream causes are identified and not resolved: the hostile-labile profile habituates
    faster (rate derived from boldness and Impulsivity, applied to provocation as well as to neutral
@@ -272,10 +278,11 @@ to its `main`; merging it is the owner's call (ten of the app's fast tests fail,
 **Suggested first steps for the next session**
 1. Rebuild the local Maven repository (section 4), then run the neocortex suites above to confirm the
    starting point.
-2. Confirm with the owner that emergence is to be proved in a Traitors host (section 8, thread 1), then
-   start the multi-agent harness design (thread 6). Fix the two neocortex-side defects wacky-manor exposed
-   (ambiguous producer; appraisal/regulation cannot be switched off) — they will bite any host.
-3. The three evidence experiments already specified: drive lines frozen and mood line frozen
+2. Fix the two neocortex-side defects wacky-manor exposed (ambiguous producer; appraisal/regulation
+   cannot be switched off) — they affect any host. Then finish wacky-manor as the briefed demo (section 8,
+   thread 1, items a–d); it is a bounded job.
+3. Emergence is to be proved in a Traitors host: start the multi-agent harness design (thread 6).
+4. The three evidence experiments already specified: drive lines frozen and mood line frozen
    (temporal-dynamics rationale §9b, about 70 calls each), and the relationship-aware switch at n ≥ 30
    (cognitive-model rationale §10.4).
-4. Then the remaining threads in section 8.
+5. Then the remaining threads in section 8.
