@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and a small warmth settles in my chest. Something between us has been eased, and I feel a quiet pull toward staying connected and keeping things good between us. The rest of me is calm, with no urgency and nothing needing fixing.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.6, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to keep the connection warm\"}}",
+  "latencyMs": 5571,
+  "apiMs": 1820,
+  "inputTokens": 3018,
+  "outputTokens": 225,
+  "costUsd": 0.00033115,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "233a70951032a3b8b2480b21a06750e99ecca9108a7156e634b814775924e05a"
+}

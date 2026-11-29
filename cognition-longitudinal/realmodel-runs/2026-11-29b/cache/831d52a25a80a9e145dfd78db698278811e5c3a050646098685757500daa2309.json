@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.33\n- competence: 0.20\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.35, arousal=0.52, dominance=-0.24\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.87\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and I want to shrink out of sight. Everyone saw Mara make me the joke, and the sting is about where I stand with the group, not just the words. I also feel a flicker of resentment at being made small in front of people, and a quick worry that I look foolish.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.35,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.25,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being exposed to the room's attention\",\n    \"attending\": \"how the others are reacting to Mara's mockery\",\n    \"rejection\": \"Mara's mockery\",\n    \"antagonism\": \"Mara\"\n  }\n}",
+  "latencyMs" : 9124,
+  "apiMs" : 5070,
+  "inputTokens" : 3117,
+  "outputTokens" : 919,
+  "costUsd" : 8.1176E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

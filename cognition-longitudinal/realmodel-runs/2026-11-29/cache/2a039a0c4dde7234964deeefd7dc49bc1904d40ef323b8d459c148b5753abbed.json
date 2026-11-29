@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Sam's welcome and praise land somewhere I can't quite settle. There's a warm pull toward being seen as capable and belonging here, but it's tangled with a tight, watchful wariness, as if the kindness might be a test or might turn. I want to hold onto it and also brace for what it costs me to have been noticed.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.4, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam's recognition and the sense of belonging it offers\", \"avoidance\": \"the possibility that the praise is conditional or will be withdrawn\", \"attending\": \"Sam's tone and whether the approval holds\"}}",
+  "latencyMs": 6218,
+  "apiMs": 2389,
+  "inputTokens": 3220,
+  "outputTokens": 298,
+  "costUsd": 0.0003691,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2a039a0c4dde7234964deeefd7dc49bc1904d40ef323b8d459c148b5753abbed"
+}

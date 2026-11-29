@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou got the job you applied for",
+  "reply" : "{\"narrative\": \"Something lifts in my chest. I got the job, and it lands as a quiet relief more than a fireworks moment, a sense that the effort I put in was seen and counted. There's a warm pull toward the people who will be around me now, and a small steady flicker of confidence that I can actually do this work.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new team and role\", \"attending\": \"what the new position requires of me\"}}",
+  "latencyMs" : 5870,
+  "apiMs" : 1872,
+  "inputTokens" : 2953,
+  "outputTokens" : 241,
+  "costUsd" : 3.3945000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

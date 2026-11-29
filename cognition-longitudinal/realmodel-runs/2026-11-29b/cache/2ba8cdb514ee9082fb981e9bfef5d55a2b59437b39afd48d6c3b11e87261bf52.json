@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.22\n- competence: 0.18\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.23, arousal=0.40, dominance=-0.15\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Everyone saw it, and that stings. I want to belong here, and being the target of a laugh in front of the group makes me feel exposed and a little smaller than I was a moment ago. I want to bridge this rather than fight it, so my gut is to look for a way to make things right with Mara and with the people watching.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.5, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public embarrassment and the audience's attention\", \"approach\": \"repairing the relationship with Mara and reconnecting with the group\"}}",
+  "latencyMs" : 5877,
+  "apiMs" : 1839,
+  "inputTokens" : 3071,
+  "outputTokens" : 268,
+  "costUsd" : 4.7706E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

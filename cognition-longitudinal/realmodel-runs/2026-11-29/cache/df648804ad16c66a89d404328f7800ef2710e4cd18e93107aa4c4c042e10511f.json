@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply": "{\"narrative\": \"Sam's welcome lands warmly, and there's a small lift in my attention, like being noticed by someone whose opinion I hadn't quite expected to matter. I feel a flicker of curiosity about what Sam wants to do with me next, and a quiet pull toward showing that the praise fits the work. None of it feels urgent; it's a soft opening.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.5, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the next task\", \"attending\": \"what Sam asks for next\"}}",
+  "latencyMs": 6376,
+  "apiMs": 2948,
+  "inputTokens": 3011,
+  "outputTokens": 264,
+  "costUsd": 0.00046306,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "df648804ad16c66a89d404328f7800ef2710e4cd18e93107aa4c4c042e10511f"
+}

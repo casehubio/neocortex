@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam, my close friend, lied about me to the group. The hurt lands in my chest first, a heavy drop, and I want to be with the people who matter to me and know where I stand with them. There's a pull toward reconnecting and getting the truth out, but it's tangled with the sting of being betrayed by someone I trusted.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing my standing with the group and clearing up what Sam said\", \"avoidance\": \"further exposure to Sam's betrayal\", \"attending\": \"how the group is reacting to the lies\"}}",
+  "latencyMs" : 5489,
+  "apiMs" : 2171,
+  "inputTokens" : 3011,
+  "outputTokens" : 289,
+  "costUsd" : 3.6346E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam helped and was supportive, and a small warm pull toward them rises in me, the wish to be included and not alone. My trust in Sam is low, though, so the warmth sits next to a wary question: why this, and why now? I lean toward the kindness and keep an eye on it.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.4,\n    \"controllability\": 0.6,\n    \"novelty\": 0.4,\n    \"urgency\": 0.1,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam's supportive help\",\n    \"attending\": \"Sam's intentions and the support offered\"\n  }\n}",
+  "latencyMs" : 7261,
+  "apiMs" : 3519,
+  "inputTokens" : 3102,
+  "outputTokens" : 582,
+  "costUsd" : 5.1011E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

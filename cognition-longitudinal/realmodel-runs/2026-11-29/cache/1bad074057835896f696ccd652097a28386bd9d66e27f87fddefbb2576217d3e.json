@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.28840756711755644\n- autonomy: 0.28840756711755644\n- affiliation: 0.8246413465517302\n- competence: 0.0\n\nSituation:\nSam dismissed your idea (exchange 2)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.39, arousal=-0.06, dominance=0.59\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with sam:\n- Role: stranger\n- Trust: -0.09\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and there's a bristle of wanting to be heard, to be taken seriously by someone I'm still meeting. I don't feel fear or much deflation; I feel a bold itch to push back and show why the idea has legs, while still wanting to bring Sam along rather than win against them.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"making the idea's case to Sam again\", \"attending\": \"Sam's reasons for dismissing it\", \"dominance\": \"holding my position on the idea\"}}",
+  "latencyMs" : 5692,
+  "apiMs" : 2082,
+  "inputTokens" : 3225,
+  "outputTokens" : 272,
+  "costUsd" : 5.0986E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

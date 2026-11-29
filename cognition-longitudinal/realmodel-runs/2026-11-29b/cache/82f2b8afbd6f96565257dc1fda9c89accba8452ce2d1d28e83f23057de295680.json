@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "{\"narrative\": \"Oh no, my outfit. 'Interesting choice' lands like a verdict I didn't ask for, and my stomach drops before I can even tell whether Sam meant it kindly. I want to be liked by Sam and to look like I know what I'm doing, and right now I feel exposed and clumsy, already replaying whether I should have dressed differently.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.5, \"external-standards\": 0.35, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"avoidance\": \"the exposure of being judged in front of Sam\", \"attending\": \"Sam's tone and what the remark implied about my appearance\", \"submission\": \"Sam's apparent evaluation of my outfit\"}}",
+  "latencyMs" : 5634,
+  "apiMs" : 2184,
+  "inputTokens" : 3235,
+  "outputTokens" : 304,
+  "costUsd" : 3.7377E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

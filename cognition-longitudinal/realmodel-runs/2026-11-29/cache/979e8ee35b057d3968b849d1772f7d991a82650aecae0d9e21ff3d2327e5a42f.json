@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's words land warmly, and I feel a small lift of being seen and valued by someone I'm working with. There's a quiet pull toward staying connected and wanting to keep this good rapport going. The praise also nudges a faint sense of having done something well, though I don't feel strongly driven to act on it right now.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.5, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the ongoing collaboration\"}}",
+  "latencyMs": 5990,
+  "apiMs": 2051,
+  "inputTokens": 3088,
+  "outputTokens": 241,
+  "costUsd": 0.00046696000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "979e8ee35b057d3968b849d1772f7d991a82650aecae0d9e21ff3d2327e5a42f"
+}

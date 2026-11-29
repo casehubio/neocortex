@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's welcome and praise land warmly, a little like being seen. There's a soft pull toward belonging, toward keeping this connection going, though nothing is pressing or urgent. I don't feel much curiosity or sense of challenge here; it's mostly a quiet opening toward Sam.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "latencyMs": 5183,
+  "apiMs": 1814,
+  "inputTokens": 3085,
+  "outputTokens": 227,
+  "costUsd": 0.00045936,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "979e8ee35b057d3968b849d1772f7d991a82650aecae0d9e21ff3d2327e5a42f"
+}

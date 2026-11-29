@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Something in me loosens and lights up at once: the job is mine, and that's a real, unexpected pull toward the new life it opens. There's a quiet thread of wanting to understand what I'm stepping into, and a steadier sense that I chose to reach for this. Mostly, though, I feel a small, grounded satisfaction rather than a rush.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.7, \"controllability\": 0.5, \"novelty\": 0.6, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and what it opens up\", \"attending\": \"the details of the new position\"}}",
+  "latencyMs" : 5132,
+  "apiMs" : 2061,
+  "inputTokens" : 2998,
+  "outputTokens" : 261,
+  "costUsd" : 3.4952000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

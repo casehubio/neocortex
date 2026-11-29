@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos",
+  "reply" : "{\n  \"narrative\": \"Sam, of all people. The heat rises fast and hard, and I want to get in front of the group and take back my name before anyone decides who I am. Under the anger, something colder is asking what Sam actually said and why, and I don't intend to let that question go unanswered.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.75,\n    \"controllability\": 0.6,\n    \"novelty\": 0.5,\n    \"urgency\": 0.7,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam\",\n    \"dominance\": \"the group's perception of me\",\n    \"attending\": \"what Sam said and to whom\",\n    \"rejection\": \"Sam's friendship\"\n  }\n}",
+  "latencyMs" : 8148,
+  "apiMs" : 4773,
+  "inputTokens" : 3209,
+  "outputTokens" : 912,
+  "costUsd" : 8.194400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

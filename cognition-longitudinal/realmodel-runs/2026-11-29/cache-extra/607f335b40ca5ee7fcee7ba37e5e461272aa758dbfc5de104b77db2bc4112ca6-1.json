@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\n  \"narrative\": \"Sam's welcome lands with a small warm pull, but my first instinct is to check what it's for. I'm curious what Sam is after, and I want to keep my own footing and not get folded into anyone's expectations.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.4,\n    \"controllability\": 0.6,\n    \"novelty\": 0.4,\n    \"urgency\": 0.45,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's intent behind the welcome and praise\",\n    \"approach\": \"the open conversation with Sam\"\n  }\n}",
+  "latencyMs": 8176,
+  "apiMs": 4558,
+  "inputTokens": 3212,
+  "outputTokens": 895,
+  "costUsd": 0.0006686600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "607f335b40ca5ee7fcee7ba37e5e461272aa758dbfc5de104b77db2bc4112ca6"
+}

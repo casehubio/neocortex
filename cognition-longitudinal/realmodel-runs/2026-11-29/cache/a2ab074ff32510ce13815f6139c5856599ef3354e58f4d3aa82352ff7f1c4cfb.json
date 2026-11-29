@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\n  \"narrative\": \"Sam's apology loosens something tight in my chest, and I feel a rush of relief that the distance between us is closing. Part of me still braces, waiting for the other shoe, because my mind keeps rehearsing what could go wrong. I also feel a small, steadying sense that I handled the disagreement well enough, and that I can settle back into doing my own work without being pulled off course.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": 0.5,\n    \"controllability\": 0.4,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.8,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam, to reconnect and restore closeness\",\n    \"attending\": \"Sam's tone and whether the reconciliation holds\"\n  }\n}",
+  "latencyMs": 8367,
+  "apiMs": 4353,
+  "inputTokens": 3220,
+  "outputTokens": 813,
+  "costUsd": 0.00077936,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "a2ab074ff32510ce13815f6139c5856599ef3354e58f4d3aa82352ff7f1c4cfb"
+}

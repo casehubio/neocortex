@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\n  \"narrative\": \"My stomach tightens and I want to shrink a little, as if I've been caught out in something I chose too boldly. I'm hunting Sam's face for whether that was teasing or a real verdict, because I need them on my side. A small part of me wants to defend the outfit, but it's quiet under the worry about how I look to them.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.35,\n    \"novelty\": 0.25,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.55,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.7,\n    \"other-agency\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"further scrutiny of my outfit and being the focus of attention\",\n    \"attending\": \"Sam's tone and facial expression\",\n    \"submission\": \"Sam's judgment\"\n  }\n}",
+  "latencyMs" : 9796,
+  "apiMs" : 5669,
+  "inputTokens" : 3216,
+  "outputTokens" : 1075,
+  "costUsd" : 7.5832E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

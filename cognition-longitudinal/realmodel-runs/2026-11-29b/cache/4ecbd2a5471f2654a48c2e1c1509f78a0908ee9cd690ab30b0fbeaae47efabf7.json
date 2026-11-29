@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.13\n- competence: 0.16\n- curiosity: 0.02\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.10, arousal=0.14, dominance=-0.04\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"I've got a sense of where this is heading, and it feels steady rather than urgent. I want to stay close to whoever I'm working with and keep things moving together, so there's a mild pull toward sharing the next step rather than charging ahead alone. Nothing here is pushing hard on my sense of mastery or independence.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.2}, \"action_targets\": {\"approach\": \"the next step, shared with the collaborator\"}}",
+  "latencyMs" : 6462,
+  "apiMs" : 1893,
+  "inputTokens" : 3065,
+  "outputTokens" : 241,
+  "costUsd" : 4.6236000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

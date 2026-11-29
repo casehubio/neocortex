@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam helped me and was supportive, and something warm but guarded stirs. My affiliation wants to lean in and reciprocate, but the trust I hold toward Sam is negative, so the kindness sits uneasily, like a gift I can't quite take at face value. I feel a small pull toward cooperation and a wary check on whether it's sincere.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.35, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.85, \"self-agency\": 0.05, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam, cooperatively\", \"attending\": \"Sam's intentions and sincerity\"}}",
+  "latencyMs" : 5560,
+  "apiMs" : 1992,
+  "inputTokens" : 3105,
+  "outputTokens" : 268,
+  "costUsd" : 4.8386E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

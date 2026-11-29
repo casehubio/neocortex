@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, the person I trusted most, lied about me to the group and turned everyone against me. A hot, stinging hurt rises first, then a need to get my footing back and to set the record straight rather than just take it. Underneath, I'm still tugged toward the group and wanting to understand what happened between Sam and me.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.55, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"attending\": \"Sam's betrayal and the group's reaction\", \"approach\": \"confronting Sam directly and correcting the record with the group\", \"antagonism\": \"Sam\", \"dominance\": \"reasserting my account of events\"}}",
+  "latencyMs" : 5804,
+  "apiMs" : 2206,
+  "inputTokens" : 3140,
+  "outputTokens" : 292,
+  "costUsd" : 3.6682E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

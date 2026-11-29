@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.08511133762257271\n- autonomy: 0.14981728262067096\n- affiliation: 0.5414395338106374\n- competence: 0.09985102191918999\n\nSituation:\nSam helped you and was supportive (exchange 9)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.21, dominance=-0.15\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.30\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam helped me, and I'm noticing that it lands oddly. There's a pull toward connection, a wish to be on good terms, but it's tangled with a wariness I can't quite shake, as if the kindness has to be checked before I can trust it. I feel a small restlessness, not much else.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam, to keep the collaborative exchange going\", \"attending\": \"Sam's supportive behaviour and whether it holds up\"}}",
+  "latencyMs" : 5984,
+  "apiMs" : 2141,
+  "inputTokens" : 3137,
+  "outputTokens" : 263,
+  "costUsd" : 4.8776E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

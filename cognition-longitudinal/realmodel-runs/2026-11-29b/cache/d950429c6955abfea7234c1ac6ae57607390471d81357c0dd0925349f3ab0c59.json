@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands on me like a small, uncertain poke. I want to belong with them, and 'interesting choice' sits ambiguously between praise and a quiet jab, so I feel a flicker of self-consciousness and a pull to check whether I'm still in good standing with them. The rest of me is flat and unbothered; nothing here touches my autonomy, competence, or curiosity much.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam, to clarify how they meant it and repair any social distance\", \"attending\": \"Sam's tone and expression\"}}",
+  "latencyMs" : 6277,
+  "apiMs" : 2119,
+  "inputTokens" : 3071,
+  "outputTokens" : 291,
+  "costUsd" : 4.885600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

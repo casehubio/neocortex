@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.72\n- autonomy: 0.18\n- competence: 0.16\n- curiosity: 0.02\n\nSituation:\nI can work out what to do next.\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"I can see the path forward, and there's a steady relief in that. Part of me wants to check the next step with the people I'm working with, since keeping them in the loop matters more to me than moving alone. I feel only a faint pull toward proving my own competence or taking charge of the decision.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.4,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.35,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.75,\n    \"other-agency\": 0.1\n  },\n  \"action_targets\": {\n    \"approach\": \"the next step I've identified\",\n    \"attending\": \"the shared plan and who needs to be informed\"\n  }\n}",
+  "latencyMs" : 8408,
+  "apiMs" : 4204,
+  "inputTokens" : 3013,
+  "outputTokens" : 736,
+  "costUsd" : 6.994600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

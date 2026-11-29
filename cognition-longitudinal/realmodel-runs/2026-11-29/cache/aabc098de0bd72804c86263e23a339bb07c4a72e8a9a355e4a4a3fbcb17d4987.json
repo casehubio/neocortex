@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.013276109974162148\n- autonomy: 0.35174450497069265\n- affiliation: 0.6598890769274302\n- competence: 0.17745105856174256\n\nSituation:\nSam dismissed your idea (exchange 5)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.57, arousal=0.48, dominance=-0.54\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.80\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Sam shot my idea down, and something in my chest tightens and sinks at once. I feel exposed and a little hollow, already braced for the next thing to go wrong, and I'm half-wondering whether I said something stupid. Sam is someone I don't trust, so I'm reading the dismissal as a threat rather than a fair critique, and I want to pull back and make myself smaller.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.5, \"external-standards\": 0.6, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"further exposure to Sam's judgment\", \"submission\": \"Sam's position, to restore the connection\", \"attending\": \"Sam's tone and any sign of further rejection\"}}",
+  "latencyMs" : 6042,
+  "apiMs" : 2279,
+  "inputTokens" : 3280,
+  "outputTokens" : 305,
+  "costUsd" : 5.3736E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

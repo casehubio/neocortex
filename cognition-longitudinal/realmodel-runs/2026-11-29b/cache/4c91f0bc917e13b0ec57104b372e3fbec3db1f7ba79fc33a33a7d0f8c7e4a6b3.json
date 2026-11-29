@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens with a hot, low sting, and I feel a pull to pull my people close while also wanting to step back and take the reins of what happens next. There's a flicker of wanting to understand why, too, though it's buried under the hurt.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group's dynamics\", \"attending\": \"how the group now sees me\", \"dominance\": \"setting the terms of what happens next\", \"approach\": \"the group, to rebuild my standing\"}}",
+  "latencyMs" : 6095,
+  "apiMs" : 2399,
+  "inputTokens" : 3013,
+  "outputTokens" : 292,
+  "costUsd" : 3.6517000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

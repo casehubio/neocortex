@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.2948250968681175\n- autonomy: 0.346918108634145\n- affiliation: 0.8465563297455719\n- competence: 0.0\n\nSituation:\nSam dismissed your idea (exchange 5)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.32, arousal=0.02, dominance=0.54\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.36\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam shot my idea down, and something in me tightens toward them. I want to stay connected and be heard, but there's a sting of being cut off from the group I'm trying to belong to. Part of me wants to push back and assert the idea anyway, though the wish to keep things collaborative keeps that pull gentle.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.4, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's response and what it signals about where I stand with them\", \"approach\": \"re-engaging Sam to find common ground on the idea\", \"antagonism\": \"Sam's dismissal of the idea\"}}",
+  "latencyMs" : 6598,
+  "apiMs" : 2250,
+  "inputTokens" : 3222,
+  "outputTokens" : 288,
+  "costUsd" : 5.172600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

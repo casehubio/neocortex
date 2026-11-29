@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam came back and said sorry, and was understanding about it. There's a small loosening in my chest, a settling toward them rather than a flare of wanting anything specific. I feel some warmth about keeping things good between us, though the pull is quiet, and I'm not reaching for anything new.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.5, \"controllability\": 0.4, \"novelty\": 0.15, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to reconnect and keep the relationship steady\"}}",
+  "latencyMs": 5867,
+  "apiMs": 1934,
+  "inputTokens": 3079,
+  "outputTokens": 238,
+  "costUsd": 0.0003375,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "bdc5670ba0c5946badb3593097ff8e1f4ac40e2e0356e4dfbb5eb6ddf32cee5b"
+}

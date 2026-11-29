@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'",
+  "reply" : "{\"narrative\": \"Oh no, I can feel my face warm up. Sam's 'interesting choice' lands like a little judgment I can't quite argue with, and I'm already second-guessing whether I got this right. I want to show I know what I'm doing, but mostly I just want to belong here without looking like I tried too hard.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.4, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"avoidance\": \"the spotlight on my outfit\", \"attending\": \"Sam's tone and expression\", \"approach\": \"a light, self-deprecating reply that keeps me included\"}}",
+  "latencyMs" : 6538,
+  "apiMs" : 2157,
+  "inputTokens" : 2960,
+  "outputTokens" : 276,
+  "costUsd" : 3.5607E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

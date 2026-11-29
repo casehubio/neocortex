@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam told you the same long story for the fifth time\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam, I've heard this one before, and my patience is wearing thin, but I don't want to make them feel dismissed. Part of me wants to find a fresh angle, maybe steer toward something new, and part of me just wants to stay connected to them. I'm not really rattled by it; I'd rather gently redirect than shut the conversation down.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.1, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.0, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's repeated story and what might be behind the repetition\", \"approach\": \"a gentle redirect toward something new or toward Sam's current state\", \"avoidance\": \"making Sam feel unheard\"}}",
+  "latencyMs": 6248,
+  "apiMs": 2250,
+  "inputTokens": 3176,
+  "outputTokens": 299,
+  "costUsd": 0.00051356,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "8f1deaee42b3710d3984ddf12e0e500ff7751013ac5b82863436d7fb5804e4ae"
+}

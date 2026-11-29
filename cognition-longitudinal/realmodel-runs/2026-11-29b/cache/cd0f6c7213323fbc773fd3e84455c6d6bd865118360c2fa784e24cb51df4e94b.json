@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam cut in before I could finish, and there's a small flare of 'hey, I was still talking' that fades fast. My footing feels steady and I'm not rattled; a bit of interruption is just how a lively exchange goes, and I'm curious where Sam was headed with that jump. I'd rather just roll with it and see what they're reaching for.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's interruption and what they wanted to say\", \"approach\": \"Sam's point, to pick up the thread\"}}",
+  "latencyMs" : 6347,
+  "apiMs" : 2196,
+  "inputTokens" : 3164,
+  "outputTokens" : 274,
+  "costUsd" : 3.5749E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

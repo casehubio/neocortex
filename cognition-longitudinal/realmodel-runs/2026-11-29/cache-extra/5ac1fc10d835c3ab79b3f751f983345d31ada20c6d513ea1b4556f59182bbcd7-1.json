@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam did this. The betrayal lands hard, a cold drop in my chest, and the lie spreading through the group makes it worse because now I'm exposed in front of everyone. My close friendship with Sam makes it sting more than any stranger's cruelty would. Under it there's a hot need to take back control of what gets said about me and to decide what happens next, rather than just absorbing it.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group's gossip about me\", \"rejection\": \"Sam's betrayal\", \"antagonism\": \"Sam\", \"dominance\": \"the narrative within the group about what happened\"}}",
+  "latencyMs": 6910,
+  "apiMs": 2535,
+  "inputTokens": 3028,
+  "outputTokens": 310,
+  "costUsd": 0.00048946,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5ac1fc10d835c3ab79b3f751f983345d31ada20c6d513ea1b4556f59182bbcd7"
+}

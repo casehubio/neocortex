@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam told you the same long story for the fifth time\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Oh, not this one again, fifth time now. I feel a mild tug of warmth toward Sam, since they clearly want to be heard and connected to me, but there's a flicker of restlessness at hearing the same thread repeat. I'm curious what's keeping it on their mind, and I'm not really worried about any consequence here.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.15, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's story and what it means to them\", \"approach\": \"reconnecting with Sam through the conversation\"}}",
+  "latencyMs": 5736,
+  "apiMs": 2052,
+  "inputTokens": 3175,
+  "outputTokens": 265,
+  "costUsd": 0.00035272,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "f81df54e32f48a9353d1165dc15b08c2cfd02bfd7030fda7bd1685c0f2263f7f"
+}

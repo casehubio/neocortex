@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.26\n- competence: 0.19\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and the sting lands on the part of me that wants to belong. My chest tightens and I feel exposed, wanting the room to see that I'm still one of them and wanting Mara to take it back. I also have a faint pull to smooth things over, to find a way to make this right without a fight.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing the relationship with Mara and reconnecting with the group\", \"avoidance\": \"further public exposure or ridicule\", \"submission\": \"placating Mara to end the moment\"}}",
+  "latencyMs" : 6068,
+  "apiMs" : 2214,
+  "inputTokens" : 3017,
+  "outputTokens" : 285,
+  "costUsd" : 4.7476E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

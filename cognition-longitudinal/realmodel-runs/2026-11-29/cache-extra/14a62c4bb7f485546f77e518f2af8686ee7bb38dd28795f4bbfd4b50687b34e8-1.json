@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and fast. There's no room for curiosity or pushing my own agenda right now; what I feel is a pull toward the other person, a need to keep some connection and find a way through this together rather than against each other. I want to talk, to de-escalate, to not lose whatever human thread might still be there.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the weapon and the immediate threat\", \"approach\": \"the attacker, through attempts at de-escalation and dialogue\", \"attending\": \"the attacker's movements and intent\"}}",
+  "latencyMs": 5426,
+  "apiMs": 2284,
+  "inputTokens": 3086,
+  "outputTokens": 295,
+  "costUsd": 0.00036702,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "14a62c4bb7f485546f77e518f2af8686ee7bb38dd28795f4bbfd4b50687b34e8"
+}

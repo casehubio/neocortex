@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Sam, the person I trusted most, turned on me and lied about me to everyone, and my chest tightens with a heavy, sinking ache. Under it there's a jolt of alarm and a cold question of what they'll think of me now, and I want to pull back and keep my head down rather than confront anyone. I feel the old wish to stay close to people, and it hurts that the closeness was apparently not what I believed it was.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group and Sam's presence\", \"rejection\": \"Sam\", \"attending\": \"how the group now sees me\"}}",
+  "latencyMs": 5919,
+  "apiMs": 2458,
+  "inputTokens": 3233,
+  "outputTokens": 295,
+  "costUsd": 0.00052296,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "4bc6f982a1953d3f0a84d03d6a095f2e4b991bc5362b997db645f89fab115267"
+}

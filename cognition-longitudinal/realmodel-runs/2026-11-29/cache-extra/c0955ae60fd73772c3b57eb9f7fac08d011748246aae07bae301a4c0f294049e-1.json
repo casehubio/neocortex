@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Mara just mocked me in front of everyone, and my chest tightens immediately, a hot-cold drop. I want to shrink, to vanish from the room, and I'm already scanning faces to see who saw it and whether they're laughing with her. I also feel a quiet pull to get back in good standing with the group, to make sure I'm still counted as one of them.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the room and the public exposure\", \"attending\": \"the faces of the group and their reactions\", \"submission\": \"Mara and the group's standing\", \"approach\": \"reconnecting with the group to repair standing\"}}",
+  "latencyMs": 5824,
+  "apiMs": 2296,
+  "inputTokens": 3222,
+  "outputTokens": 304,
+  "costUsd": 0.00052526,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c0955ae60fd73772c3b57eb9f7fac08d011748246aae07bae301a4c0f294049e"
+}

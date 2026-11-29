@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam, my close friend, went behind my back and lied about me to the group. It lands like a cold drop in my chest, a sick heaviness and a flush of hurt that makes me want to pull back and protect what's left of my standing. Under it there's a thin, shaky pull toward finding out what happened and setting the record straight, but I feel small and hemmed in right now.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"further exposure to Sam and the group\", \"rejection\": \"Sam's betrayal\", \"attending\": \"what the group now believes about me\", \"approach\": \"setting the record straight with the group\"}}",
+  "latencyMs" : 5955,
+  "apiMs" : 2233,
+  "inputTokens" : 3014,
+  "outputTokens" : 303,
+  "costUsd" : 3.706800000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

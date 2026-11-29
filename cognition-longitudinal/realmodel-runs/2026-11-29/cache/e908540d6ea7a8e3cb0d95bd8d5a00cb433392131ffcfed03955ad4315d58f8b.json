@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\n  \"narrative\": \"Light rain, so what. I'm not going to let a drizzle change my plans, and part of me is curious what the day feels like out in it. If anyone I care about is still planning to meet outside, I'd rather be there than sit indoors waiting for the sky to clear.\",\n  \"dimensions\": {\n    \"relevance\": 0.3,\n    \"conduciveness\": -0.1,\n    \"controllability\": 0.4,\n    \"novelty\": 0.15,\n    \"urgency\": 0.05,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.0\n  },\n  \"action_targets\": {\n    \"approach\": \"heading out anyway\",\n    \"attending\": \"the forecast and the plans it might affect\"\n  }\n}",
+  "latencyMs": 7336,
+  "apiMs": 4134,
+  "inputTokens": 3167,
+  "outputTokens": 771,
+  "costUsd": 0.00060545,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "e908540d6ea7a8e3cb0d95bd8d5a00cb433392131ffcfed03955ad4315d58f8b"
+}

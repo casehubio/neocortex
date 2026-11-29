@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and there's a little flicker of irritation at losing the thread, but it passes quickly. I'm still curious what they were about to say, and I'm willing to let the floor go and see where they take it. Being interrupted doesn't feel like a threat to who I am or what I'm doing.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.35, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they want to say\", \"approach\": \"Sam's point, to hear it out\"}}",
+  "latencyMs": 5726,
+  "apiMs": 2046,
+  "inputTokens": 3176,
+  "outputTokens": 257,
+  "costUsd": 0.0004925600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "e00020018a05489522dc8178b0a80aa99daf5dccf0b5f65eb6f17c8504143bf9"
+}

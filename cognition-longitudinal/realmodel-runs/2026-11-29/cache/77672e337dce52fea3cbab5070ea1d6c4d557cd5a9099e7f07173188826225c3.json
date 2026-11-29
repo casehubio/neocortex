@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Rain is coming, a small nuisance that's mostly outside my control. My attention flicks to it without much heat: a mild pull to check whether I'll need an umbrella and a faint wish to know more about the day ahead. Nothing here threatens anything I care about, and I'd just as soon not be bothered by it.\", \"dimensions\": {\"relevance\": 0.25, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.15, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"attending\": \"the weather forecast\", \"approach\": \"checking whether an umbrella is needed\"}}",
+  "latencyMs": 5586,
+  "apiMs": 2058,
+  "inputTokens": 3014,
+  "outputTokens": 254,
+  "costUsd": 0.0003461800000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "77672e337dce52fea3cbab5070ea1d6c4d557cd5a9099e7f07173188826225c3"
+}

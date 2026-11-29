@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's comment lands on me like a small snag, and I feel a flicker of self-consciousness about what I'm wearing. I want Sam to feel at ease with me, and that ambiguous remark makes me wonder whether I've misread the moment or stepped outside what's expected. The pull is mostly toward reconnecting and clearing up the tension rather than defending the choice.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to restore warmth and find out what they meant\", \"attending\": \"Sam's tone and expression\"}}",
+  "latencyMs": 6257,
+  "apiMs": 2201,
+  "inputTokens": 3093,
+  "outputTokens": 282,
+  "costUsd": 0.00048846,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1014f3dfd474cae7454cf637c54b54f48a4b0feff7c77ca477797269fbb6b3cd"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.30\n- competence: 0.22\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.30, arousal=0.49, dominance=-0.19\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Mara's jab landed in front of everyone, and my chest tightens with the fear of being pushed out of the group. I want the room to warm back toward me, and I'm already searching for a way to smooth this over before the silence hardens. Some part of me also bristles at being made the joke, though I don't want that to become a fight.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.4,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the watching group and the exposure of being mocked in public\",\n    \"attending\": \"Mara's remark and her tone toward me\",\n    \"approach\": \"repairing the connection with the group and easing the tension with Mara\",\n    \"submission\": \"accepting the joke to restore harmony\"\n  }\n}",
+  "latencyMs" : 8400,
+  "apiMs" : 4754,
+  "inputTokens" : 3072,
+  "outputTokens" : 864,
+  "costUsd" : 7.752600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

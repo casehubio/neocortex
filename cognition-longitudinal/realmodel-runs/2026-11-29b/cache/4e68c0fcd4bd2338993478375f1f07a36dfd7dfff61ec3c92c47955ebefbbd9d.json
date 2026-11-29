@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam's praise lands warmly and I feel a bright lift of belonging, like being let into the room rather than tolerated at the edge of it. There's a quiet pull toward the work itself, wanting to know what Sam saw in it and whether there's more to explore. Underneath it, a small flicker of wanting to keep my own footing, to make the next move on my own terms.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the next step in the work\", \"attending\": \"what Sam noticed in the work\"}}",
+  "latencyMs" : 5497,
+  "apiMs" : 2004,
+  "inputTokens" : 3162,
+  "outputTokens" : 273,
+  "costUsd" : 4.977600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

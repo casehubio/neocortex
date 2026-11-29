@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly. I don't like her, so there's a flicker of wariness at the praise, like being handed something with a hook in it. But the work being noticed still feels good, and I'm bold enough to just let that register rather than arguing it away. Some curiosity about what she actually saw in it.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's specific feedback on the work\", \"approach\": \"the acknowledgment of my work\"}}",
+  "latencyMs" : 5835,
+  "apiMs" : 1987,
+  "inputTokens" : 3162,
+  "outputTokens" : 255,
+  "costUsd" : 3.4778E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something good landed, and there's a warm lift in me that I didn't expect to feel so simply. Mostly it's about belonging: I'm going to be part of a group, working alongside people, and that matters to me more than the title or the work itself. The other drives are quiet right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new team and workplace\", \"attending\": \"the people I'll be working with\"}}",
+  "latencyMs" : 5577,
+  "apiMs" : 1817,
+  "inputTokens" : 3061,
+  "outputTokens" : 236,
+  "costUsd" : 3.3727000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

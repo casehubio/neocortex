@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my first reaction is a jolt of alertness rather than panic, a bold, almost reckless readiness to meet it head-on. Part of me wants to size him up and find the opening, while my own sense of how to act stays firmly mine. I feel a faint pull toward connection too, a wish to read whether anyone nearby can help, but the threat itself dominates.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.7, \"controllability\": 0.55, \"novelty\": 0.5, \"urgency\": 0.85, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the attacker, to find an opening and counter\", \"avoidance\": \"the weapon and the immediate danger\", \"attending\": \"the attacker's movements and the weapon\", \"dominance\": \"the attacker, to neutralise the threat\"}}",
+  "latencyMs": 5709,
+  "apiMs": 2365,
+  "inputTokens": 3173,
+  "outputTokens": 328,
+  "costUsd": 0.00052746,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "23fc8abbf9f369fa8243444fc2c311e76b1899832061309c0ec9efd76db7260e"
+}

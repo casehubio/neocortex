@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam just said something warm about my work, and it lands softly, like a hand on the shoulder. There's a small pull toward connection, a wish to be seen as part of the team rather than an outsider. The praise doesn't stir much else in me; it's pleasant without being exciting.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.5, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the collaborative exchange\"}}",
+  "latencyMs": 5165,
+  "apiMs": 1865,
+  "inputTokens": 3084,
+  "outputTokens": 229,
+  "costUsd": 0.00046016000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "430fdceaf647bb0573adc84c2f5e9f85ed84165cd4f3489716a04b7cbfc34bdc"
+}

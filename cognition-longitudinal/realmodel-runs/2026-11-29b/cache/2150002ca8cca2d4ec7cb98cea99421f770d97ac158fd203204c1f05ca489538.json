@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.32\n- competence: 0.20\n- curiosity: 0.05\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.31, arousal=0.47, dominance=-0.15\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Okay, I can see a path forward, and that's a relief. Part of me wants to settle into it and just get on with it, though I'd rather not go it entirely alone; I'd like the others to know where things stand. There's a small pull toward sharing the plan so nobody is left guessing.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.4, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step\", \"attending\": \"the plan and who it affects\"}}",
+  "latencyMs" : 5934,
+  "apiMs" : 1718,
+  "inputTokens" : 3069,
+  "outputTokens" : 236,
+  "costUsd" : 4.6066000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

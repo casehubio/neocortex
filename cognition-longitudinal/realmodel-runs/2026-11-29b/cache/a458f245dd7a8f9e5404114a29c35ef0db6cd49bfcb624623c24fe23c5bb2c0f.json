@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot sting in my chest, but it's not crushing. I want to stay in the room, be part of the group again, and hit back in a way that shows I'm not shrinking. Underneath it, a flicker of curiosity about why she went for me.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing standing with the group\", \"antagonism\": \"Mara\", \"attending\": \"the reasons behind Mara's mockery\"}}",
+  "latencyMs" : 6712,
+  "apiMs" : 1932,
+  "inputTokens" : 3159,
+  "outputTokens" : 262,
+  "costUsd" : 4.9166E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

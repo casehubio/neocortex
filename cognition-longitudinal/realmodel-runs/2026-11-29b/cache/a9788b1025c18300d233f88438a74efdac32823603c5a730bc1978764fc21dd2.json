@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara made a fool of me in front of everyone, and the sting lands sharp in the chest. I want the room to see me as someone worth taking seriously, and right now that standing feels slipped out from under me. I don't want a fight, though; part of me just wants to smooth this over and find my footing again with the group.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"further public exposure to Mara's ridicule\", \"attending\": \"how the group is reading the moment\", \"submission\": \"Mara's dominance in the room\"}}",
+  "latencyMs" : 6317,
+  "apiMs" : 2248,
+  "inputTokens" : 3023,
+  "outputTokens" : 273,
+  "costUsd" : 4.6996000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

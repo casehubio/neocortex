@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Light rain. Hm, a small nuisance, nothing that touches what I'm chasing right now. There's a faint pull toward the people I'd be seeing today, a wish to check in on how they're doing in the wet, but it's mild. Mostly I just register it and move on.\", \"dimensions\": {\"relevance\": 0.15, \"conduciveness\": -0.1, \"controllability\": 0.2, \"novelty\": 0.1, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report and whether it affects plans with others\"}}",
+  "latencyMs": 5279,
+  "apiMs": 1904,
+  "inputTokens": 3080,
+  "outputTokens": 231,
+  "costUsd": 0.00046036000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "bfcae05cf85869d719783fa718fca1f1765e542044138496981e90bd1092c4b4"
+}

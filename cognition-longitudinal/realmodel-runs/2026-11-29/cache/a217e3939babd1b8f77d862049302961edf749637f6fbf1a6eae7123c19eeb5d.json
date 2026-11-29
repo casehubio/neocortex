@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- competence: 0.019997333759930933\n\nSituation:\nSam welcomed you warmly and helped with your work (exchange 1)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam made me feel welcomed, and that warmth lands in me as a quiet pull toward them. I'm glad to have help and to be part of this working together, though nothing here is pressing or surprising.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "latencyMs" : 5348,
+  "apiMs" : 1698,
+  "inputTokens" : 3097,
+  "outputTokens" : 196,
+  "costUsd" : 4.4625999999999997E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

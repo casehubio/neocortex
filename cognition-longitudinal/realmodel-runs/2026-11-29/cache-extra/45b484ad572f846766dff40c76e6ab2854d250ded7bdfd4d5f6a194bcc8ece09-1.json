@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"A man with a weapon is coming at me, and my chest goes tight and cold all at once. There's no thought of curiosity or building anything here, just a flat, hard pull toward getting out of his reach and a faint flicker of wanting someone nearby to be on my side.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.97, \"internal-standards\": 0.8, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed man and his weapon\", \"attending\": \"the attacker's movements and the weapon\", \"approach\": \"any nearby person who could help\"}}",
+  "latencyMs": 5676,
+  "apiMs": 1920,
+  "inputTokens": 3021,
+  "outputTokens": 257,
+  "costUsd": 0.0004615600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "45b484ad572f846766dff40c76e6ab2854d250ded7bdfd4d5f6a194bcc8ece09"
+}

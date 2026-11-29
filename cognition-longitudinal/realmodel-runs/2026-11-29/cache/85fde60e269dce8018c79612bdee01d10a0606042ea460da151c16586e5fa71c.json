@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Mara made me the joke in front of everyone, and my chest tightens with that hot, exposed feeling of being seen and found wanting. I want the others to still see me as part of the group, so I'm pulled toward closing the distance and smoothing things over rather than striking back. There's no real pull to explore or prove anything right now; it's the belonging that stings.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing standing with the group and easing things with Mara\", \"avoidance\": \"further public exposure and ridicule\"}}",
+  "latencyMs": 6591,
+  "apiMs": 2297,
+  "inputTokens": 3085,
+  "outputTokens": 276,
+  "costUsd": 0.0007548,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "85fde60e269dce8018c79612bdee01d10a0606042ea460da151c16586e5fa71c"
+}

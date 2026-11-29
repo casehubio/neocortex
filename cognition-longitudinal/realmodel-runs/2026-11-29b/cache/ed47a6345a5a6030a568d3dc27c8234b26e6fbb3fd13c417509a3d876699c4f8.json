@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"A hard jolt of threat hits first, but it's sharp and brief rather than frozen, and my body already wants to move. Part of me is already sizing up the man and his weapon, looking for the opening, and something in me is reaching for anyone nearby who could stand with me. Underneath it, a cold curiosity wonders what set him off.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.55,\n    \"novelty\": 0.75,\n    \"urgency\": 0.8,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.35,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"approach\": \"closing the distance to the attacker to disarm him\",\n    \"avoidance\": \"the arc of the weapon\",\n    \"attending\": \"the attacker's hands and weapon\",\n    \"antagonism\": \"the attacker\"\n  }\n}",
+  "latencyMs" : 10651,
+  "apiMs" : 6882,
+  "inputTokens" : 3159,
+  "outputTokens" : 1058,
+  "costUsd" : 7.4925E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.28\n- competence: 0.21\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.31, arousal=0.50, dominance=-0.20\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my chest tightens with the wish to be seen as one of the group again. I want to smooth this over and stay connected, even though part of me is bristling at being made small. I'd rather find a way back in than turn this into a fight.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Mara and how the group is reacting\", \"avoidance\": \"further exposure or humiliation in front of the group\", \"approach\": \"repairing the connection with the group\"}}",
+  "latencyMs" : 5663,
+  "apiMs" : 2104,
+  "inputTokens" : 3074,
+  "outputTokens" : 261,
+  "costUsd" : 4.7415999999999995E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

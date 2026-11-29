@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and something in me settles a little. I'm glad the friction is easing and that we're on steadier ground together. There's a quiet warmth in being met halfway, though nothing urgent is pulling at me.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to continue rebuilding closeness\"}}",
+  "latencyMs": 5889,
+  "apiMs": 1882,
+  "inputTokens": 3021,
+  "outputTokens": 219,
+  "costUsd": 0.00044256000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "b160afa5b10fba975a5bbc00d3c9e13a503ac5446ba2a036d4795aea4c1919e6"
+}

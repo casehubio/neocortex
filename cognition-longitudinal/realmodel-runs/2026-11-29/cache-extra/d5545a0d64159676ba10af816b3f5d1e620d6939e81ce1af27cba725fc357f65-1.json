@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just mocked me in front of everyone, and something hot and sharp rises up immediately, a flush of wanting to hit back. I feel my attention snag on her, and under the sting there's a restless pull to understand what she's really up to, because being laughed at in public makes me suspicious of every look that follows. I don't want to shrink or apologize; I want my footing back, and I want it now.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.55, \"novelty\": 0.3, \"urgency\": 0.8, \"internal-standards\": 0.8, \"external-standards\": 0.35, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"antagonism\": \"Mara\", \"attending\": \"Mara's intent and the room's reactions\", \"dominance\": \"reasserting my standing in the group\", \"approach\": \"a response that restores my footing\"}}",
+  "latencyMs": 6440,
+  "apiMs": 2416,
+  "inputTokens": 3210,
+  "outputTokens": 308,
+  "costUsd": 0.00037476,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d5545a0d64159676ba10af816b3f5d1e620d6939e81ce1af27cba725fc357f65"
+}

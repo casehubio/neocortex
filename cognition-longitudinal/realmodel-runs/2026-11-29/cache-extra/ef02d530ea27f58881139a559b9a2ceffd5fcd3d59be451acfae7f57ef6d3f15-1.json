@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam cut in while I was mid-sentence, and there's a small flicker of being pulled off my thought. I don't feel strongly about it; I'm more inclined to let the floor go and see what they wanted to say. Part of me wants to stay connected with them rather than make it a thing.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they wanted to say\", \"submission\": \"yielding the floor to Sam\"}}",
+  "latencyMs": 6371,
+  "apiMs": 1873,
+  "inputTokens": 3090,
+  "outputTokens": 247,
+  "costUsd": 0.00034306000000000007,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ef02d530ea27f58881139a559b9a2ceffd5fcd3d59be451acfae7f57ef6d3f15"
+}

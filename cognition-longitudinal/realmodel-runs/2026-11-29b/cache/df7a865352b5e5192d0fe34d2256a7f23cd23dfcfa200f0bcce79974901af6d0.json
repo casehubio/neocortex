@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\n  \"narrative\": \"A small prick of self-consciousness hits as Sam's words land, and I can't tell whether it was a compliment or a dig, which makes it worse. I want Sam to see that the outfit was deliberate and that I'm not someone who dresses badly, so I'm already reaching for a way to show I know what I'm doing. Underneath, my mood is low and I feel a little smaller than I'd like.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.6,\n    \"other-agency\": 0.5\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and face, trying to read what 'interesting choice' really meant\",\n    \"avoidance\": \"further scrutiny of my outfit in front of Sam\"\n  }\n}",
+  "latencyMs" : 8440,
+  "apiMs" : 4463,
+  "inputTokens" : 3011,
+  "outputTokens" : 831,
+  "costUsd" : 7.465600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

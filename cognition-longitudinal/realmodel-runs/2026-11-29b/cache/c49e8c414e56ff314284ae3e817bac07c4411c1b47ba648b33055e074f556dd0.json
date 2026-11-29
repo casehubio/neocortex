@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam set my idea aside, and there's a small sting in it: I wanted to be useful to them, and that didn't land. It's not a crisis, just a flicker of wanting to be heard and a quiet pull to find common ground again rather than push harder.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.85, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"finding common ground with Sam\", \"attending\": \"Sam's reasons for dismissing the idea\"}}",
+  "latencyMs" : 5837,
+  "apiMs" : 1876,
+  "inputTokens" : 3064,
+  "outputTokens" : 239,
+  "costUsd" : 3.3899E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

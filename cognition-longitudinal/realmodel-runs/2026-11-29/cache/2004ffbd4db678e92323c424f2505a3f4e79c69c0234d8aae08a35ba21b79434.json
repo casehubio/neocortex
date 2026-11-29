@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a tight, hot flush of wanting to be seen as capable again. I feel exposed and smaller than I was a moment ago, and I want the room to stop looking at me like that. Underneath it, I still want to belong here and be taken seriously.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's gaze\", \"attending\": \"how the others are reacting to me\", \"rejection\": \"Mara's mockery\"}}",
+  "latencyMs": 6608,
+  "apiMs": 2375,
+  "inputTokens": 3015,
+  "outputTokens": 267,
+  "costUsd": 0.00046536,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2004ffbd4db678e92323c424f2505a3f4e79c69c0234d8aae08a35ba21b79434"
+}

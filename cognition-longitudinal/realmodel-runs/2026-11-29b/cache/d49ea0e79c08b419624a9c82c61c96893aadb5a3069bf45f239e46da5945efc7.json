@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I'd trusted most, turned on me and lied to everyone. My stomach drops, and there's a dull ache of hurt more than rage. I want to stay connected to the group and to Sam, to find a way to set this straight without blowing everything apart.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group's damaging narrative about me\", \"approach\": \"reconciling with Sam or the group\", \"attending\": \"how the group is reacting to the lie\"}}",
+  "latencyMs" : 5669,
+  "apiMs" : 1951,
+  "inputTokens" : 3074,
+  "outputTokens" : 261,
+  "costUsd" : 3.4971E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

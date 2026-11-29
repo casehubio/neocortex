@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Something lunges out at me with a weapon, and my body snaps to attention before I can think. My heart is pounding and there's a cold rush in my chest; the only thing my mind has room for right now is that I need to get away from him and stay alive. Under that, a faint pull toward the people I'd want to be with if I got through this.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.98, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"attending\": \"the attacker's weapon and movements\", \"approach\": \"any route of escape or help\", \"rejection\": \"the threat itself\"}}",
+  "latencyMs" : 6528,
+  "apiMs" : 2172,
+  "inputTokens" : 3001,
+  "outputTokens" : 281,
+  "costUsd" : 3.5917E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

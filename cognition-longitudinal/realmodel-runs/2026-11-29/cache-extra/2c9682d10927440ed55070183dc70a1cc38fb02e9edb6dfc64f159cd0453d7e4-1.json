@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Oh no. My old dog is gone, and the news lands in my chest before my thoughts catch up. There's a heavy, hollow ache, and a pull toward the people and memories I share with that dog, a wish to hold onto something warm. Underneath it, a flat, unsettled sense that I can't do anything about this now.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.4, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"memories of the dog and the people who loved them\", \"avoidance\": \"the finality of the loss\", \"attending\": \"the news and what it means\", \"submission\": \"the loss itself, which can't be changed\"}}",
+  "latencyMs": 5954,
+  "apiMs": 2206,
+  "inputTokens": 3021,
+  "outputTokens": 290,
+  "costUsd": 0.00047806000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2c9682d10927440ed55070183dc70a1cc38fb02e9edb6dfc64f159cd0453d7e4"
+}

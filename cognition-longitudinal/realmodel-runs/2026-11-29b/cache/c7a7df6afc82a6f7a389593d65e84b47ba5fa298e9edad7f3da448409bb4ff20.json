@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's 'interesting choice' lands with a small flinch, a quick wish to know whether that was a compliment or a polite dig. Sam is an ally I trust, so I want the read to come out right and I feel a little pull to check how the outfit is landing with them. It's nothing heavy, though, and I can ask or laugh it off.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.7,\n    \"novelty\": 0.3,\n    \"urgency\": 0.15,\n    \"internal-standards\": 0.75,\n    \"external-standards\": 0.55,\n    \"self-agency\": 0.6,\n    \"other-agency\": 0.4\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and expression\",\n    \"approach\": \"clarifying with Sam how they meant it\"\n  }\n}",
+  "latencyMs" : 8633,
+  "apiMs" : 3763,
+  "inputTokens" : 3125,
+  "outputTokens" : 666,
+  "costUsd" : 6.868600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

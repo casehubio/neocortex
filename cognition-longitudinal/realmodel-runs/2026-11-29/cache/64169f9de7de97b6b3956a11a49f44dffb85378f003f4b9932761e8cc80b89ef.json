@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"I can see the path forward on my own, and that feels good. There's a small pull of curiosity toward where it leads, and a steady sense that the next step is mine to choose. Nothing is pressing me, so I can take it at my own pace.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.4, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step I've identified\", \"attending\": \"where the next step leads\"}}",
+  "latencyMs" : 5786,
+  "apiMs" : 1711,
+  "inputTokens" : 3101,
+  "outputTokens" : 222,
+  "costUsd" : 3.2991E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

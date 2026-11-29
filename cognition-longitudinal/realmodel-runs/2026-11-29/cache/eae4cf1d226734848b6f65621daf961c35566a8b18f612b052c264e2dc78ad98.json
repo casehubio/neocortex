@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.035052926594658675\n- autonomy: 0.2064133140457481\n- affiliation: 0.7291353226625569\n- competence: 0.18494620843929477\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.23, arousal=0.34, dominance=-0.09\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.61\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara put me on display and laughed at me where everyone could see, and the sting is sharp and hot in my chest. I want the room to close back up around me, to be seen as one of the group again instead of the target of a jab. I also feel a stubborn pull to not let her have that moment, even though I don't trust her and have no reason to hope she means anything kind by it.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.45, \"internal-standards\": 0.7, \"external-standards\": 0.25, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's jab\", \"attending\": \"how the group is reacting to me\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\"}}",
+  "latencyMs" : 6188,
+  "apiMs" : 2307,
+  "inputTokens" : 3134,
+  "outputTokens" : 296,
+  "costUsd" : 5.036600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and that lands warmly for me. I feel a quiet pull toward keeping the connection intact and being on good terms again. There's no urge to explore or prove anything here, just a settling sense that things between us are okay.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the restored closeness between us\"}}",
+  "latencyMs": 5581,
+  "apiMs": 1933,
+  "inputTokens": 3080,
+  "outputTokens": 220,
+  "costUsd": 0.00045486,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c031bb1b9491b434e91a59436751f93c507941964fe0c1d09ea23b7cab7f19e7"
+}

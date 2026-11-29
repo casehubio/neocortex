@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of exposure that makes me want to shrink or pull back from the room. I want to be seen as a belonging part of this group, and that wanting is what got hit. Beyond that, nothing much is pulling at me right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's attention\", \"attending\": \"how the group is reacting to me\"}}",
+  "latencyMs": 6188,
+  "apiMs": 1849,
+  "inputTokens": 3021,
+  "outputTokens": 246,
+  "costUsd": 0.000727,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "7ed03e451e61183c490cdc2a98c4d6c692cc964710d72d7865620d97d324dc66"
+}

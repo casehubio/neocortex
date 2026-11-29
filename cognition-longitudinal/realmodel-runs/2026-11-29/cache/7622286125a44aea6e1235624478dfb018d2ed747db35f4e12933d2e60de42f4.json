@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- affiliation: 0.18581598093273763\n- competence: 0.18581598093273763\n\nSituation:\nSam dismissed your idea (exchange 1)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Sam shot my idea down, and something tightens right away, a sinking in the chest that comes faster than any considered thought. I'm bracing for the feeling that I got it wrong or that I'm about to be judged, and my mind jumps ahead to what that means for how Sam sees me. I want to smooth things over and keep the connection intact, but I also feel a flicker of wanting to hold my ground.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.7, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"the sting of being rejected\", \"attending\": \"Sam's reaction and whether the relationship is strained\", \"submission\": \"Sam's judgment of the idea\"}}",
+  "latencyMs" : 6059,
+  "apiMs" : 2317,
+  "inputTokens" : 3225,
+  "outputTokens" : 307,
+  "costUsd" : 5.273599999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

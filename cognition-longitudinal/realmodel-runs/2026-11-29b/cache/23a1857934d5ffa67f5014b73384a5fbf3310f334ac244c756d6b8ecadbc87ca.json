@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam just said the meeting starts at ten, and a small part of me is glad to have the time, since I want to be where the group is. But Sam burned my trust recently, so I'm holding the information at arm's length and want to check it before I rely on it. It's a minor thing, but my guard is up.\",\n  \"dimensions\": {\n    \"relevance\": 0.3,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.1,\n    \"urgency\": 0.3,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's claim that the meeting starts at ten\",\n    \"approach\": \"the meeting and the group it involves\"\n  }\n}",
+  "latencyMs" : 9055,
+  "apiMs" : 4489,
+  "inputTokens" : 3148,
+  "outputTokens" : 728,
+  "costUsd" : 5.8376E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

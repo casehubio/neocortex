@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"That little comment lands with a small sting, and I feel myself pull back toward Sam, not warmly. I want the connection to be easy, but after the betrayal I'm listening for what's underneath the words. I'm mostly just keeping my guard up.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.15,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and intent\",\n    \"avoidance\": \"further remarks from Sam\"\n  }\n}",
+  "latencyMs" : 7412,
+  "apiMs" : 3739,
+  "inputTokens" : 3159,
+  "outputTokens" : 671,
+  "costUsd" : 6.9616E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

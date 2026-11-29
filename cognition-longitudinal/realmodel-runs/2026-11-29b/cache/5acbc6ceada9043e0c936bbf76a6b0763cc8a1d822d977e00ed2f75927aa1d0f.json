@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and my chest tightens as everyone watches me being made small. I want to be back on good terms with the group, and that want is what stings most. Part of me wants to shrink out of sight, and part of me wants to find a way to make it right with them.\",\n  \"dimensions\": {\n    \"relevance\": 0.7,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.3,\n    \"novelty\": 0.4,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being seen and judged by the group\",\n    \"attending\": \"Mara's remark and the faces watching\",\n    \"approach\": \"repairing standing with the group afterward\"\n  }\n}",
+  "latencyMs" : 9235,
+  "apiMs" : 5276,
+  "inputTokens" : 3065,
+  "outputTokens" : 905,
+  "costUsd" : 6.716199999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

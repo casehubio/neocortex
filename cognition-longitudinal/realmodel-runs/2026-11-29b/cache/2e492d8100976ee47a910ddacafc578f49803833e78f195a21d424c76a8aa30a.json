@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam just told me the meeting starts at ten, and I'm glad to know it. There's a small warm pull toward being included and on time with the others, so I want to make sure I'm there and in step. Nothing here is urgent or surprising, though, so it sits lightly.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.4, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"the meeting and the group it involves\"}}",
+  "latencyMs" : 4759,
+  "apiMs" : 1814,
+  "inputTokens" : 3063,
+  "outputTokens" : 224,
+  "costUsd" : 3.3072000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

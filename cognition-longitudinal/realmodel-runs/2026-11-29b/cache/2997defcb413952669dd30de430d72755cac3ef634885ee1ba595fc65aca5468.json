@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"I got it, the job I went after. There's a warm lift of relief and pride first, that quiet sense of being chosen, and it sits close to belonging: people I'll work alongside now, a place that's mine. Under that, a flicker of wanting to prove I'm as capable as they decided I was, though it's faint. My mood is low and flat, so the good news lands muted, more like a dull exhale than a rush.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.7, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and the team I'm joining\", \"attending\": \"what the new position will ask of me\"}}",
+  "latencyMs" : 5533,
+  "apiMs" : 2299,
+  "inputTokens" : 3002,
+  "outputTokens" : 285,
+  "costUsd" : 4.7176000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

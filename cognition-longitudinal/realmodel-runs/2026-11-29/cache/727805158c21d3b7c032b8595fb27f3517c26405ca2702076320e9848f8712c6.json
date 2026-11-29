@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Light rain. Hm, a small wet nuisance, nothing that touches much of what I care about right now. There's a faint pull toward the people I'll be around, a sense of whether they'll need me to adjust plans, but it's barely there. Mostly I just register it and move on.\", \"dimensions\": {\"relevance\": 0.15, \"conduciveness\": -0.1, \"controllability\": 0.4, \"novelty\": 0.1, \"urgency\": 0.05, \"internal-standards\": 0.95, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report and whether plans need adjusting\"}}",
+  "latencyMs": 5579,
+  "apiMs": 1848,
+  "inputTokens": 3078,
+  "outputTokens": 231,
+  "costUsd": 0.00033437000000000007,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "727805158c21d3b7c032b8595fb27f3517c26405ca2702076320e9848f8712c6"
+}

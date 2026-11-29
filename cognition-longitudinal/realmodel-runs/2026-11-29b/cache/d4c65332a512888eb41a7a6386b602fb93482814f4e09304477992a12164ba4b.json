@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam, of all people. The sting is sharp and it lands in the place where closeness lives, so the hurt comes before anything else. Under it there's a hot, pulling urge to get back to the group and set the record straight, and a quieter wish that I could just pull away and stop being so exposed. I don't know yet what I'll do, but I feel the loss of a friend and the shaky ground of being talked about behind my back.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"clearing my name with the group\", \"avoidance\": \"further exposure to Sam's betrayal\", \"attending\": \"what Sam did and how the group is responding\", \"rejection\": \"Sam's lies and the betrayal\", \"antagonism\": \"Sam\", \"dominance\": \"reasserting my account of events to the group\"}}",
+  "latencyMs" : 6090,
+  "apiMs" : 2673,
+  "inputTokens" : 3011,
+  "outputTokens" : 356,
+  "costUsd" : 5.0906E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

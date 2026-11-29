@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.72\n- autonomy: 0.17\n- competence: 0.18\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.13, arousal=0.14, dominance=-0.08\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.30\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and the sting goes straight to my belonging: I want to be seen as part of this group, and right now I feel exposed and pushed outside it. My competence feels a little shaken too, but mostly it's the hot, watchful sense that she's a threat to how I stand with people. I want to smooth things over and recover my place, though I'm wary of her.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.55, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing my standing with the group\", \"avoidance\": \"further exposure to Mara\", \"attending\": \"how the others are reacting\", \"submission\": \"placating Mara to end the mockery\"}}",
+  "latencyMs" : 6016,
+  "apiMs" : 2395,
+  "inputTokens" : 3116,
+  "outputTokens" : 308,
+  "costUsd" : 5.0606E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

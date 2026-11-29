@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam's praise lands as a small, warm pulse of recognition, but it doesn't reach my drives much: I have no pressing need for belonging or competence validation right now. I feel a faint pull to keep my own footing and to see where this goes, a mild itch of interest in what Sam makes of my work. The welcome is pleasant, though I'm already scanning it for what it's really for.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.4, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam's engagement with my work\", \"attending\": \"Sam's intentions behind the praise\"}}",
+  "latencyMs" : 5947,
+  "apiMs" : 2164,
+  "inputTokens" : 3201,
+  "outputTokens" : 280,
+  "costUsd" : 3.6086E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

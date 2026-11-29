@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Sam's warmth lands softly on me, and there's a small lift in my chest at being noticed for something I made. Some part of me wants to lean in and ask what specifically they liked, while another part just quietly takes the praise in without needing much more from it.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.5, \"controllability\": 0.3, \"novelty\": 0.25, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the work being praised\", \"attending\": \"Sam's specific feedback\"}}",
+  "latencyMs" : 5225,
+  "apiMs" : 1910,
+  "inputTokens" : 3000,
+  "outputTokens" : 232,
+  "costUsd" : 4.4486000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

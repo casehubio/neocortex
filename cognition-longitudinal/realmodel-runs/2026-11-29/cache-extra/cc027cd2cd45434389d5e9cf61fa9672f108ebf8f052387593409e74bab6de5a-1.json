@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts toward alarm before any thought forms. There's a flicker of wanting to protect myself and get out of this, but the pull toward anything like curiosity or competence is faint and buried under the immediate threat. Still, the thought of the people I'd be left with, and the connection that matters to me, sharpens everything.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"attending\": \"the weapon and the attacker's movements\", \"approach\": \"a way to de-escalate or reach safety\", \"submission\": \"the attacker's demands if that keeps me alive\"}}",
+  "latencyMs": 6322,
+  "apiMs": 2378,
+  "inputTokens": 3084,
+  "outputTokens": 319,
+  "costUsd": 0.00050516,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "cc027cd2cd45434389d5e9cf61fa9672f108ebf8f052387593409e74bab6de5a"
+}

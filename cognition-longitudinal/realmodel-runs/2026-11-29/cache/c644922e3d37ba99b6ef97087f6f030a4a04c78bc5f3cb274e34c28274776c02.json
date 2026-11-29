@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Sam's praise lands warmly but I don't trust it to last, and part of me is already bracing for the moment it turns. Being welcomed makes me want to stay close and keep my footing, and I feel a faint pull toward proving I'm worth the kind words. Underneath it all there's a low hum of unease that the good feeling could be fragile.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.4, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.85, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the collaborative work\", \"attending\": \"Sam's tone and any signs of what they expect next\"}}",
+  "latencyMs": 5717,
+  "apiMs": 2234,
+  "inputTokens": 3225,
+  "outputTokens": 271,
+  "costUsd": 0.0005093599999999999,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c644922e3d37ba99b6ef97087f6f030a4a04c78bc5f3cb274e34c28274776c02"
+}

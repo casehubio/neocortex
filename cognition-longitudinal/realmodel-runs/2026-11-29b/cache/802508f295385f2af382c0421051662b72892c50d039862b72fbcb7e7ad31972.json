@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and there's a small sting of being unheard, a pull toward wanting to be included and understood. My curiosity and sense of competence barely register right now, so it's mostly the wish to stay connected to Sam that's nudging me. I'd rather find common ground than dig in, so I feel a mild urge to soften, offer a bridge, or ask what Sam sees that I don't.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.25, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to find common ground or ask what they think\", \"attending\": \"Sam's reasons for dismissing the idea\"}}",
+  "latencyMs" : 5775,
+  "apiMs" : 2229,
+  "inputTokens" : 3062,
+  "outputTokens" : 294,
+  "costUsd" : 3.6609E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

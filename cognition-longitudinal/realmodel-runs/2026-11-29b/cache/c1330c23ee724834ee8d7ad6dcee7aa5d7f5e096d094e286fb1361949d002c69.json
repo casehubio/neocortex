@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's comment lands like a small hook in my chest. I feel a tug of wanting to be seen as fitting in, and a quick flush of self-consciousness that I might have gotten it wrong. It's a mild sting, more uncertainty than real hurt, and I want to smooth it over and find out what Sam actually means.\",\"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and meaning\", \"approach\": \"Sam, to clarify or reconnect\"}}",
+  "latencyMs" : 5678,
+  "apiMs" : 1951,
+  "inputTokens" : 3073,
+  "outputTokens" : 261,
+  "costUsd" : 3.4989000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

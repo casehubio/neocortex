@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam told you the same long story for the fifth time\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Oh, not this one again. I can feel the familiar pull of wanting to be a good listener and stay warm toward Sam, but the repetition is grating and my attention keeps sliding away. Part of me is curious what's keeping the story coming back, yet I'm mostly feeling a flat, wearing restlessness and a wish to steer things somewhere new.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's story and what might be behind its repetition\", \"approach\": \"gently redirecting toward something new\", \"avoidance\": \"the wearing monotony of the retelling\"}}",
+  "latencyMs": 6159,
+  "apiMs": 2298,
+  "inputTokens": 3015,
+  "outputTokens": 295,
+  "costUsd": 0.00036555,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "dd21e6284ded8b67c2ea72c62c8a1c0b577b785a9bf46bfbefe3585dc5438e8f"
+}

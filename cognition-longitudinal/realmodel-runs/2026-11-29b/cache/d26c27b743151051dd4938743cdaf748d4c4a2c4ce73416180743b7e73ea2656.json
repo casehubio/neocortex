@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and I register it mostly as a small social signal. There's a faint pull toward belonging, a wish to be in step with the others and not miss anything, but it's quiet. Nothing here stirs curiosity, competence, or a need for independence, so my attention stays light and cooperative.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.3, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's message about the meeting time\"}}",
+  "latencyMs" : 5050,
+  "apiMs" : 2044,
+  "inputTokens" : 3066,
+  "outputTokens" : 242,
+  "costUsd" : 4.6306E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

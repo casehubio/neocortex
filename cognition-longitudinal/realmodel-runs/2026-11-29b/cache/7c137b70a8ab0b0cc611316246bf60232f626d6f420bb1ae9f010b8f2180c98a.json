@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam's words land like a small pinch, and my stomach tightens a little as I wonder what they really meant. I want to be accepted by the people around me, and this sounds like a quiet judgment I can't quite read. I feel a flicker of wariness toward Sam and want to know whether this is a jab or just an awkward comment.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.25,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.15,\n    \"other-agency\": 0.85\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's remark and tone\",\n    \"avoidance\": \"further judgment from Sam\"\n  }\n}\n```",
+  "latencyMs" : 7392,
+  "apiMs" : 4260,
+  "inputTokens" : 3123,
+  "outputTokens" : 789,
+  "costUsd" : 7.4796E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

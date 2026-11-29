@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Oh. My outfit, under Sam's eye, and that little pause before 'interesting.' I feel a small, prickly tug of self-consciousness, the wish to be seen as someone who chose this on purpose and looks good in it. It isn't a big feeling, just a faint need to be accepted and not quietly judged.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's expression and tone\", \"approach\": \"reconnecting with Sam in a warm way\"}}",
+  "latencyMs": 5690,
+  "apiMs": 2038,
+  "inputTokens": 3028,
+  "outputTokens": 261,
+  "costUsd": 0.00034944,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ad8e787080ede526184dfdbce3610731b92539e3e7340a80bd98c4d92e1e9adb"
+}

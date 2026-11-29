@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "```json\n{\n  \"narrative\": \"Oh, I got cut off, and Sam's voice landed right on top of my half-finished thought. My chest tightens and I feel a sudden flutter of worry: did I say something wrong, or is Sam annoyed with me? I want to pull back, shrink my words, and make sure I haven't made things awkward between us.\",\n  \"dimensions\": {\n    \"relevance\": 0.62,\n    \"conduciveness\": -0.35,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.55,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.15,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the possibility of conflict or disapproval from Sam\",\n    \"submission\": \"Sam's conversational lead\",\n    \"attending\": \"Sam's tone and reaction\"\n  }\n}\n```",
+  "latencyMs" : 6072,
+  "apiMs" : 2096,
+  "inputTokens" : 3211,
+  "outputTokens" : 320,
+  "costUsd" : 3.8039000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

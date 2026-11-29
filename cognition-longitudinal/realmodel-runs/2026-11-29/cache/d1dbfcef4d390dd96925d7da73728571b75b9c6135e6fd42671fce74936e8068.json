@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.1479358083860178\n- autonomy: 0.10442377124518204\n- affiliation: 0.49467262197937123\n- competence: 0.1188680102449781\n\nSituation:\nSam betrayed you and lied to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.20, arousal=0.27, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: stranger\n- Trust: 0.29\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam lied to the group and betrayed me, and something cold and sour tightens in my chest. I want the group to stay whole, so I feel a pull to repair things and keep people together, even with someone I barely know. Mostly I want to step back and figure out where I stand before I act.\", \"dimensions\": {\"relevance\": 0.75, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam's presence in the group\", \"attending\": \"the group's reaction and what Sam said\", \"approach\": \"repairing trust with the group\"}}",
+  "latencyMs" : 6185,
+  "apiMs" : 2037,
+  "inputTokens" : 3134,
+  "outputTokens" : 260,
+  "costUsd" : 4.8566000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

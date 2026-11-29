@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam helped me and was supportive, and I notice a faint warmth at it, though I don't trust Sam much, so it sits uneasily. Affiliation is the one drive with any real weight here, so I feel a small pull toward the collaborative contact. Competence and curiosity barely register.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.4, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, the collaborative contact\", \"attending\": \"Sam's supportive behaviour\"}}",
+  "latencyMs" : 5226,
+  "apiMs" : 1877,
+  "inputTokens" : 3116,
+  "outputTokens" : 250,
+  "costUsd" : 3.4558E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

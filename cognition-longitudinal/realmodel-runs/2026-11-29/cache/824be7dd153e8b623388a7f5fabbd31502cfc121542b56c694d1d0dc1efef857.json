@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot and immediate. I feel smaller and exposed, like I've lost standing in the room, and there's a pull to pull back, make myself less visible, and get out of its line of fire. Under that is a flicker of wanting to set the record straight and reclaim my footing, though it's faint and tangled up with the shame.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's gaze\", \"attending\": \"Mara and how the room is reacting\", \"rejection\": \"Mara's mockery\", \"submission\": \"the group's judgment\"}}",
+  "latencyMs": 6295,
+  "apiMs": 2220,
+  "inputTokens": 3020,
+  "outputTokens": 308,
+  "costUsd": 0.00037324000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "824be7dd153e8b623388a7f5fabbd31502cfc121542b56c694d1d0dc1efef857"
+}

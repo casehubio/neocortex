@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam's remark lands as a small, prickly sting. My affiliation is up, so I want Sam to see me as someone worth being around, and 'interesting choice' reads as a polite way of saying my outfit missed. I can't tell yet whether it was teasing or a real dig, so I feel a flicker of self-consciousness and an urge to smooth things over. Autonomy, competence, and curiosity barely stir.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam, to reconnect and clarify the comment\", \"attending\": \"Sam's tone and facial reaction\"}}",
+  "latencyMs": 6150,
+  "apiMs": 2266,
+  "inputTokens": 3024,
+  "outputTokens": 298,
+  "costUsd": 0.00036713999999999996,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ad8e787080ede526184dfdbce3610731b92539e3e7340a80bd98c4d92e1e9adb"
+}

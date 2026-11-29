@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, my close friend, went behind my back and lied about me to the group, and something in my chest just drops. It stings like a wound from someone I trusted, and there's a hot pull to set things right and confront them rather than let it sit. Underneath that, I'm already wondering what I'm going to do about it on my own terms.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"confronting Sam and clearing my name with the group\", \"attending\": \"Sam's betrayal and what the group now believes\", \"rejection\": \"Sam's lie and the betrayal\", \"antagonism\": \"Sam\"}}",
+  "latencyMs" : 6069,
+  "apiMs" : 2275,
+  "inputTokens" : 3137,
+  "outputTokens" : 296,
+  "costUsd" : 4.9704E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam was kind to me and backed me up, and that feels warm, a small loosening in my chest. I want to stay close to them and keep this connection going. Nothing is pressing, though, and I don't feel much pull toward autonomy, competence, or curiosity right now.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "latencyMs" : 5545,
+  "apiMs" : 1841,
+  "inputTokens" : 3069,
+  "outputTokens" : 218,
+  "costUsd" : 4.516600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

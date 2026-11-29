@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands as a small, faintly deflating jab, and I feel the pull to be liked by them stiffen a little. I want to know whether it was a compliment or a dig, and I'm already wondering if I should defend the outfit or quietly change the subject. It's a minor sting, not a crisis, but it tugs at the part of me that wants to stay in good standing with Sam.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"the awkwardness of being judged\", \"approach\": \"reconnecting with Sam\"}}",
+  "latencyMs" : 5873,
+  "apiMs" : 2187,
+  "inputTokens" : 3069,
+  "outputTokens" : 301,
+  "costUsd" : 4.931600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

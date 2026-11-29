@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Light rain, so what. It's a minor, mildly unwelcome bit of weather, and it hardly touches what I care about. I'd only register a faint pull toward the people around me, like wondering whether anyone I'm meeting will get soaked.\", \"dimensions\": {\"relevance\": 0.15, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.05, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report and whether others are affected\"}}",
+  "latencyMs": 5716,
+  "apiMs": 1609,
+  "inputTokens": 3016,
+  "outputTokens": 219,
+  "costUsd": 0.00032832,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d95daf205581606ec01e511d77af211ec132f4596868f36f1d678ebf3410db50"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just made a spectacle of me in front of everyone, and there's a hot, prickling sting in my chest. Part of me wants the room to stop looking at me, and part of me wants to be seen as someone worth standing next to. I feel the pull to be included again, to smooth this over and get back to being one of the group.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the room's attention\", \"approach\": \"repairing standing with the group\", \"submission\": \"Mara's dominance in the moment\"}}",
+  "latencyMs" : 6437,
+  "apiMs" : 2108,
+  "inputTokens" : 3066,
+  "outputTokens" : 273,
+  "costUsd" : 3.5582000000000007E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Sam's words land like a small sting, a quiet judgment dressed up as politeness. I feel my attention snap toward myself, wondering whether the outfit reads as a mistake and whether I'm being seen as less capable or less belonging. There's a flicker of wanting to explain or defend the choice, and a sinking wish that Sam would just say what they mean.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.5, \"external-standards\": 0.5, \"self-agency\": 0.3, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what the comment implies about my appearance\", \"approach\": \"reconnecting with Sam through explanation or reassurance\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs": 6062,
+  "apiMs": 2240,
+  "inputTokens": 3024,
+  "outputTokens": 307,
+  "costUsd": 0.00048716,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "9e221790e5aeeb6e5fb41d4118db218cb90f1e90d6f0bda3fad2f250b0f51a10"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Good. Something I was hoping for has actually come through, and there's a small, bright lift in me that I don't want to overthink. I feel a quiet pull toward what this new role will open up and what I might learn in it, plus a faint settling sense of having some say over where I go from here.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.4, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and what it opens up\", \"attending\": \"the possibilities the job brings\"}}",
+  "latencyMs" : 6042,
+  "apiMs" : 2078,
+  "inputTokens" : 2998,
+  "outputTokens" : 240,
+  "costUsd" : 3.3902000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

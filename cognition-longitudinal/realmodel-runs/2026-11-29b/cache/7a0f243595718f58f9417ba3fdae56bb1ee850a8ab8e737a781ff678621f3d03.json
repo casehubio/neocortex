@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, slightly prickly poke at something I chose to wear, and I feel a faint pull to be seen as sensible and fitting in with the people I'm close to. Sam is an ally I trust, so I'm less guarded than I'd be otherwise, but the ambiguity of 'interesting' leaves me wanting to know whether it's a compliment or a gentle jab.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.7, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what 'interesting choice' really means\", \"approach\": \"clarifying with Sam in a friendly way\"}}",
+  "latencyMs" : 5576,
+  "apiMs" : 2210,
+  "inputTokens" : 3122,
+  "outputTokens" : 296,
+  "costUsd" : 3.6806999999999996E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "{\n  \"narrative\": \"My stomach drops. Sam, who I trusted most, lied about me to the others, and now I can feel the group's eyes shifting and my name going thin in their mouths. I want them to still see me as someone worth keeping, and I can't stop replaying how it happened while I wonder what I could have done differently.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.2,\n    \"novelty\": 0.4,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group's scrutiny and the chance of being discussed further\",\n    \"attending\": \"Sam's lie and how the group is now responding to me\",\n    \"submission\": \"the group's version of events\"\n  }\n}",
+  "latencyMs" : 8756,
+  "apiMs" : 5171,
+  "inputTokens" : 3232,
+  "outputTokens" : 942,
+  "costUsd" : 6.917900000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.08760417619881027\n- autonomy: 0.13428174354777367\n- affiliation: 0.5359757138126329\n- competence: 0.09258083622163546\n\nSituation:\nSam helped you and was supportive (exchange 10)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.09, arousal=0.20, dominance=-0.13\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.27\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's support lands warmly for a moment, and I feel a pull toward closeness that I'm not sure I should trust. Part of me wants the connection, but Sam still registers as a threat to me, so I keep half an eye on what they want in return. Curiosity and competence stir only faintly, and my sense of autonomy stays quiet.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": 0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.8,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam's offer of support\",\n    \"attending\": \"Sam's intentions and motives\"\n  }\n}",
+  "latencyMs" : 7571,
+  "apiMs" : 3835,
+  "inputTokens" : 3137,
+  "outputTokens" : 712,
+  "costUsd" : 7.122599999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

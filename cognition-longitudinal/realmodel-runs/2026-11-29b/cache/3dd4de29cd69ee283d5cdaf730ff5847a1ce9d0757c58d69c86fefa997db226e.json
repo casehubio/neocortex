@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's message about the ten o'clock start lands warmly enough. It's a small, friendly bit of coordination, and it makes me feel included in what's happening. I'm noting the time and want to show up ready to take part with the others.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.25,\n    \"controllability\": 0.85,\n    \"novelty\": 0.1,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"approach\": \"joining the meeting with Sam and the group\",\n    \"attending\": \"the ten o'clock start time\"\n  }\n}",
+  "latencyMs" : 7588,
+  "apiMs" : 3586,
+  "inputTokens" : 3064,
+  "outputTokens" : 607,
+  "costUsd" : 5.2242E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

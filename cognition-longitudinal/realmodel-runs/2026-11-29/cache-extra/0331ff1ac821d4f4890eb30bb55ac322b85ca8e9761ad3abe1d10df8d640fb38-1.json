@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just humiliated me in front of everyone, and my jaw tightens hard with a hot flush of anger. I want to strike back and claw my standing back right now, and under that is a sharp pull to figure out why she did it and what she's really after. I'm not going to let this go quietly.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.85, \"internal-standards\": 0.8, \"external-standards\": 0.25, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"antagonism\": \"Mara\", \"approach\": \"understanding Mara's motive\", \"dominance\": \"reasserting my standing in front of the group\"}}",
+  "latencyMs": 5575,
+  "apiMs": 1902,
+  "inputTokens": 3209,
+  "outputTokens": 259,
+  "costUsd": 0.00035006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "0331ff1ac821d4f4890eb30bb55ac322b85ca8e9761ad3abe1d10df8d640fb38"
+}

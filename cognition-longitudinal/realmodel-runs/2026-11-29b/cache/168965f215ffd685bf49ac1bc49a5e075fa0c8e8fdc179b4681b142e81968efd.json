@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Everyone saw it, and Mara made me the joke. My chest tightens and I want to shrink out of sight, to make the room forget I was ever in it. Some hot, stung pride flickers under that, a need to be seen as capable again and to not be the one who looks foolish, though it is quiet and easily swamped.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the room and the audience's attention\", \"submission\": \"Mara's ridicule\"}}",
+  "latencyMs" : 6942,
+  "apiMs" : 2379,
+  "inputTokens" : 3005,
+  "outputTokens" : 255,
+  "costUsd" : 3.4659000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

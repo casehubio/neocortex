@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body snaps to attention before my thoughts catch up. There's a flicker of wanting to stay with others and get out of here together, and a pull to act on my own terms, to not be overpowered, even as my sense of competence feels blank and unhelpful right now. Beneath it all, a cold, sharp part of me wants to understand exactly what is happening.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.6, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"rejection\": \"the attacker's threat\", \"attending\": \"the weapon and the attacker's movements\", \"dominance\": \"regaining control of the situation\"}}",
+  "latencyMs" : 5831,
+  "apiMs" : 2125,
+  "inputTokens" : 3004,
+  "outputTokens" : 311,
+  "costUsd" : 3.7458E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

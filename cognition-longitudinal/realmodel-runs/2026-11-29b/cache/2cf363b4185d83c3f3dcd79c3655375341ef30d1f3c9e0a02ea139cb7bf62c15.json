@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. I don't want her approval, and part of me bristles at it, but there's a small warm flicker underneath that my work was seen and noticed. It's faint, and I'm wary of it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's compliment and what it might mean\", \"rejection\": \"the feeling of being won over by someone I dislike\"}}",
+  "latencyMs" : 5759,
+  "apiMs" : 2097,
+  "inputTokens" : 3067,
+  "outputTokens" : 253,
+  "costUsd" : 3.4545E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

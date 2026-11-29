@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.28\n- competence: 0.20\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.30, arousal=0.48, dominance=-0.19\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my first pull is toward the group, wanting to be seen as part of it again and wanting the moment to close. There's a dull pressure in my chest and a flush of exposure, but I don't feel like I've lost much control over it. I'm more hurt than angry, and I'd rather find a way to repair things with Mara than fight back.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure of the moment\", \"approach\": \"repairing standing with the group\", \"attending\": \"Mara's reaction and the room's response\"}}",
+  "latencyMs" : 5717,
+  "apiMs" : 2227,
+  "inputTokens" : 3071,
+  "outputTokens" : 290,
+  "costUsd" : 4.8806E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

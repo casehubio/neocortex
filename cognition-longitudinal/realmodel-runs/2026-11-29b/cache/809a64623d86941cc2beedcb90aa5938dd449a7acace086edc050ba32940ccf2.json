@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.17\n- competence: 0.20\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.16, arousal=0.31, dominance=-0.03\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just mocked me in front of everyone, and the sting lands in the place where I need to belong. My chest tightens as I scan the room, wondering who saw and whether they're laughing with her. I want to be included again, to smooth this over and get back into the group, so the pull toward reconciling is strong even as the hurt stays raw.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.55, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing the connection with the group and with Mara\", \"avoidance\": \"further public exposure to Mara's mockery\", \"attending\": \"the reactions of the people watching and Mara's tone\"}}",
+  "latencyMs" : 6497,
+  "apiMs" : 2181,
+  "inputTokens" : 3070,
+  "outputTokens" : 292,
+  "costUsd" : 4.8886E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam, my closest friend, went behind my back and lied about me to everyone, and the floor just dropped out. There's a hot, sinking ache under my ribs, and I keep replaying the moment I'd have trusted them without a second thought. I want to be near the people who matter to me and to find out whether anyone still stands with me, even as I'm too stung to know what to say.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the group, to find out where people stand\", \"avoidance\": \"Sam and the exposure of being talked about\", \"attending\": \"how the group is responding to the lie\"}}",
+  "latencyMs" : 5471,
+  "apiMs" : 2303,
+  "inputTokens" : 3012,
+  "outputTokens" : 294,
+  "costUsd" : 4.7826E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

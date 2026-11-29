@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, turned on me and lied to everyone. My chest tightens and something low and heavy sinks in, with a flush of hurt that wants to pull me back from the group. I feel a bruised pull toward Sam, a wish to understand or be understood, and beneath it a small, cold urge to protect whatever standing I have left.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the group and the social exposure of being talked about\", \"rejection\": \"Sam's betrayal\", \"attending\": \"how the group now sees me\", \"approach\": \"Sam, to confront or seek an explanation\"}}",
+  "latencyMs" : 5961,
+  "apiMs" : 2333,
+  "inputTokens" : 3013,
+  "outputTokens" : 305,
+  "costUsd" : 3.7148E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

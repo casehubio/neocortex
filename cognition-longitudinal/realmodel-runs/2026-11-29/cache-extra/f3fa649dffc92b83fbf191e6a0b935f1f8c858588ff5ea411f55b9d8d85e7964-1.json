@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Yes, this is the one I wanted. A real win, and it lands warmly: I'm glad, and a little giddy that the effort paid off. Part of me is already turning toward the new role, wondering what I'll get to figure out and how the work will feel day to day. There's also a quiet pull toward the people I'll be working with, a wish to belong to the team from the start.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.6, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and the team\", \"attending\": \"what the new work will involve\"}}",
+  "latencyMs": 6501,
+  "apiMs": 3054,
+  "inputTokens": 3011,
+  "outputTokens": 264,
+  "costUsd": 0.00046306,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "f3fa649dffc92b83fbf191e6a0b935f1f8c858588ff5ea411f55b9d8d85e7964"
+}

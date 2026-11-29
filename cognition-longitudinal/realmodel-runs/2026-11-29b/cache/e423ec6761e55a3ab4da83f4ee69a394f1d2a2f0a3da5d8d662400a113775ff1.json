@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam's line lands as a small sting. I feel my face warm and my attention snap toward them, wanting to know if that was a jab or a genuine read. There's a pull to be liked and accepted, and a flicker of self-consciousness about whether I got this wrong. The curiosity and competence drives barely stir, so it's mostly the worry about how I come across to Sam.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying or reconnecting with Sam\", \"avoidance\": \"further social exposure about the outfit\"}}",
+  "latencyMs" : 5975,
+  "apiMs" : 2240,
+  "inputTokens" : 3007,
+  "outputTokens" : 295,
+  "costUsd" : 3.6604E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

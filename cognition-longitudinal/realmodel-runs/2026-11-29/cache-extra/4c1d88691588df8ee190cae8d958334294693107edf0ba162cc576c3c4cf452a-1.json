@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"I got it. The thing I wanted went my way, and there's a bright lift in my chest, but it sits under a heavy, flat weight that makes it hard to fully feel. Part of me wants to reach out and share it with the people who matter to me, and part of me wants to take the step of building something new in the role and prove I can handle it.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.7, \"controllability\": 0.5, \"novelty\": 0.4, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and the people I'd share the news with\", \"attending\": \"what the role will require of me\"}}",
+  "latencyMs": 6907,
+  "apiMs": 2161,
+  "inputTokens": 3015,
+  "outputTokens": 258,
+  "costUsd": 0.00034819000000000007,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "4c1d88691588df8ee190cae8d958334294693107edf0ba162cc576c3c4cf452a"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Something is coming at me with a weapon and my whole body snaps toward it: a sharp jolt of alarm, not much room to think. Affiliation is the one thing pulling hard, a tug toward whoever else is near and whether anyone can help me or stand with me. My reach for control, curiosity, and competence is faint, almost absent right now.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the threat of harm\", \"approach\": \"nearby people who could help or stand with me\", \"attending\": \"the weapon and the attacker's movements\", \"submission\": \"the attacker's demands, if compliance would reduce the danger\"}}",
+  "latencyMs": 6436,
+  "apiMs": 2235,
+  "inputTokens": 3086,
+  "outputTokens": 315,
+  "costUsd": 0.00037702000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "cc027cd2cd45434389d5e9cf61fa9672f108ebf8f052387593409e74bab6de5a"
+}

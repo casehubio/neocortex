@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's eyes on my outfit, and that clipped little 'interesting choice' lands with a flush of prickly self-consciousness. I feel my affiliation tugging toward wanting Sam to like me, but I'm not going to shrink from the look; I chose it on purpose, and a bit of bold risk stays in my chest. A faint itch of curiosity wonders what Sam actually meant by it.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's remark and expression\", \"approach\": \"clarifying what Sam meant\"}}",
+  "latencyMs" : 5165,
+  "apiMs" : 2121,
+  "inputTokens" : 3135,
+  "outputTokens" : 285,
+  "costUsd" : 4.911399999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

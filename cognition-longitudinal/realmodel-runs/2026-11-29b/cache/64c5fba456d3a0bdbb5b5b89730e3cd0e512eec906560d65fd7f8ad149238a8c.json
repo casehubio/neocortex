@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something stings, a little hot in the chest, and I notice the flush of being exposed in front of people. Mostly I want to be seen as part of the group again, so the sting lands on belonging more than on pride. I'm not reaching for a fight; I'd rather smooth it over and find my footing with them.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and the moment of being singled out\", \"approach\": \"reconnecting with the group and repairing the standing between us\"}}",
+  "latencyMs" : 6196,
+  "apiMs" : 2003,
+  "inputTokens" : 3064,
+  "outputTokens" : 263,
+  "costUsd" : 4.7316000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

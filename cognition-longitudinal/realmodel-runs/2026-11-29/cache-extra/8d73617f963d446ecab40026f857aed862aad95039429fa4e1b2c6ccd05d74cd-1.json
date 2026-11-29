@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot flush of being exposed. But I'm bold, and the sting is more a jolt to my pride and my place in the group than a fear that cripples me. I want to stay in the room, be seen, and answer back on my own terms rather than shrink away.\", \"dimensions\": {\"relevance\": 0.75, \"conduciveness\": -0.5, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"reclaiming standing in the group and engaging Mara directly\", \"attending\": \"Mara and how the group is responding\", \"dominance\": \"recovering my footing in the exchange\"}}",
+  "latencyMs": 5907,
+  "apiMs": 2223,
+  "inputTokens": 3176,
+  "outputTokens": 280,
+  "costUsd": 0.0003608,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "8d73617f963d446ecab40026f857aed862aad95039429fa4e1b2c6ccd05d74cd"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of exposed heat that I want to shrink away from. Under the sting, something in me is still pulling at the question of why she said it, and I don't want to just let it pass unexamined. I also feel a tug toward being seen as belonging here, and that makes the embarrassment sharper.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the room's attention\", \"attending\": \"Mara's motive and what the mockery reveals\", \"approach\": \"repairing standing with the group\"}}",
+  "latencyMs": 6892,
+  "apiMs": 2227,
+  "inputTokens": 3015,
+  "outputTokens": 285,
+  "costUsd": 0.00047436,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d0892090ebae98aea9bd0c9ab55f354ed293dabb8df2301cb0409964694fa15c"
+}

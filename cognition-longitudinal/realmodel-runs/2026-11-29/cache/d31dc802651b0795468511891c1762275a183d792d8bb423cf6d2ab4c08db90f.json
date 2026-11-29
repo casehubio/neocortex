@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Something good landed. I got the job, and a warm rush of relief and belonging comes up, a sense that people I'd want to work alongside have chosen me. The other drives are quiet here; this is mainly about connection and being wanted.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and workplace\", \"attending\": \"the prospect of belonging with the new colleagues\"}}",
+  "latencyMs": 5162,
+  "apiMs": 1758,
+  "inputTokens": 3014,
+  "outputTokens": 230,
+  "costUsd": 0.00044666,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d31dc802651b0795468511891c1762275a183d792d8bb423cf6d2ab4c08db90f"
+}

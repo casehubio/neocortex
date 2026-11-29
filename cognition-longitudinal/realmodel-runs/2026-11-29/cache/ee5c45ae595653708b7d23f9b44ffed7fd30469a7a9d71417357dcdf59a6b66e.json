@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.11360411740324032\n- autonomy: 0.27125796197237306\n- affiliation: 0.4466786105649552\n- competence: 0.25139340522623826\n\nSituation:\nSam ignored your greeting (exchange 6)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.01, arousal=0.25, dominance=-0.22\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: stranger\n- Trust: -0.10\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"The greeting just hangs there unanswered, and a small sting of wanting to be acknowledged rises in me. I don't want to push or chase, but I do want to get through to this person and find some common ground. I'm still watching for whether Sam will come back to me.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"approach\": \"re-engaging Sam with a warmer or more open follow-up\",\n    \"attending\": \"Sam's next message\"\n  }\n}",
+  "latencyMs" : 8196,
+  "apiMs" : 3876,
+  "inputTokens" : 3137,
+  "outputTokens" : 714,
+  "costUsd" : 7.132600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

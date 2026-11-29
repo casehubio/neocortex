@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\n  \"narrative\": \"A small prickle of self-consciousness: I want Sam to like what I'm wearing, and 'interesting' could mean a compliment or a polite jab, so I can't tell where I stand with them. Part of me bristles that my choice is being graded at all, but the curiosity is stronger, and I want to know what they meant.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what 'interesting' actually meant\",\n    \"approach\": \"asking Sam what they think of the outfit\"\n  }\n}",
+  "latencyMs" : 8627,
+  "apiMs" : 4151,
+  "inputTokens" : 3009,
+  "outputTokens" : 798,
+  "costUsd" : 6.1775E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

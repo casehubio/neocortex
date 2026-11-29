@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Oh, no. My old dog is gone. The news lands like a heavy stone in my chest, a sinking, hollow ache with a tight throat behind it. Under the grief there's a quiet pull toward the people I'm close to, a wish for someone to be with me right now.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.02, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"people close to me, for comfort and company\", \"avoidance\": \"the painful reality of the loss\"}}",
+  "latencyMs": 5964,
+  "apiMs": 1918,
+  "inputTokens": 3020,
+  "outputTokens": 244,
+  "costUsd": 0.00034086,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3f8ce58e5dd7b41c8af12057d26731681f0b280ed6c63619dd8c6bd03d18d8e8"
+}

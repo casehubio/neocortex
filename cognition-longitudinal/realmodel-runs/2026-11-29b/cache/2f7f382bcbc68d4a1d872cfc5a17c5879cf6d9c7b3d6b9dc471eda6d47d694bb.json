@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of wanting to stand my ground and not look small. I want to belong with these people, so the public humiliation lands hard, but I don't have much left to prove here. Underneath it, a small pull to understand why Mara did it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the audience's gaze and further exposure\", \"dominance\": \"reasserting standing with Mara\", \"attending\": \"Mara's motive and the group's reaction\"}}",
+  "latencyMs" : 6543,
+  "apiMs" : 2163,
+  "inputTokens" : 3003,
+  "outputTokens" : 268,
+  "costUsd" : 4.6346E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

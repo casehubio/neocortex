@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Light rain. Mild, a little grey. Nothing here is pulling at me much; curiosity is flat and there's no real stake in the forecast. A faint pull toward being ready, bringing a coat or planning around it, and a small tug of wanting to be the one who decides what to do about it rather than have it decided for me. It sits low and dull, not threatening.\", \"dimensions\": {\"relevance\": 0.2, \"conduciveness\": -0.1, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.3}, \"action_targets\": {\"attending\": \"the forecast and what preparations it might call for\", \"avoidance\": \"getting caught out without an umbrella or coat\"}}",
+  "latencyMs": 6287,
+  "apiMs": 2316,
+  "inputTokens": 3014,
+  "outputTokens": 279,
+  "costUsd": 0.00047116,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "e67db1092bebaaee23c01383ed328a79922c8c859d7a905590ba46535793cdc0"
+}

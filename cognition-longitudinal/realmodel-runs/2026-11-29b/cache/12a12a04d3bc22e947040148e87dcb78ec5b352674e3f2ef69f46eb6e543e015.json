@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Good. The job is mine, and something settles in my chest with a quiet, mild warmth. I'm not overwhelmed, just glad, with a faint pull toward what the work will actually be like. I want to know what I'll be doing and who I'll be doing it with, and whether this place will hold my attention.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and what it will involve\", \"attending\": \"the details of the job and the people I'll work with\"}}",
+  "latencyMs" : 5708,
+  "apiMs" : 2044,
+  "inputTokens" : 2995,
+  "outputTokens" : 253,
+  "costUsd" : 3.4491999999999997E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

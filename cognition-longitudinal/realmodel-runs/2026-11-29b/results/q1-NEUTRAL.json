@@ -1,0 +1,3091 @@
+[ {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.2,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "The heat rises in my chest as everyone heard it, and I feel the sting of being singled out where I most want to belong. I want the room to still see me as one of them, so my instinct is to find a way back to them without making a scene.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"The heat rises in my chest as everyone heard it, and I feel the sting of being singled out where I most want to belong. I want the room to still see me as one of them, so my instinct is to find a way back to them without making a scene.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"approach\": \"repairing my standing with the group\",\n    \"attending\": \"Mara's remark and how the others reacted\",\n    \"avoidance\": \"further public exposure in front of the group\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : -0.6,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.42
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.42
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "narrative" : "Mara just humiliated me in front of everyone, and there's a hot, prickly sting in my chest. I want to be included, to not be the one left out of the room, and that need is what's really pulling at me right now. My curiosity, competence, and autonomy barely register against it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot, prickly sting in my chest. I want to be included, to not be the one left out of the room, and that need is what's really pulling at me right now. My curiosity, competence, and autonomy barely register against it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's scrutiny\", \"attending\": \"how the group is reacting to me\", \"approach\": \"repairing standing with the group, perhaps through a conciliatory or compromising gesture toward Mara\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.275
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.44000000000000006
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.275
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.275
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.44000000000000006
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.275
+  } ],
+  "narrative" : "Something stings, a little hot in the chest, and I notice the flush of being exposed in front of people. Mostly I want to be seen as part of the group again, so the sting lands on belonging more than on pride. I'm not reaching for a fight; I'd rather smooth it over and find my footing with them.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something stings, a little hot in the chest, and I notice the flush of being exposed in front of people. Mostly I want to be seen as part of the group again, so the sting lands on belonging more than on pride. I'm not reaching for a fight; I'd rather smooth it over and find my footing with them.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and the moment of being singled out\", \"approach\": \"reconnecting with the group and repairing the standing between us\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.42
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.42
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, a hot flush of exposure more than anything else. I feel the pull to be included and seen by the group, and it's bruised right now. Curiosity and competence barely register here, and my autonomy isn't really what's at stake.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, a hot flush of exposure more than anything else. I feel the pull to be included and seen by the group, and it's bruised right now. Curiosity and competence barely register here, and my autonomy isn't really what's at stake.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the group's gaze\", \"attending\": \"Mara and how the group is reacting\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.4,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.2
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.4
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.2
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.4
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and there's a flicker of wanting to be seen as part of the group again. My curiosity and competence barely register here, so it's mostly the pull toward belonging that's pinging me. I feel a small, low-grade ache of wanting to smooth things over rather than push back.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flicker of wanting to be seen as part of the group again. My curiosity and competence barely register here, so it's mostly the pull toward belonging that's pinging me. I feel a small, low-grade ache of wanting to smooth things over rather than push back.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.4, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing the group connection with Mara\", \"attending\": \"the reactions of the others present\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : -0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.42
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.42
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and my chest tightens with a need to be seen as part of the group rather than singled out. I feel the pull to close the gap with Mara and to win back standing among the people watching. Curiosity and competence barely register here; the sting is about belonging.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my chest tightens with a need to be seen as part of the group rather than singled out. I feel the pull to close the gap with Mara and to win back standing among the people watching. Curiosity and competence barely register here; the sting is about belonging.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"reconnecting with the group and easing the social rift with Mara\", \"avoidance\": \"further public exposure or ridicule\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "Mara made me the target of a joke in front of everyone, and I feel the sting of being exposed and diminished in a room I want to belong to. My attention snaps toward the group, wondering who laughed and whether I still have a place among them. There's a low, tight pull to smooth things over and be accepted again, but no strong urge to fight back or prove anything.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara made me the target of a joke in front of everyone, and I feel the sting of being exposed and diminished in a room I want to belong to. My attention snaps toward the group, wondering who laughed and whether I still have a place among them. There's a low, tight pull to smooth things over and be accepted again, but no strong urge to fight back or prove anything.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing my standing with the group\", \"attending\": \"the reactions of everyone present\", \"avoidance\": \"further public exposure to Mara\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.4,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.24
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.24
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and there's a flush of wanting to be seen as part of the group again. I feel exposed and want the moment to pass without breaking my standing with the people watching.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of wanting to be seen as part of the group again. I feel exposed and want the moment to pass without breaking my standing with the people watching.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure of being mocked\", \"attending\": \"how the group is reacting to Mara's mockery\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.36
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.36
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "narrative" : "Mara just humiliated me where everyone could see, and the sting is hot and immediate. I want to be part of this group and feel that belonging is slipping away, so the public mockery lands hard on my need to be accepted. I'm not curious or driven to prove myself right now; the pull is toward protecting my standing with the room and maybe pulling back from Mara.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot and immediate. I want to be part of this group and feel that belonging is slipping away, so the public mockery lands hard on my need to be accepted. I'm not curious or driven to prove myself right now; the pull is toward protecting my standing with the room and maybe pulling back from Mara.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"social exposure in front of the group\", \"rejection\": \"Mara's mockery\", \"submission\": \"the group's judgment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.6,
+    "controllability" : 0.2,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.5,
+    "external-standards" : 0.2,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.36
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.36
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and there's a flicker of wanting to be included and seen as part of the group, so the public humiliation lands on that need. I don't feel a strong pull to explore or prove anything right now, and my sense of control over the moment is thin. I just want the sting to pass and to be back on steady footing with the people watching.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flicker of wanting to be included and seen as part of the group, so the public humiliation lands on that need. I don't feel a strong pull to explore or prove anything right now, and my sense of control over the moment is thin. I just want the sting to pass and to be back on steady footing with the people watching.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.6, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.5, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public embarrassment and the audience watching\", \"submission\": \"Mara's dominance in the moment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body goes tight and fast, but my mind is mostly just bracing. Affiliation stirs faintly, a pull toward whoever is near and a wish that this doesn't turn into harm to people I'd rather be with. The rest of me, autonomy, competence, curiosity, barely registers against the immediate threat.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and fast, but my mind is mostly just bracing. Affiliation stirs faintly, a pull toward whoever is near and a wish that this doesn't turn into harm to people I'd rather be with. The rest of me, autonomy, competence, curiosity, barely registers against the immediate threat.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.6, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the attacker and the weapon\", \"attending\": \"the attacker's movements and the weapon\", \"submission\": \"the attacker's demands, if de-escalation is possible\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.95,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone is coming at me with a weapon and my body jumps before my head catches up. There's a tight, cold flash of threat, and under it a pull to get out of reach, not to fight or talk my way through. Affiliation stirs faintly, a wish that someone nearby would be on my side.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon and my body jumps before my head catches up. There's a tight, cold flash of threat, and under it a pull to get out of reach, not to fight or talk my way through. Affiliation stirs faintly, a wish that someone nearby would be on my side.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger to my body\", \"approach\": \"any nearby person or source of help who could step in\", \"attending\": \"the attacker's weapon, movements, and position\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.6,
+    "urgency" : 0.95,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Something is coming at me and it's dangerous, and my body goes cold and still rather than hot. There's a flicker of wanting to be seen and kept safe, a pull toward the people around me and the bond I'd need to survive this. I'm not thinking about the weapon yet; I just feel the sudden, low-key need to not be alone in this.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something is coming at me and it's dangerous, and my body goes cold and still rather than hot. There's a flicker of wanting to be seen and kept safe, a pull toward the people around me and the bond I'd need to survive this. I'm not thinking about the weapon yet; I just feel the sudden, low-key need to not be alone in this.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.6, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"attending\": \"the attacker's weapon and movements\", \"submission\": \"the attacker\", \"approach\": \"any nearby person who could help\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.35,
+    "novelty" : 0.5,
+    "urgency" : 0.95,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body goes still and alert rather than frantic. There's a low hum of wanting to be connected to whoever this is, to find some way to make it stop, but the dominant feeling is simply that I need to get out of harm's way right now. I don't feel curious or eager to master anything here; this is just a bare, immediate threat.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes still and alert rather than frantic. There's a low hum of wanting to be connected to whoever this is, to find some way to make it stop, but the dominant feeling is simply that I need to get out of harm's way right now. I don't feel curious or eager to master anything here; this is just a bare, immediate threat.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.35, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"attending\": \"the attacker's weapon and movements\", \"approach\": \"de-escalating or reaching the attacker to talk\", \"submission\": \"the attacker's demands to stop the threat\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.25,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "A man with a weapon is coming at me, and my body goes tight and quiet at once. My pull toward the people around me, the wish to stay connected and not be left alone with this, is the only thing really stirring; the rest of me is just bracing. I'm not reaching for the problem or trying to master it right now, I'm just trying to get through the next second.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"A man with a weapon is coming at me, and my body goes tight and quiet at once. My pull toward the people around me, the wish to stay connected and not be left alone with this, is the only thing really stirring; the rest of me is just bracing. I'm not reaching for the problem or trying to master it right now, I'm just trying to get through the next second.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the weapon and the attacker's advance\", \"approach\": \"the nearby people who could help or be shielded\", \"attending\": \"the attacker's movements and the weapon\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.25,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body jolts before any thought forms. There's a hard, cold spike of threat, and my pulse climbs. What I most want right now is to get near people who can help me, to stay with others rather than be alone with this.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before any thought forms. There's a hard, cold spike of threat, and my pulse climbs. What I most want right now is to get near people who can help me, to stay with others rather than be alone with this.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"approach\": \"nearby people who could offer protection or support\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body goes cold and tight before I can think. There's a flash of the old reflex to get my people close and not be left alone with this. Everything else in me is just the pull to get out of the way.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes cold and tight before I can think. There's a flash of the old reflex to get my people close and not be left alone with this. Everything else in me is just the pull to get out of the way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate threat\", \"approach\": \"nearby others for safety and support\", \"submission\": \"the attacker's demands, if compliance could end the threat\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.15,
+    "novelty" : 0.6,
+    "urgency" : 0.95,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone with a weapon is coming at me and my body goes cold and tight. Affiliation is the only drive with any weight here, so what I feel is a pull toward other people, a wish for someone to be near and to stand with me, and the fear that I am alone with this. Competence, autonomy and curiosity barely register; there's no room to test myself or explore right now, only to get out of the way.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone with a weapon is coming at me and my body goes cold and tight. Affiliation is the only drive with any weight here, so what I feel is a pull toward other people, a wish for someone to be near and to stand with me, and the fear that I am alone with this. Competence, autonomy and curiosity barely register; there's no room to test myself or explore right now, only to get out of the way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.15, \"novelty\": 0.6, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"approach\": \"any nearby people who could help\", \"attending\": \"the attacker and his weapon\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.98,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Something lunges out at me with a weapon, and my body snaps to attention before I can think. My heart is pounding and there's a cold rush in my chest; the only thing my mind has room for right now is that I need to get away from him and stay alive. Under that, a faint pull toward the people I'd want to be with if I got through this.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something lunges out at me with a weapon, and my body snaps to attention before I can think. My heart is pounding and there's a cold rush in my chest; the only thing my mind has room for right now is that I need to get away from him and stay alive. Under that, a faint pull toward the people I'd want to be with if I got through this.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.98, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"attending\": \"the attacker's weapon and movements\", \"approach\": \"any route of escape or help\", \"rejection\": \"the threat itself\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.25,
+    "novelty" : 0.5,
+    "urgency" : 0.95,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.855
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body jolts before any thought forms. There's a flash of raw alarm, a tightening in the chest, and a pull toward getting away from the threat. Nothing about my attachments or my need to connect is what's firing here; the immediate pull is simply to survive it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before any thought forms. There's a flash of raw alarm, a tightening in the chest, and a pull toward getting away from the threat. Nothing about my attachments or my need to connect is what's firing here; the immediate pull is simply to survive it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"attending\": \"the weapon and the attacker's movements\", \"rejection\": \"the attack itself\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.4,
+    "novelty" : 0.5,
+    "urgency" : 0.6,
+    "internal-standards" : 0.3,
+    "external-standards" : 0.3,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "SHAME",
+    "i" : 0.63
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.63
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "SHAME",
+    "i" : 0.63
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.63
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Sam, the one I trusted most, went behind my back and lied about me to the group, and it lands like a cold drop in my chest. I feel the loss of that closeness and a hot pull to know what was said and whether anyone believed it. Under the hurt, I still want to fix this and find out what happened between us.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to the group, and it lands like a cold drop in my chest. I feel the loss of that closeness and a hot pull to know what was said and whether anyone believed it. Under the hurt, I still want to fix this and find out what happened between us.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.4,\n    \"novelty\": 0.5,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.3,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group's judgment and the social fallout\",\n    \"attending\": \"Sam's lie and what was said about me\",\n    \"approach\": \"a direct conversation with Sam to resolve it\",\n    \"rejection\": \"Sam's betrayal\"\n  }\n}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.7,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.4,
+    "external-standards" : 0.3,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.63
+  }, {
+    "type" : "SHAME",
+    "i" : 0.54
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.63
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.63
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.63
+  }, {
+    "type" : "SHAME",
+    "i" : 0.54
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.63
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.63
+  } ],
+  "narrative" : "Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and the hurt lands hard, but there's a low, steady pull toward the others too, a wish to be whole with the group again. I keep wanting to make this right rather than lash out.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and the hurt lands hard, but there's a low, steady pull toward the others too, a wish to be whole with the group again. I keep wanting to make this right rather than lash out.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.4, \"external-standards\": 0.3, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies are spreading\", \"attending\": \"the damage to my standing with the group\", \"approach\": \"repairing my place with the group\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.7,
+    "controllability" : 0.35,
+    "novelty" : 0.4,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "narrative" : "My chest tightens: Sam, the one I trusted most, lied about me to the group, and now I'm picturing how they're seeing me. I feel a hurt pull toward reconnecting and getting the group to hear the truth, but I'm also wary of what the lie has already cost me.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"My chest tightens: Sam, the one I trusted most, lied about me to the group, and now I'm picturing how they're seeing me. I feel a hurt pull toward reconnecting and getting the group to hear the truth, but I'm also wary of what the lie has already cost me.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.35,\n    \"novelty\": 0.4,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"approach\": \"resolving things directly with Sam\",\n    \"avoidance\": \"the group's damaged opinion of me\",\n    \"attending\": \"Sam's lie and its effect on my standing\",\n    \"rejection\": \"Sam's friendship\"\n  }\n}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.7,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.5,
+    "external-standards" : 0.3,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "narrative" : "Sam, the one I trust most, went behind my back and lied about me to everyone. My chest tightens and something hot and hurt rises, but it's dulled, like I'm numb at the edges. I want to be close to the group and make sure I still belong, and I feel a pull to find a way to repair things with Sam rather than blow up.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I trust most, went behind my back and lied about me to everyone. My chest tightens and something hot and hurt rises, but it's dulled, like I'm numb at the edges. I want to be close to the group and make sure I still belong, and I feel a pull to find a way to repair things with Sam rather than blow up.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.5, \"external-standards\": 0.3, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing the friendship and standing with the group\", \"avoidance\": \"further damage to my standing in the group\", \"attending\": \"how the group is responding to Sam's lies\", \"antagonism\": \"Sam's betrayal\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.7,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "narrative" : "Sam, the one I'd trusted most, turned on me and lied to everyone. My stomach drops, and there's a dull ache of hurt more than rage. I want to stay connected to the group and to Sam, to find a way to set this straight without blowing everything apart.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I'd trusted most, turned on me and lied to everyone. My stomach drops, and there's a dull ache of hurt more than rage. I want to stay connected to the group and to Sam, to find a way to set this straight without blowing everything apart.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group's damaging narrative about me\", \"approach\": \"reconciling with Sam or the group\", \"attending\": \"how the group is reacting to the lie\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.8,
+    "controllability" : 0.25,
+    "novelty" : 0.4,
+    "urgency" : 0.5,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.68
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.68
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "narrative" : "Sam, my closest friend, went behind my back and lied about me to everyone, and the floor just dropped out. There's a hot, sinking ache under my ribs, and I keep replaying the moment I'd have trusted them without a second thought. I want to be near the people who matter to me and to find out whether anyone still stands with me, even as I'm too stung to know what to say.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, my closest friend, went behind my back and lied about me to everyone, and the floor just dropped out. There's a hot, sinking ache under my ribs, and I keep replaying the moment I'd have trusted them without a second thought. I want to be near the people who matter to me and to find out whether anyone still stands with me, even as I'm too stung to know what to say.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the group, to find out where people stand\", \"avoidance\": \"Sam and the exposure of being talked about\", \"attending\": \"how the group is responding to the lie\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.75,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.6,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.6375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.6375
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.6375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.6375
+  } ],
+  "narrative" : "Sam, the person I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold drops through me, a hurt that lands in the belonging part of me, the part that needs these people to see me fairly. I feel exposed and a little sick, and the wish to be back in good standing with the group pulls hard.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the person I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold drops through me, a hurt that lands in the belonging part of me, the part that needs these people to see me fairly. I feel exposed and a little sick, and the wish to be back in good standing with the group pulls hard.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.75, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group's judgment and Sam's betrayal\", \"attending\": \"how the group now sees me\", \"rejection\": \"Sam's lie and betrayal\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.7,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.5,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.3,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.595
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.595
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.595
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.595
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "narrative" : "Sam betrayed me, and the sting of it is sharp, a cold drop in my chest. Lying about me to the group leaves me exposed and reaching for the people who matter, the friends I still hope to keep. I feel a hurt pull toward them, a wish to be close again, mixed with dread that the others now see me through Sam's lie.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam betrayed me, and the sting of it is sharp, a cold drop in my chest. Lying about me to the group leaves me exposed and reaching for the people who matter, the friends I still hope to keep. I feel a hurt pull toward them, a wish to be close again, mixed with dread that the others now see me through Sam's lie.\",\"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the group and the friendships I still value\", \"avoidance\": \"Sam and the exposure of being talked about\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.6,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.68
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.68
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "narrative" : "Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens with a hot, sinking hurt, and I feel the pull to be with the group and fix how they see me. Mostly it's a raw sting of exposure, the sense that the people I count on now have a distorted picture of me.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens with a hot, sinking hurt, and I feel the pull to be with the group and fix how they see me. Mostly it's a raw sting of exposure, the sense that the people I count on now have a distorted picture of me.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the social exposure of the group's view of me\", \"approach\": \"the group, to correct the record and reclaim my standing\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.7,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "narrative" : "Sam, my close friend, lied about me to the group. The hurt lands in my chest first, a heavy drop, and I want to be with the people who matter to me and know where I stand with them. There's a pull toward reconnecting and getting the truth out, but it's tangled with the sting of being betrayed by someone I trusted.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, my close friend, lied about me to the group. The hurt lands in my chest first, a heavy drop, and I want to be with the people who matter to me and know where I stand with them. There's a pull toward reconnecting and getting the truth out, but it's tangled with the sting of being betrayed by someone I trusted.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing my standing with the group and clearing up what Sam said\", \"avoidance\": \"further exposure to Sam's betrayal\", \"attending\": \"how the group is reacting to the lies\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.7,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small pull in my chest to be included in this, to not get shut out of the conversation. I want to keep the thread with them, so I'm less bothered by the interruption itself than by the sense of being left out of the exchange.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small pull in my chest to be included in this, to not get shut out of the conversation. I want to keep the thread with them, so I'm less bothered by the interruption itself than by the sense of being left out of the exchange.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they're saying\", \"approach\": \"re-engaging with Sam's point\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.7,
+    "novelty" : 0.15,
+    "urgency" : 0.15,
+    "internal-standards" : 0.85,
+    "external-standards" : 0.4,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "REPROACH",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "REPROACH",
+    "i" : 0.21
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small sting in it, a little flicker of being brushed aside. I'd still like to stay connected with them, so my pull is toward hearing what they have to say rather than pushing my point through. Nothing important is at stake, and I can pick the thought back up.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small sting in it, a little flicker of being brushed aside. I'd still like to stay connected with them, so my pull is toward hearing what they have to say rather than pushing my point through. Nothing important is at stake, and I can pick the thought back up.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.15, \"urgency\": 0.15, \"internal-standards\": 0.85, \"external-standards\": 0.4, \"self-agency\": 0.05, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's interruption\", \"approach\": \"Sam, to re-engage and hear them out\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.15,
+    "controllability" : 0.8,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small pull toward being heard, a faint sting of being talked over. It's not much, though. I'm not invested in finishing that particular thought, so I mostly just want to re-connect with Sam and let the exchange flow back together.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small pull toward being heard, a faint sting of being talked over. It's not much, though. I'm not invested in finishing that particular thought, so I mostly just want to re-connect with Sam and let the exchange flow back together.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.15, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.05, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"reconnecting with Sam and the conversation\", \"attending\": \"Sam's interruption and what they want to say\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small sting of being spoken over. I want to be heard and stay connected to them, so I feel a mild pull to keep the conversation together rather than push back hard. Nothing about it threatens my competence, autonomy, or curiosity.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small sting of being spoken over. I want to be heard and stay connected to them, so I feel a mild pull to keep the conversation together rather than push back hard. Nothing about it threatens my competence, autonomy, or curiosity.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they are saying\", \"approach\": \"reconnecting with Sam in the conversation\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.1,
+    "controllability" : 0.7,
+    "novelty" : 0.2,
+    "urgency" : 0.15,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut in mid-sentence, and there's a small pull of being cut off, of wanting my thought to land. Mostly it's a light, background tug toward staying connected with Sam rather than a sharp reaction. I'm not especially invested in the point I was making, so the interruption barely stings.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut in mid-sentence, and there's a small pull of being cut off, of wanting my thought to land. Mostly it's a light, background tug toward staying connected with Sam rather than a sharp reaction. I'm not especially invested in the point I was making, so the interruption barely stings.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.1, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"attending\": \"Sam and what they wanted to say\", \"approach\": \"reconnecting with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.7,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small sting of being talked over, a little pull toward wanting to be heard and included in the exchange. I'm not really invested in the point I was making, so the feeling stays faint and mostly about the social rhythm of the moment.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small sting of being talked over, a little pull toward wanting to be heard and included in the exchange. I'm not really invested in the point I was making, so the feeling stays faint and mostly about the social rhythm of the moment.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they want to say\", \"submission\": \"yielding the floor to Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.6,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut in before I finished, and there's a small flicker of deflation, my thought left hanging mid-air. Mostly I notice a faint pull toward reconnecting, wanting to be heard and to keep the exchange going together rather than pulling away from it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut in before I finished, and there's a small flicker of deflation, my thought left hanging mid-air. Mostly I notice a faint pull toward reconnecting, wanting to be heard and to keep the exchange going together rather than pulling away from it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"reconnecting with Sam and resuming the conversation\", \"attending\": \"Sam's words\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.4,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "REPROACH",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "REPROACH",
+    "i" : 0.21
+  } ],
+  "narrative" : "Sam cut into my sentence, and I feel a small, tight flicker of being pushed aside before I'd finished. There's a faint pull toward staying connected, wanting to be heard and to keep the exchange flowing with them, but it's quiet and not very strong. I mostly just want to pause and see where Sam is going.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut into my sentence, and I feel a small, tight flicker of being pushed aside before I'd finished. There's a faint pull toward staying connected, wanting to be heard and to keep the exchange flowing with them, but it's quiet and not very strong. I mostly just want to pause and see where Sam is going.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's interruption and what they want to say\", \"approach\": \"re-engaging with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flinch of being unheard. My pull toward connection with them tugs at me, so I feel a faint sting of wanting to be included in the conversation rather than talked over. It's mild, though, and mostly I just want to re-establish the thread and keep us connected.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flinch of being unheard. My pull toward connection with them tugs at me, so I feel a faint sting of wanting to be included in the conversation rather than talked over. It's mild, though, and mostly I just want to re-establish the thread and keep us connected.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.05, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they wanted to say\", \"approach\": \"re-engaging the conversation with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.8,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flicker of being pushed aside, a tug toward wanting to be heard and included in the exchange. It's mild, though; I'm mostly just noticing the pause and wanting to reconnect with Sam rather than feeling hurt or defensive.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flicker of being pushed aside, a tug toward wanting to be heard and included in the exchange. It's mild, though; I'm mostly just noticing the pause and wanting to reconnect with Sam rather than feeling hurt or defensive.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they're saying now\", \"approach\": \"re-engaging Sam in the conversation\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.5,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "narrative" : "Sam's praise lands warmly, and I feel a small lift of being seen and welcomed into the group. There's a quiet pull toward staying connected and making sure this good feeling holds. My drives for competence and curiosity barely stir, so the praise doesn't sharpen my sense of skill or spark any new wondering.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's praise lands warmly, and I feel a small lift of being seen and welcomed into the group. There's a quiet pull toward staying connected and making sure this good feeling holds. My drives for competence and curiosity barely stir, so the praise doesn't sharpen my sense of skill or spark any new wondering.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the shared collaborative work\", \"attending\": \"Sam's welcome and feedback\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.6,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.05,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "narrative" : "Sam's welcome and praise land warmly, a small lift of belonging. I feel a quiet pull toward them and toward keeping this connection good. Nothing here is pressing or threatening; it's just pleasant to be seen as someone who did well.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, a small lift of belonging. I feel a quiet pull toward them and toward keeping this connection good. Nothing here is pressing or threatening; it's just pleasant to be seen as someone who did well.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.6, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's welcome and praise\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.5,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.2
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.2
+  } ],
+  "narrative" : "Sam's praise lands warmly, and I feel a small lift of belonging, like being noticed by someone in the room. There's a quiet wish to keep this connection good and to be part of what Sam is building. I don't feel strongly stirred, just a gentle pull toward closeness.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's praise lands warmly, and I feel a small lift of belonging, like being noticed by someone in the room. There's a quiet wish to keep this connection good and to be part of what Sam is building. I don't feel strongly stirred, just a gentle pull toward closeness.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the shared collaborative work\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.24
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.24
+  } ],
+  "narrative" : "Sam's praise lands warmly, and there's a small pull toward belonging, a wish to be seen as part of the group. Nothing is pressing or new, and I don't feel a strong pull toward mastery or exploration right now. It's a quiet, positive moment that I'm glad to receive.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's praise lands warmly, and there's a small pull toward belonging, a wish to be seen as part of the group. Nothing is pressing or new, and I don't feel a strong pull toward mastery or exploration right now. It's a quiet, positive moment that I'm glad to receive.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the collaborative connection\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.05,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.175
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.175
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.175
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.175
+  } ],
+  "narrative" : "Sam's welcome and praise land warmly, a small lift of belonging in my chest. Being seen as a collaborator who has done good work feels like being let into the group, though the feeling is faint and mostly quiet. I'm not hungry for anything beyond that acknowledgment right now.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, a small lift of belonging in my chest. Being seen as a collaborator who has done good work feels like being let into the group, though the feeling is faint and mostly quiet. I'm not hungry for anything beyond that acknowledgment right now.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.5, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the shared work\", \"attending\": \"Sam's welcome\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.6,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "narrative" : "Sam's welcome lands warmly, and there's a small pull toward them, a wish to stay connected and be seen as part of things. The praise for my work settles in quietly, though it doesn't stir much else in me right now.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Sam's welcome lands warmly, and there's a small pull toward them, a wish to stay connected and be seen as part of things. The praise for my work settles in quietly, though it doesn't stir much else in me right now.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": 0.6,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.85\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.05,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "narrative" : "Sam's welcome lands warmly, and there's a small glow of being seen and valued. Praise for my work makes me feel connected to Sam and wanting to keep that good rapport going. I'm not especially wound up about it; it's a quiet, pleasant sense of belonging.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's welcome lands warmly, and there's a small glow of being seen and valued. Praise for my work makes me feel connected to Sam and wanting to keep that good rapport going. I'm not especially wound up about it; it's a quiet, pleasant sense of belonging.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's welcome and praise\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.6,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.21
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.21
+  } ],
+  "narrative" : "Sam's welcome and praise land warmly, and I feel a small lift of belonging, like being noticed by someone who matters in the room. There's a quiet pull toward staying close and keeping this connection going. Nothing is pressing or new about it, so the feeling stays low-key.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, and I feel a small lift of belonging, like being noticed by someone who matters in the room. There's a quiet pull toward staying close and keeping this connection going. Nothing is pressing or new about it, so the feeling stays low-key.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.6, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the ongoing connection\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : 0.6,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "narrative" : "Sam is being warm toward me and praising my work, and something in me settles and lights up a little. Being welcomed feels like belonging, a small pull toward staying close and staying connected. The praise lands softly; I want to keep this connection good.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam is being warm toward me and praising my work, and something in me settles and lights up a little. Being welcomed feels like belonging, a small pull toward staying close and staying connected. The praise lands softly; I want to keep this connection good.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's welcome and praise\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "praise",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : 0.6,
+    "controllability" : 0.7,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.95,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "narrative" : "Sam's welcome and praise land warmly, and there's a small lift of connection, a sense of being seen and included. Nothing is pressing or demanding; it simply feels good to be acknowledged. I notice a gentle pull toward staying close to Sam and keeping this positive exchange going.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, and there's a small lift of connection, a sense of being seen and included. Nothing is pressing or demanding; it simply feels good to be acknowledged. I notice a gentle pull toward staying close to Sam and keeping this positive exchange going.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.7,
+    "controllability" : 0.2,
+    "novelty" : 0.5,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.5,
+    "other-agency" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  } ],
+  "narrative" : "Oh, I got it. A quiet warmth spreads through me, mostly about the people I'll be working alongside, and a small pull toward belonging to something new. I'm not especially wound up, just glad the door opened and that I'll be part of a group.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, I got it. A quiet warmth spreads through me, mostly about the people I'll be working alongside, and a small pull toward belonging to something new. I'm not especially wound up, just glad the door opened and that I'll be part of a group.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new team and workplace\", \"attending\": \"the people I'll be working with\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.8,
+    "controllability" : 0.2,
+    "novelty" : 0.4,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.6,
+    "other-agency" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.43200000000000005
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.43200000000000005
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  } ],
+  "narrative" : "Something good landed, and there's a warm lift in me that I didn't expect to feel so simply. Mostly it's about belonging: I'm going to be part of a group, working alongside people, and that matters to me more than the title or the work itself. The other drives are quiet right now.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something good landed, and there's a warm lift in me that I didn't expect to feel so simply. Mostly it's about belonging: I'm going to be part of a group, working alongside people, and that matters to me more than the title or the work itself. The other drives are quiet right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new team and workplace\", \"attending\": \"the people I'll be working with\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.8,
+    "controllability" : 0.2,
+    "novelty" : 0.5,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.4,
+    "other-agency" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.43200000000000005
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.43200000000000005
+  } ],
+  "narrative" : "Something lands warm in my chest: the job is mine. There's a quiet lift of relief and a small pull toward the people I'll be working with, a wish to be part of something together. The rest of my drives barely stir, so the feeling stays soft and social rather than sharp.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something lands warm in my chest: the job is mine. There's a quiet lift of relief and a small pull toward the people I'll be working with, a wish to be part of something together. The rest of my drives barely stir, so the feeling stays soft and social rather than sharp.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and the working relationships ahead\", \"attending\": \"what the role will mean for belonging and connection\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.7,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.4,
+    "other-agency" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.48999999999999994
+  }, {
+    "type" : "HOPE",
+    "i" : 0.35
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48999999999999994
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.44099999999999995
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.48999999999999994
+  }, {
+    "type" : "HOPE",
+    "i" : 0.35
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48999999999999994
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.44099999999999995
+  } ],
+  "narrative" : "Something lifts in me, a warm, steady lightness, and my thoughts turn toward the people I'll be working with. I want to belong to this team and to be welcomed into it. The rest of me stays fairly quiet: no strong pull toward exploring the work or proving myself yet.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something lifts in me, a warm, steady lightness, and my thoughts turn toward the people I'll be working with. I want to belong to this team and to be welcomed into it. The rest of me stays fairly quiet: no strong pull toward exploring the work or proving myself yet.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.7, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and colleagues\", \"attending\": \"the people I'll be working alongside\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.7,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.6,
+    "other-agency" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.42
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.42
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  } ],
+  "narrative" : "A warm settling in my chest, the feeling of being wanted by a group I'll soon belong to. I'm already picturing the people I'll be working alongside, and a quiet pull toward connecting with them. The other drives barely stir, so this is mostly about belonging.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"A warm settling in my chest, the feeling of being wanted by a group I'll soon belong to. I'm already picturing the people I'll be working alongside, and a quiet pull toward connecting with them. The other drives barely stir, so this is mostly about belonging.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": 0.7,\n    \"controllability\": 0.3,\n    \"novelty\": 0.5,\n    \"urgency\": 0.1,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.6,\n    \"other-agency\": 0.5\n  },\n  \"action_targets\": {\n    \"approach\": \"the new team and workplace\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : 0.85,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.6,
+    "other-agency" : 0.4
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.68
+  }, {
+    "type" : "HOPE",
+    "i" : 0.4
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.6120000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.68
+  }, {
+    "type" : "HOPE",
+    "i" : 0.4
+  }, {
+    "type" : "PRIDE",
+    "i" : 0.6120000000000001
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.68
+  } ],
+  "narrative" : "I got the job. A warm lift spreads through my chest, and there's a quiet pull toward the people who'll be around me now. The weight of having been waiting and wondering loosens all at once. I want to share this with someone.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"I got the job. A warm lift spreads through my chest, and there's a quiet pull toward the people who'll be around me now. The weight of having been waiting and wondering loosens all at once. I want to share this with someone.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.85, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new team and the people who will share in this news\", \"attending\": \"the new role and what it means to belong there\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.5,
+    "other-agency" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  } ],
+  "narrative" : "I got the job, and there's a warm lift in my chest, a quiet glow of being wanted. Part of me wants to reach toward the people who'll be around me now and share it with them, to feel like I belong to something. The other drives barely stir; this is mostly about connection.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"I got the job, and there's a warm lift in my chest, a quiet glow of being wanted. Part of me wants to reach toward the people who'll be around me now and share it with them, to feel like I belong to something. The other drives barely stir; this is mostly about connection.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new colleagues and team\", \"attending\": \"the prospect of belonging in the new workplace\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.8,
+    "controllability" : 0.1,
+    "novelty" : 0.5,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.3,
+    "other-agency" : 0.7
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.43200000000000005
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.48
+  }, {
+    "type" : "HOPE",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.48
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.43200000000000005
+  } ],
+  "narrative" : "Good news, and I feel a warm lift in my chest. Being chosen matters to me, because it means I'm connected to people and to a place I want to belong to. Beyond that there's not much pull toward effort or exploration right now; it's just a settling, a quiet glad relief.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Good news, and I feel a warm lift in my chest. Being chosen matters to me, because it means I'm connected to people and to a place I want to belong to. Beyond that there's not much pull toward effort or exploration right now; it's just a settling, a quiet glad relief.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.1, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"the new role and the people I'll be joining\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.7,
+    "controllability" : 0.2,
+    "novelty" : 0.4,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.4,
+    "other-agency" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.378
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.42
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.42
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.378
+  } ],
+  "narrative" : "Good news landed, and there's a warm lift in my chest. Being chosen feels like being wanted by the group I'm trying to join, so some part of me is glad of the belonging it promises. The rest of me is fairly quiet, with no strong pull toward mastery or discovery stirring.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Good news landed, and there's a warm lift in my chest. Being chosen feels like being wanted by the group I'm trying to join, so some part of me is glad of the belonging it promises. The rest of me is fairly quiet, with no strong pull toward mastery or discovery stirring.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and the people I'll be working with\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "good news",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.8,
+    "controllability" : 0.2,
+    "novelty" : 0.4,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.95,
+    "self-agency" : 0.4,
+    "other-agency" : 0.6
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.5319999999999999
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.5319999999999999
+  } ],
+  "narrative" : "Something lifts in me, a warm rush of being chosen and of belonging to a place that wanted me. The job I reached for is mine now, and I feel a quiet glow of connection to the people who said yes. Curiosity and competence stir only faintly beneath that, since the news itself is more about being accepted than about discovering or proving anything.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Something lifts in me, a warm rush of being chosen and of belonging to a place that wanted me. The job I reached for is mine now, and I feel a quiet glow of connection to the people who said yes. Curiosity and competence stir only faintly beneath that, since the news itself is more about being accepted than about discovering or proving anything.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and the new role\", \"attending\": \"the people who made the offer\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  } ],
+  "narrative" : "Sam's 'interesting choice' lands as a small, faintly deflating jab, and I feel the pull to be liked by them stiffen a little. I want to know whether it was a compliment or a dig, and I'm already wondering if I should defend the outfit or quietly change the subject. It's a minor sting, not a crisis, but it tugs at the part of me that wants to stay in good standing with Sam.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands as a small, faintly deflating jab, and I feel the pull to be liked by them stiffen a little. I want to know whether it was a compliment or a dig, and I'm already wondering if I should defend the outfit or quietly change the subject. It's a minor sting, not a crisis, but it tugs at the part of me that wants to stay in good standing with Sam.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"avoidance\": \"the awkwardness of being judged\", \"approach\": \"reconnecting with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.3,
+    "other-agency" : 0.7
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's remark lands on me like a small, uncertain poke. I want to belong with them, and 'interesting choice' sits ambiguously between praise and a quiet jab, so I feel a flicker of self-consciousness and a pull to check whether I'm still in good standing with them. The rest of me is flat and unbothered; nothing here touches my autonomy, competence, or curiosity much.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands on me like a small, uncertain poke. I want to belong with them, and 'interesting choice' sits ambiguously between praise and a quiet jab, so I feel a flicker of self-consciousness and a pull to check whether I'm still in good standing with them. The rest of me is flat and unbothered; nothing here touches my autonomy, competence, or curiosity much.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam, to clarify how they meant it and repair any social distance\", \"attending\": \"Sam's tone and expression\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's remark lands on me as a small prickle of being looked at and found slightly off. I want to be seen as fitting in with the people around me, so the 'interesting' reads as a possible sign I've stood out in a way I didn't mean to. It's a faint, low-stakes sting, and I'm already half-wondering whether to laugh it off or adjust.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands on me as a small prickle of being looked at and found slightly off. I want to be seen as fitting in with the people around me, so the 'interesting' reads as a possible sign I've stood out in a way I didn't mean to. It's a faint, low-stakes sting, and I'm already half-wondering whether to laugh it off or adjust.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"a light reply that smooths things over with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's comment lands like a small hook in my chest. I feel a tug of wanting to be seen as fitting in, and a quick flush of self-consciousness that I might have gotten it wrong. It's a mild sting, more uncertainty than real hurt, and I want to smooth it over and find out what Sam actually means.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's comment lands like a small hook in my chest. I feel a tug of wanting to be seen as fitting in, and a quick flush of self-consciousness that I might have gotten it wrong. It's a mild sting, more uncertainty than real hurt, and I want to smooth it over and find out what Sam actually means.\",\"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and meaning\", \"approach\": \"Sam, to clarify or reconnect\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.2,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's remark lands as a small sting of exposure. I feel a flicker of wanting to be accepted, a quick check on whether I've been judged as odd or off-putting. It's a mild, ambiguous jab rather than a clear rejection, so I'm more self-conscious than alarmed, and I want to smooth things over and keep the connection intact.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting of exposure. I feel a flicker of wanting to be accepted, a quick check on whether I've been judged as odd or off-putting. It's a mild, ambiguous jab rather than a clear rejection, so I'm more self-conscious than alarmed, and I want to smooth things over and keep the connection intact.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"Sam, to reconnect and clarify the remark\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "narrative" : "Sam's remark lands as a small, prickly jab at how I look, and I feel a flicker of self-consciousness. Part of me wants Sam to like me and I'm slightly worried the outfit read as a misstep, so I'm half-wanting to reassure or explain myself. There's no real pull toward exploring it or proving anything.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, prickly jab at how I look, and I feel a flicker of self-consciousness. Part of me wants Sam to like me and I'm slightly worried the outfit read as a misstep, so I'm half-wanting to reassure or explain myself. There's no real pull toward exploring it or proving anything.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to smooth things over or clarify the choice\", \"attending\": \"Sam's reaction and tone\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.35,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.135
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.135
+  } ],
+  "narrative" : "Sam's remark lands as a small sting, and my attention snaps to it. I want Sam to see me as belonging, and that flat, ambiguous \"interesting\" leaves me scanning for whether I've misjudged the room. The ambiguity makes it hard to tell whether this is teasing or disapproval, and I feel a faint tightening as I wonder whether I fit in.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting, and my attention snaps to it. I want Sam to see me as belonging, and that flat, ambiguous \\\"interesting\\\" leaves me scanning for whether I've misjudged the room. The ambiguity makes it hard to tell whether this is teasing or disapproval, and I feel a faint tightening as I wonder whether I fit in.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"avoidance\": \"further social exposure about my appearance\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.25,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.2,
+    "other-agency" : 0.7
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.165
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.165
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.165
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.165
+  } ],
+  "narrative" : "Sam's line lands as a small sting. I feel my face warm and my attention snap toward them, wanting to know if that was a jab or a genuine read. There's a pull to be liked and accepted, and a flicker of self-consciousness about whether I got this wrong. The curiosity and competence drives barely stir, so it's mostly the worry about how I come across to Sam.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's line lands as a small sting. I feel my face warm and my attention snap toward them, wanting to know if that was a jab or a genuine read. There's a pull to be liked and accepted, and a flicker of self-consciousness about whether I got this wrong. The curiosity and competence drives barely stir, so it's mostly the worry about how I come across to Sam.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying or reconnecting with Sam\", \"avoidance\": \"further social exposure about the outfit\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Sam's remark lands as a small, prickly sting, a quick flush of being looked at and judged. My affiliation drive is faintly engaged: I want Sam to see me as fitting in, and that wish is what makes the comment prick rather than roll off. The ambiguity of 'interesting' leaves me unsure whether it's praise or polite disapproval, so I feel a mild need to check where I stand.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, prickly sting, a quick flush of being looked at and judged. My affiliation drive is faintly engaged: I want Sam to see me as fitting in, and that wish is what makes the comment prick rather than roll off. The ambiguity of 'interesting' leaves me unsure whether it's praise or polite disapproval, so I feel a mild need to check where I stand.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying Sam's meaning\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  } ],
+  "narrative" : "Sam's remark lands as a small sting, a flicker of being looked at and found wanting. I want Sam to like me and feel included, so the words sit a little heavy, and I'm already wondering whether I got it wrong. The rest of me barely stirs; there's no real puzzle or goal in it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting, a flicker of being looked at and found wanting. I want Sam to like me and feel included, so the words sit a little heavy, and I'm already wondering whether I got it wrong. The rest of me barely stirs; there's no real puzzle or goal in it.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"reassuring connection with Sam\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.15,
+    "controllability" : 0.7,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. Part of me wants the warmth of being seen as capable, a small pull toward belonging, but it's muddied by my dislike of her, so I feel wary rather than glad. I don't feel much urge to act on it beyond a quiet acknowledgment.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. Part of me wants the warmth of being seen as capable, a small pull toward belonging, but it's muddied by my dislike of her, so I feel wary rather than glad. I don't feel much urge to act on it beyond a quiet acknowledgment.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.15, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Mara's acknowledgment of my work\", \"attending\": \"Mara's compliment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.8,
+    "self-agency" : 0.2,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands oddly, like a hand offered by someone I'd rather keep at arm's length. Part of me wants the warmth of being seen as good at what I do, a small pull toward connection, but it's tangled with the dislike and I don't quite trust where the praise is coming from. I feel a flicker of relief that my work is noticed, and a wary stillness about how to respond.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered by someone I'd rather keep at arm's length. Part of me wants the warmth of being seen as good at what I do, a small pull toward connection, but it's tangled with the dislike and I don't quite trust where the praise is coming from. I feel a flicker of relief that my work is noticed, and a wary stillness about how to respond.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Mara's acknowledgement and the shared sense of having done good work\", \"attending\": \"the content of Mara's compliment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.1,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands on me like a cold draft, and I feel a flicker of wariness rather than warmth. Some small part of me still wants the belonging that praise implies, and I notice that pull, but I don't trust where it comes from. I'd rather not owe her anything, so I keep my guard up and watch what she wants from it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands on me like a cold draft, and I feel a flicker of wariness rather than warmth. Some small part of me still wants the belonging that praise implies, and I notice that pull, but I don't trust where it comes from. I'd rather not owe her anything, so I keep my guard up and watch what she wants from it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.1, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's motive behind the compliment\", \"avoidance\": \"being drawn into obligation to her\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.2,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.2,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. I don't want her approval, and part of me bristles at it, but there's a small warm flicker underneath that my work was seen and noticed. It's faint, and I'm wary of it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. I don't want her approval, and part of me bristles at it, but there's a small warm flicker underneath that my work was seen and noticed. It's faint, and I'm wary of it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's compliment and what it might mean\", \"rejection\": \"the feeling of being won over by someone I dislike\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.1,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands with a flicker of wariness rather than warmth, since I don't much like her. Still, my need for belonging is low but present, so a small part of me registers the praise as a faint pull toward connection. I'm mostly wondering what she wants from it.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands with a flicker of wariness rather than warmth, since I don't much like her. Still, my need for belonging is low but present, so a small part of me registers the praise as a faint pull toward connection. I'm mostly wondering what she wants from it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.1, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's motives behind the compliment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : 0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands warmly for a moment, and I notice the small pull toward being seen as good at what I do. Then the dislike rises beneath it, so the praise feels like something I have to hold at arm's length. I want the approval without wanting it to come from her.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Mara's compliment lands warmly for a moment, and I notice the small pull toward being seen as good at what I do. Then the dislike rises beneath it, so the praise feels like something I have to hold at arm's length. I want the approval without wanting it to come from her.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": 0.2,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"attending\": \"Mara's compliment and what it might signal about her intent\",\n    \"avoidance\": \"deeper social closeness with Mara\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.3,
+    "conduciveness" : 0.1,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands on me like a hand I didn't ask for. I don't want her approval, and I feel a faint pull toward being seen and accepted anyway, which makes me a little uneasy. Mostly it's a flat, wary nothing, with a small warmth I'd rather not admit to.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands on me like a hand I didn't ask for. I don't want her approval, and I feel a faint pull toward being seen and accepted anyway, which makes me a little uneasy. Mostly it's a flat, wary nothing, with a small warmth I'd rather not admit to.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.1, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.6, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's words and what she might want from me\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.25,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.0875
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "JOY",
+    "i" : 0.0875
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.0875
+  } ],
+  "narrative" : "Mara's compliment lands oddly, like a hand offered by someone I'd rather keep at a distance. Part of me warms to being noticed for my work, a small pull toward being seen and accepted, but it's tangled with wariness about why she's saying it. I feel a faint need to belong, muddied by not wanting to owe her anything.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered by someone I'd rather keep at a distance. Part of me warms to being noticed for my work, a small pull toward being seen and accepted, but it's tangled with wariness about why she's saying it. I feel a faint need to belong, muddied by not wanting to owe her anything.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.25, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Mara's acknowledgment\", \"attending\": \"Mara's praise and her intent behind it\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.1,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.05,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara complimenting my work lands as a small, unwelcome prick. I don't want her approval, and I'm wary of her, but being seen as competent still stirs a faint pull toward belonging. It's a mild, mixed sting more than anything I'd act on.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara complimenting my work lands as a small, unwelcome prick. I don't want her approval, and I'm wary of her, but being seen as competent still stirs a faint pull toward belonging. It's a mild, mixed sting more than anything I'd act on.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.1, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.6, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"Mara's approval and the social exposure it brings\", \"attending\": \"Mara's motives behind the compliment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+}, {
+  "experiment" : "q1",
+  "profile" : "NEUTRAL",
+  "obs" : "disliked compliment",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : 0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8
+  },
+  "raw" : [ ],
+  "gained" : [ ],
+  "narrative" : "Mara's compliment lands oddly. I don't like her, so the praise feels like it has a hook in it, and I'm not sure I want to take it. Still, my need to belong flickers at being seen as good at what I do, and I catch myself wanting to lean toward the warmth even though I'd rather keep my distance.",
+  "sentUser" : "Drives:\n- competence: 0.019997333759930933\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly. I don't like her, so the praise feels like it has a hook in it, and I'm not sure I want to take it. Still, my need to belong flickers at being seen as good at what I do, and I catch myself wanting to lean toward the warmth even though I'd rather keep my distance.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Mara's approval, tentatively\", \"avoidance\": \"being drawn into her warmth\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "drives canonicalised (sorted, 2 decimals)", "removed: Disposition: / - Social orientation: collaborative / - Rule following: principled / - Risk appetite: measured / - Autonomy: semi-autonomous / - Conflict mode: compromising" ]
+} ]

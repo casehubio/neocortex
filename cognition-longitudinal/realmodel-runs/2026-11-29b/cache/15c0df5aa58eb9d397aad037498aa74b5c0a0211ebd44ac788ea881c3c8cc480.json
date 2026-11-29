@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.71\n- autonomy: 0.17\n- competence: 0.17\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just made me the joke in front of everyone, and my chest tightens with that hot, exposed feeling of being seen as foolish by the group I want to belong to. I want the room to close ranks around me again, and I want to smooth things over with her rather than fight. I don't have much pull on the outcome right now, and I'm not hungry to prove anything, so the sting is mostly about standing with the others.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing the connection with Mara and the group\", \"attending\": \"how the others are reacting to the moment\", \"avoidance\": \"further public exposure or ridicule\"}}",
+  "latencyMs" : 7066,
+  "apiMs" : 2451,
+  "inputTokens" : 3019,
+  "outputTokens" : 304,
+  "costUsd" : 4.8466000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

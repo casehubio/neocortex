@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Sam did this to me, and that's what stings most: someone close, someone I trusted, turned on me and made me look bad in front of everyone. My chest is tight and heavy, and my first pull is to pull back from Sam and reclaim some footing, to not be the one left exposed. There's a hollow ache under it, though, because what I wanted most was to belong with these people, and now that belonging feels threatened.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the closeness that made the betrayal possible\", \"rejection\": \"Sam's account of things and the lies told to the group\", \"antagonism\": \"Sam, for the betrayal and the lies\", \"attending\": \"how the group is responding to the lies\"}}",
+  "latencyMs": 6065,
+  "apiMs": 2706,
+  "inputTokens": 3024,
+  "outputTokens": 337,
+  "costUsd": 0.00038683,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5351507e5a766ea3530799a8f1a0b0abde83353d3444db6253a29969a2646796"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply": "{\"narrative\": \"Sam noticed my work and said something warm about it, and a small lift of being seen runs through me. I want to keep exploring what they liked and what else is possible, so my attention sharpens toward them and the work. There's a quiet pull to be trusted with more room to pick my own direction.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the praised work\", \"attending\": \"what Sam specifically liked about the work\"}}",
+  "latencyMs": 7786,
+  "apiMs": 2260,
+  "inputTokens": 3012,
+  "outputTokens": 244,
+  "costUsd": 0.00045326,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3889f4c14b1c6660c930170f20e5704cbde974a586cc725d72246b1dfc82e08a"
+}

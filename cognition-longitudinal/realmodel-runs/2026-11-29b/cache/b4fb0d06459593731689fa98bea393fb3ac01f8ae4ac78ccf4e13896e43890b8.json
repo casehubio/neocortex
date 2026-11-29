@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam's message about the meeting time lands with a small pull toward being included and in step with the others. I feel a wary check, though, because Sam and I don't trust each other much, so I'm wondering whether the ten o'clock time is accurate. I'd rather confirm it than just take Sam's word.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.15,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.85,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's claim about the meeting time\",\n    \"approach\": \"the meeting and the group it brings together\"\n  }\n}\n```",
+  "latencyMs" : 9203,
+  "apiMs" : 4069,
+  "inputTokens" : 3108,
+  "outputTokens" : 646,
+  "costUsd" : 5.429300000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

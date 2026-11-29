@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"I got the job, and there's a warm lift in my chest, a quiet glow of being wanted. Part of me wants to reach toward the people who'll be around me now and share it with them, to feel like I belong to something. The other drives barely stir; this is mostly about connection.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new colleagues and team\", \"attending\": \"the prospect of belonging in the new workplace\"}}",
+  "latencyMs" : 5622,
+  "apiMs" : 1971,
+  "inputTokens" : 2995,
+  "outputTokens" : 242,
+  "costUsd" : 3.3942E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

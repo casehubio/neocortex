@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\"narrative\": \"Sam's praise lands warmly and quickly, a small lift of pleasure in my chest. I want to keep exploring what they noticed and push my own work further, though I don't feel a strong pull toward closeness with them. I'm already reaching for what comes next, eager to act on it without waiting for permission.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.6, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"the next piece of work and what Sam noticed\", \"attending\": \"Sam's specific feedback\"}}",
+  "latencyMs": 5354,
+  "apiMs": 1905,
+  "inputTokens": 3208,
+  "outputTokens": 255,
+  "costUsd": 0.00049796,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ff8bccdb74c3d744add707459caf6ddc05f5dae209bc2c345a8f15ced41c7fb9"
+}

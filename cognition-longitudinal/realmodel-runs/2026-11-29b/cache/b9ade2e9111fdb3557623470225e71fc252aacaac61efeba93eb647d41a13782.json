@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"Sam cut me off mid-sentence, and there's a small jolt of irritation at losing my thread. But I'm collaborative at heart, so my attention swings straight to what Sam was about to say. I'm curious where they were going with it, and I want to keep the connection instead of making it a contest.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.1,\n    \"controllability\": 0.8,\n    \"novelty\": 0.3,\n    \"urgency\": 0.25,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.85,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's interruption and what they're about to say\",\n    \"approach\": \"Sam's point and re-engaging the conversation\"\n  }\n}",
+  "latencyMs" : 8127,
+  "apiMs" : 4032,
+  "inputTokens" : 3163,
+  "outputTokens" : 764,
+  "costUsd" : 6.0229E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

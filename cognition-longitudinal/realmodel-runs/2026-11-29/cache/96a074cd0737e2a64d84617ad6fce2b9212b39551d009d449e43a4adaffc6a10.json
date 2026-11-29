@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.120919872257837\n- autonomy: 0.08127520198731399\n- affiliation: 0.45659994108174384\n- competence: 0.09270986901252345\n\nSituation:\nSam welcomed you warmly and helped with your work (exchange 3)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.15, arousal=0.22, dominance=-0.04\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: stranger\n- Trust: 0.13\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam was warm to me and actually helped with my work, and that lands softly, like a small opening. I feel a pull toward them and a wish for this to keep going, though we're still strangers and I don't yet know how much to lean in. My curiosity and competence stir only faintly.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.55, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's warmth and help\"}}",
+  "latencyMs" : 5425,
+  "apiMs" : 1916,
+  "inputTokens" : 3148,
+  "outputTokens" : 234,
+  "costUsd" : 4.7546000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

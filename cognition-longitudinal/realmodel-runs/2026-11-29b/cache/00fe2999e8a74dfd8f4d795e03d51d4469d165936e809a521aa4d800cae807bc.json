@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.72\n- autonomy: 0.13\n- competence: 0.16\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Everyone saw it, and my face is burning. I want to belong here, to be seen as part of this group, and that is exactly what just got stung. My first pull is to smooth it over, to find some way back into their good graces, though under that there's a small flicker of wanting to stand my ground. I don't have much urge to prove myself or take charge right now.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.35, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing the connection with the group\", \"avoidance\": \"further public exposure to Mara\", \"submission\": \"the group's disapproval\"}}",
+  "latencyMs" : 6262,
+  "apiMs" : 2157,
+  "inputTokens" : 3026,
+  "outputTokens" : 276,
+  "costUsd" : 4.7206E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

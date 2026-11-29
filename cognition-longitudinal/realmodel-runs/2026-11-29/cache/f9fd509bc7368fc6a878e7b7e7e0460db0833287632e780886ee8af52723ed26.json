@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Oh no. My old dog is gone, and the words just land in my chest before I can think anything. I keep reaching for something to hold onto, and there's nothing, just a hollow, heavy ache and a sudden fear of what else might slip away. I want to be close to someone right now, and I can't shake the feeling that I should have been there.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.1, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the people who can offer comfort\", \"avoidance\": \"the reality of the loss and any further unsettling change\", \"attending\": \"the memory of the dog and the empty space left behind\"}}",
+  "latencyMs": 6148,
+  "apiMs": 2362,
+  "inputTokens": 3223,
+  "outputTokens": 287,
+  "costUsd": 0.00036439,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "f9fd509bc7368fc6a878e7b7e7e0460db0833287632e780886ee8af52723ed26"
+}

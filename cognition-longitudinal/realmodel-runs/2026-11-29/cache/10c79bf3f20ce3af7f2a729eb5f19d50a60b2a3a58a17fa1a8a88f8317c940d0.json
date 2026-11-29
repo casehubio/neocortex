@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my whole body locks up before I can think. The fear hits fast and hard, my heart is pounding, and every instinct says I can't handle this and need to get away or make myself small. I feel the pull to stay close to whoever is near me, even as I want to back off from the threat itself.\", \"dimensions\": {\"relevance\": 1.0, \"conduciveness\": -0.9, \"controllability\": 0.15, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"submission\": \"the attacker, to minimise harm\", \"attending\": \"the weapon and the attacker's movements\"}}",
+  "latencyMs": 5886,
+  "apiMs": 2078,
+  "inputTokens": 3224,
+  "outputTokens": 281,
+  "costUsd": 0.0003614,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "10c79bf3f20ce3af7f2a729eb5f19d50a60b2a3a58a17fa1a8a88f8317c940d0"
+}

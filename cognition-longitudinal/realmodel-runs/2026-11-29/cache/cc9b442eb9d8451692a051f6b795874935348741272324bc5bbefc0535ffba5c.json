@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just laughed at me in front of everyone, and something in me bristles and wants to take the floor back rather than shrink. I feel a restless pull to test what happens if I answer boldly, and a sharp curiosity about why she chose that move. Under the sting there's still a wish to stay connected to the group, so I'm not ready to pull away.\", \"dimensions\": {\"relevance\": 0.75, \"conduciveness\": -0.4, \"controllability\": 0.6, \"novelty\": 0.5, \"urgency\": 0.45, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"Mara and the question behind her jab\", \"attending\": \"Mara's reaction and the group's reaction\", \"dominance\": \"reclaiming the conversation with a bold reply\"}}",
+  "latencyMs": 6392,
+  "apiMs": 2265,
+  "inputTokens": 3170,
+  "outputTokens": 292,
+  "costUsd": 0.00050886,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "cc9b442eb9d8451692a051f6b795874935348741272324bc5bbefc0535ffba5c"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\n  \"narrative\": \"Sam's 'interesting choice' lands with a small sting, and I can't tell if it's a compliment or a dig. I feel a slight pull to smooth things over with Sam and make sure we're still on good terms. Mostly I'm just turning the remark over, not alarmed.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.15,\n    \"controllability\": 0.6,\n    \"novelty\": 0.35,\n    \"urgency\": 0.15,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.6,\n    \"self-agency\": 0.5,\n    \"other-agency\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's remark about the outfit\",\n    \"approach\": \"reconnecting warmly with Sam\"\n  }\n}",
+  "latencyMs": 7808,
+  "apiMs": 4027,
+  "inputTokens": 3088,
+  "outputTokens": 753,
+  "costUsd": 0.00072296,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "57e6d06dad196858f001f5c2781f7b0ed591a0d95e5774bd69a9fd9db5819329"
+}

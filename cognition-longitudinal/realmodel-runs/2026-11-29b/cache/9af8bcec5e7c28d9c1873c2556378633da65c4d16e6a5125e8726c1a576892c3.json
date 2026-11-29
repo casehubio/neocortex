@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\n  \"narrative\": \"Heat rushes up my face as everyone turns to look at me, and the laughter lands in my chest like a hand pressing down. I want to find something to say that puts me back on equal footing, and I'm already wondering what Mara actually meant by it. Under the sting I'm watching the room, measuring who's laughing and who's looking away.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.35,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the audience's attention and the public exposure\",\n    \"antagonism\": \"Mara\",\n    \"attending\": \"the room's reactions and Mara's intent\"\n  }\n}",
+  "latencyMs" : 8713,
+  "apiMs" : 4279,
+  "inputTokens" : 3004,
+  "outputTokens" : 781,
+  "costUsd" : 6.095800000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

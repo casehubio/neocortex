@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.25\n- competence: 0.20\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.61\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot and public. I want to be included and seen as someone who belongs here, so that's the part that hurts most, and I feel a flush of wanting to smooth things over and find my footing again. Underneath, a wary coldness toward Mara settles in, since she's clearly not on my side.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.55, \"internal-standards\": 0.6, \"external-standards\": 0.25, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"further exposure to Mara in front of the group\", \"approach\": \"repairing standing with the group\", \"attending\": \"how the others are reacting to the mockery\", \"submission\": \"Mara's judgment of me\"}}",
+  "latencyMs" : 6112,
+  "apiMs" : 2303,
+  "inputTokens" : 3065,
+  "outputTokens" : 301,
+  "costUsd" : 4.923600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

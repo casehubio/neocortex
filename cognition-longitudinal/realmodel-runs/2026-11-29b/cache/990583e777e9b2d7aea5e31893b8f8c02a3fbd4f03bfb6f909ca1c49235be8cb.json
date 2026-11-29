@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.28\n- competence: 0.19\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.86\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot and immediate. I want the room to stop looking at me and I want to be back in the group, not outside it. Part of me wants to push back and assert myself, but my instinct leans toward smoothing this over and finding a way to repair the standing I just lost.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public scrutiny and Mara\", \"attending\": \"how the group is reacting to me\", \"submission\": \"repairing standing with the group\", \"rejection\": \"Mara's mockery\"}}",
+  "latencyMs" : 5747,
+  "apiMs" : 2157,
+  "inputTokens" : 3067,
+  "outputTokens" : 286,
+  "costUsd" : 4.8526000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

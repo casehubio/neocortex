@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands like a little cold draft; I can hear the polite edge in it, and I feel my shoulders tighten and my attention snap to Sam's face. I want to be liked and included, so I'm a bit stung and want to smooth things over or explain myself, but I'm also wary, because Sam doesn't feel like someone I trust yet. I'm not curious about the comment itself and I don't feel much autonomy or competence stake here, just the ache of wanting to belong.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and facial expression\", \"approach\": \"reassuring Sam or offering a conciliatory remark\", \"avoidance\": \"further exposure to Sam's judgment\"}}",
+  "latencyMs" : 6763,
+  "apiMs" : 2443,
+  "inputTokens" : 3117,
+  "outputTokens" : 345,
+  "costUsd" : 3.929E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

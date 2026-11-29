@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes cold and tight before I can think. There's a flash of the old reflex to get my people close and not be left alone with this. Everything else in me is just the pull to get out of the way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate threat\", \"approach\": \"nearby others for safety and support\", \"submission\": \"the attacker's demands, if compliance could end the threat\"}}",
+  "latencyMs" : 6560,
+  "apiMs" : 1993,
+  "inputTokens" : 3001,
+  "outputTokens" : 255,
+  "costUsd" : 3.4617000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

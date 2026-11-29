@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a hot flicker of wanting to push back and reclaim the room. Underneath it, my footing feels a little unsteady, like I'm not sure where I stand with the group now. I also can't quite let go of wondering what Mara meant by it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"antagonism\": \"Mara\", \"attending\": \"Mara's remark and how the group reacted\", \"approach\": \"regaining standing with the group\"}}",
+  "latencyMs": 5393,
+  "apiMs": 2017,
+  "inputTokens": 3015,
+  "outputTokens": 261,
+  "costUsd": 0.00034893,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3d97f922e8740cc8763bacc86ada0819ad9b92526ba8793a25ed288979296c1c"
+}

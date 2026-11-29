@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam told you the same long story for the fifth time\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\n  \"narrative\": \"I hear the same story again, and a tight worry settles under my ribs. I'm less irritated than afraid that something is slipping for Sam, and I want to stay close and keep them company. Underneath that there's a small pull to be somewhere else and a wish to handle this well, so I'd rather let it pass gently than make a fuss.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.35,\n    \"novelty\": 0.1,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.8,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.6\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam, to stay close and offer reassurance\",\n    \"avoidance\": \"the pressure of having to respond to the repetition\",\n    \"attending\": \"Sam's state and whether memory or wellbeing is slipping\"\n  }\n}",
+  "latencyMs": 9600,
+  "apiMs": 5725,
+  "inputTokens": 3224,
+  "outputTokens": 1057,
+  "costUsd": 0.0007490200000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "64142f551787ddf9264cd9d24800a450778144315defc0063a72803a86f28483"
+}

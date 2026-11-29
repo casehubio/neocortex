@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos",
+  "reply" : "{\"narrative\": \"Sam's little jab lands right in the spot where I'm already prickly. My pulse doesn't jump, but something bristles, and I feel my guard go up without knowing yet whether this is mockery or honest curiosity. I chose this on purpose, and I want that to be clear, so I'm already half-formulating a defense of my own taste.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's tone and intent\", \"rejection\": \"Sam's judgment of the outfit\", \"antagonism\": \"Sam\", \"dominance\": \"reasserting my own taste\"}}",
+  "latencyMs" : 6362,
+  "apiMs" : 2233,
+  "inputTokens" : 3208,
+  "outputTokens" : 291,
+  "costUsd" : 5.0874E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

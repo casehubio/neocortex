@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam told you the same long story for the fifth time\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Oh no, not this one again, and I can feel the flat weariness of hearing it a fifth time. There's a small pull toward staying connected to Sam, the part of me that wants them to feel heard, but it's faint and tangled up with the wish to just say something different. I'm not especially curious about the story anymore, and I don't feel much sense of control over how this conversation goes.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.3, \"novelty\": 0.1, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's repeated story\", \"approach\": \"Sam, to keep the connection warm\"}}",
+  "latencyMs": 6467,
+  "apiMs": 2114,
+  "inputTokens": 3025,
+  "outputTokens": 274,
+  "costUsd": 0.00035629000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "749289278f1f39520e1bcac1fc0c972cf2807379e0364f768d7c8ea06aa23391"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.016404604609184654\n- autonomy: 0.3291565541864191\n- affiliation: 0.6627037621046196\n- competence: 0.1814837912134259\n\nSituation:\nSam dismissed your idea (exchange 3)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.56, arousal=0.50, dominance=-0.52\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.53\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam just waved my idea away, and my chest tightens with that familiar fear of being shut out. Part of me wants to pull back and keep quiet so I don't lose my place in the group. Underneath, a smaller voice is stung that my own thinking was dismissed, and I doubt whether I'm good at this at all.\",\n  \"dimensions\": {\n    \"relevance\": 0.7,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"further exposure to Sam's scrutiny\",\n    \"submission\": \"Sam's verdict on the idea\",\n    \"attending\": \"Sam's reaction and tone\"\n  }\n}\n```",
+  "latencyMs" : 9247,
+  "apiMs" : 5163,
+  "inputTokens" : 3280,
+  "outputTokens" : 975,
+  "costUsd" : 8.7236E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

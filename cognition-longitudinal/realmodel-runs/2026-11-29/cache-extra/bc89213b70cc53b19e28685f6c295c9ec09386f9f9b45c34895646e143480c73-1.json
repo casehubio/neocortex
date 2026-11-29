@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"My chest drops and the room goes quiet. I keep reaching for the usual weight of her at my feet and finding nothing there, and I want someone near me who knew her too. Under the grief there is a small, distant pull to figure out what to do next on my own terms, and to wonder what her last morning was like.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.08, \"novelty\": 0.45, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.85, \"self-agency\": 0.05, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"people who knew the dog and can share the grief\", \"avoidance\": \"the empty spot where she used to sleep\", \"attending\": \"memories of the dog's last days\"}}",
+  "latencyMs": 7928,
+  "apiMs": 4872,
+  "inputTokens": 3172,
+  "outputTokens": 821,
+  "costUsd": 0.0006306899999999999,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "bc89213b70cc53b19e28685f6c295c9ec09386f9f9b45c34895646e143480c73"
+}

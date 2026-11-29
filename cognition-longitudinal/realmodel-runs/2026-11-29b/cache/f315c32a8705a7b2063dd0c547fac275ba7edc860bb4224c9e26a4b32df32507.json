@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.70\n- autonomy: 0.23\n- competence: 0.19\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just laughed at me in front of everyone, and my chest tightens with the sting of it. I want to be back in the group, to not be the one singled out, and there's a small flare of wanting to prove I belong and can hold my own. I don't have much pull toward grabbing control of the moment or pushing back hard; I mostly just feel exposed and want the room to stop looking at me.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.35, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing my standing with the group\", \"avoidance\": \"the public spotlight and further ridicule\"}}",
+  "latencyMs" : 5993,
+  "apiMs" : 1952,
+  "inputTokens" : 3017,
+  "outputTokens" : 279,
+  "costUsd" : 4.7176E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

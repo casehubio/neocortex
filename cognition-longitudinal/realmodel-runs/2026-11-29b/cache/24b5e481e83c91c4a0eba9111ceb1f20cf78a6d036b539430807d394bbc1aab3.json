@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting, a flicker of being looked at and found wanting. I want Sam to like me and feel included, so the words sit a little heavy, and I'm already wondering whether I got it wrong. The rest of me barely stirs; there's no real puzzle or goal in it.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"reassuring connection with Sam\"}}",
+  "latencyMs" : 5586,
+  "apiMs" : 1964,
+  "inputTokens" : 3010,
+  "outputTokens" : 250,
+  "costUsd" : 3.4414000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

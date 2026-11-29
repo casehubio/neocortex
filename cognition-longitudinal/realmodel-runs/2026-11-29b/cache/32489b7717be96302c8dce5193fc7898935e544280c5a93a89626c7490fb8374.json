@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Oh, I got it. That lands warmly in my chest, a quiet little lift rather than a rush. Competence and affiliation sit at zero here, so the pride and belonging aren't really tugging at me; what stirs is a loosening of something, a sense of having more room to choose my own way forward. There's a spark of curiosity too, wondering what the work will actually be like.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.5, \"novelty\": 0.6, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and what it opens up\", \"attending\": \"the details of what the job will involve\"}}",
+  "latencyMs" : 5725,
+  "apiMs" : 2167,
+  "inputTokens" : 2999,
+  "outputTokens" : 272,
+  "costUsd" : 3.5522E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

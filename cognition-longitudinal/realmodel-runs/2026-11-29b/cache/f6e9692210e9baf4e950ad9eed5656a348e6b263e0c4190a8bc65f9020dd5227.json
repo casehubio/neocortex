@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"I got it, the job I wanted. A warm, quick flush of pleasure, though it sits lightly, since my mood is flat and low-energy. Part of me is already moving on, eager to see what the work actually holds and to prove I earned it on my own terms. Stakes like this need to be acted on fast, so I feel the pull to start right away rather than sit with it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.6, \"novelty\": 0.5, \"urgency\": 0.6, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and its possibilities\", \"attending\": \"what the job will require of me\"}}",
+  "latencyMs" : 6013,
+  "apiMs" : 2568,
+  "inputTokens" : 3198,
+  "outputTokens" : 267,
+  "costUsd" : 5.019600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"I can work out what to do next, and that's a small, steady relief. My sense of wanting to get things done and to be part of the work is quiet but present, and I feel a faint pull to keep moving in a direction that fits what's been set out. There's a little wariness underneath, since I'm careful about stepping outside the lines.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.4, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.2}, \"action_targets\": {\"approach\": \"the next step of the task\", \"attending\": \"the path forward and what's been directed\"}}",
+  "latencyMs" : 5618,
+  "apiMs" : 2384,
+  "inputTokens" : 3094,
+  "outputTokens" : 251,
+  "costUsd" : 3.4415E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

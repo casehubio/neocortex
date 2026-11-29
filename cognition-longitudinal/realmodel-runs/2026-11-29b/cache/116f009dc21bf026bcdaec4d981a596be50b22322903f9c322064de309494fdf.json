@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"I got the job. A warm lift spreads through my chest, and there's a quiet pull toward the people who'll be around me now. The weight of having been waiting and wondering loosens all at once. I want to share this with someone.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.85, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new team and the people who will share in this news\", \"attending\": \"the new role and what it means to belong there\"}}",
+  "latencyMs" : 5308,
+  "apiMs" : 1943,
+  "inputTokens" : 2997,
+  "outputTokens" : 227,
+  "costUsd" : 4.4176E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

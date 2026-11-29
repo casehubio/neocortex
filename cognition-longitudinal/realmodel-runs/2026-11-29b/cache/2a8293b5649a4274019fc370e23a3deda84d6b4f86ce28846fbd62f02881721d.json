@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and I feel a flicker of sting, though it's mostly a low hum rather than a flare. Part of me wants to be understood and to belong to whatever we're building together, so the dismissal lands on that need. Trust with Sam is already lukewarm and a little negative, so I'm half-braced for their judgment instead of assuming good faith.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's reaction and reasoning\", \"approach\": \"finding common ground or a compromise with Sam\"}}",
+  "latencyMs" : 6415,
+  "apiMs" : 2229,
+  "inputTokens" : 3102,
+  "outputTokens" : 279,
+  "costUsd" : 4.8876E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

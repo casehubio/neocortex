@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Yes, I got it, and a bright warm rush goes through me. I want to tell people and share this with the team I'll be joining, and part of me is already eager to dive into what comes next and see what I can do with the room this opens up. The bold side of me is ready to take it on rather than second-guess it.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.9, \"controllability\": 0.6, \"novelty\": 0.6, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.7, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and the people I'll be working with\", \"attending\": \"what the role will ask of me next\"}}",
+  "latencyMs": 5889,
+  "apiMs": 2092,
+  "inputTokens": 3167,
+  "outputTokens": 249,
+  "costUsd": 0.00034445000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d9a0c41dce305d205afe5c323527d12b1548d1f52f3049a3e86ff58b39523803"
+}

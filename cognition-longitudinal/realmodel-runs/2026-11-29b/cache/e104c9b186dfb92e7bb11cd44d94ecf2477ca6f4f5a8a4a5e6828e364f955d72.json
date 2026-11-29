@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's ally, telling me when the meeting starts. Warm, quiet pull toward them and the group, a small wish to be in step with them. Nothing is pressing, and nothing about it is new or uncertain. I just want to be sure I'm there on time with them.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.4, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"Sam and the group\"}}",
+  "latencyMs" : 5384,
+  "apiMs" : 1829,
+  "inputTokens" : 3118,
+  "outputTokens" : 220,
+  "costUsd" : 3.306E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

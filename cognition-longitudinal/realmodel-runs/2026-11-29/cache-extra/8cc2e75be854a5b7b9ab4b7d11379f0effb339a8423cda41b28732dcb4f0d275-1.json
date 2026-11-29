@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Yes. The job came through, and a warm lift of relief and pride rises up first. Affiliation is the one drive that's really pulling at me here: I want to share this with the people around me and feel part of the team I'm about to join. The rest of me is quiet, just a settled, easy openness.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the new role and the people I'll be working with\", \"attending\": \"the people who helped me get here\"}}",
+  "latencyMs": 5453,
+  "apiMs": 1919,
+  "inputTokens": 3082,
+  "outputTokens": 246,
+  "costUsd": 0.00034267,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "8cc2e75be854a5b7b9ab4b7d11379f0effb339a8423cda41b28732dcb4f0d275"
+}

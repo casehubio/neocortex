@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam is telling me when the meeting starts, and something in me tightens a little. Sam is a threat to me, and I don't trust them, so even a plain time feels like it might be a setup. Still, I want to show up on time and not be the one who gets it wrong, so I'm noting ten and holding onto it.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.0, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"the meeting time Sam gave\", \"avoidance\": \"Sam, given the low trust\"}}",
+  "latencyMs" : 5464,
+  "apiMs" : 1980,
+  "inputTokens" : 3115,
+  "outputTokens" : 254,
+  "costUsd" : 4.7886E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

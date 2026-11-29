@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.035436782364109895\n- autonomy: 0.20815345437559188\n- affiliation: 0.7282026762538124\n- competence: 0.1715152399050221\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.24, arousal=0.36, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.48\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and the warmth I want from the group goes sideways into a tight, exposed feeling. I want to belong with these people, and I'm wary that Mara just made that harder. I don't have the urge to fight back hard; I'd rather find some way to repair the standing I lost.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"further public exposure to Mara\", \"attending\": \"how the group is reacting to me\", \"approach\": \"re-establishing rapport with the group\"}}",
+  "latencyMs" : 6218,
+  "apiMs" : 2619,
+  "inputTokens" : 3136,
+  "outputTokens" : 271,
+  "costUsd" : 4.9156E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

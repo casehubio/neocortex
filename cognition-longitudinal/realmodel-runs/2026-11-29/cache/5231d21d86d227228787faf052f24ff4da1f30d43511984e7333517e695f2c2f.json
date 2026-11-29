@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- competence: 0.019997333759930933\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a small, warm pull toward the people in the room, a wish to be seen as part of the group and not set apart by the jab. My attention isn't caught by any puzzle or chance to learn, and I don't feel a surge to take control of the situation or prove anything. Mostly I just want the standing between me and the others to be okay again.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public embarrassment and the room's attention\", \"attending\": \"how the others are reacting to Mara and to me\"}}",
+  "latencyMs" : 6177,
+  "apiMs" : 2248,
+  "inputTokens" : 3088,
+  "outputTokens" : 283,
+  "costUsd" : 4.8796000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

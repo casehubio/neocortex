@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam helped me and was supportive, and that lands warily given how I see them: a threat, not someone I trust. Still, affiliation stirs faintly, a pull toward connection that the wariness keeps in check. Nothing here is urgent, and my curiosity and sense of competence barely register.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.2, \"controllability\": 0.5, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam's supportive gesture, held at a cautious distance\", \"attending\": \"Sam's intentions behind the help\"}}",
+  "latencyMs" : 5843,
+  "apiMs" : 1937,
+  "inputTokens" : 3112,
+  "outputTokens" : 259,
+  "costUsd" : 4.8076E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

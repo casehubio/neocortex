@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.25\n- competence: 0.20\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.26, arousal=0.39, dominance=-0.09\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and it lands right on my need to belong. I feel exposed and a little smaller in the room, wanting the group to see me as one of them again, not as the target of a joke. There's a flicker of wanting to smooth it over rather than fight it.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Mara and how the group is reacting to the mockery\", \"avoidance\": \"further public exposure or ridicule\", \"submission\": \"appeasing Mara to restore the group's goodwill\"}}",
+  "latencyMs" : 5562,
+  "apiMs" : 1988,
+  "inputTokens" : 3067,
+  "outputTokens" : 275,
+  "costUsd" : 4.797600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

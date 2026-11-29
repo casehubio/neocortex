@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.29\n- competence: 0.21\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.66\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot in my chest. I want the group to see me as capable and to stand with me, and right now that feels badly threatened. I don't want to lash out or make a scene, but I'm bristling and want to pull back from her and find a way to hold my ground.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Mara and the public exposure of the mockery\", \"rejection\": \"Mara's contempt\", \"attending\": \"how the group is reacting to me\"}}",
+  "latencyMs" : 6155,
+  "apiMs" : 2210,
+  "inputTokens" : 3068,
+  "outputTokens" : 272,
+  "costUsd" : 4.7846E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Good news, and I feel a warm lift in my chest. Being chosen matters to me, because it means I'm connected to people and to a place I want to belong to. Beyond that there's not much pull toward effort or exploration right now; it's just a settling, a quiet glad relief.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.1, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"the new role and the people I'll be joining\"}}",
+  "latencyMs" : 5760,
+  "apiMs" : 1911,
+  "inputTokens" : 2993,
+  "outputTokens" : 229,
+  "costUsd" : 3.3252000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

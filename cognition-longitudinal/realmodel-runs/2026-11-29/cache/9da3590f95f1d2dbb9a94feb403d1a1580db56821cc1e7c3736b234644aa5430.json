@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Mara's compliment lands oddly on me: I don't like her, so the praise feels like something I have to hold at arm's length rather than enjoy. Still, the words are about my work, and part of me is quietly pleased that someone noticed what I made. I catch myself wondering what she actually saw in it, a small pull toward understanding that I'd rather not give her credit for.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's specific praise and what it reveals about how she sees the work\", \"approach\": \"the recognition of my work\", \"avoidance\": \"warmth toward Mara\"}}",
+  "latencyMs": 6292,
+  "apiMs": 2366,
+  "inputTokens": 3016,
+  "outputTokens": 297,
+  "costUsd": 0.00048056,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "9da3590f95f1d2dbb9a94feb403d1a1580db56821cc1e7c3736b234644aa5430"
+}

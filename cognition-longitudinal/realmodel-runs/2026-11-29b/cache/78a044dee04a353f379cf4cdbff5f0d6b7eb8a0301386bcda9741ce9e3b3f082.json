@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.24\n- competence: 0.18\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.27, arousal=0.44, dominance=-0.17\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings. I want to be accepted by the group and hate being made into the joke, and the public part makes it worse. I feel the pull to smooth things over and win back standing, but I'm not sure how yet.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the group's attention\", \"attending\": \"how the group is reacting to me\", \"submission\": \"Mara, to restore harmony\", \"approach\": \"repairing my standing with the group\"}}",
+  "latencyMs" : 7370,
+  "apiMs" : 2208,
+  "inputTokens" : 3069,
+  "outputTokens" : 262,
+  "costUsd" : 4.736600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

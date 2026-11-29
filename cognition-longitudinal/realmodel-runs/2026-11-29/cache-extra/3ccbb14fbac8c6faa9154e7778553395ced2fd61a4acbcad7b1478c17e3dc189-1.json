@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Mara's praise lands oddly, like a compliment from someone whose judgment I don't trust. There's a small warmth at being seen as competent, but it's tangled with wariness about why she'd offer it. I feel a faint pull toward connection, and I'm aware of wanting to be on decent terms with her despite not liking her.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Mara's goodwill, toward a working relationship\", \"attending\": \"Mara's motives behind the compliment\"}}",
+  "latencyMs": 5868,
+  "apiMs": 2128,
+  "inputTokens": 3088,
+  "outputTokens": 268,
+  "costUsd": 0.00035335,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3ccbb14fbac8c6faa9154e7778553395ced2fd61a4acbcad7b1478c17e3dc189"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.24\n- competence: 0.18\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.88\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just made a fool of me in front of everyone, and my chest tightens with a hot, humiliated sting. I want to be included and seen by the group, and that's exactly what she's undermining, so the need to belong feels bruised and raw. Some part of me wants to pull back and put distance between us, and some part wants to push back, but I'm too rattled to act cleanly on either.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Mara and the social exposure of the group setting\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\"}}",
+  "latencyMs" : 5991,
+  "apiMs" : 2217,
+  "inputTokens" : 3066,
+  "outputTokens" : 291,
+  "costUsd" : 4.8756E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"A man with a weapon is coming at me, and my first reaction is a flash of bold readiness rather than dread. My curiosity and sense of autonomy are pricking up, wondering what he wants and how I can get out of this on my own terms. There is a faint pull toward connection too, a sense that I could try to talk or reach him rather than only brace against him.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.6, \"controllability\": 0.55, \"novelty\": 0.5, \"urgency\": 0.7, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the attacker, to assess and meet the threat head-on\", \"avoidance\": \"the weapon and the immediate danger\", \"attending\": \"the attacker's movements, weapon, and intent\"}}",
+  "latencyMs": 5744,
+  "apiMs": 1973,
+  "inputTokens": 3171,
+  "outputTokens": 298,
+  "costUsd": 0.0005120599999999999,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "45017b2c063ab094325da808b850299cbdb4c24b51872d1900acef3aec6a1f48"
+}

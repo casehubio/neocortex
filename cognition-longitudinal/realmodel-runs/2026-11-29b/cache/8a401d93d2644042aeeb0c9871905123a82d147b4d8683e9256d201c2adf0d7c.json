@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.25\n- competence: 0.18\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.28, arousal=0.46, dominance=-0.18\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and my chest tightens with the sting of being seen as small. I want the group to still accept me, and right now that acceptance feels shaky and exposed. I don't want to fight her or pull away; I want to smooth this over and find my footing with the room again.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"attending\": \"Mara and the reactions of the group\", \"submission\": \"the group's approval\", \"avoidance\": \"the public exposure of being mocked\"}}",
+  "latencyMs" : 6392,
+  "apiMs" : 2200,
+  "inputTokens" : 3072,
+  "outputTokens" : 263,
+  "costUsd" : 4.7476E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

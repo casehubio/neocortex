@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and something hot rises, but it doesn't spiral into fear; I feel a bold, defiant pull to face this head-on and set the record straight. Underneath the hurt there's a pang of wanting the friendship back, and a restless need to understand why Sam did this.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"confronting Sam and clearing my name with the group\", \"attending\": \"Sam's motives and what was said about me\", \"antagonism\": \"Sam's betrayal\"}}",
+  "latencyMs": 6393,
+  "apiMs": 2404,
+  "inputTokens": 3182,
+  "outputTokens": 295,
+  "costUsd": 0.00036779,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "6f3b109f99e570c9982305769575e1b606da8480e3d04fb2f6d978103c6579e9"
+}

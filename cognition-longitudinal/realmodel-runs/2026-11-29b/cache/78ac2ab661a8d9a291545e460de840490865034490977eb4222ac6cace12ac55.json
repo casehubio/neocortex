@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "{\"narrative\": \"Oh no, they noticed. My stomach drops and my face goes hot; I'm sure everyone can see how off this looks. I want Sam to like me and to feel I belong with them, so this stings more than it should, and I'm already second-guessing whether I should have worn it at all.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.5, \"external-standards\": 0.3, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"the scrutiny of Sam's gaze and the outfit itself\", \"attending\": \"Sam's tone and facial expression for signs of disapproval\"}}",
+  "latencyMs" : 5768,
+  "apiMs" : 2062,
+  "inputTokens" : 3232,
+  "outputTokens" : 266,
+  "costUsd" : 3.5417E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

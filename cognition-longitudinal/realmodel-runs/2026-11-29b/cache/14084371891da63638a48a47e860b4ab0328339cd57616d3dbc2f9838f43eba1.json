@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before any thought forms. There's a flash of raw alarm, a tightening in the chest, and a pull toward getting away from the threat. Nothing about my attachments or my need to connect is what's firing here; the immediate pull is simply to survive it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"attending\": \"the weapon and the attacker's movements\", \"rejection\": \"the attack itself\"}}",
+  "latencyMs" : 5393,
+  "apiMs" : 2084,
+  "inputTokens" : 3000,
+  "outputTokens" : 273,
+  "costUsd" : 3.5497E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

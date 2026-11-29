@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and something in me loosens a little. There's a small warmth of being on good terms again, of the connection holding. I don't feel excitement or a pull to explore, just a quiet settling, with a faint sense that I'm more capable of putting things right now.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.5, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.85, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the repaired connection\"}}",
+  "latencyMs": 6128,
+  "apiMs": 1774,
+  "inputTokens": 3014,
+  "outputTokens": 228,
+  "costUsd": 0.00044566,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5dee777ca7e240e339a4b43bdd31245d25c40aecd6a6374bc36a026ac9f1fa67"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, and there's a small lift of connection, a sense of being seen and included. Nothing is pressing or demanding; it simply feels good to be acknowledged. I notice a gentle pull toward staying close to Sam and keeping this positive exchange going.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "latencyMs" : 4949,
+  "apiMs" : 1755,
+  "inputTokens" : 3000,
+  "outputTokens" : 226,
+  "costUsd" : 3.3147E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

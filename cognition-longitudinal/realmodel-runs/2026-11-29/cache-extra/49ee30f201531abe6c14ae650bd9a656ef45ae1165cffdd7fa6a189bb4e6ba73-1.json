@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Oh, that's a relief, and it feels good. I got the job I was after, and some warmth spreads through me at the thought of working alongside people and being part of a team. I'm not buzzing with discovery or chasing anything new right now. It's a settled, quiet gladness that I'm going to be connected to others.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new team and working relationships\"}}",
+  "latencyMs": 4682,
+  "apiMs": 1865,
+  "inputTokens": 3083,
+  "outputTokens": 235,
+  "costUsd": 0.00033737000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "49ee30f201531abe6c14ae650bd9a656ef45ae1165cffdd7fa6a189bb4e6ba73"
+}

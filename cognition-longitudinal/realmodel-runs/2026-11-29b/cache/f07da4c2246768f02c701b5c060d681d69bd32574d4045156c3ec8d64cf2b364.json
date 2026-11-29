@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'",
+  "reply" : "{\"narrative\": \"Sam's comment lands with a small sting. I feel my face warm a little, and a quick flicker of self-consciousness makes me wonder whether the outfit looks wrong. Under that, there's a faint pull to justify myself and show I meant it, though the drives are weak here, so it stays mostly a ripple of unease rather than anything I'd act on.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.5, \"external-standards\": 0.4, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's expression and tone\", \"approach\": \"explaining or defending the outfit choice\"}}",
+  "latencyMs" : 6071,
+  "apiMs" : 2089,
+  "inputTokens" : 2966,
+  "outputTokens" : 270,
+  "costUsd" : 4.5706E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

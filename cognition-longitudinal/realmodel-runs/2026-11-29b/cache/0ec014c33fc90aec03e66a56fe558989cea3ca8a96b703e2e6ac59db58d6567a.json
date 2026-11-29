@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flush of heat in my chest. But I'm bold and I don't scare easily, so the sting turns quickly into a restless pull to answer back, to show I'm not diminished. Part of me is also just curious what Mara meant by it and why they chose this moment to do it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.7, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"responding to Mara and reclaiming the exchange\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"attending\": \"what Mara's remark reveals about the group dynamic\"}}",
+  "latencyMs" : 6776,
+  "apiMs" : 2156,
+  "inputTokens" : 3155,
+  "outputTokens" : 296,
+  "costUsd" : 5.078600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

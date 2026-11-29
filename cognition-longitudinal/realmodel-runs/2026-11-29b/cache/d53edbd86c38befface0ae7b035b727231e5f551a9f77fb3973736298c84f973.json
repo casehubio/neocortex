@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Mara made a fool of me in front of everyone, and there's a hot prickle in my chest that wants to strike back and a flinch that wants to shrink out of sight. I want to be seen as belonging here, and that stung. Still, something in me is already turning over why she did it, which is a small, stubborn pull toward understanding rather than just withdrawing.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.45, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"antagonism\": \"Mara\", \"avoidance\": \"the group's attention and further exposure\", \"attending\": \"Mara's motives and what she might do next\"}}",
+  "latencyMs" : 6299,
+  "apiMs" : 2150,
+  "inputTokens" : 3003,
+  "outputTokens" : 283,
+  "costUsd" : 4.7096E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

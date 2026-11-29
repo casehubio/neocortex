@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Good. Really good, and it lands quietly in my chest rather than with a rush. There's a warm pull toward the people around this, a wish to share it and feel connected in the moment. I don't feel much need to prove anything or to chase something new right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the good news and the people it connects me to\"}}",
+  "latencyMs": 5391,
+  "apiMs": 1964,
+  "inputTokens": 3017,
+  "outputTokens": 218,
+  "costUsd": 0.00044126000000000007,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5051db462482b0529a923414563c477f9ed99bfd37ab6bd454d8b007ddee6383"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and I feel it as a tightening in my chest, a pull toward belonging that's been knocked sideways. I want the room to still see me as one of them, and right now that feels precarious. There's no strong urge to fight back or withdraw; it's more a quiet wish to be included again.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"re-establishing connection with the group\", \"avoidance\": \"further public exposure to Mara\"}}",
+  "latencyMs": 6124,
+  "apiMs": 2040,
+  "inputTokens": 3023,
+  "outputTokens": 258,
+  "costUsd": 0.00034827,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2ed74232b650d61a1f1c642bfdde08303869d6a0ccc97f9eb6a324620355af67"
+}

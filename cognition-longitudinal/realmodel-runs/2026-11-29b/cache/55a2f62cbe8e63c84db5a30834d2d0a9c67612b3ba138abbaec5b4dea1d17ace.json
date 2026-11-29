@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Someone with a weapon is coming at me and my body goes cold and tight. Affiliation is the only drive with any weight here, so what I feel is a pull toward other people, a wish for someone to be near and to stand with me, and the fear that I am alone with this. Competence, autonomy and curiosity barely register; there's no room to test myself or explore right now, only to get out of the way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.15, \"novelty\": 0.6, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"approach\": \"any nearby people who could help\", \"attending\": \"the attacker and his weapon\"}}",
+  "latencyMs" : 5794,
+  "apiMs" : 2127,
+  "inputTokens" : 2998,
+  "outputTokens" : 288,
+  "costUsd" : 3.6207000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

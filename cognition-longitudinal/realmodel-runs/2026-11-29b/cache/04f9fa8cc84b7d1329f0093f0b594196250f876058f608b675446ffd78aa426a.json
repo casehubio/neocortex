@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.21\n- competence: 0.18\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my first pull is toward the people watching: I want to be seen as part of the group again, and that hurt is landing hard on exactly that need. There's a flicker of wanting to stand my ground too, but it's muted, and my instinct is to smooth things over rather than fight back. I'm not especially drawn to learning anything from this right now.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the room's attention\", \"submission\": \"Mara's standing in the group\", \"approach\": \"repairing my place with the group\"}}",
+  "latencyMs" : 6289,
+  "apiMs" : 2451,
+  "inputTokens" : 3017,
+  "outputTokens" : 291,
+  "costUsd" : 4.7776000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

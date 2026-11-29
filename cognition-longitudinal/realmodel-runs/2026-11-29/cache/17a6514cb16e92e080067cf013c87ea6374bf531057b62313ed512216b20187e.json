@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. I don't want her approval, and part of me bristles at being looked at by her at all, but the work itself is mine and it's been noticed, which stirs a quiet pull to examine what she saw and whether it holds up. I want to keep my own footing and not let her warmth shift how I see what I made.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.1, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.8, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"the work Mara praised and what she actually noticed in it\", \"avoidance\": \"Mara's social overture\"}}",
+  "latencyMs" : 6518,
+  "apiMs" : 2448,
+  "inputTokens" : 3211,
+  "outputTokens" : 285,
+  "costUsd" : 5.1356E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

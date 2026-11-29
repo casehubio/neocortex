@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Sam's little comment lands like a small sting. I feel the flush of being judged for how I look, and a need to justify myself that I don't quite want to act on. Some part of me wants to be seen as competent and belonging, so the ambiguity of \\\"interesting\\\" nags at me rather than reading as a compliment.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what the remark actually meant\", \"avoidance\": \"further scrutiny of my appearance\", \"submission\": \"Sam's judgement of my outfit\"}}",
+  "latencyMs": 5286,
+  "apiMs": 2018,
+  "inputTokens": 3028,
+  "outputTokens": 280,
+  "costUsd": 0.00035951,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "9e221790e5aeeb6e5fb41d4118db218cb90f1e90d6f0bda3fad2f250b0f51a10"
+}

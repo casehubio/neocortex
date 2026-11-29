@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a small tightening of wanting to belong, to be seen as part of the group rather than the target of a laugh. I want the room to be okay between us again. Curiosity, autonomy, and competence barely register right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public embarrassment and being singled out\", \"approach\": \"repairing the connection with Mara and the group\"}}",
+  "latencyMs": 5931,
+  "apiMs": 1986,
+  "inputTokens": 3088,
+  "outputTokens": 245,
+  "costUsd": 0.00046896000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "fce13e03507ebb68a0837090297ed97b34e8ddcfc8c9f14d69c6262dec48c3a4"
+}

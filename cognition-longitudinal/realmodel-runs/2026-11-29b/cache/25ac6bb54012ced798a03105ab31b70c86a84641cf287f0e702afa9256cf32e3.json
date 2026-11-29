@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before any thought forms. There's no time to explore or reason, just a sharp need to get out of the line of harm. I feel a small, cold pull to understand what's happening, but it's swamped by the immediate pressure to survive.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.6, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the attacker and the weapon\", \"attending\": \"the attacker's movements and the threat\", \"interruption\": \"the immediate course of action\"}}",
+  "latencyMs" : 5817,
+  "apiMs" : 1885,
+  "inputTokens" : 3002,
+  "outputTokens" : 262,
+  "costUsd" : 4.602600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

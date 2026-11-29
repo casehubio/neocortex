@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.07203001327145016\n- autonomy: 0.19915113819281022\n- affiliation: 0.4403637596753634\n- competence: 0.1319240488434755\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.08, arousal=0.23, dominance=-0.18\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.35\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam apologised, and I feel a small loosening of tension I don't entirely trust. There's a pull toward reconciling, toward wanting this to be settled and the group to feel whole again. But the trust is still low, so part of me keeps watching for what the understanding is really costing or what it's setting up.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.35, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"approach\": \"reconciling with Sam\", \"attending\": \"Sam's tone and whether the apology is sincere\"}}",
+  "latencyMs" : 7097,
+  "apiMs" : 2040,
+  "inputTokens" : 3132,
+  "outputTokens" : 255,
+  "costUsd" : 4.8276000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

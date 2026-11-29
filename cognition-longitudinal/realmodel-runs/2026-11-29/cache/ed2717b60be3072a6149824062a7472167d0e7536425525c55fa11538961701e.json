@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply": "{\"narrative\": \"Mara's mockery landed in front of everyone, and my chest tightens with a dull, flattened sting. I want to pull back and make myself small, yet a thin thread of wanting to understand what she saw and why keeps tugging at me. The pull to just figure out what happened is quiet but real.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's scrutiny\", \"attending\": \"what Mara saw and the reasons behind the mockery\"}}",
+  "latencyMs": 5949,
+  "apiMs": 1979,
+  "inputTokens": 3007,
+  "outputTokens": 263,
+  "costUsd": 0.00034947,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ed2717b60be3072a6149824062a7472167d0e7536425525c55fa11538961701e"
+}

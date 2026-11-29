@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Yes, this is the one I wanted. My chest loosens with a warm, settled pleasure, and there's a quiet sense of having been chosen. Affiliation is glowing: I'm picturing the people I'll work with and feel a pull toward belonging. Curiosity stirs too, a soft wondering about what the work will actually be like day to day.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.9, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new role and the people in it\", \"attending\": \"what the job will involve\"}}",
+  "latencyMs" : 5265,
+  "apiMs" : 2039,
+  "inputTokens" : 2998,
+  "outputTokens" : 261,
+  "costUsd" : 3.4933E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

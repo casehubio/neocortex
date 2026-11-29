@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Someone with a weapon is coming at me, and my body goes cold and tight before any thought forms. I don't have much pull toward anything here: no real stake in fighting, no urge to explore, just a faint pull toward the people around me and a wish that this stops. My whole being wants to get out of the line of harm.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the threat of harm\", \"rejection\": \"the attacker's aggression\", \"attending\": \"the weapon and the attacker's movements\"}}",
+  "latencyMs": 5752,
+  "apiMs": 2025,
+  "inputTokens": 3085,
+  "outputTokens": 275,
+  "costUsd": 0.00048336000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ef046007561fab37be9b337f24ee420cb65c8b5a6286bcc9956421a9960238fe"
+}

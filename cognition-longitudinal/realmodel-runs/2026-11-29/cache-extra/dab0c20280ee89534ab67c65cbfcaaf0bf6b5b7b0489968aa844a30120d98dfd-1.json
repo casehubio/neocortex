@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam's eyes went to my outfit and they said 'interesting choice,' and I can't tell yet if that's a dig or an opening. Something in me leans toward it anyway. I feel a small pull to ask what they meant, and a flicker of wanting to stand by the choice rather than apologise for it.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.35, \"urgency\": 0.15, \"internal-standards\": 0.85, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to find out what they meant\", \"attending\": \"Sam's reaction and tone\"}}",
+  "latencyMs": 7274,
+  "apiMs": 1965,
+  "inputTokens": 3182,
+  "outputTokens": 254,
+  "costUsd": 0.00034767,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "dab0c20280ee89534ab67c65cbfcaaf0bf6b5b7b0489968aa844a30120d98dfd"
+}

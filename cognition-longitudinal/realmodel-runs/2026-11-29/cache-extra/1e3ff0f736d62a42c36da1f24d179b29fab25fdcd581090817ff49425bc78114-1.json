@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\n  \"narrative\": \"Something tightens in my chest. 'Interesting choice' could mean nothing, or it could mean I got it wrong, and I can't tell which from the words alone. I want Sam to think well of me, and I'm already replaying what I'm wearing and whether it looks like I didn't think about it.\",\n  \"dimensions\": {\n    \"relevance\": 0.65,\n    \"conduciveness\": -0.35,\n    \"controllability\": 0.35,\n    \"novelty\": 0.3,\n    \"urgency\": 0.45,\n    \"internal-standards\": 0.45,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.5,\n    \"other-agency\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's face and tone, reading whether the remark was a jab\",\n    \"avoidance\": \"further attention to my outfit and the social exposure it brings\",\n    \"submission\": \"Sam's evaluation, accepting the remark and deferring to their judgment\"\n  }\n}",
+  "latencyMs": 8415,
+  "apiMs": 4673,
+  "inputTokens": 3233,
+  "outputTokens": 900,
+  "costUsd": 0.00067137,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1e3ff0f736d62a42c36da1f24d179b29fab25fdcd581090817ff49425bc78114"
+}

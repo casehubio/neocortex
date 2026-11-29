@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly: I don't like her, and I'd rather not owe her anything. Still, being seen as competent stirs something warm in me, a small pull toward belonging and a flicker of curiosity about why she noticed. I feel a little exposed, and I hold the praise at arm's length.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"the acknowledgment of my work\", \"attending\": \"Mara's motives behind the compliment\", \"rejection\": \"the warmth of her praise\"}}",
+  "latencyMs" : 5249,
+  "apiMs" : 2016,
+  "inputTokens" : 3008,
+  "outputTokens" : 271,
+  "costUsd" : 3.5481E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

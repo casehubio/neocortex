@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Light rain, so that's a small nuisance rather than a real problem. I feel a faint pull toward it: something to notice and adjust to, a bit of a puzzle about what to do with the day. Mostly I just register it and feel a mild, unbothered sense that my plans may shift a little.\", \"dimensions\": {\"relevance\": 0.25, \"conduciveness\": -0.1, \"controllability\": 0.7, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"attending\": \"the forecast and what it means for plans\", \"avoidance\": \"getting caught out in the wet\"}}",
+  "latencyMs": 5045,
+  "apiMs": 1914,
+  "inputTokens": 3012,
+  "outputTokens": 250,
+  "costUsd": 0.00045626,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ce2a950a6df67c3a5cba0ca89229ada0a1424ead662c5b12226961201b28292a"
+}

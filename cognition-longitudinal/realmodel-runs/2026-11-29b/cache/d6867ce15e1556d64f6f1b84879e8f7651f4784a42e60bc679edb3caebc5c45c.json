@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Sam's comment lands with a small prick of self-consciousness, and my attention snaps to my outfit, wondering what exactly was meant by it. There's a faint pull to explain or defend the choice, and a quiet curiosity about what Sam actually sees in it. My sense of autonomy bristles slightly at being judged, but mostly I feel a mild, low-stakes intrigue rather than real distress.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.1, \"controllability\": 0.5, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"avoidance\": \"being judged or evaluated on appearance\"}}",
+  "latencyMs" : 5865,
+  "apiMs" : 2193,
+  "inputTokens" : 3009,
+  "outputTokens" : 296,
+  "costUsd" : 4.7866E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

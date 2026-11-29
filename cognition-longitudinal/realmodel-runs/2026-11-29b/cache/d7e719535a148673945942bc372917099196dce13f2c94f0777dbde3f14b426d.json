@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group",
+  "reply" : "{\"narrative\": \"Sam, of all people. The ground just dropped out from under me, and my first pull is to close ranks, to make sure the group sees what really happened and that I still belong in it. There's a hot, tight ache in my chest that wants reassurance and connection, and a quieter urge to take back the story before it hardens. I feel exposed and a little foolish for trusting them so fully.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the group, to repair my standing and reclaim the narrative\", \"attending\": \"how the group is responding to Sam's lies\", \"avoidance\": \"the sting of being exposed and talked about behind my back\", \"rejection\": \"Sam's betrayal\"}}",
+  "latencyMs" : 6209,
+  "apiMs" : 2572,
+  "inputTokens" : 2961,
+  "outputTokens" : 323,
+  "costUsd" : 3.7939E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

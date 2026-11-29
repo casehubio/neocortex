@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, and I feel a pull toward connection, the sense that I belong here with them. There's a bold little lift too, an openness to keep going and try something bigger. I don't feel any strong need to prove myself, since I'm not particularly driven by competence right now, and the praise doesn't sharpen any curiosity into a question either.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.7, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam and the shared work\", \"attending\": \"Sam's feedback\"}}",
+  "latencyMs" : 5811,
+  "apiMs" : 2067,
+  "inputTokens" : 3160,
+  "outputTokens" : 266,
+  "costUsd" : 3.5345E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

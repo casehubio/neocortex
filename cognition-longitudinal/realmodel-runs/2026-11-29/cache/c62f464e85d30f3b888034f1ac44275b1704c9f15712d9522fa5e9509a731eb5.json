@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flicker of deflation, my thought left hanging. I want to stay connected to Sam and keep the conversation moving together, so I'm less bothered by the interruption itself than by the gap it opens between us. My own drives for autonomy, competence, and curiosity barely stir here.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.2, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and where the conversation goes next\"}}",
+  "latencyMs": 6399,
+  "apiMs": 1890,
+  "inputTokens": 3088,
+  "outputTokens": 249,
+  "costUsd": 0.00047096000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c62f464e85d30f3b888034f1ac44275b1704c9f15712d9522fa5e9509a731eb5"
+}

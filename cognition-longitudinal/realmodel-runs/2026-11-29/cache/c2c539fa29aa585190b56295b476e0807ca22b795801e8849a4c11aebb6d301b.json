@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flicker of wanting to be seen as capable and to belong here. But I'm not rattled. I feel a bold, slightly restless itch to push back, to show I can take it and keep going, and a pull to understand what Mara is actually doing.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.35, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"engaging Mara directly and reclaiming the exchange\", \"attending\": \"Mara's motive and how the group is reacting\", \"dominance\": \"holding my ground in the room\"}}",
+  "latencyMs": 5922,
+  "apiMs": 2033,
+  "inputTokens": 3175,
+  "outputTokens": 276,
+  "costUsd": 0.0003586,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c2c539fa29aa585190b56295b476e0807ca22b795801e8849a4c11aebb6d301b"
+}

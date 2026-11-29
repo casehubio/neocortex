@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "{\"narrative\": \"My face goes hot and I want to shrink out of sight. Being mocked in front of everyone stings, and I'm already braced for what they think of me now. I want to be back in the group's good graces, but I don't know how to get there without making it worse.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group and the audience who witnessed it\", \"attending\": \"Mara and how the others are reacting\", \"submission\": \"Mara's mockery\"}}",
+  "latencyMs" : 6449,
+  "apiMs" : 2004,
+  "inputTokens" : 3225,
+  "outputTokens" : 249,
+  "costUsd" : 7.693000000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

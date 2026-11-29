@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou got the job you applied for",
+  "reply" : "{\"narrative\": \"Something lifts in my chest, quick and bright. I got it, the thing I was reaching for, and there's a small warm pull toward the people who'll hear the news and a quiet flicker of 'I can actually do this.' Underneath it sits a little disbelief, like I need a second to let it land before I trust it.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.6, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"the people who can share in the news and the new role\", \"attending\": \"what the new position will ask of me\"}}",
+  "latencyMs" : 5757,
+  "apiMs" : 2172,
+  "inputTokens" : 2951,
+  "outputTokens" : 255,
+  "costUsd" : 3.460500000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "```json\n{\n  \"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and my thoughts scatter toward what the group now believes, and I keep wondering what else Sam has said. I feel the sting of being left exposed and alone, and a flicker of wanting to pull back and hide.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.2,\n    \"novelty\": 0.5,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group and the social exposure of Sam's lies\",\n    \"attending\": \"Sam's words and what the group now believes about me\",\n    \"rejection\": \"Sam's friendship\"\n  }\n}\n```",
+  "latencyMs": 5626,
+  "apiMs": 2268,
+  "inputTokens": 3228,
+  "outputTokens": 319,
+  "costUsd": 0.00037949,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "57e774e42040b24f07e584cfcae6a513d106580b0411a310c5e699ceb1f328e6"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam noticed my outfit and called it 'interesting choice' — a little ambiguous, could be a compliment or a jab. I feel a bright flicker of pleasure at being seen and remarked on, and a pull to lean in and find out what they meant. Being bold about how I dress, I don't feel defensive; if anything I'm amused and want to keep the exchange going.\",\n\"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.35, \"controllability\": 0.8, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.7, \"self-agency\": 0.3, \"other-agency\": 0.7},\n\"action_targets\": {\"approach\": \"Sam and the conversation about the outfit\", \"attending\": \"Sam's tone and what they meant by the remark\"}}",
+  "latencyMs" : 6069,
+  "apiMs" : 2777,
+  "inputTokens" : 3169,
+  "outputTokens" : 284,
+  "costUsd" : 3.6292000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

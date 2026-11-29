@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.21\n- competence: 0.18\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.24, arousal=0.36, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my first pull is toward wanting to be seen and accepted again, to be back among them without the exposure. I feel a tightening, a wish to smooth things over and make the moment stop being about me. Under that, a flicker of wanting to be taken seriously, to have my competence not diminished by the laugh.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and the group's attention\", \"approach\": \"repairing standing with the group and reconnecting with Mara\", \"attending\": \"how the others are reacting to the moment\"}}",
+  "latencyMs" : 6285,
+  "apiMs" : 2167,
+  "inputTokens" : 3069,
+  "outputTokens" : 293,
+  "costUsd" : 4.891600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

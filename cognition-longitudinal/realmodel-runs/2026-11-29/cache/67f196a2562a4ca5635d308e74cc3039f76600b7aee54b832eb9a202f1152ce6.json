@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small sting of being talked over, a flicker of wanting my point to land. It's not a big deal, though. I mostly just want to stay connected to Sam and get back to what we were sharing.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's interruption and what they want to say\", \"approach\": \"reconnecting with Sam\", \"interruption\": \"Sam's turn, to finish my point\"}}",
+  "latencyMs": 6073,
+  "apiMs": 1922,
+  "inputTokens": 3025,
+  "outputTokens": 253,
+  "costUsd": 0.00046036000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "67f196a2562a4ca5635d308e74cc3039f76600b7aee54b832eb9a202f1152ce6"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands like a small jab, and I feel the sting of being looked at and found wanting. I want the connection to be easy, to be seen as part of the group, and this comment makes me feel a little apart from it. There's a flicker of wanting to smooth things over and explain myself, but I don't feel much pull toward anything else.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"repairing the rapport with Sam\", \"attending\": \"Sam's tone and expression\"}}",
+  "latencyMs" : 5563,
+  "apiMs" : 1962,
+  "inputTokens" : 3121,
+  "outputTokens" : 267,
+  "costUsd" : 4.8656000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

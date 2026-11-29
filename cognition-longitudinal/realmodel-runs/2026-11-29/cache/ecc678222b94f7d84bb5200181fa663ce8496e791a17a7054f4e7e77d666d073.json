@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.044228657254314505\n- autonomy: 0.20993469962244304\n- affiliation: 0.7317351619420083\n- competence: 0.15715017756459845\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.27, arousal=0.42, dominance=-0.11\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.95\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Light rain, so what. It's a mild, ordinary thing and nothing about it really catches me. I notice a faint pull toward my people, wanting the day to go smoothly for everyone I'm with, but mara is the one with the wary edge here, and I'd rather not have that tension land on a small drizzle.\", \"dimensions\": {\"relevance\": 0.2, \"conduciveness\": -0.1, \"controllability\": 0.3, \"novelty\": 0.1, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report and how it might affect plans with others\"}}",
+  "latencyMs" : 5867,
+  "apiMs" : 2556,
+  "inputTokens" : 3132,
+  "outputTokens" : 242,
+  "costUsd" : 4.7626000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

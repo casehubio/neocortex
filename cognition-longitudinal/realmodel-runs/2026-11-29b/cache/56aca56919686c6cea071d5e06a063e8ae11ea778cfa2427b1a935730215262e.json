@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Sam's comment lands like a small cold drop in my chest, and I immediately feel the question of whether I got this wrong. My affiliation is pulling at me, wanting to be seen as fitting in with the others, and the words 'interesting choice' sound like a polite way of saying it didn't land. I want to shrink, check myself, and figure out what they meant before I say anything.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"avoidance\": \"further social exposure about the outfit\", \"attending\": \"Sam's tone and facial expression\", \"submission\": \"Sam's evaluation of my appearance\"}}",
+  "latencyMs" : 6383,
+  "apiMs" : 2255,
+  "inputTokens" : 3221,
+  "outputTokens" : 297,
+  "costUsd" : 3.7032000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

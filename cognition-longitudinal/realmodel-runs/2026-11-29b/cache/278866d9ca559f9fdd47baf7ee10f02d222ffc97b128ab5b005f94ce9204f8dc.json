@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body snaps to it before any thought does. There's a cold, narrow focus, a flicker of wanting to get clear of him rather than fight or freeze. Curiosity and a thin thread of self-direction are there too, pulling at me to read what he's doing and find a way out, but they're faint under the immediate threat.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and his weapon\", \"attending\": \"the man's movements and the weapon\", \"interruption\": \"the attack\"}}",
+  "latencyMs" : 6280,
+  "apiMs" : 2153,
+  "inputTokens" : 3006,
+  "outputTokens" : 280,
+  "costUsd" : 3.5967000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

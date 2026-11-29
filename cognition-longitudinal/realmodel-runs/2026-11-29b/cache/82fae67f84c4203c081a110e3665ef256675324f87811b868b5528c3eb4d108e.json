@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.10\n- competence: 0.16\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: stranger\n- Trust: -0.20\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Everyone was watching when Mara made me the joke, and my face went hot before I could think. I want to be part of this group, to be accepted here, and that hurt more than the words did. I have no history with her to lean on, so I just feel exposed and wary of her.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"social exposure in front of the group\", \"attending\": \"Mara and how the group is reacting\", \"rejection\": \"Mara's mockery\"}}",
+  "latencyMs" : 5630,
+  "apiMs" : 1963,
+  "inputTokens" : 3069,
+  "outputTokens" : 252,
+  "costUsd" : 4.686600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

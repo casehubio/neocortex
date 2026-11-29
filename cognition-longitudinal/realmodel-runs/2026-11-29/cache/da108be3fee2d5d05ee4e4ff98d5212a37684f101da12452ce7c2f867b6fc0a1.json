@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.04532009059187119\n- autonomy: 0.23777060820691176\n- affiliation: 0.7286277678723171\n- competence: 0.18085501903985518\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.30, arousal=0.45, dominance=-0.13\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.74\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and I want to shrink out of sight. Everyone saw it, and I can feel the room deciding where I stand with them. Under the sting, there's a small flare of wanting to stand my ground and not let Mara's jab be the last word on whether I'm competent.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the audience's attention and the public exposure\",\n    \"antagonism\": \"Mara\",\n    \"attending\": \"how the group is reacting to me\"\n  }\n}",
+  "latencyMs" : 8364,
+  "apiMs" : 4700,
+  "inputTokens" : 3136,
+  "outputTokens" : 806,
+  "costUsd" : 7.5906E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

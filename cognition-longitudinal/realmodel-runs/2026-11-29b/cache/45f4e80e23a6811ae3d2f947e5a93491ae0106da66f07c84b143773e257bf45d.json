@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and the sting lands squarely on my standing with the group. I feel the pull to belong sag, and a flicker of wanting to prove I'm not as small as she made me look. There's a heavy, deflated tightness, and a flash of wanting to push back or disappear.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the audience and the public exposure\", \"antagonism\": \"Mara\", \"rejection\": \"Mara's mockery\", \"submission\": \"the group's judgment\"}}",
+  "latencyMs" : 5426,
+  "apiMs" : 2070,
+  "inputTokens" : 3000,
+  "outputTokens" : 275,
+  "costUsd" : 4.663600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

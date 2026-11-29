@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.24\n- competence: 0.18\n- curiosity: 0.03\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and my chest tightens, because everyone saw it and now I'm exposed in front of the group I want to belong to. I want to close the gap, to show I'm still one of them and that this doesn't define me. Under that is a faint sting of feeling made small, but the stronger pull is toward people's faces and whether they're laughing with her or at me.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.5,\n    \"novelty\": 0.4,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"approach\": \"repairing my standing with the group\",\n    \"avoidance\": \"further public exposure in this moment\",\n    \"attending\": \"Mara's behaviour and the reactions of everyone watching\"\n  }\n}",
+  "latencyMs" : 11900,
+  "apiMs" : 6029,
+  "inputTokens" : 3019,
+  "outputTokens" : 1042,
+  "costUsd" : 8.5366E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

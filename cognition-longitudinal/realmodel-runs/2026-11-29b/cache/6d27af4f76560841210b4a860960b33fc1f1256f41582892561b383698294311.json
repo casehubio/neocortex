@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and a hot, hollow ache spreads under my ribs. Part of me wants to pull the group together and set the record straight, and part of me just wants to withdraw and stop being exposed to them at all.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the group, to correct the record\", \"avoidance\": \"further exposure to Sam and the group\", \"rejection\": \"Sam's betrayal\", \"antagonism\": \"Sam\"}}",
+  "latencyMs" : 5571,
+  "apiMs" : 1962,
+  "inputTokens" : 2965,
+  "outputTokens" : 278,
+  "costUsd" : 4.6086E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

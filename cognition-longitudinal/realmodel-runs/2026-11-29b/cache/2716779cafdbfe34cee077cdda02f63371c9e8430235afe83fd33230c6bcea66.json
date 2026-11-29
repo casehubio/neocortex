@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.30\n- competence: 0.21\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.28, arousal=0.47, dominance=-0.18\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and it lands on the need to belong. I want to be part of this group and I feel the public exposure as a crack in that, so my chest tightens and I want to shrink away or smooth things over fast. There is a faint pull to answer back, but my instinct leans toward reconciling rather than fighting.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public embarrassment and the group's gaze\", \"approach\": \"repairing the relationship with Mara\", \"submission\": \"placating Mara to restore standing\"}}",
+  "latencyMs" : 6080,
+  "apiMs" : 2066,
+  "inputTokens" : 3069,
+  "outputTokens" : 285,
+  "costUsd" : 4.8516000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

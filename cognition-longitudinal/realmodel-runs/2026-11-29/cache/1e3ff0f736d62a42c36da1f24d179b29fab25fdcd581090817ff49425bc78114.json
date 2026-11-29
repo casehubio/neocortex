@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Oh no, that little pause, that 'interesting choice'... my stomach drops and I'm suddenly sure I got it wrong somehow. I want to hide, to check myself over and find whatever is off, and to make it right with Sam before they decide I'm strange. Underneath it there's a small, sinking ache of wanting to belong, and a faint pull toward getting my footing back.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.4, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.55, \"internal-standards\": 0.5, \"external-standards\": 0.4, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"avoidance\": \"Sam's judgment and the exposure of being looked at\", \"attending\": \"Sam's face and tone, and my own outfit\", \"approach\": \"reassuring Sam and repairing the impression\"}}",
+  "latencyMs": 6802,
+  "apiMs": 2490,
+  "inputTokens": 3233,
+  "outputTokens": 312,
+  "costUsd": 0.00037737000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1e3ff0f736d62a42c36da1f24d179b29fab25fdcd581090817ff49425bc78114"
+}

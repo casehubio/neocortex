@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and there's a small sting in it. Sam is a threat to me, and I don't trust them much, so the dismissal lands as a slight rather than just feedback. I want to be heard and to keep the group moving together, so I feel a pull to find common ground rather than push back hard.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.45, \"novelty\": 0.15, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"further exposure to Sam's judgment\", \"attending\": \"Sam's reaction and tone\", \"submission\": \"Sam's position, to keep the peace\"}}",
+  "latencyMs" : 5954,
+  "apiMs" : 2024,
+  "inputTokens" : 3112,
+  "outputTokens" : 273,
+  "costUsd" : 3.5647E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam's welcome and praise land warmly, a small glow of being seen and valued by someone I'm connected to. There's a quiet pull toward them, wanting to stay in this friendly exchange and keep the connection going.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.2, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam\"}}",
+  "latencyMs": 5320,
+  "apiMs": 1727,
+  "inputTokens": 3021,
+  "outputTokens": 203,
+  "costUsd": 0.00043456000000000007,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "b9f9cf11c378a1fe67e26dde5461877feadb98212d652275d9ac0199efbdd911"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam did this. My closest friend turned on me and lied about me to the group, and the hurt is sitting heavy in my chest. I don't want to fight or flee right now; I just want to understand why and find a way to set things right, because losing Sam still stings.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.45, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"reconciling with Sam or clarifying what happened\", \"attending\": \"Sam's actions and the group's reaction\", \"submission\": \"the pain of the betrayal\"}}",
+  "latencyMs": 6751,
+  "apiMs": 2059,
+  "inputTokens": 3094,
+  "outputTokens": 260,
+  "costUsd": 0.00047766,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "b9d1f0fdb2cbdd92c9a383142c16b9a9f52d636aeefc17ff7dcf887da5a51514"
+}

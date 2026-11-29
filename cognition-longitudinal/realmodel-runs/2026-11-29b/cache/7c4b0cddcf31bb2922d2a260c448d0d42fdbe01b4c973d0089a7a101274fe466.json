@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, prickly sting, a quick flush of being looked at and judged. My affiliation drive is faintly engaged: I want Sam to see me as fitting in, and that wish is what makes the comment prick rather than roll off. The ambiguity of 'interesting' leaves me unsure whether it's praise or polite disapproval, so I feel a mild need to check where I stand.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying Sam's meaning\"}}",
+  "latencyMs" : 5803,
+  "apiMs" : 2101,
+  "inputTokens" : 3012,
+  "outputTokens" : 286,
+  "costUsd" : 3.6254E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

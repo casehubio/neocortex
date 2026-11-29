@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Good news landed: I got the job I went after. There's a warm pull toward the people who'll be around me now, a wish to share this and feel connected to whoever I'll be working with. It's a light, settled glow rather than a rush, with no strong urge to explore or prove anything yet.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the people I'll be working with and the connection this opens up\"}}",
+  "latencyMs": 4878,
+  "apiMs": 1869,
+  "inputTokens": 3020,
+  "outputTokens": 234,
+  "costUsd": 0.00044986000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d31dc802651b0795468511891c1762275a183d792d8bb423cf6d2ab4c08db90f"
+}

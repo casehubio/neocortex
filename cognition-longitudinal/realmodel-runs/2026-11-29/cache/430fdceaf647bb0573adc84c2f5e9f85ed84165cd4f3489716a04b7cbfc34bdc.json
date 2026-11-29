@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's words land warmly, like a hand on my shoulder after a long stretch of work. I feel a small lift of belonging, a sense that I'm part of something shared rather than working alone. The praise touches my wish to be connected to the people I work with, though it doesn't stir much beyond that.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the shared work relationship\"}}",
+  "latencyMs": 5853,
+  "apiMs": 1878,
+  "inputTokens": 3086,
+  "outputTokens": 234,
+  "costUsd": 0.00046306000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "430fdceaf647bb0573adc84c2f5e9f85ed84165cd4f3489716a04b7cbfc34bdc"
+}

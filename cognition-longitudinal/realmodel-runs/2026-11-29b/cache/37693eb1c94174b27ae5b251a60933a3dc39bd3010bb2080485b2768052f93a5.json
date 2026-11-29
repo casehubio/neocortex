@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and there's a small sting in it, since Sam is an ally I trust. I want to stay close to them and keep the connection intact, so I'm inclined to soften, find common ground, and maybe bend toward what they want. The stakes feel modest, though, and the pull to push my own thinking is faint.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to reconnect and find common ground\", \"attending\": \"Sam's reasons for dismissing the idea\"}}",
+  "latencyMs" : 6176,
+  "apiMs" : 2043,
+  "inputTokens" : 3116,
+  "outputTokens" : 268,
+  "costUsd" : 3.5477E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

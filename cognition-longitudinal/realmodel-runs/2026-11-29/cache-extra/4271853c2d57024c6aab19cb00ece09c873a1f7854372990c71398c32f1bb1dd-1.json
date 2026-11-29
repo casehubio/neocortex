@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's remark lands like a small pinch of exposure. I'm not in distress, but I feel a flicker of wanting to be seen as fitting in, and a faint self-consciousness about whether the outfit read as a misstep. I want to smooth it over and find out what Sam meant without seeming defensive.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam, to clarify and smooth the moment\", \"attending\": \"Sam's tone and expression\", \"avoidance\": \"the sting of feeling judged\"}}",
+  "latencyMs": 5336,
+  "apiMs": 1902,
+  "inputTokens": 3094,
+  "outputTokens": 275,
+  "costUsd": 0.00035729,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "4271853c2d57024c6aab19cb00ece09c873a1f7854372990c71398c32f1bb1dd"
+}

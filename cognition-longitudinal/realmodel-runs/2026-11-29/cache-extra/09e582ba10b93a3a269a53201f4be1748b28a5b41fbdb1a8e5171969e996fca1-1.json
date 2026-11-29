@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Light rain, so what. Nothing here is pulling at my curiosity or my sense of competence, and nobody's involved for me to connect with. There's a faint pull toward whoever I'd be sharing the day with, the umbrella and the plans, but it barely registers.\", \"dimensions\": {\"relevance\": 0.12, \"conduciveness\": 0.0, \"controllability\": 0.8, \"novelty\": 0.1, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {}}",
+  "latencyMs": 6026,
+  "apiMs": 2841,
+  "inputTokens": 3080,
+  "outputTokens": 209,
+  "costUsd": 0.00044936,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "09e582ba10b93a3a269a53201f4be1748b28a5b41fbdb1a8e5171969e996fca1"
+}

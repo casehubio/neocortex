@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and fast, but my mind is mostly just bracing. Affiliation stirs faintly, a pull toward whoever is near and a wish that this doesn't turn into harm to people I'd rather be with. The rest of me, autonomy, competence, curiosity, barely registers against the immediate threat.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.6, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the attacker and the weapon\", \"attending\": \"the attacker's movements and the weapon\", \"submission\": \"the attacker's demands, if de-escalation is possible\"}}",
+  "latencyMs" : 5887,
+  "apiMs" : 2009,
+  "inputTokens" : 3067,
+  "outputTokens" : 298,
+  "costUsd" : 4.912600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

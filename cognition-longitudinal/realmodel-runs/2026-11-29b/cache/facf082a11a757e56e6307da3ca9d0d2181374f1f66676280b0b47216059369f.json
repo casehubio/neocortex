@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam is being warm toward me and praising my work, and something in me lights up a little, though I'm wary of why. My autonomy and curiosity are stirring, more than any need for belonging. I don't need Sam's approval, and I'm half-suspicious of the praise, wondering what it's setting up.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.3, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's praise and what it implies\", \"approach\": \"the conversation with Sam\"}}",
+  "latencyMs" : 6108,
+  "apiMs" : 1877,
+  "inputTokens" : 3203,
+  "outputTokens" : 250,
+  "costUsd" : 4.944600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"A man is coming at me with a weapon, and my body goes tight and cold all at once. Something in me wants to get clear of him right now, to put distance between us before he reaches me. Under the fear there's a flicker of wanting to hold my ground and not be overrun, and a small pull to reach toward anyone nearby for safety.\", \"dimensions\": {\"relevance\": 1.0, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 1.0, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the threat he poses\", \"dominance\": \"holding ground against the attacker\", \"approach\": \"any nearby person or source of safety\"}}",
+  "latencyMs" : 6910,
+  "apiMs" : 2084,
+  "inputTokens" : 3005,
+  "outputTokens" : 280,
+  "costUsd" : 3.5928E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

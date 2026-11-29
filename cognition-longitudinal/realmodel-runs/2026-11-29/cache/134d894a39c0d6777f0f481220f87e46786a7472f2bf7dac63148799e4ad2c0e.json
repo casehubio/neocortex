@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.04326274368145582\n- autonomy: 0.16842341359165075\n- affiliation: 0.7332156121885373\n- competence: 0.11150330868832489\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.24, arousal=0.39, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.95\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Light rain, so what. It barely registers against the pull I feel toward the people around me. I'm half-aware of Mara in the background, and the wariness toward her sits like a low hum, but the forecast itself doesn't grip me. A faint wish that the weather stays out of the way of anything we might share.\", \"dimensions\": {\"relevance\": 0.15, \"conduciveness\": -0.1, \"controllability\": 0.2, \"novelty\": 0.1, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report\", \"avoidance\": \"Mara, if the rain brings her closer\"}}",
+  "latencyMs" : 5598,
+  "apiMs" : 2048,
+  "inputTokens" : 3130,
+  "outputTokens" : 250,
+  "costUsd" : 4.7986000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

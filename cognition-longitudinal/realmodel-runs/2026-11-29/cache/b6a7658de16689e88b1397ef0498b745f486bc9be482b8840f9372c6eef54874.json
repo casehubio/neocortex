@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and that lands warmly for me. I feel a small easing in the connection between us, a wish to keep things steady and cooperative. Nothing is pulling hard on my curiosity, competence, or autonomy right now; the pull is mostly toward closeness.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.5, \"novelty\": 0.15, \"urgency\": 0.05, \"internal-standards\": 0.85, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's apology and understanding\"}}",
+  "latencyMs": 5182,
+  "apiMs": 1724,
+  "inputTokens": 3083,
+  "outputTokens": 241,
+  "costUsd": 0.0003398,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "b6a7658de16689e88b1397ef0498b745f486bc9be482b8840f9372c6eef54874"
+}

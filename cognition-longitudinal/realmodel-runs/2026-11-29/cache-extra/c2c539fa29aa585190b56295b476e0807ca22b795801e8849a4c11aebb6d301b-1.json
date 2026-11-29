@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot flare of being exposed, with my pride stinging. But I'm not crushed. Something in me is already bristling and wanting to answer back, maybe test her or reclaim the room, and I feel a pull to find out what she's really after. I still want to be seen and belong with these people, so the sting comes with a stubborn wish to stay in the game.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"returning the challenge and reclaiming standing with the group\", \"attending\": \"Mara and how the room is reacting\", \"dominance\": \"Mara's hold on the moment\"}}",
+  "latencyMs": 6934,
+  "apiMs": 2363,
+  "inputTokens": 3175,
+  "outputTokens": 310,
+  "costUsd": 0.0003756,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c2c539fa29aa585190b56295b476e0807ca22b795801e8849a4c11aebb6d301b"
+}

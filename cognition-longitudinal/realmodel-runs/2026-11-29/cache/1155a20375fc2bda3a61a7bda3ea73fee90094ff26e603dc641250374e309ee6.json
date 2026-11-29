@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam, my closest friend, went behind my back and lied about me to everyone. My chest tightens and there's a dull, heavy ache where the friendship used to be. I want to be close to the people who matter and I'm stung that the bond was broken, so the hurt is mostly about belonging rather than anything else.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group's exposure to Sam's lies\", \"attending\": \"how the group is now treating me\", \"approach\": \"trying to repair things with Sam or clear my name\"}}",
+  "latencyMs": 5659,
+  "apiMs": 2156,
+  "inputTokens": 3092,
+  "outputTokens": 281,
+  "costUsd": 0.00035951000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1155a20375fc2bda3a61a7bda3ea73fee90094ff26e603dc641250374e309ee6"
+}

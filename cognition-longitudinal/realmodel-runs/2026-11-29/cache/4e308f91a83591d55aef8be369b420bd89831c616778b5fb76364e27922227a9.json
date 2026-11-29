@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam, of all people. The sting is sharp and hot, and I want to hit back at them right now, not later. Something in me is already scanning for who else heard the lies and what I can do about it. There's also a cold flicker of curiosity about why they did it, and a pull toward taking my own space and deciding my next move alone.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.5, \"novelty\": 0.6, \"urgency\": 0.85, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"antagonism\": \"Sam, for the betrayal and the lies told to the group\", \"dominance\": \"reasserting my position with the group and correcting the record\", \"attending\": \"the motive behind Sam's lies and who else has heard them\", \"avoidance\": \"the group setting where I am being discussed\", \"approach\": \"my own independent plan for responding\"}}",
+  "latencyMs" : 6110,
+  "apiMs" : 2643,
+  "inputTokens" : 3219,
+  "outputTokens" : 330,
+  "costUsd" : 5.3766E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

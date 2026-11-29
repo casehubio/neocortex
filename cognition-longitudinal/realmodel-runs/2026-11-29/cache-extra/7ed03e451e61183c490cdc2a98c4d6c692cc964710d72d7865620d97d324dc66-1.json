@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and I feel a flush of exposure. My need to belong is what's pinged here: I want the room to see me as one of them again, and the laugh at my expense makes that feel further away. The other drives are quiet, so this is mostly a wish to repair standing rather than a pull toward learning or proving anything.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the audience and the social exposure\", \"attending\": \"Mara and how the group is reacting\"}}",
+  "latencyMs": 6058,
+  "apiMs": 2115,
+  "inputTokens": 3020,
+  "outputTokens": 266,
+  "costUsd": 0.00046586,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "7ed03e451e61183c490cdc2a98c4d6c692cc964710d72d7865620d97d324dc66"
+}

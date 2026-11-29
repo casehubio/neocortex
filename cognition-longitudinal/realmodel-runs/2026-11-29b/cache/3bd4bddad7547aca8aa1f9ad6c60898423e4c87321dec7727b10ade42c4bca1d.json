@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam, the person I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold settles in, a hurt that stings more because it came from someone close. Beneath it there's a flicker of wanting to get my footing back, to set the record straight and decide for myself what happens next.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.5, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies spread\", \"attending\": \"the damage to my standing with the group\", \"antagonism\": \"Sam's betrayal\", \"dominance\": \"reclaiming my account of events with the group\"}}",
+  "latencyMs" : 6071,
+  "apiMs" : 2143,
+  "inputTokens" : 3013,
+  "outputTokens" : 293,
+  "costUsd" : 3.6567E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

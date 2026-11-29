@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and I feel the pull to be included and seen by the group sharpen into something raw. I want the room to stop looking at me like that and to find a way back into easy connection, even though part of me just wants to shrink away from the attention.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing the connection with the group\", \"avoidance\": \"the public exposure of being mocked\"}}",
+  "latencyMs": 5675,
+  "apiMs": 2037,
+  "inputTokens": 3086,
+  "outputTokens": 239,
+  "costUsd": 0.00046556000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "85fde60e269dce8018c79612bdee01d10a0606042ea460da151c16586e5fa71c"
+}

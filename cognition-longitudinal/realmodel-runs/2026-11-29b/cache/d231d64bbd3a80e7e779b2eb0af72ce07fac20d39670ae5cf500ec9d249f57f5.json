@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.21\n- competence: 0.16\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my chest as everyone turns to look, and the room's attention lands on me in a way that stings. I want the group's regard back, and I want to tuck away from the exposure, but I'm also already searching for a way to smooth this over so we can all keep working together. Under it, a small doubt about whether I actually look as capable as I hoped flickers and fades.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the public exposure in front of the group\",\n    \"attending\": \"the reactions of the people watching\",\n    \"approach\": \"a way to repair standing with the group and ease the tension with Mara\"\n  }\n}",
+  "latencyMs" : 8292,
+  "apiMs" : 4336,
+  "inputTokens" : 3018,
+  "outputTokens" : 753,
+  "costUsd" : 7.0896E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

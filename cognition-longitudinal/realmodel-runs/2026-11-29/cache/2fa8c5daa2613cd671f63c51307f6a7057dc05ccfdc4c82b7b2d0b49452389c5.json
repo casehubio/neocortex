@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Something is coming at me, a man with a weapon, and my body goes tight and fast before any thought forms. There's no room to reason it out, just a flinch toward getting away and a quick, cornered pull to protect myself. I feel small and outmatched, and a faint wish that someone else would step in.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the attacker and the weapon\", \"attending\": \"the attacker's movements and the weapon\", \"approach\": \"any route to escape or safety\", \"submission\": \"the attacker's demands if escape fails\"}}",
+  "latencyMs": 6218,
+  "apiMs": 2368,
+  "inputTokens": 3016,
+  "outputTokens": 284,
+  "costUsd": 0.00047406,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2fa8c5daa2613cd671f63c51307f6a7057dc05ccfdc4c82b7b2d0b49452389c5"
+}

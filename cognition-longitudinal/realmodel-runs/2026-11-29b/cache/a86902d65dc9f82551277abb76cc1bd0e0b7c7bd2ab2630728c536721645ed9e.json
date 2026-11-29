@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my first pull is to hold my ground rather than shrink. I feel a flicker of wanting to engage with Mara anyway, to figure out what's going on between us, though it's mostly a bold, unbothered pushback rather than fear. I'm also a little curious what prompted the jab.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Mara, to address the moment directly\", \"dominance\": \"reasserting my standing in the group\", \"attending\": \"Mara's tone and what prompted the mockery\"}}",
+  "latencyMs" : 6469,
+  "apiMs" : 2028,
+  "inputTokens" : 3163,
+  "outputTokens" : 284,
+  "costUsd" : 5.034600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

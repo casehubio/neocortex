@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"A man with a weapon is coming at me, and my body goes tight and quiet at once. My pull toward the people around me, the wish to stay connected and not be left alone with this, is the only thing really stirring; the rest of me is just bracing. I'm not reaching for the problem or trying to master it right now, I'm just trying to get through the next second.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the weapon and the attacker's advance\", \"approach\": \"the nearby people who could help or be shielded\", \"attending\": \"the attacker's movements and the weapon\"}}",
+  "latencyMs" : 5868,
+  "apiMs" : 2190,
+  "inputTokens" : 3067,
+  "outputTokens" : 289,
+  "costUsd" : 3.6402E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Yes, I got it, and something in my chest loosens with a bright lift of relief and recognition. Part of me wants to reach toward the people who backed me and share it, and another part feels a quiet steadiness, like the effort finally counted for something. The flatness of my mood tugs at the edges, so the joy arrives muted rather than exuberant.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.6, \"other-agency\": 0.4}, \"action_targets\": {\"approach\": \"sharing the news with people who matter to me\", \"attending\": \"what this opens up next\"}}",
+  "latencyMs": 5481,
+  "apiMs": 2046,
+  "inputTokens": 3012,
+  "outputTokens": 264,
+  "costUsd": 0.00046326,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c744b1638c63d14c1b2406f0cedad49a5e1f33aaf9b44823eab62abef00f80c9"
+}

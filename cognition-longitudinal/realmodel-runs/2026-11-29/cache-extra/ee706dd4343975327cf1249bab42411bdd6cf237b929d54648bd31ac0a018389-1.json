@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and my mind immediately starts scanning: who else believes it, what did they say, was there ever a sign I missed? I want to pull back, go quiet, and feel the hurt sink in before I can decide anything, and under it there's a hard ache at losing someone I counted on to stand with me.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.2, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group and the exposure of being talked about\", \"rejection\": \"Sam\", \"attending\": \"the signs of who else believes the lies\"}}",
+  "latencyMs": 6115,
+  "apiMs": 2467,
+  "inputTokens": 3234,
+  "outputTokens": 294,
+  "costUsd": 0.0005226600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ee706dd4343975327cf1249bab42411bdd6cf237b929d54648bd31ac0a018389"
+}

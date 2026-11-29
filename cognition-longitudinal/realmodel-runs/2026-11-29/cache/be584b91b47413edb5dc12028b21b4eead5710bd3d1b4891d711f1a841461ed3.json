@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Yes, I got it. A bright, buzzing lift runs through me, and I want to move on it right away. Part of me is already eager to dig into what this new role will open up and to make my own mark on it, without waiting for anyone's permission. The win feels mostly like my own doing, and I'm not going to second-guess it.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": 0.8, \"controllability\": 0.6, \"novelty\": 0.6, \"urgency\": 0.6, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.3}, \"action_targets\": {\"approach\": \"the new role and what it opens up\", \"dominance\": \"making my own mark on the role\"}}",
+  "latencyMs" : 5228,
+  "apiMs" : 1858,
+  "inputTokens" : 3204,
+  "outputTokens" : 254,
+  "costUsd" : 4.9666E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "```json\n{\n  \"narrative\": \"Sam's 'interesting choice' lands in my chest like a small drop. I can't tell if it was a compliment or a quiet judgment, and that not-knowing makes me want to shrink and check how I look to them. I care whether Sam sees me as competent and whether we stay on good terms, so the ambiguity stings more than the words do.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.35,\n    \"novelty\": 0.3,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"avoidance\": \"Sam's judgment and the social exposure of being looked at\",\n    \"attending\": \"Sam's tone and facial reaction, searching for meaning in the remark\"\n  }\n}\n```",
+  "latencyMs": 7691,
+  "apiMs": 4048,
+  "inputTokens": 3234,
+  "outputTokens": 792,
+  "costUsd": 0.00077166,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5ca75d7c4b98a7bbb40a191c07321b0124ad61d63b8f4529a2cd318335ebd39d"
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam set my idea aside, and there's a small sting of being overlooked. I want to stay connected to the group and to Sam, so I feel a pull to bring the idea back in a way that fits what they need. My curiosity and sense of competence barely register here, so this is mostly about the relationship.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.85, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to reconnect and find common ground\", \"attending\": \"Sam's reasons for dismissing the idea\"}}",
+  "latencyMs" : 6410,
+  "apiMs" : 1902,
+  "inputTokens" : 3065,
+  "outputTokens" : 257,
+  "costUsd" : 4.7036000000000007E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

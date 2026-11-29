@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Something good landed, and I feel a warm lift of pleasure about it. The thing I wanted has come through, and part of what lights me up is that this means I'll be working alongside people, not just on my own. I'm glad, and a little eager to see who I'll be with.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.5, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and the people in it\"}}",
+  "latencyMs": 5025,
+  "apiMs": 1871,
+  "inputTokens": 3085,
+  "outputTokens": 220,
+  "costUsd": 0.00045586000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ae28912c52cc512e9e0811b17db04f38cb7db2dee9de8c65285b20d2b169e152"
+}

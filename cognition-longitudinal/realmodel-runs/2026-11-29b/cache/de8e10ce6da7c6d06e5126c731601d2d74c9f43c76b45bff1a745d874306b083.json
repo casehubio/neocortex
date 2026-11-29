@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Someone with a weapon is coming at me, and my body goes cold and tight before any thought forms. There's no wanting to explore or prove anything right now, just a flat, urgent pull to get out of the line of harm or to meet it head-on. My sense of having any say over what happens next is thin, and I feel very small against him.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and his weapon\", \"attending\": \"the weapon and the man's movements\", \"antagonism\": \"the man with the weapon\"}}",
+  "latencyMs" : 6322,
+  "apiMs" : 2053,
+  "inputTokens" : 3000,
+  "outputTokens" : 271,
+  "costUsd" : 3.5397E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

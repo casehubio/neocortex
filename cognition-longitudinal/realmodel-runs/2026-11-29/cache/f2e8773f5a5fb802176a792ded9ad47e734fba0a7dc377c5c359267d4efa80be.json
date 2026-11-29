@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.0904885216107134\n- autonomy: 0.23114550159839403\n- affiliation: 0.4395517313392502\n- competence: 0.1840471867701441\n\nSituation:\nSam ignored your greeting (exchange 7)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.03, arousal=0.23, dominance=-0.20\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: stranger\n- Trust: -0.23\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"A small sting: my greeting went unanswered, and the affiliation pull wants some acknowledgement from Sam. I'm a bit unsure whether I phrased something wrong, which nudges my competence, but Sam is a stranger, so I'm not going to read too much into it. I'd rather keep my own footing and let them come to me than chase them, and the curiosity barely stirs.\",\n  \"dimensions\": {\n    \"relevance\": 0.4,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.35,\n    \"novelty\": 0.2,\n    \"urgency\": 0.1,\n    \"internal-standards\": 0.75,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's next message\",\n    \"approach\": \"a brief, low-pressure re-greeting to Sam\",\n    \"avoidance\": \"pressing for a response from Sam\"\n  }\n}",
+  "latencyMs" : 9045,
+  "apiMs" : 4888,
+  "inputTokens" : 3139,
+  "outputTokens" : 856,
+  "costUsd" : 7.8466E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

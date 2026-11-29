@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Oh no. Eidos, my old dog, is gone, and it's only this morning. My chest tightens and something cold settles in, a flinch toward the empty space where they used to be. I keep wanting to reach for them and finding nothing, and I can't make the wrongness of it sit still.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"avoidance\": \"the empty space where the dog used to be\", \"submission\": \"the loss itself, which I cannot change\", \"attending\": \"the memory of the dog and the absence left behind\"}}",
+  "latencyMs": 5325,
+  "apiMs": 2218,
+  "inputTokens": 3224,
+  "outputTokens": 272,
+  "costUsd": 0.00035709,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "fe4b4686e8f787ec9a7eba9106e49df0f3cd6ec2d70ad4ee219adbe61321bfc9"
+}

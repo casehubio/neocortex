@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a quick flare of irritation, but it's mixed with a pull to hear where they were going. I want to stay connected to them, so I'll let the interruption shift the conversation rather than fight for the floor. Part of me is curious what they were about to say.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.2, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam and what they were about to say\", \"approach\": \"Sam's point\", \"interruption\": \"my unfinished sentence\"}}",
+  "latencyMs" : 5935,
+  "apiMs" : 1894,
+  "inputTokens" : 3133,
+  "outputTokens" : 260,
+  "costUsd" : 3.5037E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

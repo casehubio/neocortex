@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.27\n- competence: 0.21\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.51\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just made me the object of a joke in front of everyone, and the sting lands hard on my need to belong. I feel exposed and a little hot in the face, with a pull to close the distance and smooth things over rather than lash out. My sense of competence is bruised too, though less than the social wound, and I don't have much stake in winning this exchange.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.65, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's gaze\", \"approach\": \"repairing standing with the group\", \"submission\": \"Mara's dominance in the moment\"}}",
+  "latencyMs" : 5869,
+  "apiMs" : 2139,
+  "inputTokens" : 3067,
+  "outputTokens" : 283,
+  "costUsd" : 4.8376000000000007E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

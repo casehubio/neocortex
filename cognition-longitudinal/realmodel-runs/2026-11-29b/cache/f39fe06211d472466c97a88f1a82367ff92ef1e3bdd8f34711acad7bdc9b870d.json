@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and fast before my thoughts catch up. I want to be near other people and to protect what I'm connected to, and I also want to get out of this on my own terms. I have no sense of competence to lean on here, so the fear is raw, but a flicker of defiance keeps me from simply freezing.\", \"dimensions\": {\"relevance\": 0.98, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and the weapon\", \"approach\": \"other people nearby who could help\", \"attending\": \"the attacker's movements and the weapon\", \"dominance\": \"reclaiming control of the immediate space\"}}",
+  "latencyMs" : 6859,
+  "apiMs" : 2181,
+  "inputTokens" : 3003,
+  "outputTokens" : 300,
+  "costUsd" : 3.6888E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

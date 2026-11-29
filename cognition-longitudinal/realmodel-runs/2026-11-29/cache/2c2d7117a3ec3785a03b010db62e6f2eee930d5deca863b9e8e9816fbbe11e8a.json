@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam's remark lands as a small sting, a little deflating, the kind of comment that makes me wonder whether I've misjudged how I came across. Affiliation is the drive actually touched here, since I care about how Sam sees me and whether we're still on easy footing. I feel a faint pull to smooth things over or ask what they meant, but the moment is low-stakes and my energy is flat.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"approach\": \"clarifying with Sam to re-establish rapport\"}}",
+  "latencyMs": 5700,
+  "apiMs": 2251,
+  "inputTokens": 3023,
+  "outputTokens": 291,
+  "costUsd": 0.00047896000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "2c2d7117a3ec3785a03b010db62e6f2eee930d5deca863b9e8e9816fbbe11e8a"
+}

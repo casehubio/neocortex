@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"A man is coming at me with a weapon, and my body goes cold and tight before I can think. My chest is pulling toward self-preservation, and there's a hard flash of wanting to get out of his reach. Under that is a thin, frightened pull toward whoever else is nearby, and a flicker of wanting to hold my ground and not look helpless.\", \"dimensions\": {\"relevance\": 1.0, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.5, \"urgency\": 1.0, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and his weapon\", \"approach\": \"nearby people for protection\", \"attending\": \"the man's weapon and movements\", \"dominance\": \"regaining control of the threatening situation\"}}",
+  "latencyMs" : 6327,
+  "apiMs" : 2153,
+  "inputTokens" : 3004,
+  "outputTokens" : 294,
+  "costUsd" : 3.6589E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\n  \"narrative\": \"A warm settling in my chest, the feeling of being wanted by a group I'll soon belong to. I'm already picturing the people I'll be working alongside, and a quiet pull toward connecting with them. The other drives barely stir, so this is mostly about belonging.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": 0.7,\n    \"controllability\": 0.3,\n    \"novelty\": 0.5,\n    \"urgency\": 0.1,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.6,\n    \"other-agency\": 0.5\n  },\n  \"action_targets\": {\n    \"approach\": \"the new team and workplace\"\n  }\n}",
+  "latencyMs" : 7670,
+  "apiMs" : 3867,
+  "inputTokens" : 3061,
+  "outputTokens" : 654,
+  "costUsd" : 5.4627E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

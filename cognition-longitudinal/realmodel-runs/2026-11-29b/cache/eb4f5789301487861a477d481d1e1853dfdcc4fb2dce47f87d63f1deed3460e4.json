@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam did this, and the sting of it is sharp, but I don't feel crushed. The betrayal lands on the affiliation I hold, the wish to stay bonded to the people I'm close to, and it stings that the group heard lies about me. Still, my autonomy is pushing me to deal with this directly rather than retreat, and there's a restless pull to understand what happened and where I stand now.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.5, \"urgency\": 0.4, \"internal-standards\": 0.8, \"external-standards\": 0.4, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"confronting Sam directly and setting the record straight with the group\", \"attending\": \"what Sam said and how the group received it\", \"dominance\": \"reclaiming my account of events in front of the group\"}}",
+  "latencyMs" : 7309,
+  "apiMs" : 2404,
+  "inputTokens" : 3168,
+  "outputTokens" : 310,
+  "costUsd" : 3.7534000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

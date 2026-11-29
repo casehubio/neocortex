@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam's welcome and praise land warmly, and there's a small lift in my sense of belonging, like being noticed by someone I'm glad to work with. Being told my work is good settles something in me about whether I'm doing this well. Underneath it, a little flatness remains, so the warmth feels earned but not fully lifting.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's feedback on the work\"}}",
+  "latencyMs" : 5586,
+  "apiMs" : 2002,
+  "inputTokens" : 3005,
+  "outputTokens" : 251,
+  "costUsd" : 3.4459000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

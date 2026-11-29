@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my whole body goes tight and cold right away. My first pull is to get away and hide, and my chest starts pounding with fear that I can't shake. I want to stay close to anyone nearby and keep myself safe, since being alone right now feels unbearable.\", \"dimensions\": {\"relevance\": 1.0, \"conduciveness\": -0.9, \"controllability\": 0.2, \"novelty\": 0.5, \"urgency\": 1.0, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger\", \"approach\": \"nearby people who could offer safety\", \"attending\": \"the weapon and the attacker's movements\"}}",
+  "latencyMs" : 5685,
+  "apiMs" : 2152,
+  "inputTokens" : 3212,
+  "outputTokens" : 273,
+  "costUsd" : 3.5785000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

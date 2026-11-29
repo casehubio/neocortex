@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's message is a small, friendly bit of coordination from an ally I trust, and it gives me a quiet pull toward them. The time is clear and easy to act on, so there's little tension in it. I mostly feel glad to be kept in the loop.\",\n  \"dimensions\": {\n    \"relevance\": 0.35,\n    \"conduciveness\": 0.3,\n    \"controllability\": 0.9,\n    \"novelty\": 0.1,\n    \"urgency\": 0.25,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.95,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.6\n  },\n  \"action_targets\": {\n    \"approach\": \"Sam\"\n  }\n}",
+  "latencyMs" : 6610,
+  "apiMs" : 3063,
+  "inputTokens" : 3117,
+  "outputTokens" : 540,
+  "costUsd" : 6.2226E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

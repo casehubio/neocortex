@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply": "{\n  \"narrative\": \"The sting lands before I have a thought about it: Mara's laugh, and everyone turning to look. My face feels hot and my footing feels less sure than it did a moment ago. Under the hurt, something is also pulling at me to understand why she chose that moment, and to push back on being made small in front of people.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.55,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.25,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the room's attention and the exposure of being laughed at\",\n    \"attending\": \"Mara's motive for mocking me\",\n    \"antagonism\": \"Mara\"\n  }\n}",
+  "latencyMs": 7711,
+  "apiMs": 4279,
+  "inputTokens": 3007,
+  "outputTokens": 760,
+  "costUsd": 0.0007102600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "20fcb386814d1c8e3835ab2928b5d3811630f6bb7827ac6e3b26ac32818fe70e"
+}

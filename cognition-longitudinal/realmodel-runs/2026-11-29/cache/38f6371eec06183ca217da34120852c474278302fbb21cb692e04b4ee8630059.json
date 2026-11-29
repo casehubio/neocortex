@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\"narrative\": \"I can work out what to do next, and that feels good, like a small click of footing returning. I want to keep moving on my own terms, and there's a pull toward sharing the plan with whoever I'm working with. Nothing feels urgent or threatening, so I can take the next step at my own pace.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step of the work\", \"attending\": \"the options for what to do next\"}}",
+  "latencyMs" : 5322,
+  "apiMs" : 1827,
+  "inputTokens" : 3149,
+  "outputTokens" : 238,
+  "costUsd" : 3.3953000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

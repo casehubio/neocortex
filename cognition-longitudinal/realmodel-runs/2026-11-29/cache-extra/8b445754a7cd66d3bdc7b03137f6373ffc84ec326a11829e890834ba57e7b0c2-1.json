@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small jolt of being stepped on. I want to finish what I was saying and see where Sam was headed, so my curiosity and sense of having a voice both tug at me. Wanting to stay connected with Sam keeps me from reacting sharply, so I'm inclined to let the interruption go and listen.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's interruption and what Sam is about to say\", \"approach\": \"reclaiming the thread or hearing Sam out\", \"interruption\": \"my unfinished sentence\"}}",
+  "latencyMs": 5514,
+  "apiMs": 2217,
+  "inputTokens": 3021,
+  "outputTokens": 295,
+  "costUsd": 0.00048056000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "8b445754a7cd66d3bdc7b03137f6373ffc84ec326a11829e890834ba57e7b0c2"
+}

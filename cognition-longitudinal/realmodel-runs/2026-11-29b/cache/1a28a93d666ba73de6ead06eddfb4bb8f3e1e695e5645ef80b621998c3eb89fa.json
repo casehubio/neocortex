@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands as a small, ambiguous jab, and I feel it in my chest more than I can name. I want Sam to be on my side, and I'm half-wondering whether they mean it kindly or whether I've just been marked as a bit odd. There's a quick pull to explain myself or smooth it over.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam, to clarify and smooth things over\", \"attending\": \"Sam's tone and expression\"}}",
+  "latencyMs" : 5687,
+  "apiMs" : 2069,
+  "inputTokens" : 3124,
+  "outputTokens" : 264,
+  "costUsd" : 3.5247E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

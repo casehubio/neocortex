@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Oh no. My old dog is gone, and the news hits me all at once, before I can even think. My chest tightens and my stomach drops, and there's a cold, sinking heaviness that makes everything feel far away. I want to be close to someone, to not be alone with this, and I keep fearing what comes next.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.3}, \"action_targets\": {\"avoidance\": \"the painful news and the empty space it leaves\", \"attending\": \"the loss and the memories of the dog\", \"approach\": \"a close person who can share this grief\"}}",
+  "latencyMs": 5494,
+  "apiMs": 2158,
+  "inputTokens": 3223,
+  "outputTokens": 273,
+  "costUsd": 0.0005099600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "f9fd509bc7368fc6a878e7b7e7e0460db0833287632e780886ee8af52723ed26"
+}

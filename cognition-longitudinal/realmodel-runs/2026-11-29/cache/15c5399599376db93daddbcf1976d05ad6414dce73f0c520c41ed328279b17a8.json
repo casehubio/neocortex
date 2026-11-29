@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Okay, I've got a clear sense of the next step, and it's a small, settled feeling rather than a rush. There's a faint pull toward the others in this, a wish to bring someone along or let them know where things stand, but it's quiet. Nothing is pressing or threatening; I just want to keep things moving smoothly.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.4, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.7, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step\"}}",
+  "latencyMs" : 4987,
+  "apiMs" : 1878,
+  "inputTokens" : 3082,
+  "outputTokens" : 234,
+  "costUsd" : 4.6226000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

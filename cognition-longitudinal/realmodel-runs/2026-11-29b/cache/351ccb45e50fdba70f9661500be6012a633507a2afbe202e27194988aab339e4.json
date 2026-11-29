@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos",
+  "reply" : "{\n  \"narrative\": \"Sam cut me off mid-sentence, and I feel a flash of irritation at losing the floor that I was entitled to hold. My autonomy pushes back hard: I want to finish what I was saying and not be steered by someone else's timing. Underneath that, a small pull of curiosity wonders what Sam was about to say.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.4,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.45,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"interruption\": \"Sam's interruption, by talking over them to reclaim the floor\",\n    \"dominance\": \"the conversational floor\",\n    \"antagonism\": \"Sam's rudeness in cutting me off\",\n    \"attending\": \"Sam and what they were about to say\"\n  }\n}",
+  "latencyMs" : 8365,
+  "apiMs" : 4078,
+  "inputTokens" : 3204,
+  "outputTokens" : 754,
+  "costUsd" : 7.394400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and that lands warmly. I feel a settled relief and a pull toward reconnecting, like the tension has eased enough to move forward together. There's a faint itch of curiosity about what happens next, but nothing urgent.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": 0.7, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"reconnecting with Sam\", \"attending\": \"Sam's apology and the next steps together\"}}",
+  "latencyMs": 5264,
+  "apiMs": 1853,
+  "inputTokens": 3174,
+  "outputTokens": 238,
+  "costUsd": 0.00048266000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "048f462a0d06c927d6b7721224fd4ca2205ab334cb95e4270d9c1cfcc3270c2d"
+}

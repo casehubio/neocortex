@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.26\n- competence: 0.19\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.28, arousal=0.44, dominance=-0.12\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.90\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just made me the target in front of everyone, and my chest tightens with a hot, stinging exposure. I want the room back on my side, so I feel a pull toward belonging and a need to answer in a way that stops the damage to how I'm seen. There's a flicker of wanting to hit back, but I'm measured and I don't trust her at all, so I'd rather hold my ground than escalate.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"attending\": \"Mara and the reactions of the people watching\", \"avoidance\": \"being further exposed or humiliated in front of the group\", \"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"approach\": \"reconnecting with the group and restoring my standing\"}}",
+  "latencyMs" : 8813,
+  "apiMs" : 2418,
+  "inputTokens" : 3121,
+  "outputTokens" : 337,
+  "costUsd" : 5.2156E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

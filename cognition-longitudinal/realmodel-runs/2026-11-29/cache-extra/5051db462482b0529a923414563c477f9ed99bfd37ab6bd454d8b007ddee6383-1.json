@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Oh, that's good. A real win, the thing I was hoping for. Something in my chest loosens and lifts, a warm settling rather than a rush. Mostly I just feel glad, and a bit like I want to tell someone.\", \"dimensions\": {\"relevance\": 0.75, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.6, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"sharing the news with people I care about\", \"attending\": \"the good news itself\"}}",
+  "latencyMs": 7992,
+  "apiMs": 3297,
+  "inputTokens": 3019,
+  "outputTokens": 223,
+  "costUsd": 0.00044416000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5051db462482b0529a923414563c477f9ed99bfd37ab6bd454d8b007ddee6383"
+}

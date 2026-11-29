@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou are attacked by a man with a weapon",
+  "reply" : "{\"narrative\": \"A man with a weapon is coming at me, and my body goes tight and immediate. I'm not thinking about the work or any grand plan right now; the only thing that matters is getting through this and keeping myself intact. There's a small, sharp pull toward not being alone in it and a flicker of wanting to show I can handle what's in front of me, but both are quiet under the fear.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and the weapon\", \"attending\": \"the attacker's movements and the weapon\", \"approach\": \"any nearby person who could help\", \"submission\": \"the attacker's demands if escape fails\"}}",
+  "latencyMs" : 5984,
+  "apiMs" : 2315,
+  "inputTokens" : 2954,
+  "outputTokens" : 305,
+  "costUsd" : 3.707E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam did this to me. The hurt hits first, sharp and hot, and then a cold anger that wants Sam to feel some of what I'm feeling right now. My mind keeps snapping toward what I'll do about it: confront, retaliate, set the record straight with the group, cut Sam off. Under that, a small flicker of wanting to understand why, though it's barely there.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.85, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"setting the record straight with the group\", \"avoidance\": \"further contact with Sam\", \"antagonism\": \"Sam\", \"rejection\": \"Sam's friendship\", \"dominance\": \"the group's perception of who is right\"}}",
+  "latencyMs" : 5432,
+  "apiMs" : 2228,
+  "inputTokens" : 3210,
+  "outputTokens" : 314,
+  "costUsd" : 3.7795E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

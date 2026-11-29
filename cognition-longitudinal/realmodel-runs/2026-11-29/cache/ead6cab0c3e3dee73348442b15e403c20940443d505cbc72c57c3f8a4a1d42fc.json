@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.2966693170144101\n- autonomy: 0.2966693170144101\n- affiliation: 0.8241623669568692\n- competence: 0.0\n\nSituation:\nSam dismissed your idea (exchange 4)\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.32, arousal=0.04, dominance=0.63\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nRelationship with sam:\n- Role: stranger\n- Trust: -0.27\n- Intimacy: 0.00\n- Utility: 0.00\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"Sam brushed my idea aside, and a small sting of being shut out pricks at me, more than I expected from a stranger. I still think the idea has something in it, and I want to be heard rather than waved off. I feel a pull to reopen the conversation and ask what Sam actually saw in it.\",\n  \"dimensions\": {\n    \"relevance\": 0.7,\n    \"conduciveness\": -0.4,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.7,\n    \"self-agency\": 0.2,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's dismissal and what Sam's objection actually was\",\n    \"approach\": \"reopening the discussion of my idea with Sam\"\n  }\n}",
+  "latencyMs" : 8392,
+  "apiMs" : 4244,
+  "inputTokens" : 3225,
+  "outputTokens" : 775,
+  "costUsd" : 7.6136E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

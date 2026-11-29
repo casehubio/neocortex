@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam helped you and was supportive\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam showed up for me and was supportive, and a warm settling feeling spreads through me. I want to stay close to them and keep this connection going. Nothing feels pressing, so I can just let the appreciation sit.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.6, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 1.0, \"external-standards\": 1.0, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's support\"}}",
+  "latencyMs" : 6592,
+  "apiMs" : 3290,
+  "inputTokens" : 3117,
+  "outputTokens" : 583,
+  "costUsd" : 5.122799999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

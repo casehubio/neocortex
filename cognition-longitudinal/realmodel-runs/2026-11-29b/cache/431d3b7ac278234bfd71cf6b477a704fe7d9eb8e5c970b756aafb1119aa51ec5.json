@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.24\n- competence: 0.19\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.26, arousal=0.39, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.66\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"My face goes hot and I feel every pair of eyes in the room land on me. I want to be back inside the group, not standing alone as the joke, and a small sting of being made to look incompetent makes it worse. Mara's contempt is already familiar, so my gut sinks rather than flares.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.35,\n    \"novelty\": 0.3,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"avoidance\": \"being the visible target in front of the group\",\n    \"attending\": \"the group's reaction and whether they side with Mara\",\n    \"antagonism\": \"Mara\"\n  }\n}",
+  "latencyMs" : 8496,
+  "apiMs" : 5075,
+  "inputTokens" : 3117,
+  "outputTokens" : 881,
+  "costUsd" : 7.9276E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

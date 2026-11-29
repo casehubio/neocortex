@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.23\n- competence: 0.17\n- curiosity: 0.05\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.92\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot in my chest. I want to be accepted back into the group, to not be the one left out, and that pull is strong. Mara is a threat to me now, so I'm wary of her and want to pull away from her rather than engage.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Mara and the social exposure of being mocked in front of the group\", \"attending\": \"how the others in the group are reacting to me\", \"submission\": \"the group's approval, to win back a place among them\"}}",
+  "latencyMs" : 6317,
+  "apiMs" : 2307,
+  "inputTokens" : 3068,
+  "outputTokens" : 277,
+  "costUsd" : 4.8096E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

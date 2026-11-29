@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Something is lunging at me with a weapon, and my whole body snaps to it before any thought forms. My pulse jumps and my jaw sets; I don't trust him for a second and I'm already looking for the angle to hit back or get out. There's a flicker of wary curiosity about what he wants, but it's drowned out by the urge to act right now.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.5, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"approach\": \"the attacker, to counter-strike or disarm him\", \"avoidance\": \"the weapon and the immediate threat zone\", \"antagonism\": \"the attacker\", \"dominance\": \"the confrontation, to take control of it\"}}",
+  "latencyMs" : 6783,
+  "apiMs" : 2325,
+  "inputTokens" : 3200,
+  "outputTokens" : 306,
+  "costUsd" : 5.2186E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

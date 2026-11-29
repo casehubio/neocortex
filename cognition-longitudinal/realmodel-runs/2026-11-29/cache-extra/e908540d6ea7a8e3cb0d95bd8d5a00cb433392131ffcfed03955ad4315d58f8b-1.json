@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Light rain, so what. I'm not really bothered by the forecast; if anything I'm mildly interested in whether it changes anything I was planning to do. Some part of me wants to just go out in it anyway and see what it's like, the way a bit of weather is more an invitation than a warning. Nothing pulls hard, though, and I don't feel any need to hurry or brace.\", \"dimensions\": {\"relevance\": 0.2, \"conduciveness\": 0.1, \"controllability\": 0.9, \"novelty\": 0.2, \"urgency\": 0.05, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.3}, \"action_targets\": {\"approach\": \"going outside anyway to experience the rain\", \"attending\": \"the forecast and what it means for current plans\"}}",
+  "latencyMs": 5374,
+  "apiMs": 2165,
+  "inputTokens": 3169,
+  "outputTokens": 278,
+  "costUsd": 0.00035935000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "e908540d6ea7a8e3cb0d95bd8d5a00cb433392131ffcfed03955ad4315d58f8b"
+}

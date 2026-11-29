@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.15\n- competence: 0.15\n- curiosity: 0.03\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just mocked me in front of everyone, and my chest tightens with a hot, exposed sting. I want to be included, to be seen as one of the group, and that's exactly what got bruised, so the hurt lands hard. Underneath it there's a flicker of wanting to smooth things over and find a way back in rather than lash out.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's gaze\", \"approach\": \"repairing the connection with the group and with Mara\", \"submission\": \"the group's approval and Mara's standing\"}}",
+  "latencyMs" : 5930,
+  "apiMs" : 2116,
+  "inputTokens" : 3020,
+  "outputTokens" : 288,
+  "costUsd" : 4.7686000000000007E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

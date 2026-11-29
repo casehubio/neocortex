@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"Sam's 'interesting choice' lands like a little needle, and my suspicion immediately asks whether that was a jab or a real question. I chose this outfit on purpose, so I'm not about to apologise for it, but I'm itching to know what Sam actually meant by it.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.8\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what 'interesting choice' actually means\",\n    \"antagonism\": \"Sam's pointed remark\",\n    \"dominance\": \"my right to wear what I chose\"\n  }\n}",
+  "latencyMs" : 8318,
+  "apiMs" : 4498,
+  "inputTokens" : 3216,
+  "outputTokens" : 861,
+  "costUsd" : 8.0256E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

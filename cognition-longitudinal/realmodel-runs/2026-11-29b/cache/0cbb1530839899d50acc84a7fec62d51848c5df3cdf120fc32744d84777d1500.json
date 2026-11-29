@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon and my body jumps before my head catches up. There's a tight, cold flash of threat, and under it a pull to get out of reach, not to fight or talk my way through. Affiliation stirs faintly, a wish that someone nearby would be on my side.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.95, \"internal-standards\": 0.9, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the armed attacker and the immediate danger to my body\", \"approach\": \"any nearby person or source of help who could step in\", \"attending\": \"the attacker's weapon, movements, and position\"}}",
+  "latencyMs" : 6439,
+  "apiMs" : 3107,
+  "inputTokens" : 3071,
+  "outputTokens" : 278,
+  "costUsd" : 3.5932E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

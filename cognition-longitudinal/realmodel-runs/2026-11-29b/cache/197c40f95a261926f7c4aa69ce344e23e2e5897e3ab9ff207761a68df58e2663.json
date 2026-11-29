@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "{\"narrative\": \"Oh, I got cut off mid-sentence, and my stomach drops a little. I'm not sure whether I did something wrong or whether Sam just needed to jump in, and I'm already second-guessing whether I should have kept going or stopped. I want to smooth it over and make sure Sam feels heard, so I'll quietly pull back and let them take the floor.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.35, \"novelty\": 0.2, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"submission\": \"Sam, who interrupted\", \"avoidance\": \"the conflict of being talked over\", \"attending\": \"Sam's reaction and intent\"}}",
+  "latencyMs" : 6130,
+  "apiMs" : 2193,
+  "inputTokens" : 3228,
+  "outputTokens" : 287,
+  "costUsd" : 3.6444000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

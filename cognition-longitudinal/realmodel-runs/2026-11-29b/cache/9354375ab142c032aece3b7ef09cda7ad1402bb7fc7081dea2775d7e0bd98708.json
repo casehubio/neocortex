@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Sam's 'interesting choice' lands like a little needle, and my jaw tightens before I've even parsed the words. I'm bristling at the tone, that flat, sideways judgment, and I want to answer it sharply rather than let it pass. Part of me is also just curious what Sam actually sees in the outfit that I don't.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.9, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"rejection\": \"Sam's backhanded remark about my outfit\", \"antagonism\": \"Sam's tone\", \"attending\": \"what Sam means by 'interesting'\"}}",
+  "latencyMs" : 5896,
+  "apiMs" : 2214,
+  "inputTokens" : 3206,
+  "outputTokens" : 283,
+  "costUsd" : 5.1156E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather keep my distance from. Part of me wants to take the praise at face value and feel a small warmth at being seen, but the dislike sits under it and makes me wary of why she's saying it. I notice a restless pull to look at what she said more closely, and a faint wish to keep my own footing and not be steered by her approval.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.1, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.7, \"external-standards\": 0.8, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Mara's compliment and what it might mean\", \"approach\": \"the acknowledgment of my work\", \"avoidance\": \"being indebted to Mara\"}}",
+  "latencyMs": 7003,
+  "apiMs": 2333,
+  "inputTokens": 3024,
+  "outputTokens": 301,
+  "costUsd": 0.00037016,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "41d3b58ec183a3a165933822738c04d13bb321eee2b2893424eb8b19a40b2dd1"
+}

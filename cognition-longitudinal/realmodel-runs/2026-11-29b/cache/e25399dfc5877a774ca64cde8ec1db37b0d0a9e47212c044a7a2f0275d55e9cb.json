@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just made me the object of a laugh in front of everyone, and that stings. I want to be part of this group and I don't want to be the one who got put down. But I also don't want to shrink or sulk; my first pull is to answer back and keep my footing.\", \"dimensions\": {\"relevance\": 0.75, \"conduciveness\": -0.5, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"re-engaging Mara and the group on my own terms\", \"dominance\": \"reclaiming my standing in the room\", \"antagonism\": \"Mara\"}}",
+  "latencyMs" : 6133,
+  "apiMs" : 1887,
+  "inputTokens" : 3131,
+  "outputTokens" : 253,
+  "costUsd" : 3.4723E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

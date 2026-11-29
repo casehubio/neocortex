@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"My old dog is gone. The news lands in my chest first, a heavy drop, quiet and low-energy. Something in me reaches toward the one who was always there, and wants to be near others who knew him, to not be alone with this. Curiosity, autonomy, and competence barely stir; there is nothing to figure out or master here.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"people close to me who can share this loss\", \"avoidance\": \"the reality of the empty space where he used to be\"}}",
+  "latencyMs": 6273,
+  "apiMs": 2122,
+  "inputTokens": 3085,
+  "outputTokens": 263,
+  "costUsd": 0.00047736,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "bcfa30cba82cedd9b04ced3b85aa7883645997c68f7e9895bd2c64c3b2fe017c"
+}

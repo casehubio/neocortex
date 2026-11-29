@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"I got it. The job I wanted is mine, and there's a quiet lift in that, a sense that my work was seen and judged good enough. It sits under a heavy, flat weight, though, so the relief doesn't reach far. I'm glad to belong to the team now, and I'm eager to prove I'm capable of what they hired me for.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.7, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.5}, \"action_targets\": {\"approach\": \"the new role and the team\", \"attending\": \"what the role will require of me\"}}",
+  "latencyMs": 4982,
+  "apiMs": 2025,
+  "inputTokens": 3013,
+  "outputTokens": 254,
+  "costUsd": 0.00045846,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c744b1638c63d14c1b2406f0cedad49a5e1f33aaf9b44823eab62abef00f80c9"
+}

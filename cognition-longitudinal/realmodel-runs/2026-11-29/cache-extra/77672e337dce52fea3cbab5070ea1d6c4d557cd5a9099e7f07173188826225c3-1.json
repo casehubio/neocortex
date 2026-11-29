@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Light rain, so it's a minor nuisance rather than anything to fight. Still, my attention catches on it a little: I'd like to know whether it will hold off or set in, and I want a say in whether I go out or stay put. I'm mildly pulled toward the people I'd see today, so I'm wondering if the weather changes those plans.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.15, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"attending\": \"the forecast and whether it changes my plans\", \"avoidance\": \"getting caught out in the rain\"}}",
+  "latencyMs": 5760,
+  "apiMs": 1933,
+  "inputTokens": 3011,
+  "outputTokens": 266,
+  "costUsd": 0.00035158,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "77672e337dce52fea3cbab5070ea1d6c4d557cd5a9099e7f07173188826225c3"
+}

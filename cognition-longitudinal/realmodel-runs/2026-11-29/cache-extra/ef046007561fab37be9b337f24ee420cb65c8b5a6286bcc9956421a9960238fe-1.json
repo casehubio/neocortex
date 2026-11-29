@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and fast before I can think. Affiliation is the only drive really stirring: I want to reach toward whoever this is, to find some common ground or make the danger stop without losing everything. Curiosity, autonomy, and competence barely register, so there's no pull to explore or prove myself here, only the wish to get out of this without anyone being hurt.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the weapon and the attacker's reach\", \"approach\": \"the attacker, to try to de-escalate and find common ground\", \"submission\": \"the attacker's demands, if compliance keeps me safe\"}}",
+  "latencyMs": 5956,
+  "apiMs": 2285,
+  "inputTokens": 3087,
+  "outputTokens": 320,
+  "costUsd": 0.00050626,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ef046007561fab37be9b337f24ee420cb65c8b5a6286bcc9956421a9960238fe"
+}

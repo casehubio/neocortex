@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam, who I thought was close, went behind my back and lied about me to the group, and something in me just sinks and stings at once. There's a hot pull to set the record straight and to stay connected to the people who matter, even though the betrayal hurts. I feel a restless tug to understand what happened and why, with a bold willingness to face the confrontation head on.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.5, \"novelty\": 0.4, \"urgency\": 0.45, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"confronting Sam and clarifying what was said to the group\", \"attending\": \"Sam's motives and the damage done to my standing with the group\", \"antagonism\": \"Sam, for the lie and the betrayal\"}}",
+  "latencyMs": 6313,
+  "apiMs": 2393,
+  "inputTokens": 3182,
+  "outputTokens": 303,
+  "costUsd": 0.00037179,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "6f3b109f99e570c9982305769575e1b606da8480e3d04fb2f6d978103c6579e9"
+}

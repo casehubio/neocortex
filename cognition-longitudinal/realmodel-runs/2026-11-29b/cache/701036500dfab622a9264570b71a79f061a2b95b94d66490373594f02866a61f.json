@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara, whom you dislike, complimented your work",
+  "reply" : "{\"narrative\": \"Mara's compliment lands oddly, like a hand offered from across a room I'd rather not cross. Some small part of me is pleased that my work was noticed and called good, because competence matters to me, but the warmth is thin and tangled with wariness about where her approval comes from. I don't want to be indebted to her or drawn closer.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.7, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"the compliment and the work it praises\", \"avoidance\": \"closer engagement with Mara\"}}",
+  "latencyMs" : 6378,
+  "apiMs" : 2075,
+  "inputTokens" : 2954,
+  "outputTokens" : 261,
+  "costUsd" : 3.4813000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

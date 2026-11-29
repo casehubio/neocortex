@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n- curiosity: 0.0\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Sam's remark lands like a small pinch of self-consciousness. I feel the sting of being judged on how I look, and a quick need to show I know what I'm doing, plus a faint pull to stay connected and not seem out of step with them. There's no real curiosity here, just a wish to recover footing and not be seen as getting it wrong.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.5, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"submission\": \"Sam's judgement of the outfit\"}}",
+  "latencyMs": 5707,
+  "apiMs": 2127,
+  "inputTokens": 3023,
+  "outputTokens": 270,
+  "costUsd": 0.0004684600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "77cc5aa5d2962da738af252153b6b9cdc90949b3eae33f5fcda7b719953016be"
+}

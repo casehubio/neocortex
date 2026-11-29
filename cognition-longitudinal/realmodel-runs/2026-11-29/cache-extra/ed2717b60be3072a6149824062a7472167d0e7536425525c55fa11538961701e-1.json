@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flat, heavy pull toward shrinking out of view. My curiosity still flickers, wondering what made Mara want to do that, and my autonomy stirs a small, stubborn urge to not simply accept how I've been placed. Competence and affiliation are not touched here, so the sting sits mostly in the exposure itself.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"avoidance\": \"the public exposure and being seen by everyone\", \"rejection\": \"Mara's mocking remark\", \"attending\": \"what Mara's remark reveals about how I'm being seen\"}}",
+  "latencyMs": 5671,
+  "apiMs": 2288,
+  "inputTokens": 3010,
+  "outputTokens": 306,
+  "costUsd": 0.00048386,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ed2717b60be3072a6149824062a7472167d0e7536425525c55fa11538961701e"
+}

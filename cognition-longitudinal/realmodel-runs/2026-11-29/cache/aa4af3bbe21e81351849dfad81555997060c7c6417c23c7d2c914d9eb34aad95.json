@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\n  \"narrative\": \"A man with a weapon is coming at me, and my first reaction is a jolt of bold, almost eager readiness rather than panic. I want to stay in control of the space and close the distance on the threat, though part of me is still reaching for people nearby, hoping someone is with me. Beneath it all is a sharp, strange curiosity about what he will do next.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.55,\n    \"novelty\": 0.6,\n    \"urgency\": 0.65,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.02,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"approach\": \"the attacker, to close the distance and disrupt the weapon\",\n    \"antagonism\": \"the attacker\",\n    \"attending\": \"the weapon and the attacker's movements\",\n    \"avoidance\": \"the weapon's reach\"\n  }\n}",
+  "latencyMs": 8829,
+  "apiMs": 5072,
+  "inputTokens": 3172,
+  "outputTokens": 994,
+  "costUsd": 0.0007170000000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "aa4af3bbe21e81351849dfad81555997060c7c6417c23c7d2c914d9eb34aad95"
+}

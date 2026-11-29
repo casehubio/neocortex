@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Huh, 'interesting choice' — that's the sort of line that could be a dig or a genuine question, and I can't tell which yet. My chest tightens a little, but there's a bolder pull under it: I like that I wore something that gets noticed, and I want to know what Sam actually sees in it. I'm not going to shrink or apologize; I'd rather lean in and ask.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.4, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam and the ambiguous comment, to find out what they meant\", \"attending\": \"Sam's tone and reaction\", \"dominance\": \"owning the outfit choice without apologizing\"}}",
+  "latencyMs" : 5898,
+  "apiMs" : 2312,
+  "inputTokens" : 3139,
+  "outputTokens" : 306,
+  "costUsd" : 3.7400000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

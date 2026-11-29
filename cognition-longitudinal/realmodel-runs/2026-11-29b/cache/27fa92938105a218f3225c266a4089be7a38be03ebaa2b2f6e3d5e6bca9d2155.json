@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- You trusted sam fairly well until sam betrayed you recently; your trust is now low and has not come back, and you are wary of sam\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam just told me the meeting starts at ten, and my first reaction is a wary tightening rather than warmth. Sam burned my trust recently, so I'm checking whether this is a true heads-up or a setup. Still, the time matters to me, and I want to be where I'm supposed to be.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.1, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.4, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's message and whether the timing is accurate\", \"avoidance\": \"being caught out by a wrong or misleading time\"}}",
+  "latencyMs" : 6618,
+  "apiMs" : 1979,
+  "inputTokens" : 3151,
+  "outputTokens" : 260,
+  "costUsd" : 3.5035999999999997E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.72\n- autonomy: 0.13\n- competence: 0.14\n- curiosity: 0.01\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.10, arousal=0.12, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: stranger\n- Trust: -0.25\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and my chest tightens with a hot, exposed sting. I want the room to see me as someone worth standing next to, and right now that feels slipped away. I don't know her, and I don't trust her at all, so I'm bracing and looking for a way to smooth this over without making it worse.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and Mara's gaze\", \"attending\": \"how the group is reacting to me\", \"submission\": \"placating Mara to end the moment\"}}",
+  "latencyMs" : 5890,
+  "apiMs" : 2212,
+  "inputTokens" : 3118,
+  "outputTokens" : 279,
+  "costUsd" : 4.9196E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

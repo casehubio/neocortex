@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Mara just made me the joke, in front of everyone, and the heat rushes up my face before I can think. My chest tightens and I want to shrink out of sight, wondering who else is laughing and what they think of me now. Underneath it, a small hurt that I was the one exposed, and a quick worry that I've lost standing I was trying to earn.\",\"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the audience and the social exposure\", \"attending\": \"Mara and the reactions of the others in the room\"}}",
+  "latencyMs": 5922,
+  "apiMs": 2148,
+  "inputTokens": 3227,
+  "outputTokens": 268,
+  "costUsd": 0.0003555,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "c3794d96ded31df15b4018eb32a3880ca327db4aef12896b7a710722b188ccf2"
+}

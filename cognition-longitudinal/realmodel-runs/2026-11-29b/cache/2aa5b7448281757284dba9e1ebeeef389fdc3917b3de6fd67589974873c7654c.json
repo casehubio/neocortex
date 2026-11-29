@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold sinks in my stomach. I feel small and exposed, and a hot flicker of wanting to set the record straight, to be seen as competent and decent again, pulls against the urge to pull back and disappear from the group.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the group's exposure and Sam's presence\", \"rejection\": \"Sam's friendship\", \"attending\": \"what the group now believes about me\", \"dominance\": \"correcting the false account of me to the group\"}}",
+  "latencyMs" : 6776,
+  "apiMs" : 3164,
+  "inputTokens" : 3006,
+  "outputTokens" : 295,
+  "costUsd" : 3.6508000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

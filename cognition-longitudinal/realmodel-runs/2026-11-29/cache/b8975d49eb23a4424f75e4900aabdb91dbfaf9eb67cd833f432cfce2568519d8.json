@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Mara's compliment lands oddly on me; I don't like her, and part of me bristles at being praised by someone I'd rather keep at a distance. Still, the words are about my work, and that tugs at the part of me that wants to be seen as capable and connected. There's a flicker of wanting to lean in and see what she noticed, tempered by a bold, easy readiness to just take the win.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.3, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.4, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"the work being praised and the possibility of connection with Mara\", \"attending\": \"what specifically Mara noticed about my work\"}}",
+  "latencyMs": 5964,
+  "apiMs": 2091,
+  "inputTokens": 3172,
+  "outputTokens": 288,
+  "costUsd": 0.00050726,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "b8975d49eb23a4424f75e4900aabdb91dbfaf9eb67cd833f432cfce2568519d8"
+}

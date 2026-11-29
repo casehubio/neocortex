@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam apologised and was understanding\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam apologised and was understanding, and something warm settles in my chest. I want to stay connected to them and keep the bond intact. My curiosity, autonomy, and competence barely stir, so this lands mainly as relief at being close again.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": 0.6, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"approach\": \"Sam\", \"attending\": \"Sam's apology and understanding\"}}",
+  "latencyMs": 5354,
+  "apiMs": 1702,
+  "inputTokens": 3019,
+  "outputTokens": 224,
+  "costUsd": 0.00033085000000000005,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "233a70951032a3b8b2480b21a06750e99ecca9108a7156e634b814775924e05a"
+}

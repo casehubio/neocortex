@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and I feel the pull to be seen and accepted by the group, so my chest tightens with a wish to repair things rather than fight. There's a low hum of wanting to belong that gets bruised right now. I don't feel much urge to push back or assert myself, just a quiet ache and a wish that the room felt warm again.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Mara and the group's reaction\", \"avoidance\": \"further public exposure to Mara's mockery\"}}",
+  "latencyMs": 6361,
+  "apiMs": 2275,
+  "inputTokens": 3081,
+  "outputTokens": 274,
+  "costUsd": 0.0007530000000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5920fcaeeba2b78396f78cd35d01b67a031c9e9ef3a21f61616b8922b5be5a0a"
+}

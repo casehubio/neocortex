@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'",
+  "reply" : "{\"narrative\": \"Interesting choice. The words land flat and ambiguous, and I can't tell if it's a compliment or a dig, which makes my chest tighten a little. Some part of me wants to check what they meant and make sure I haven't looked foolish, though I'm not really rattled by it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying what Sam meant\"}}",
+  "latencyMs" : 5603,
+  "apiMs" : 1793,
+  "inputTokens" : 2964,
+  "outputTokens" : 243,
+  "costUsd" : 3.4037E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

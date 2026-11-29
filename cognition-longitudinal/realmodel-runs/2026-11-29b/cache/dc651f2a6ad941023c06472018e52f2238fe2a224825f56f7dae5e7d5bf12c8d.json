@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam welcomed you and praised your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's praise lands warmly, and there's a small pull toward belonging, a wish to be seen as part of the group. Nothing is pressing or new, and I don't feel a strong pull toward mastery or exploration right now. It's a quiet, positive moment that I'm glad to receive.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.6, \"controllability\": 0.3, \"novelty\": 0.2, \"urgency\": 0.1, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Sam and the collaborative connection\"}}",
+  "latencyMs" : 4878,
+  "apiMs" : 1772,
+  "inputTokens" : 3066,
+  "outputTokens" : 234,
+  "costUsd" : 3.3632000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

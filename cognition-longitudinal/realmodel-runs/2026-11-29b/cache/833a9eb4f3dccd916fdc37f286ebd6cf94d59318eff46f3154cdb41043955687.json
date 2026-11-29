@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.25\n- competence: 0.18\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.94\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Mara just humiliated me where everyone could see, and the sting is hot and public. I want to be included, to be seen as someone who belongs here, and that hurts most right now. Under it there's a flicker of wanting to hold my own ground, but mostly I feel exposed and wary of her.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"further exposure to Mara in front of the group\", \"attending\": \"how the group is reacting to me\", \"rejection\": \"Mara's mockery\", \"submission\": \"smoothing things over to restore belonging\"}}",
+  "latencyMs" : 5497,
+  "apiMs" : 2142,
+  "inputTokens" : 3072,
+  "outputTokens" : 283,
+  "costUsd" : 4.8476E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

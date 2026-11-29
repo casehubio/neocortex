@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Mara's praise lands oddly on me, like a hand offered by someone I'd rather keep at arm's length. I don't want her approval, and some part of me bristles at being judged by her at all. Still, the compliment touches my pull toward doing my own thing well, so there's a faint, wary warmth that I'd rather not show.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": 0.1, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.35, \"internal-standards\": 0.9, \"external-standards\": 0.85, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"rejection\": \"Mara's praise\", \"attending\": \"Mara's motives behind the compliment\"}}",
+  "latencyMs" : 5744,
+  "apiMs" : 2070,
+  "inputTokens" : 3202,
+  "outputTokens" : 259,
+  "costUsd" : 3.4999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

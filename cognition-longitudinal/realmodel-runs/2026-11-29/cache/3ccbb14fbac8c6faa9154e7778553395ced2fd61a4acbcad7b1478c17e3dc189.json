@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nMara, whom you dislike, complimented your work\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Mara said something nice about my work, and it lands oddly, like a warm hand I didn't ask for. I don't feel much pull toward her, so there's a small flicker of wariness, but the compliment still gives a faint sense of being seen and accepted. Nothing urgent stirs; it's a quiet, mild tug toward connection.\", \"dimensions\": {\"relevance\": 0.3, \"conduciveness\": 0.2, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.05, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"Mara's acknowledgment\", \"attending\": \"Mara's compliment\"}}",
+  "latencyMs": 5652,
+  "apiMs": 1872,
+  "inputTokens": 3090,
+  "outputTokens": 260,
+  "costUsd": 0.00034975,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3ccbb14fbac8c6faa9154e7778553395ced2fd61a4acbcad7b1478c17e3dc189"
+}

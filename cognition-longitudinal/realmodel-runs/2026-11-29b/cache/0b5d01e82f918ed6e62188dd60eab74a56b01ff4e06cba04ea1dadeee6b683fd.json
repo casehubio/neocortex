@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.73\n- autonomy: 0.10\n- competence: 0.16\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.08, arousal=0.11, dominance=-0.01\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my first pull is toward the group: I want to be accepted back in, to not be the one left standing apart. There's a flicker of wanting to smooth it over, to find a way to make things okay with Mara and the room. I don't feel much pull to dig into the technical substance or explore anything new right now.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing standing with the group and reconnecting with Mara\", \"avoidance\": \"further public exposure or humiliation\"}}",
+  "latencyMs" : 5704,
+  "apiMs" : 2189,
+  "inputTokens" : 3070,
+  "outputTokens" : 272,
+  "costUsd" : 4.7886E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

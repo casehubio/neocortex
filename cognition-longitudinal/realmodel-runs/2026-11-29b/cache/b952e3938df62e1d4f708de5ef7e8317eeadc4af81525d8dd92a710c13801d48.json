@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Something lifts in me, a small bright relief that my effort was seen and chosen. I feel a pull toward the people and the new place this opens up, and a quiet satisfaction that I can actually do this work. Underneath it, my mood is heavy and flat, so the gladness sits a little uneasily, like good news arriving on a tired day.\",\"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new role and the people in it\", \"attending\": \"what the role will ask of me\"}}",
+  "latencyMs" : 5843,
+  "apiMs" : 2054,
+  "inputTokens" : 2999,
+  "outputTokens" : 258,
+  "costUsd" : 3.4784E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

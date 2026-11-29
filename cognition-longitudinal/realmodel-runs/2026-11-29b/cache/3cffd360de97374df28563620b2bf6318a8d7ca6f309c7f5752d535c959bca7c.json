@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.72\n- autonomy: 0.23\n- competence: 0.19\n- curiosity: 0.03\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.18, arousal=0.25, dominance=-0.10\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with mara:\n- Role: threat\n- Trust: -0.48\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and I feel the pull to be accepted by the group pressing against this public humiliation. Mara is a threat to me, and I don't trust her, so I'm wary and watching her now. I want to belong and be seen as one of the team, and right now that feels fragile.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Mara's further ridicule and the public exposure\", \"attending\": \"Mara and how the group reacts\", \"rejection\": \"Mara's mockery\", \"submission\": \"the group's approval, to regain standing with them\"}}",
+  "latencyMs" : 6274,
+  "apiMs" : 2165,
+  "inputTokens" : 3115,
+  "outputTokens" : 291,
+  "costUsd" : 4.973600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

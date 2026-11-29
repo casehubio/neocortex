@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam, the one I trust most, went behind my back and lied about me to everyone. My chest tightens and something hot and hurt rises, but it's dulled, like I'm numb at the edges. I want to be close to the group and make sure I still belong, and I feel a pull to find a way to repair things with Sam rather than blow up.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.5, \"external-standards\": 0.3, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"repairing the friendship and standing with the group\", \"avoidance\": \"further damage to my standing in the group\", \"attending\": \"how the group is responding to Sam's lies\", \"antagonism\": \"Sam's betrayal\"}}",
+  "latencyMs" : 6162,
+  "apiMs" : 2460,
+  "inputTokens" : 3078,
+  "outputTokens" : 300,
+  "costUsd" : 3.7001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

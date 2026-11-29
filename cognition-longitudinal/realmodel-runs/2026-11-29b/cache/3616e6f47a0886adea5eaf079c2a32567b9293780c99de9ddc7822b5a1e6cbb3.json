@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"Sam's tone has a hook in it, and I can't tell yet whether it's mockery or just an honest reaction. I dressed for myself, so I won't let that judgment stand unchallenged. Still, I want to know exactly what Sam meant by it.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.6,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.5,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam's remark\",\n    \"attending\": \"Sam's tone and intent\",\n    \"rejection\": \"the implied criticism of my outfit\"\n  }\n}",
+  "latencyMs" : 8040,
+  "apiMs" : 4962,
+  "inputTokens" : 3206,
+  "outputTokens" : 1002,
+  "costUsd" : 7.2153E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

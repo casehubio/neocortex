@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam's remark lands on me like a small, prickly jab at how I put myself together, and I feel a flicker of self-consciousness about whether I got it wrong. I want Sam to think well of me and to feel we're on the same page, so the ambiguity of 'interesting' stings a little. Mostly it's a faint unease rather than anything I can clearly act on.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"approach\": \"clarifying with Sam to smooth things over\"}}",
+  "latencyMs": 6220,
+  "apiMs": 2236,
+  "inputTokens": 3093,
+  "outputTokens": 281,
+  "costUsd": 0.00036009000000000003,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1014f3dfd474cae7454cf637c54b54f48a4b0feff7c77ca477797269fbb6b3cd"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\n  \"narrative\": \"The floor drops out a little, and it's a hurt that lands in the chest before it reaches words. Sam was the one I trusted most, and now the whole group has heard a lie about me from them. Under the hurt there's a pull to understand what happened and why, and a stubborn need to speak for myself rather than let the story be decided for me.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.7,\n    \"controllability\": 0.5,\n    \"novelty\": 0.45,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.35,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"approach\": \"a direct conversation with Sam\",\n    \"attending\": \"Sam's reasons and the details of what was said to the group\",\n    \"antagonism\": \"Sam, for the lie told about me\"\n  }\n}",
+  "latencyMs": 9353,
+  "apiMs": 5257,
+  "inputTokens": 3183,
+  "outputTokens": 991,
+  "costUsd": 0.00086096,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5857e9409e7ef35ac4d67fe16558cc7e94fdbdb50e594b92af5b6f59d637c4d3"
+}

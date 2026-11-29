@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\"narrative\": \"Mara laughed at me in front of everyone, and the heat rushes up my face and into my chest. I want to hit back, to take the room back and make her pay for it, and I'm already scanning for what she might be hiding. Under the sting, something is still sparking, a need to figure out what just happened and why she chose me.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.8, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"the room's standing and Mara's status\", \"attending\": \"Mara's motives and whatever she's hiding\", \"approach\": \"the question of why she targeted me\"}}",
+  "latencyMs": 6037,
+  "apiMs": 2044,
+  "inputTokens": 3207,
+  "outputTokens": 287,
+  "costUsd": 0.00051376,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "a0f0b39f6995a372ea5ab5a794a1f788ecc00581f8605c25eb33686a8a67f49d"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Oh. Sam is judging what I'm wearing, and that little pause before 'interesting' stings more than it should. I want them to like me, to feel like we're on the same side, and that's exactly what this comment puts at risk. I also feel a flicker of wanting to defend the choice and show I know what I'm doing, but I'm too deflated to push back hard.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"further exposure to Sam's judgment\", \"attending\": \"Sam's tone and expression\", \"submission\": \"Sam's assessment of the outfit\"}}",
+  "latencyMs": 6962,
+  "apiMs": 2266,
+  "inputTokens": 3025,
+  "outputTokens": 291,
+  "costUsd": 0.00047936,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "77cc5aa5d2962da738af252153b6b9cdc90949b3eae33f5fcda7b719953016be"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam's remark lands as a small prick of being looked at, not quite a compliment and not quite a jab, and I can't tell which yet. Part of me leans in, wanting to know what they saw and whether it's worth explaining myself, while another part pulls back a little, wary of having my choice read as a statement. There's a faint pull toward asserting that the outfit was deliberate, but it's mild.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.35, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.7}, \"action_targets\": {\"approach\": \"Sam, to find out what they meant\", \"attending\": \"Sam's tone and the outfit\", \"avoidance\": \"being judged as careless about my appearance\"}}",
+  "latencyMs": 5817,
+  "apiMs": 2346,
+  "inputTokens": 3024,
+  "outputTokens": 303,
+  "costUsd": 0.00048516,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5bee97340f7ac8feecf92db75698ea1661edb7d51111e3650f84e66dffe108c0"
+}

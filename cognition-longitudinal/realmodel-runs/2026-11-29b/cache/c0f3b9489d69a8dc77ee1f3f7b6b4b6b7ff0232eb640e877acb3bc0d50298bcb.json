@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\n  \"narrative\": \"Sam's no lands with a small sting in my chest, because Sam is an ally and I want us on the same page. I feel a pull to understand what Sam saw in it and to find a version we can both stand behind.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.2,\n    \"urgency\": 0.2,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.8,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7\n  },\n  \"action_targets\": {\n    \"approach\": \"finding common ground with Sam\",\n    \"attending\": \"Sam's reasons for the dismissal\"\n  }\n}",
+  "latencyMs" : 7931,
+  "apiMs" : 4102,
+  "inputTokens" : 3114,
+  "outputTokens" : 745,
+  "costUsd" : 5.9287E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

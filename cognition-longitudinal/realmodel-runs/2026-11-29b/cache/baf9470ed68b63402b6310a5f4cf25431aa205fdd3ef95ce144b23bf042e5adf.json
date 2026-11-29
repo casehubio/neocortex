@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Oh. That little dig lands somewhere tender, and I feel my face warm a bit. I want Sam to like what I'm wearing, or at least to see me as someone worth taking seriously, and 'interesting choice' sounds like a polite way of saying they don't quite get it. I'm not sure whether to defend the outfit or quietly wonder if I got it wrong, and part of me is just curious what they actually meant by it.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.5, \"external-standards\": 0.4, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"approach\": \"explaining or engaging Sam about the outfit\", \"submission\": \"wondering whether the outfit was a mistake\"}}",
+  "latencyMs" : 5907,
+  "apiMs" : 2361,
+  "inputTokens" : 3008,
+  "outputTokens" : 322,
+  "costUsd" : 3.7955E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

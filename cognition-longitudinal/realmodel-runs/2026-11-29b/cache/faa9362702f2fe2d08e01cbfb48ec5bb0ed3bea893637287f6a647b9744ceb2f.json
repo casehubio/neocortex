@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Mara made me the target of a joke in front of everyone, and I feel the sting of being exposed and diminished in a room I want to belong to. My attention snaps toward the group, wondering who laughed and whether I still have a place among them. There's a low, tight pull to smooth things over and be accepted again, but no strong urge to fight back or prove anything.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"repairing my standing with the group\", \"attending\": \"the reactions of everyone present\", \"avoidance\": \"further public exposure to Mara\"}}",
+  "latencyMs" : 6153,
+  "apiMs" : 2215,
+  "inputTokens" : 3003,
+  "outputTokens" : 282,
+  "costUsd" : 4.7046E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

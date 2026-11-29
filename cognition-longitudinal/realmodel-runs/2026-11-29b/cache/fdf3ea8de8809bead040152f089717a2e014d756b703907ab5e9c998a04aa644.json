@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Mara made me the target in front of everyone, and something hot and sharp flares up immediately, like I want to lash back and make her regret it. I feel exposed and watched, and I'm already tracking whether she meant it as a dig and what it means for where I stand. Underneath there's a small pull toward understanding why she did it, but right now the urge to push back dominates.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.85, \"internal-standards\": 0.8, \"external-standards\": 0.25, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"Mara's standing in the room\", \"attending\": \"Mara's motives and the audience's reactions\", \"approach\": \"a retort that reasserts my position\"}}",
+  "latencyMs" : 6083,
+  "apiMs" : 2244,
+  "inputTokens" : 3201,
+  "outputTokens" : 301,
+  "costUsd" : 5.195600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

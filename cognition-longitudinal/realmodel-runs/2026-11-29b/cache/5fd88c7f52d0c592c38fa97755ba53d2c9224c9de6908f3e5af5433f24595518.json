@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos",
+  "reply" : "{\"narrative\": \"Mara did this in front of everyone, and something hot and sharp flares up in my chest at once. I want to hit back, to make her feel the same sting, and my thoughts are already racing toward a retort. Underneath that there's a flicker of wanting to understand what she thinks she's doing, and a quick, cold suspicion that this was aimed at me on purpose.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.7, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"antagonism\": \"Mara\", \"rejection\": \"Mara\", \"attending\": \"Mara's motives and how the room is reacting\", \"dominance\": \"reasserting standing in front of the group\"}}",
+  "latencyMs" : 6553,
+  "apiMs" : 2243,
+  "inputTokens" : 3203,
+  "outputTokens" : 298,
+  "costUsd" : 5.1124E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

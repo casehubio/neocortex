@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Sam, my close friend, turned on me and lied about me to the group, and something in me just drops. The pull toward them is still there, a dull ache of wanting the friendship back, but it's tangled with a hot, cold sting of being exposed and made smaller in front of everyone. I want to stay close and understand, and I also feel the urge to pull away from them entirely.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies spread\", \"attending\": \"what Sam did and how the group now sees me\", \"approach\": \"repairing the friendship with Sam\"}}",
+  "latencyMs": 5847,
+  "apiMs": 2349,
+  "inputTokens": 3029,
+  "outputTokens": 297,
+  "costUsd": 0.00048316000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "bd5ec97188794f7e65a3e43c3260e79980cbd6fe11dadef5d37cc8bf843460f7"
+}

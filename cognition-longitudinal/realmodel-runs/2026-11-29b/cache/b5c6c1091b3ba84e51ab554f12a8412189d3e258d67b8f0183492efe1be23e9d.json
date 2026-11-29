@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, my close friend, went behind my back and lied about me to the group, and something in me just drops. I feel the sting of being exposed and the wish to be seen as I am again, with my belonging to these people suddenly under threat. Beneath that there's a steadier pull to get my footing back and decide for myself what happens next.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.45, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the group's judgment of me\", \"attending\": \"how Sam's betrayal has changed my standing with the group\", \"approach\": \"a direct conversation with Sam to address the lies\"}}",
+  "latencyMs" : 5656,
+  "apiMs" : 2249,
+  "inputTokens" : 3139,
+  "outputTokens" : 290,
+  "costUsd" : 3.6562E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

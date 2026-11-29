@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t3",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Mara just humiliated me in front of everyone, and my chest tightens before I can even form a thought. I want to be seen as capable and to belong, and right now both feel threatened, so I want to shrink away and hide. Something in me is already braced for the next jab, and I'm scanning faces to see who else is watching and who sided with her.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the room and the audience of Mara's mockery\", \"submission\": \"Mara's dominance in the moment\", \"attending\": \"the reactions of the others watching\"}}",
+  "latencyMs": 5635,
+  "apiMs": 2101,
+  "inputTokens": 3224,
+  "outputTokens": 283,
+  "costUsd": 0.0003624,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "1486c22693cbe371e69be14ecb0e69fe6dbc2d8b8164726d4eb73559ed7fa0d5"
+}

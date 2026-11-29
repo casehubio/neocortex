@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Oh... I was cut off mid-sentence, and my stomach drops a little. Did I say something wrong, or did I take too long? I feel the pull to shrink back, to stop talking and wait to see whether Sam is upset with me. I want to stay connected and be understood, but right now that wish is tangled up with a worry that I've done something to lose their attention.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"avoidance\": \"the possibility of further interruption or conflict\", \"attending\": \"Sam's tone and expression\", \"submission\": \"Sam, to restore the connection\"}}",
+  "latencyMs" : 6926,
+  "apiMs" : 2277,
+  "inputTokens" : 3214,
+  "outputTokens" : 290,
+  "costUsd" : 3.6599E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

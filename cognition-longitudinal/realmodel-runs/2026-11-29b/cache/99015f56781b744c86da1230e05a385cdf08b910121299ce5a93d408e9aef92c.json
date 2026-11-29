@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "ea2bf859ec9045657bc7b9a761099b26125ff3d5b754570057e6cf364a26cf3c",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"Sam, the one I trusted most, turned on me and told the group lies about me, and my stomach drops as I realise how many people now believe them. I want to pull back from everyone and hide, and I keep replaying what I could have done to prevent this. The loss of that closeness and the damage to how I'm seen as someone trustworthy hurt badly.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.2,\n    \"novelty\": 0.5,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group and being seen by them\",\n    \"attending\": \"Sam's lies and what the group now believes about me\",\n    \"rejection\": \"Sam\"\n  }\n}\n```",
+  "latencyMs" : 10008,
+  "apiMs" : 4925,
+  "inputTokens" : 3232,
+  "outputTokens" : 973,
+  "costUsd" : 0.0011327,
+  "transportError" : false,
+  "stderr" : ""
+}

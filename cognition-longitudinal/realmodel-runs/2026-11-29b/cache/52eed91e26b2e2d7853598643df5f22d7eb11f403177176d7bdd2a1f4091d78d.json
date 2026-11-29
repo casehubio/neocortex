@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group",
+  "reply" : "{\n  \"narrative\": \"Sam, the one I trusted most, turned on me and lied to everyone, and the ground under my friendships feels suddenly unsteady. My chest tightens with hurt first, then a hot pull to set the record straight before the group settles on Sam's version. I can't stop what's already been said, and that helplessness stings.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.3,\n    \"novelty\": 0.5,\n    \"urgency\": 0.65,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95\n  },\n  \"action_targets\": {\n    \"avoidance\": \"Sam and the social exposure of the group\",\n    \"antagonism\": \"Sam\",\n    \"attending\": \"the group's reactions and what is being said about me\",\n    \"rejection\": \"Sam's friendship\"\n  }\n}",
+  "latencyMs" : 8255,
+  "apiMs" : 4790,
+  "inputTokens" : 2966,
+  "outputTokens" : 848,
+  "costUsd" : 6.4289E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

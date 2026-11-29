@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: ally\n- Trust: 0.72\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam shot down my idea, and it stings a little, since Sam is an ally and I want us to be on the same page. I'm not in a fight, though. I'd rather find a middle ground than dig in, and I'm curious what made Sam pass on it, even if I can't say that curiosity is pulling hard right now.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's reasoning for dismissing the idea\", \"approach\": \"finding common ground with Sam\"}}",
+  "latencyMs" : 5932,
+  "apiMs" : 2004,
+  "inputTokens" : 3108,
+  "outputTokens" : 260,
+  "costUsd" : 4.8046000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

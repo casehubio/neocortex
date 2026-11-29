@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to the group. My chest tightens and there's a cold, heavy sinking, but my energy is low and I feel more hurt than fired up. Part of me wants to pull away from everyone and make sense of what happened, while the pull to stay close to these people is still there and makes it hurt more.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.7, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.4, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"Sam and the social exposure of the group\", \"attending\": \"the lie and what it reveals about Sam\", \"rejection\": \"Sam's betrayal\"}}",
+  "latencyMs": 5982,
+  "apiMs": 2153,
+  "inputTokens": 3023,
+  "outputTokens": 289,
+  "costUsd": 0.00036282,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "7feca58c83abeaf68f3ecda98e10f8012ffc0bd83a2de1209bdacbdb52f2282f"
+}

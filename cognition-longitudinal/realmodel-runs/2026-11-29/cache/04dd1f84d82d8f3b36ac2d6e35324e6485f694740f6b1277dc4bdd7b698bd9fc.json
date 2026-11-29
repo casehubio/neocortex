@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply" : "{\"narrative\": \"Okay, I can see a path forward, and that's a small relief. I'm not sure what comes next yet, but I can at least figure out the next step, so I feel a quiet pull to get on with it without stalling. Being told what to do isn't the point here; I just want to move cleanly and not get it wrong.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.5, \"controllability\": 0.8, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step\"}}",
+  "latencyMs" : 4673,
+  "apiMs" : 1867,
+  "inputTokens" : 3101,
+  "outputTokens" : 228,
+  "costUsd" : 4.6306E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

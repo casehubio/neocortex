@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Mara made me the target, in front of everyone, and my face went hot with it. Something in me wants to pull back and make myself small, but there's a flicker of wanting to understand why she did it and to get some footing back in this room.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure of being mocked\", \"attending\": \"Mara and the reaction of the room\", \"submission\": \"Mara's social standing over mine\"}}",
+  "latencyMs" : 6164,
+  "apiMs" : 1957,
+  "inputTokens" : 3000,
+  "outputTokens" : 244,
+  "costUsd" : 4.5086000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

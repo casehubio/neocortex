@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and my chest tightens with a low, sour heat. I want to be seen as capable and to belong here, so the public humiliation pulls at both, and I feel a pull to pull back, to withdraw from the room. My sense of having any say over how this goes is thin right now, which makes the wish to reclaim some footing feel distant.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure and the room where it happened\", \"attending\": \"Mara's mocking remark and how the others are reacting\", \"submission\": \"the group's judgment of me\"}}",
+  "latencyMs": 5663,
+  "apiMs": 2267,
+  "inputTokens": 3016,
+  "outputTokens": 297,
+  "costUsd": 0.00048056,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "824be7dd153e8b623388a7f5fabbd31502cfc121542b56c694d1d0dc1efef857"
+}

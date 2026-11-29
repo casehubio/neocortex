@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and I feel a small sting of being dropped, like my thought was swept aside before it landed. There's a flicker of wanting to be heard and to keep my footing, but it's faint and tangled with a heavy, deflated sense of having lost the thread.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.85}, \"action_targets\": {\"attending\": \"Sam and what they are saying now\", \"submission\": \"yielding the floor to Sam\"}}",
+  "latencyMs" : 5766,
+  "apiMs" : 2097,
+  "inputTokens" : 3010,
+  "outputTokens" : 248,
+  "costUsd" : 4.548600000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

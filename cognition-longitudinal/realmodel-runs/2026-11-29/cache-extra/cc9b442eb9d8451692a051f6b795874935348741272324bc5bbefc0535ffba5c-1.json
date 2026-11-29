@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Mara just laughed at me in front of everyone, and there's a hot flicker of being exposed, the sting of it landing on my face. But I'm not sinking into it; something in me wants to square up, to show I'm not diminished by it and to take the room back on my own terms. Under that, there's a small pull to figure out what she actually meant and what this means for how I stand with the group.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.4, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.8, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"reclaiming standing with the group and engaging Mara directly\", \"attending\": \"Mara's intent and the group's reaction\", \"dominance\": \"restoring my position in the room\"}}",
+  "latencyMs": 6266,
+  "apiMs": 2320,
+  "inputTokens": 3176,
+  "outputTokens": 301,
+  "costUsd": 0.0005145600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "cc9b442eb9d8451692a051f6b795874935348741272324bc5bbefc0535ffba5c"
+}

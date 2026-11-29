@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos\n\nAppraisal biases:\n- Dampen urgency sensitivity\n- Raise the threshold for fear onset\n- Apply lenient internal-standards evaluation\n- Apply lenient external-standards evaluation",
+  "reply": "{\"narrative\": \"Sam, my closest friend, went behind my back and lied about me to everyone, and the hurt lands first as a flat, cold sting rather than fire. Under it there's a restless pull to understand what happened and to take a bold step rather than retreat. I notice my curiosity and my need to stay connected both stirring, pulling against the wish to protect myself.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.6, \"controllability\": 0.5, \"novelty\": 0.4, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.3, \"self-agency\": 0.0, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"confronting Sam and learning what actually happened\", \"attending\": \"the group's reactions and the lie's specifics\", \"avoidance\": \"further exposure to the group's gossip\", \"antagonism\": \"Sam's betrayal\"}}",
+  "latencyMs": 5828,
+  "apiMs": 2334,
+  "inputTokens": 3180,
+  "outputTokens": 311,
+  "costUsd": 0.0005203600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5857e9409e7ef35ac4d67fe16558cc7e94fdbdb50e594b92af5b6f59d637c4d3"
+}

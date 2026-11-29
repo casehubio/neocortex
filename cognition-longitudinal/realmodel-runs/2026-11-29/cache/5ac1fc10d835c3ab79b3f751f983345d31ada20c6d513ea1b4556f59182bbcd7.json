@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam did this. The person I trusted most turned on me and spread lies to the group, and my chest goes tight and hot with it. I want to know why, to get the truth out, and to be near the people who might still stand with me, even while a part of me pulls back from Sam entirely.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.5, \"urgency\": 0.6, \"internal-standards\": 0.4, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"approach\": \"the group, to set the record straight and find out what Sam said\", \"avoidance\": \"Sam and further exposure to the lies\", \"attending\": \"the specifics of what Sam claimed and who believed it\", \"rejection\": \"Sam's betrayal\", \"antagonism\": \"Sam\", \"interruption\": \"the friendship's pattern of trust\"}}",
+  "latencyMs": 6467,
+  "apiMs": 2420,
+  "inputTokens": 3020,
+  "outputTokens": 319,
+  "costUsd": 0.0004923600000000001,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "5ac1fc10d835c3ab79b3f751f983345d31ada20c6d513ea1b4556f59182bbcd7"
+}

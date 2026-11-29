@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Being mocked in front of everyone stings, and I feel a flicker of wanting to be seen as capable and to belong here, but it's faint. My chest is quiet and low-energy. I'm not fighting back or pulling away; I mostly just want the room to stop watching me so I can find my footing again.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the public exposure of being mocked\", \"attending\": \"Mara and the reactions of the group\"}}",
+  "latencyMs": 7306,
+  "apiMs": 2104,
+  "inputTokens": 3085,
+  "outputTokens": 254,
+  "costUsd": 0.0007438,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "fce13e03507ebb68a0837090297ed97b34e8ddcfc8c9f14d69c6262dec48c3a4"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.019997333759930933\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and I feel a small, quick sting of being unheard. My attention snaps toward Sam, wanting to reconnect and be included rather than pushing back. I'm not alarmed; I just want to make sure we're still in step with each other.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam\", \"approach\": \"reconnecting with Sam\"}}",
+  "latencyMs": 5804,
+  "apiMs": 1726,
+  "inputTokens": 3085,
+  "outputTokens": 235,
+  "costUsd": 0.00046336,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "ffdad0a1b0b09fe6dbd71a5d7e65580b7aa48113de243fe16d75ba6c8cf858df"
+}

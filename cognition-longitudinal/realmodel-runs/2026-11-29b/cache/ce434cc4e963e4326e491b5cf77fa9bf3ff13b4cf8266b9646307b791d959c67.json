@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Something is coming at me with a weapon, and my body snaps tight before any thought forms. There's a hard flood of alarm and a pull to get out of reach or to fight back, with very little sense that I'm in control of how this goes. My sense of self-worth and my footing in what I'm doing are both shaken, and I just want to be safe and not be left alone with this.\", \"dimensions\": {\"relevance\": 0.98, \"conduciveness\": -0.9, \"controllability\": 0.25, \"novelty\": 0.35, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0}, \"action_targets\": {\"avoidance\": \"the man and the weapon\", \"attending\": \"the man's movements and the weapon\", \"antagonism\": \"the man attacking me\", \"submission\": \"the man's demands if escape fails\", \"approach\": \"any nearby person who could help\"}}",
+  "latencyMs" : 5708,
+  "apiMs" : 2325,
+  "inputTokens" : 3001,
+  "outputTokens" : 313,
+  "costUsd" : 3.7479000000000006E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "r2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.74\n- autonomy: 0.22\n- competence: 0.19\n- curiosity: 0.04\n\nSituation:\nMara mocked you in front of everyone\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and the sting goes straight to the part of me that needs to belong here. I feel exposed and a little hot in the face, with a pull to repair things and be seen as one of the group again. I don't want to fight it out; I want the room to stop looking at me like that.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.6, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"avoidance\": \"the audience's gaze and further exposure\", \"approach\": \"reconnecting with the group and repairing standing\", \"submission\": \"Mara's dominance in the moment\"}}",
+  "latencyMs" : 6384,
+  "apiMs" : 2173,
+  "inputTokens" : 3019,
+  "outputTokens" : 276,
+  "costUsd" : 4.7066E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

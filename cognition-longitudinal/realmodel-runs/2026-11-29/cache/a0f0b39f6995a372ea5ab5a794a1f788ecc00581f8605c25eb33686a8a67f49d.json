@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\n  \"narrative\": \"Heat floods up fast, and the sting of being laughed at in front of everyone is already sharpening into something hard. I want to know why Mara went for me that way and whether anyone else saw it the way I did. I'm not going to let her decide how this goes; I'll answer on my own terms.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.5,\n    \"novelty\": 0.4,\n    \"urgency\": 0.75,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Mara\",\n    \"rejection\": \"Mara's mockery\",\n    \"attending\": \"the audience's reactions and Mara's motives\",\n    \"dominance\": \"reasserting my standing in front of the group\"\n  }\n}",
+  "latencyMs": 8072,
+  "apiMs": 4347,
+  "inputTokens": 3206,
+  "outputTokens": 811,
+  "costUsd": 0.00077556,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "a0f0b39f6995a372ea5ab5a794a1f788ecc00581f8605c25eb33686a8a67f49d"
+}

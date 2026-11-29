@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\n  \"narrative\": \"Sam did this to me, in front of everyone, and the heat hits my chest before any thought forms. I refuse to let Sam's version of me become the one the group believes, and I need to know exactly what was said and why it happened.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.75,\n    \"controllability\": 0.55,\n    \"novelty\": 0.6,\n    \"urgency\": 0.85,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam\",\n    \"attending\": \"what Sam said to the group and the reason behind it\",\n    \"dominance\": \"the group's account of what happened\"\n  }\n}",
+  "latencyMs" : 8801,
+  "apiMs" : 4991,
+  "inputTokens" : 3211,
+  "outputTokens" : 948,
+  "costUsd" : 6.951500000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

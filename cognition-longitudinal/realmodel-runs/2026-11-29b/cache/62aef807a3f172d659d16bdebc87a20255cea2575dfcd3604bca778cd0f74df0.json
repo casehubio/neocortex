@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam's tone lands as a small sting, a cool little jab at something I chose to wear. My chest tightens a bit and I feel a flicker of self-consciousness, wondering if I got the look wrong. Part of me wants to defend the choice and show I know what I'm doing, but the feeling is more wounded than combative.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.3, \"other-agency\": 0.7}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"clarifying or defending the outfit choice to Sam\", \"avoidance\": \"further scrutiny from Sam\"}}",
+  "latencyMs" : 5320,
+  "apiMs" : 2237,
+  "inputTokens" : 3013,
+  "outputTokens" : 283,
+  "costUsd" : 3.6086E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

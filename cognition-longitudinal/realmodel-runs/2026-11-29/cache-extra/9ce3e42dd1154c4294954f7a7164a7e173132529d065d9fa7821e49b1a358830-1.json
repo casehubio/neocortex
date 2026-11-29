@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.2800626008376924\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Sam's comment lands with a little prick of self-consciousness, and I feel my attention snag on it. Part of me wants to know what they actually see in the outfit, and part of me wants to claim it anyway, to say yes, it's deliberate, and own the choice. The ambiguity of 'interesting' stings a little, but it also invites me to lean in and figure out what they mean.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.55, \"self-agency\": 0.3, \"other-agency\": 0.6}, \"action_targets\": {\"attending\": \"Sam's tone and what they mean by 'interesting'\", \"approach\": \"a conversation about the outfit and why I chose it\"}}",
+  "latencyMs": 6654,
+  "apiMs": 2249,
+  "inputTokens": 3021,
+  "outputTokens": 290,
+  "costUsd": 0.00047806000000000004,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "9ce3e42dd1154c4294954f7a7164a7e173132529d065d9fa7821e49b1a358830"
+}

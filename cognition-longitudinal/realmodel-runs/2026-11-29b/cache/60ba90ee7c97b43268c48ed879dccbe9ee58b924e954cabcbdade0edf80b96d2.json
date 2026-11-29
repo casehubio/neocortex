@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Sam cut in before I finished, and there's a small flicker of deflation, my thought left hanging mid-air. Mostly I notice a faint pull toward reconnecting, wanting to be heard and to keep the exchange going together rather than pulling away from it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.6, \"self-agency\": 0.0, \"other-agency\": 0.9}, \"action_targets\": {\"approach\": \"reconnecting with Sam and resuming the conversation\", \"attending\": \"Sam's words\"}}",
+  "latencyMs" : 5856,
+  "apiMs" : 1799,
+  "inputTokens" : 3005,
+  "outputTokens" : 241,
+  "costUsd" : 3.3921000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou got the job you applied for\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply" : "{\"narrative\": \"Something lifts in me, a warm rush of being chosen and of belonging to a place that wanted me. The job I reached for is mine now, and I feel a quiet glow of connection to the people who said yes. Curiosity and competence stir only faintly beneath that, since the news itself is more about being accepted than about discovering or proving anything.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": 0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.4, \"other-agency\": 0.6}, \"action_targets\": {\"approach\": \"the new team and the new role\", \"attending\": \"the people who made the offer\"}}",
+  "latencyMs" : 4938,
+  "apiMs" : 2045,
+  "inputTokens" : 2996,
+  "outputTokens" : 256,
+  "costUsd" : 3.4662E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

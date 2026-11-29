@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.2800626008376924\n- competence: 0.0\n- affiliation: 0.34036031744741657\n- curiosity: 0.2800626008376924\n\nSituation:\nYou learn that your old dog died this morning\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply": "{\"narrative\": \"Oh, no. My old dog is gone. The news lands in my chest first, a heavy drop, like the floor shifted under me. There's a rush of wanting to have been there, to have said goodbye, and a small ache of wanting to understand what happened this morning. Underneath it all, I just want to be close to someone who knew him too.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.4, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"connection with someone who shared the loss\", \"attending\": \"memories of the dog and what happened this morning\", \"avoidance\": \"the reality of being apart from him\"}}",
+  "latencyMs": 6108,
+  "apiMs": 2172,
+  "inputTokens": 3015,
+  "outputTokens": 281,
+  "costUsd": 0.00047236,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "3282c93cd5fc0fe859d59b5f1b06eb267936fd4ce3681bada42c358d2635edc2"
+}

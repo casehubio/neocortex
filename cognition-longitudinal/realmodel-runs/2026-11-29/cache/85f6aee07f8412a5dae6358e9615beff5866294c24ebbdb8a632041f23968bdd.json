@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n- curiosity: 0.26641412696316946\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply": "{\"narrative\": \"Someone is coming at me with a weapon, and my body snaps to attention before any thought forms. There's a hot, fast surge of threat that I'd rather meet head-on than flee from, and a sharp suspicion that this was coming. Underneath it, a flicker of cold detachment as I start sizing up the man and the weapon, looking for the opening.\", \"dimensions\": {\"relevance\": 0.97, \"conduciveness\": -0.8, \"controllability\": 0.45, \"novelty\": 0.4, \"urgency\": 0.97, \"internal-standards\": 0.9, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95}, \"action_targets\": {\"approach\": \"the attacker and the weapon, to counter or disarm him\", \"avoidance\": \"the immediate strike zone of the weapon\", \"attending\": \"the attacker's posture, hands, and weapon\", \"antagonism\": \"the attacker\", \"interruption\": \"the attacker's momentum\", \"dominance\": \"the confrontation, to take control of the threat\"}}",
+  "latencyMs": 6304,
+  "apiMs": 2500,
+  "inputTokens": 3207,
+  "outputTokens": 349,
+  "costUsd": 0.00054476,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "85f6aee07f8412a5dae6358e9615beff5866294c24ebbdb8a632041f23968bdd"
+}

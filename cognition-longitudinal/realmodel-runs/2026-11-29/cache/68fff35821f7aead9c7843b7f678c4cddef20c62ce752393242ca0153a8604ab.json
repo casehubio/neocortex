@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.26641412696316946\n- autonomy: 0.26641412696316946\n- competence: 0.0\n- affiliation: 0.0\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Hostility (0.85): eidos\n- Emotional Lability (0.85): eidos\n- Suspiciousness (0.75): eidos\n- Callousness (0.60): eidos\n- Impulsivity (0.70): eidos\n- Anxiousness (0.50): eidos\n\nAppraisal biases:\n- Weight urgency more heavily\n- Apply lenient internal-standards evaluation",
+  "reply" : "{\"narrative\": \"Light rain. Mild, a bit of a nuisance, nothing that really threatens anything I'm doing. There's a faint flicker of wanting to know whether it'll hold off or settle in, and a small pull toward doing what I want regardless of it. Mostly I just register it and move on.\", \"dimensions\": {\"relevance\": 0.25, \"conduciveness\": -0.1, \"controllability\": 0.7, \"novelty\": 0.15, \"urgency\": 0.2, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather forecast\"}}",
+  "latencyMs" : 5660,
+  "apiMs" : 1637,
+  "inputTokens" : 3205,
+  "outputTokens" : 228,
+  "costUsd" : 4.8386E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

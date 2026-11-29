@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam dismissed your idea\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Role: threat\n- Trust: -0.32\n- Intimacy: 0.00\n- Utility: 0.00",
+  "reply" : "{\"narrative\": \"Sam waved off my idea, and something tightens in my chest. I want to be heard and to have a hand in how this goes, though the stake here is small and I'm not thrown by it. Sam's dismissal lands with a cold edge, since I don't trust them much to begin with, so I'm already bracing and wondering whether they're going to undercut me again.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.4, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9}, \"action_targets\": {\"attending\": \"Sam's reaction and tone\", \"avoidance\": \"further dismissal from Sam\"}}",
+  "latencyMs" : 5917,
+  "apiMs" : 2105,
+  "inputTokens" : 3115,
+  "outputTokens" : 267,
+  "costUsd" : 4.8536E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

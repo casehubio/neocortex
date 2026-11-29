@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t1",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- curiosity: 0.0\n- autonomy: 0.11079329664117829\n- competence: 0.18581598093273763\n- affiliation: 0.18581598093273763\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Emotional Lability (0.60): eidos\n- Withdrawal (0.60): eidos\n- Depressivity (0.60): eidos\n- Suspiciousness (0.50): eidos\n- Separation Insecurity (0.65): eidos\n- Perseveration (0.65): eidos\n\nAppraisal biases:\n- Lower the threshold for fear onset",
+  "reply": "{\"narrative\": \"Sam cut me off mid-sentence, and a small jolt of unease rises in my chest, quick and tight. I feel my thought scatter and I'm not sure whether I did something wrong or whether the conversation just slipped out of my hands. I want to hold onto my point and also make sure I'm not stepping on what Sam needs to say.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's interruption and what Sam needs\", \"avoidance\": \"further friction or conflict with Sam\"}}",
+  "latencyMs": 6698,
+  "apiMs": 1969,
+  "inputTokens": 3225,
+  "outputTokens": 271,
+  "costUsd": 0.0005093599999999999,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "a6b9889d1a66160e73f515c9d8c14de3a4ee0369a97c4535f65ce94d9208e7d5"
+}

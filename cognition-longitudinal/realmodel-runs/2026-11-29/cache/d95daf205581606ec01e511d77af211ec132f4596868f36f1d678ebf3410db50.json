@@ -1,0 +1,16 @@
+{
+  "model": "haiku",
+  "modelId": "claude-haiku-5-5",
+  "salt": "t2",
+  "systemSha": "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user": "Drives:\n- autonomy: 0.019997333759930933\n- competence: 0.019997333759930933\n- affiliation: 0.2636248354722033\n- curiosity: 0.019997333759930933\n\nSituation:\nThe weather report says light rain\n\nCurrent mood (background \u2014 appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00",
+  "reply": "{\"narrative\": \"Light rain. Hm, a small thing, a bit of damp in the air. Nothing is pulling at me hard, though some part of me is glancing toward whoever I'd be sharing the day with, wondering if they'll mind getting a little wet.\", \"dimensions\": {\"relevance\": 0.15, \"conduciveness\": -0.1, \"controllability\": 0.6, \"novelty\": 0.1, \"urgency\": 0.1, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0}, \"action_targets\": {\"attending\": \"the weather report and whoever I might be with\"}}",
+  "latencyMs": 5130,
+  "apiMs": 1897,
+  "inputTokens": 3014,
+  "outputTokens": 220,
+  "costUsd": 0.00032842000000000006,
+  "transportError": false,
+  "stderr": "",
+  "canonicalKey": "d95daf205581606ec01e511d77af211ec132f4596868f36f1d678ebf3410db50"
+}

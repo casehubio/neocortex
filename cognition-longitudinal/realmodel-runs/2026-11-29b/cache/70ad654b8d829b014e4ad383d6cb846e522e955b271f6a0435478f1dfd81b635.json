@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting of exposure. I feel a flicker of wanting to be accepted, a quick check on whether I've been judged as odd or off-putting. It's a mild, ambiguous jab rather than a clear rejection, so I'm more self-conscious than alarmed, and I want to smooth things over and keep the connection intact.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.2, \"other-agency\": 0.8}, \"action_targets\": {\"attending\": \"Sam's tone and expression\", \"approach\": \"Sam, to reconnect and clarify the remark\"}}",
+  "latencyMs" : 5124,
+  "apiMs" : 2118,
+  "inputTokens" : 3080,
+  "outputTokens" : 274,
+  "costUsd" : 3.5779000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nSam said the meeting starts at ten\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Sam says the meeting starts at ten, and something in me settles into attention for a moment. It's a small, ordinary piece of coordination, and I want to be sure I show up on time and with the others. I don't feel much pull toward exploring it or proving anything; it's simply a thing to keep track of together.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": 0.3, \"controllability\": 0.9, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.95, \"self-agency\": 0.1, \"other-agency\": 0.6}, \"action_targets\": {\"attending\": \"the meeting time Sam gave\"}}",
+  "latencyMs" : 5491,
+  "apiMs" : 1917,
+  "inputTokens" : 3070,
+  "outputTokens" : 235,
+  "costUsd" : 3.3761999999999996E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

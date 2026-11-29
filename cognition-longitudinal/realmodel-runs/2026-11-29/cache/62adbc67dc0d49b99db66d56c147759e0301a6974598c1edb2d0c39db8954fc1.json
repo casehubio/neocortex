@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "",
+  "systemSha" : "a6421da5b200a3116298da8ecd5fb9c07fc61efb487d5adb8645a4112f6061c9",
+  "user" : "Drives:\n- curiosity: 0.1479358083860178\n- autonomy: 0.10442377124518204\n- affiliation: 0.49467262197937123\n- competence: 0.1188680102449781\n\nSituation:\nI can work out what to do next.\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.20, arousal=0.27, dominance=-0.05\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Good, I can see the path forward, so I can get moving without waiting on anyone. Something settles in me, a small pull toward getting on with it and keeping things on track with the people I'm working alongside. It's a quiet sense of readiness rather than excitement.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": 0.6, \"controllability\": 0.9, \"novelty\": 0.15, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.6, \"other-agency\": 0.1}, \"action_targets\": {\"approach\": \"the next step of the work\"}}",
+  "latencyMs" : 5063,
+  "apiMs" : 2040,
+  "inputTokens" : 3082,
+  "outputTokens" : 217,
+  "costUsd" : 4.5376E-4,
+  "transportError" : false,
+  "stderr" : ""
+}
