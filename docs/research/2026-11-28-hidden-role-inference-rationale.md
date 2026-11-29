@@ -70,7 +70,11 @@ Each soft act contributes a factor *L*_e(*h*) that depends on the roles of the p
 | CLAIM_RESOLVED(X's act claim, false/true) | claimFalse[X] / claimTrue[X] |
 | CLAIM_RESOLVED(X's role claim "S is R", false/true) | hard: S holds the other role / R. What it says about X is already in the joint through the accusation or defence the claim made |
 | BANISHED_REVEALED(Y, R) | hard: Y's role is R |
-| MURDERED(V) | hard: V ∉ *h*; soft: victim choice, below |
+| MURDERED(V) | hard: V ∉ *h*, and V not known (to the observer) to hold a shield; soft: victim choice, below |
+| SHIELDED(X, night r) | no factor of its own; changes how the nights of round *r* are read (rule 2a) |
+| CLAIM(X, "X holds a shield") | no factor (a claim about oneself); a shield of probability *q* on the nights of its round until resolved |
+| CLAIM_RESOLVED of a shield claim | the shield's probability becomes 1 or 0 and the round's nights are re-read; no factor about the speaker |
+| NO_MURDER(night r) | rule 2a: hard when abstention is not allowed and the known shields explain it, soft otherwise |
 
 **Murder.** The traitors pick the victim from the living faithful. A player who has accused, voted against, or named as a traitor anyone in *h* carries weight 1 + β:
 
@@ -81,6 +85,35 @@ So "Dan accused Carol, then Dan was murdered" is evidence that Carol is a traito
 **The observer's own acts are not evidence to itself.** An event whose actor is the observer adds nothing to the observer's own joint, because it knows why it acted. "X accused me" does count: a faithful observer knows the accusation is mistaken or malicious, and with the default table that raises P(X is a traitor) (`JointBeliefTest.accusingAnInnocentObserver…`). Basis: design choice.
 
 **Retroactive re-reading** needs no separate machinery. It follows from keeping the joint (rule 1).
+
+### 2a. Shields and nights with no murder
+
+The rules as modelled: each night the traitors aim at one living faithful player (traitors never aim at a traitor). A player holding a shield that night survives, and no one dies. The traitors never aim at a player whose real shield they know of, since that wastes the night. A shield is known to the traitors when it was public before the night, or when any player who knew of it is a traitor in the assignment (so this, too, is read per assignment). An unproved claim is not treated as known to them. Rule variant `GameSetup.traitorsMayAbstain`: whether the traitors may also let a night pass without trying.
+
+With *C*(*h*) the candidates (living faithful in *h*, minus shields the traitors know of in *h*), *ω* the victim-choice weights of rule 2, and σ_u the observer's probability that u held a shield that night (1 known, *q* claimed, 0 otherwise):
+
+- MURDERED(V): *L*(*h*) = *ω*_V / Σ_{C(h)} *ω*. A private shield keeps its holder in the denominator (the traitors could have aimed at it); a public one removes it. With no shields this is the earlier factor exactly.
+- NO_MURDER: *K*(*h*) = Σ_{u ∈ C(h)} *ω*_u σ_u / Σ_{C(h)} *ω*; *L* = *K* without abstention, *a* + (1 − *a*)·*K* with it.
+- NO_MURDER seen by the traitors with the target T: hard T ∉ *h*, *L* = *ω*_T / Σ_{C(h)} *ω*.
+
+What follows, derived from these rules with no free number:
+
+- **A shield the observer knows of, unknown to the traitors, one shield in play, no abstention**: *K* = 0 wherever the holder is a traitor, so the holder is faithful with certainty. The rest of the joint moves through *ω* (who the traitors would rather have hit).
+- **Several shields**: *K* is a sum, so the night is a disjunction over the holders, computed in the joint.
+- **A traitor's shield is never the cause**: it is outside *C*(*h*).
+- **A public shield explains nothing**: the traitors would not have aimed at it.
+- **Holder's view vs others'**: the holder knows its own shield; a player who knows of no shield is in the next case.
+- **No known shield can explain the night** in any surviving assignment (and no abstention): the shield was one the observer did not know of. Held independently of role, its holder is a uniform candidate, so the factor is constant: no evidence. Formally this is the limit where an unknown shield is far less likely than a known one. A later event that rules out every known-shield explanation (for example the holder revealed a traitor) switches the night to this reading instead of being rejected; with several such nights the switch is made greedily in log order.
+- **A shield claim**: the claim's truth matters only through a faithful claimer (a traitor is not aimed at), so with one possible shield and no abstention *q* cancels and the claimer is faithful. A later resolution re-reads the night exactly: the factor depends on shield probabilities linearly (one target per night), so replacing *q* by 1 or 0 is exact conditioning.
+- **Shields do not touch the biases**: nights are structural, applied without the exponents of rule 5.
+
+| Constant | Default | Basis |
+|---|---|---|
+| `traitorsMayAbstain` | true | Rule variant. A search (2026-11-29) confirmed that a murder aimed at a shielded player fails with no one dying (US series 2: the attempt on a shielded Bergie; series 3: a shielded Leanne could not be murdered), and that a night can pass without murder when the traitors recruit instead (US series 2), but found no rulebook saying whether they may simply skip a murder. Default to the setting that makes fewer things certain |
+| abstention rate *a* | 0.1 | design choice — unfitted; range (0, 1). Used only when abstention is allowed |
+| shield-claim credence *q* | 0.5 | design choice — unfitted; range (0, 1]. P(an unproved shield claim by a faithful player is true). Matters only with several possible shields or abstention |
+
+A recruitment night (out of scope) must not be reported as NO_MURDER under `traitorsMayAbstain = false`. `SHIELDED`'s audience means who knew before the traitors chose; a shield shown only after the night is a shield claim proved true.
 
 ### Table L: likelihood defaults and reasons
 
@@ -307,7 +340,7 @@ The observer is never signalled about itself. Testimony yields no signals, becau
 
 ## 11. What is approximated or missing
 
-- **Two roles only**, one hidden team. No seers, shields, or other special roles.
+- **Two roles only**, one hidden team. No seers or other special roles. Shields are modelled (rule 2a); several unknown-shield nights after a contradicting reveal are switched greedily, not jointly.
 - **Recruitment** (a faithful player turned traitor mid-game) is not modelled: roles are fixed for the game. Supporting it needs a hypothesis space over role histories, or a reset at each recruitment.
 - **No coalition reasoning.** Traitors are not modelled as coordinating as a team beyond the TT cells and the murder rule.
 - **No strategic signalling.** Acts are read through fixed likelihoods, not by inverting a planner that knows it is being watched. A traitor who learns to defend faithful players fools the table.
@@ -356,6 +389,13 @@ Not connected:
 - Silence reversed to match Ibraheem et al. (2020): silent t 1.3 → 0.9.
 - Fitting hook added: `DyadLikelihood.fromCounts`, `MonadLikelihood.fromCounts`. No record shape, enum or snapshot field changed.
 - An independent brute-force enumeration now checks murder (hard and victim-choice parts), reveal, accusation, vote and defence factors to 1e-12.
+
+## 14. Changes on 2026-11-29 (shields)
+
+- New event types `SHIELDED` and `NO_MURDER`, proposition kind `SHIELD`, factories `shielded`, `shieldedPrivately`, `noMurder`, `noMurderAfterTargeting`, `Proposition.shield`. Rule 2a.
+- Serialised shape: `GameSetup` gains `traitorsMayAbstain` (absent or null reads as true); `InferenceParameters` gains `night` (`NightParameters`: `abstentionRate`, `shieldClaimCredence`; absent reads as the defaults). The old constructors are kept. A snapshot written before the change restores to the same state (`ShieldNightTest.aSnapshotFromBeforeTheChangeRestores`). New enum constants appear only in new logs.
+- The murder factor is generalised to the night factor; with no shields it is the same number.
+- `ShieldNightTest`: 17 tests, brute-force enumeration to 1e-12.
 
 ---
 

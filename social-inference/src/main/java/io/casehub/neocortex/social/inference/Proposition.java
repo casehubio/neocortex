@@ -9,18 +9,19 @@ import java.util.Objects;
  *   <li>{@link Kind#ROLE}: "{@code subject} is {@code role}".</li>
  *   <li>{@link Kind#ACT}: "{@code subject} did ({@code holds = true}) or did not ({@code holds = false})
  *       {@code act} toward {@code actTarget}".</li>
+ *   <li>{@link Kind#SHIELD}: "{@code subject} holds a shield on the night of the claim's round".</li>
  * </ul>
  */
 public record Proposition(Kind kind, String subject, Role role, EventType act, String actTarget, boolean holds) {
 
-    public enum Kind { ROLE, ACT }
+    public enum Kind { ROLE, ACT, SHIELD }
 
     public Proposition {
         Objects.requireNonNull(kind, "kind");
         Objects.requireNonNull(subject, "subject");
         if (kind == Kind.ROLE) {
             Objects.requireNonNull(role, "role claim needs a role");
-        } else {
+        } else if (kind == Kind.ACT) {
             Objects.requireNonNull(act, "act claim needs an act");
         }
     }
@@ -33,6 +34,11 @@ public record Proposition(Kind kind, String subject, Role role, EventType act, S
         return new Proposition(Kind.ACT, actor, null, act, target, holds);
     }
 
+    /** "{@code holder} holds a shield tonight". */
+    public static Proposition shield(String holder) {
+        return new Proposition(Kind.SHIELD, holder, null, null, null, true);
+    }
+
     /** True when the two propositions cannot both hold. */
     boolean contradicts(Proposition other) {
         if (kind != other.kind || !subject.equals(other.subject)) {
@@ -41,10 +47,16 @@ public record Proposition(Kind kind, String subject, Role role, EventType act, S
         if (kind == Kind.ROLE) {
             return role != other.role;
         }
+        if (kind == Kind.SHIELD) {
+            return false;
+        }
         return act == other.act && Objects.equals(actTarget, other.actTarget) && holds != other.holds;
     }
 
     String describe() {
+        if (kind == Kind.SHIELD) {
+            return subject + " holds a shield";
+        }
         if (kind == Kind.ROLE) {
             return subject + " is " + (role == Role.TRAITOR ? "a traitor" : "faithful");
         }

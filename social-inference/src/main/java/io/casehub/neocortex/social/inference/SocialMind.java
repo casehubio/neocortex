@@ -54,6 +54,37 @@ public final class SocialMind {
     private final List<Integer> voteSwitchIdx = new ArrayList<>();
     private final Map<Integer, int[]> hostileByRound = new TreeMap<>();
 
+    /** A shield held on the night of {@code round}: known ({@code claimId == null}) or claimed. */
+    private record ShieldRec(int round, int holder, long traitorsKnow, String claimId, boolean publicView) {
+    }
+
+    /** One recorded night, with the factors it put into each joint (null where it entered none). */
+    private static final class NightRec {
+        final int round;
+        final int victim;
+        final int attempted;
+        final long aliveBefore;
+        final long[] accusedOwn;
+        final long[] accusedPub;
+        Evidence ownEv;
+        int ownPos = -1;
+        Evidence pubEv;
+
+        NightRec(int round, int victim, int attempted, long aliveBefore, long[] accusedOwn, long[] accusedPub) {
+            this.round = round;
+            this.victim = victim;
+            this.attempted = attempted;
+            this.aliveBefore = aliveBefore;
+            this.accusedOwn = accusedOwn;
+            this.accusedPub = accusedPub;
+        }
+    }
+
+    private final List<ShieldRec> shields = new ArrayList<>();
+    private final List<NightRec> nights = new ArrayList<>();
+    /** Shield-claim outcomes: claim id → {own view, public view} (null = unresolved). */
+    private final Map<String, Boolean[]> shieldResolutions = new LinkedHashMap<>();
+
     /** One factor of the observer's own joint, with where it came from. */
     private record Applied(int index, int contradictingIndex, Evidence evidence) {
     }
@@ -150,23 +181,41 @@ public final class SocialMind {
         int teller = witnessed ? -1 : idx(p.teller());
 
         // Build every factor first, check none is impossible, then commit.
-        Evidence ownEv = ownEvidence(e, teller);
-        Evidence pubEv = witnessed && e.publicEvent() ? baseEvidence(e, -1, 0, 0, accusedByPub, 1.0, 1.0, 1.0, true) : null;
-        if (ownEv != null && !admits(own, ownEv)) {
-            throw new IllegalStateException("event contradicts what the observer knows: " + e);
-        }
-        if (pubEv != null && !admits(pub, pubEv)) {
-            throw new IllegalStateException("event contradicts the public constraints: " + e);
-        }
-        log.add(p);
         long knowMask = knowersOf(e, teller);
-        knowers.add(knowMask);
-        if (ownEv != null) {
-            own.apply(ownEv);
-            ownApplied.add(new Applied(index, -1, ownEv));
-        }
-        if (pubEv != null) {
-            pub.apply(pubEv);
+        boolean pubSees = witnessed && e.publicEvent();
+        resolutionBefore = null;
+        int shieldRound = noteShield(e, pubSees, knowMask);
+        try {
+            boolean night = e.type() == EventType.MURDERED || e.type() == EventType.NO_MURDER;
+            NightRec nr = night ? new NightRec(e.round(), e.type() == EventType.MURDERED ? idx(e.target()) : -1,
+                    e.type() == EventType.NO_MURDER && e.target() != null ? idx(e.target()) : -1, alive,
+                    accusedByOwn.clone(), accusedByPub.clone()) : null;
+            Evidence ownEv = night ? nightEvidence(nr, false, false) : ownEvidence(e, teller);
+            Evidence pubEv = pubSees ? (night ? nightEvidence(nr, true, false)
+                    : baseEvidence(e, -1, 0, 0, accusedByPub, 1.0, 1.0, 1.0, true)) : null;
+            Plan ownPlan = plan(own, false, ownEv, nr, shieldRound);
+            Plan pubPlan = pubSees || shieldRound != Integer.MIN_VALUE ? plan(pub, true, pubEv, nr, shieldRound) : null;
+            if (ownPlan == null) {
+                throw new IllegalStateException("event contradicts what the observer knows: " + e);
+            }
+            if (pubSees && pubPlan == null) {
+                throw new IllegalStateException("event contradicts the public constraints: " + e);
+            }
+            log.add(p);
+            knowers.add(knowMask);
+            commit(own, false, ownPlan, index);
+            if (pubPlan != null) {
+                commit(pub, true, pubPlan, index);
+            }
+            if (nr != null) {
+                nr.ownEv = ownPlan.event;
+                nr.ownPos = ownPlan.event == null ? -1 : ownApplied.size() - 1;
+                nr.pubEv = pubPlan == null ? null : pubPlan.event;
+                nights.add(nr);
+            }
+        } catch (RuntimeException ex) {
+            undoShield(e);
+            throw ex;
         }
         updateAccusations(e, witnessed && e.publicEvent());
         updateSecondOrder(e, witnessed ? 1.0 : trust.trust(self, teller));
@@ -182,8 +231,175 @@ public final class SocialMind {
         return new ObservationOutcome(index, signals);
     }
 
-    private static boolean admits(RoleJoint joint, Evidence ev) {
-        return joint.admits(ev);
+    // ------------------------------------------------------------------------------------------------ nights
+
+    /** What one event does to one joint: its own factor, and earlier nights re-read. */
+    private record Plan(Evidence event, List<NightRec> reread, List<Evidence> oldFactors, List<Evidence> newFactors) {
+    }
+
+    /**
+     * Record the shield knowledge an event carries, before its factors are built (undone if the event is rejected).
+     * Returns the round whose nights must be re-read, or {@code Integer.MIN_VALUE}.
+     */
+    private int noteShield(SocialEvent e, boolean pubSees, long knowMask) {
+        if (e.type() == EventType.SHIELDED) {
+            shields.add(new ShieldRec(e.round(), idx(e.target()), e.publicEvent() ? -1L : knowMask, null, pubSees));
+            return e.round();
+        }
+        if (e.type() == EventType.CLAIM && e.proposition().kind() == Proposition.Kind.SHIELD) {
+            shields.add(new ShieldRec(e.round(), idx(e.proposition().subject()), 0L, e.claimId(), pubSees && e.publicEvent()));
+            shieldResolutions.put(e.claimId(), new Boolean[2]);
+            return e.round();
+        }
+        if (e.type() == EventType.CLAIM_RESOLVED && shieldResolutions.containsKey(e.claimId())) {
+            Boolean[] r = shieldResolutions.get(e.claimId());
+            resolutionBefore = r.clone();
+            r[0] = e.claimTrue();
+            if (pubSees) {
+                r[1] = e.claimTrue();
+            }
+            for (ShieldRec sr : shields) {
+                if (e.claimId().equals(sr.claimId())) {
+                    return sr.round();
+                }
+            }
+        }
+        return Integer.MIN_VALUE;
+    }
+
+    private void undoShield(SocialEvent e) {
+        if (e.type() == EventType.SHIELDED
+            || e.type() == EventType.CLAIM && e.proposition().kind() == Proposition.Kind.SHIELD) {
+            shields.remove(shields.size() - 1);
+            if (e.type() == EventType.CLAIM) {
+                shieldResolutions.remove(e.claimId());
+            }
+        }
+        if (e.type() == EventType.CLAIM_RESOLVED && resolutionBefore != null) {
+            shieldResolutions.put(e.claimId(), resolutionBefore);
+        }
+        resolutionBefore = null;
+    }
+
+    /** The outcome a shield claim had before the event being recorded, so a rejected event can be undone. */
+    private Boolean[] resolutionBefore;
+
+    /** Probability each player held a shield on the night of {@code round}, and who of them knew before the night. */
+    private void shieldState(int round, boolean publicView, double[] sigma, long[] traitorsKnow) {
+        double q = params.night().shieldClaimCredence();
+        for (ShieldRec sr : shields) {
+            if (sr.round() != round || publicView && !sr.publicView()) {
+                continue;
+            }
+            int u = sr.holder();
+            double sg;
+            if (sr.claimId() == null) {
+                sg = 1.0;
+                traitorsKnow[u] |= sr.traitorsKnow();
+            } else {
+                Boolean r = shieldResolutions.get(sr.claimId())[publicView ? 1 : 0];
+                sg = r == null ? q : r ? 1.0 : 0.0;
+            }
+            sigma[u] = Math.max(sigma[u], sg);
+        }
+    }
+
+    private Evidence nightEvidence(NightRec r, boolean publicView, boolean unexplained) {
+        double[] sigma = new double[n];
+        long[] tk = new long[n];
+        shieldState(r.round, publicView, sigma, tk);
+        return new Evidence.Night(r.victim, r.attempted, r.aliveBefore, publicView ? r.accusedPub : r.accusedOwn,
+                params.likelihoods().murderAccuserBoost(), sigma, tk, setup.traitorsMayAbstain(),
+                params.night().abstentionRate(), unexplained);
+    }
+
+    private static boolean canBeUnexplained(Evidence ev) {
+        return ev instanceof Evidence.Night nt && nt.liftWhole() && !nt.mayAbstain();
+    }
+
+    private Evidence unexplainedVersion(Evidence ev) {
+        Evidence.Night nt = (Evidence.Night) ev;
+        return new Evidence.Night(nt.victim(), nt.attempted(), nt.aliveBefore(), nt.accusedBy(), nt.beta(), nt.sigma(),
+                nt.traitorsKnow(), nt.mayAbstain(), nt.abstain(), true);
+    }
+
+    /**
+     * The factors that adding {@code ev} (and re-reading the nights of {@code shieldRound}) puts into one joint, or
+     * null if the event is impossible. A no-murder night that no shield the observer knows of can explain, in any
+     * surviving assignment, is the work of a shield it does not know of: it then carries no role evidence. This is
+     * exact in the limit where an unknown shield is far less likely than a known one.
+     */
+    private Plan plan(RoleJoint joint, boolean publicView, Evidence ev, NightRec newNight, int shieldRound) {
+        List<NightRec> reread = new ArrayList<>();
+        List<Evidence> oldF = new ArrayList<>();
+        List<Evidence> newF = new ArrayList<>();
+        for (NightRec r : nights) {
+            Evidence old = publicView ? r.pubEv : r.ownEv;
+            if (old != null && r.round == shieldRound) {
+                reread.add(r);
+                oldF.add(old);
+                newF.add(nightEvidence(r, publicView, false));
+            }
+        }
+        if (newNight != null && ev != null && canBeUnexplained(ev)
+            && !joint.admits(oldF, concat(newF, ev))) {
+            ev = unexplainedVersion(ev);
+        }
+        for (int i = 0; i < newF.size(); i++) {
+            if (canBeUnexplained(newF.get(i)) && !joint.admits(oldF, concat(newF, ev))) {
+                newF.set(i, unexplainedVersion(newF.get(i)));
+            }
+        }
+        if (joint.admits(oldF, concat(newF, ev))) {
+            return new Plan(ev, reread, oldF, newF);
+        }
+        // Recovery: the new evidence rules out every known-shield explanation of some earlier no-murder night.
+        for (NightRec r : nights) {
+            Evidence old = publicView ? r.pubEv : r.ownEv;
+            if (old != null && !reread.contains(r) && canBeUnexplained(old) && !((Evidence.Night) old).unexplained()) {
+                reread.add(r);
+                oldF.add(old);
+                newF.add(unexplainedVersion(old));
+            }
+        }
+        if (!joint.admits(oldF, concat(newF, ev))) {
+            return null;
+        }
+        // Re-enable, in log order, each night that can still be explained by a known shield.
+        for (int i = 0; i < newF.size(); i++) {
+            Evidence cand = nightEvidence(reread.get(i), publicView, false);
+            Evidence saved = newF.get(i);
+            newF.set(i, cand);
+            if (!joint.admits(oldF, concat(newF, ev))) {
+                newF.set(i, saved);
+            }
+        }
+        return new Plan(ev, reread, oldF, newF);
+    }
+
+    private static List<Evidence> concat(List<Evidence> a, Evidence b) {
+        List<Evidence> out = new ArrayList<>(a);
+        if (b != null) {
+            out.add(b);
+        }
+        return out;
+    }
+
+    private void commit(RoleJoint joint, boolean publicView, Plan pl, int index) {
+        joint.update(pl.oldFactors(), concat(pl.newFactors(), pl.event()));
+        for (int i = 0; i < pl.reread().size(); i++) {
+            NightRec r = pl.reread().get(i);
+            if (publicView) {
+                r.pubEv = pl.newFactors().get(i);
+            } else {
+                r.ownEv = pl.newFactors().get(i);
+                Applied a = ownApplied.get(r.ownPos);
+                ownApplied.set(r.ownPos, new Applied(a.index(), a.contradictingIndex(), r.ownEv));
+            }
+        }
+        if (!publicView && pl.event() != null) {
+            ownApplied.add(new Applied(index, -1, pl.event()));
+        }
     }
 
     private void validate(PerceivedEvent p) {
@@ -206,7 +422,8 @@ public final class SocialMind {
                 throw new IllegalArgumentException("an observer cannot be its own teller");
             }
         }
-        if ((e.type() == EventType.MURDERED || e.type() == EventType.BANISHED_REVEALED)
+        if ((e.type() == EventType.MURDERED || e.type() == EventType.BANISHED_REVEALED
+             || e.type() == EventType.SHIELDED || e.type() == EventType.NO_MURDER && e.target() != null)
             && (alive & bit(idx(e.target()))) == 0) {
             throw new IllegalArgumentException(e.target() + " is already out of the game");
         }
@@ -274,7 +491,7 @@ public final class SocialMind {
 
     private boolean isHard(SocialEvent e) {
         return e.type() == EventType.BANISHED_REVEALED || e.type() == EventType.MURDERED
-               || resolvedRoleClaim(e, false) != null;
+               || e.type() == EventType.NO_MURDER || resolvedRoleClaim(e, false) != null;
     }
 
     /**
@@ -356,6 +573,9 @@ public final class SocialMind {
                 // says about the speaker is already in the joint, through the accusation or defence the claim made
                 // (re-read once S's role is settled), and a self-claim proved false settles the speaker. Applying
                 // a speaker-level likelihood as well would count the same fact twice.
+                if (shieldResolutions.containsKey(e.claimId())) {
+                    yield null; // a shield claim's outcome is a fact about the shield; nights carry its effect
+                }
                 ClaimRec rc = resolvedRoleClaim(e, publicView);
                 if (rc != null) {
                     boolean subjectTraitor = (rc.prop.role() == Role.TRAITOR) == e.claimTrue();
@@ -365,7 +585,7 @@ public final class SocialMind {
                         up, down, alpha, teller, wF, wT);
             }
             case BANISHED_REVEALED -> new Evidence.HardRole(idx(e.target()), e.role() == Role.TRAITOR);
-            case MURDERED -> new Evidence.Murder(idx(e.target()), alive, accusedBy.clone(), L.murderAccuserBoost());
+            case MURDERED, SHIELDED, NO_MURDER -> null; // nights are built by nightEvidence
         };
     }
 
@@ -931,7 +1151,10 @@ public final class SocialMind {
                 int settled = ev.settles();
                 double c;
                 boolean decisive = false;
-                if (settled == p) {
+                if (ev.liftWhole()) {
+                    c = contribution(with, own.logOddsWithout(ev, p));
+                    decisive = Double.isInfinite(c);
+                } else if (settled == p) {
                     double without = own.logOddsWithout(ev, p);
                     c = contribution(with, without);
                     decisive = Double.isInfinite(c);
@@ -1002,6 +1225,22 @@ public final class SocialMind {
             case BANISHED_REVEALED -> e.target() + " was banished and revealed "
                                       + (e.role() == Role.TRAITOR ? "a traitor" : "faithful");
             case MURDERED -> e.target() + " was murdered in the night";
+            case SHIELDED -> e.target() + " held a shield for the night of round " + e.round();
+            case NO_MURDER -> {
+                if (e.target() != null) {
+                    yield "no one was murdered in the night of round " + e.round() + ": the traitors aimed at "
+                          + e.target() + ", who held a shield";
+                }
+                List<String> holders = new ArrayList<>();
+                for (ShieldRec sr : shields) {
+                    if (sr.round() == e.round() && !holders.contains(name(sr.holder()))) {
+                        holders.add(name(sr.holder()) + (sr.claimId() != null ? " (claimed)" : ""));
+                    }
+                }
+                yield "no one was murdered in the night of round " + e.round()
+                      + (holders.isEmpty() ? "" : ", when " + String.join(" and ", holders)
+                                                  + " held a shield; the traitors never aim at a traitor");
+            }
         };
     }
 

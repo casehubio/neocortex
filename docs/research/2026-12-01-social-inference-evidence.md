@@ -29,6 +29,7 @@ LR means a likelihood ratio, P(event | X is a traitor) / P(event | X is faithful
 | MURDERED(V), hard part | V faithful with probability 1; everyone else renormalises | `Evidence.Murder.consistent` | Derived from rules |
 | BANISHED_REVEALED(Y, R) | Y holds R with probability 1; every earlier act involving Y is re-read through the joint | `Evidence.HardRole` | Derived from rules |
 | CLAIM_RESOLVED of a role claim "S is R" | S holds R (if true) or the other role (if false) with probability 1 | `Evidence.HardRole`, since this change | Derived from rules (was a speaker-level likelihood; see §4) |
+| NO_MURDER with a known shield, no abstention | Every assignment in which no candidate of the traitors held a known shield is impossible (one shield: its holder is faithful) | `Evidence.Night` | Derived from rules |
 | Observer's own acts | No evidence to itself | `ownEvidence` | Derived (first principles: it knows why it acted) |
 | Who voted for or defended a later-revealed traitor | Re-read exactly by the joint: the vote and defence factors are evaluated only in assignments that agree with the reveal | `RoleJoint` | Derived (consequence of the exact joint) |
 
@@ -127,7 +128,7 @@ Shapes kept: no record component, enum constant or snapshot field changed. A res
 
 | Event | Recommendation |
 |---|---|
-| Shield won or used; "no murder tonight" | **Represent next (structural).** A shielded player cannot be the victim, so the victim-choice denominator should exclude them; a night with no murder when a shield is public says the traitors targeted a shield holder. Needs a new event type, so it is an SPI addition, not made here |
+| Shield won or used; "no murder tonight" | **Done** (rationale, rule 2a). Structural, exact through the joint. Remaining free numbers: abstention rate (only if abstention is allowed) and the credence of an unproved shield claim; both unfitted. Not done: shields passed between players, and victim choice that depends on claims |
 | Recruitment (a faithful player turned traitor) | **Out of scope for the current joint.** Roles are fixed per game. Needs a hypothesis space over role histories, or a re-enumeration at each recruitment with *k* + 1 and the recruit's earlier acts re-read as faithful acts |
 | Unknown number of traitors | **Represent later (structural).** A mixture over *k* with a prior from the format; exact by enumerating each *k* |
 | "Forced" vote determined from the tally | **Represent now possible, structural.** Given vote order and the count needed, whether a vote joined an already-decided majority is arithmetic. The host sets the flag today; the module could derive it from the round's votes |

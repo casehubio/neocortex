@@ -43,7 +43,9 @@ public record SocialEvent(EventType type, int round, long time, String actor, St
                 require(target, "target");
                 Objects.requireNonNull(role, "role");
             }
-            case MURDERED -> require(target, "target");
+            case MURDERED, SHIELDED -> require(target, "target");
+            case NO_MURDER -> {
+            }
             case VOTE_CHANGED -> {
                 require(actor, "actor");
                 require(target, "target");
@@ -117,6 +119,26 @@ public record SocialEvent(EventType type, int round, long time, String actor, St
 
     public static SocialEvent claimResolved(int round, long time, String speaker, String claimId, boolean truth) {
         return new SocialEvent(EventType.CLAIM_RESOLVED, round, time, speaker, null, null, null, claimId, null, truth, null, null, true);
+    }
+
+    /** {@code holder} holds a shield on the night of {@code round}, announced to everyone before the night. */
+    public static SocialEvent shielded(int round, long time, String holder) {
+        return new SocialEvent(EventType.SHIELDED, round, time, null, holder, null, null, null, null, null, null, null, true);
+    }
+
+    /** A shield known only to its holder and {@code witnesses} before the night. */
+    public static SocialEvent shieldedPrivately(int round, long time, String holder, List<String> witnesses) {
+        return new SocialEvent(EventType.SHIELDED, round, time, null, holder, null, null, null, null, null, null, witnesses, false);
+    }
+
+    /** The night of {@code round} passed with no murder (announced to everyone). */
+    public static SocialEvent noMurder(int round, long time) {
+        return new SocialEvent(EventType.NO_MURDER, round, time, null, null, null, null, null, null, null, null, null, true);
+    }
+
+    /** The traitors' view of a failed night: they aimed at {@code target}, who survived. Private to {@code traitors}. */
+    public static SocialEvent noMurderAfterTargeting(int round, long time, String target, List<String> traitors) {
+        return new SocialEvent(EventType.NO_MURDER, round, time, null, target, null, null, null, null, null, null, traitors, false);
     }
 
     /** Copy of this event made private to the given witnesses. */

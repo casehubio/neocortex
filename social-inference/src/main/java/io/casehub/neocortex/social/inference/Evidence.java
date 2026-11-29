@@ -75,31 +75,94 @@ interface Evidence {
         }
     }
 
+    /** Whether explanations should lift this factor whole (hard part and soft part) for every player. */
+    default boolean liftWhole() {
+        return false;
+    }
+
     /**
-     * A night murder. Hard part: the victim was not a traitor. Soft part: the traitors chose the victim from
-     * the living faithful, with weight {@code 1 + beta} for those who had accused or voted against a traitor.
+     * One night. The traitors aim at one living faithful player, never at one whose real shield they know of
+     * ({@code sigma[u] == 1} and some knower of the shield, {@code traitorsKnow[u]}, is a traitor; a public shield
+     * has every bit set). The choice weight is {@code 1 + beta} for a player who has accused or voted against a
+     * traitor. A shielded target survives and no one dies.
+     *
+     * <ul>
+     *   <li>{@code victim >= 0}: the victim was faithful and not known to be shielded; L = w_v / sum over candidates.</li>
+     *   <li>{@code attempted >= 0}: no one died and the traitors' own record says whom they aimed at;
+     *       L = w_t / sum, t a candidate.</li>
+     *   <li>otherwise, no one died: K = sum over candidates of w_u·sigma_u / sum, where sigma_u is the probability that
+     *       u held a shield; L = a + (1 − a)·K if the rules allow abstention, else K (zero K is impossible).
+     *       {@code unexplained}: no surviving assignment admits K &gt; 0 without abstention, so the shield was one the
+     *       observer does not know of; held independently of role, it carries no evidence (L = 1).</li>
+     * </ul>
+     * With no shields in play the murder case is exactly the earlier victim-choice factor.
      */
-    record Murder(int victim, long aliveBefore, long[] accusedBy, double beta) implements Evidence {
+    record Night(int victim, int attempted, long aliveBefore, long[] accusedBy, double beta, double[] sigma,
+                 long[] traitorsKnow, boolean mayAbstain, double abstain, boolean unexplained) implements Evidence {
         @Override
         public int settles() {
-            return victim;
+            return victim >= 0 ? victim : attempted;
+        }
+
+        @Override
+        public boolean liftWhole() {
+            return victim < 0 && attempted < 0;
+        }
+
+        private long candidates(long mask) {
+            long knownShields = 0;
+            for (int u = 0; u < sigma.length; u++) {
+                if (sigma[u] == 1.0 && (traitorsKnow[u] & mask) != 0) {
+                    knownShields |= 1L << u;
+                }
+            }
+            return aliveBefore & ~mask & ~knownShields;
+        }
+
+        private double explained(long mask) {
+            long c = candidates(mask);
+            double sum = 0.0;
+            double hit = 0.0;
+            long rest = c;
+            while (rest != 0) {
+                int u = Long.numberOfTrailingZeros(rest);
+                rest &= rest - 1;
+                double w = weight(u, mask);
+                sum += w;
+                hit += w * sigma[u];
+            }
+            return sum > 0.0 ? hit / sum : 0.0;
         }
 
         @Override
         public boolean consistent(long mask) {
-            return !bit(mask, victim);
+            if (victim >= 0) {
+                return !bit(mask, victim) && sigma[victim] < 1.0;
+            }
+            if (attempted >= 0) {
+                return bit(candidates(mask), attempted);
+            }
+            return unexplained || mayAbstain || explained(mask) > 0.0;
         }
 
         @Override
         public double logLikelihood(long mask) {
-            double sum = 0.0;
-            long rest = aliveBefore & ~mask;
-            while (rest != 0) {
-                int u = Long.numberOfTrailingZeros(rest);
-                rest &= rest - 1;
-                sum += weight(u, mask);
+            if (victim >= 0 || attempted >= 0) {
+                int t = victim >= 0 ? victim : attempted;
+                double sum = 0.0;
+                long rest = candidates(mask);
+                while (rest != 0) {
+                    int u = Long.numberOfTrailingZeros(rest);
+                    rest &= rest - 1;
+                    sum += weight(u, mask);
+                }
+                return sum > 0.0 ? Math.log(weight(t, mask) / sum) : 0.0;
             }
-            return sum > 0.0 ? Math.log(weight(victim, mask) / sum) : 0.0;
+            if (unexplained) {
+                return 0.0;
+            }
+            double k = explained(mask);
+            return Math.log(mayAbstain ? abstain + (1.0 - abstain) * k : k);
         }
 
         private double weight(int u, long mask) {

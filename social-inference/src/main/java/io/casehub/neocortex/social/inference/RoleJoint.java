@@ -46,6 +46,56 @@ final class RoleJoint {
         return false;
     }
 
+    /** Whether a live assignment survives removing {@code remove} (factors applied earlier) and adding {@code add}. */
+    boolean admits(List<Evidence> remove, List<Evidence> add) {
+        for (int i = 0; i < masks.length; i++) {
+            if (hardAfter(i, remove, add) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int hardAfter(int i, List<Evidence> remove, List<Evidence> add) {
+        int h = hard[i];
+        for (Evidence e : remove) {
+            if (!e.consistent(masks[i])) {
+                h--;
+            }
+        }
+        for (Evidence e : add) {
+            if (!e.consistent(masks[i])) {
+                h++;
+            }
+        }
+        return h;
+    }
+
+    /** Divide {@code remove} (applied earlier) out of the joint and multiply {@code add} in. */
+    void update(List<Evidence> remove, List<Evidence> add) {
+        if (!admits(remove, add)) {
+            throw new IllegalStateException("evidence is inconsistent with every remaining role assignment");
+        }
+        for (int i = 0; i < masks.length; i++) {
+            long m = masks[i];
+            for (Evidence e : remove) {
+                if (!e.consistent(m)) {
+                    hard[i]--;
+                } else {
+                    logSoft[i] -= e.logLikelihood(m);
+                }
+            }
+            for (Evidence e : add) {
+                if (!e.consistent(m)) {
+                    hard[i]++;
+                } else {
+                    logSoft[i] += e.logLikelihood(m);
+                }
+            }
+        }
+        cachedWeights = null;
+    }
+
     void apply(Evidence e) {
         int survivors = 0;
         for (int i = 0; i < masks.length; i++) {
