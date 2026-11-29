@@ -29,6 +29,7 @@ class JunctionTreeCrossCheckTest {
         }
         double max = Math.max(1.0, c);
         double s = t.silent().t();
+        double sMax = Math.max(1.0, s); // keep both rows valid probabilities whichever way silence points
         return BayesNetworkBuilder.create("cross-check")
                 .variable("A", "F", "T").prior(0.7, 0.3)
                 .variable("B", "F", "T").prior(0.7, 0.3)
@@ -39,7 +40,7 @@ class JunctionTreeCrossCheckTest {
                 .variable("ConfBC", "YES", "NO").given("B", "C")
                 .cpt(1.0 / max, 1 - 1.0 / max, 1.0 / max, 1 - 1.0 / max, 1.0 / max, 1 - 1.0 / max, c / max, 1 - c / max)
                 .variable("SilentB", "YES", "NO").given("B")
-                .cpt(1.0 / s, 1 - 1.0 / s, 1.0, 0.0)
+                .cpt(1.0 / sMax, 1 - 1.0 / sMax, s / sMax, 1 - s / sMax)
                 .build();
     }
 

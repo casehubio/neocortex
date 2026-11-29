@@ -67,7 +67,8 @@ Each soft act contributes a factor *L*_e(*h*) that depends on the roles of the p
 | VOTE_CHANGED(X → T after S spoke) | voteChangedAfter[X, S] |
 | SILENT(X) | silent[X] |
 | CLAIM(X, "Y is a traitor/faithful") | accused[X, Y] / defended[X, Y]: a role claim is an accusation or defence made in speech |
-| CLAIM_RESOLVED(X's claim, false/true) | claimFalse[X] / claimTrue[X] |
+| CLAIM_RESOLVED(X's act claim, false/true) | claimFalse[X] / claimTrue[X] |
+| CLAIM_RESOLVED(X's role claim "S is R", false/true) | hard: S holds the other role / R. What it says about X is already in the joint through the accusation or defence the claim made |
 | BANISHED_REVEALED(Y, R) | hard: Y's role is R |
 | MURDERED(V) | hard: V ∉ *h*; soft: victim choice, below |
 
@@ -83,20 +84,22 @@ So "Dan accused Carol, then Dan was murdered" is evidence that Carol is a traito
 
 ### Table L: likelihood defaults and reasons
 
-All rows are **design choices**. No study measures these rates in *The Traitors* or any hidden-role game that I can cite. Cells: FF = faithful actor, faithful target; FT = faithful actor, traitor target; TF; TT.
+No row is fitted to game data. Each cell is labelled in `2026-12-01-social-inference-evidence.md` §2 as **bounded** (a design choice inside a range a confirmed finding allows), **direction** (the sign has published support, the size does not) or **unfitted** (no evidence). That document also lists the sources as confirmed, the events not represented, and the fitting plan. Cells: FF = faithful actor, faithful target; FT = faithful actor, traitor target; TF; TT.
 
 | Row | FF | FT | TF | TT | Reason |
 |---|---|---|---|---|---|
-| accused | 1.0 | 1.4 | 1.2 | 0.3 | Faithful players aim accusations at traitors somewhat better than chance (weak: lie detection is near chance, Bond & DePaulo 2006). Traitors accuse faithful players to deflect (1.2) and rarely accuse each other (0.3). |
-| defended | 1.0 | 0.7 | 0.8 | 2.0 | Traitors protect each other. A faithful player defending a traitor is a little less likely than defending a faithful one. A traitor defending a faithful player is slightly rarer than baseline, because traitors spend their voice on deflection. |
-| voted | 1.0 | 1.5 | 1.0 | 0.15 | Faithful votes lean toward traitors. Traitors almost never vote out a fellow traitor unless forced. |
-| votedForced | 1.0 | 1.2 | 1.0 | 0.7 | With the outcome already decided, a traitor voting out a fellow traitor is ordinary self-protection, so TT is only mildly unlikely. |
-| conferred | 1.0 | 1.0 | 1.0 | 1.8 | Traitors meet. Conferring is symmetric, and mixed pairs are baseline. |
-| voteChangedAfter (actor, speaker) | 1.0 | 1.2 | 1.0 | 1.5 | A faithful player swayed by a traitor's speech is slightly more likely, since traitors persuade. A traitor following a fellow traitor's lead is more likely again. |
-| silent | f 1.0 | | | t 1.3 | Traitors keep a low profile. The evidence is weak and equivocal. |
-| claimFalse | f 0.10 | | | t 0.35 | Faithful players are sometimes mistaken; traitors lie. Likelihood ratio 3.5. |
-| claimTrue | f 0.90 | | | t 0.65 | The complement of the row above, so a true claim is mild exculpation (ratio 0.72). |
-| murderAccuserBoost β | 1.0 | | | | An accuser of a traitor is twice as likely as another faithful player to be the night's victim. |
+| accused | 1.0 | 1.2 | 1.2 | 0.3 | A faithful accusation is a lie judgement. Bond & DePaulo (2006) found lies judged deceptive 47% of the time and truths judged truthful 61%, so a "deceptive" judgement has LR about 0.47/0.39 = 1.21: FT is **bounded** at 1.2 (was 1.4). Traitors accuse faithful players to deflect (1.2, **unfitted**) and rarely accuse each other (0.3, **direction**, size unfitted). |
+| defended | 1.0 | 0.87 | 0.8 | 2.0 | FT **bounded** by the same finding the other way: a "truthful" judgement has LR 0.61/0.53 = 1.15, and 0.87 = 1/1.15 (was 0.7). Traitors protect each other (2.0) and spend their voice on deflection rather than defending faithful players (0.8): both **unfitted**. |
+| voted | 1.0 | 1.2 | 1.0 | 0.15 | FT **bounded** (was 1.5); Kramer (2025, commentary) also reports faithful votes falling almost indiscriminately. Traitors almost never vote out a fellow traitor unless forced: **direction** (Kramer 2025: 95% of 76 votes against traitors came from faithful players), size unfitted. |
+| votedForced | 1.0 | 1.2 | 1.0 | 0.7 | With the outcome decided, a traitor voting out a fellow traitor is cheap cover, so TT is only mildly unlikely. FT **bounded**; TT **unfitted**. |
+| conferred | 1.0 | 1.0 | 1.0 | 1.8 | Traitors meet. Symmetric; mixed pairs at baseline. **Unfitted**. |
+| voteChangedAfter (actor, speaker) | 1.0 | 1.2 | 1.0 | 1.5 | A faithful player swayed by a traitor's speech is slightly more likely; a traitor following a fellow traitor's lead more likely again. **Unfitted**. |
+| silent | f 1.0 | | | t 0.9 | Was 1.3 ("traitors keep a low profile"), which contradicts the one confirmed finding: in text Mafia the hidden team spoke more (Ibraheem, Gates, DeNero & Griffiths 2020). **Direction**, size unfitted (range 0.75–1.0). |
+| claimFalse (act claims) | f 0.10 | | | t 0.35 | Faithful players are sometimes mistaken; traitors lie. LR 3.5. **Unfitted**. A role claim's resolution no longer uses this row (see the event table above). |
+| claimTrue (act claims) | f 0.90 | | | t 0.65 | The complement of the row above (LR 0.72). **Unfitted**. |
+| murderAccuserBoost β | 1.0 | | | | An accuser of a traitor is twice as likely as another faithful player to be the night's victim. **Unfitted**. |
+
+Why the faithful-actor cells are held near 1: the evidence says human detection of deceit is close to chance, so a human-like faithful player's accusation carries little about its target. How far a particular character departs from that is the job of the biases (rule 5), not of a sharper table. A host that has logged games supplies its own table through `DyadLikelihood.fromCounts` and `MonadLikelihood.fromCounts` (Jeffreys posterior means of each act's rate per opportunity), passed in `InferenceParameters`.
 
 The convergence test generates acts by rejection-sampling from this same table. That shows the ideal observer converges when the table is correct (`ConvergenceTest`: after 600 acts both traitors are above 0.9 and every faithful player below 0.1). It says nothing about whether the table matches real play.
 
@@ -313,7 +316,8 @@ The observer is never signalled about itself. Testimony yields no signals, becau
 - **Positive act claims** are contradicted only by explicit resolution.
 - **Testimony about hard events** is treated as fact.
 - **Trust** is driven by witnessed events only, and its asymmetry constants are not fitted.
-- **Every likelihood is unfitted.** The obvious next step is to fit table L to logged games by maximum likelihood, since the joint gives the probability of every logged act.
+- **Every likelihood is unfitted.** Some are now bounded or signed by evidence (table L). The fitting plan, with what to log, the estimator, sample sizes and a calibration check, is in `2026-12-01-social-inference-evidence.md` §6.
+- **Unrepresented Traitors events** (shields, recruitment, an unknown number of traitors, tally-derived forced votes) and a recommendation for each: same document, §5.
 
 ---
 
@@ -345,6 +349,16 @@ Not connected:
 
 ---
 
+## 13. Changes on 2026-11-29
+
+- Role-claim resolution made structural. "S is a traitor" proving false is the fact that S is faithful, applied as hard evidence about S. The old speaker-level factor counted the same fact twice when S was also revealed, and read a self-claim "I am faithful" proved false as a 3.5-fold rise instead of certainty (`EvidenceBasisTest`).
+- Faithful-actor cells bounded by Bond & DePaulo (2006): accused FT 1.4 → 1.2, voted FT 1.5 → 1.2, defended FT 0.7 → 0.87.
+- Silence reversed to match Ibraheem et al. (2020): silent t 1.3 → 0.9.
+- Fitting hook added: `DyadLikelihood.fromCounts`, `MonadLikelihood.fromCounts`. No record shape, enum or snapshot field changed.
+- An independent brute-force enumeration now checks murder (hard and victim-choice parts), reveal, accusation, vote and defence factors to 1e-12.
+
+---
+
 ## References
 
 Asch, S. E. (1946). Forming impressions of personality. *Journal of Abnormal and Social Psychology*, 41, 258–290.
@@ -353,7 +367,7 @@ Baker, C. L., Jara-Ettinger, J., Saxe, R., & Tenenbaum, J. B. (2017). Rational q
 
 Baker, C. L., Saxe, R., & Tenenbaum, J. B. (2009). Action understanding as inverse planning. *Cognition*, 113, 329–349.
 
-Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. *Personality and Social Psychology Review*, 10, 214–234.
+Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. *Personality and Social Psychology Review*, 10, 214–234. (54% overall; lies judged deceptive 47%, truths judged truthful 61%.)
 
 Bovens, L., & Hartmann, S. (2003). *Bayesian Epistemology*. Oxford University Press.
 
@@ -363,7 +377,11 @@ Edwards, W. (1968). Conservatism in human information processing. In B. Kleinmun
 
 Grether, D. M. (1980). Bayes rule as a descriptive model: the representativeness heuristic. *Quarterly Journal of Economics*, 95, 537–557.
 
+Ibraheem, S., Gates, V., DeNero, J., & Griffiths, T. (2020). Investigating the behavior of malicious actors through the game of Mafia. *Proceedings of the Annual Meeting of the Cognitive Science Society*.
+
 Ibrahim, J. G., & Chen, M.-H. (2000). Power prior distributions for regression models. *Statistical Science*, 15, 46–60.
+
+Kramer, R. (2025). Voting in *The Traitors* (commentary). *The Conversation*. Not peer reviewed.
 
 Levine, T. R. (2014). Truth-default theory (TDT): a theory of human deception and deception detection. *Journal of Language and Social Psychology*, 33, 378–392.
 
@@ -381,4 +399,4 @@ Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 67
 
 ## Citation checks
 
-The citations in this document were checked by web search on 2026-11-28, and again, with the code and the other rationale documents, on 2026-11-29. The results, the corrections made and what could not be checked are recorded once, in `2026-11-29-citation-audit.md`.
+The citations in this document were checked by web search on 2026-11-28, and again, with the code and the other rationale documents, on 2026-11-29. The sources added for table L (Bond & DePaulo's lie/truth split, Ibraheem et al. 2020, Kramer 2025) were confirmed by search on 2026-11-29 and are listed, with what was seen of each, in `2026-12-01-social-inference-evidence.md` §3. The results, the corrections made and what could not be checked are recorded once, in `2026-11-29-citation-audit.md`.

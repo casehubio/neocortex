@@ -67,7 +67,12 @@ class BiasTest {
         SocialMind primed = Games.faithful("Alice", ideal.withBias(new InferenceBias(0.0, 0.0, 0.0, 1.0)));
         idealMind.witness(silent(1, 1, "Bob"));
         primed.witness(silent(1, 1, "Bob"));
-        assertThat(primed.roleBeliefs().pTraitor("Bob")).isGreaterThan(idealMind.roleBeliefs().pTraitor("Bob"));
+        // Silence is weak evidence (its direction is set by the table); primacy makes the first piece move more.
+        double prior = logit(2.0 / 7.0);
+        double movedIdeal = Math.abs(logit(idealMind.roleBeliefs().pTraitor("Bob")) - prior);
+        double movedPrimed = Math.abs(logit(primed.roleBeliefs().pTraitor("Bob")) - prior);
+        assertThat(movedIdeal).isPositive();
+        assertThat(movedPrimed).isGreaterThan(movedIdeal * 1.2);
     }
 
     private static double logit(double p) {

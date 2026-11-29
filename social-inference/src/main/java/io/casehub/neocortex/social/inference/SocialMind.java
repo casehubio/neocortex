@@ -151,7 +151,7 @@ public final class SocialMind {
 
         // Build every factor first, check none is impossible, then commit.
         Evidence ownEv = ownEvidence(e, teller);
-        Evidence pubEv = witnessed && e.publicEvent() ? baseEvidence(e, -1, 0, 0, accusedByPub, 1.0, 1.0, 1.0) : null;
+        Evidence pubEv = witnessed && e.publicEvent() ? baseEvidence(e, -1, 0, 0, accusedByPub, 1.0, 1.0, 1.0, true) : null;
         if (ownEv != null && !admits(own, ownEv)) {
             throw new IllegalStateException("event contradicts what the observer knows: " + e);
         }
@@ -264,16 +264,32 @@ public final class SocialMind {
             wF = tau * params.testimony().faithfulWeight();
             wT = -tau * params.testimony().traitorInversion();
         }
-        Evidence base = baseEvidence(e, teller, wF, wT, accusedByOwn, up, down, 1.0);
+        Evidence base = baseEvidence(e, teller, wF, wT, accusedByOwn, up, down, 1.0, false);
         if (base == null || isHard(e) || b.confirmation() == 0.0 && b.primacy() == 0.0) {
             return base;
         }
         double alpha = momentAlpha(base);
-        return alpha == 1.0 ? base : baseEvidence(e, teller, wF, wT, accusedByOwn, up, down, alpha);
+        return alpha == 1.0 ? base : baseEvidence(e, teller, wF, wT, accusedByOwn, up, down, alpha, false);
     }
 
-    private static boolean isHard(SocialEvent e) {
-        return e.type() == EventType.BANISHED_REVEALED || e.type() == EventType.MURDERED;
+    private boolean isHard(SocialEvent e) {
+        return e.type() == EventType.BANISHED_REVEALED || e.type() == EventType.MURDERED
+               || resolvedRoleClaim(e, false) != null;
+    }
+
+    /**
+     * The role claim that a {@link EventType#CLAIM_RESOLVED} event settles, or null when the event resolves an act
+     * claim or a claim this view never heard. In the public view only a public claim counts.
+     */
+    private ClaimRec resolvedRoleClaim(SocialEvent e, boolean publicView) {
+        if (e.type() != EventType.CLAIM_RESOLVED) {
+            return null;
+        }
+        ClaimRec c = claims.get(e.claimId());
+        if (c == null || c.prop.kind() != Proposition.Kind.ROLE || publicView && !c.publicClaim) {
+            return null;
+        }
+        return c;
     }
 
     private double clampAlpha(double a) {
@@ -314,7 +330,7 @@ public final class SocialMind {
 
     /** The likelihood factor for an event, or null if the event carries no role evidence. */
     private Evidence baseEvidence(SocialEvent e, int teller, double wF, double wT, long[] accusedBy,
-                                  double up, double down, double alpha) {
+                                  double up, double down, double alpha, boolean publicView) {
         LikelihoodTable L = params.likelihoods();
         int a = e.actor() != null ? idx(e.actor()) : -1;
         return switch (e.type()) {
@@ -335,8 +351,19 @@ public final class SocialMind {
                 yield new Evidence.Dyad(a, idx(pr.subject()), pr.role() == Role.TRAITOR ? L.accused() : L.defended(),
                         up, down, alpha, teller, wF, wT);
             }
-            case CLAIM_RESOLVED -> new Evidence.Monad(a, e.claimTrue() ? L.claimTrue() : L.claimFalse(),
-                    up, down, alpha, teller, wF, wT);
+            case CLAIM_RESOLVED -> {
+                // Structural: "S is R" proving true or false is the fact that S holds R or the other role. What it
+                // says about the speaker is already in the joint, through the accusation or defence the claim made
+                // (re-read once S's role is settled), and a self-claim proved false settles the speaker. Applying
+                // a speaker-level likelihood as well would count the same fact twice.
+                ClaimRec rc = resolvedRoleClaim(e, publicView);
+                if (rc != null) {
+                    boolean subjectTraitor = (rc.prop.role() == Role.TRAITOR) == e.claimTrue();
+                    yield new Evidence.HardRole(idx(rc.prop.subject()), subjectTraitor);
+                }
+                yield new Evidence.Monad(a, e.claimTrue() ? L.claimTrue() : L.claimFalse(),
+                        up, down, alpha, teller, wF, wT);
+            }
             case BANISHED_REVEALED -> new Evidence.HardRole(idx(e.target()), e.role() == Role.TRAITOR);
             case MURDERED -> new Evidence.Murder(idx(e.target()), alive, accusedBy.clone(), L.murderAccuserBoost());
         };

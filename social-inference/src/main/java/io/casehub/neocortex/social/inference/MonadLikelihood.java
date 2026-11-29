@@ -8,6 +8,11 @@ public record MonadLikelihood(double f, double t) {
         }
     }
 
+    /** A row fitted from logged games; see {@link DyadLikelihood#fromCounts}. */
+    public static MonadLikelihood fromCounts(long fActs, long fChances, long tActs, long tChances) {
+        return new MonadLikelihood(DyadLikelihood.rate(fActs, fChances), DyadLikelihood.rate(tActs, tChances));
+    }
+
     double value(boolean traitor) {
         return traitor ? t : f;
     }

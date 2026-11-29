@@ -37,13 +37,16 @@ class RobustnessAndPerformanceTest {
                     case 7 -> SocialEvent.silent(round, time, a);
                     case 8 -> {
                         String id = "c" + (claim++);
-                        openClaims.add(new String[]{id, a});
-                        yield SocialEvent.publicClaim(round, time, a, id, Proposition.role(b, rnd.nextBoolean() ? Role.TRAITOR : Role.FAITHFUL));
+                        Role claimed = rnd.nextBoolean() ? Role.TRAITOR : Role.FAITHFUL;
+                        openClaims.add(new String[]{id, a, b, claimed.name()});
+                        yield SocialEvent.publicClaim(round, time, a, id, Proposition.role(b, claimed));
                     }
                     case 9 -> {
                         if (openClaims.isEmpty()) yield null;
                         String[] c = openClaims.remove(0);
-                        yield SocialEvent.claimResolved(round, time, c[1], c[0], rnd.nextBoolean());
+                        // A role claim resolves by the truth: its resolution is the subject's role (structural).
+                        boolean truth = traitors.contains(c[2]) == Role.valueOf(c[3]).equals(Role.TRAITOR);
+                        yield SocialEvent.claimResolved(round, time, c[1], c[0], truth);
                     }
                     case 10 -> {
                         // Murder a living faithful player, keeping at least 3 alive faithful.

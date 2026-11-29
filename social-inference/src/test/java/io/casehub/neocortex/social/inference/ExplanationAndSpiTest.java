@@ -36,7 +36,7 @@ class ExplanationAndSpiTest {
         SocialInference si = new InMemorySocialInference();
         si.register("Alice", Games.SETUP, ObserverKnowledge.faithful("Alice"), InferenceParameters.ideal());
         si.register("Dan", Games.SETUP, ObserverKnowledge.faithful("Dan"), InferenceParameters.ideal());
-        si.witness("Alice", silent(1, 1, "Bob"));
+        si.witness("Alice", accused(1, 1, "Bob", "Alice"));
         assertThat(si.roleBeliefs("Dan").pTraitor("Bob")).isEqualTo(2.0 / 7.0, org.assertj.core.api.Assertions.within(1e-12));
         assertThat(si.roleBeliefs("Alice").pTraitor("Bob")).isGreaterThan(2.0 / 7.0);
         assertThat(si.explainAll("Alice", 2)).first().satisfies(e -> assertThat(e.subject()).isEqualTo("Bob"));

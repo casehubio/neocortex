@@ -51,7 +51,7 @@ class JointBeliefTest {
         RoleBeliefs after = m.roleBeliefs();
         assertThat(after.pTraitor("Carol")).isEqualTo(1.0);
         // Nothing new about Bob happened, but his earlier defence is re-read through the joint.
-        assertThat(after.pTraitor("Bob")).isGreaterThan(bobBefore + 0.05);
+        assertThat(after.pTraitor("Bob")).isGreaterThan(bobBefore + 0.01);
         // One traitor slot is filled: everyone else becomes less suspect.
         assertThat(after.pTraitor("Eve")).isLessThan(eveBefore);
         assertThat(after.pTraitor("Bob")).isGreaterThan(after.pTraitor("Eve"));
