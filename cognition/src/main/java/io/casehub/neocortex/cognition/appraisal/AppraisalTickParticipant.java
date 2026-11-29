@@ -727,11 +727,9 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     }
 
     private List<MindMapNode> loadDriveIntensityNodes(String agentId, String tenantId) {
-        return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
-                           .stream()
-                           .filter(n -> DRIVE_INTENSITY_KIND.equals(n.properties().get("cognitiveKind")))
-                           .filter(n -> agentId.equals(n.properties().get("agent-id")))
-                           .toList();
+        return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                .withPropertyFilter("cognitiveKind", DRIVE_INTENSITY_KIND)
+                .withPropertyFilter("agent-id", agentId));
     }
 
     private List<io.casehub.neocortex.memory.Memory> buildActiveConcerns(
@@ -751,10 +749,10 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
                     null, null, null, null, null));
         }
 
-        var goalNodes = mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.GOAL));
+        var goalNodes = mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.GOAL)
+                .withPropertyFilter("status", "active")
+                .withPropertyFilter("agent-id", agentId));
         for (var node : goalNodes) {
-            if (!"active".equals(node.properties().get("status"))) continue;
-            if (!agentId.equals(node.properties().get("agent-id"))) continue;
             concerns.add(new io.casehub.neocortex.memory.Memory(
                     node.name(), io.casehub.neocortex.memory.Subject.of("goal", node.name()),
                     CONCERN_DOMAIN, tenantId, "", node.name(), Map.of(), now, conf,

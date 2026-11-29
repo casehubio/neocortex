@@ -721,10 +721,8 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     }
 
     private List<MindMapNode> loadGraduatedNodes(String tenantId) {
-        return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
-                           .stream()
-                           .filter(n -> n.property("source-memory-id").isPresent())
-                           .toList();
+        return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                .withRequiredProperty("source-memory-id"));
     }
 
     /** Every memory already held as evidence by a node (its first source and its recent sources). */

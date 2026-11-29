@@ -21,11 +21,11 @@ public class MindMapDriveSource implements DriveSource {
 
     @Override
     public DriveIntensity evaluate(String agentId, String tenantId) {
-        var nodes = mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE));
+        var nodes = mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                .withPropertyFilter("cognitiveKind", DRIVE_INTENSITY_KIND)
+                .withPropertyFilter("agent-id", agentId)
+                .withPropertyFilter("drive-type", axis.name()));
         for (var node : nodes) {
-            if (!DRIVE_INTENSITY_KIND.equals(node.properties().get("cognitiveKind"))) {continue;}
-            if (!agentId.equals(node.properties().get("agent-id"))) {continue;}
-            if (!axis.name().equals(node.properties().get("drive-type"))) {continue;}
             double intensity   = parseDouble(node.properties().get("intensity"), 0.4);
             String description = node.properties().getOrDefault("description", axis.name().toLowerCase());
             return new DriveIntensity(axis, Math.clamp(intensity, 0.0, 1.0), description);

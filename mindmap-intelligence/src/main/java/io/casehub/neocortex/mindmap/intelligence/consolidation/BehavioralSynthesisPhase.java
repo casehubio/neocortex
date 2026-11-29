@@ -368,12 +368,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     }
 
     private List<MindMapNode> findUnprocessedGraduated(String tenantId) {
-        List<MindMapNode> cognitive = store.search(
+        return store.search(
                 MindMapQuery.of(tenantId, 2000)
-                            .withType(SubgraphTypes.COGNITIVE));
-
-        return cognitive.stream()
-                        .filter(n -> n.property("source-memory-id").isPresent())
+                            .withType(SubgraphTypes.COGNITIVE)
+                            .withRequiredProperty("source-memory-id"))
+                        .stream()
                         .filter(n -> unlearnedObservations(n) > 0)
                         .limit(maxPerPass)
                         .toList();
@@ -388,11 +387,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                              String dominantInput,
                                              ConvergenceType convergence) {
         Optional<MindMapNode> existing = store.search(
-                                                      MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL))
+                                                      MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                                              .withPropertyFilter("caps-node-id", attractor.nodeId())
+                                                              .withPropertyFilter("agent-id", agentId)
+                                                              .withPropertyFilter("dominant-input", dominantInput))
                                               .stream()
-                                              .filter(n -> attractor.nodeId().equals(n.property("caps-node-id").orElse(null)))
-                                              .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
-                                              .filter(n -> dominantInput.equals(n.property("dominant-input").orElse("")))
                                               .findFirst();
 
         if (existing.isPresent()) {
@@ -478,10 +477,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     }
 
     void selectForPrompt(String tenantId, String agentId, int topK) {
-        List<MindMapNode> all = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL))
+        List<MindMapNode> all = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                             .withTraits(Set.of(CAPS_GENERATED_TRAIT))
+                                             .withPropertyFilter("agent-id", agentId))
                                      .stream()
-                                     .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
-                                     .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                                      .sorted(java.util.Comparator.comparingDouble(BehavioralSynthesisPhase::strengthOf).reversed()
                                                                  .thenComparing(MindMapNode::id))
                                      .toList();
@@ -687,10 +686,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
     private Set<String> loadExistingAttractorNodeIds(String tenantId) {
         return store.search(
-            MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL))
+            MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                    .withRequiredProperty("caps-node-id"))
             .stream()
-            .map(n -> n.property("caps-node-id"))
-            .flatMap(Optional::stream)
+            .map(n -> n.property("caps-node-id").orElseThrow())
             .collect(Collectors.toCollection(HashSet::new));
     }
 
@@ -700,10 +699,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     private void mergeDriveIntensities(Map<String, Double> combinedActivations,
                                        String agentId, String tenantId) {
         var cognitiveNodes = store.search(
-                MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE));
+                MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                        .withPropertyFilter("cognitiveKind", "drive-intensity")
+                        .withPropertyFilter("agent-id", agentId));
         for (var node : cognitiveNodes) {
-            if (!"drive-intensity".equals(node.properties().get("cognitiveKind"))) {continue;}
-            if (!agentId.equals(node.properties().get("agent-id"))) {continue;}
 
             String driveType = node.properties().get("drive-type");
             if (driveType == null) {continue;}

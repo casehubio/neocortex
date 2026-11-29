@@ -111,10 +111,10 @@ public final class EmotionRegulationMindMapAdapter {
      * @return how many were removed
      */
     static int pruneHistory(MindMapStore store, String agentId, String tenantId, int keep) {
-        var nodes = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+        var nodes = store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                                .withPropertyFilter("cognitiveKind", COGNITIVE_KIND)
+                                .withPropertyFilter("agent-id", agentId))
                          .stream()
-                         .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
-                         .filter(n -> agentId.equals(n.properties().get("agent-id")))
                          .sorted(Comparator.comparing((MindMapNode n) -> n.properties().getOrDefault("timestamp", ""))
                                            .thenComparing(MindMapNode::id)
                                            .reversed())
@@ -134,10 +134,10 @@ public final class EmotionRegulationMindMapAdapter {
     public static List<EmotionRegulationResult> loadHistory(MindMapStore store,
                                                              String agentId, String tenantId,
                                                              int limit) {
-        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                        .withPropertyFilter("cognitiveKind", COGNITIVE_KIND)
+                        .withPropertyFilter("agent-id", agentId))
                 .stream()
-                .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
-                .filter(n -> agentId.equals(n.properties().get("agent-id")))
                 .sorted(Comparator.comparing(
                         (MindMapNode n) -> n.properties().getOrDefault("timestamp", ""))
                         .reversed())
@@ -148,11 +148,9 @@ public final class EmotionRegulationMindMapAdapter {
 
     public static java.util.Map<String, SourceOutcomeSummary> loadOutcomeSummaryBySource(
             MindMapStore store, String agentId, String tenantId, int episodeLimit) {
-        var nodes = store.search(MindMapQuery.of(tenantId, episodeLimit).withType(SubgraphTypes.COGNITIVE))
-                         .stream()
-                         .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
-                         .filter(n -> agentId.equals(n.properties().get("agent-id")))
-                         .toList();
+        var nodes = store.search(MindMapQuery.of(tenantId, episodeLimit).withType(SubgraphTypes.COGNITIVE)
+                                .withPropertyFilter("cognitiveKind", COGNITIVE_KIND)
+                                .withPropertyFilter("agent-id", agentId));
 
         var bySource = new HashMap<String, java.util.List<Double>>();
         for (var node : nodes) {
@@ -183,12 +181,11 @@ public final class EmotionRegulationMindMapAdapter {
                                                        String agentId, String tenantId,
                                                        io.casehub.neocortex.cognitive.EmotionType emotionType,
                                                        int limit, Instant fallbackNow) {
-        String emotionName = emotionType.name();
-        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                        .withPropertyFilter("cognitiveKind", COGNITIVE_KIND)
+                        .withPropertyFilter("agent-id", agentId)
+                        .withPropertyFilter("dominantEmotionType", emotionType.name()))
                     .stream()
-                    .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
-                    .filter(n -> agentId.equals(n.properties().get("agent-id")))
-                    .filter(n -> emotionName.equals(n.properties().get("dominantEmotionType")))
                     .sorted(Comparator.comparing(
                                               (MindMapNode n) -> n.properties().getOrDefault("timestamp", ""))
                                       .reversed())
@@ -206,12 +203,11 @@ public final class EmotionRegulationMindMapAdapter {
                                                             String agentId, String tenantId,
                                                             io.casehub.neocortex.cognitive.EmotionType emotionType,
                                                             int limit) {
-        String emotionName = emotionType.name();
-        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE))
+        return store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)
+                        .withPropertyFilter("cognitiveKind", COGNITIVE_KIND)
+                        .withPropertyFilter("agent-id", agentId)
+                        .withPropertyFilter("dominantEmotionType", emotionType.name()))
                     .stream()
-                    .filter(n -> COGNITIVE_KIND.equals(n.properties().get("cognitiveKind")))
-                    .filter(n -> agentId.equals(n.properties().get("agent-id")))
-                    .filter(n -> emotionName.equals(n.properties().get("dominantEmotionType")))
                     .sorted(Comparator.comparing(
                                               (MindMapNode n) -> n.properties().getOrDefault("timestamp", ""))
                                       .reversed())

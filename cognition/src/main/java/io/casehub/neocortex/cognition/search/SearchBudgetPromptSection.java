@@ -101,10 +101,10 @@ public class SearchBudgetPromptSection implements CognitionPromptRenderer {
     private @Nullable String readCrystallisedProse(String agentId, String tenantId, String propertyKey) {
         if (mindMapStore == null) return null;
         return mindMapStore.search(MindMapQuery.of(tenantId, 10)
-                                               .withType(SubgraphTypes.COGNITIVE))
+                                               .withType(SubgraphTypes.COGNITIVE)
+                                               .withTraits(Set.of(GENERATED_TRAIT))
+                                               .withPropertyFilter("agent-id", agentId))
                            .stream()
-                           .filter(n -> n.traits().contains(GENERATED_TRAIT))
-                           .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                            .findFirst()
                            .flatMap(n -> n.property(propertyKey))
                            .filter(d -> !d.isBlank())

@@ -155,10 +155,9 @@ public class CuriosityDescriptionGenerationPhase implements ConsolidationPhase {
 
     private void crystallise(String agentId, String tenantId, String description) {
         var existing = store.search(MindMapQuery.of(tenantId, 10)
-                        .withTraits(Set.of(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED)))
+                        .withTraits(Set.of(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED))
+                        .withPropertyFilter("agent-id", agentId))
                 .stream()
-                .filter(n -> n.traits().contains(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED))
-                .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                 .findFirst();
 
         if (existing.isPresent()) {

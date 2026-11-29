@@ -161,10 +161,9 @@ public class SearchBudgetDescriptionGenerationPhase implements ConsolidationPhas
     private void crystallise(String agentId, String tenantId, String description,
                              @Nullable String extremeDescription, @Nullable String constrainedDescription) {
         var existing = store.search(MindMapQuery.of(tenantId, 10)
-                        .withTraits(Set.of(GENERATED_TRAIT)))
+                        .withTraits(Set.of(GENERATED_TRAIT))
+                        .withPropertyFilter("agent-id", agentId))
                 .stream()
-                .filter(n -> n.traits().contains(GENERATED_TRAIT))
-                .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                 .findFirst();
 
         var props = new java.util.HashMap<String, String>();

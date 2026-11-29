@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class CuriosityPromptSection implements CognitionPromptRenderer {
 
@@ -89,10 +90,10 @@ public class CuriosityPromptSection implements CognitionPromptRenderer {
     private @Nullable String readCrystallisedProse(String agentId, String tenantId) {
         if (mindMapStore == null) {return null;}
         return mindMapStore.search(MindMapQuery.of(tenantId, 10)
-                                               .withType(SubgraphTypes.COGNITIVE))
+                                               .withType(SubgraphTypes.COGNITIVE)
+                                               .withTraits(Set.of(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED))
+                                               .withPropertyFilter("agent-id", agentId))
                            .stream()
-                           .filter(n -> n.traits().contains(ConsolidationTraits.CURIOSITY_DESCRIPTION_GENERATED))
-                           .filter(n -> agentId.equals(n.property("agent-id").orElse(null)))
                            .findFirst()
                            .flatMap(n -> n.property("description"))
                            .filter(d -> !d.isBlank())

@@ -173,7 +173,7 @@ class AppraisalFixesTest {
     @Test
     void relationalBiasingClampsAboveOne() {
         // trust = -1.0, rejection scale = -0.2 → 0.9 * (1 + 1.0 * 0.2) = 0.9 * 1.2 = 1.08
-        var schema = new RelationalSchema("target1", "enemy", -1.0, 0.0, 0.0, null);
+        var schema = new RelationalSchema("target1", "enemy", -1.0, 0.0, 0.0, 0.0, null);
         var activations = List.of(new SituationActivation("rejection", 0.9));
 
         var result = RelationalBiasing.apply(schema, activations);
@@ -192,7 +192,7 @@ class AppraisalFixesTest {
         // For negative result: need trust * scale < -1 → not possible with max trust=1 and max scale=0.3
         // But biased values should still be >= 0. The clamp protects against future scale changes.
         // Use what we can: verify the returned value is never negative
-        var schema = new RelationalSchema("target1", "enemy", -1.0, 0.0, 0.0, null);
+        var schema = new RelationalSchema("target1", "enemy", -1.0, 0.0, 0.0, 0.0, null);
         var activations = List.of(
                 new SituationActivation("secure_attachment", 0.9),
                 new SituationActivation("rejection", 0.9),
