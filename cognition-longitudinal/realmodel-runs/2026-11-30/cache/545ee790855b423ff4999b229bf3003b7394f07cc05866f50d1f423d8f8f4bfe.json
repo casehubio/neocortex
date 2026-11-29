@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\"narrative\": \"My old dog, fourteen years of her, is gone. The house feels hollowed out before I've even let myself think it through. There's a heavy, sinking ache in my chest, and a part of me keeps reaching for her, expecting the familiar weight at my feet that isn't there. I want to stay close to whatever is left of her and to the people who knew her, and I don't want to face the emptiness alone.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"memories of her and comfort from those close to me\", \"avoidance\": \"the empty space where she used to be\", \"attending\": \"the absence she left behind\"}}",
+  "latencyMs" : 6510,
+  "apiMs" : 2284,
+  "inputTokens" : 3388,
+  "outputTokens" : 310,
+  "costUsd" : 3.7868E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

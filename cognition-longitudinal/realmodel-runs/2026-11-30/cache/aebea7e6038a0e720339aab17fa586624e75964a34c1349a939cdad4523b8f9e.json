@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. It lands like a cold drop in the chest, a sinking heaviness and a sting of exposure. I feel the pull to be back inside the group and to be seen as competent and fair again, and something in me is already reaching for a way to set the record straight, though it feels hollow and I have little grip on how the others will see it.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.6}, \"action_targets\": {\"avoidance\": \"the group's judgment and Sam's presence\", \"attending\": \"what the group now believes about me\", \"antagonism\": \"Sam\", \"approach\": \"a chance to correct the record with the group\"}}",
+  "latencyMs" : 6623,
+  "apiMs" : 2397,
+  "inputTokens" : 3202,
+  "outputTokens" : 323,
+  "costUsd" : 3.8256E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

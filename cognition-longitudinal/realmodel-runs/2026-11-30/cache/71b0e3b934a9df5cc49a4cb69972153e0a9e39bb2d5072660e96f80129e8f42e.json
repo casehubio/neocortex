@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and I feel it as a small, hot tightening rather than anything grand. I don't have much pull toward belonging or proving myself right now, but there's a flicker of wanting to hold my ground and not be cut down in front of the room. Mostly I'm left wondering why Mara did it, which keeps a thread of curiosity tugging at me.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.45, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"the public exposure of being mocked\", \"attending\": \"Mara's motives and what the room is reacting to\", \"dominance\": \"reasserting my standing in the exchange\"}}",
+  "latencyMs" : 6392,
+  "apiMs" : 2240,
+  "inputTokens" : 3190,
+  "outputTokens" : 315,
+  "costUsd" : 4.8864E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

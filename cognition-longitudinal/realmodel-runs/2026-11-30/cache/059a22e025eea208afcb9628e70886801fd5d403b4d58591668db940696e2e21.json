@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Sam's eyes on my outfit, then that flat little 'interesting choice' — I feel a small prickle of being looked at and found wanting, but mostly a curious pull to know what they meant by it. My footing feels a little unsteady, and I want to understand where they're coming from rather than retreat or fight.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"approach\": \"asking Sam what they meant\"}}",
+  "latencyMs" : 6342,
+  "apiMs" : 2022,
+  "inputTokens" : 3197,
+  "outputTokens" : 270,
+  "costUsd" : 3.5582E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

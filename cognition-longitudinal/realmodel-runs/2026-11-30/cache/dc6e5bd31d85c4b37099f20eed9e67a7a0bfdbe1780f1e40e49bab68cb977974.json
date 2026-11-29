@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old friend is gone. Fourteen years of being the one who was always there, and now the house is going to feel wrong for a while. There's a heavy, hollow ache under my ribs, and part of me keeps reaching for the familiar warmth that isn't coming back. I want to be near the people who love me and let them help carry this, even as I feel a restless urge to do something with my hands.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.08, \"novelty\": 0.2, \"urgency\": 0.35, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who can share this loss with me\", \"avoidance\": \"the empty space where the dog used to be\", \"attending\": \"the memories of fourteen years together\"}}",
+  "latencyMs" : 6515,
+  "apiMs" : 2441,
+  "inputTokens" : 3285,
+  "outputTokens" : 306,
+  "costUsd" : 3.7451000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

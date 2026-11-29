@@ -117,10 +117,13 @@ public class LlmDeductiveGoalFormationStrategy implements DeductiveGoalFormation
         var sb = new StringBuilder();
 
         sb.append("Drives:\n");
-        context.driveProfile().drives().forEach((axis, intensity) ->
-                sb.append("- ").append(axis.name()).append(": ")
-                        .append(String.format("%.2f", intensity.intensity()))
-                        .append(" (").append(intensity.trigger()).append(")\n"));
+        // In key order: the drive profile holds an unordered map, whose iteration order differs from one
+        // JVM to the next, and the same state must give the same prompt.
+        context.driveProfile().drives().entrySet().stream()
+                .sorted(java.util.Comparator.comparing(e -> e.getKey().name()))
+                .forEach(e -> sb.append("- ").append(e.getKey().name()).append(": ")
+                        .append(String.format(java.util.Locale.ROOT, "%.2f", e.getValue().intensity()))
+                        .append(" (").append(e.getValue().trigger()).append(")\n"));
 
         if (context.disposition() != null) {
             var d = context.disposition();

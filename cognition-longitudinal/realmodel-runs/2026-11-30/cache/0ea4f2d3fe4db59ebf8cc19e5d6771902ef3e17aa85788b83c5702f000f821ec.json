@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, my dog. Fourteen years, and he's gone this morning. There's a heavy, hollow ache in my chest, the kind that makes everything else feel far away. I keep reaching for the people and the routines that held him in our life, and wishing someone were here to share it with me.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.02, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who can share this grief\", \"attending\": \"memories of the dog and the loss\"}}",
+  "latencyMs" : 6127,
+  "apiMs" : 1989,
+  "inputTokens" : 3262,
+  "outputTokens" : 255,
+  "costUsd" : 4.7304E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

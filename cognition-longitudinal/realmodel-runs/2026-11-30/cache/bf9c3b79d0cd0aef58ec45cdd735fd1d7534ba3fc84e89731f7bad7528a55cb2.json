@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"My chest tightens and my stomach drops, as if the ground under the friendship has given way. I keep replaying what Sam said to the others and wondering who believed it, and I feel exposed and small in front of the group, with no way to set the record straight. Part of me wants to pull back, go quiet, and stop being seen at all.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.2,\n    \"novelty\": 0.5,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.5,\n    \"external-standards\": 0.2,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group and being seen by them\",\n    \"rejection\": \"Sam\",\n    \"attending\": \"what Sam said about me and how the group is responding\"\n  }\n}\n```",
+  "latencyMs" : 9433,
+  "apiMs" : 5807,
+  "inputTokens" : 3389,
+  "outputTokens" : 1064,
+  "costUsd" : 7.5569E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

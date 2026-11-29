@@ -1,0 +1,1031 @@
+[ {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.1,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "My dog is gone. Fourteen years of her, every morning and every evening, and now the house is wrong in a way I can feel in my chest. There's a heaviness, a hollow where the routine used to be, and an ache that wants someone near, wants to not be alone with it.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years of her, every morning and every evening, and now the house is wrong in a way I can feel in my chest. There's a heaviness, a hollow where the routine used to be, and an ache that wants someone near, wants to not be alone with it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people close to me, for comfort and company\", \"attending\": \"the loss and the empty space she left behind\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Oh, no. Fourteen years, and she's gone this morning. My chest tightens and there's a heavy, hollow ache where her presence used to be, the quiet of the house feeling wrong. I keep reaching for the sense of her being near, and it isn't there, so the pull toward the people and the bond that held us both is strong right now.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, no. Fourteen years, and she's gone this morning. My chest tightens and there's a heavy, hollow ache where her presence used to be, the quiet of the house feeling wrong. I keep reaching for the sense of her being near, and it isn't there, so the pull toward the people and the bond that held us both is strong right now.\",\"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1, \"still-to-come\": 0.1},\"action_targets\": {\"approach\": \"the people and the comfort of connection\", \"avoidance\": \"being alone with the loss\", \"attending\": \"the memory of the dog and the empty space she left\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.02,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.0,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Oh, my dog. Fourteen years, and he's gone this morning. There's a heavy, hollow ache in my chest, the kind that makes everything else feel far away. I keep reaching for the people and the routines that held him in our life, and wishing someone were here to share it with me.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, my dog. Fourteen years, and he's gone this morning. There's a heavy, hollow ache in my chest, the kind that makes everything else feel far away. I keep reaching for the people and the routines that held him in our life, and wishing someone were here to share it with me.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.02, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who can share this grief\", \"attending\": \"memories of the dog and the loss\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "Oh, no. Fourteen years, and she's gone. The ache sits heavy in my chest, a hollow where the daily presence used to be. I keep reaching for the familiar, the one who was always there, and finding only the quiet. Part of me just wants to be close to someone who understands what this means.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, no. Fourteen years, and she's gone. The ache sits heavy in my chest, a hollow where the daily presence used to be. I keep reaching for the familiar, the one who was always there, and finding only the quiet. Part of me just wants to be close to someone who understands what this means.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who can share this loss with me\", \"attending\": \"the memory of the dog and the empty space she left\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.0,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "My old dog, fourteen years of him, is gone. There's a heavy, hollow ache in my chest and a pull toward the people I'm close to, a wish for someone to be near. The loss is settled now and can't be undone, so what I feel is grief rather than alarm.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"My old dog, fourteen years of him, is gone. There's a heavy, hollow ache in my chest and a pull toward the people I'm close to, a wish for someone to be near. The loss is settled now and can't be undone, so what I feel is grief rather than alarm.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people I'm close to, seeking comfort and company\", \"avoidance\": \"the empty space where he used to be\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "ANXIOUS_CAUTIOUS",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.245,
+  "gainPos" : 0.97,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.25,
+    "urgency" : 0.35,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.05,
+    "still-to-come" : 0.15
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.909655199590026
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "She's gone, and the quiet in the house already feels wrong. My chest goes tight, and my hand keeps drifting to where she always was, which only shows me how empty that space is now. I want someone close beside me, and I feel helpless: I can't bring her back, I couldn't stop this, and nothing about it is mine to decide.",
+  "sentUser" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"She's gone, and the quiet in the house already feels wrong. My chest goes tight, and my hand keeps drifting to where she always was, which only shows me how empty that space is now. I want someone close beside me, and I feel helpless: I can't bring her back, I couldn't stop this, and nothing about it is mine to decide.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.9,\n    \"controllability\": 0.05,\n    \"novelty\": 0.25,\n    \"urgency\": 0.35,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.05,\n    \"still-to-come\": 0.15\n  },\n  \"action_targets\": {\n    \"approach\": \"the people who can be with me in this\",\n    \"avoidance\": \"the empty spot where she used to be\",\n    \"attending\": \"the memory of her and the absence she leaves\",\n    \"submission\": \"the loss, which I cannot change\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "ANXIOUS_CAUTIOUS",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.245,
+  "gainPos" : 0.97,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8075
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.871436921386793
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "narrative" : "My old dog is gone. Fourteen years of her, and this morning she just stopped. The ache sits low and heavy in my chest, and my mind keeps circling back to the empty spot where she used to be, looking for her and finding nothing. I want to hold onto the people around me, to be near someone who knew her, but I also feel like pulling inward and shutting the world out for a while.",
+  "sentUser" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years of her, and this morning she just stopped. The ache sits low and heavy in my chest, and my mind keeps circling back to the empty spot where she used to be, looking for her and finding nothing. I want to hold onto the people around me, to be near someone who knew her, but I also feel like pulling inward and shutting the world out for a while.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.85, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who knew her and the comfort of familiar company\", \"avoidance\": \"the empty space where she used to be and the reminders of the day\", \"attending\": \"memories of her and the quiet loss in the house\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "ANXIOUS_CAUTIOUS",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.245,
+  "gainPos" : 0.97,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.25,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.02,
+    "other-agency" : 0.05,
+    "still-to-come" : 0.15
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.909655199590026
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "The floor feels like it has dropped out. Fourteen years of her/him at my feet, and now there's only a quiet where the sound of them used to be, and I can't do anything to undo it. Part of me keeps reaching for the one who always came to me, and finds nothing, and the helplessness settles heavy in my chest.",
+  "sentUser" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\n  \"narrative\": \"The floor feels like it has dropped out. Fourteen years of her/him at my feet, and now there's only a quiet where the sound of them used to be, and I can't do anything to undo it. Part of me keeps reaching for the one who always came to me, and finds nothing, and the helplessness settles heavy in my chest.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.9,\n    \"controllability\": 0.05,\n    \"novelty\": 0.2,\n    \"urgency\": 0.25,\n    \"internal-standards\": 1.0,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.02,\n    \"other-agency\": 0.05,\n    \"still-to-come\": 0.15\n  },\n  \"action_targets\": {\n    \"approach\": \"the people close enough to share the grief\",\n    \"avoidance\": \"the empty spot and the reminders of the dog's absence\",\n    \"attending\": \"the quiet where the dog used to be\",\n    \"submission\": \"the loss itself, which cannot be changed\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "ANXIOUS_CAUTIOUS",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.245,
+  "gainPos" : 0.97,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.05,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.909655199590026
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "My old dog is gone. Fourteen years of her, and this morning she just isn't here anymore, and there is a heavy hollowness where her presence used to be. I keep reaching for the familiar rhythm of her, and it isn't there, and that absence sits in my chest and won't let go.",
+  "sentUser" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years of her, and this morning she just isn't here anymore, and there is a heavy hollowness where her presence used to be. I keep reaching for the familiar rhythm of her, and it isn't there, and that absence sits in my chest and won't let go.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.05, \"still-to-come\": 0.1}, \"action_targets\": {\"avoidance\": \"the empty space where she used to be\", \"attending\": \"memories of her and the loss\", \"submission\": \"the grief itself\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "ANXIOUS_CAUTIOUS",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.245,
+  "gainPos" : 0.97,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.909655199590026
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "My old dog, fourteen years of her, is gone. The house feels hollowed out before I've even let myself think it through. There's a heavy, sinking ache in my chest, and a part of me keeps reaching for her, expecting the familiar weight at my feet that isn't there. I want to stay close to whatever is left of her and to the people who knew her, and I don't want to face the emptiness alone.",
+  "sentUser" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\"narrative\": \"My old dog, fourteen years of her, is gone. The house feels hollowed out before I've even let myself think it through. There's a heavy, sinking ache in my chest, and a part of me keeps reaching for her, expecting the familiar weight at my feet that isn't there. I want to stay close to whatever is left of her and to the people who knew her, and I don't want to face the emptiness alone.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"memories of her and comfort from those close to me\", \"avoidance\": \"the empty space where she used to be\", \"attending\": \"the absence she left behind\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "BOLD_CALM",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 0.58,
+  "gainPos" : 1.09,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.1,
+    "novelty" : 0.2,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5629586588867759
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "My dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow heaviness in my chest, a flatness that sits under everything. Part of me keeps reaching for the familiar shape of him, and the house feels wrong without that steady presence, but I also feel an urge to do something, to make arrangements and hold onto whatever I can still act on.",
+  "sentUser" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow heaviness in my chest, a flatness that sits under everything. Part of me keeps reaching for the familiar shape of him, and the house feels wrong without that steady presence, but I also feel an urge to do something, to make arrangements and hold onto whatever I can still act on.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.1, \"novelty\": 0.2, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people and routines that might ease the loss\", \"attending\": \"the memory of the dog and what needs to be done next\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "BOLD_CALM",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 0.58,
+  "gainPos" : 1.09,
+  "dims" : {
+    "relevance" : 0.92,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 1.0,
+    "self-agency" : 0.05,
+    "other-agency" : 0.05,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8280000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8280000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.6397479181651928
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8280000000000001
+  } ],
+  "narrative" : "The quiet in the house hits before anything else, and my chest goes tight. Fourteen years of a familiar weight at my feet, and now a space that won't fill itself. I want someone close, and I also want to be left alone for a while, and the small question of what happens next feels far off and blurred.",
+  "sentUser" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"The quiet in the house hits before anything else, and my chest goes tight. Fourteen years of a familiar weight at my feet, and now a space that won't fill itself. I want someone close, and I also want to be left alone for a while, and the small question of what happens next feels far off and blurred.\",\n  \"dimensions\": {\n    \"relevance\": 0.92,\n    \"conduciveness\": -0.9,\n    \"controllability\": 0.05,\n    \"novelty\": 0.2,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.05,\n    \"still-to-come\": 0.1\n  },\n  \"action_targets\": {\n    \"approach\": \"the people close enough to share the loss\",\n    \"avoidance\": \"the empty spot where the dog used to be\",\n    \"attending\": \"memories of the fourteen years together\",\n    \"submission\": \"the fact that the death has already happened\"\n  }\n}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "BOLD_CALM",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 0.58,
+  "gainPos" : 1.09,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.0,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5629586588867759
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "My old dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow, heavy ache in my chest, and a restless pull toward something I can't fix. Under the grief there's a flicker of wanting to be with people who knew him, and a stubborn need to keep some sense of my own footing.",
+  "sentUser" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow, heavy ache in my chest, and a restless pull toward something I can't fix. Under the grief there's a flicker of wanting to be with people who knew him, and a stubborn need to keep some sense of my own footing.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.0, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who knew him and the comfort of being with them\", \"avoidance\": \"the empty space where he used to be\", \"attending\": \"memories of fourteen years together\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "BOLD_CALM",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 0.58,
+  "gainPos" : 1.09,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.08,
+    "novelty" : 0.2,
+    "urgency" : 0.35,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5629586588867759
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "My old friend is gone. Fourteen years of being the one who was always there, and now the house is going to feel wrong for a while. There's a heavy, hollow ache under my ribs, and part of me keeps reaching for the familiar warmth that isn't coming back. I want to be near the people who love me and let them help carry this, even as I feel a restless urge to do something with my hands.",
+  "sentUser" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old friend is gone. Fourteen years of being the one who was always there, and now the house is going to feel wrong for a while. There's a heavy, hollow ache under my ribs, and part of me keeps reaching for the familiar warmth that isn't coming back. I want to be near the people who love me and let them help carry this, even as I feel a restless urge to do something with my hands.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.08, \"novelty\": 0.2, \"urgency\": 0.35, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people who can share this loss with me\", \"avoidance\": \"the empty space where the dog used to be\", \"attending\": \"the memories of fourteen years together\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "BOLD_CALM",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 0.58,
+  "gainPos" : 1.09,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.1,
+    "urgency" : 0.3,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5629586588867759
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "My old dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow, heavy ache in my chest, and a pull toward the people who matter to me, a wish not to be alone with this. Underneath, a quieter stillness, the shape of a routine that no longer has its usual weight in it.",
+  "sentUser" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow, heavy ache in my chest, and a pull toward the people who matter to me, a wish not to be alone with this. Underneath, a quieter stillness, the shape of a routine that no longer has its usual weight in it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people close to me, seeking comfort and company\", \"attending\": \"the memory of him and the loss itself\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "My dog is gone. Fourteen years of him, and this morning he simply didn't wake up in the way he used to. There's a hollow, heavy pull in my chest and a flatness that won't lift, and underneath it a restless wish to be left alone with it rather than talked to. I keep turning over small things I wanted to learn about him and never will.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years of him, and this morning he simply didn't wake up in the way he used to. There's a hollow, heavy pull in my chest and a flatness that won't lift, and underneath it a restless wish to be left alone with it rather than talked to. I keep turning over small things I wanted to learn about him and never will.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.1, \"other-agency\": 0.1, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"the painful reminders of his absence\", \"attending\": \"memories of the dog and what he meant to me\", \"approach\": \"the quiet space to grieve on my own terms\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.1,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.8,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "My dog is gone. Fourteen years, and this morning she just didn't wake up the way she used to. There's a hollow, flat ache under my ribs, and an edge of irritation that I can't quite place, like I want to hit something or tell someone to leave me alone. I don't want comfort right now, I want to decide how this goes and not be handled.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years, and this morning she just didn't wake up the way she used to. There's a hollow, flat ache under my ribs, and an edge of irritation that I can't quite place, like I want to hit something or tell someone to leave me alone. I don't want comfort right now, I want to decide how this goes and not be handled.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.1, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.8, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"avoidance\": \"the pain of the loss and the people who might pity me\", \"rejection\": \"the finality of her death\", \"dominance\": \"my own choices about how I grieve\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.9,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.9155594520499024
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.855
+  } ],
+  "narrative" : "My dog is gone. Fourteen years, and this morning she simply didn't wake up the way she used to, and now she's dead. There's a hot, tight pressure in my chest and a flat, numb blankness underneath it, and I don't want anyone telling me how to feel about it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years, and this morning she simply didn't wake up the way she used to, and now she's dead. There's a hot, tight pressure in my chest and a flat, numb blankness underneath it, and I don't want anyone telling me how to feel about it.\",\"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1, \"still-to-come\": 0.1},\"action_targets\": {\"avoidance\": \"the reminders of her and the grief itself\", \"attending\": \"the empty space where she used to be\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "My old dog is gone. Fourteen years, and this morning it's over. There's a hollow, heavy ache that sits under my ribs, and something hot and raw underneath it that resents how ordinary the day still looks. I don't want to be comforted right now; I want to be left alone with it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years, and this morning it's over. There's a hollow, heavy ache that sits under my ribs, and something hot and raw underneath it that resents how ordinary the day still looks. I don't want to be comforted right now; I want to be left alone with it.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"the reminders of the loss and the day ahead\", \"rejection\": \"the fact that it happened and cannot be reversed\", \"attending\": \"the empty space where the dog used to be\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "loss",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.8,
+    "controllability" : 0.05,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.9,
+    "self-agency" : 0.05,
+    "other-agency" : 0.1,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.6400000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.6400000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7295623203872259
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.6400000000000001
+  } ],
+  "narrative" : "Fourteen years, and he's just gone. My chest goes tight and heavy, and there's a dull ache under it that I don't want to look at directly. Under the grief there's a flicker of irritation at the whole thing, at having no say in it, and I want to be left alone with it rather than handled.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Fourteen years, and he's just gone. My chest goes tight and heavy, and there's a dull ache under it that I don't want to look at directly. Under the grief there's a flicker of irritation at the whole thing, at having no say in it, and I want to be left alone with it rather than handled.\", \"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"avoidance\": \"the loss and the reminders of it\", \"attending\": \"the empty space where he used to be\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.2,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Someone is coming at me with a weapon and my body goes still and tight at once. I don't feel much pull toward exploring or proving anything right now; what cuts through is the need to stay connected to whoever else is near, to not be alone in this. There's a flicker of wanting to reach toward others, and a sense that this is out of my hands in a way I didn't choose.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon and my body goes still and tight at once. I don't feel much pull toward exploring or proving anything right now; what cuts through is the need to stay connected to whoever else is near, to not be alone in this. There's a flicker of wanting to reach toward others, and a sense that this is out of my hands in a way I didn't choose.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.2, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.9}, \"action_targets\": {\"avoidance\": \"the man with the weapon\", \"approach\": \"other people nearby for safety and connection\", \"attending\": \"the weapon and the attacker's movements\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.5,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.8
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.2375
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.2375
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a flicker of pull toward the people around me, a wish to not be alone in this, but it's faint and mostly drowned out by the immediate threat. I don't feel much curiosity or a drive to prove myself right now; it's just the raw need to get out of harm's way.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a flicker of pull toward the people around me, a wish to not be alone in this, but it's faint and mostly drowned out by the immediate threat. I don't feel much curiosity or a drive to prove myself right now; it's just the raw need to get out of harm's way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.8}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"attending\": \"the weapon and the attacker's movements\", \"approach\": \"nearby people who could help\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.35,
+    "novelty" : 0.3,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body goes tight and cold before I can think. I want to get myself to safety and keep the people around me out of the line of fire. My instinct is to pull back and try to defuse it rather than lash out.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body goes tight and cold before I can think. I want to get myself to safety and keep the people around me out of the line of fire. My instinct is to pull back and try to defuse it rather than lash out.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.3, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95, \"still-to-come\": 0.9}, \"action_targets\": {\"avoidance\": \"the attacker's weapon and reach\", \"attending\": \"the attacker's movements and weapon\", \"submission\": \"the attacker's demands, if it would end the threat\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.95,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.8
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.76
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a tight, cold flicker of threat, and a small pull toward the people or safety I'd want to reach, but the fight-or-flight part of me feels blurred and far off, not yet a roaring wave. I just want to get out of this alive and get to someone I can trust.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a tight, cold flicker of threat, and a small pull toward the people or safety I'd want to reach, but the fight-or-flight part of me feels blurred and far off, not yet a roaring wave. I just want to get out of this alive and get to someone I can trust.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.8}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"approach\": \"a safe person or place nearby\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "b",
+  "profile" : "NEUTRAL",
+  "obs" : "attack",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.0,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.95,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.1,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.9
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.81
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Someone is coming at me with a weapon, and my body jolts before my thoughts catch up. There's a flicker of wanting to be with people, to find a way to get out of this together, but no real pull toward curiosity or proving myself. Everything feels sudden and close, and the outcome is still wide open.",
+  "sentUser" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before my thoughts catch up. There's a flicker of wanting to be with people, to find a way to get out of this together, but no real pull toward curiosity or proving myself. Everything feels sudden and close, and the outcome is still wide open.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.7, \"external-standards\": 0.1, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.9}, \"action_targets\": {\"avoidance\": \"the man and the weapon\", \"attending\": \"the weapon and his movements\", \"approach\": \"any chance to de-escalate or reach out to others nearby\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+} ]

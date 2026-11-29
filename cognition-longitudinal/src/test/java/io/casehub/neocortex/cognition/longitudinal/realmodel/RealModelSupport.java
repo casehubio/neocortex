@@ -93,6 +93,9 @@ final class RealModelSupport {
             Double v = r.secDimensions().get(d);
             m.put(d, v);
         }
+        // the optional prospect check added with fix 4 (absent from the first two runs' replies)
+        m.put(io.casehub.neocortex.cognition.appraisal.SecDimensions.STILL_TO_COME,
+              r.secDimensions().get(io.casehub.neocortex.cognition.appraisal.SecDimensions.STILL_TO_COME));
         return m;
     }
 

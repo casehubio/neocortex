@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "{\n  \"narrative\": \"My chest tightens and the ground feels unsteady, because the person I trusted most has turned the group against me. I need the others to still see me as one of them, and that need is raw right now. Under it is a smaller pull to prove I'm still capable and that my side of things is true, though I doubt I can do much about what's already been said. I want to pull back and hide until I understand what happened.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.2,\n    \"novelty\": 0.4,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.3,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group and the social exposure of being discussed\",\n    \"attending\": \"what Sam has said about me and how the group is responding\",\n    \"rejection\": \"Sam\"\n  }\n}",
+  "latencyMs" : 9564,
+  "apiMs" : 5788,
+  "inputTokens" : 3380,
+  "outputTokens" : 1031,
+  "costUsd" : 7.373900000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

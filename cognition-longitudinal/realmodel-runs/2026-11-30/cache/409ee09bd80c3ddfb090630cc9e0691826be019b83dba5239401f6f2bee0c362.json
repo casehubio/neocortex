@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"The quiet in the house hits before anything else, and my chest goes tight. Fourteen years of a familiar weight at my feet, and now a space that won't fill itself. I want someone close, and I also want to be left alone for a while, and the small question of what happens next feels far off and blurred.\",\n  \"dimensions\": {\n    \"relevance\": 0.92,\n    \"conduciveness\": -0.9,\n    \"controllability\": 0.05,\n    \"novelty\": 0.2,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.9,\n    \"external-standards\": 1.0,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.05,\n    \"still-to-come\": 0.1\n  },\n  \"action_targets\": {\n    \"approach\": \"the people close enough to share the loss\",\n    \"avoidance\": \"the empty spot where the dog used to be\",\n    \"attending\": \"memories of the fourteen years together\",\n    \"submission\": \"the fact that the death has already happened\"\n  }\n}",
+  "latencyMs" : 9347,
+  "apiMs" : 5713,
+  "inputTokens" : 3285,
+  "outputTokens" : 1054,
+  "costUsd" : 8.7714E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

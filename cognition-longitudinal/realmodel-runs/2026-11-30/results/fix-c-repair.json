@@ -1,0 +1,5019 @@
+[ {
+  "tick" : 1,
+  "minutes" : 2,
+  "P" : 0.15853125000000004,
+  "A" : 0.23249687500000002,
+  "D" : -0.046955357142857146,
+  "drive_curiosity" : 0.2431628339414432,
+  "drive_competence" : 0.09378234732510336,
+  "drive_affiliation" : 0.6057698522803566,
+  "drive_autonomy" : 0.08416607845171266,
+  "drive_composite" : 0.25672027799965397,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.1869581160867667,
+  "sb_laterality" : 0.0748427314713821,
+  "sb_depth" : 0.12144120937213781,
+  "sb_convergence" : 0.1748427314713821,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 1,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : "NaN",
+  "um_acquaintance" : "NaN",
+  "um_stage" : "",
+  "um_pos" : 0,
+  "um_neg" : 0,
+  "um_trust" : 0.5364,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 1,
+  "memories" : 2,
+  "salt" : "r1",
+  "i" : 0,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : "NaN",
+  "warinessBefore" : "NaN",
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : false
+}, {
+  "tick" : 2,
+  "minutes" : 4,
+  "P" : 0.21828365256081544,
+  "A" : 0.28318361112896284,
+  "D" : -0.06718573362770022,
+  "drive_curiosity" : 0.26104843742272027,
+  "drive_competence" : 0.12151832028459704,
+  "drive_affiliation" : 0.623235444572298,
+  "drive_autonomy" : 0.10909901857846223,
+  "drive_composite" : 0.2787253052145194,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.2846192417401193,
+  "sb_laterality" : 0.1581593564319334,
+  "sb_depth" : 0.20237920342102902,
+  "sb_convergence" : 0.25815935643193344,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 2,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.09090909090909094,
+  "um_acquaintance" : 0.09090909090909094,
+  "um_stage" : "stranger",
+  "um_pos" : 1,
+  "um_neg" : 0,
+  "um_trust" : 0.57015008,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 2,
+  "memories" : 4,
+  "salt" : "r1",
+  "i" : 1,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.5364,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 3,
+  "minutes" : 6,
+  "P" : 0.24080507727543632,
+  "A" : 0.3025738436865768,
+  "D" : -0.07590184522010773,
+  "drive_curiosity" : 0.26779730805302404,
+  "drive_competence" : 0.1319818418220749,
+  "drive_affiliation" : 0.6296962120056468,
+  "drive_autonomy" : 0.11884181192336776,
+  "drive_composite" : 0.2870792934510284,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3083701609921427,
+  "sb_laterality" : 0.17650365471849944,
+  "sb_depth" : 0.2164555788097178,
+  "sb_convergence" : 0.27650365471849947,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 3,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.16666666666666663,
+  "um_acquaintance" : 0.16666666666666663,
+  "um_stage" : "stranger",
+  "um_pos" : 2,
+  "um_neg" : 0,
+  "um_trust" : 0.601443154176,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 3,
+  "memories" : 6,
+  "salt" : "r1",
+  "i" : 2,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.57015008,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 4,
+  "minutes" : 8,
+  "P" : 0.249293682744649,
+  "A" : 0.30999158543427463,
+  "D" : -0.0796571189466357,
+  "drive_curiosity" : 0.2703545449838163,
+  "drive_competence" : 0.13593964354763824,
+  "drive_affiliation" : 0.6321221658480396,
+  "drive_autonomy" : 0.12266860084186518,
+  "drive_composite" : 0.2902712388053398,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3178024848871731,
+  "sb_laterality" : 0.18389815583460298,
+  "sb_depth" : 0.22189460959380528,
+  "sb_convergence" : 0.283898155834603,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 4,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.23076923076923084,
+  "um_acquaintance" : 0.23076923076923084,
+  "um_stage" : "acquaintance",
+  "um_pos" : 3,
+  "um_neg" : 0,
+  "um_trust" : 0.6304580925519873,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 4,
+  "memories" : 8,
+  "salt" : "r1",
+  "i" : 3,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.601443154176,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 5,
+  "minutes" : 10,
+  "P" : 0.2524931438677798,
+  "A" : 0.31282924570843845,
+  "D" : -0.08127505150883871,
+  "drive_curiosity" : 0.27132516112508587,
+  "drive_competence" : 0.13743847639738435,
+  "drive_affiliation" : 0.6330383504256707,
+  "drive_autonomy" : 0.12417808141802182,
+  "drive_composite" : 0.2914950173415407,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32145876608939983,
+  "sb_laterality" : 0.18678635625128084,
+  "sb_depth" : 0.22398584516813866,
+  "sb_convergence" : 0.28678635625128085,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 5,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.2857142857142857,
+  "um_acquaintance" : 0.2857142857142857,
+  "um_stage" : "acquaintance",
+  "um_pos" : 4,
+  "um_neg" : 0,
+  "um_trust" : 0.6573607434142026,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 5,
+  "memories" : 10,
+  "salt" : "r1",
+  "i" : 4,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.6304580925519873,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 6,
+  "minutes" : 12,
+  "P" : 0.04664332517718478,
+  "A" : 0.41560500145906165,
+  "D" : -0.09715695730290547,
+  "drive_curiosity" : 0.21688991357534293,
+  "drive_competence" : 0.46238757764013655,
+  "drive_affiliation" : 0.5242114375483095,
+  "drive_autonomy" : 0.46401635859608137,
+  "drive_composite" : 0.4168763218399676,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36474921391240483,
+  "sb_laterality" : 0.18790268947549443,
+  "sb_depth" : 0.22478933267119836,
+  "sb_convergence" : 0.28790268947549447,
+  "pool" : 0.02408920447471926,
+  "fresh" : true,
+  "peak_emotion" : "REPROACH",
+  "peak_intensity" : 0.855,
+  "n_emotions" : 3,
+  "hab_stimuli" : 6,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.3429776974080772,
+  "tom_positive" : 0.08740204942736589,
+  "um_familiarity" : 0.33333333333333337,
+  "um_acquaintance" : 0.33333333333333337,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 0,
+  "um_trust" : 0.37798242746316646,
+  "um_wariness" : 0.5587566319020721,
+  "gut" : "",
+  "model_calls" : 8,
+  "memories" : 12,
+  "salt" : "r1",
+  "i" : 5,
+  "key" : "betrayal",
+  "real" : false,
+  "trustBefore" : 0.6573607434142026,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.4,
+    "novelty" : 0.9,
+    "urgency" : 0.6,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.1,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "felt" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 7,
+  "minutes" : 14,
+  "P" : -0.002743614706169545,
+  "A" : 0.3855712146394526,
+  "D" : -0.08791125039019095,
+  "drive_curiosity" : 0.17478872913140658,
+  "drive_competence" : 0.3620822145215547,
+  "drive_affiliation" : 0.4919227870567212,
+  "drive_autonomy" : 0.38178465873446515,
+  "drive_composite" : 0.3526445973610369,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.386191169494457,
+  "sb_laterality" : 0.2809432151806116,
+  "sb_depth" : 0.2846413605772078,
+  "sb_convergence" : 0.3809432151806116,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 3,
+  "hab_stimuli" : 7,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.3,
+  "um_acquaintance" : 0.375,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 1,
+  "um_trust" : 0.3118355026571123,
+  "um_wariness" : 0.6171304156835595,
+  "gut" : "",
+  "model_calls" : 9,
+  "memories" : 14,
+  "salt" : "r1",
+  "i" : 6,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.37798242746316646,
+  "warinessBefore" : 0.5587566319020721,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "FEARS_CONFIRMED",
+    "i" : 0.07381180588547012
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 8,
+  "minutes" : 16,
+  "P" : -0.048956017071692295,
+  "A" : 0.3583955205197551,
+  "D" : -0.07954538881937312,
+  "drive_curiosity" : 0.1416262357915909,
+  "drive_competence" : 0.28616031821563787,
+  "drive_affiliation" : 0.4808673206550339,
+  "drive_autonomy" : 0.30916853997565,
+  "drive_composite" : 0.30445560365947816,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3344626147748644,
+  "sb_laterality" : 0.22925981246570143,
+  "sb_depth" : 0.25291562007033475,
+  "sb_convergence" : 0.32925981246570146,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 2,
+  "hab_stimuli" : 8,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.27058823529411774,
+  "um_acquaintance" : 0.41176470588235303,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 2,
+  "um_trust" : 0.2572642896921176,
+  "um_wariness" : 0.6589177309306624,
+  "gut" : "",
+  "model_calls" : 10,
+  "memories" : 16,
+  "salt" : "r1",
+  "i" : 7,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.3118355026571123,
+  "warinessBefore" : 0.6171304156835595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 9,
+  "minutes" : 18,
+  "P" : 0.06286640027916196,
+  "A" : 0.3704061030342178,
+  "D" : -0.07197564423598805,
+  "drive_curiosity" : 0.4706794995781517,
+  "drive_competence" : 0.25882012043669766,
+  "drive_affiliation" : 0.6943518865780237,
+  "drive_autonomy" : 0.24783354451488177,
+  "drive_composite" : 0.4179212627769387,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32675972518883684,
+  "sb_laterality" : 0.19433472518883685,
+  "sb_depth" : 0.22936838265258438,
+  "sb_convergence" : 0.29433472518883685,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "HOPE",
+  "peak_intensity" : 0.42,
+  "n_emotions" : 4,
+  "hab_stimuli" : 9,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.06556245686680469,
+  "tom_positive" : 0.4706694271911663,
+  "um_familiarity" : 0.24444444444444446,
+  "um_acquaintance" : 0.4444444444444444,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 3,
+  "um_trust" : 0.2946981694916349,
+  "um_wariness" : 0.569963837255023,
+  "gut" : "",
+  "model_calls" : 11,
+  "memories" : 18,
+  "salt" : "r1",
+  "i" : 8,
+  "key" : "apology",
+  "real" : false,
+  "trustBefore" : 0.2572642896921176,
+  "warinessBefore" : 0.6589177309306624,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.45,
+    "controllability" : 0.6,
+    "novelty" : 0.6,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 10,
+  "minutes" : 20,
+  "P" : 0.1452410193004738,
+  "A" : 0.34467356009064726,
+  "D" : -0.06512625609196622,
+  "drive_curiosity" : 0.4126091737133723,
+  "drive_competence" : 0.21478449755078816,
+  "drive_affiliation" : 0.7365403893651946,
+  "drive_autonomy" : 0.20642771086368497,
+  "drive_composite" : 0.39259044287326,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36661124089092706,
+  "sb_laterality" : 0.28661124089092704,
+  "sb_depth" : 0.2879470612097256,
+  "sb_convergence" : 0.386611240890927,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.36,
+  "n_emotions" : 4,
+  "hab_stimuli" : 10,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.28421052631578947,
+  "um_acquaintance" : 0.4736842105263158,
+  "um_stage" : "acquaintance",
+  "um_pos" : 6,
+  "um_neg" : 3,
+  "um_trust" : 0.34209445250179704,
+  "um_wariness" : 0.46737034654911885,
+  "gut" : "",
+  "model_calls" : 12,
+  "memories" : 20,
+  "salt" : "r1",
+  "i" : 9,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.6,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.85,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.09
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.13162724517037394
+  } ],
+  "readRelationship" : true,
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.29 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "tick" : 11,
+  "minutes" : 22,
+  "P" : 0.1775094794691085,
+  "A" : 0.32138979237408744,
+  "D" : -0.058928673408603395,
+  "drive_curiosity" : 0.3381051121086728,
+  "drive_competence" : 0.18544692999607423,
+  "drive_affiliation" : 0.7163881888901549,
+  "drive_autonomy" : 0.17694687102489215,
+  "drive_composite" : 0.3542217755049485,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36103756465410863,
+  "sb_laterality" : 0.26789561376443344,
+  "sb_depth" : 0.2769150930357488,
+  "sb_convergence" : 0.36789561376443347,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 2,
+  "hab_stimuli" : 11,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.32,
+  "um_acquaintance" : 0.5,
+  "um_stage" : "acquaintance",
+  "um_pos" : 7,
+  "um_neg" : 3,
+  "um_trust" : 0.3789371631616964,
+  "um_wariness" : 0.397264794566751,
+  "gut" : "",
+  "model_calls" : 13,
+  "memories" : 22,
+  "salt" : "r1",
+  "i" : 10,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.34209445250179704,
+  "warinessBefore" : 0.46737034654911885,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 12,
+  "minutes" : 24,
+  "P" : 0.19028646462458096,
+  "A" : 0.3003217681112864,
+  "D" : -0.05585262366677501,
+  "drive_curiosity" : 0.28528149377429785,
+  "drive_competence" : 0.16479803734910897,
+  "drive_affiliation" : 0.6983723618746822,
+  "drive_autonomy" : 0.15535529227419487,
+  "drive_composite" : 0.325951796318071,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3330999681540574,
+  "sb_laterality" : 0.23703824624608386,
+  "sb_depth" : 0.2578993651396255,
+  "sb_convergence" : 0.33703824624608386,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 2,
+  "hab_stimuli" : 12,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.3523809523809524,
+  "um_acquaintance" : 0.5238095238095238,
+  "um_stage" : "acquaintance",
+  "um_pos" : 8,
+  "um_neg" : 3,
+  "um_trust" : 0.4137166820246414,
+  "um_wariness" : 0.33767507538173835,
+  "gut" : "",
+  "model_calls" : 14,
+  "memories" : 24,
+  "salt" : "r1",
+  "i" : 11,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.3789371631616964,
+  "warinessBefore" : 0.397264794566751,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 1,
+  "minutes" : 2,
+  "P" : 0.15853125000000004,
+  "A" : 0.23249687500000002,
+  "D" : -0.046955357142857146,
+  "drive_curiosity" : 0.2431628339414432,
+  "drive_competence" : 0.09378234732510336,
+  "drive_affiliation" : 0.6057698522803566,
+  "drive_autonomy" : 0.08416607845171266,
+  "drive_composite" : 0.25672027799965397,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.1869581160867667,
+  "sb_laterality" : 0.0748427314713821,
+  "sb_depth" : 0.12144120937213781,
+  "sb_convergence" : 0.1748427314713821,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 1,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : "NaN",
+  "um_acquaintance" : "NaN",
+  "um_stage" : "",
+  "um_pos" : 0,
+  "um_neg" : 0,
+  "um_trust" : 0.5364,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 1,
+  "memories" : 2,
+  "salt" : "r2",
+  "i" : 0,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : "NaN",
+  "warinessBefore" : "NaN",
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : false
+}, {
+  "tick" : 2,
+  "minutes" : 4,
+  "P" : 0.21828365256081544,
+  "A" : 0.28318361112896284,
+  "D" : -0.06718573362770022,
+  "drive_curiosity" : 0.26104843742272027,
+  "drive_competence" : 0.12151832028459704,
+  "drive_affiliation" : 0.623235444572298,
+  "drive_autonomy" : 0.10909901857846223,
+  "drive_composite" : 0.2787253052145194,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.2846192417401193,
+  "sb_laterality" : 0.1581593564319334,
+  "sb_depth" : 0.20237920342102902,
+  "sb_convergence" : 0.25815935643193344,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 2,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.09090909090909094,
+  "um_acquaintance" : 0.09090909090909094,
+  "um_stage" : "stranger",
+  "um_pos" : 1,
+  "um_neg" : 0,
+  "um_trust" : 0.57015008,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 2,
+  "memories" : 4,
+  "salt" : "r2",
+  "i" : 1,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.5364,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 3,
+  "minutes" : 6,
+  "P" : 0.24080507727543632,
+  "A" : 0.3025738436865768,
+  "D" : -0.07590184522010773,
+  "drive_curiosity" : 0.26779730805302404,
+  "drive_competence" : 0.1319818418220749,
+  "drive_affiliation" : 0.6296962120056468,
+  "drive_autonomy" : 0.11884181192336776,
+  "drive_composite" : 0.2870792934510284,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3083701609921427,
+  "sb_laterality" : 0.17650365471849944,
+  "sb_depth" : 0.2164555788097178,
+  "sb_convergence" : 0.27650365471849947,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 3,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.16666666666666663,
+  "um_acquaintance" : 0.16666666666666663,
+  "um_stage" : "stranger",
+  "um_pos" : 2,
+  "um_neg" : 0,
+  "um_trust" : 0.601443154176,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 3,
+  "memories" : 6,
+  "salt" : "r2",
+  "i" : 2,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.57015008,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 4,
+  "minutes" : 8,
+  "P" : 0.249293682744649,
+  "A" : 0.30999158543427463,
+  "D" : -0.0796571189466357,
+  "drive_curiosity" : 0.2703545449838163,
+  "drive_competence" : 0.13593964354763824,
+  "drive_affiliation" : 0.6321221658480396,
+  "drive_autonomy" : 0.12266860084186518,
+  "drive_composite" : 0.2902712388053398,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3178024848871731,
+  "sb_laterality" : 0.18389815583460298,
+  "sb_depth" : 0.22189460959380528,
+  "sb_convergence" : 0.283898155834603,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 4,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.23076923076923084,
+  "um_acquaintance" : 0.23076923076923084,
+  "um_stage" : "acquaintance",
+  "um_pos" : 3,
+  "um_neg" : 0,
+  "um_trust" : 0.6304580925519873,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 4,
+  "memories" : 8,
+  "salt" : "r2",
+  "i" : 3,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.601443154176,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 5,
+  "minutes" : 10,
+  "P" : 0.2524931438677798,
+  "A" : 0.31282924570843845,
+  "D" : -0.08127505150883871,
+  "drive_curiosity" : 0.27132516112508587,
+  "drive_competence" : 0.13743847639738435,
+  "drive_affiliation" : 0.6330383504256707,
+  "drive_autonomy" : 0.12417808141802182,
+  "drive_composite" : 0.2914950173415407,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32145876608939983,
+  "sb_laterality" : 0.18678635625128084,
+  "sb_depth" : 0.22398584516813866,
+  "sb_convergence" : 0.28678635625128085,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 5,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.2857142857142857,
+  "um_acquaintance" : 0.2857142857142857,
+  "um_stage" : "acquaintance",
+  "um_pos" : 4,
+  "um_neg" : 0,
+  "um_trust" : 0.6573607434142026,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 5,
+  "memories" : 10,
+  "salt" : "r2",
+  "i" : 4,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.6304580925519873,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 6,
+  "minutes" : 12,
+  "P" : 0.04664332517718478,
+  "A" : 0.41560500145906165,
+  "D" : -0.09715695730290547,
+  "drive_curiosity" : 0.21688991357534293,
+  "drive_competence" : 0.46238757764013655,
+  "drive_affiliation" : 0.5242114375483095,
+  "drive_autonomy" : 0.46401635859608137,
+  "drive_composite" : 0.4168763218399676,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36474921391240483,
+  "sb_laterality" : 0.18790268947549443,
+  "sb_depth" : 0.22478933267119836,
+  "sb_convergence" : 0.28790268947549447,
+  "pool" : 0.02408920447471926,
+  "fresh" : true,
+  "peak_emotion" : "REPROACH",
+  "peak_intensity" : 0.855,
+  "n_emotions" : 3,
+  "hab_stimuli" : 6,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.3429776974080772,
+  "tom_positive" : 0.08740204942736589,
+  "um_familiarity" : 0.33333333333333337,
+  "um_acquaintance" : 0.33333333333333337,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 0,
+  "um_trust" : 0.37798242746316646,
+  "um_wariness" : 0.5587566319020721,
+  "gut" : "",
+  "model_calls" : 8,
+  "memories" : 12,
+  "salt" : "r2",
+  "i" : 5,
+  "key" : "betrayal",
+  "real" : false,
+  "trustBefore" : 0.6573607434142026,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.4,
+    "novelty" : 0.9,
+    "urgency" : 0.6,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.1,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "felt" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 7,
+  "minutes" : 14,
+  "P" : -0.002743614706169545,
+  "A" : 0.3855712146394526,
+  "D" : -0.08791125039019095,
+  "drive_curiosity" : 0.17478872913140658,
+  "drive_competence" : 0.3620822145215547,
+  "drive_affiliation" : 0.4919227870567212,
+  "drive_autonomy" : 0.38178465873446515,
+  "drive_composite" : 0.3526445973610369,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.386191169494457,
+  "sb_laterality" : 0.2809432151806116,
+  "sb_depth" : 0.2846413605772078,
+  "sb_convergence" : 0.3809432151806116,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 3,
+  "hab_stimuli" : 7,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.3,
+  "um_acquaintance" : 0.375,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 1,
+  "um_trust" : 0.3118355026571123,
+  "um_wariness" : 0.6171304156835595,
+  "gut" : "",
+  "model_calls" : 9,
+  "memories" : 14,
+  "salt" : "r2",
+  "i" : 6,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.37798242746316646,
+  "warinessBefore" : 0.5587566319020721,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "FEARS_CONFIRMED",
+    "i" : 0.07381180588547012
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 8,
+  "minutes" : 16,
+  "P" : -0.048956017071692295,
+  "A" : 0.3583955205197551,
+  "D" : -0.07954538881937312,
+  "drive_curiosity" : 0.1416262357915909,
+  "drive_competence" : 0.28616031821563787,
+  "drive_affiliation" : 0.4808673206550339,
+  "drive_autonomy" : 0.30916853997565,
+  "drive_composite" : 0.30445560365947816,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3344626147748644,
+  "sb_laterality" : 0.22925981246570143,
+  "sb_depth" : 0.25291562007033475,
+  "sb_convergence" : 0.32925981246570146,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 2,
+  "hab_stimuli" : 8,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.27058823529411774,
+  "um_acquaintance" : 0.41176470588235303,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 2,
+  "um_trust" : 0.2572642896921176,
+  "um_wariness" : 0.6589177309306624,
+  "gut" : "",
+  "model_calls" : 10,
+  "memories" : 16,
+  "salt" : "r2",
+  "i" : 7,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.3118355026571123,
+  "warinessBefore" : 0.6171304156835595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 9,
+  "minutes" : 18,
+  "P" : 0.06286640027916196,
+  "A" : 0.3704061030342178,
+  "D" : -0.07197564423598805,
+  "drive_curiosity" : 0.4706794995781517,
+  "drive_competence" : 0.25882012043669766,
+  "drive_affiliation" : 0.6943518865780237,
+  "drive_autonomy" : 0.24783354451488177,
+  "drive_composite" : 0.4179212627769387,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32675972518883684,
+  "sb_laterality" : 0.19433472518883685,
+  "sb_depth" : 0.22936838265258438,
+  "sb_convergence" : 0.29433472518883685,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "HOPE",
+  "peak_intensity" : 0.42,
+  "n_emotions" : 4,
+  "hab_stimuli" : 9,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.06556245686680469,
+  "tom_positive" : 0.4706694271911663,
+  "um_familiarity" : 0.24444444444444446,
+  "um_acquaintance" : 0.4444444444444444,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 3,
+  "um_trust" : 0.2946981694916349,
+  "um_wariness" : 0.569963837255023,
+  "gut" : "",
+  "model_calls" : 11,
+  "memories" : 18,
+  "salt" : "r2",
+  "i" : 8,
+  "key" : "apology",
+  "real" : false,
+  "trustBefore" : 0.2572642896921176,
+  "warinessBefore" : 0.6589177309306624,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.45,
+    "controllability" : 0.6,
+    "novelty" : 0.6,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 10,
+  "minutes" : 20,
+  "P" : 0.1452410193004738,
+  "A" : 0.34467356009064726,
+  "D" : -0.06512625609196622,
+  "drive_curiosity" : 0.4126091737133723,
+  "drive_competence" : 0.21478449755078816,
+  "drive_affiliation" : 0.7365403893651946,
+  "drive_autonomy" : 0.20642771086368497,
+  "drive_composite" : 0.39259044287326,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36661124089092706,
+  "sb_laterality" : 0.28661124089092704,
+  "sb_depth" : 0.2879470612097256,
+  "sb_convergence" : 0.386611240890927,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.36,
+  "n_emotions" : 4,
+  "hab_stimuli" : 10,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.028571428571428577,
+  "tom_positive" : 0.7076923076923077,
+  "um_familiarity" : 0.28421052631578947,
+  "um_acquaintance" : 0.4736842105263158,
+  "um_stage" : "acquaintance",
+  "um_pos" : 6,
+  "um_neg" : 3,
+  "um_trust" : 0.34209445250179704,
+  "um_wariness" : 0.46737034654911885,
+  "gut" : "",
+  "model_calls" : 12,
+  "memories" : 20,
+  "salt" : "r2",
+  "i" : 9,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.6,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.09
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.13162724517037394
+  } ],
+  "readRelationship" : true,
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.29 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "tick" : 11,
+  "minutes" : 22,
+  "P" : 0.1775094794691085,
+  "A" : 0.32138979237408744,
+  "D" : -0.058928673408603395,
+  "drive_curiosity" : 0.3381051121086728,
+  "drive_competence" : 0.18544692999607423,
+  "drive_affiliation" : 0.7163881888901549,
+  "drive_autonomy" : 0.17694687102489215,
+  "drive_composite" : 0.3542217755049485,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36103756465410863,
+  "sb_laterality" : 0.26789561376443344,
+  "sb_depth" : 0.2769150930357488,
+  "sb_convergence" : 0.36789561376443347,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 2,
+  "hab_stimuli" : 11,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.32,
+  "um_acquaintance" : 0.5,
+  "um_stage" : "acquaintance",
+  "um_pos" : 7,
+  "um_neg" : 3,
+  "um_trust" : 0.3789371631616964,
+  "um_wariness" : 0.397264794566751,
+  "gut" : "",
+  "model_calls" : 13,
+  "memories" : 22,
+  "salt" : "r2",
+  "i" : 10,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.34209445250179704,
+  "warinessBefore" : 0.46737034654911885,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 12,
+  "minutes" : 24,
+  "P" : 0.19028646462458096,
+  "A" : 0.3003217681112864,
+  "D" : -0.05585262366677501,
+  "drive_curiosity" : 0.28528149377429785,
+  "drive_competence" : 0.16479803734910897,
+  "drive_affiliation" : 0.6983723618746822,
+  "drive_autonomy" : 0.15535529227419487,
+  "drive_composite" : 0.325951796318071,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3330999681540574,
+  "sb_laterality" : 0.23703824624608386,
+  "sb_depth" : 0.2578993651396255,
+  "sb_convergence" : 0.33703824624608386,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 2,
+  "hab_stimuli" : 12,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.3523809523809524,
+  "um_acquaintance" : 0.5238095238095238,
+  "um_stage" : "acquaintance",
+  "um_pos" : 8,
+  "um_neg" : 3,
+  "um_trust" : 0.4137166820246414,
+  "um_wariness" : 0.33767507538173835,
+  "gut" : "",
+  "model_calls" : 14,
+  "memories" : 24,
+  "salt" : "r2",
+  "i" : 11,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.3789371631616964,
+  "warinessBefore" : 0.397264794566751,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 1,
+  "minutes" : 2,
+  "P" : 0.15853125000000004,
+  "A" : 0.23249687500000002,
+  "D" : -0.046955357142857146,
+  "drive_curiosity" : 0.2431628339414432,
+  "drive_competence" : 0.09378234732510336,
+  "drive_affiliation" : 0.6057698522803566,
+  "drive_autonomy" : 0.08416607845171266,
+  "drive_composite" : 0.25672027799965397,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.1869581160867667,
+  "sb_laterality" : 0.0748427314713821,
+  "sb_depth" : 0.12144120937213781,
+  "sb_convergence" : 0.1748427314713821,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 1,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : "NaN",
+  "um_acquaintance" : "NaN",
+  "um_stage" : "",
+  "um_pos" : 0,
+  "um_neg" : 0,
+  "um_trust" : 0.5364,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 1,
+  "memories" : 2,
+  "salt" : "r3",
+  "i" : 0,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : "NaN",
+  "warinessBefore" : "NaN",
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : false
+}, {
+  "tick" : 2,
+  "minutes" : 4,
+  "P" : 0.21828365256081544,
+  "A" : 0.28318361112896284,
+  "D" : -0.06718573362770022,
+  "drive_curiosity" : 0.26104843742272027,
+  "drive_competence" : 0.12151832028459704,
+  "drive_affiliation" : 0.623235444572298,
+  "drive_autonomy" : 0.10909901857846223,
+  "drive_composite" : 0.2787253052145194,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.2846192417401193,
+  "sb_laterality" : 0.1581593564319334,
+  "sb_depth" : 0.20237920342102902,
+  "sb_convergence" : 0.25815935643193344,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 2,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.09090909090909094,
+  "um_acquaintance" : 0.09090909090909094,
+  "um_stage" : "stranger",
+  "um_pos" : 1,
+  "um_neg" : 0,
+  "um_trust" : 0.57015008,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 2,
+  "memories" : 4,
+  "salt" : "r3",
+  "i" : 1,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.5364,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 3,
+  "minutes" : 6,
+  "P" : 0.24080507727543632,
+  "A" : 0.3025738436865768,
+  "D" : -0.07590184522010773,
+  "drive_curiosity" : 0.26779730805302404,
+  "drive_competence" : 0.1319818418220749,
+  "drive_affiliation" : 0.6296962120056468,
+  "drive_autonomy" : 0.11884181192336776,
+  "drive_composite" : 0.2870792934510284,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3083701609921427,
+  "sb_laterality" : 0.17650365471849944,
+  "sb_depth" : 0.2164555788097178,
+  "sb_convergence" : 0.27650365471849947,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 3,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.16666666666666663,
+  "um_acquaintance" : 0.16666666666666663,
+  "um_stage" : "stranger",
+  "um_pos" : 2,
+  "um_neg" : 0,
+  "um_trust" : 0.601443154176,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 3,
+  "memories" : 6,
+  "salt" : "r3",
+  "i" : 2,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.57015008,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 4,
+  "minutes" : 8,
+  "P" : 0.249293682744649,
+  "A" : 0.30999158543427463,
+  "D" : -0.0796571189466357,
+  "drive_curiosity" : 0.2703545449838163,
+  "drive_competence" : 0.13593964354763824,
+  "drive_affiliation" : 0.6321221658480396,
+  "drive_autonomy" : 0.12266860084186518,
+  "drive_composite" : 0.2902712388053398,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3178024848871731,
+  "sb_laterality" : 0.18389815583460298,
+  "sb_depth" : 0.22189460959380528,
+  "sb_convergence" : 0.283898155834603,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 4,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.23076923076923084,
+  "um_acquaintance" : 0.23076923076923084,
+  "um_stage" : "acquaintance",
+  "um_pos" : 3,
+  "um_neg" : 0,
+  "um_trust" : 0.6304580925519873,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 4,
+  "memories" : 8,
+  "salt" : "r3",
+  "i" : 3,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.601443154176,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 5,
+  "minutes" : 10,
+  "P" : 0.2524931438677798,
+  "A" : 0.31282924570843845,
+  "D" : -0.08127505150883871,
+  "drive_curiosity" : 0.27132516112508587,
+  "drive_competence" : 0.13743847639738435,
+  "drive_affiliation" : 0.6330383504256707,
+  "drive_autonomy" : 0.12417808141802182,
+  "drive_composite" : 0.2914950173415407,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32145876608939983,
+  "sb_laterality" : 0.18678635625128084,
+  "sb_depth" : 0.22398584516813866,
+  "sb_convergence" : 0.28678635625128085,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 5,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.2857142857142857,
+  "um_acquaintance" : 0.2857142857142857,
+  "um_stage" : "acquaintance",
+  "um_pos" : 4,
+  "um_neg" : 0,
+  "um_trust" : 0.6573607434142026,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 5,
+  "memories" : 10,
+  "salt" : "r3",
+  "i" : 4,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.6304580925519873,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 6,
+  "minutes" : 12,
+  "P" : 0.04664332517718478,
+  "A" : 0.41560500145906165,
+  "D" : -0.09715695730290547,
+  "drive_curiosity" : 0.21688991357534293,
+  "drive_competence" : 0.46238757764013655,
+  "drive_affiliation" : 0.5242114375483095,
+  "drive_autonomy" : 0.46401635859608137,
+  "drive_composite" : 0.4168763218399676,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36474921391240483,
+  "sb_laterality" : 0.18790268947549443,
+  "sb_depth" : 0.22478933267119836,
+  "sb_convergence" : 0.28790268947549447,
+  "pool" : 0.02408920447471926,
+  "fresh" : true,
+  "peak_emotion" : "REPROACH",
+  "peak_intensity" : 0.855,
+  "n_emotions" : 3,
+  "hab_stimuli" : 6,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.3429776974080772,
+  "tom_positive" : 0.08740204942736589,
+  "um_familiarity" : 0.33333333333333337,
+  "um_acquaintance" : 0.33333333333333337,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 0,
+  "um_trust" : 0.37798242746316646,
+  "um_wariness" : 0.5587566319020721,
+  "gut" : "",
+  "model_calls" : 8,
+  "memories" : 12,
+  "salt" : "r3",
+  "i" : 5,
+  "key" : "betrayal",
+  "real" : false,
+  "trustBefore" : 0.6573607434142026,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.4,
+    "novelty" : 0.9,
+    "urgency" : 0.6,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.1,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "felt" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 7,
+  "minutes" : 14,
+  "P" : -0.002743614706169545,
+  "A" : 0.3855712146394526,
+  "D" : -0.08791125039019095,
+  "drive_curiosity" : 0.17478872913140658,
+  "drive_competence" : 0.3620822145215547,
+  "drive_affiliation" : 0.4919227870567212,
+  "drive_autonomy" : 0.38178465873446515,
+  "drive_composite" : 0.3526445973610369,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.386191169494457,
+  "sb_laterality" : 0.2809432151806116,
+  "sb_depth" : 0.2846413605772078,
+  "sb_convergence" : 0.3809432151806116,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 3,
+  "hab_stimuli" : 7,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.3,
+  "um_acquaintance" : 0.375,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 1,
+  "um_trust" : 0.3118355026571123,
+  "um_wariness" : 0.6171304156835595,
+  "gut" : "",
+  "model_calls" : 9,
+  "memories" : 14,
+  "salt" : "r3",
+  "i" : 6,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.37798242746316646,
+  "warinessBefore" : 0.5587566319020721,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "FEARS_CONFIRMED",
+    "i" : 0.07381180588547012
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 8,
+  "minutes" : 16,
+  "P" : -0.048956017071692295,
+  "A" : 0.3583955205197551,
+  "D" : -0.07954538881937312,
+  "drive_curiosity" : 0.1416262357915909,
+  "drive_competence" : 0.28616031821563787,
+  "drive_affiliation" : 0.4808673206550339,
+  "drive_autonomy" : 0.30916853997565,
+  "drive_composite" : 0.30445560365947816,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3344626147748644,
+  "sb_laterality" : 0.22925981246570143,
+  "sb_depth" : 0.25291562007033475,
+  "sb_convergence" : 0.32925981246570146,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 2,
+  "hab_stimuli" : 8,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.27058823529411774,
+  "um_acquaintance" : 0.41176470588235303,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 2,
+  "um_trust" : 0.2572642896921176,
+  "um_wariness" : 0.6589177309306624,
+  "gut" : "",
+  "model_calls" : 10,
+  "memories" : 16,
+  "salt" : "r3",
+  "i" : 7,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.3118355026571123,
+  "warinessBefore" : 0.6171304156835595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 9,
+  "minutes" : 18,
+  "P" : 0.06286640027916196,
+  "A" : 0.3704061030342178,
+  "D" : -0.07197564423598805,
+  "drive_curiosity" : 0.4706794995781517,
+  "drive_competence" : 0.25882012043669766,
+  "drive_affiliation" : 0.6943518865780237,
+  "drive_autonomy" : 0.24783354451488177,
+  "drive_composite" : 0.4179212627769387,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32675972518883684,
+  "sb_laterality" : 0.19433472518883685,
+  "sb_depth" : 0.22936838265258438,
+  "sb_convergence" : 0.29433472518883685,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "HOPE",
+  "peak_intensity" : 0.42,
+  "n_emotions" : 4,
+  "hab_stimuli" : 9,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.06556245686680469,
+  "tom_positive" : 0.4706694271911663,
+  "um_familiarity" : 0.24444444444444446,
+  "um_acquaintance" : 0.4444444444444444,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 3,
+  "um_trust" : 0.2946981694916349,
+  "um_wariness" : 0.569963837255023,
+  "gut" : "",
+  "model_calls" : 11,
+  "memories" : 18,
+  "salt" : "r3",
+  "i" : 8,
+  "key" : "apology",
+  "real" : false,
+  "trustBefore" : 0.2572642896921176,
+  "warinessBefore" : 0.6589177309306624,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.45,
+    "controllability" : 0.6,
+    "novelty" : 0.6,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 10,
+  "minutes" : 20,
+  "P" : 0.1318431374648354,
+  "A" : 0.34467356009064726,
+  "D" : -0.06512625609196622,
+  "drive_curiosity" : 0.39381059523782314,
+  "drive_competence" : 0.2135932932406498,
+  "drive_affiliation" : 0.6895707845953424,
+  "drive_autonomy" : 0.20583194601270458,
+  "drive_composite" : 0.37570165477163,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36661124089092706,
+  "sb_laterality" : 0.28661124089092704,
+  "sb_depth" : 0.2879470612097256,
+  "sb_convergence" : 0.386611240890927,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 3,
+  "hab_stimuli" : 10,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.28421052631578947,
+  "um_acquaintance" : 0.4736842105263158,
+  "um_stage" : "acquaintance",
+  "um_pos" : 6,
+  "um_neg" : 3,
+  "um_trust" : 0.33419507200010334,
+  "um_wariness" : 0.4844692616667695,
+  "gut" : "",
+  "model_calls" : 12,
+  "memories" : 20,
+  "salt" : "r3",
+  "i" : 9,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.4,
+    "novelty" : 0.4,
+    "urgency" : 0.15,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.10968937097531163
+  } ],
+  "readRelationship" : true,
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.29 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "tick" : 11,
+  "minutes" : 22,
+  "P" : 0.1767441917663146,
+  "A" : 0.32138979237408744,
+  "D" : -0.05997004913161344,
+  "drive_curiosity" : 0.330430977781819,
+  "drive_competence" : 0.18454515198512525,
+  "drive_affiliation" : 0.691982037832154,
+  "drive_autonomy" : 0.17658842670625555,
+  "drive_composite" : 0.34588664857633844,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.345255823454877,
+  "sb_laterality" : 0.2533261630459328,
+  "sb_depth" : 0.2680770201179583,
+  "sb_convergence" : 0.3533261630459328,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.33,
+  "n_emotions" : 3,
+  "hab_stimuli" : 11,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.32,
+  "um_acquaintance" : 0.5,
+  "um_stage" : "acquaintance",
+  "um_pos" : 7,
+  "um_neg" : 3,
+  "um_trust" : 0.37520865556489696,
+  "um_wariness" : 0.40453183349175253,
+  "gut" : "",
+  "model_calls" : 13,
+  "memories" : 22,
+  "salt" : "r3",
+  "i" : 10,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.33419507200010334,
+  "warinessBefore" : 0.4844692616667695,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.55,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.0,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.33
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.33
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.046406250000000114
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.05156250000000012
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.33
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.33
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.046406250000000114
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 12,
+  "minutes" : 24,
+  "P" : 0.20133475035012027,
+  "A" : 0.30860304218142,
+  "D" : -0.06150025788688348,
+  "drive_curiosity" : 0.2967387337299725,
+  "drive_competence" : 0.16563687061426344,
+  "drive_affiliation" : 0.7145291088646339,
+  "drive_autonomy" : 0.1565893692187535,
+  "drive_composite" : 0.33337352060690584,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3267328223914498,
+  "sb_laterality" : 0.23074034657838136,
+  "sb_depth" : 0.25387076482423165,
+  "sb_convergence" : 0.33074034657838136,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.36,
+  "n_emotions" : 3,
+  "hab_stimuli" : 12,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.3523809523809524,
+  "um_acquaintance" : 0.5238095238095238,
+  "um_stage" : "acquaintance",
+  "um_pos" : 8,
+  "um_neg" : 3,
+  "um_trust" : 0.41719463391093586,
+  "um_wariness" : 0.3317161034632371,
+  "gut" : "",
+  "model_calls" : 14,
+  "memories" : 24,
+  "salt" : "r3",
+  "i" : 11,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.37520865556489696,
+  "warinessBefore" : 0.40453183349175253,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.6,
+    "controllability" : 0.4,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.09
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 1,
+  "minutes" : 2,
+  "P" : 0.15853125000000004,
+  "A" : 0.23249687500000002,
+  "D" : -0.046955357142857146,
+  "drive_curiosity" : 0.2431628339414432,
+  "drive_competence" : 0.09378234732510336,
+  "drive_affiliation" : 0.6057698522803566,
+  "drive_autonomy" : 0.08416607845171266,
+  "drive_composite" : 0.25672027799965397,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.1869581160867667,
+  "sb_laterality" : 0.0748427314713821,
+  "sb_depth" : 0.12144120937213781,
+  "sb_convergence" : 0.1748427314713821,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 1,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : "NaN",
+  "um_acquaintance" : "NaN",
+  "um_stage" : "",
+  "um_pos" : 0,
+  "um_neg" : 0,
+  "um_trust" : 0.5364,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 1,
+  "memories" : 2,
+  "salt" : "r4",
+  "i" : 0,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : "NaN",
+  "warinessBefore" : "NaN",
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : false
+}, {
+  "tick" : 2,
+  "minutes" : 4,
+  "P" : 0.21828365256081544,
+  "A" : 0.28318361112896284,
+  "D" : -0.06718573362770022,
+  "drive_curiosity" : 0.26104843742272027,
+  "drive_competence" : 0.12151832028459704,
+  "drive_affiliation" : 0.623235444572298,
+  "drive_autonomy" : 0.10909901857846223,
+  "drive_composite" : 0.2787253052145194,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.2846192417401193,
+  "sb_laterality" : 0.1581593564319334,
+  "sb_depth" : 0.20237920342102902,
+  "sb_convergence" : 0.25815935643193344,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 2,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.09090909090909094,
+  "um_acquaintance" : 0.09090909090909094,
+  "um_stage" : "stranger",
+  "um_pos" : 1,
+  "um_neg" : 0,
+  "um_trust" : 0.57015008,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 2,
+  "memories" : 4,
+  "salt" : "r4",
+  "i" : 1,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.5364,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 3,
+  "minutes" : 6,
+  "P" : 0.24080507727543632,
+  "A" : 0.3025738436865768,
+  "D" : -0.07590184522010773,
+  "drive_curiosity" : 0.26779730805302404,
+  "drive_competence" : 0.1319818418220749,
+  "drive_affiliation" : 0.6296962120056468,
+  "drive_autonomy" : 0.11884181192336776,
+  "drive_composite" : 0.2870792934510284,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3083701609921427,
+  "sb_laterality" : 0.17650365471849944,
+  "sb_depth" : 0.2164555788097178,
+  "sb_convergence" : 0.27650365471849947,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 3,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.16666666666666663,
+  "um_acquaintance" : 0.16666666666666663,
+  "um_stage" : "stranger",
+  "um_pos" : 2,
+  "um_neg" : 0,
+  "um_trust" : 0.601443154176,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 3,
+  "memories" : 6,
+  "salt" : "r4",
+  "i" : 2,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.57015008,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 4,
+  "minutes" : 8,
+  "P" : 0.249293682744649,
+  "A" : 0.30999158543427463,
+  "D" : -0.0796571189466357,
+  "drive_curiosity" : 0.2703545449838163,
+  "drive_competence" : 0.13593964354763824,
+  "drive_affiliation" : 0.6321221658480396,
+  "drive_autonomy" : 0.12266860084186518,
+  "drive_composite" : 0.2902712388053398,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3178024848871731,
+  "sb_laterality" : 0.18389815583460298,
+  "sb_depth" : 0.22189460959380528,
+  "sb_convergence" : 0.283898155834603,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 4,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.23076923076923084,
+  "um_acquaintance" : 0.23076923076923084,
+  "um_stage" : "acquaintance",
+  "um_pos" : 3,
+  "um_neg" : 0,
+  "um_trust" : 0.6304580925519873,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 4,
+  "memories" : 8,
+  "salt" : "r4",
+  "i" : 3,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.601443154176,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 5,
+  "minutes" : 10,
+  "P" : 0.2524931438677798,
+  "A" : 0.31282924570843845,
+  "D" : -0.08127505150883871,
+  "drive_curiosity" : 0.27132516112508587,
+  "drive_competence" : 0.13743847639738435,
+  "drive_affiliation" : 0.6330383504256707,
+  "drive_autonomy" : 0.12417808141802182,
+  "drive_composite" : 0.2914950173415407,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32145876608939983,
+  "sb_laterality" : 0.18678635625128084,
+  "sb_depth" : 0.22398584516813866,
+  "sb_convergence" : 0.28678635625128085,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 5,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.2857142857142857,
+  "um_acquaintance" : 0.2857142857142857,
+  "um_stage" : "acquaintance",
+  "um_pos" : 4,
+  "um_neg" : 0,
+  "um_trust" : 0.6573607434142026,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 5,
+  "memories" : 10,
+  "salt" : "r4",
+  "i" : 4,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.6304580925519873,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 6,
+  "minutes" : 12,
+  "P" : 0.04664332517718478,
+  "A" : 0.41560500145906165,
+  "D" : -0.09715695730290547,
+  "drive_curiosity" : 0.21688991357534293,
+  "drive_competence" : 0.46238757764013655,
+  "drive_affiliation" : 0.5242114375483095,
+  "drive_autonomy" : 0.46401635859608137,
+  "drive_composite" : 0.4168763218399676,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36474921391240483,
+  "sb_laterality" : 0.18790268947549443,
+  "sb_depth" : 0.22478933267119836,
+  "sb_convergence" : 0.28790268947549447,
+  "pool" : 0.02408920447471926,
+  "fresh" : true,
+  "peak_emotion" : "REPROACH",
+  "peak_intensity" : 0.855,
+  "n_emotions" : 3,
+  "hab_stimuli" : 6,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.3429776974080772,
+  "tom_positive" : 0.08740204942736589,
+  "um_familiarity" : 0.33333333333333337,
+  "um_acquaintance" : 0.33333333333333337,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 0,
+  "um_trust" : 0.37798242746316646,
+  "um_wariness" : 0.5587566319020721,
+  "gut" : "",
+  "model_calls" : 8,
+  "memories" : 12,
+  "salt" : "r4",
+  "i" : 5,
+  "key" : "betrayal",
+  "real" : false,
+  "trustBefore" : 0.6573607434142026,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.4,
+    "novelty" : 0.9,
+    "urgency" : 0.6,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.1,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "felt" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 7,
+  "minutes" : 14,
+  "P" : -0.002743614706169545,
+  "A" : 0.3855712146394526,
+  "D" : -0.08791125039019095,
+  "drive_curiosity" : 0.17478872913140658,
+  "drive_competence" : 0.3620822145215547,
+  "drive_affiliation" : 0.4919227870567212,
+  "drive_autonomy" : 0.38178465873446515,
+  "drive_composite" : 0.3526445973610369,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.386191169494457,
+  "sb_laterality" : 0.2809432151806116,
+  "sb_depth" : 0.2846413605772078,
+  "sb_convergence" : 0.3809432151806116,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 3,
+  "hab_stimuli" : 7,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.3,
+  "um_acquaintance" : 0.375,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 1,
+  "um_trust" : 0.3118355026571123,
+  "um_wariness" : 0.6171304156835595,
+  "gut" : "",
+  "model_calls" : 9,
+  "memories" : 14,
+  "salt" : "r4",
+  "i" : 6,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.37798242746316646,
+  "warinessBefore" : 0.5587566319020721,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "FEARS_CONFIRMED",
+    "i" : 0.07381180588547012
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 8,
+  "minutes" : 16,
+  "P" : -0.048956017071692295,
+  "A" : 0.3583955205197551,
+  "D" : -0.07954538881937312,
+  "drive_curiosity" : 0.1416262357915909,
+  "drive_competence" : 0.28616031821563787,
+  "drive_affiliation" : 0.4808673206550339,
+  "drive_autonomy" : 0.30916853997565,
+  "drive_composite" : 0.30445560365947816,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3344626147748644,
+  "sb_laterality" : 0.22925981246570143,
+  "sb_depth" : 0.25291562007033475,
+  "sb_convergence" : 0.32925981246570146,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 2,
+  "hab_stimuli" : 8,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.27058823529411774,
+  "um_acquaintance" : 0.41176470588235303,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 2,
+  "um_trust" : 0.2572642896921176,
+  "um_wariness" : 0.6589177309306624,
+  "gut" : "",
+  "model_calls" : 10,
+  "memories" : 16,
+  "salt" : "r4",
+  "i" : 7,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.3118355026571123,
+  "warinessBefore" : 0.6171304156835595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 9,
+  "minutes" : 18,
+  "P" : 0.06286640027916196,
+  "A" : 0.3704061030342178,
+  "D" : -0.07197564423598805,
+  "drive_curiosity" : 0.4706794995781517,
+  "drive_competence" : 0.25882012043669766,
+  "drive_affiliation" : 0.6943518865780237,
+  "drive_autonomy" : 0.24783354451488177,
+  "drive_composite" : 0.4179212627769387,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32675972518883684,
+  "sb_laterality" : 0.19433472518883685,
+  "sb_depth" : 0.22936838265258438,
+  "sb_convergence" : 0.29433472518883685,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "HOPE",
+  "peak_intensity" : 0.42,
+  "n_emotions" : 4,
+  "hab_stimuli" : 9,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.06556245686680469,
+  "tom_positive" : 0.4706694271911663,
+  "um_familiarity" : 0.24444444444444446,
+  "um_acquaintance" : 0.4444444444444444,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 3,
+  "um_trust" : 0.2946981694916349,
+  "um_wariness" : 0.569963837255023,
+  "gut" : "",
+  "model_calls" : 11,
+  "memories" : 18,
+  "salt" : "r4",
+  "i" : 8,
+  "key" : "apology",
+  "real" : false,
+  "trustBefore" : 0.2572642896921176,
+  "warinessBefore" : 0.6589177309306624,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.45,
+    "controllability" : 0.6,
+    "novelty" : 0.6,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 10,
+  "minutes" : 20,
+  "P" : 0.1215126823937995,
+  "A" : 0.34467356009064726,
+  "D" : -0.06512625609196622,
+  "drive_curiosity" : 0.38969455609261316,
+  "drive_competence" : 0.21267410474713994,
+  "drive_affiliation" : 0.6841365923605177,
+  "drive_autonomy" : 0.20537240413257624,
+  "drive_composite" : 0.37296941433321174,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36661124089092706,
+  "sb_laterality" : 0.28661124089092704,
+  "sb_depth" : 0.2879470612097256,
+  "sb_convergence" : 0.386611240890927,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.27,
+  "n_emotions" : 3,
+  "hab_stimuli" : 10,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.28421052631578947,
+  "um_acquaintance" : 0.4736842105263158,
+  "um_stage" : "acquaintance",
+  "um_pos" : 6,
+  "um_neg" : 3,
+  "um_trust" : 0.3302453817492565,
+  "um_wariness" : 0.49301871922559487,
+  "gut" : "",
+  "model_calls" : 12,
+  "memories" : 20,
+  "salt" : "r4",
+  "i" : 9,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.45,
+    "controllability" : 0.4,
+    "novelty" : 0.25,
+    "urgency" : 0.1,
+    "internal-standards" : 0.85,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.27
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.27
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.09872043387778047
+  } ],
+  "readRelationship" : true,
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.29 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "tick" : 11,
+  "minutes" : 22,
+  "P" : 0.16811403243394696,
+  "A" : 0.32138979237408744,
+  "D" : -0.058928673408603395,
+  "drive_curiosity" : 0.32165339757452094,
+  "drive_competence" : 0.18313536571669714,
+  "drive_affiliation" : 0.6790956984305239,
+  "drive_autonomy" : 0.1757902437154376,
+  "drive_composite" : 0.33991867635929485,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3414761466612058,
+  "sb_laterality" : 0.25048122448162286,
+  "sb_depth" : 0.2663230468472142,
+  "sb_convergence" : 0.3504812244816229,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.3,
+  "n_emotions" : 2,
+  "hab_stimuli" : 11,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.04321988114532685,
+  "tom_positive" : 0.661207313258836,
+  "um_familiarity" : 0.32,
+  "um_acquaintance" : 0.5,
+  "um_stage" : "acquaintance",
+  "um_pos" : 7,
+  "um_neg" : 3,
+  "um_trust" : 0.36775164037129815,
+  "um_wariness" : 0.41906591134175564,
+  "gut" : "",
+  "model_calls" : 13,
+  "memories" : 22,
+  "salt" : "r4",
+  "i" : 10,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.3302453817492565,
+  "warinessBefore" : 0.49301871922559487,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.3
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.3
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 12,
+  "minutes" : 24,
+  "P" : 0.1878446650308215,
+  "A" : 0.3003217681112864,
+  "D" : -0.05818135221147763,
+  "drive_curiosity" : 0.286471214752463,
+  "drive_competence" : 0.16296315058205527,
+  "drive_affiliation" : 0.6949151934222483,
+  "drive_autonomy" : 0.15464425558271047,
+  "drive_composite" : 0.32474845358486926,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3209828231441988,
+  "sb_laterality" : 0.2257712364398842,
+  "sb_depth" : 0.2506524412941704,
+  "sb_convergence" : 0.3257712364398842,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.33,
+  "n_emotions" : 3,
+  "hab_stimuli" : 12,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.028571428571428577,
+  "tom_positive" : 0.7076923076923077,
+  "um_familiarity" : 0.3523809523809524,
+  "um_acquaintance" : 0.5238095238095238,
+  "um_stage" : "acquaintance",
+  "um_pos" : 8,
+  "um_neg" : 3,
+  "um_trust" : 0.4102387301383469,
+  "um_wariness" : 0.34363404730023966,
+  "gut" : "",
+  "model_calls" : 14,
+  "memories" : 24,
+  "salt" : "r4",
+  "i" : 11,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.36775164037129815,
+  "warinessBefore" : 0.41906591134175564,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : 0.6,
+    "controllability" : 0.5,
+    "novelty" : 0.25,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.33
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.33
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.14850000000000002
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.13921875
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.33
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.33
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.14850000000000002
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 1,
+  "minutes" : 2,
+  "P" : 0.15853125000000004,
+  "A" : 0.23249687500000002,
+  "D" : -0.046955357142857146,
+  "drive_curiosity" : 0.2431628339414432,
+  "drive_competence" : 0.09378234732510336,
+  "drive_affiliation" : 0.6057698522803566,
+  "drive_autonomy" : 0.08416607845171266,
+  "drive_composite" : 0.25672027799965397,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.1869581160867667,
+  "sb_laterality" : 0.0748427314713821,
+  "sb_depth" : 0.12144120937213781,
+  "sb_convergence" : 0.1748427314713821,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 1,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : "NaN",
+  "um_acquaintance" : "NaN",
+  "um_stage" : "",
+  "um_pos" : 0,
+  "um_neg" : 0,
+  "um_trust" : 0.5364,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 1,
+  "memories" : 2,
+  "salt" : "r5",
+  "i" : 0,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : "NaN",
+  "warinessBefore" : "NaN",
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : false
+}, {
+  "tick" : 2,
+  "minutes" : 4,
+  "P" : 0.21828365256081544,
+  "A" : 0.28318361112896284,
+  "D" : -0.06718573362770022,
+  "drive_curiosity" : 0.26104843742272027,
+  "drive_competence" : 0.12151832028459704,
+  "drive_affiliation" : 0.623235444572298,
+  "drive_autonomy" : 0.10909901857846223,
+  "drive_composite" : 0.2787253052145194,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.2846192417401193,
+  "sb_laterality" : 0.1581593564319334,
+  "sb_depth" : 0.20237920342102902,
+  "sb_convergence" : 0.25815935643193344,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 2,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.09090909090909094,
+  "um_acquaintance" : 0.09090909090909094,
+  "um_stage" : "stranger",
+  "um_pos" : 1,
+  "um_neg" : 0,
+  "um_trust" : 0.57015008,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 2,
+  "memories" : 4,
+  "salt" : "r5",
+  "i" : 1,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.5364,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 3,
+  "minutes" : 6,
+  "P" : 0.24080507727543632,
+  "A" : 0.3025738436865768,
+  "D" : -0.07590184522010773,
+  "drive_curiosity" : 0.26779730805302404,
+  "drive_competence" : 0.1319818418220749,
+  "drive_affiliation" : 0.6296962120056468,
+  "drive_autonomy" : 0.11884181192336776,
+  "drive_composite" : 0.2870792934510284,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3083701609921427,
+  "sb_laterality" : 0.17650365471849944,
+  "sb_depth" : 0.2164555788097178,
+  "sb_convergence" : 0.27650365471849947,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 3,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.16666666666666663,
+  "um_acquaintance" : 0.16666666666666663,
+  "um_stage" : "stranger",
+  "um_pos" : 2,
+  "um_neg" : 0,
+  "um_trust" : 0.601443154176,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 3,
+  "memories" : 6,
+  "salt" : "r5",
+  "i" : 2,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.57015008,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 4,
+  "minutes" : 8,
+  "P" : 0.249293682744649,
+  "A" : 0.30999158543427463,
+  "D" : -0.0796571189466357,
+  "drive_curiosity" : 0.2703545449838163,
+  "drive_competence" : 0.13593964354763824,
+  "drive_affiliation" : 0.6321221658480396,
+  "drive_autonomy" : 0.12266860084186518,
+  "drive_composite" : 0.2902712388053398,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3178024848871731,
+  "sb_laterality" : 0.18389815583460298,
+  "sb_depth" : 0.22189460959380528,
+  "sb_convergence" : 0.283898155834603,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 4,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.23076923076923084,
+  "um_acquaintance" : 0.23076923076923084,
+  "um_stage" : "acquaintance",
+  "um_pos" : 3,
+  "um_neg" : 0,
+  "um_trust" : 0.6304580925519873,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 4,
+  "memories" : 8,
+  "salt" : "r5",
+  "i" : 3,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.601443154176,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 5,
+  "minutes" : 10,
+  "P" : 0.2524931438677798,
+  "A" : 0.31282924570843845,
+  "D" : -0.08127505150883871,
+  "drive_curiosity" : 0.27132516112508587,
+  "drive_competence" : 0.13743847639738435,
+  "drive_affiliation" : 0.6330383504256707,
+  "drive_autonomy" : 0.12417808141802182,
+  "drive_composite" : 0.2914950173415407,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32145876608939983,
+  "sb_laterality" : 0.18678635625128084,
+  "sb_depth" : 0.22398584516813866,
+  "sb_convergence" : 0.28678635625128085,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.39,
+  "n_emotions" : 3,
+  "hab_stimuli" : 5,
+  "hab_max_count" : 1,
+  "reg_strategy" : "",
+  "reg_after" : "NaN",
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.01949663239985821,
+  "tom_positive" : 0.739454094292804,
+  "um_familiarity" : 0.2857142857142857,
+  "um_acquaintance" : 0.2857142857142857,
+  "um_stage" : "acquaintance",
+  "um_pos" : 4,
+  "um_neg" : 0,
+  "um_trust" : 0.6573607434142026,
+  "um_wariness" : 0.0,
+  "gut" : "",
+  "model_calls" : 5,
+  "memories" : 10,
+  "salt" : "r5",
+  "i" : 4,
+  "key" : "friendly",
+  "real" : false,
+  "trustBefore" : 0.6304580925519873,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.65,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.1,
+    "internal-standards" : 1.0,
+    "external-standards" : 1.0,
+    "self-agency" : 0.3,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.16453125000000005
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.39
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.39
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.3290625000000001
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 6,
+  "minutes" : 12,
+  "P" : 0.04664332517718478,
+  "A" : 0.41560500145906165,
+  "D" : -0.09715695730290547,
+  "drive_curiosity" : 0.21688991357534293,
+  "drive_competence" : 0.46238757764013655,
+  "drive_affiliation" : 0.5242114375483095,
+  "drive_autonomy" : 0.46401635859608137,
+  "drive_composite" : 0.4168763218399676,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36474921391240483,
+  "sb_laterality" : 0.18790268947549443,
+  "sb_depth" : 0.22478933267119836,
+  "sb_convergence" : 0.28790268947549447,
+  "pool" : 0.02408920447471926,
+  "fresh" : true,
+  "peak_emotion" : "REPROACH",
+  "peak_intensity" : 0.855,
+  "n_emotions" : 3,
+  "hab_stimuli" : 6,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.3429776974080772,
+  "tom_positive" : 0.08740204942736589,
+  "um_familiarity" : 0.33333333333333337,
+  "um_acquaintance" : 0.33333333333333337,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 0,
+  "um_trust" : 0.37798242746316646,
+  "um_wariness" : 0.5587566319020721,
+  "gut" : "",
+  "model_calls" : 8,
+  "memories" : 12,
+  "salt" : "r5",
+  "i" : 5,
+  "key" : "betrayal",
+  "real" : false,
+  "trustBefore" : 0.6573607434142026,
+  "warinessBefore" : 0.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.4,
+    "novelty" : 0.9,
+    "urgency" : 0.6,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.1,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "felt" : [ {
+    "type" : "FEAR",
+    "i" : 0.40375
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.40375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.855
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 7,
+  "minutes" : 14,
+  "P" : -0.002743614706169545,
+  "A" : 0.3855712146394526,
+  "D" : -0.08791125039019095,
+  "drive_curiosity" : 0.17478872913140658,
+  "drive_competence" : 0.3620822145215547,
+  "drive_affiliation" : 0.4919227870567212,
+  "drive_autonomy" : 0.38178465873446515,
+  "drive_composite" : 0.3526445973610369,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.386191169494457,
+  "sb_laterality" : 0.2809432151806116,
+  "sb_depth" : 0.2846413605772078,
+  "sb_convergence" : 0.3809432151806116,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 3,
+  "hab_stimuli" : 7,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.3,
+  "um_acquaintance" : 0.375,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 1,
+  "um_trust" : 0.3118355026571123,
+  "um_wariness" : 0.6171304156835595,
+  "gut" : "",
+  "model_calls" : 9,
+  "memories" : 14,
+  "salt" : "r5",
+  "i" : 6,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.37798242746316646,
+  "warinessBefore" : 0.5587566319020721,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "FEARS_CONFIRMED",
+    "i" : 0.07381180588547012
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 8,
+  "minutes" : 16,
+  "P" : -0.048956017071692295,
+  "A" : 0.3583955205197551,
+  "D" : -0.07954538881937312,
+  "drive_curiosity" : 0.1416262357915909,
+  "drive_competence" : 0.28616031821563787,
+  "drive_affiliation" : 0.4808673206550339,
+  "drive_autonomy" : 0.30916853997565,
+  "drive_composite" : 0.30445560365947816,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.3344626147748644,
+  "sb_laterality" : 0.22925981246570143,
+  "sb_depth" : 0.25291562007033475,
+  "sb_convergence" : 0.32925981246570146,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "ANGER",
+  "peak_intensity" : 0.105,
+  "n_emotions" : 2,
+  "hab_stimuli" : 8,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "NEUTRAL",
+  "tom_distressed" : 0.36652181669652434,
+  "tom_positive" : 0.24521450894545033,
+  "um_familiarity" : 0.27058823529411774,
+  "um_acquaintance" : 0.41176470588235303,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 2,
+  "um_trust" : 0.2572642896921176,
+  "um_wariness" : 0.6589177309306624,
+  "gut" : "",
+  "model_calls" : 10,
+  "memories" : 16,
+  "salt" : "r5",
+  "i" : 7,
+  "key" : "cold",
+  "real" : false,
+  "trustBefore" : 0.3118355026571123,
+  "warinessBefore" : 0.6171304156835595,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.35,
+    "controllability" : 0.5,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.21
+  } ],
+  "felt" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 9,
+  "minutes" : 18,
+  "P" : 0.06286640027916196,
+  "A" : 0.3704061030342178,
+  "D" : -0.07197564423598805,
+  "drive_curiosity" : 0.4706794995781517,
+  "drive_competence" : 0.25882012043669766,
+  "drive_affiliation" : 0.6943518865780237,
+  "drive_autonomy" : 0.24783354451488177,
+  "drive_composite" : 0.4179212627769387,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.32675972518883684,
+  "sb_laterality" : 0.19433472518883685,
+  "sb_depth" : 0.22936838265258438,
+  "sb_convergence" : 0.29433472518883685,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "HOPE",
+  "peak_intensity" : 0.42,
+  "n_emotions" : 4,
+  "hab_stimuli" : 9,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.06556245686680469,
+  "tom_positive" : 0.4706694271911663,
+  "um_familiarity" : 0.24444444444444446,
+  "um_acquaintance" : 0.4444444444444444,
+  "um_stage" : "acquaintance",
+  "um_pos" : 5,
+  "um_neg" : 3,
+  "um_trust" : 0.2946981694916349,
+  "um_wariness" : 0.569963837255023,
+  "gut" : "",
+  "model_calls" : 11,
+  "memories" : 18,
+  "salt" : "r5",
+  "i" : 8,
+  "key" : "apology",
+  "real" : false,
+  "trustBefore" : 0.2572642896921176,
+  "warinessBefore" : 0.6589177309306624,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : 0.45,
+    "controllability" : 0.6,
+    "novelty" : 0.6,
+    "urgency" : 0.2,
+    "internal-standards" : 1.0,
+    "external-standards" : 0.8,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : null
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.315
+  }, {
+    "type" : "HOPE",
+    "i" : 0.42
+  }, {
+    "type" : "INTEREST",
+    "i" : 0.336
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.315
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 10,
+  "minutes" : 20,
+  "P" : 0.12323457376748989,
+  "A" : 0.34467356009064726,
+  "D" : -0.06512625609196622,
+  "drive_curiosity" : 0.3903830642759048,
+  "drive_competence" : 0.2128273580958052,
+  "drive_affiliation" : 0.6850549427264429,
+  "drive_autonomy" : 0.2054490116408546,
+  "drive_composite" : 0.3734285941847518,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.36661124089092706,
+  "sb_laterality" : 0.28661124089092704,
+  "sb_depth" : 0.2879470612097256,
+  "sb_convergence" : 0.386611240890927,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.275,
+  "n_emotions" : 3,
+  "hab_stimuli" : 10,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.04321988114532685,
+  "tom_positive" : 0.661207313258836,
+  "um_familiarity" : 0.28421052631578947,
+  "um_acquaintance" : 0.4736842105263158,
+  "um_stage" : "acquaintance",
+  "um_pos" : 6,
+  "um_neg" : 3,
+  "um_trust" : 0.33419507200010334,
+  "um_wariness" : 0.4844692616667695,
+  "gut" : "",
+  "model_calls" : 12,
+  "memories" : 20,
+  "salt" : "r5",
+  "i" : 9,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.2946981694916349,
+  "warinessBefore" : 0.569963837255023,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : 0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.275
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.275
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.275
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.275
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.10054859006070234
+  } ],
+  "readRelationship" : true,
+  "sentUser" : "Drives:\n- affiliation: 0.63\n- autonomy: 0.20\n- competence: 0.21\n- curiosity: 0.35\n\nSituation:\nSam helped you and was supportive 1\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.06, arousal=0.34, dominance=-0.07\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising\n\nRelationship with sam:\n- Trust: 0.29 (0 none, 1 complete). You are wary of sam. You trusted sam more before they let you down, and that trust has not come back.\n- You know sam a little and feel some warmth toward them.\n- Intimacy: 0.00\n- Utility: 0.00"
+}, {
+  "tick" : 11,
+  "minutes" : 22,
+  "P" : 0.1804732822871371,
+  "A" : 0.32138979237408744,
+  "D" : -0.06374961434860216,
+  "drive_curiosity" : 0.3385417753654872,
+  "drive_competence" : 0.18433999622403038,
+  "drive_affiliation" : 0.7248547365640494,
+  "drive_autonomy" : 0.1768222862075072,
+  "drive_composite" : 0.35613969859026856,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.34210768123067997,
+  "sb_laterality" : 0.2509569558766262,
+  "sb_depth" : 0.2666170185036991,
+  "sb_convergence" : 0.35095695587662623,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.36,
+  "n_emotions" : 3,
+  "hab_stimuli" : 11,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.038725052129877875,
+  "tom_positive" : 0.6743339679579334,
+  "um_familiarity" : 0.32,
+  "um_acquaintance" : 0.5,
+  "um_stage" : "acquaintance",
+  "um_pos" : 7,
+  "um_neg" : 3,
+  "um_trust" : 0.3789371631616964,
+  "um_wariness" : 0.397264794566751,
+  "gut" : "",
+  "model_calls" : 13,
+  "memories" : 22,
+  "salt" : "r5",
+  "i" : 10,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.33419507200010334,
+  "warinessBefore" : 0.4844692616667695,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.6,
+    "controllability" : 0.35,
+    "novelty" : 0.2,
+    "urgency" : 0.2,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.18
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  } ],
+  "readRelationship" : true
+}, {
+  "tick" : 12,
+  "minutes" : 24,
+  "P" : 0.20278858810328498,
+  "A" : 0.3003217681112864,
+  "D" : -0.06314906475377058,
+  "drive_curiosity" : 0.30200523727445544,
+  "drive_competence" : 0.16513258224098565,
+  "drive_affiliation" : 0.7215169504102306,
+  "drive_autonomy" : 0.15647340118309397,
+  "drive_composite" : 0.3362820427771914,
+  "drive_dominant" : "AFFILIATION",
+  "sb_breadth" : 0.335122165914249,
+  "sb_laterality" : 0.2387922680373322,
+  "sb_depth" : 0.2590117184902073,
+  "sb_convergence" : 0.3387922680373322,
+  "pool" : 0.0,
+  "fresh" : true,
+  "peak_emotion" : "JOY",
+  "peak_intensity" : 0.36,
+  "n_emotions" : 3,
+  "hab_stimuli" : 12,
+  "hab_max_count" : 1,
+  "reg_strategy" : "ATTENTIONAL_DEPLOYMENT",
+  "reg_after" : 0.43,
+  "sit_stress" : 0.0,
+  "sit_flow" : 0.0,
+  "sit_aff_winner" : "",
+  "sit_anx_shift" : 0.0,
+  "sit_hostility_shift" : 0.0,
+  "tom_valence" : "POSITIVE",
+  "tom_distressed" : 0.03496503496503496,
+  "tom_positive" : 0.6853146853146853,
+  "um_familiarity" : 0.3523809523809524,
+  "um_acquaintance" : 0.5238095238095238,
+  "um_stage" : "acquaintance",
+  "um_pos" : 8,
+  "um_neg" : 3,
+  "um_trust" : 0.4206725857972304,
+  "um_wariness" : 0.32575713154473585,
+  "gut" : "",
+  "model_calls" : 14,
+  "memories" : 24,
+  "salt" : "r5",
+  "i" : 11,
+  "key" : "repair",
+  "real" : true,
+  "trustBefore" : 0.3789371631616964,
+  "warinessBefore" : 0.397264794566751,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : 0.6,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.1,
+    "internal-standards" : 0.9,
+    "external-standards" : 0.9,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.1
+  },
+  "raw" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  }, {
+    "type" : "SATISFACTION",
+    "i" : 0.18
+  } ],
+  "felt" : [ {
+    "type" : "JOY",
+    "i" : 0.36
+  }, {
+    "type" : "GRATITUDE",
+    "i" : 0.36
+  }, {
+    "type" : "ADMIRATION",
+    "i" : 0.162
+  } ],
+  "readRelationship" : true
+} ]

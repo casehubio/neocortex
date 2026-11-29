@@ -234,7 +234,11 @@ public class CognitionDefaultBeans {
                     "SessionPipeline is required for cognitive appraisal — " +
                     "you cannot run a cognitive neocortex without an LLM");
         }
-        var strategy = new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get());
+        // Not declared relationship-aware: in the real-model re-check (2026-11-30, one small model, n = 5)
+        // the graded relationship description did not lower the appraised size of a repair act, so the
+        // history is not carried by the appraisal and wariness must still discount the trust gain
+        // (rationale §10.4). The flag stays available for a model shown to carry it.
+        var strategy = new io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy(sessionPipelineInstance.get(), false);
         strategy.setClock(clock);
         return strategy;
     }

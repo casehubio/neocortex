@@ -106,11 +106,17 @@ public final class Hybrid {
             var sent = hidePersonality
                        ? new AppraisalContext(c.agentId(), c.situation(), c.drives(), null, c.habituationConfig(),
                                               c.habituation(), c.currentMood(), null, c.targetSchema(), null,
-                                              c.situationalMode(), c.interactionContext(), c.standingContext())
+                                              c.situationalMode(), c.interactionContext(), c.standingContext(),
+                                              c.partnerStanding())
                        : c;
             var r = delegate.appraise(sent);
             entries.add(new Entry(c, r));
             return r;
+        }
+
+        @Override
+        public boolean readsRelationship(AppraisalContext context) {
+            return delegate.readsRelationship(context);
         }
 
         public Entry last() {return entries.isEmpty() ? null : entries.get(entries.size() - 1);}

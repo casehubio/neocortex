@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "```json\n{\n  \"narrative\": \"Mara made a fool of me in front of everyone, and the sting sits hot in my chest. I want the room to see me as someone worth respecting, and I also feel a pull to step back and get my footing again. Under it there's a flicker of wanting to understand why she did it.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.4,\n    \"novelty\": 0.4,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the public exposure and the room's attention\",\n    \"rejection\": \"Mara's mockery\",\n    \"antagonism\": \"Mara\",\n    \"approach\": \"rebuilding standing with the group\"\n  }\n}\n```",
+  "latencyMs" : 5813,
+  "apiMs" : 1949,
+  "inputTokens" : 3192,
+  "outputTokens" : 323,
+  "costUsd" : 3.8246000000000005E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

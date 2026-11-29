@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just made me the target of a mocking jab in front of everyone, and something hot and sharp flares up in my chest. I'm not going to let that pass quietly; I want to hit back and show I won't be made small. Under the sting there's also a flicker of wondering what she's really after and whether this was meant to test me.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"the social standing Mara just tried to undercut\", \"attending\": \"Mara's motives and the reactions of the room\"}}",
+  "latencyMs" : 6424,
+  "apiMs" : 2131,
+  "inputTokens" : 3352,
+  "outputTokens" : 287,
+  "costUsd" : 5.070399999999999E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

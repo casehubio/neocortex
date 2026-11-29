@@ -45,10 +45,11 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
             An assertive risk-taker appraises threats differently than a cautious rule-follower. \
             Let disposition colour intensity and direction, not override the drives.
 
-            When a relationship is provided, it describes how this character views the other person. \
-            Trust, intimacy, and utility shape the emotional response — low trust with high utility \
-            produces vigilant instrumentalism, not warmth. The role and description ground the \
-            character's stance toward this specific person.
+            When a relationship is provided, it describes how this character views the other person: \
+            how far they trust them, how well they know them and how close they feel, and whether an \
+            earlier betrayal still weighs. Trust, intimacy, and utility shape the emotional response — \
+            low trust with high utility produces vigilant instrumentalism, not warmth. The relationship \
+            is the background to the act; the act itself is what is appraised.
 
             When personality traits are provided, they describe stable patterns in how the character \
             processes emotions. High Callousness dampens empathic concern. High Grandiosity amplifies \
@@ -79,6 +80,9 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
             - A social norm violation by someone else: external-standards ≤ 0.3, controllability high
             - An active crisis just discovered: novelty ≥ 0.6 (the specific situation is new even \
             if the category is familiar), urgency ≥ 0.8
+            - A loss or harm that has already happened and cannot be undone (someone has died, the \
+            chance is gone): still-to-come ≤ 0.2
+            - A danger or threat that has not struck yet, or an outcome still undecided: still-to-come ≥ 0.7
 
             Respond with JSON only:
             {
@@ -93,7 +97,9 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
                 "internal-standards": <0.0-1.0, does this align with self-standards (1.0=fine)>,
                 "external-standards": <0.0-1.0, does this align with social norms (1.0=fine)>,
                 "self-agency": <0.0-1.0, how far the character themself caused this>,
-                "other-agency": <0.0-1.0, how far another person caused this>
+                "other-agency": <0.0-1.0, how far another person caused this>,
+                "still-to-come": <0.0-1.0, whether what matters here is still ahead (1.0 = it may yet \
+            happen, or get worse) or has already happened and is settled (0.0 = it is over)>
               },
               "action_targets": {
                 "<tendency>": "<what the tendency is directed at>"
@@ -106,9 +112,46 @@ public class LlmAppraisalStrategy implements AppraisalStrategy {
             "avoidance": "social exposure"}.""";
 
     private final @Nullable SessionPipeline sessionPipeline;
+    private final boolean relationshipAware;
 
+    /**
+     * A strategy that does not declare that it reads the relationship ({@link #readsRelationship} is
+     * false): trust discounts every good exchange by wariness as before. Use for a session pipeline that
+     * does not read its prompt (a scripted model).
+     */
     public LlmAppraisalStrategy(@Nullable SessionPipeline sessionPipeline) {
+        this(sessionPipeline, false);
+    }
+
+    /**
+     * @param relationshipAware whether the model this strategy talks to reads the prompt, so that the
+     *                          relationship block, when present, shapes the conduciveness it returns.
+     *                          When true, {@link #readsRelationship} reports it and a good exchange's trust
+     *                          gain is not discounted by wariness a second time (rationale §10.4). True for
+     *                          a language model; false for a scripted stand-in that ignores the prompt.
+     */
+    public LlmAppraisalStrategy(@Nullable SessionPipeline sessionPipeline, boolean relationshipAware) {
         this.sessionPipeline = sessionPipeline;
+        this.relationshipAware = relationshipAware;
+    }
+
+    /** Whether this strategy was declared to talk to a model that reads the relationship it is shown. */
+    public boolean relationshipAware() {
+        return relationshipAware;
+    }
+
+    /**
+     * True when this strategy is relationship-aware and {@code context} carries a relationship, so the
+     * prompt for it held the relationship block.
+     */
+    @Override
+    public boolean readsRelationship(AppraisalContext context) {
+        return relationshipAware && hasRelationship(context);
+    }
+
+    private static boolean hasRelationship(AppraisalContext context) {
+        return context.targetSchema() != null
+               || (context.partnerStanding() != null && context.partnerStanding().evidencedTrust() != null);
     }
 
     @Override
@@ -224,12 +267,32 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
         return responseText.isEmpty() ? null : responseText.toString();
     }
 
-    private static String buildUserMessage(AppraisalContext context) {
+    /** Two decimals in the root locale: the model's own values sit on a 0.05 grid (first real-model run). */
+    private static String num(double v) {
+        return String.format(java.util.Locale.ROOT, "%.2f", v);
+    }
+
+    /**
+     * The user message. Reproducible: every list or map-driven block is printed in key order (drives by
+     * name, personality facets by name) and every number to two decimals in the root locale, so the same
+     * state gives a byte-identical prompt in every JVM (first real-model run, finding 2: drives printed in
+     * hash order with 17 digits defeated replay and provider-side caching, and differed between runs).
+     *
+     * <p>Personality reaches the appraisal as description only: the disposition axes and the facets,
+     * which the model reads as appraisal tendencies. The appraisal weights are not restated as
+     * instructions here; the "Appraisal biases" block that did so was computed from the same facets the
+     * prompt already lists, a duplicate within one process (report
+     * {@code 2026-11-29-where-personality-and-relationship-act.md}, Q1). The reaction size is applied once,
+     * after the mapping, by {@link ReactivityGain} (rationale §2.8).
+     */
+    static String buildUserMessage(AppraisalContext context) {
         var sb = new StringBuilder();
 
         sb.append("Drives:\n");
-        for (var drive : context.drives()) {
-            sb.append("- ").append(drive.name()).append(": ").append(drive.intensity()).append("\n");
+        var drives = new java.util.ArrayList<>(context.drives());
+        drives.sort(java.util.Comparator.comparing(Drive::name));
+        for (var drive : drives) {
+            sb.append("- ").append(drive.name()).append(": ").append(num(drive.intensity())).append("\n");
         }
 
         sb.append("\nSituation:\n").append(context.situation().narrative());
@@ -237,9 +300,9 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
         if (context.currentMood() != null) {
             var m = context.currentMood();
             sb.append("\n\nCurrent mood (background — appraise the situation itself, not this mood):")
-              .append("\npleasure=").append(String.format("%.2f", m.pleasure()))
-              .append(", arousal=").append(String.format("%.2f", m.arousal()))
-              .append(", dominance=").append(String.format("%.2f", m.dominance()));
+              .append("\npleasure=").append(num(m.pleasure()))
+              .append(", arousal=").append(num(m.arousal()))
+              .append(", dominance=").append(num(m.dominance()));
         }
 
         if (context.dispositionAxes() != null) {
@@ -252,27 +315,18 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
             if (d.conflictMode() != null) {sb.append("\n- Conflict mode: ").append(d.conflictMode());}
         }
 
-        if (context.targetSchema() != null) {
-            var rel = context.targetSchema();
-            sb.append("\n\nRelationship with ").append(rel.targetId()).append(":");
-            sb.append("\n- Role: ").append(rel.role());
-            sb.append("\n- Trust: ").append(String.format("%.2f", rel.trust()));
-            sb.append("\n- Intimacy: ").append(String.format("%.2f", rel.intimacy()));
-            sb.append("\n- Utility: ").append(String.format("%.2f", rel.utility()));
-            if (rel.description() != null) {
-                sb.append("\n- ").append(rel.description());
-            }
-        }
+        appendRelationship(sb, context);
 
         if (context.personalityFacets() != null && !context.personalityFacets().isEmpty()) {
             var significant = context.personalityFacets().stream()
                     .filter(f -> f.score() >= 0.5)
+                    .sorted(java.util.Comparator.comparing(io.casehub.neocortex.cognitive.index.PersonalityFacet::facet))
                     .toList();
             if (!significant.isEmpty()) {
                 sb.append("\n\nPersonality traits:");
                 for (var f : significant) {
                     sb.append("\n- ").append(f.facet())
-                      .append(" (").append(String.format("%.2f", f.score())).append(")");
+                      .append(" (").append(num(f.score())).append(")");
                     if (f.origin() != null) {
                         sb.append(": ").append(f.origin());
                     }
@@ -285,11 +339,11 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
             sb.append("\n\nSituational mode:");
             if (sm.affectiveMode() != null) {
                 sb.append("\n- Affective: ").append(sm.affectiveMode())
-                  .append(" (intensity ").append(String.format("%.2f", sm.affectiveIntensity())).append(")");
+                  .append(" (intensity ").append(num(sm.affectiveIntensity())).append(")");
             }
             if (sm.socialMode() != null) {
                 sb.append("\n- Social: ").append(sm.socialMode())
-                  .append(" (intensity ").append(String.format("%.2f", sm.socialIntensity())).append(")");
+                  .append(" (intensity ").append(num(sm.socialIntensity())).append(")");
             }
         }
 
@@ -301,34 +355,44 @@ private static List<ActionTendency> applyTargets(List<ActionTendency> tendencies
             sb.append("\n\nWhat this person was already carrying into this moment:\n").append(context.standingContext());
         }
 
-        appendWeightBiases(sb, context.weights());
-
         return sb.toString();
     }
 
-
-    private static void appendWeightBiases(StringBuilder sb, io.casehub.neocortex.mindmap.AppraisalWeights weights) {
-        if (weights == null) {return;}
-        var biases = new java.util.ArrayList<String>();
-        if (Math.abs(weights.urgencyWeight() - 1.0) > 0.15) {
-            biases.add(weights.urgencyWeight() > 1.0 ? "Weight urgency more heavily" : "Dampen urgency sensitivity");
+    /**
+     * The relationship with the interaction partner, in graded terms (fix of first real-model run finding 6;
+     * report Q2). Trust as a number in [0, 1] with the banded wording the user-model section uses
+     * ({@link io.casehub.neocortex.cognition.prompt.UserModelPromptSection#describeTrust}, bands at the stage
+     * cut points), and whether a betrayal has not yet been recovered from; how well the other is known and
+     * how warmly held ({@code describeAcquaintance}); intimacy, utility and the schema's description as
+     * before. The category word of the relational schema's role ("threat", "ally", ...) is not shown: it
+     * is sticky (it changes only at distant trust thresholds) and, measured, added a negative reading of
+     * good and neutral acts beyond what the numbers said and doubled the between-trial noise. No new
+     * thresholds; description only.
+     */
+    private static void appendRelationship(StringBuilder sb, AppraisalContext context) {
+        if (!hasRelationship(context)) {return;}
+        var rel = context.targetSchema();
+        var standing = context.partnerStanding();
+        String who = rel != null ? rel.targetId() : standing.partnerId();
+        sb.append("\n\nRelationship with ").append(who).append(":");
+        var trust = standing != null ? standing.evidencedTrust() : null;
+        if (trust != null) {
+            sb.append("\n- Trust: ").append(num(trust.value())).append(" (0 none, 1 complete). ")
+              .append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection.describeTrust(who, trust));
+        } else if (rel != null) {
+            double t = (rel.trust() + 1.0) / 2.0;
+            sb.append("\n- Trust: ").append(num(t)).append(" (0 none, 1 complete). ")
+              .append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection.describeTrust(who, t, true));
         }
-        if (Math.abs(weights.relationshipWeight() - 1.0) > 0.15) {
-            biases.add(weights.relationshipWeight() > 1.0 ? "Amplify relationship-driven relevance" : "Dampen relationship-driven relevance");
+        if (standing != null && standing.profile() != null) {
+            sb.append("\n- ").append(io.casehub.neocortex.cognition.prompt.UserModelPromptSection
+                                             .describeAcquaintance(standing.profile()));
         }
-        if (Math.abs(weights.fearOnsetThreshold() - 1.0) > 0.15) {
-            biases.add(weights.fearOnsetThreshold() > 1.0 ? "Raise the threshold for fear onset" : "Lower the threshold for fear onset");
-        }
-        if (Math.abs(weights.selfStandardsStrictness() - 1.0) > 0.15) {
-            biases.add(weights.selfStandardsStrictness() > 1.0 ? "Apply stricter internal-standards evaluation" : "Apply lenient internal-standards evaluation");
-        }
-        if (Math.abs(weights.otherStandardsStrictness() - 1.0) > 0.15) {
-            biases.add(weights.otherStandardsStrictness() > 1.0 ? "Apply stricter external-standards evaluation" : "Apply lenient external-standards evaluation");
-        }
-        if (!biases.isEmpty()) {
-            sb.append("\n\nAppraisal biases:");
-            for (var bias : biases) {
-                sb.append("\n- ").append(bias);
+        if (rel != null) {
+            sb.append("\n- Intimacy: ").append(num(rel.intimacy()));
+            sb.append("\n- Utility: ").append(num(rel.utility()));
+            if (rel.description() != null) {
+                sb.append("\n- ").append(rel.description());
             }
         }
     }

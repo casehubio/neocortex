@@ -534,13 +534,17 @@ public class StrategyLearningOrchestrator {
         return sb.toString();
     }
 
-    private String buildReflectionPrompt(StrategyProfile profile, TrendProfile trends,
-                                          List<String> reflections, String perSubjectSummary,
-                                          String agentId, String tenantId) {
+    /**
+     * The state part of the reflection prompt. Dimensions and trend metrics are printed in key order (both
+     * are held in unordered maps, so their iteration order differs from one JVM to the next) and in the
+     * root locale, so the same state gives the same prompt.
+     */
+    static String buildReflectionPromptText(StrategyProfile profile, TrendProfile trends,
+                                            List<String> reflections, String perSubjectSummary) {
         var sb = new StringBuilder();
         sb.append("Current strategy dimensions:\n");
-        for (var dim : profile.dimensions().entrySet()) {
-            sb.append(String.format("  %s = %.2f\n", dim.getKey(), dim.getValue()));
+        for (var dim : new java.util.TreeMap<>(profile.dimensions()).entrySet()) {
+            sb.append(String.format(java.util.Locale.ROOT, "  %s = %.2f\n", dim.getKey(), dim.getValue()));
         }
 
         sb.append("\nCurrent guidelines:\n");
@@ -556,8 +560,8 @@ public class StrategyLearningOrchestrator {
         if (trends.metrics().isEmpty()) {
             sb.append("  Insufficient data for trends\n");
         } else {
-            for (var m : trends.metrics().entrySet()) {
-                sb.append(String.format("  %s = %.4f\n", m.getKey(), m.getValue()));
+            for (var m : new java.util.TreeMap<>(trends.metrics()).entrySet()) {
+                sb.append(String.format(java.util.Locale.ROOT, "  %s = %.4f\n", m.getKey(), m.getValue()));
             }
         }
 
@@ -572,7 +576,13 @@ public class StrategyLearningOrchestrator {
 
         sb.append("\nPer-subject engagement patterns:\n");
         sb.append(perSubjectSummary.isEmpty() ? "  None\n" : perSubjectSummary);
+        return sb.toString();
+    }
 
+    private String buildReflectionPrompt(StrategyProfile profile, TrendProfile trends,
+                                          List<String> reflections, String perSubjectSummary,
+                                          String agentId, String tenantId) {
+        var sb = new StringBuilder(buildReflectionPromptText(profile, trends, reflections, perSubjectSummary));
         if (memoryRetriever != null) {
             var memories = memoryRetriever.query(
                     io.casehub.neocortex.memory.experience.ExperienceQuery.forAgent(agentId, tenantId).withLimit(5));

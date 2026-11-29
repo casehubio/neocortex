@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and I feel a flush of exposure, like the room just turned to look at me. My attention snags on the public nature of it, and I want to stand my ground and not shrink away from her. Under that there's a dull ache of wanting to belong here, to not be cast out of the group.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.5, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Mara's remark and the audience watching\", \"avoidance\": \"further public exposure in front of the group\", \"dominance\": \"reasserting my position against Mara\", \"antagonism\": \"Mara\"}}",
+  "latencyMs" : 7281,
+  "apiMs" : 2486,
+  "inputTokens" : 3188,
+  "outputTokens" : 297,
+  "costUsd" : 3.6866000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, of all people. The betrayal cuts, and the lying to the group is what makes my blood go hot. I want to strike back, to make them pay and to make sure nobody mistakes me for the one who can be used like this. I don't need anyone's approval right now; I just want the truth to come out and to be the one who decides what happens next.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.4, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam\", \"dominance\": \"the group's perception of Sam and of me\", \"attending\": \"who knew about the lies and when\", \"approach\": \"a confrontation that sets the record straight\"}}",
+  "latencyMs" : 5594,
+  "apiMs" : 2272,
+  "inputTokens" : 3357,
+  "outputTokens" : 304,
+  "costUsd" : 3.7385E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

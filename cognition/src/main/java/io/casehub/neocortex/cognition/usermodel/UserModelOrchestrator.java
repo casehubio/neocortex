@@ -149,7 +149,7 @@ public class UserModelOrchestrator {
                 var d = dispositionOf(agentId, tenantId);
                 var held = state.trust != null ? state.trust : RelationalTrust.prior();
                 state.trust = held.after(signal.quality(), signal.magnitude(), d.trustFormationRate(),
-                                         d.conflictInterpretation(), now);
+                                         d.conflictInterpretation(), now, signal.relationshipAppraised());
                 // Trust moves with the event itself, and the stage with it: the relationship is no
                 // closer than trust allows from this exchange on, not only from the next tick.
                 // Familiarity is folded in on the tick, as before.

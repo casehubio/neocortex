@@ -106,4 +106,48 @@ class RelationalTrustTest {
         assertThat(t.value()).isBetween(0.0, 1.0);
         assertThat(t.wariness()).isBetween(0.0, 1.0);
     }
+
+    // --- history applied once: the appraisal that read the relationship already carries it (rationale §10.4)
+
+    static RelationalTrust afterBetrayal() {
+        var t = build(5, 0.7);
+        t = t.after(QualitySignal.NEGATIVE, 0.85, 0.7, ConflictInterpretation.NEUTRAL, T0);
+        return t;
+    }
+
+    @Test
+    void aGoodExchangeAppraisedWithTheRelationshipInViewIsNotDiscountedByWarinessAgain() {
+        var t = afterBetrayal();
+        assertThat(t.wariness()).isGreaterThan(0.3);
+        double m = 0.33;
+        var aware = t.after(QualitySignal.POSITIVE, m, 0.7, ConflictInterpretation.NEUTRAL, T0, true);
+        double expected = t.value() + RelationalTrust.FORMATION_GAIN * 0.7 * m * (1.0 - t.value());
+        assertThat(aware.value()).isEqualTo(expected);
+        // wariness still heals and the betrayal is still remembered
+        assertThat(aware.wariness()).isEqualTo(t.wariness() * (1.0 - RelationalTrust.WARINESS_HEALING * m));
+        assertThat(aware.betrayedFrom()).isEqualTo(t.betrayedFrom());
+    }
+
+    @Test
+    void notDeclaredIsTodaysUpdateBitForBit() {
+        var t = afterBetrayal();
+        for (var q : new QualitySignal[]{QualitySignal.POSITIVE, QualitySignal.NEGATIVE, QualitySignal.NEUTRAL}) {
+            assertThat(t.after(q, 0.4, 0.7, ConflictInterpretation.NEUTRAL, T0, false))
+                    .isEqualTo(t.after(q, 0.4, 0.7, ConflictInterpretation.NEUTRAL, T0));
+        }
+    }
+
+    @Test
+    void theLossSideIsTheSameWhetherOrNotTheRelationshipWasRead() {
+        var t = build(5, 0.7);
+        assertThat(t.after(QualitySignal.NEGATIVE, 0.6, 0.7, ConflictInterpretation.NEUTRAL, T0, true))
+                .isEqualTo(t.after(QualitySignal.NEGATIVE, 0.6, 0.7, ConflictInterpretation.NEUTRAL, T0));
+    }
+
+    @Test
+    void aSignalDeclaresWhetherItsSizeWasAppraisedWithTheRelationshipInView() {
+        assertThat(new InteractionSignal.CustomSignal("x", QualitySignal.POSITIVE, 0.3).relationshipAppraised()).isFalse();
+        assertThat(new InteractionSignal.CustomSignal("x", QualitySignal.POSITIVE).relationshipAppraised()).isFalse();
+        assertThat(new InteractionSignal.CustomSignal("x", QualitySignal.POSITIVE, 0.3, true).relationshipAppraised()).isTrue();
+    }
 }

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and spread lies about me to the group. There's a hot, tight drop in my chest, and my first pull is to close the distance and make it right, since they were my people. But something in me is also gathering itself, wanting to stand on my own and not be at Sam's mercy.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.45, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.5}, \"action_targets\": {\"approach\": \"Sam, to confront or seek a reckoning and repair\", \"avoidance\": \"the group's judgment and the social exposure of the lies\", \"antagonism\": \"Sam, for the betrayal and the lies\", \"dominance\": \"the narrative within the group, to correct the record\"}}",
+  "latencyMs" : 6174,
+  "apiMs" : 2440,
+  "inputTokens" : 3202,
+  "outputTokens" : 324,
+  "costUsd" : 3.8325E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

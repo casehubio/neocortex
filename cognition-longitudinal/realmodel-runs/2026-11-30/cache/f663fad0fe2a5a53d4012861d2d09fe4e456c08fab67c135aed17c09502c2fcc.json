@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years, and this morning it's over. There's a hollow, heavy ache that sits under my ribs, and something hot and raw underneath it that resents how ordinary the day still looks. I don't want to be comforted right now; I want to be left alone with it.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.2, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"the reminders of the loss and the day ahead\", \"rejection\": \"the fact that it happened and cannot be reversed\", \"attending\": \"the empty space where the dog used to be\"}}",
+  "latencyMs" : 5504,
+  "apiMs" : 2002,
+  "inputTokens" : 3353,
+  "outputTokens" : 288,
+  "costUsd" : 3.652400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

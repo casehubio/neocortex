@@ -24,7 +24,31 @@ public record AppraisalContext(
         @Nullable List<PersonalityFacet> personalityFacets,
         @Nullable SituationalModeContext situationalMode,
         @Nullable String interactionContext,
-        @Nullable String standingContext) {
+        @Nullable String standingContext,
+        @Nullable PartnerStanding partnerStanding) {
+
+    /**
+     * Without the partner's standing in the user model: the relationship, if any, is described from the
+     * relational schema alone.
+     */
+    public AppraisalContext(
+            String agentId,
+            PerceivedSituation situation,
+            List<Drive> drives,
+            AppraisalWeights weights,
+            HabituationConfig habituationConfig,
+            HabituationState habituation,
+            MoodState currentMood,
+            @Nullable DispositionAxes dispositionAxes,
+            @Nullable RelationalSchema targetSchema,
+            @Nullable List<PersonalityFacet> personalityFacets,
+            @Nullable SituationalModeContext situationalMode,
+            @Nullable String interactionContext,
+            @Nullable String standingContext) {
+        this(agentId, situation, drives, weights, habituationConfig, habituation, currentMood,
+             dispositionAxes, targetSchema, personalityFacets, situationalMode, interactionContext,
+             standingContext, null);
+    }
 
     /**
      * Without standing context: what the agent is already carrying into the moment (what it

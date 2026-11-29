@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam's remark lands like a small pinch of exposure. I feel the pull to belong and be seen as a good fit, and a flicker of wanting to know what they meant, whether it was a compliment or a jab. My grip on my own choices holds steady, though, so I'm more prickly than rattled.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.2, \"controllability\": 0.5, \"novelty\": 0.35, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and what 'interesting' is meant to convey\", \"approach\": \"clarifying with Sam what they meant\", \"avoidance\": \"further scrutiny of the outfit\"}}",
+  "latencyMs" : 5577,
+  "apiMs" : 2075,
+  "inputTokens" : 3201,
+  "outputTokens" : 294,
+  "costUsd" : 3.6843E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

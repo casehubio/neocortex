@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my chest, and every eye in the room seems to land on me at once. I want to be seen as one of the group, and Mara has just made me the joke in front of everyone. I'm not going to fold, though. Something in me is already braced to answer back, and to take the room's attention and make it mine again.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.55,\n    \"novelty\": 0.4,\n    \"urgency\": 0.55,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Mara and the reactions of the room\",\n    \"antagonism\": \"Mara's mockery\",\n    \"rejection\": \"the framing of me as the joke\",\n    \"dominance\": \"reclaiming the room's attention\"\n  }\n}",
+  "latencyMs" : 8017,
+  "apiMs" : 4240,
+  "inputTokens" : 3279,
+  "outputTokens" : 739,
+  "costUsd" : 7.1844E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

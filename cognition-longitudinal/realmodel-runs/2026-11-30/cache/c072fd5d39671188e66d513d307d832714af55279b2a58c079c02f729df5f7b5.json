@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "```json\n{\n  \"narrative\": \"Being mocked in front of everyone stings, and there's a flush of wanting to be seen as worth something again. I want to stay connected to the group rather than be pushed out, and part of me wants to push back and reclaim my footing. Mostly it's a tight, wounded feeling, with a small, stubborn pull to understand what Mara was really reacting to.\",\n  \"dimensions\": {\n    \"relevance\": 0.7,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.4,\n    \"novelty\": 0.3,\n    \"urgency\": 0.5,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the public embarrassment and the room's attention\",\n    \"attending\": \"Mara's intent and the group's reaction\",\n    \"dominance\": \"reasserting standing in the group\",\n    \"approach\": \"understanding what prompted the mockery\"\n  }\n}\n```",
+  "latencyMs" : 6747,
+  "apiMs" : 2308,
+  "inputTokens" : 3193,
+  "outputTokens" : 364,
+  "costUsd" : 4.0316E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

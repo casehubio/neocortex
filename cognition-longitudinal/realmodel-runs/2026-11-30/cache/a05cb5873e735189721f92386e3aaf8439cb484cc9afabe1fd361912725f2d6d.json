@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Oh. A little jolt of being looked at and found wanting, right when I'd felt fine in what I put on. I want Sam to like me, or at least not to see me as odd, and that tug is sharp even though it's small. I don't have much confidence I can fix it with a clever reply, so I mostly just want to pull back a little and see what Sam means.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"Sam's judgment of my outfit\", \"attending\": \"Sam's tone and what they meant by it\"}}",
+  "latencyMs" : 5732,
+  "apiMs" : 2239,
+  "inputTokens" : 3199,
+  "outputTokens" : 285,
+  "costUsd" : 3.6334E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -58,7 +58,15 @@ class EmotionMapperTest {
         var emotions = EmotionMapper.mapEmotions(results, "setback");
 
         assertThat(emotions).extracting("type").contains(EmotionType.DISTRESS);
-        assertThat(emotions).extracting("type").doesNotContain(EmotionType.FEAR, EmotionType.ANGER);
+        // Controllability 0.45 is 0.05 from both the fear limit (0.4) and the anger threshold (0.5): since the
+        // ramps (fix 5) a little fear and anger sit beside the distress, each far weaker than it.
+        double distress = intensity(emotions, EmotionType.DISTRESS);
+        assertThat(intensity(emotions, EmotionType.FEAR)).isLessThan(distress / 3);
+        assertThat(intensity(emotions, EmotionType.ANGER)).isLessThan(distress / 3);
+    }
+
+    static double intensity(List<CognitiveEmotion> emotions, EmotionType type) {
+        return emotions.stream().filter(e -> e.type() == type).mapToDouble(CognitiveEmotion::intensity).max().orElse(0.0);
     }
 
     @Test
@@ -230,7 +238,8 @@ class EmotionMapperTest {
         var emotions = EmotionMapper.mapEmotions(results, "crisis");
 
         assertThat(emotions).extracting("type").contains(EmotionType.FEAR, EmotionType.ANGER);
-        assertThat(emotions).extracting("type").doesNotContain(EmotionType.DISTRESS);
+        // Controllability 0.55 is inside both ramps (fix 5): what is neither fear nor anger is a trace of distress.
+        assertThat(intensity(emotions, EmotionType.DISTRESS)).isLessThan(0.02);
     }
 
     @Test

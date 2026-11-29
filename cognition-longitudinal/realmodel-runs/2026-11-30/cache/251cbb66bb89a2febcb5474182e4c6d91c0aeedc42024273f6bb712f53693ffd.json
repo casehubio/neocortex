@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: strict\n- Risk appetite: conservative\n- Autonomy: directed\n- Conflict mode: avoiding\n\nPersonality traits:\n- Anxiousness (0.85): eidos\n- Depressivity (0.60): eidos\n- Emotional Lability (0.60): eidos\n- Perseveration (0.65): eidos\n- Separation Insecurity (0.65): eidos\n- Suspiciousness (0.50): eidos\n- Withdrawal (0.60): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"She's gone, and the quiet in the house already feels wrong. My chest goes tight, and my hand keeps drifting to where she always was, which only shows me how empty that space is now. I want someone close beside me, and I feel helpless: I can't bring her back, I couldn't stop this, and nothing about it is mine to decide.\",\n  \"dimensions\": {\n    \"relevance\": 0.95,\n    \"conduciveness\": -0.9,\n    \"controllability\": 0.05,\n    \"novelty\": 0.25,\n    \"urgency\": 0.35,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.9,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.05,\n    \"still-to-come\": 0.15\n  },\n  \"action_targets\": {\n    \"approach\": \"the people who can be with me in this\",\n    \"avoidance\": \"the empty spot where she used to be\",\n    \"attending\": \"the memory of her and the absence she leaves\",\n    \"submission\": \"the loss, which I cannot change\"\n  }\n}\n```",
+  "latencyMs" : 10540,
+  "apiMs" : 6469,
+  "inputTokens" : 3386,
+  "outputTokens" : 1173,
+  "costUsd" : 9.5684E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

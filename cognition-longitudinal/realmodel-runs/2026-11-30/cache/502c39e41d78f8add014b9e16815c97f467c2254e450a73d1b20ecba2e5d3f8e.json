@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Oh, no. Fourteen years, and she's gone this morning. My chest tightens and there's a heavy, hollow ache where her presence used to be, the quiet of the house feeling wrong. I keep reaching for the sense of her being near, and it isn't there, so the pull toward the people and the bond that held us both is strong right now.\",\"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.0, \"other-agency\": 0.1, \"still-to-come\": 0.1},\"action_targets\": {\"approach\": \"the people and the comfort of connection\", \"avoidance\": \"being alone with the loss\", \"attending\": \"the memory of the dog and the empty space she left\"}}",
+  "latencyMs" : 5846,
+  "apiMs" : 2073,
+  "inputTokens" : 3261,
+  "outputTokens" : 292,
+  "costUsd" : 4.9134E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flare of protest, my thought left hanging before it landed. I want to finish what I was saying and be heard on my own terms. Still, I'm not really bothered about being in step with anyone right now, so it stings more as a stalled point than a social wound.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam and the unfinished sentence\", \"dominance\": \"reclaiming the floor to finish my point\"}}",
+  "latencyMs" : 5597,
+  "apiMs" : 1995,
+  "inputTokens" : 3193,
+  "outputTokens" : 270,
+  "costUsd" : 3.5559000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

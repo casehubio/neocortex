@@ -54,7 +54,7 @@ public class UserModelPromptSection implements CognitionPromptRenderer {
      * familiarity is below 0.2 and the bad exchanges outnumber the good. All design choices.
      * Description only.
      */
-    static String describeAcquaintance(UserProfile profile) {
+    public static String describeAcquaintance(UserProfile profile) {
         String who = profile.subjectId();
         double known = profile.acquaintance();
         if (known < 0.2) {return "You barely know " + who + ".";}
@@ -71,14 +71,22 @@ public class UserModelPromptSection implements CognitionPromptRenderer {
      * The bands use the same cut points as the relationship stage tiers (0.2, 0.4, 0.6, 0.8); design
      * choice. Description only.
      */
-    static String describeTrust(String who, io.casehub.neocortex.cognition.usermodel.RelationalTrust trust) {
-        double t = trust.value();
+    public static String describeTrust(String who, io.casehub.neocortex.cognition.usermodel.RelationalTrust trust) {
+        return describeTrust(who, trust.value(), trust.recovered());
+    }
+
+    /**
+     * As {@link #describeTrust(String, io.casehub.neocortex.cognition.usermodel.RelationalTrust)}, from a trust
+     * value in [0, 1] and whether the last betrayal has been recovered from. Used where only the value is
+     * held (the relational schema). Description only.
+     */
+    public static String describeTrust(String who, double t, boolean recovered) {
         String level = t >= 0.8 ? "You trust " + who + " deeply."
                        : t >= 0.6 ? "You trust " + who + "."
                        : t >= 0.4 ? "You are unsure how far " + who + " can be trusted."
                        : t >= 0.2 ? "You are wary of " + who + "."
                        : "You have no trust left in " + who + ".";
-        if (!trust.recovered()) {
+        if (!recovered) {
             level += " You trusted " + who + " more before they let you down, and that trust has not come back.";
         }
         return level;

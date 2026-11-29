@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam, who I trusted as a close friend, went behind my back and lied about me to the group. It lands like a cold drop in my chest, and I feel the pull to be seen and accepted by the people around me slipping away. Underneath it there's a hot, steadying need to take my own footing back and to understand exactly what happened.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.4, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.5}, \"action_targets\": {\"avoidance\": \"the group's judgment and the exposure of being talked about\", \"rejection\": \"Sam's betrayal\", \"antagonism\": \"Sam\", \"attending\": \"what Sam said and how the group now sees me\", \"approach\": \"a direct conversation to find out what happened\"}}",
+  "latencyMs" : 5813,
+  "apiMs" : 2328,
+  "inputTokens" : 3200,
+  "outputTokens" : 324,
+  "costUsd" : 3.8285E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

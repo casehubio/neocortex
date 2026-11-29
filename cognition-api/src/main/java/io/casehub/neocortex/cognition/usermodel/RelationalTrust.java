@@ -97,13 +97,43 @@ public record RelationalTrust(double value, double wariness, int events, @Nullab
      */
     public RelationalTrust after(QualitySignal quality, double size, double trustFormationRate,
                                  ConflictInterpretation conflict, Instant at) {
+        return after(quality, size, trustFormationRate, conflict, at, false);
+    }
+
+    /**
+     * Trust after one observed exchange, saying whether the exchange's size was appraised with the
+     * relationship in view.
+     *
+     * <p><b>History applied once.</b> When {@code relationshipAppraised} is true, the appraisal that gave
+     * {@code size} already read the relationship (how far the other is trusted, whether a betrayal has
+     * been recovered from), so a good act from someone distrusted arrives already appraised as smaller.
+     * Discounting its gain by wariness as well would apply the same history to the same act twice. Then
+     * the gain is {@code FORMATION_GAIN × trustFormationRate × size × (1 − trust)}, with no wariness
+     * factor; wariness still heals as before, the betrayal is still remembered ({@link #betrayedFrom}),
+     * and the loss side is unchanged. When false (scripted or relationship-blind appraisal, and every
+     * signal that carries no appraised size) wariness applies as in
+     * {@link #after(QualitySignal, double, double, ConflictInterpretation, Instant)}, so repair stays
+     * slower than formation.
+     *
+     * <p>Evidence (one small model, one recorded post-betrayal state; report
+     * {@code 2026-11-29-where-personality-and-relationship-act.md}, Q2): the model's reading of the
+     * relationship cut the repair act's appraised size ×0.56, wariness cut the gain ×0.525 more, a
+     * compound ×0.29 against the single discount intended. That a prior evaluation of a person biases how
+     * a new act from them is read is a published finding (direction only; Bradbury &amp; Fincham 1990;
+     * Rempel, Ross &amp; Holmes 2001); which path carries it, and that it is one path, are design choices.
+     *
+     * @param relationshipAppraised whether {@code size} comes from an appraisal that read the relationship
+     */
+    public RelationalTrust after(QualitySignal quality, double size, double trustFormationRate,
+                                 ConflictInterpretation conflict, Instant at, boolean relationshipAppraised) {
         Objects.requireNonNull(quality, "quality");
         Objects.requireNonNull(at, "at");
         if (quality == QualitySignal.NEUTRAL) {return this;}
         double m = clamp01(Double.isFinite(size) ? Math.abs(size) : DEFAULT_EVENT_SIZE);
         double rate = clamp01(Double.isFinite(trustFormationRate) ? trustFormationRate : NEUTRAL_PRIOR);
         if (quality == QualitySignal.POSITIVE) {
-            double next = clamp01(value + FORMATION_GAIN * rate * m * (1.0 - wariness) * (1.0 - value));
+            double discount = relationshipAppraised ? 1.0 : 1.0 - wariness;
+            double next = clamp01(value + FORMATION_GAIN * rate * m * discount * (1.0 - value));
             double w = clamp01(wariness * (1.0 - WARINESS_HEALING * m));
             Double from = betrayedFrom != null && next < betrayedFrom ? betrayedFrom : null;
             return new RelationalTrust(next, w, events + 1, at, from);

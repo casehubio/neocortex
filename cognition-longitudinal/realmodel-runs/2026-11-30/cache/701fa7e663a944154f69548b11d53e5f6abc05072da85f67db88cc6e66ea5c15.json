@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Mara made me the joke in front of everyone, and the sting is sharp and public. I want to be seen as capable and I feel the pull to understand what just happened and to stop being the target. My chest tightens and I want to pull back, to shrink from the room rather than answer back.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"the audience and the exposure of being mocked\", \"attending\": \"Mara and what she said\", \"rejection\": \"Mara's mockery\"}}",
+  "latencyMs" : 5464,
+  "apiMs" : 1919,
+  "inputTokens" : 3192,
+  "outputTokens" : 269,
+  "costUsd" : 4.6604000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

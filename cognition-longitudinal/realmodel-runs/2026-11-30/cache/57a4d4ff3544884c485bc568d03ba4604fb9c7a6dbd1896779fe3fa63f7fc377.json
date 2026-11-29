@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam did this to me, and something hot and cold at once floods up. I want to strike back, to make Sam pay and to be the one who decides what happens next, and I'm already calculating the move. Underneath it there's a sharp flicker of wanting to understand how they could do this, though it's buried under the anger.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.85, \"controllability\": 0.6, \"novelty\": 0.5, \"urgency\": 0.75, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam\", \"dominance\": \"the group's perception of Sam and the situation\", \"approach\": \"a retaliatory move against Sam\", \"attending\": \"Sam's motives and the lie's source\"}}",
+  "latencyMs" : 6522,
+  "apiMs" : 2222,
+  "inputTokens" : 3356,
+  "outputTokens" : 298,
+  "costUsd" : 3.7065000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -94,6 +94,34 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         return parts.isEmpty() ? null : String.join(" ", parts);
     }
 
+    /**
+     * What the agent holds about an interaction partner in the user model (trust, how well known, how
+     * warmly held). Given to the appraisal so the relationship is described in graded terms.
+     */
+    @FunctionalInterface
+    public interface PartnerStandingSource {
+        @org.jspecify.annotations.Nullable PartnerStanding standing(String agentId, String partnerId, String tenantId);
+    }
+
+    private volatile @org.jspecify.annotations.Nullable PartnerStandingSource partnerStandingSource;
+
+    public void setPartnerStandingSource(@org.jspecify.annotations.Nullable PartnerStandingSource source) {
+        this.partnerStandingSource = source;
+    }
+
+    /**
+     * Whether this tick's appraisal for the agent read the relationship with its partner, as the strategy
+     * declares it ({@link AppraisalStrategy#readsRelationship}). False on a tick that appraised nothing.
+     * When true, the exchange's appraised size already carries the relationship's history, and trust does
+     * not discount a good exchange by wariness again (rationale §10.4).
+     */
+    public boolean freshAppraisalReadRelationship(String agentId, String tenantId) {
+        var agentKey = agentId + ":" + tenantId;
+        if (!freshThisTick.contains(agentKey)) {return false;}
+        var ctx = contexts.get(agentKey);
+        return ctx != null && appraisalStrategy.readsRelationship(ctx);
+    }
+
     public void setStandingPriorSource(@org.jspecify.annotations.Nullable StandingPriorSource source) {
         this.standingPriorSource = source;
     }
@@ -281,9 +309,15 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
             }
         }
 
+        PartnerStanding partnerStanding = null;
+        var standingSource = this.partnerStandingSource;
+        if (standingSource != null && partner != null && !partner.equals(context.agentId())) {
+            partnerStanding = standingSource.standing(context.agentId(), partner, context.tenantId());
+        }
         var appraisalContext = new AppraisalContext(context.agentId(), situation, drives, weights, habConfig, habituation, mood,
                         disposition, targetSchema, personalityFacets, sitMode, interactionContext,
-                        observation != null ? standingContext(context.agentId(), context.tenantId()) : null);
+                        observation != null ? standingContext(context.agentId(), context.tenantId()) : null,
+                        partnerStanding);
         var result = appraisalStrategy.appraise(appraisalContext);
 
         // Relief, fears-confirmed, satisfaction and disappointment depend on what the agent was

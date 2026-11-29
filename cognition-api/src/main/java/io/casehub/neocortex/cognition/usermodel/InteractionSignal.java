@@ -20,6 +20,17 @@ public sealed interface InteractionSignal {
         return RelationalTrust.DEFAULT_EVENT_SIZE;
     }
 
+    /**
+     * Whether {@link #magnitude()} comes from an appraisal that read the relationship with the other
+     * person, so that trust does not discount a good exchange by wariness a second time
+     * ({@link RelationalTrust#after(QualitySignal, double, double,
+     * io.casehub.neocortex.cognitive.index.ConflictInterpretation, java.time.Instant, boolean)}). False
+     * unless a signal declares it.
+     */
+    default boolean relationshipAppraised() {
+        return false;
+    }
+
     record RelationshipSignal(RelationshipEvent event) implements InteractionSignal {
         public RelationshipSignal {
             Objects.requireNonNull(event, "event required");
@@ -48,8 +59,13 @@ public sealed interface InteractionSignal {
         }
     }
 
-    /** @param magnitude how good or bad the exchange was, in [0, 1] (see {@link #magnitude()}) */
-    record CustomSignal(String description, QualitySignal quality, double magnitude) implements InteractionSignal {
+    /**
+     * @param magnitude             how good or bad the exchange was, in [0, 1] (see {@link #magnitude()})
+     * @param relationshipAppraised whether that size was appraised with the relationship in view
+     *                              (see {@link InteractionSignal#relationshipAppraised()})
+     */
+    record CustomSignal(String description, QualitySignal quality, double magnitude, boolean relationshipAppraised)
+            implements InteractionSignal {
         public CustomSignal {
             Objects.requireNonNull(description, "description required");
             Objects.requireNonNull(quality, "quality required");
@@ -57,8 +73,13 @@ public sealed interface InteractionSignal {
                                                    : RelationalTrust.DEFAULT_EVENT_SIZE;
         }
 
+        /** A size not appraised with the relationship in view. */
+        public CustomSignal(String description, QualitySignal quality, double magnitude) {
+            this(description, quality, magnitude, false);
+        }
+
         public CustomSignal(String description, QualitySignal quality) {
-            this(description, quality, RelationalTrust.DEFAULT_EVENT_SIZE);
+            this(description, quality, RelationalTrust.DEFAULT_EVENT_SIZE, false);
         }
     }
 }

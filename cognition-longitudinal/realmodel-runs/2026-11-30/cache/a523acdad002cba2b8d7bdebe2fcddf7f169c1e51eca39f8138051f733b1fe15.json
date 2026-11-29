@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, prickly jab, and I feel myself bristle a little, wanting to explain or defend the outfit. There's a faint pull toward figuring out what Sam actually means by it, whether it's a real opinion or just teasing. My sense of self-direction stings a little at being judged, but I'm not wanting to be swept into a fight over it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and what 'interesting choice' really means\", \"rejection\": \"Sam's judgment of the outfit\"}}",
+  "latencyMs" : 5757,
+  "apiMs" : 2275,
+  "inputTokens" : 3197,
+  "outputTokens" : 297,
+  "costUsd" : 4.8103999999999996E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a flicker of pull toward the people around me, a wish to not be alone in this, but it's faint and mostly drowned out by the immediate threat. I don't feel much curiosity or a drive to prove myself right now; it's just the raw need to get out of harm's way.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.8}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"attending\": \"the weapon and the attacker's movements\", \"approach\": \"nearby people who could help\"}}",
+  "latencyMs" : 5873,
+  "apiMs" : 2136,
+  "inputTokens" : 3254,
+  "outputTokens" : 295,
+  "costUsd" : 4.9144E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

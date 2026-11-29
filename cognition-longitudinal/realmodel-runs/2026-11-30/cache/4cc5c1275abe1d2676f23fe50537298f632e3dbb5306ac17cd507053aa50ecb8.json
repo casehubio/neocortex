@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"Something tightens when Sam says it, that little cold prickle of being judged in front of others. I chose this outfit, and the comment makes me feel my choice is being graded instead of respected. I'm already turning it over, wondering whether 'interesting' was a jab or a real question, and I want to know what Sam actually means.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.5\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what 'interesting choice' really means\",\n    \"antagonism\": \"Sam's remark, read as a veiled dig at my outfit\"\n  }\n}\n```",
+  "latencyMs" : 8108,
+  "apiMs" : 4621,
+  "inputTokens" : 3354,
+  "outputTokens" : 850,
+  "costUsd" : 6.4663E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -62,8 +62,13 @@ public class LlmCrossAxisGoalEnricher implements CrossAxisGoalEnricher {
                                 DerivedTheme theme) {
         var sb = new StringBuilder();
         sb.append("Theme: ").append(theme.label())
-          .append(" (salience: ").append(String.format("%.2f", theme.salience())).append(")\n");
-        sb.append("Axes: ").append(theme.axisModulationWeights()).append("\n");
+          .append(" (salience: ").append(String.format(java.util.Locale.ROOT, "%.2f", theme.salience())).append(")\n");
+        // In key order and to two decimals: the weights are an unordered map, and its toString printed
+        // them in a JVM-dependent order with full precision.
+        sb.append("Axes: ").append(theme.axisModulationWeights().entrySet().stream()
+                .sorted(java.util.Comparator.comparing(e -> e.getKey().name()))
+                .map(e -> e.getKey().name() + " " + String.format(java.util.Locale.ROOT, "%.2f", e.getValue()))
+                .collect(java.util.stream.Collectors.joining(", "))).append("\n");
         sb.append("Current goal: ").append(proposal.goalDescription()).append("\n");
         var episodes = narrative.episodes();
         if (!episodes.isEmpty()) {

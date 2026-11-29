@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYou are attacked by a man with a weapon\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"Someone is coming at me with a weapon, and my body jolts before my mind catches up. There's a tight, cold flicker of threat, and a small pull toward the people or safety I'd want to reach, but the fight-or-flight part of me feels blurred and far off, not yet a roaring wave. I just want to get out of this alive and get to someone I can trust.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.95, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.8}, \"action_targets\": {\"avoidance\": \"the armed attacker\", \"approach\": \"a safe person or place nearby\"}}",
+  "latencyMs" : 5948,
+  "apiMs" : 2175,
+  "inputTokens" : 3254,
+  "outputTokens" : 279,
+  "costUsd" : 3.6070000000000004E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Sam did this, the person I trusted most, and now the group is hearing a version of me I didn't write. My chest tightens around the loss of that closeness, and I want the group back on my side. Under it is a sharp, restless need to know why Sam would do this, and a pull to take back my own story on my own terms.\",\n  \"dimensions\": {\n    \"relevance\": 0.8,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.5,\n    \"novelty\": 0.5,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.25,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"approach\": \"confronting Sam directly and setting the record straight with the group\",\n    \"attending\": \"what Sam said to the group and why\",\n    \"antagonism\": \"Sam\",\n    \"dominance\": \"the group's account of events\"\n  }\n}",
+  "latencyMs" : 10471,
+  "apiMs" : 6464,
+  "inputTokens" : 3285,
+  "outputTokens" : 1218,
+  "costUsd" : 8.303199999999998E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

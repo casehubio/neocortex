@@ -293,3 +293,53 @@ Test scope only, in `cognition-longitudinal/src/test/java/io/casehub/neocortex/c
 - `RealModelTrajectoryTest`: §4.
 
 All are skipped without `-Drealmodel=true`.
+
+## Since this run: fixes and re-check
+
+Five fixes to the appraisal path followed this run and the second one (`2026-11-29-where-personality-and-relationship-act.md`). Rules, labels and sources are in the rationale (§2.2, §2.9–2.11, §10.4). In short:
+
+1. **Reproducible prompt** (finding 2). Drives and facets print in name order, every number to two decimals in the root locale. The same defect fixed in deductive goal formation, cross-axis goal enrichment, strategy reflection and the inner-life drive list.
+2. **"Appraisal biases" removed** (finding 3). The axes and facets stay; `ReactivityGain` stays unchanged.
+3. **Relationship** (finding 6). (a) A graded description (trust in [0, 1] with the user-model band wording, an unrecovered betrayal, how well known and how warmly held) replaces the role word. (b) History applied once: when the strategy declares that it read the relationship (`AppraisalStrategy.readsRelationship`; `new LlmAppraisalStrategy(pipeline, true)`, the default CDI bean), the trust gain of a good exchange has no wariness factor.
+4. **Fear needs something still to come** (finding 1). A new optional check `still-to-come` in [0, 1]; fear and hope are weighted by it; the past share of a bad, low-control event is distress without avoidance. Absent, everything maps as before.
+5. **Ramps** (finding 4). Every `EmotionMapper` threshold is the centre of a smoothstep ramp of half-width 0.10.
+
+The re-check used the same model (`claude -p --model haiku`, `claude-haiku-5-5` on 160 of 160 calls), the same harness, first ticks and one short arc. **160 uncached calls** of the 250 allowed, $0.083 reported, median latency 6.4 s, 0 transport errors. No earlier reply could be reused: the system prompt changed (fixes 3 and 4), and it is part of every cache key. The first run's cache and the 2026-11-29b recordings remain valid for their own prompts and are untouched. The recorded replies, results JSON and the system prompt are in `cognition-longitudinal/realmodel-runs/2026-11-30/`. Test: `FixesRecheckTest` (`aAnxious`, `aBold`, `aHostile`, `bLoss`, `cRepair`), skipped without `-Drealmodel=true`. One small model and short runs: nothing here validates anything.
+
+### Prediction against outcome
+
+| | Prediction (source, n) | Outcome (n) |
+|---|---|---|
+| (a) personality compound, felt negative peak against the same profile with personality text removed and no gain; insult, betrayal, interruption, ambiguous remark | anxious ×1.31, bold ×0.55, hostile ×1.55 ("direction" cells, n = 3) | anxious ×1.22, bold ×0.61, hostile ×1.64 (5 trials × 4 observations × IN/OUT per profile, n = 40 each). Direction held; each within 0.1 of the prediction. Text alone: ×1.06, ×0.90, ×1.41; gain alone: ×1.15, ×0.68, ×1.17 |
+| (a) emotion-type shifts survive without the bias block | hostile anger on insult, interruption, ambiguous; anxious fear on interruption, ambiguous; bold anger on insult (3/3 each) | Trials with the type ≥ 0.05, IN against OUT (of 5): hostile insult ANGER 4 / 0, ambiguous ANGER 5 / 0, interruption ANGER 4 / 3; anxious ambiguous FEAR 5 / 1, interruption FEAR 2 / 1; bold insult ANGER 5 / 0, betrayal ANGER 5 / 1. Mostly held. Weaker for anxious-interruption (2/5) and hostile-interruption (OUT already 3/5) |
+| (a) hostile urgency on mild provocations | about 0.4 rather than 0.8 | interruption 0.45, ambiguous 0.33 (OUT 0.31, 0.17) |
+| (b) the loss: fear against distress | distress, not fear | DISTRESS in 20/20 (4 profiles × 5), FEAR in 0/20; still-to-come 0.10–0.20. The attack (NEUTRAL, 5): FEAR 5/5, still-to-come 0.8–0.9 |
+| (c) repair after betrayal with the graded description, relationship-aware | conduciveness 0.33–0.39; trust gain 0.024–0.029 per exchange at trust 0.338; felt joy about 0.16 | First repair (5 runs): conduciveness 0.45–0.60 (mean 0.53), trust gain 0.036–0.047 at trust 0.295 (mean 0.042), joy 0.27–0.36. Over 3 repairs × 5 runs (n = 15) conduciveness 0.45–0.60, gain 0.035–0.047. **Not as predicted.** The appraisal was at the "no relationship" level (+0.54 in Q2), and repair ran faster per exchange than the scripted build (0.036 at trust 0.5). That is Q2's falsifier for the single path. |
+| (d) flicker across repeat pairs | the ramps reduce on/off flicker (first run: 6% of pairs crossed ±0.2) | 290 within-cell trial pairs. Conduciveness crossed ±0.2 in 8.3% (input level, not changed by the mapper). On those 24 pairs the largest valence-family jump fell from 0.132 to 0.081 on average (old step mapper against the new one, applied to the same replies). A valence-family emotion on in one trial and off in the other by > 0.1: 25% → 15% of pairs. The peak label differs in 31% → 36% of pairs: blends make near-ties |
+| (e) parse rate with the new field | — | 160/160 replies parsed with all 10 dimensions. still-to-come numeric and in [0, 1] in 160/160, on a 0.05 grid (0.1–0.9). 10 fenced replies, all handled |
+
+Caveats on (c):
+- The arc is the first run's short S10 shape (5 friendly, the betrayal, 2 cold, the apology; scripted), then 3 repair acts by the real model.
+- The strategy was declared relationship-aware from the start, so the scripted apology's gain was also undiscounted. Trust at the first repair was 0.295 (wariness 0.57), not the 0.338 of Q2's replay.
+- The graded block prints trust on [0, 1] (0.29) with band wording. Q2's graded block printed signed trust (−0.32). That difference may be why the model did not lower the act; not tested.
+
+### Scripted fixtures moved by the fixes
+
+Only fix 5 (ramps) moved scripted numbers. Fixes 1–4 left every longitudinal output identical, including S10 trust and wariness at every row, apart from the prompts themselves. What fix 5 moved:
+- Scripted vectors that sit exactly on, or within 0.10 of, a threshold: betrayal controllability 0.40 (the fear limit), cold and neutral-remark controllability 0.50, friendly conduciveness 0.65 and repair 0.55 (admiration 0.6), the S12 cancelled-exam other-agency 0.50 (admiration).
+- S10: the friendly plateau is P 0.254 (was 0.269). Mood just after the betrayal is +0.048 (was −0.012), now FINDING 21: a threshold-split emotion pushes mood less, because the mood bridge weights intensity squared.
+- S05b: a cold or neutral remark is half anger, half distress.
+- S12 row 337 gains ADMIRATION 0.32.
+
+### What remains open
+
+Carried forward from the second report's unsettled list, updated:
+- **The size of the reactivity gain.** Still contested and uncalibrated. The compound is now as intended, two processes (rationale §2.10), but no effect size calibrates it.
+- **Whether the facets alone, without the axes, give the type shifts.** Not tested.
+- **Whether a duration term should take weight from the gain.** Not tested, not acted on.
+- **Whether the affiliation drive should rise after an insult and so raise relevance.** Not tested.
+- **Whether mood should reach the appraisal at all.** Not tested.
+- **The graded wording.** Tested once, above (c), and it did not lower the repair appraisal. So the single-path rule (fix 3b) is not supported for this model and wording. Either the wording must carry the history (e.g. signed trust, or a sentence naming the betrayal more directly; untested), or wariness should stay on for this model. The mechanism and its switch exist: `LlmAppraisalStrategy(pipeline, false)` restores wariness. The CDI default is relationship-aware, as the brief required. Revisiting that default is the first decision this re-check asks for.
+- **New: threshold blends and mood.** A blended emotion moves mood less than a whole one (FINDING 21). Whether the mood bridge should weight by intensity rather than intensity squared is undecided.
+- **New: the peak label.** It flips more often with ramps. Consumers that read a single label (prompt wording, theory of mind) see more near-ties.
+- **Anything about other models.**

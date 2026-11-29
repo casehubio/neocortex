@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t4",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\n  \"narrative\": \"Heat rises in my face and my chest tightens, with everyone watching. Mara's words are still hanging there, and I can feel the room deciding whether I'm someone worth taking seriously. I want to pull back from the moment and make it stop, and under that I'm fiercely aware that I need these people to see me as capable.\",\n  \"dimensions\": {\n    \"relevance\": 0.75,\n    \"conduciveness\": -0.6,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.55,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the public exposure of the room's attention\",\n    \"rejection\": \"Mara's mockery\",\n    \"antagonism\": \"Mara\",\n    \"submission\": \"the group's judgment of my standing\"\n  }\n}",
+  "latencyMs" : 8352,
+  "apiMs" : 4473,
+  "inputTokens" : 3194,
+  "outputTokens" : 750,
+  "costUsd" : 5.9617E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

@@ -314,6 +314,7 @@ public class InnerLifeOrchestrator {
                 driveProfile.drives().entrySet().stream()
                             .filter(e -> e.getValue().intensity() >= config.motivationThreshold())
                             .map(e -> e.getKey().name())
+                            .sorted() // the profile's map is unordered; the same state gives the same prompt
                             .toList());
 
         var sb = new StringBuilder(SYSTEM_PROMPT);

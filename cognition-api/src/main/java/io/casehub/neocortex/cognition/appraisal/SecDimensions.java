@@ -21,5 +21,20 @@ public final class SecDimensions {
      */
     public static final String OTHER_AGENCY = "other-agency";
 
+    /**
+     * Whether what matters in the event is still to come (1) or has already happened and is settled (0),
+     * in [0, 1]. Optional: an appraisal that does not supply it is mapped as before it existed.
+     *
+     * <p>Fear and hope are prospect-based emotions in the OCC model (Ortony, Clore &amp; Collins 1988):
+     * displeasure or pleasure about the prospect of an event; the reaction to an undesirable event that
+     * has occurred is distress, to a desirable one joy. Without this check the mapper cannot tell a loss
+     * that has happened from a threat still ahead, and read every bad, low-control event as fear (first
+     * real-model run, finding 1: 16 of 16 loss appraisals). The first-run report names Scherer's
+     * outcome-probability check as the appraisal information this stands for; the repository cites
+     * Scherer (2001) for the checks, whose individual names were not checked (citation audit). Published
+     * model for the prospect/outcome distinction; the name and the [0, 1] scale are design choices.
+     */
+    public static final String STILL_TO_COME = "still-to-come";
+
     private SecDimensions() {}
 }

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.26\n- autonomy: 0.02\n- competence: 0.02\n- curiosity: 0.02\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.00, arousal=0.10, dominance=0.00\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: principled\n- Risk appetite: measured\n- Autonomy: semi-autonomous\n- Conflict mode: compromising",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years of her, every morning and every evening, and now the house is wrong in a way I can feel in my chest. There's a heaviness, a hollow where the routine used to be, and an ache that wants someone near, wants to not be alone with it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.9, \"controllability\": 0.05, \"novelty\": 0.1, \"urgency\": 0.2, \"internal-standards\": 0.8, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people close to me, for comfort and company\", \"attending\": \"the loss and the empty space she left behind\"}}",
+  "latencyMs" : 6108,
+  "apiMs" : 1879,
+  "inputTokens" : 3260,
+  "outputTokens" : 257,
+  "costUsd" : 4.7364E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

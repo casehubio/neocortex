@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Something tightens in my chest, and it's quick and hot. Was that a dig, or just a dry remark? I'm already watching Sam's face for the answer. Mostly I want to tell them my clothes are mine to choose, and I want them to know I noticed the sneer.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.6,\n    \"novelty\": 0.25,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.35,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam's remark\",\n    \"rejection\": \"Sam's judgment of my outfit\",\n    \"attending\": \"Sam's tone and intent\",\n    \"dominance\": \"the exchange with Sam\"\n  }\n}",
+  "latencyMs" : 8509,
+  "apiMs" : 4291,
+  "inputTokens" : 3358,
+  "outputTokens" : 736,
+  "costUsd" : 5.904300000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

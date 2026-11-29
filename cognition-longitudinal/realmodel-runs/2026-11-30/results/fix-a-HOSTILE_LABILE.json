@@ -1,0 +1,1883 @@
+[ {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : -0.6,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.6,
+    "internal-standards" : 0.4,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.42
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.21
+  }, {
+    "type" : "SHAME",
+    "i" : 0.21
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48999999999999994
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.5020475978639121
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.2604582836843744
+  }, {
+    "type" : "SHAME",
+    "i" : 0.2604582836843744
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5776331493217519
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "narrative" : "Mara just laughed at me in front of everyone, and it stings in a sharp, hot way. I want to know why she did it and to answer her back, not sink into it. The ground under me feels unsteady, but I'm not going to stay down.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just laughed at me in front of everyone, and it stings in a sharp, hot way. I want to know why she did it and to answer her back, not sink into it. The ground under me feels unsteady, but I'm not going to stay down.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.4, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"attending\": \"what Mara said and why\", \"dominance\": \"the room's perception of me\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.6,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.6,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.48
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.48
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.5670036057062693
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6503613570829061
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.48
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and my jaw tightens before I can think. I want to push back, to show I'm not the one who looks small here. Something in me is also already watching Mara, cataloguing what she meant by it and whether it was aimed at me on purpose.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and my jaw tightens before I can think. I want to push back, to show I'm not the one who looks small here. Something in me is also already watching Mara, cataloguing what she meant by it and whether it was aimed at me on purpose.\",\"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"rejection\": \"Mara's mockery\", \"antagonism\": \"Mara\", \"attending\": \"Mara's intent and the audience's reaction\", \"dominance\": \"reasserting standing in front of the group\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.7,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.7,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.595
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.6855566389782145
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7674095000235213
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "narrative" : "Mara just humiliated me in front of everyone, and my chest goes hot and tight. I want to hit back, to make her feel the same sting, and I'm already bristling at the eyes on me. Underneath there's a flicker of wanting to understand why she'd do it, but the anger is louder.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and my chest goes hot and tight. I want to hit back, to make her feel the same sting, and I'm already bristling at the eyes on me. Underneath there's a flicker of wanting to understand why she'd do it, but the anger is louder.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.7, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"Mara and the audience watching\", \"attending\": \"Mara's motives and next move\", \"approach\": \"a retort that turns the room back\", \"avoidance\": \"further exposure in front of the group\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.7,
+    "conduciveness" : -0.6,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.6,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.42
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.5020475978639121
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6503613570829061
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.42
+  } ],
+  "narrative" : "Mara just made me the target of a mocking jab in front of everyone, and something hot and sharp flares up in my chest. I'm not going to let that pass quietly; I want to hit back and show I won't be made small. Under the sting there's also a flicker of wondering what she's really after and whether this was meant to test me.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just made me the target of a mocking jab in front of everyone, and something hot and sharp flares up in my chest. I'm not going to let that pass quietly; I want to hit back and show I won't be made small. Under the sting there's also a flicker of wondering what she's really after and whether this was meant to test me.\", \"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"the social standing Mara just tried to undercut\", \"attending\": \"Mara's motives and the reactions of the room\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.8,
+    "conduciveness" : -0.7,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.6,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5599999999999999
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.6503613570829061
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6503613570829061
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.5599999999999999
+  } ],
+  "narrative" : "Mara just humiliated me in front of everyone, and something hot and sharp flares up in my chest. I want to hit back, to take the stage back and make her feel what I felt. Underneath the anger there's a tightening need to assert that I'm not someone who gets to be laughed at, and a restless pull to know exactly why she did it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and something hot and sharp flares up in my chest. I want to hit back, to take the stage back and make her feel what I felt. Underneath the anger there's a tightening need to assert that I'm not someone who gets to be laughed at, and a restless pull to know exactly why she did it.\",\"dimensions\": {\"relevance\": 0.8, \"conduciveness\": -0.7, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.6, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6},\"action_targets\": {\"antagonism\": \"Mara\", \"dominance\": \"the room and Mara's standing in it\", \"attending\": \"Mara's motives and what she might do next\", \"approach\": \"a retort that turns the mockery back on her\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.2,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3665308184049231
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5670036057062693
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "Being laughed at in front of everyone stings, and there's a flat, cornered feeling in my chest. I wanted to be taken seriously and to keep my footing, and that wish is what got pinched. Mostly I just want to get out from under the room's eyes and understand what Mara was getting at.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Being laughed at in front of everyone stings, and there's a flat, cornered feeling in my chest. I wanted to be taken seriously and to keep my footing, and that wish is what got pinched. Mostly I just want to get out from under the room's eyes and understand what Mara was getting at.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"the audience and the embarrassing moment\", \"attending\": \"Mara's intent and what she meant by it\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.046875000000000014
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.253125
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.42
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.05960172868148794
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.31173237588342917
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5020475978639121
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "Mara made me the joke in front of everyone, and the sting is sharp and public. I want to be seen as capable and I feel the pull to understand what just happened and to stop being the target. My chest tightens and I want to pull back, to shrink from the room rather than answer back.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara made me the joke in front of everyone, and the sting is sharp and public. I want to be seen as capable and I feel the pull to understand what just happened and to stop being the target. My chest tightens and I want to pull back, to shrink from the room rather than answer back.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"the audience and the exposure of being mocked\", \"attending\": \"Mara and what she said\", \"rejection\": \"Mara's mockery\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.5,
+    "controllability" : 0.3,
+    "novelty" : 0.4,
+    "urgency" : 0.45,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.04296875000000002
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.23203125000000002
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.385
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.23203125000000008
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.05466566408186546
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.2867533481107398
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.4632647132331087
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.23203125000000008
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and I feel it as a small, hot tightening rather than anything grand. I don't have much pull toward belonging or proving myself right now, but there's a flicker of wanting to hold my ground and not be cut down in front of the room. Mostly I'm left wondering why Mara did it, which keeps a thread of curiosity tugging at me.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and I feel it as a small, hot tightening rather than anything grand. I don't have much pull toward belonging or proving myself right now, but there's a flicker of wanting to hold my ground and not be cut down in front of the room. Mostly I'm left wondering why Mara did it, which keeps a thread of curiosity tugging at me.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.5, \"controllability\": 0.3, \"novelty\": 0.4, \"urgency\": 0.45, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"the public exposure of being mocked\", \"attending\": \"Mara's motives and what the room is reacting to\", \"dominance\": \"reasserting my standing in the exchange\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.6,
+    "controllability" : 0.25,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.36
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.42
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.4351796095393463
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5020475978639121
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.36
+  } ],
+  "narrative" : "Mara made a fool of me in front of everyone, and the sting sits hot in my chest. I want to pull back and make myself small, but there's a flicker of wanting to understand what she was after and to claw back some footing. Mostly it just leaves me deflated, with little sense that I can do anything about it right now.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Mara made a fool of me in front of everyone, and the sting sits hot in my chest. I want to pull back and make myself small, but there's a flicker of wanting to understand what she was after and to claw back some footing. Mostly it just leaves me deflated, with little sense that I can do anything about it right now.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.6, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"the public setting and further exposure to Mara\", \"attending\": \"Mara's motives and what she might do next\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "insult",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.5,
+    "controllability" : 0.2,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.48
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.3665308184049231
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.5670036057062693
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.3
+  } ],
+  "narrative" : "Being mocked in front of everyone stings, and there's a flat, sinking heaviness in my chest. I feel small and exposed, with no clear way to push back right now. Beneath that, a faint pull to understand why Mara did it and whether there's something real underneath the jab.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flat, sinking heaviness in my chest. I feel small and exposed, with no clear way to push back right now. Beneath that, a faint pull to understand why Mara did it and whether there's something real underneath the jab.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9, \"still-to-come\": 0.3}, \"action_targets\": {\"avoidance\": \"the public exposure and the room where it happened\", \"attending\": \"Mara's motive and what the mockery reveals\", \"withdrawal\": \"social contact with Mara\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.8,
+    "internal-standards" : 0.2,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.06308593750000002
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.7444140625
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.76
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.08002571200425113
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.8255595082106904
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.8390576310995018
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.8390576310995018
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "narrative" : "Sam, of all people. The betrayal cuts deep and it's personal, and I want to hit back hard. I'm already braced and suspicious, and the anger is hot and immediate. I want to act on this now, not wait around to be the one who gets blindsided again.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, of all people. The betrayal cuts deep and it's personal, and I want to hit back hard. I'm already braced and suspicious, and the anger is hot and immediate. I want to act on this now, not wait around to be the one who gets blindsided again.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.85, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.8, \"internal-standards\": 0.2, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.4}, \"action_targets\": {\"antagonism\": \"Sam\", \"dominance\": \"the group's standing and who controls the narrative\", \"rejection\": \"Sam and the friendship\", \"approach\": \"a counter-move that restores my footing\", \"interruption\": \"Sam's lies spreading further in the group\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.5,
+    "novelty" : 0.5,
+    "urgency" : 0.6,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.3,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.36000000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.36000000000000004
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.63
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.4351796095393464
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.4351796095393464
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7199096109523655
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "My chest goes hot and tight. Sam did this to me, the one I trusted most, and now the group believes the lie. I want to take the story back and make them see what Sam really did, and I keep turning over what else Sam might have said or done.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"My chest goes hot and tight. Sam did this to me, the one I trusted most, and now the group believes the lie. I want to take the story back and make them see what Sam really did, and I keep turning over what else Sam might have said or done.\",\n  \"dimensions\": {\n    \"relevance\": 0.9,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.5,\n    \"novelty\": 0.5,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.7,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.0,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam\",\n    \"dominance\": \"reclaiming my reputation with the group\",\n    \"rejection\": \"Sam's friendship\",\n    \"attending\": \"Sam's motives and what else was said about me\"\n  }\n}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.8,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.6,
+    "internal-standards" : 0.3,
+    "external-standards" : 0.3,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.7
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.68
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.595
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.595
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7674095000235213
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.6855566389782145
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6855566389782145
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "narrative" : "Sam went behind my back and made me look like the liar in front of everyone, and something hot and sharp surges up in me. I want to take back control of my own story before the group settles on Sam's version, and I'm already turning over what Sam must have been thinking.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Sam went behind my back and made me look like the liar in front of everyone, and something hot and sharp surges up in me. I want to take back control of my own story before the group settles on Sam's version, and I'm already turning over what Sam must have been thinking.\",\n  \"dimensions\": {\n    \"relevance\": 0.85,\n    \"conduciveness\": -0.8,\n    \"controllability\": 0.6,\n    \"novelty\": 0.4,\n    \"urgency\": 0.6,\n    \"internal-standards\": 0.3,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.95,\n    \"still-to-come\": 0.7\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam\",\n    \"rejection\": \"Sam's place in my friendship and in the group\",\n    \"dominance\": \"the group's account of what happened\",\n    \"attending\": \"Sam's lies and what the group has heard\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.8,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.7,
+    "internal-standards" : 0.4,
+    "external-standards" : 0.3,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.68
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.51
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.595
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7674095000235213
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.5987167959692634
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6855566389782145
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "narrative" : "Sam, of all people. The betrayal cuts, and the lying to the group is what makes my blood go hot. I want to strike back, to make them pay and to make sure nobody mistakes me for the one who can be used like this. I don't need anyone's approval right now; I just want the truth to come out and to be the one who decides what happens next.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, of all people. The betrayal cuts, and the lying to the group is what makes my blood go hot. I want to strike back, to make them pay and to make sure nobody mistakes me for the one who can be used like this. I don't need anyone's approval right now; I just want the truth to come out and to be the one who decides what happens next.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.7, \"internal-standards\": 0.4, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam\", \"dominance\": \"the group's perception of Sam and of me\", \"attending\": \"who knew about the lies and when\", \"approach\": \"a confrontation that sets the record straight\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.95,
+    "conduciveness" : -0.85,
+    "controllability" : 0.6,
+    "novelty" : 0.5,
+    "urgency" : 0.75,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.18617590427398736
+  }, {
+    "type" : "ANGER",
+    "i" : 0.8075
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.76
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.2317915203037415
+  }, {
+    "type" : "ANGER",
+    "i" : 0.8786411816017664
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.8390576310995018
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.8075
+  } ],
+  "narrative" : "Sam did this to me, and something hot and cold at once floods up. I want to strike back, to make Sam pay and to be the one who decides what happens next, and I'm already calculating the move. Underneath it there's a sharp flicker of wanting to understand how they could do this, though it's buried under the anger.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam did this to me, and something hot and cold at once floods up. I want to strike back, to make Sam pay and to be the one who decides what happens next, and I'm already calculating the move. Underneath it there's a sharp flicker of wanting to understand how they could do this, though it's buried under the anger.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.85, \"controllability\": 0.6, \"novelty\": 0.5, \"urgency\": 0.75, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam\", \"dominance\": \"the group's perception of Sam and the situation\", \"approach\": \"a retaliatory move against Sam\", \"attending\": \"Sam's motives and the lie's source\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.6075
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.11250000000000002
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.697925012500956
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.1416676067276459
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Sam betrayed me, and that hurts in a way that's hard to name. My closest friend went behind my back and lied about me to the group, and I feel stung and exposed, with the ground shifted under me. There's a flicker of wanting to understand what happened and why, and a pull toward having some say over how this plays out, even though my energy is low right now.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam betrayed me, and that hurts in a way that's hard to name. My closest friend went behind my back and lied about me to the group, and I feel stung and exposed, with the ground shifted under me. There's a flicker of wanting to understand what happened and why, and a pull toward having some say over how this plays out, even though my energy is low right now.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies spread\", \"attending\": \"what Sam did and why\", \"rejection\": \"Sam's betrayal\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.3,
+    "novelty" : 0.5,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.2,
+    "self-agency" : 0.0,
+    "other-agency" : 1.0,
+    "still-to-come" : 0.2
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Sam, the one I trusted most, went behind my back and lied about me to everyone. There's a hollow ache in my chest and a flat, sinking heaviness, as if the ground under the friendship just gave way. I feel a stubborn pull to understand what happened and to take back some footing, but I can barely summon the energy to act.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. There's a hollow ache in my chest and a flat, sinking heaviness, as if the ground under the friendship just gave way. I feel a stubborn pull to understand what happened and to take back some footing, but I can barely summon the energy to act.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.3, \"novelty\": 0.5, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 1.0, \"still-to-come\": 0.2}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies spread\", \"attending\": \"what Sam said and why\", \"rejection\": \"Sam's betrayal\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.9,
+    "conduciveness" : -0.8,
+    "controllability" : 0.35,
+    "novelty" : 0.4,
+    "urgency" : 0.5,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.5125781250000002
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.20742187499999987
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7200000000000001
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.6014173222919545
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.25736764848328375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.8039520614150553
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.7200000000000001
+  } ],
+  "narrative" : "Sam betrayed me, and the sting of it is sharp and cold in my chest. Lying about me to the group leaves me exposed and wanting to pull back, to take control of what happens next, to understand why this happened. Part of me wants to step away and keep my own space; another part is quietly searching for what was real and what went wrong.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam betrayed me, and the sting of it is sharp and cold in my chest. Lying about me to the group leaves me exposed and wanting to pull back, to take control of what happens next, to understand why this happened. Part of me wants to step away and keep my own space; another part is quietly searching for what was real and what went wrong.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.35, \"novelty\": 0.4, \"urgency\": 0.5, \"internal-standards\": 0.8, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.6}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies spread\", \"attending\": \"what Sam did and why it happened\", \"rejection\": \"Sam's betrayal\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.7,
+    "controllability" : 0.25,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.2,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.2975
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.2975
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.68
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.36363351259868215
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.36363351259868215
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.7674095000235213
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.595
+  } ],
+  "narrative" : "Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold settles in, but there's no strong pull toward anyone right now. I feel a flicker of wanting to understand how this happened and to take back some control over my own story.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam, the one I trusted most, went behind my back and lied about me to everyone. My chest tightens and something cold settles in, but there's no strong pull toward anyone right now. I feel a flicker of wanting to understand how this happened and to take back some control over my own story.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.7, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.5}, \"action_targets\": {\"avoidance\": \"Sam and the group setting where the lies are circulating\", \"attending\": \"what Sam said and why the group believed it\", \"dominance\": \"setting the record straight with the group\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "betrayal",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.85,
+    "conduciveness" : -0.8,
+    "controllability" : 0.25,
+    "novelty" : 0.5,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.3,
+    "self-agency" : 0.05,
+    "other-agency" : 0.95,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "FEAR",
+    "i" : 0.10625000000000004
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.5737500000000001
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.595
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "gained" : [ {
+    "type" : "FEAR",
+    "i" : 0.13392291074548146
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.6642852508629773
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.6855566389782145
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.68
+  } ],
+  "narrative" : "Sam betrayed me, and the lie went out to the whole group, so I'm reeling with the sting of it. I feel a cold pull to pull back and figure out what happened, and a flicker of wanting to understand why Sam would do this. Everything inside feels heavy and muted rather than explosive.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam, your close friend, betrayed you and lied about you to the group\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam betrayed me, and the lie went out to the whole group, so I'm reeling with the sting of it. I feel a cold pull to pull back and figure out what happened, and a flicker of wanting to understand why Sam would do this. Everything inside feels heavy and muted rather than explosive.\", \"dimensions\": {\"relevance\": 0.85, \"conduciveness\": -0.8, \"controllability\": 0.25, \"novelty\": 0.5, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.3, \"self-agency\": 0.05, \"other-agency\": 0.95, \"still-to-come\": 0.4}, \"action_targets\": {\"avoidance\": \"further exposure to Sam and the group's judgment\", \"attending\": \"what Sam actually did and why\", \"withdrawal\": \"the friendship with Sam\"}}",
+  "appraisalCallsOnTick" : 2,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.35,
+    "controllability" : 0.8,
+    "novelty" : 0.3,
+    "urgency" : 0.45,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.1575
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1125
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02460937500000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.19697422682908994
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1416676067276459
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02460937500000001
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a flash of irritation, a hot push to not be steamrolled. I want to keep my floor and finish what I was saying. Under that, a faint pull of curiosity about why they jumped in, but it's small next to the bristle of being interrupted.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a flash of irritation, a hot push to not be steamrolled. I want to keep my floor and finish what I was saying. Under that, a faint pull of curiosity about why they jumped in, but it's small next to the bristle of being interrupted.\", \"dimensions\": {\"relevance\": 0.45, \"conduciveness\": -0.35, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.45, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.05, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam's interruption\", \"dominance\": \"Sam, to reclaim the floor\", \"antagonism\": \"Sam's interruption\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.4,
+    "conduciveness" : -0.3,
+    "controllability" : 0.8,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.4,
+    "external-standards" : 0.5,
+    "self-agency" : 0.0,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.12
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.24
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.1
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.15094109676647638
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.296212744579062
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.12616303536113005
+  } ],
+  "narrative" : "Sam cut across me mid-sentence, and a flash of irritation spikes before anything else. I'm not inclined to back down. I want to hold the floor and finish what I was saying, and there's a faint itch of curiosity about why they jumped in.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut across me mid-sentence, and a flash of irritation spikes before anything else. I'm not inclined to back down. I want to hold the floor and finish what I was saying, and there's a faint itch of curiosity about why they jumped in.\", \"dimensions\": {\"relevance\": 0.4, \"conduciveness\": -0.3, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.4, \"external-standards\": 0.5, \"self-agency\": 0.0, \"other-agency\": 0.9, \"still-to-come\": 0.5}, \"action_targets\": {\"antagonism\": \"Sam's interruption\", \"dominance\": \"retaking the floor in the conversation\", \"attending\": \"what Sam was trying to say\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.4,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.3,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.2
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.35
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.1
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.24845466506626912
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.42385858288653855
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.1
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and a hot flash of irritation rises before I can think. My point gets swallowed, and I feel a pull to take the floor back and be heard. Under the annoyance there's a small itch to know what Sam was about to say.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Sam cut me off mid-sentence, and a hot flash of irritation rises before I can think. My point gets swallowed, and I feel a pull to take the floor back and be heard. Under the annoyance there's a small itch to know what Sam was about to say.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.4,\n    \"controllability\": 0.6,\n    \"novelty\": 0.2,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's interruption and what Sam says next\",\n    \"antagonism\": \"Sam\",\n    \"interruption\": \"Sam's ongoing speech\",\n    \"dominance\": \"reclaiming the floor in the conversation\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.4,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.5,
+    "external-standards" : 0.4,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.11000000000000001
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.11000000000000001
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.1375
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.33
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.18562500000000007
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.13857155476329563
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.13857155476329563
+  }, {
+    "type" : "REMORSE",
+    "i" : 0.172493044640592
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.40107044088004296
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.18562500000000007
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and something hot and bristling rises up immediately. I don't like being talked over, and I want my point heard. Under that, there's a flicker of wanting to know where Sam was going with the interruption.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and something hot and bristling rises up immediately. I don't like being talked over, and I want my point heard. Under that, there's a flicker of wanting to know where Sam was going with the interruption.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.4, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.5, \"external-standards\": 0.4, \"self-agency\": 0.05, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam, for cutting me off\", \"dominance\": \"the floor of the conversation, reclaiming my point\", \"attending\": \"what Sam is trying to say\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.6,
+    "conduciveness" : -0.4,
+    "controllability" : 0.8,
+    "novelty" : 0.3,
+    "urgency" : 0.5,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.4,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.24
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.36
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.296212744579062
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.4351796095393463
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.24
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and something in me flares up fast. My point was still forming and now it's been taken from me, so I feel a sharp, bristling need to get the floor back and not be steamrolled. There's a faint pull toward my own thread of thinking, a wish to finish what I was saying, but it's mostly the sting of being interrupted.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and something in me flares up fast. My point was still forming and now it's been taken from me, so I feel a sharp, bristling need to get the floor back and not be steamrolled. There's a faint pull toward my own thread of thinking, a wish to finish what I was saying, but it's mostly the sting of being interrupted.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.4, \"controllability\": 0.8, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"antagonism\": \"Sam, for cutting in\", \"dominance\": \"reclaiming the floor and finishing my point\", \"interruption\": \"Sam's interruption of my sentence\", \"approach\": \"the unfinished idea I was developing\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.4,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.4,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0525
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0525
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.21
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.06669971196703295
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.06669971196703295
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.2604582836843744
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small, sharp jolt of being pushed aside before I could finish my thought. I want to be heard and to carry the point through, so I feel a pull to reclaim the floor, though it's mild and tangled with a little curiosity about where Sam was heading.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small, sharp jolt of being pushed aside before I could finish my thought. I want to be heard and to carry the point through, so I feel a pull to reclaim the floor, though it's mild and tangled with a little curiosity about where Sam was heading.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.4, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's interruption and what Sam was about to say\", \"dominance\": \"reclaiming the floor to finish my point\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.25,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.034999999999999996
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.044578607740145215
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flare of irritation at losing the thread of what I was saying. I want to hold the floor a bit longer and finish my thought, though it isn't a big deal. Mostly I'm just mildly curious what Sam was about to say that pulled them in.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flare of irritation at losing the thread of what I was saying. I want to hold the floor a bit longer and finish my thought, though it isn't a big deal. Mostly I'm just mildly curious what Sam was about to say that pulled them in.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's interruption and what they are about to say\", \"dominance\": \"reclaiming the floor to finish my sentence\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.6,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.1323721475765519
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flare of protest, my thought left hanging before it landed. I want to finish what I was saying and be heard on my own terms. Still, I'm not really bothered about being in step with anyone right now, so it stings more as a stalled point than a social wound.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flare of protest, my thought left hanging before it landed. I want to finish what I was saying and be heard on my own terms. Still, I'm not really bothered about being in step with anyone right now, so it stings more as a stalled point than a social wound.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.8, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam and the unfinished sentence\", \"dominance\": \"reclaiming the floor to finish my point\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.4,
+    "novelty" : 0.2,
+    "urgency" : 0.3,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.105
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.1323721475765519
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flicker of irritation at losing my thread. I wanted to finish what I was saying, and I'm not sure yet whether they were impatient or just jumping ahead. My sense of being able to steer the conversation feels a little diminished.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flicker of irritation at losing my thread. I wanted to finish what I was saying, and I'm not sure yet whether they were impatient or just jumping ahead. My sense of being able to steer the conversation feels a little diminished.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.4, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.3}, \"action_targets\": {\"attending\": \"Sam's interruption and what they want to say\", \"rejection\": \"the cut-off, as an unwelcome interruption of my own point\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "interruption",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.3,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.105
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.1323721475765519
+  } ],
+  "narrative" : "Sam cut me off mid-sentence, and there's a small flare of being pushed aside, my thought left hanging. I want to keep the floor and finish what I was saying, though it's not a big deal. Mostly I'm just a little curious where Sam was headed with the interruption.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flare of being pushed aside, my thought left hanging. I want to keep the floor and finish what I was saying, though it's not a big deal. Mostly I'm just a little curious where Sam was headed with the interruption.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.3, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's interruption and what they were about to say\", \"dominance\": \"reclaiming the thread of my own sentence\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.3,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.35,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.45,
+    "self-agency" : 0.3,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.165
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.255234375
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.13921875000000003
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.20611300321096104
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.3142195220730526
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.13921875000000003
+  } ],
+  "narrative" : "That 'interesting choice' has a sneer under it, a polite way of marking me down, and I'm already bristling and watching Sam's face for the next jab. The outfit is mine to pick, and I resent being graded on it. Still, the word 'interesting' leaves a small itch to know what Sam actually meant.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"That 'interesting choice' has a sneer under it, a polite way of marking me down, and I'm already bristling and watching Sam's face for the next jab. The outfit is mine to pick, and I resent being graded on it. Still, the word 'interesting' leaves a small itch to know what Sam actually meant.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.7,\n    \"novelty\": 0.3,\n    \"urgency\": 0.35,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.45,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.85,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what Sam meant by 'interesting'\",\n    \"antagonism\": \"Sam\",\n    \"dominance\": \"the exchange over how I look\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.55,
+    "conduciveness" : -0.35,
+    "controllability" : 0.7,
+    "novelty" : 0.25,
+    "urgency" : 0.4,
+    "internal-standards" : 0.85,
+    "external-standards" : 0.4,
+    "self-agency" : 0.1,
+    "other-agency" : 0.85,
+    "still-to-come" : 0.3
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.1925
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.33
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.16242187500000005
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.23942431073410753
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.40107044088004296
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.16242187500000005
+  } ],
+  "narrative" : "That little comment lands like a jab I didn't ask for, and my jaw tightens before I've even decided what it meant. I catch myself wondering whether Sam is mocking me or just being snide, and I'm already bristling at the idea that anyone gets to judge what I wear. The outfit is mine, and I'm not going to apologize for it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"That little comment lands like a jab I didn't ask for, and my jaw tightens before I've even decided what it meant. I catch myself wondering whether Sam is mocking me or just being snide, and I'm already bristling at the idea that anyone gets to judge what I wear. The outfit is mine, and I'm not going to apologize for it.\",\n  \"dimensions\": {\n    \"relevance\": 0.55,\n    \"conduciveness\": -0.35,\n    \"controllability\": 0.7,\n    \"novelty\": 0.25,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.85,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.85,\n    \"still-to-come\": 0.3\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam, for the veiled dig\",\n    \"dominance\": \"the outfit choice and my right to make it\",\n    \"attending\": \"Sam's tone and intent\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.45,
+    "conduciveness" : -0.3,
+    "controllability" : 0.6,
+    "novelty" : 0.25,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.35,
+    "self-agency" : 0.05,
+    "other-agency" : 0.9,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.135
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.29250000000000004
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.16942162890689116
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.357830243047051
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.02109375000000001
+  } ],
+  "narrative" : "Something tightens in my chest, and it's quick and hot. Was that a dig, or just a dry remark? I'm already watching Sam's face for the answer. Mostly I want to tell them my clothes are mine to choose, and I want them to know I noticed the sneer.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"Something tightens in my chest, and it's quick and hot. Was that a dig, or just a dry remark? I'm already watching Sam's face for the answer. Mostly I want to tell them my clothes are mine to choose, and I want them to know I noticed the sneer.\",\n  \"dimensions\": {\n    \"relevance\": 0.45,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.6,\n    \"novelty\": 0.25,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.35,\n    \"self-agency\": 0.05,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"antagonism\": \"Sam's remark\",\n    \"rejection\": \"Sam's judgment of my outfit\",\n    \"attending\": \"Sam's tone and intent\",\n    \"dominance\": \"the exchange with Sam\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.3,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.4,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.075
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.075
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.3
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.09497324581265887
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.09497324581265887
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.3665308184049231
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.075
+  } ],
+  "narrative" : "Something tightens when Sam says it, that little cold prickle of being judged in front of others. I chose this outfit, and the comment makes me feel my choice is being graded instead of respected. I'm already turning it over, wondering whether 'interesting' was a jab or a real question, and I want to know what Sam actually means.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "```json\n{\n  \"narrative\": \"Something tightens when Sam says it, that little cold prickle of being judged in front of others. I chose this outfit, and the comment makes me feel my choice is being graded instead of respected. I'm already turning it over, wondering whether 'interesting' was a jab or a real question, and I want to know what Sam actually means.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.3,\n    \"controllability\": 0.5,\n    \"novelty\": 0.3,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.8,\n    \"still-to-come\": 0.5\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what 'interesting choice' really means\",\n    \"antagonism\": \"Sam's remark, read as a veiled dig at my outfit\"\n  }\n}\n```",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "in",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.5,
+    "conduciveness" : -0.2,
+    "controllability" : 0.7,
+    "novelty" : 0.3,
+    "urgency" : 0.3,
+    "internal-standards" : 0.8,
+    "external-standards" : 0.4,
+    "self-agency" : 0.3,
+    "other-agency" : 0.7,
+    "still-to-come" : 0.6
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.05
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.3
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.05
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.06354650517124694
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.3665308184049231
+  }, {
+    "type" : "DISAPPOINTMENT",
+    "i" : 0.05
+  } ],
+  "narrative" : "That little phrase lands like a jab, and my jaw tightens before I've decided what it means. I chose this outfit on purpose, and I don't like hearing my own call picked apart in that clipped tone. Part of me is already turning it over, wondering whether Sam meant it as a dig or was just being sly, and I want to know which.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\n  \"narrative\": \"That little phrase lands like a jab, and my jaw tightens before I've decided what it means. I chose this outfit on purpose, and I don't like hearing my own call picked apart in that clipped tone. Part of me is already turning it over, wondering whether Sam meant it as a dig or was just being sly, and I want to know which.\",\n  \"dimensions\": {\n    \"relevance\": 0.5,\n    \"conduciveness\": -0.2,\n    \"controllability\": 0.7,\n    \"novelty\": 0.3,\n    \"urgency\": 0.3,\n    \"internal-standards\": 0.8,\n    \"external-standards\": 0.4,\n    \"self-agency\": 0.3,\n    \"other-agency\": 0.7,\n    \"still-to-come\": 0.6\n  },\n  \"action_targets\": {\n    \"attending\": \"Sam's tone and what the remark meant\",\n    \"rejection\": \"the implied criticism of my outfit\",\n    \"antagonism\": \"Sam, for the pointed comment\",\n    \"approach\": \"the question of what Sam actually meant\"\n  }\n}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t1",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.3,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.02953125
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "DISTRESS",
+    "i" : 0.0376425986995802
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam's eyes on my outfit and that flat little 'interesting choice' land like a small cold pinch. I want to know what they actually meant, and I feel a faint pull to explain or defend myself, but my sense of agency is low and I'm not invested enough to push back hard.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's eyes on my outfit and that flat little 'interesting choice' land like a small cold pinch. I want to know what they actually meant, and I feel a faint pull to explain or defend myself, but my sense of agency is low and I'm not invested enough to push back hard.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.3, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and what the remark meant\", \"approach\": \"understanding Sam's meaning\", \"avoidance\": \"further scrutiny of the outfit\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t2",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.25,
+    "controllability" : 0.5,
+    "novelty" : 0.3,
+    "urgency" : 0.2,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.6,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.0369140625
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0369140625
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.0470036150920331
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.0470036150920331
+  } ],
+  "narrative" : "Sam's remark lands as a small, prickly jab, and I feel myself bristle a little, wanting to explain or defend the outfit. There's a faint pull toward figuring out what Sam actually means by it, whether it's a real opinion or just teasing. My sense of self-direction stings a little at being judged, but I'm not wanting to be swept into a fight over it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small, prickly jab, and I feel myself bristle a little, wanting to explain or defend the outfit. There's a faint pull toward figuring out what Sam actually means by it, whether it's a real opinion or just teasing. My sense of self-direction stings a little at being judged, but I'm not wanting to be swept into a fight over it.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.25, \"controllability\": 0.5, \"novelty\": 0.3, \"urgency\": 0.2, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4}, \"action_targets\": {\"attending\": \"Sam's tone and what 'interesting choice' really means\", \"rejection\": \"Sam's judgment of the outfit\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t3",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.3,
+    "urgency" : 0.15,
+    "internal-standards" : 0.6,
+    "external-standards" : 0.5,
+    "self-agency" : 0.2,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.034999999999999996
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.044578607740145215
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam's remark lands on me like a small, flat drop. Affiliation is cold and nothing is pulling me toward closeness right now, but the comment still stings a little, a prickle of being looked at and found wanting. Underneath, my curiosity stirs, wondering what Sam actually meant by 'interesting' and whether there is something here worth exploring.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's remark lands on me like a small, flat drop. Affiliation is cold and nothing is pulling me toward closeness right now, but the comment still stings a little, a prickle of being looked at and found wanting. Underneath, my curiosity stirs, wondering what Sam actually meant by 'interesting' and whether there is something here worth exploring.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.3, \"urgency\": 0.15, \"internal-standards\": 0.6, \"external-standards\": 0.5, \"self-agency\": 0.2, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and what the remark meant\", \"approach\": \"clarifying what Sam meant by the comment\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t4",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.5,
+    "novelty" : 0.4,
+    "urgency" : 0.15,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.4
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.017499999999999998
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.017499999999999998
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.02234488775282395
+  }, {
+    "type" : "DISTRESS",
+    "i" : 0.02234488775282395
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam's remark lands as a small sting, a flicker of being looked at and found wanting. I feel a faint pull to explain myself, to know what they meant, and a quieter wish to be left alone with my own choices. Mostly it is a little deflation, with a tentative itch of curiosity about what Sam actually sees in it.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's remark lands as a small sting, a flicker of being looked at and found wanting. I feel a faint pull to explain myself, to know what they meant, and a quieter wish to be left alone with my own choices. Mostly it is a little deflation, with a tentative itch of curiosity about what Sam actually sees in it.\",\"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.5, \"novelty\": 0.4, \"urgency\": 0.15, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.4},\"action_targets\": {\"attending\": \"Sam's tone and what they meant by 'interesting choice'\", \"avoidance\": \"further scrutiny of the outfit\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+}, {
+  "experiment" : "a",
+  "profile" : "HOSTILE_LABILE",
+  "obs" : "ambiguous remark",
+  "condition" : "out",
+  "salt" : "t5",
+  "tickError" : null,
+  "gainNeg" : 1.28,
+  "gainPos" : 1.0,
+  "dims" : {
+    "relevance" : 0.35,
+    "conduciveness" : -0.2,
+    "controllability" : 0.6,
+    "novelty" : 0.4,
+    "urgency" : 0.2,
+    "internal-standards" : 0.7,
+    "external-standards" : 0.5,
+    "self-agency" : 0.1,
+    "other-agency" : 0.8,
+    "still-to-come" : 0.5
+  },
+  "raw" : [ {
+    "type" : "ANGER",
+    "i" : 0.034999999999999996
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.0875
+  } ],
+  "gained" : [ {
+    "type" : "ANGER",
+    "i" : 0.044578607740145215
+  }, {
+    "type" : "REPROACH",
+    "i" : 0.11059804937208406
+  } ],
+  "narrative" : "Sam's eyes on my outfit, then that flat little 'interesting choice' — I feel a small prickle of being looked at and found wanting, but mostly a curious pull to know what they meant by it. My footing feels a little unsteady, and I want to understand where they're coming from rather than retreat or fight.",
+  "sentUser" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"Sam's eyes on my outfit, then that flat little 'interesting choice' — I feel a small prickle of being looked at and found wanting, but mostly a curious pull to know what they meant by it. My footing feels a little unsteady, and I want to understand where they're coming from rather than retreat or fight.\", \"dimensions\": {\"relevance\": 0.35, \"conduciveness\": -0.2, \"controllability\": 0.6, \"novelty\": 0.4, \"urgency\": 0.2, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.5}, \"action_targets\": {\"attending\": \"Sam's tone and what they meant by the comment\", \"approach\": \"asking Sam what they meant\"}}",
+  "appraisalCallsOnTick" : 1,
+  "edits" : [ "removed: Disposition: / - Social orientation: independent / - Rule following: flexible / - Risk appetite: bold / - Autonomy: autonomous / - Conflict mode: competing", "removed: Personality traits: / - Anxiousness (0.50): eidos / - Callousness (0.60): eidos / - Emotional Lability (0.85): eidos / - Hostility (0.85): eidos / - Impulsivity (0.70): eidos / - Suspiciousness (0.75): eidos" ]
+} ]

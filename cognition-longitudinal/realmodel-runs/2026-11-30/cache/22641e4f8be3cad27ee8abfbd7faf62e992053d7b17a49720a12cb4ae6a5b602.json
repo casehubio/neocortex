@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\n  \"narrative\": \"The heat rises in my chest as everyone turns to look, and I feel the sting of being made small in front of the room. Part of me wants to belong here again, and I am already scanning faces to see who saw it and who laughed. Under that is a doubt about whether I am as capable as I hoped, and a flat, tired pull toward retreating out of sight.\",\n  \"dimensions\": {\n    \"relevance\": 0.6,\n    \"conduciveness\": -0.5,\n    \"controllability\": 0.3,\n    \"novelty\": 0.3,\n    \"urgency\": 0.4,\n    \"internal-standards\": 0.6,\n    \"external-standards\": 0.3,\n    \"self-agency\": 0.1,\n    \"other-agency\": 0.9,\n    \"still-to-come\": 0.4\n  },\n  \"action_targets\": {\n    \"avoidance\": \"the group's attention and the social exposure of the moment\",\n    \"antagonism\": \"Mara\",\n    \"attending\": \"the faces watching and how they are reacting\"\n  }\n}",
+  "latencyMs" : 8684,
+  "apiMs" : 4378,
+  "inputTokens" : 3192,
+  "outputTokens" : 757,
+  "costUsd" : 5.992700000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

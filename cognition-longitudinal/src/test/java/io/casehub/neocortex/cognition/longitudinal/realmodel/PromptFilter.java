@@ -14,9 +14,11 @@ import java.util.function.BiFunction;
  * <p>The message is a sequence of blocks separated by a blank line, each starting with a header line
  * ("Drives:", "Situation:", "Current mood ...", "Disposition:", "Relationship with X:", "Personality traits:",
  * "Appraisal biases:", ...). Every condition first canonicalises the "Drives:" block: its lines are sorted
- * by drive name and each intensity is printed with two decimals (the strategy prints them in the iteration
- * order of an unordered map, with 17 digits; finding 2 of the first real-model run). This is applied to all
- * conditions, so prompts are stable across JVMs and the cache key is the message actually sent.
+ * by drive name and each intensity is printed with two decimals (the strategy printed them in the iteration
+ * order of an unordered map, with 17 digits; finding 2 of the first real-model run). Since fix 1 the strategy
+ * itself prints the drives sorted by name with two decimals, so this step is a no-op on its output (it is
+ * idempotent: it re-parses two-decimal values and re-sorts sorted lines) and is kept so the recorded runs of
+ * 2026-11-29b replay with the same filter.
  *
  * <p>Each application returns what was sent and a description of every edit, recorded per call.
  */

@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam interrupted you in the middle of your sentence\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Sam cut me off mid-sentence, and there's a small flinch of being stepped on. I want to be heard and keep connected to Sam, so I feel a pull to pick the thread back up, but also a bit of wounded pride at being talked over. I'm not sure yet what Sam needed to say, and that curiosity nudges me to listen.\", \"dimensions\": {\"relevance\": 0.5, \"conduciveness\": -0.3, \"controllability\": 0.7, \"novelty\": 0.3, \"urgency\": 0.3, \"internal-standards\": 0.7, \"external-standards\": 0.5, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.6}, \"action_targets\": {\"approach\": \"Sam, to re-engage and understand what they wanted to say\", \"attending\": \"what Sam is saying now\", \"rejection\": \"being talked over\"}}",
+  "latencyMs" : 6107,
+  "apiMs" : 2093,
+  "inputTokens" : 3199,
+  "outputTokens" : 295,
+  "costUsd" : 4.8044E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

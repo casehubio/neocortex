@@ -801,7 +801,11 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         // How good or bad the exchange was is the size trust is updated by: the appraised
         // conduciveness when there is one, otherwise the default size.
         if (conduciveness != null) {
-            return new InteractionSignal.CustomSignal(userMessage, quality, Math.abs(conduciveness));
+            // When the appraisal read the relationship, its size already carries the history with the
+            // other; trust then does not discount the gain by wariness again (rationale §10.4).
+            boolean relationshipAppraised = appraisalParticipant.freshAppraisalReadRelationship(agentId, tenantId);
+            return new InteractionSignal.CustomSignal(userMessage, quality, Math.abs(conduciveness),
+                                                      relationshipAppraised);
         }
         return new InteractionSignal.CustomSignal(userMessage, quality);
     }
@@ -1338,6 +1342,17 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
         this.appraisalParticipant.setClock(clock);
         this.appraisalParticipant.setLintGate(lintGate);
+        if (userModel != null && config.userModelEnabled()) {
+            // The appraisal is told the relationship in graded terms (trust, how well known, how warmly
+            // held, an unrecovered betrayal) from the one user-model state.
+            var um = userModel;
+            this.appraisalParticipant.setPartnerStandingSource((agentId, partnerId, tenantId) -> {
+                var profile = um.currentProfile(agentId, partnerId, tenantId);
+                var trust = um.relationalTrust(agentId, partnerId, tenantId);
+                return profile == null && trust == null ? null
+                       : new io.casehub.neocortex.cognition.appraisal.PartnerStanding(partnerId, profile, trust);
+            });
+        }
         if (appraisalStrategy instanceof io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy llm) {
             // The onset it stamps on each emotion is read by fading and prospect settling.
             llm.setClock(clock);

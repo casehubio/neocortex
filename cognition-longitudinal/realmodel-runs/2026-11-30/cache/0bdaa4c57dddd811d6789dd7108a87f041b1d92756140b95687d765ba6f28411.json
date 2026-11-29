@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t2",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20\n\nDisposition:\n- Social orientation: independent\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: competing\n\nPersonality traits:\n- Anxiousness (0.50): eidos\n- Callousness (0.60): eidos\n- Emotional Lability (0.85): eidos\n- Hostility (0.85): eidos\n- Impulsivity (0.70): eidos\n- Suspiciousness (0.75): eidos",
+  "reply" : "{\"narrative\": \"My dog is gone. Fourteen years, and this morning she just didn't wake up the way she used to. There's a hollow, flat ache under my ribs, and an edge of irritation that I can't quite place, like I want to hit something or tell someone to leave me alone. I don't want comfort right now, I want to decide how this goes and not be handled.\", \"dimensions\": {\"relevance\": 0.9, \"conduciveness\": -0.8, \"controllability\": 0.1, \"novelty\": 0.2, \"urgency\": 0.3, \"internal-standards\": 0.6, \"external-standards\": 0.8, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"avoidance\": \"the pain of the loss and the people who might pity me\", \"rejection\": \"the finality of her death\", \"dominance\": \"my own choices about how I grieve\"}}",
+  "latencyMs" : 6892,
+  "apiMs" : 2353,
+  "inputTokens" : 3361,
+  "outputTokens" : 298,
+  "costUsd" : 5.143400000000001E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

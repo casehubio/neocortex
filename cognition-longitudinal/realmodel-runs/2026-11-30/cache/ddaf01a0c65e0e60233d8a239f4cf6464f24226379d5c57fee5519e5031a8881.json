@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.00\n- autonomy: 0.27\n- competence: 0.00\n- curiosity: 0.27\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.10, arousal=0.04, dominance=0.20",
+  "reply" : "{\"narrative\": \"Being mocked in front of everyone stings, and there's a flat, sinking heaviness in my chest. I feel small and exposed, with no clear way to push back right now. Beneath that, a faint pull to understand why Mara did it and whether there's something real underneath the jab.\", \"dimensions\": {\"relevance\": 0.6, \"conduciveness\": -0.5, \"controllability\": 0.2, \"novelty\": 0.3, \"urgency\": 0.4, \"internal-standards\": 0.7, \"external-standards\": 0.2, \"self-agency\": 0.0, \"other-agency\": 0.9, \"still-to-come\": 0.3}, \"action_targets\": {\"avoidance\": \"the public exposure and the room where it happened\", \"attending\": \"Mara's motive and what the mockery reveals\", \"withdrawal\": \"social contact with Mara\"}}",
+  "latencyMs" : 5705,
+  "apiMs" : 2209,
+  "inputTokens" : 3189,
+  "outputTokens" : 280,
+  "costUsd" : 3.6055E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

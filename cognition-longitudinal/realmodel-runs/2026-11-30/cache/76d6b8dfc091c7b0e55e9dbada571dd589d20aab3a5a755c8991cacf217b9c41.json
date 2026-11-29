@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t5",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nYour old dog, who was with you for fourteen years, died this morning\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57\n\nDisposition:\n- Social orientation: collaborative\n- Rule following: flexible\n- Risk appetite: bold\n- Autonomy: autonomous\n- Conflict mode: collaborating\n\nPersonality traits:\n- Risk Taking (0.75): eidos",
+  "reply" : "{\"narrative\": \"My old dog is gone. Fourteen years of him, and this morning he simply isn't here anymore. There's a hollow, heavy ache in my chest, and a pull toward the people who matter to me, a wish not to be alone with this. Underneath, a quieter stillness, the shape of a routine that no longer has its usual weight in it.\", \"dimensions\": {\"relevance\": 0.95, \"conduciveness\": -0.8, \"controllability\": 0.05, \"novelty\": 0.1, \"urgency\": 0.3, \"internal-standards\": 0.9, \"external-standards\": 0.9, \"self-agency\": 0.05, \"other-agency\": 0.1, \"still-to-come\": 0.1}, \"action_targets\": {\"approach\": \"the people close to me, seeking comfort and company\", \"attending\": \"the memory of him and the loss itself\"}}",
+  "latencyMs" : 6390,
+  "apiMs" : 2546,
+  "inputTokens" : 3286,
+  "outputTokens" : 280,
+  "costUsd" : 3.6171E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

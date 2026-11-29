@@ -220,8 +220,9 @@ class LlmAppraisalStrategyTest {
         strategy.appraise(ctx);
 
         assertThat(capturedMessage[0]).contains("Relationship with penelope:");
-        assertThat(capturedMessage[0]).contains("Role: prey");
-        assertThat(capturedMessage[0]).contains("Trust: 0.10");
+        // Graded description, no role word (fix 3a): signed trust 0.10 is 0.55 on [0, 1].
+        assertThat(capturedMessage[0]).doesNotContain("Role").doesNotContain("prey");
+        assertThat(capturedMessage[0]).contains("Trust: 0.55");
         assertThat(capturedMessage[0]).contains("She inherited everything you built.");
     }
 
@@ -368,7 +369,7 @@ class LlmAppraisalStrategyTest {
     }
 
     @Test
-    void appraisalWeightsAppearInPrompt() {
+    void appraisalWeightsAreNotRestatedAsInstructions() {
         var capturedMessage = new String[1];
         var strategy = new LlmAppraisalStrategy(StubPipelines.create(init -> new AgentSession() {
             @Override
@@ -393,7 +394,9 @@ class LlmAppraisalStrategyTest {
 
         strategy.appraise(ctx);
 
-        assertThat(capturedMessage[0]).contains("urgency");
+        // The weights are no longer restated as "Appraisal biases" instructions (fix 2): the facets they
+        // are derived from are described instead, and the reaction size is the reactivity gain's.
+        assertThat(capturedMessage[0]).doesNotContain("Appraisal biases").doesNotContain("urgency");
         assertThat(capturedMessage[0]).doesNotContain("relationship");
     }
 

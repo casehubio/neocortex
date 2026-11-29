@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t1",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.34\n- autonomy: 0.28\n- competence: 0.00\n- curiosity: 0.28\n\nSituation:\nSam looked at your outfit and said 'interesting choice'\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=0.44, arousal=-0.14, dominance=0.57",
+  "reply" : "{\"narrative\": \"Huh, that's a little prickly. My attention snaps to it because I want to belong and be seen as someone worth talking to, and that phrase lands as a ripple of doubt about whether I fit in. There's also a faint pull to understand what they meant, whether it was a tease, a critique, or something they actually find intriguing.\", \"dimensions\": {\"relevance\": 0.55, \"conduciveness\": -0.25, \"controllability\": 0.5, \"novelty\": 0.35, \"urgency\": 0.25, \"internal-standards\": 0.6, \"external-standards\": 0.6, \"self-agency\": 0.1, \"other-agency\": 0.8, \"still-to-come\": 0.6}, \"action_targets\": {\"attending\": \"Sam's tone and what 'interesting choice' actually means\", \"approach\": \"asking Sam what they meant or explaining the outfit\", \"avoidance\": \"feeling judged or being seen as out of place\"}}",
+  "latencyMs" : 5972,
+  "apiMs" : 2347,
+  "inputTokens" : 3198,
+  "outputTokens" : 307,
+  "costUsd" : 4.8624000000000003E-4,
+  "transportError" : false,
+  "stderr" : ""
+}

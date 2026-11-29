@@ -1,0 +1,15 @@
+{
+  "model" : "haiku",
+  "modelId" : "claude-haiku-5-5",
+  "salt" : "t3",
+  "systemSha" : "1e0c3750fd7ff8f3c6548a769324a71f2288336508ae93420bb3ceeedf41949b",
+  "user" : "Drives:\n- affiliation: 0.19\n- autonomy: 0.11\n- competence: 0.19\n- curiosity: 0.00\n\nSituation:\nMara mocked you in front of everyone\n\nCurrent mood (background — appraise the situation itself, not this mood):\npleasure=-0.38, arousal=0.27, dominance=-0.38",
+  "reply" : "{\"narrative\": \"Mara just humiliated me in front of everyone, and there's a hot, cornered sting in my chest. My standing feels exposed and my sense of being capable is shaken, and I want to pull back into myself and make it stop. Beneath that, I still want to belong here, so the wound stings more than it would if I didn't care what these people think.\",\"dimensions\": {\"relevance\": 0.7, \"conduciveness\": -0.6, \"controllability\": 0.25, \"novelty\": 0.3, \"urgency\": 0.5, \"internal-standards\": 0.6, \"external-standards\": 0.2, \"self-agency\": 0.1, \"other-agency\": 0.9, \"still-to-come\": 0.4},\"action_targets\": {\"avoidance\": \"the public exposure and the room watching\", \"withdrawal\": \"social standing with the group\", \"attending\": \"Mara and how the room is reacting\"}}",
+  "latencyMs" : 6289,
+  "apiMs" : 2325,
+  "inputTokens" : 3191,
+  "outputTokens" : 289,
+  "costUsd" : 3.6507E-4,
+  "transportError" : false,
+  "stderr" : ""
+}
