@@ -217,35 +217,66 @@ public class UserModelOrchestrator {
     }
 
 
+    /**
+     * Familiarity for an agent with the neutral disposition (trust formation rate 0.5, conflict read
+     * neutrally); the same as the seven-argument form with those values, to the bit.
+     */
     public static double computeFamiliarity(int positive, int negative, int neutral,
-                                     RelationshipStageConfig stageConfig,
-                                     long ticksSinceLastInteraction) {
-        int total = positive + negative + neutral;
-        if (total == 0) return 0.0;
-        double affect = (positive * stageConfig.positiveWeight()
-                - negative * stageConfig.negativeWeight()) / total;
-        double affectNorm = Math.max(0.0, Math.min(1.0, (affect + 1.0) / 2.0));
-        double volumeFactor = 1.0 - 1.0 / (1.0 + total * 0.1);
-        double score = affectNorm * volumeFactor;
-        return score * Math.pow(1.0 - stageConfig.decayRate(), ticksSinceLastInteraction);
+                                            RelationshipStageConfig stageConfig,
+                                            long ticksSinceLastInteraction) {
+        return computeFamiliarity(positive, negative, neutral, stageConfig, ticksSinceLastInteraction,
+                                  TrustDisposition.NEUTRAL.trustFormationRate(),
+                                  TrustDisposition.NEUTRAL.conflictInterpretation());
     }
 
+    /** Familiarity with the conflict read neutrally; see the seven-argument form. */
     public static double computeFamiliarity(int positive, int negative, int neutral,
                                             RelationshipStageConfig stageConfig,
                                             long ticksSinceLastInteraction,
                                             double trustFormationRate) {
-        int total = positive + negative + neutral;
-        if (total == 0) {return 0.0;}
-        double effectivePositiveWeight = stageConfig.positiveWeight() * (0.5 + trustFormationRate);
-        double effectiveNegativeWeight = stageConfig.negativeWeight() * (1.5 - trustFormationRate);
-        double affect = (positive * effectivePositiveWeight
-                         - negative * effectiveNegativeWeight) / total;
-        double affectNorm   = Math.max(0.0, Math.min(1.0, (affect + 1.0) / 2.0));
-        double volumeFactor = 1.0 - 1.0 / (1.0 + total * 0.1);
-        double score        = affectNorm * volumeFactor;
-        return score * Math.pow(1.0 - stageConfig.decayRate(), ticksSinceLastInteraction);
+        return computeFamiliarity(positive, negative, neutral, stageConfig, ticksSinceLastInteraction,
+                                  trustFormationRate, io.casehub.neocortex.cognitive.index.ConflictInterpretation.NEUTRAL);
     }
 
+    /**
+     * How warmly the agent holds the other — familiarity, the closeness the stage tiers read — from the
+     * running counts of good, bad and neutral exchanges. The one formula: the user model and the
+     * relationship-stage phase both use it.
+     *
+     * <pre>
+     *   affect       = (positive × w⁺ − negative × w⁻) / n
+     *   exposure     = (positive + neutral) / n          share of exchanges that were not unpleasant
+     *   tone         = clamp01((affect + exposure) / 2)
+     *   familiarity  = tone × acquaintance(n) × (1 − decayRate)^ticksSinceLastInteraction
+     *   w⁺ = min(1, positiveWeight × (0.5 + trustFormationRate))
+     *   w⁻ = min(1, negativeWeight × (1.5 − trustFormationRate) × conflict)
+     * </pre>
+     *
+     * Equivalently each exchange carries a warmth — good {@code ½ + w⁺/2}, neutral {@code ½}, bad
+     * {@code −w⁻/2} (1, ½ and −¼ for the neutral disposition) — and familiarity is the clamped mean warmth
+     * times acquaintance. Before the long-run audit's finding 9 the exposure term was 1 for every
+     * exchange, so a bad exchange still carried {@code ½ − w⁻/2} (+¼): someone who did nothing but insult
+     * the agent became more familiar with every insult (0.071 → 0.208 over 50 insults).
+     *
+     * <ul>
+     *   <li>Neutral exposure raises familiarity (mere exposure: Zajonc 1968, published finding for the
+     *       direction).</li>
+     *   <li>Unpleasant exposure earns no exposure credit (exposure in a negative context does not produce
+     *       the increase: Perlman &amp; Oskamp 1971, direction) and its tone lowers familiarity (repeated
+     *       exposure to a punisher decreased attraction: Swap 1977, direction).</li>
+     *   <li>The weights are capped at 1, so one exchange's affect lies in [−1, 1]; before, only the mean
+     *       was clamped, and a trusting agent's surplus warmth from good exchanges absorbed a later bad
+     *       one (familiarity rose on a betrayal). Design choice.</li>
+     *   <li>The weights 1 and 0.5, the halving, the volume rate 0.1 and the decay are design choices; the
+     *       disposition modulation {@code (0.5 + rate)}, {@code (1.5 − rate)} and the conflict multipliers
+     *       ({@link RelationalTrust#conflictMultiplier}) are the existing derived-default couplings, not new
+     *       coefficients.</li>
+     * </ul>
+     * Runs with no bad exchange give the same value as before. The mean is over all history (no recency
+     * weighting); a hostile history therefore yields to sustained warmth gradually. Familiarity is never
+     * above {@link UserProfile#acquaintanceFor acquaintance}, and it is driven by the tone of exchanges
+     * only: trust is updated separately ({@link RelationalTrust}) and the stage reads the lesser of the two.
+     */
     public static double computeFamiliarity(int positive, int negative, int neutral,
                                             RelationshipStageConfig stageConfig,
                                             long ticksSinceLastInteraction,
@@ -253,19 +284,19 @@ public class UserModelOrchestrator {
                                             io.casehub.neocortex.cognitive.index.ConflictInterpretation conflictInterpretation) {
         int total = positive + negative + neutral;
         if (total == 0) {return 0.0;}
-        double effectivePositiveWeight = stageConfig.positiveWeight() * (0.5 + trustFormationRate);
-        double conflictMultiplier = switch (conflictInterpretation) {
-            case REPAIR -> 0.6;
-            case INFORMATION -> 0.9;
-            case NEUTRAL -> 1.0;
-            case DISENGAGE -> 1.4;
-        };
-        double effectiveNegativeWeight = stageConfig.negativeWeight() * (1.5 - trustFormationRate) * conflictMultiplier;
+        double rate = Double.isFinite(trustFormationRate) ? Math.max(0.0, Math.min(1.0, trustFormationRate)) : 0.5;
+        // Each exchange's affect lies in [−1, 1]: no exchange is warmer than fully warm. (The mean was
+        // clamped before, so a disposition-raised positive weight above 1 banked surplus warmth that hid
+        // a later bad exchange.)
+        double effectivePositiveWeight = Math.min(1.0, stageConfig.positiveWeight() * (0.5 + rate));
+        double effectiveNegativeWeight = Math.min(1.0, stageConfig.negativeWeight() * (1.5 - rate)
+                                         * RelationalTrust.conflictMultiplier(conflictInterpretation));
         double affect = (positive * effectivePositiveWeight
                          - negative * effectiveNegativeWeight) / total;
-        double affectNorm   = Math.max(0.0, Math.min(1.0, (affect + 1.0) / 2.0));
-        double volumeFactor = 1.0 - 1.0 / (1.0 + total * 0.1);
-        double score        = affectNorm * volumeFactor;
+        // affect + exposure, with exposure = 1 − negative share (written so that a run with no bad
+        // exchange computes exactly what it did before).
+        double tone  = Math.max(0.0, Math.min(1.0, (affect + 1.0 - (double) negative / total) / 2.0));
+        double score = tone * UserProfile.acquaintanceFor(total);
         return score * Math.pow(1.0 - stageConfig.decayRate(), ticksSinceLastInteraction);
     }
 
@@ -303,9 +334,11 @@ public class UserModelOrchestrator {
         }
 
         var stageConfig = config.stageConfig();
+        var disposition = dispositionOf(state.agentId, state.tenantId);
         double familiarity = computeFamiliarity(
                 state.cumulativePositive, state.cumulativeNegative,
-                state.cumulativeNeutral, stageConfig, ticksSinceInteraction);
+                state.cumulativeNeutral, stageConfig, ticksSinceInteraction,
+                disposition.trustFormationRate(), disposition.conflictInterpretation());
         RelationalTrust trust;
         synchronized (state) {
             trust = state.trust;
@@ -377,7 +410,8 @@ public class UserModelOrchestrator {
 
     /**
      * How close the relationship is, the score the stage tiers are read against: the lesser of how
-     * well the agent knows the other (familiarity) and how far it trusts them. A relationship is no
+     * warmly the agent holds the other (familiarity) and how far it trusts them. (How well it knows them
+     * is {@link UserProfile#acquaintance()}, which the stage does not read.) A relationship is no
      * closer than the agent's trust allows, so a betrayal can move the stage back and repair can move
      * it forward again on the same tiers. With no trust held yet the stage is familiarity alone.
      * Design choice.

@@ -589,12 +589,44 @@ Trust in a specific other is one value per (agent, other) in [0, 1], held by the
 - **Repair is slower than formation.** Wariness discounts every later gain and heals with good exchanges, so one act does not undo a betrayal. Design choice; no repo-cited source gives a repair rate.
 - **One value, not three bases.** Mayer, Davis & Schoorman (1995) separate ability, benevolence and integrity; the exchanges the pipeline observes carry one appraised valence and nothing about which basis an act bears on, so one value is what the evidence supports. Published model for the three bases only; using one value is a design choice.
 
-**Relationship stage.** The stage tiers (stranger 0, acquaintance 0.2, familiar 0.4, friend 0.6, confidant 0.8) are read against closeness = min(familiarity, trust): a relationship is no closer than trust allows. Familiarity is how well the agent knows the other, folded in on the user-model tick; trust moves at the exchange and the stage with it. Design choice. In S10 (one exchange every two minutes) 'friend' is reached at the 16th friendly exchange as before (familiarity holds it back while trust is already 0.85), trust falls 0.890 → 0.512 at the betrayal, the stage is 'familiar' on the betrayal exchange and 'acquaintance' two exchanges later, trust ends the cold run at 0.029, and 'friend' returns 19 exchanges after the apology (was 9), with trust 0.696 at the end of repair, below its pre-betrayal 0.890.
+**Relationship stage.** The stage tiers (stranger 0, acquaintance 0.2, familiar 0.4, friend 0.6, confidant 0.8) are read against closeness = min(familiarity, trust): a relationship is no closer than trust allows. Familiarity is how warmly the agent holds the other (§10.5), folded in on the user-model tick; trust moves at the exchange and the stage with it. Design choice. In S10 (one exchange every two minutes) 'friend' is reached at the 16th friendly exchange as before (familiarity holds it back while trust is already 0.85), trust falls 0.890 → 0.512 at the betrayal, the stage is 'familiar' on the betrayal exchange and 'acquaintance' two exchanges later, and trust ends the cold run at 0.029. Since familiarity no longer grows with hostile exchanges (§10.5) 'friend' is not regained within the 23 repair exchanges: at the end of repair trust is 0.696, below its pre-betrayal 0.890, and familiarity 0.577 (was 0.681), so the stage is 'familiar'. Before that change 'friend' returned 19 exchanges after the apology (9 before trust was its own variable). At the scripted rates it would return about 27 exchanges after the apology (were the repair run longer).
 
 **One source.** `UserModelOrchestrator.trust` is the value. After each user-model tick the core writes it, on the [-1, 1] scale (`2 × trust − 1`), into the observer's relational schema (`RelationalSchemaWriter`, marked `rel.trust-source=user-model`), which the appraisal, regulation, situational personality, interaction dynamics and the observation builder read; the relational-schema and relationship-stage consolidation phases leave a user-model trust alone and read stage against it. Social inference (`SocialBeliefs.trust`) is a different quantity: how far the agent believes, from the roles evidence, that the other is on its side in a hidden-role group. Regulation uses it where it exists and the relational trust otherwise (it took the larger of the two before). The two are not merged.
 
 **Prompt.** The user-model section states how far the character trusts the other ("You trust sam deeply.", "You are wary of sam.") and, after a betrayal, "You trusted sam more before they let you down, and that trust has not come back." The wording bands use the stage cut points (design choice).
 
+
+### 10.5 Acquaintance, familiarity and trust
+
+Three values about one other person, each its own quantity (`UserProfile`):
+
+- **Acquaintance** — how well the agent knows the other: how much of them it has seen. `acquaintance = 1 − 1 / (1 + 0.1 × exchanges)`, the volume term familiarity always had (half known after 10 exchanges). It grows with every exchange whatever its tone — a persistent tormentor is known well — and does not fade with absence. Derived from `totalInteractions`; not stored, so no snapshot or persistence format changed. Design choice (the rate 0.1, and no fading at the time scales modelled).
+- **Familiarity** — how warmly the agent holds the other (closeness, liking): the value the stage tiers are read against. Each exchange carries a warmth: good `½ + w⁺/2`, neutral `½`, bad `−w⁻/2`; familiarity is the clamped mean warmth times acquaintance, times the existing absence decay. Written on the affect term as coded: `tone = clamp01((affect + exposure) / 2)`, `affect = (P × w⁺ − N × w⁻) / n`, `exposure = (P + U) / n`, with `w⁺ = min(1, 1.0 × (0.5 + trustFormationRate))`, `w⁻ = min(1, 0.5 × (1.5 − trustFormationRate) × conflict)` (1 and 0.5 for the neutral disposition, so good 1, neutral ½, bad −¼). Never above acquaintance.
+- **Trust** — how far the agent trusts the other (§10.4).
+
+**Root cause of finding 9.** The coded familiarity was `clamp01((affect + 1) / 2) × volume`: every exchange, an insult included, earned the full mere-exposure half, so with the bad-exchange weight 0.5 an insult still carried `½ − 0.25 = +¼` of warmth. Someone who did nothing but insult the agent became steadily more familiar (S05: 0.071 after 5 insults, 0.208 after 50, 0.339 after the 50 neutral remarks that followed). The fix: an unpleasant exchange earns no exposure credit (`exposure` counts only good and neutral exchanges). A run with no bad exchange computes exactly what it did before.
+
+Basis, for the direction only:
+- Neutral exposure raises liking (mere exposure: Zajonc 1968). Published finding.
+- Exposure in a negative context does not produce the increase (Perlman & Oskamp 1971): no exposure credit for a bad exchange. Published finding.
+- Repeated exposure to a punisher decreases attraction (Swap 1977): a bad exchange's tone lowers familiarity. Published finding.
+- Every formula and number — the warmth values, the halving, the cap of each weight at 1, the rate 0.1, no recency weighting — is a design choice.
+
+**One path.** The user model and the relationship-stage consolidation phase use the same formula, with the agent's derived trust formation rate and conflict interpretation (the existing couplings `0.5 + rate`, `1.5 − rate` and the conflict multipliers of §10.4; no new coefficients). Before, the user model used the neutral form and only the phase read the disposition; the six-argument overload was called only by tests. The neutral disposition reproduces the old neutral numbers bit for bit. Each weight is capped at 1 so that one exchange's affect lies in [−1, 1]: with only the mean clamped, a trusting agent's surplus warmth from good exchanges absorbed a later bad one and familiarity rose on a betrayal (design choice).
+
+**Not a second trust update.** Familiarity moves with the counted tone of exchanges; trust moves with the size of each good or bad exchange, with formation, loss, wariness and betrayal memory (§10.4). The stage reads the lesser. Running mean over all history, no recency weighting (as coded before), so a hostile history yields to sustained warmth gradually: after 50 insults familiarity stays 0 for the first 12 good exchanges, passes 0.2 after 31 and 0.6 after 122. One insult in 20 friendly exchanges takes familiarity 0.667 → 0.637. No step anywhere: one more exchange moves familiarity by at most `1.5 / (exchanges + 10)`.
+
+**The pairs diverge** (neutral disposition, scripted exchanges):
+
+| Case | Acquaintance | Familiarity | Trust | Stage |
+|------|-------------:|------------:|------:|-------|
+| The insulter: 50 insults | 0.833 | 0.000 | 0.000 | stranger |
+| A warm first meeting: one good exchange | 0.091 | 0.091 | 0.526 | stranger |
+| A charming person who let you down: 20 good, 1 betrayal | 0.677 | 0.637 | 0.476 | familiar |
+
+Known well, disliked, distrusted; liked as far as one meeting allows and already trusted, barely known; liked but no longer trusted.
+
+**Readers.** The stage tiers (user model and relationship-stage phase) read familiarity; the user-model prompt section reads both and can now say "You know sam well and dislike them." where before it could only say "stranger" (acquaintance bands below 0.2 barely / below 0.5 a little / well; familiarity bands at the stage cut points 0.2 and 0.4; all design choices). Affiliation reads neither (time since contact and negative share, §10.3).
 ---
 
 ## 11. Goals
@@ -743,6 +775,8 @@ Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, 
 
 Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann.
 
+Perlman, D., & Oskamp, S. (1971). The effects of picture content and exposure frequency on evaluations of Negroes and whites. *Journal of Experimental Social Psychology*, 7, 503–514.
+
 Pearce, J. M., & Hall, G. (1980). A model for Pavlovian learning. *Psychological Review*, 87, 532–552.
 
 Pulcu, E., et al. (2014). Temporal discounting in major depressive disorder. *Psychological Medicine*, 44, 1825–1834.
@@ -761,6 +795,8 @@ Sheppes, G., Scheibe, S., Suri, G., & Gross, J. J. (2011). Emotion-regulation ch
 
 Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 675–682.
 
+Swap, W. C. (1977). Interpersonal attraction and repeated exposure to rewarders and punishers. *Personality and Social Psychology Bulletin*, 3, 248–251.
+
 Sutton, R. S., & Barto, A. G. (1998). *Reinforcement Learning: An Introduction*. MIT Press.
 
 Silvia, P. J. (2006). *Exploring the Psychology of Interest*. Oxford University Press.
@@ -768,3 +804,5 @@ Silvia, P. J. (2006). *Exploring the Psychology of Interest*. Oxford University 
 Thompson, R. F., & Spencer, W. A. (1966). Habituation: a model phenomenon for the study of neuronal substrates of behavior. *Psychological Review*, 73, 16–43.
 
 Widrow, B., & Hoff, M. E. (1960). Adaptive switching circuits. *IRE WESCON Convention Record*, 4, 96–104.
+
+Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personality and Social Psychology Monograph Supplement*, 9(2, Pt. 2), 1–27.

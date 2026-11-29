@@ -427,6 +427,7 @@ public final class LongRunPipeline {
             row.put("tom_positive", tom.map(t -> t.positive()).orElse(Double.NaN));
             var profile = userModel.currentProfile(agentId, partner, TENANT);
             row.put("um_familiarity", profile != null ? profile.familiarityScore() : Double.NaN);
+            row.put("um_acquaintance", profile != null ? profile.acquaintance() : Double.NaN);
             row.put("um_stage", profile != null ? profile.relationshipStage() : "");
             row.put("um_pos", profile != null ? profile.positiveSignals() : 0);
             row.put("um_neg", profile != null ? profile.negativeSignals() : 0);

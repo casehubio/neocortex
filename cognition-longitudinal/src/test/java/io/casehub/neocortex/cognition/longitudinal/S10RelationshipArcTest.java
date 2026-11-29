@@ -43,7 +43,7 @@ class S10RelationshipArcTest {
         rec.write();
         schemaAtEnd = new RelationalSchemaResolver(p.mindMap).resolve(AGENT, "sam", LongRunPipeline.TENANT);
         Report.println("S10\n" + rec.csv(0, 80, 1, "tick", "P", "A", "D", "peak_emotion", "peak_intensity",
-                "tom_valence", "tom_positive", "tom_distressed", "um_familiarity", "um_trust", "um_wariness", "um_stage", "um_pos", "um_neg",
+                "tom_valence", "tom_positive", "tom_distressed", "um_familiarity", "um_acquaintance", "um_trust", "um_wariness", "um_stage", "um_pos", "um_neg",
                 "drive_affiliation", "drive_autonomy", "reg_strategy", "gut"));
         promptAt.forEach((k, v) -> Report.println("S10 PROMPT " + k + "\n" + v + "\n----"));
         Report.println("S10 relational schema for sam at the end: " + schemaAtEnd);
@@ -71,9 +71,17 @@ class S10RelationshipArcTest {
     @Test
     void repairIsSlowerThanTheOriginalBuild() {
         int build = rec.firstIndex(0, r -> "friend".equals(r.get("um_stage")) ? 1 : 0, v -> v > 0);
-        int repair = rec.firstIndex(AFTER_APOLOGY, r -> "friend".equals(r.get("um_stage")) ? 1 : 0, v -> v > 0)
-                     - AFTER_APOLOGY;
+        int repairAt = rec.firstIndex(AFTER_APOLOGY, r -> "friend".equals(r.get("um_stage")) ? 1 : 0, v -> v > 0);
+        // Since familiarity no longer grows with hostile exchanges (finding 9), the 16 bad exchanges hold it
+        // below the friend tier for the whole 23-exchange repair (0.577 at the end, trust 0.696): not regained
+        // within the run is slower than the build. It was regained 19 exchanges after the apology before.
+        int repair = repairAt < 0 ? Integer.MAX_VALUE : repairAt - AFTER_APOLOGY;
         assertThat(repair).isGreaterThan(build);
+        // Gradual, not never: familiarity rises with every repair exchange and the stage is back to familiar.
+        for (int i = AFTER_APOLOGY + 2; i <= END_REPAIR; i++) {
+            assertThat(rec.d(i, "um_familiarity")).as("row %d", i).isGreaterThan(rec.d(i - 1, "um_familiarity"));
+        }
+        assertThat(rec.at(END_REPAIR).get("um_stage")).isIn("familiar", "friend");
         assertThat(rec.d(END_REPAIR, "P")).isLessThan(rec.d(END_FRIENDLY, "P"));
     }
 

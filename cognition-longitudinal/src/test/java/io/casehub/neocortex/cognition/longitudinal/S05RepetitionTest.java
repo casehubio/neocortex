@@ -1,7 +1,6 @@
 package io.casehub.neocortex.cognition.longitudinal;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static io.casehub.neocortex.cognition.longitudinal.Scenarios.*;
@@ -37,7 +36,7 @@ class S05RepetitionTest {
         }
         rec.write();
         Report.println("S05\n" + rec.csv(0, TOTAL, 7, "tick", "peak_emotion", "peak_intensity", "reg_effort",
-                "pool", "P", "A", "um_neg", "um_pos", "um_familiarity", "um_stage", "tom_valence", "tom_positive",
+                "pool", "P", "A", "um_neg", "um_pos", "um_familiarity", "um_acquaintance", "um_stage", "tom_valence", "tom_positive",
                 "drive_affiliation", "drive_competence", "hab_max_count", "caps_max_w"));
     }
 
@@ -88,18 +87,26 @@ class S05RepetitionTest {
         assertThat(rec.d(N - 1, "reg_effort")).isLessThan(rec.d(0, "reg_effort") / 4);
     }
 
-    @Disabled("FINDING 9 (partly fixed): every insult is recorded as negative (50 of 50), and since trust is its "
-            + "own variable the relationship no longer moves on with exposure: trust in mara falls 0.350 (insult 1) -> "
-            + "0.084 (5) -> 0.000 (40) and the stage, the lesser of familiarity and trust, stays 'stranger' throughout "
-            + "(was 'acquaintance' from the 40th insult). What this test asks is stricter: familiarity itself still "
-            + "grows with exposure, 0.071 (insult 5) -> 0.208 (50) -> 0.339 (after the 50 neutral remarks), because "
-            + "computeFamiliarity maps an all-negative history to 0.25 of a volume factor that rises with every "
-            + "exchange. Familiarity now means how well the agent knows the other, not how close they are; whether it "
-            + "should fall under insults is left for a decision.")
+    // Was finding 9 of the audit: familiarity grew with exposure to someone who only insulted the agent,
+    // 0.071 (insult 5) -> 0.208 (50) -> 0.339 (after the 50 neutral remarks), because every exchange, an
+    // insult included, earned the mere-exposure half of the tone term. Fixed by separating acquaintance (how
+    // much the agent has seen of the other, which does grow) from familiarity (how warmly it holds them, which
+    // the stage tiers read): an unpleasant exchange earns no exposure credit. Familiarity is at its floor from
+    // the first insult, so the old strict "below the value after insult 5" is now "never above it, and zero".
     @Test
     void aRepeatedInsultDoesNotBuildFamiliarity() {
         assertThat(rec.d(N - 1, "um_neg")).isGreaterThanOrEqualTo(N - 1);
-        assertThat(rec.d(N - 1, "um_familiarity")).isLessThan(rec.d(5, "um_familiarity"));
+        for (int i = 2; i < N; i++) {
+            assertThat(rec.d(i, "um_familiarity")).as("familiarity, row %d", i)
+                                                   .isLessThanOrEqualTo(rec.d(i - 1, "um_familiarity"));
+            assertThat(rec.d(i, "um_acquaintance")).as("acquaintance, row %d", i)
+                                                    .isGreaterThan(rec.d(i - 1, "um_acquaintance"));
+        }
+        assertThat(rec.d(N - 1, "um_familiarity")).isLessThanOrEqualTo(rec.d(5, "um_familiarity")).isZero();
+        assertThat(rec.d(N - 1, "um_acquaintance")).isGreaterThan(0.8);
+        // The neutral remarks that follow are mere exposure, but they start from the hostile history.
+        assertThat(rec.d(2 * N - 1, "um_familiarity")).isLessThan(rec.d(N - 1, "um_acquaintance") / 4);
+        assertThat(rec.at(TOTAL - 1).get("um_stage")).isEqualTo("stranger");
     }
 
     // Was finding 10 of the audit; fixed by no longer counting the agent's own antagonism and dominance as

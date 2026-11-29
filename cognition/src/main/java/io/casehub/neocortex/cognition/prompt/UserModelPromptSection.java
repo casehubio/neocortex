@@ -29,6 +29,7 @@ public class UserModelPromptSection implements CognitionPromptRenderer {
         sb.append("\n- Familiarity: ").append(String.format("%.1f", profile.familiarityScore()));
         sb.append("\n- Relationship stage: ").append(profile.relationshipStage());
         sb.append("\n- Interactions: ").append(profile.totalInteractions());
+        sb.append("\n- ").append(describeAcquaintance(profile));
         if (profile.communicationStyle() != null) {
             sb.append("\n- Communication style: ").append(profile.communicationStyle());
         }
@@ -43,6 +44,26 @@ public class UserModelPromptSection implements CognitionPromptRenderer {
             sb.append("\n- ").append(describeTrust(profile.subjectId(), trust));
         }
         return sb.toString();
+    }
+
+    /**
+     * How well the character knows the other and how warmly it holds them, in words. Knowing someone is
+     * not liking them: a persistent insulter is known well and not cared for. Acquaintance bands: below
+     * 0.2 (fewer than three exchanges) barely known, below 0.5 (fewer than ten) known a little, else known
+     * well; familiarity bands use the stage cut points 0.2 and 0.4; "dislike them" when
+     * familiarity is below 0.2 and the bad exchanges outnumber the good. All design choices.
+     * Description only.
+     */
+    static String describeAcquaintance(UserProfile profile) {
+        String who = profile.subjectId();
+        double known = profile.acquaintance();
+        if (known < 0.2) {return "You barely know " + who + ".";}
+        String knowing = known < 0.5 ? "You know " + who + " a little" : "You know " + who + " well";
+        double warmth = profile.familiarityScore();
+        if (warmth >= 0.4) {return knowing + " and are close to them.";}
+        if (warmth >= 0.2) {return knowing + " and feel some warmth toward them.";}
+        if (profile.negativeSignals() > profile.positiveSignals()) {return knowing + " and dislike them.";}
+        return knowing + " but are not close to them.";
     }
 
     /**

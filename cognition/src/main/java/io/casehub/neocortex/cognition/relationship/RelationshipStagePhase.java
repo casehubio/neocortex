@@ -169,7 +169,8 @@ public class RelationshipStagePhase implements ConsolidationPhase {
         double score = UserModelOrchestrator.computeFamiliarity(
             positive, negative, neutral, stageConfig, ticksSinceLastInteraction,
             trustRate, conflictMode);
-        // The stage is read against closeness, as in the user model: no closer than trust allows,
+        // The same familiarity formula as the user model (one path). The stage is read against
+        // closeness, as in the user model: no closer than trust allows,
         // when the user model has written the trust.
         var schema = io.casehub.neocortex.cognitive.index.RelationalSchema.fromProperties(overlay.properties());
         double closeness = score;
