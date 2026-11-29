@@ -3,7 +3,7 @@ package io.casehub.neocortex.corpus.management.impl;
 import io.casehub.connectors.web.model.CapturedImage;
 import io.casehub.connectors.web.model.FetchResult;
 import io.casehub.connectors.web.model.ImageProcessingResult;
-import io.casehub.connectors.web.model.InterventionRequest;
+import io.casehub.connectors.intervention.InterventionRequest;
 import io.casehub.connectors.web.spi.WebPlatform;
 import io.casehub.neocortex.corpus.VersionInfo;
 import io.casehub.neocortex.corpus.management.ChangeResult;

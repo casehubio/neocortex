@@ -1,6 +1,6 @@
 package io.casehub.neocortex.corpus.management.impl;
 
-import io.casehub.connectors.web.model.InterventionRequest;
+import io.casehub.connectors.intervention.InterventionRequest;
 import io.casehub.neocortex.corpus.VersionInfo;
 import io.casehub.neocortex.corpus.management.ChangeResult;
 import io.casehub.neocortex.corpus.management.CorpusEntry;
