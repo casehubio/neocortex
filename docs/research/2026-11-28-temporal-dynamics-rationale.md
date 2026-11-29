@@ -383,7 +383,7 @@ Three input nodes in the CAPS topology stand for what builds up in an exchange. 
 
 | Input | Set to | Connections | Status |
 |---|---|---|---|
-| `goal_obstruction` | 0.2 × min(3, run of unwelcome tangents) × (1 + 0.5 × (1 − patience)) | BAS +0.25, assert +0.30, arousal +0.25, reward expectation −0.20 | Directions: thwarting inclines toward pushing back (Dollard et al. 1939; Berkowitz 1989), anger is approach-related (Carver & Harmon-Jones 2009), an expected reward that does not come is arousing and lowers reward expectation (Amsel 1958). These four citations were given from memory and are not in section 16's checks. All magnitudes are design choices |
+| `goal_obstruction` | 0.2 × min(3, run of unwelcome tangents) × (1 + 0.5 × (1 − patience)) | BAS +0.25, assert +0.30, arousal +0.25, reward expectation −0.20 | Directions: thwarting inclines toward pushing back (Dollard et al. 1939; Berkowitz 1989), anger is approach-related (Carver & Harmon-Jones 2009), an expected reward that does not come is arousing and lowers reward expectation (Amsel 1958). Their status is in the 2026-11-29 citation audit (`2026-11-29-citation-audit.md`): Berkowitz 1989, Carver & Harmon-Jones 2009 and Amsel 1958 were found as cited; Dollard et al. 1939 was not checked. All magnitudes are design choices |
 | `monotony` | the agent's boredom, when 0.2 or more | reward expectation −0.25, arousal −0.20, withdraw +0.25 | Directions: boredom as wanting and being unable to engage (Eastwood et al. 2012), and as a push to leave the activity (Bench & Lench 2013); also from memory, not checked. Lower arousal is a design choice: boredom can also be restless, which this does not capture |
 | `interrupted` | 0.6 on the turn the partner cut in | assert +0.25, other's reliability −0.15, arousal +0.15 | Design choice throughout; no source checked |
 
@@ -452,49 +452,4 @@ Zillmann, D. (1971). Excitation transfer in communication-mediated aggressive be
 
 ## 17. Citation checks
 
-Checked on 2026-11-28 by web search against publisher, PubMed, repository and author records. Direct
-page fetches were not available in the checking environment, so claims were checked against the
-abstracts as returned by those searches; where a work has no abstract (books, Zillmann 1971) the
-claim was checked against consistent secondary descriptions and is marked so. No citation was
-read in full text.
-
-**Confirmed as stated** (bibliographic details and the claim made here): Berkowitz 1989 (aversive
-events and aggression; cognitive-neoassociationistic reformulation); Berlyne 1960 (specific versus
-diversive exploration; book, secondary descriptions); DeWall et al. 2007 (depletion raised
-aggression, and only when participants were insulted); Eastwood et al. 2012 (definition quoted in
-the abstract); Gottman 1979 (negative-affect reciprocity in dissatisfied couples; book, secondary
-descriptions); Gouldner 1960 (includes a negative norm of reciprocity, return of injuries;
-secondary descriptions); Gross & Levenson 1993 (suppression reduced expressive behaviour and raised
-sympathetic activation; no effect on reported disgust per later citing papers); Krueger et al.
-2012; Lazarus 1991 (other-accountability in anger; book, secondary descriptions); Litman 2005
-(interest- and deprivation-type curiosity; secondary descriptions); Marcus-Newhall et al. 2000
-(robust displaced aggression in provoked participants, mean effect about +0.54); Ohbuchi et al.
-1989 (apology reduced aggression via impression and emotional mitigation; weaker for severe harm);
-Rankin et al. 2009; Richards & Gross 2000 (suppression, not reappraisal, impaired memory); Roseman
-1996 (other-person agency differentiates other-directed emotions such as anger); Thompson & Spencer
-1966; Zillmann 1971 (bibliographic details confirmed; the article has no abstract, claim checked
-against secondary descriptions of excitation transfer only).
-
-**Corrected:**
-- Anderson & Bushman 2002: the review does not say affect and arousal "persist into the next
-  encounter"; restated as GAM's mediation by affect, arousal and cognition, with persistence
-  labelled a design choice (sections 4 and 9).
-- Bradbury & Fincham 1990: restated as a finding about satisfied versus dissatisfied spouses,
-  mostly correlational; extension to any partner labelled a design choice.
-- Groves & Thompson 1970: the theory concerns stimulus strength; "intense, aversive" changed to
-  "strong", with the reading of provocation as a strong stimulus marked as ours.
-- Gross 1998: the reference pointed to the *Review of General Psychology* review; the finding
-  that reappraisal lowers reported negative emotion is reported in Gross (1998) *JPSP* 74,
-  224–237 (verified), which now replaces it, and the claim is stated for that study (disgust).
-- Hockey 1997: "the shared pool follows Hockey" overstated it; now a design choice motivated by
-  compensatory control. Full title added.
-- Hagger et al. 2016: second author added; effect size (d = 0.04) stated.
-- Broder 1997: pages 21–29 added.
-- Grice 1975: pages 41–58 added.
-- Gebhard 2005: pages 29–36 added.
-- Litman 2005, Rankin et al. 2009, Roseman 1996: full titles restored (no change to claims).
-
-**Removed:** none.
-
-**Not checked:** the ALMA anger PAD values (−0.51, +0.59, +0.25) attributed to Gebhard 2005 — the
-paper exists as cited, but the table could not be reached.
+The citations in this document were checked by web search on 2026-11-28, and again, with the code and the other rationale documents, on 2026-11-29. The results, the corrections made and what could not be checked are recorded once, in `2026-11-29-citation-audit.md`. One item open after the first pass is now closed: the ALMA anger values (−0.51, +0.59, +0.25) match Gebhard (2005), Table 2, as reproduced in search results.

@@ -165,7 +165,7 @@ class EmotionRegulationGenerationPhaseTest {
     }
 
     @Test
-    void systemPromptContainsPetterSelectionFactors() {
+    void systemPromptContainsIntensitySelectionFactors() {
         assertThat(EmotionRegulationGenerationPhase.SYSTEM_PROMPT)
                 .contains("intensity")
                 .contains("cognitive");
@@ -337,7 +337,7 @@ class EmotionRegulationGenerationPhaseTest {
         assertThat(message).contains("Self-conscious emotion guidance");
         assertThat(message).contains("self-evaluative");
         assertThat(message).contains("Temporal containment");
-        assertThat(message).contains("Webb et al. 2012");
+        assertThat(message).contains("Pure suppression leaves the self-evaluation unaddressed");
     }
 
     @Test
@@ -351,7 +351,7 @@ class EmotionRegulationGenerationPhaseTest {
                 context, appraisal, List.of(), 0.5, null, 0.0, null, null, axes, EmotionType.SHAME);
 
         assertThat(message).contains("Avoidant shame response");
-        assertThat(message).contains("Nathanson 1992");
+        assertThat(message).contains("compass of shame");
         assertThat(message).contains("SITUATION_SELECTION");
         assertThat(message).contains("self-evaluative");
     }

@@ -381,18 +381,4 @@ Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 67
 
 ## Citation checks
 
-Checked on 2026-11-28 by web search against publisher, PubMed, repository and author records. Direct page fetches were not available in the checking environment, so claims were checked against the abstracts as returned by those searches; for books (Bovens & Hartmann, Edwards's chapter) and Asch 1946 the claim was checked against consistent secondary descriptions. No citation was read in full text.
-
-**Confirmed as stated:** Asch 1946 (order of trait lists changed impressions: primacy); Bond & DePaulo 2006 (54% accuracy over 206 documents; truths classified correctly more often than lies, i.e. a truth bias); Bovens & Hartmann 2003 (Bayesian treatment of witness reliability and testimony; Clarendon Press, an Oxford University Press imprint); Edwards 1968 (conservatism); Ibrahim & Chen 2000 (power prior: historical likelihood raised to a power in [0, 1]); Levine 2014; Nickerson 1998; Slovic 1993 (trust easier to destroy than to build; later replications only partly support it).
-
-**Corrected:**
-- Baker et al. 2009 and Baker et al. 2017 (rule 1): these invert a model of rational planning; the module does not, so the "published model" label now covers only exact Bayesian conditioning, and the likelihoods stay design choices.
-- Serrino et al. 2019 (rule 1): described as DeepRole, which combines counterfactual regret minimisation, deep value networks and deductive reasoning about joint role beliefs; pages 1251–1261 added.
-- Perner & Wimmer 1985 (rule 4): the study is about children's attribution of second-order beliefs, not about reading beliefs from acts; claim restated and the act-reading idea attributed to Baker et al. 2017.
-- Rabin & Schrag 1999 (rule 5): their model misreads disconfirming signals as confirming; the module down-weights them instead, so the form is now labelled a design choice motivated by that model.
-- Combs et al. 2007 (rule 5): the finding concerns paranoia as measured by the AIHQ, strongest for ambiguous situations; restated, and mapping it to "suspicion" labelled a design choice.
-- Exponent on the likelihood (rule 5): relabelled from "published model" to "published finding" for the direction, with the form a design choice.
-
-**Removed:** none.
-
-**Not checked:** Grether 1980 — the paper exists as cited (*QJE* 95, 537–557) and tests Bayes's rule against the representativeness heuristic, but the specific claim that it weights log likelihood ratio and log prior odds by separate coefficients is not in the abstract and the full text could not be reached.
+The citations in this document were checked by web search on 2026-11-28, and again, with the code and the other rationale documents, on 2026-11-29. The results, the corrections made and what could not be checked are recorded once, in `2026-11-29-citation-audit.md`.

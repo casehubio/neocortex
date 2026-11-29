@@ -8,7 +8,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 
 /**
- * Personality × emotion-type regulation strategy prediction (Petter et al. 2025).
+ * Personality × emotion-type regulation strategy prediction. The intensity rule (distraction preferred at
+ * high intensity, reappraisal at low) is the finding Petter et al. (2025) model (Sheppes et al. 2011); the
+ * personality and emotion-type terms and every threshold are design choices.
  * Emotion type encodes situation controllability (ANGER = controllable, FEAR = not),
  * so the predictor is situation-aware without reading the scenario text.
  *

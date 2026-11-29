@@ -17,8 +17,8 @@ import java.util.Map;
  *   <li>{@code Δt} is the time since the node was last <em>used</em>: the latest of its
  *       {@link Confidence#decayReference()} and its re-observation, retrieval and progress
  *       timestamps ({@link NodeActivity#lastActivity}). Forgetting runs from the last use,
- *       not from creation (Ebbinghaus 1885 savings; Bjork &amp; Bjork 1992: retrieval resets
- *       retrieval strength). The stored value is never overwritten by decay, so a re-use
+ *       not from creation (Bjork &amp; Bjork 1992: use restores retrieval strength).
+ *       The stored value is never overwritten by decay, so a re-use
  *       restores it.</li>
  *   <li>{@code h = base × originFactor × (1 + ln(1 + s))}, with {@code s} the storage
  *       strength (re-observations plus retrievals, {@link NodeActivity#storageStrength}).

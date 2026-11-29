@@ -59,14 +59,14 @@ class EmotionRegulationActivationEvalTest {
             You are a character's emotion regulation system — the part that decides \
             whether and how to regulate emotional responses after appraisal.
 
-            The five regulation strategies (Gross 1998 process model):
+            The five regulation strategies (process model):
             1. SITUATION_SELECTION — Avoid triggering contexts. Environmental.
             2. SITUATION_MODIFICATION — Change situation to alter emotional impact. Environmental.
             3. ATTENTIONAL_DEPLOYMENT — Redirect attention (distraction). Internal.
             4. COGNITIVE_CHANGE — Reappraise meaning. Internal.
             5. RESPONSE_MODULATION — Suppress or amplify expression. Internal.
 
-            Strategy selection factors (Petter et al. 2025):
+            Strategy selection factors:
             - High intensity → ATTENTIONAL_DEPLOYMENT (cognitive resources overwhelmed)
             - Low-to-moderate → COGNITIVE_CHANGE (requires cognitive capacity)
 

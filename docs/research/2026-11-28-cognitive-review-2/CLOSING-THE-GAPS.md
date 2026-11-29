@@ -149,7 +149,7 @@ Each is documented at its definition.
 
 - **CAPS:** inhibition 0.4, BAS/FFFS inhibition 0.3, conflict gain 2.0, distortion gate width 0.7, accessibility gain (1 + r), learning saturation 0.95, weight bound ±2.
 - **Regulation:** cascade threshold 0.3 and margin 0.10; coping window 0.6 to 0.75 (pre-existing).
-- **Appraisal:** all axis coefficients; facet coefficients follow the order of cited effect sizes, not their magnitude; prospect thresholds 0.2.
+- **Appraisal:** all axis coefficients; facet coefficients and their order (no effect sizes are cited for them; see 2026-11-29-citation-audit.md); prospect thresholds 0.2.
 - **Habituation:** recovery half-life 30 minutes; the rule that a maximal response does not habituate.
 - **Mood:** standing biases are summed and clamped to the PAD cube.
 - **Memory:** importance protection 0.9; evidence horizon of three half-lives.

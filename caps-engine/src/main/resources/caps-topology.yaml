@@ -674,20 +674,23 @@ nodes:
 
 # Key connections with initial weights and provenance.
 # Format: source -> target, weight, provenance (empirical/consensus/estimated)
+# No connection is marked empirical: the 2026-11-29 citation audit found that every weight
+# once marked empirical cited an effect size for a different construct (or none), so those
+# weights are design choices and are marked estimated (starting precision 1.0, not 10.0).
 # tags: connection group labels for disposition modulation resolution
 connections:
   # Attachment chains
   - from: secure_attachment
     to: self_worth
     weight: 0.30
-    provenance: empirical
-    source: "van IJzendoorn 1995, r=.24-.32"
+    provenance: estimated
+    source: "direction after attachment theory; van IJzendoorn 1995 is a meta-analysis of intergenerational attachment transmission (r = .47), not of self-worth, and r=.24-.32 was not found in it; weight is a design choice"
     tags: [social_input]
   - from: inconsistent_care
     to: other_reliability
     weight: -0.30
-    provenance: empirical
-    source: "van IJzendoorn 1995"
+    provenance: estimated
+    source: "direction after attachment theory; van IJzendoorn 1995 concerns intergenerational attachment transmission, not this link; weight is a design choice"
     tags: []
   - from: inconsistent_care
     to: proximity_seek
@@ -710,14 +713,14 @@ connections:
   - from: self_worth
     to: trust
     weight: 0.40
-    provenance: empirical
-    source: "Zhang et al. 2022, r=.42 anxiety→mental health"
+    provenance: estimated
+    source: "direction only; Zhang et al. 2022 report attachment anxiety vs negative mental health r=.42, a different relation; weight is a design choice"
     tags: []
   - from: other_reliability
     to: trust
     weight: 0.45
-    provenance: empirical
-    source: "Zhang et al. 2022, r=.28 avoidance→mental health"
+    provenance: estimated
+    source: "direction only; Zhang et al. 2022 report attachment avoidance vs negative mental health r=.28, a different relation; weight is a design choice"
     tags: []
   - from: self_worth
     to: distrust
@@ -754,8 +757,8 @@ connections:
   - from: mastery
     to: self_efficacy
     weight: 0.30
-    provenance: empirical
-    source: "mastery experience → self-efficacy (Bandura 1997)"
+    provenance: estimated
+    source: "mastery experience → self-efficacy (Bandura 1997, not checked); direction only, weight is a design choice"
     tags: []
 
   # BIS/BAS chains
@@ -780,20 +783,20 @@ connections:
   - from: BAS_activation
     to: approach
     weight: 0.60
-    provenance: empirical
-    source: "Carver & White BAS scales"
+    provenance: estimated
+    source: "Carver & White BAS scales (a measure, not a weight); direction only, weight is a design choice"
     tags: [bas]
   - from: BIS_activation
     to: cautious_approach
     weight: 0.55
-    provenance: empirical
-    source: "BIS→anxiety g=1.21 meta-analysis"
+    provenance: estimated
+    source: "direction only; Katz et al. 2020 meta-analysis: punishment sensitivity higher in anxiety (g=1.21); weight is a design choice"
     tags: [bis]
   - from: BIS_activation
     to: withdraw
     weight: 0.40
-    provenance: empirical
-    source: "BIS→depression g=0.99"
+    provenance: estimated
+    source: "direction only; Katz et al. 2020 meta-analysis: punishment sensitivity higher in depression (g=0.99); weight is a design choice"
     tags: [bis]
   - from: FFFS_activation
     to: fight
@@ -962,8 +965,8 @@ connections:
   - from: self_worth
     to: withdraw
     weight: -0.35
-    provenance: empirical
-    source: "CBT vs controls g=0.51"
+    provenance: estimated
+    source: "design choice (the earlier note 'CBT vs controls g=0.51' named no source and concerns treatment efficacy, not this link)"
     tags: []
   - from: future_outlook
     to: persist
@@ -1029,14 +1032,14 @@ connections:
   - from: physical_threat
     to: threat_sensitivity
     weight: 0.50
-    provenance: empirical
-    source: "ACE 4+ OR=4.6 depressed mood"
+    provenance: estimated
+    source: "direction only; Felitti et al. 1998: 4+ adverse childhood experiences, depressed mood OR 4.6; weight is a design choice"
     tags: [threat]
   - from: physical_threat
     to: FFFS_activation
     weight: 0.55
-    provenance: empirical
-    source: "ACE 4+ OR=12.2 suicide attempt"
+    provenance: estimated
+    source: "direction only; Felitti et al. 1998: 4+ adverse childhood experiences, 4- to 12-fold risks incl. suicide attempt (12.2 not checked); weight is a design choice"
     tags: [threat]
   - from: threat_sensitivity
     to: arousal_level
@@ -1061,14 +1064,14 @@ connections:
   - from: reward
     to: reinforcement_expectation
     weight: 0.50
-    provenance: empirical
-    source: "Rescorla-Wagner, beta=0.1-0.5"
+    provenance: estimated
+    source: "Rescorla-Wagner 1972 learning rule; the model gives no beta range, so 0.1-0.5 and the weight are design choices"
     tags: [bas]
   - from: punishment
     to: punishment_expectation
     weight: 0.50
-    provenance: empirical
-    source: "Rescorla-Wagner"
+    provenance: estimated
+    source: "Rescorla-Wagner learning rule (gives no weight); weight is a design choice"
     tags: []
   # Threat cues as signals of coming harm. Fear is the response to cues of punishment (Gray &
   # McNaughton 2000), so a threat cue has to be able to carry a punishment expectation for
@@ -1188,8 +1191,8 @@ connections:
   - from: self_efficacy
     to: behavior_attempt
     weight: 0.50
-    provenance: empirical
-    source: "Multon et al. 1991, 14% variance"
+    provenance: estimated
+    source: "direction only; Multon, Brown & Lent 1991 meta-analysis, self-efficacy and academic performance (14% variance not checked); weight is a design choice"
     tags: []
   - from: behavior_attempt
     to: behavior_persistence
@@ -1273,8 +1276,8 @@ connections:
   - from: exclusion
     to: other_safety
     weight: -0.35
-    provenance: empirical
-    source: "Williams 2007: ostracism threatens belonging, safety"
+    provenance: estimated
+    source: "Williams 2007: ostracism threatens belonging, safety (not checked); direction only, weight is a design choice"
     tags: []
   - from: exclusion
     to: BIS_activation
@@ -1437,8 +1440,8 @@ connections:
   - from: BIS_activation
     to: threat_sensitivity
     weight: 0.40
-    provenance: empirical
-    source: "childhood neglect→BIS rho=0.24, Tamada 2025"
+    provenance: estimated
+    source: "childhood neglect→BIS rho=0.24, Tamada et al. 2025 (rho not checked); weight is a design choice"
     tags: [bis, threat]
   - from: self_worth
     to: self_efficacy
@@ -1535,7 +1538,7 @@ connections:
     to: cognitive_change
     weight: 0.45
     provenance: consensus
-    source: "Gross & John 2003: O→reappraisal r=.36, requires cognitive resources"
+    source: "Gross & John 2003: reappraisal goes with the Big Five other than neuroticism (r=.36 for openness not checked); weight is a design choice"
     tags: []
   - from: self_worth
     to: cognitive_change
@@ -1552,8 +1555,8 @@ connections:
   - from: BIS_activation
     to: response_modulation
     weight: 0.40
-    provenance: consensus
-    source: "Gross & John 2003: N→suppression r=.30, BIS-driven strategy"
+    provenance: estimated
+    source: "design choice; Gross & John 2003 relate suppression (negatively) to extraversion and reappraisal (negatively) to neuroticism, not neuroticism to suppression"
     tags: [bis]
   - from: self_worth
     to: response_modulation

@@ -2,9 +2,9 @@ package io.casehub.neocortex.cognitive;
 
 /**
  * Per-parameter signed effects of cognitive depletion on search budget dimensions.
- * Models Hockey's (1997) compensatory control: depletion effects are
- * per-parameter and signed, enabling strategic reallocation rather than
- * uniform degradation.
+ * Motivated by Hockey's (1997) compensatory control model, in which effort under
+ * load protects some aspects of performance at the cost of others. Making the
+ * effects per-parameter and signed, and every value, are design choices.
  *
  * @param depthEffect       signed depletion effect on depth [-1,1]
  * @param breadthEffect     signed depletion effect on breadth [-1,1]

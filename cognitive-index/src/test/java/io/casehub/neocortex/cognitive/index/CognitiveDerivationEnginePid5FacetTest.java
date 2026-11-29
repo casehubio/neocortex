@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Tests PID-5 facet modulations across all CDE derivation methods.
  * Category A: facets modulate axes-derived values.
- * Category B Tier 1: peer-reviewed modulations (Heydarloo 2024, Blair 2005, Bar-Haim 2007).
+ * Category B Tier 1: modulations whose direction follows a cited finding (Blair 2005, Bar-Haim 2007).
  * Category B Tier 2: FFM bridge extensions (McCrae & Costa 1989, Gore & Widiger 2013).
  */
 class CognitiveDerivationEnginePid5FacetTest {

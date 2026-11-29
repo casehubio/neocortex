@@ -3,6 +3,19 @@ package io.casehub.neocortex.cognitive;
 import java.util.EnumMap;
 import java.util.Map;
 
+/**
+ * Pleasure–arousal–dominance (PAD) position of each emotion type, after the OCC-to-PAD table of
+ * ALMA: Gebhard, P. (2005). ALMA: a layered model of affect. <i>AAMAS 2005</i>, 29–36.
+ *
+ * <p>Checked against search results reproducing ALMA's table (citation audit 2026-11-29): the rows
+ * for Anger, Fear, Hate, Reproach, Gloating and Gratification match those results. The other rows
+ * were not checked. Secondary sources disagree on two arousal signs: one gives Fears-confirmed
+ * arousal +0.3 where this table has −0.3, and another gives Gratification arousal −0.3 where this
+ * table has +0.5. Neither disagreement is resolved, so the values are left as they are.
+ *
+ * <p>{@link EmotionType#INTEREST} is not an OCC emotion and is not in ALMA's table; its row is a
+ * design choice.
+ */
 public final class AlmaPadTable {
 
     private static final Map<EmotionType, PadProjection> TABLE = new EnumMap<>(EmotionType.class);
@@ -13,6 +26,7 @@ public final class AlmaPadTable {
         TABLE.put(EmotionType.DISAPPOINTMENT,  new PadProjection(-0.3,   0.1,  -0.4));
         TABLE.put(EmotionType.DISTRESS,        new PadProjection(-0.4,  -0.2,  -0.5));
         TABLE.put(EmotionType.FEAR,            new PadProjection(-0.64,  0.60, -0.43));
+        // arousal sign disputed: one secondary source gives +0.3 (see class Javadoc)
         TABLE.put(EmotionType.FEARS_CONFIRMED, new PadProjection(-0.5,  -0.3,  -0.7));
         TABLE.put(EmotionType.GLOATING,        new PadProjection( 0.3,  -0.3,  -0.1));
         TABLE.put(EmotionType.GRATIFICATION,   new PadProjection( 0.6,   0.5,   0.4));
@@ -20,6 +34,7 @@ public final class AlmaPadTable {
         TABLE.put(EmotionType.HAPPY_FOR,       new PadProjection( 0.4,   0.2,   0.2));
         TABLE.put(EmotionType.HATE,            new PadProjection(-0.6,   0.6,   0.3));
         TABLE.put(EmotionType.HOPE,            new PadProjection( 0.2,   0.2,  -0.1));
+        // design choice (not in ALMA's table; not an OCC emotion)
         TABLE.put(EmotionType.INTEREST,         new PadProjection( 0.3,   0.4,  -0.1));
         TABLE.put(EmotionType.JOY,             new PadProjection( 0.4,   0.2,   0.1));
         TABLE.put(EmotionType.LOVE,            new PadProjection( 0.3,   0.1,   0.1));

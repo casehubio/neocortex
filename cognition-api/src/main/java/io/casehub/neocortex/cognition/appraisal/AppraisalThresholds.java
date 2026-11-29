@@ -3,13 +3,12 @@ package io.casehub.neocortex.cognition.appraisal;
 /**
  * Thresholds for drive activation and concern salience in the appraisal pipeline.
  *
- * Literature grounding:
- * - driveActivationThreshold (0.5): CAPS model (Mischel & Shoda, 1995) — connectionist
- *   nodes fire when activation exceeds threshold. 0.5 represents the midpoint of [0,1],
- *   meaning a drive must be more active than not to be foregrounded.
- * - concernSalienceThreshold (0.1): Klinger's Current Concerns Theory (1971, 2004) —
- *   active concerns make ALL relevant stimuli more salient, not just highly relevant ones.
- *   Low threshold is consistent with broad attentional bias.
+ * Basis:
+ * - driveActivationThreshold (0.5): design choice, the midpoint of [0,1] — a drive must be more
+ *   active than not to be foregrounded. Mischel & Shoda (1995) give no threshold value.
+ * - concernSalienceThreshold (0.1): design choice. The principle that active concerns make
+ *   related stimuli more salient is Klinger's current concerns theory (Klinger 1971; Klinger &
+ *   Cox 2004); the low value is ours.
  * - tokenMinLength (3): Filters stop words (a, an, in, of, to) from keyword overlap.
  *   Standard NLP preprocessing; not literature-specific.
  */

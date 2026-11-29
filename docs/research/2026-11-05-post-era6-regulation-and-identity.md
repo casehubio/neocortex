@@ -189,7 +189,7 @@ Full literature review at `docs/research/2026-11-07-regulation-continuous-weight
 
 **Issues:** #825, #544, #784
 **Commits:** ~12 across neocortex
-**Literature:** Guilford 1967, De Bono 1970, DeYoung 2015, Frijda 1986, Charnov 1976, Pirolli & Card 1999, Mischel & Shoda 1995, Davis & Nolen-Hoeksema 1998, Schmidt & DeShon 2007, Louro et al. 2007, Anthropic 2026
+**Literature:** Guilford 1967, De Bono 1970, DeYoung 2015, Frijda 1986, Charnov 1976, Pirolli & Card 1999, Mischel & Shoda 1995, Davis & Nolen-Hoeksema 2000, Schmidt & DeShon 2007, Louro et al. 2007, Anthropic 2026
 **Blog:** "How Much Should an Agent Think?" (2026-11-05)
 **Design spec:** `specs/issue-765-cognitive-richness/2026-11-05-cognitive-search-budget-design.md` (8 decisions, 22 references)
 

@@ -17,15 +17,19 @@ package io.casehub.neocortex.cognitive;
  * @param lateralityThreatFloor threat intensity above which laterality clamps
  *                              to 0 (Frijda, 1986 approach/avoidance)
  * @param pathologicalThreshold anxiousness + habituation failure sum above which
- *                              convergence collapses to 0 (Davis & Nolen-Hoeksema, 1998)
+ *                              convergence collapses to 0 (ruminators perseverate more,
+ *                              Davis & Nolen-Hoeksema, 2000; the collapse and the sum
+ *                              are design choices)
  * @param channelModulation     nullable curiosity channel modulation magnitudes;
  *                              null disables channel-based search budget modulation
  * @param extremePeak           motivation intensity above which inverted-U decline
- *                              and modulation scaling activate (Yerkes-Dodson)
+ *                              and modulation scaling activate (after the Yerkes-Dodson
+ *                              inverted U as later read for arousal; value a design choice)
  * @param extremeInteraction    nullable per-parameter decay and amplification rates;
  *                              null disables inverted-U and modulation scaling
  * @param fatigueEffects               nullable per-parameter fatigue reallocation effects
- *                              (Hockey 1997); null disables fatigue dynamics
+ *                              (motivated by Hockey 1997; values are design choices);
+ *                              null disables fatigue dynamics
  * @see io.casehub.neocortex.cognitive.HabituationConfig
  */
 public record SearchBudgetConfig(

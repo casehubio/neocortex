@@ -22,7 +22,7 @@ import java.util.Objects;
  * @param depth                 [0,1] thread follow-through (Guilford elaboration;
  *                              Conscientiousness → systematic search)
  * @param convergence           [0,1] synthesis pressure; 0 = fixation/rumination
- *                              (Pirolli & Card 1999 MVT; Davis & Nolen-Hoeksema 1998)
+ *                              (Pirolli & Card 1999 MVT; Davis & Nolen-Hoeksema 2000)
  * @param source                dominant motivation shaping search character
  * @param extremeActivation     true when extreme-intensity features are active
  *                              (intensity exceeds personality-specific peak)

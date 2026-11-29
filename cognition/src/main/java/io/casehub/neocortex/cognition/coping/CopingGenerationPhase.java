@@ -17,6 +17,22 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Asks a sub-model to choose a coping strategy and reinterpret the situation.
+ *
+ * <p>The prompt text carries no citations ({@code PromptCitationTest} checks this). The sources
+ * behind it, as classified in {@code docs/research/2026-11-29-citation-audit.md}:
+ * <ul>
+ *   <li>The strategy list, grouped by mental representation: after the EMA model, Marsella &amp;
+ *       Gratch 2009, <i>Cognitive Systems Research</i> 10(1) (record confirmed; that EMA has exactly
+ *       these 16 strategies not checked — the count is the length of the list in the prompt).</li>
+ *   <li>Personality-derived coping tendencies: Connor-Smith &amp; Flachsbart 2007, <i>JPSP</i> 93(6)
+ *       (directions supported: conscientiousness → problem solving, neuroticism → withdrawal and
+ *       wishful thinking; the correlations not checked).</li>
+ *   <li>Controllability favouring intention strategies, and the remaining personality preferences:
+ *       design choices.</li>
+ * </ul>
+ */
 public class CopingGenerationPhase {
 
     private static final Logger LOG = Logger.getLogger(CopingGenerationPhase.class.getName());
@@ -26,7 +42,7 @@ public class CopingGenerationPhase {
                                         You are a character's coping system — the part that decides how to cope with \
                                         stressful situations by selecting a strategy and reinterpreting the situation.
                                         
-                                        The 16 EMA coping strategies (Marsella & Gratch 2009), by mental representation:
+                                        The 16 coping strategies, by mental representation:
                                         
                                         ATTENTION — change what you attend to:
                                         - SEEK_INFORMATION: Monitor uncertain aspects. Produce AttentionDirective(FOCUS).
@@ -192,7 +208,7 @@ public class CopingGenerationPhase {
         }
 
         if (copingDefaults != null) {
-            sb.append("Coping tendencies (personality-derived, Connor-Smith & Flachsbart 2007):\n")
+            sb.append("Coping tendencies (personality-derived):\n")
               .append("  planful: ").append(tendencyLabel(copingDefaults.planfulTendency()))
               .append(" (").append(String.format("%.2f", copingDefaults.planfulTendency())).append(")\n")
               .append("  reinterpretation: ").append(tendencyLabel(copingDefaults.reinterpretationTendency()))

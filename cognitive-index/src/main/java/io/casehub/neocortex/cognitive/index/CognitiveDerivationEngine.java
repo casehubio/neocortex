@@ -325,7 +325,10 @@ public final class CognitiveDerivationEngine {
         return deriveCapacity(profile, List.of());
     }
 
-    // Tier 1: Impulsivity degrades WM — Heydarloo et al. (2024), Kofler et al. (2024)
+    // Impulsivity lowers working memory span: design choice for the direction and size. The sources only show an
+    // association: Kofler et al. (2024) report working-memory load causing inhibition errors in ADHD (the opposite
+    // causal direction); a 2024 Memory study (authorship not confirmed here) links working memory to prospective
+    // memory through lack of perseverance.
 // Tier 2: Anxiousness narrows associative reach — attentional narrowing via Negative Affectivity (McCrae & Costa 1989, Gore & Widiger 2013)
     static CognitiveCapacityConfig deriveCapacity(List<WeightedTerm> profile, List<PersonalityFacet> facets) {
         return deriveCapacity(profile, facets, Ctx.NOOP);
@@ -364,7 +367,8 @@ public final class CognitiveDerivationEngine {
             double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
             wm0 = wmSpan; wmSpan -= (dp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "workingMemorySpan", wm0, wmSpan);
-            // Distractibility — Martinussen 2005 meta (d=0.85-1.06 spatial)
+            // Distractibility — Martinussen et al. 2005 meta-analysis (children with ADHD): spatial working-memory deficits
+            // larger than verbal (spatial storage d = 0.85). Mapping ADHD to this facet, and the size, are design choices.
             double dt = facetScore(facets, PersonalityFacet.DISTRACTIBILITY, 0.5);
             wm0 = wmSpan; wmSpan -= (dt - 0.5) * 0.2;
             ctx.mod(PersonalityFacet.DISTRACTIBILITY, dt, "workingMemorySpan", wm0, wmSpan);
@@ -372,7 +376,8 @@ public final class CognitiveDerivationEngine {
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             wm0 = wmSpan; wmSpan -= (cd - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "workingMemorySpan", wm0, wmSpan);
-            // Perseveration — BMC Psychology 2026 (set-shifting -> divergent thinking)
+            // Perseveration — better set-shifting predicts more divergent thinking (Feng et al. 2026, BMC Psychology,
+            // adolescents); the size is a design choice.
             double pv = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
             ar0 = associative; associative -= (pv - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "associativeReach", ar0, associative);
@@ -709,11 +714,14 @@ public final class CognitiveDerivationEngine {
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             rb0 = relationshipBias; relationshipBias += (si - 0.5) * 0.15;
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "relationshipBias", rb0, relationshipBias);
-            // Restricted Affectivity — Trevisan 2019 meta (66 samples, r=-.162)
+            // Restricted Affectivity — alexithymia goes with lower interoceptive awareness (Trevisan et al. 2019
+            // meta-analysis, 66 samples, r = -.162). Using it for this facet, and the size, are design choices.
             double ra = facetScore(facets, PersonalityFacet.RESTRICTED_AFFECTIVITY, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (ra - 0.5) * 0.2;
             ctx.mod(PersonalityFacet.RESTRICTED_AFFECTIVITY, ra, "affectSensitivity", as0, affectSensitivity);
-            // Cognitive Perceptual Dysregulation — Ozdemir 2025 meta
+            // Cognitive Perceptual Dysregulation — disorganised schizotypy and difficulty identifying feelings: a positive
+            // association that was not significant (k = 3) in a 2025 meta-analysis (Ozdemir et al.; bibliographic details
+            // not confirmed here). Direction and size are design choices.
             double cd = facetScore(facets, PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, 0.5);
             as0 = affectSensitivity; affectSensitivity -= (cd - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.COGNITIVE_PERCEPTUAL_DYSREGULATION, cd, "affectSensitivity", as0, affectSensitivity);
@@ -797,8 +805,8 @@ public final class CognitiveDerivationEngine {
      *     (Carver &amp; White 1994). Low Detachment (low Anhedonia, low Withdrawal) standing in for
      *     extraversion / BAS, and every magnitude, are design choices.</li>
      * </ul>
-     * Coefficients are per unit facet score centred at 0.5. For the first five weights their relative
-     * order follows the cited effect sizes; absolute magnitudes are a design choice. Axis and Jungian
+     * Coefficients are per unit facet score centred at 0.5. The cited works support the direction of each
+     * term; none gives an effect size for these weights, so the coefficients and their order are design choices. Axis and Jungian
      * terms are at most +-0.15 and +-0.075 and do not enter the two reactivity gains (facets only), so
      * a profile with no PID-5 facets reacts at gain 1.0.
      */
@@ -923,13 +931,14 @@ public final class CognitiveDerivationEngine {
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "habituationRate", hr0, habRate);
             ctx.mod(PersonalityFacet.RISK_TAKING, rt, "noveltyThreshold", nt0, novelty);
             ctx.mod(PersonalityFacet.IMPULSIVITY, im, "repetitionTolerance", rt0, repTol);
-            // Perseveration — PERCS framework 2026
+            // Perseveration — design choice: slower habituation, more tolerance of repetition.
             double pv = facetScore(facets, PersonalityFacet.PERSEVERATION, 0.5);
             hr0 = habRate; habRate -= (pv - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "habituationRate", hr0, habRate);
             rt0 = repTol; repTol += (pv - 0.5) * 1.0;
             ctx.mod(PersonalityFacet.PERSEVERATION, pv, "repetitionTolerance", rt0, repTol);
-            // Rigid Perfectionism — Stahl 2015 (ERP); Bouchard 2009 (NJR)
+            // Rigid Perfectionism — perfectionism goes with altered error processing (Stahl et al. 2015, ERP). The link to
+            // slower habituation and repetition tolerance is a design choice.
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             hr0 = habRate; habRate -= (rp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "habituationRate", hr0, habRate);
@@ -1004,7 +1013,8 @@ public final class CognitiveDerivationEngine {
             double rp = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
             r0 = reappraisal; reappraisal -= (rp - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rp, "reappraisalCapacity", r0, reappraisal);
-            // Separation Insecurity — PLOS ONE 2018: social anxiety mediation
+            // Separation Insecurity — attachment anxiety goes with less reappraisal, which partly mediates its link to
+            // social anxiety (Read et al. 2018, PLOS ONE); the size is a design choice.
             double si = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
             r0 = reappraisal; reappraisal -= (si - 0.5) * 0.1;
             ctx.mod(PersonalityFacet.SEPARATION_INSECURITY, si, "reappraisalCapacity", r0, reappraisal);
@@ -1156,7 +1166,7 @@ public final class CognitiveDerivationEngine {
         fix1 = fixation;
         fixation -= (rigidPerf - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "fixationThreshold", fix1, fixation);
-        // Separation Insecurity — Stanton & Campbell 2015
+        // Separation Insecurity — design choice: attachment anxiety taken to lower the fixation threshold.
         double sepInsec = facetScore(facets, PersonalityFacet.SEPARATION_INSECURITY, 0.5);
         fix1 = fixation;
         fixation -= (sepInsec - 0.5) * 0.1;
@@ -1327,12 +1337,15 @@ public final class CognitiveDerivationEngine {
 
     /**
      * Derives personality-modulated search budget from PID-5 facets and
-     * disposition axes. Each parameter mapping traces to published findings.
+     * disposition axes. Directions follow the cited findings; every number is a design choice.
      * <p>
-     * Breadth ← connectiveBias + Risk Taking (DeYoung 2015, Grajzel et al. 2023 r=0.20 DT).
+     * Breadth ← connectiveBias + Risk Taking (DeYoung 2015; the Big Five and divergent thinking meta-analysis of
+     * Grajzel, Acar &amp; Singer 2023 concerns the Big Five, so using it for Risk Taking is a design choice; its
+     * pooled correlation was not checked).
      * Laterality ← low Withdrawal + low Intimacy Avoidance + low Suspiciousness (DeYoung 2015).
      * Depth ← ruleFollowing + low Impulsivity (Krueger et al. 2012 PID-5 dimensional alignment).
-     * Convergence ← ruleFollowing modulated by Anxiousness + Emotional Lability (Davis &amp; Nolen-Hoeksema 1998).
+     * Convergence ← ruleFollowing modulated by Anxiousness + Emotional Lability (ruminators perseverate more:
+     * Davis &amp; Nolen-Hoeksema 2000; the mapping and every number are design choices).
      */
     static SearchBudgetConfig deriveSearchBudgetDefaults(
             List<PersonalityFacet> facets, DispositionAxes axes, double connectiveBias) {
@@ -1391,7 +1404,8 @@ public final class CognitiveDerivationEngine {
 
         // Each parameter is logistic in intensity, so a LOWER midpoint means MORE of that parameter.
         // "Reduces X" below is therefore midpoint +=, and "increases X" is midpoint -=.
-        // Anhedonia — Pillny 2026 meta (g=-0.28): reduced sustained engagement
+        // Anhedonia — reduced effort for reward in conditions with amotivation (Pillny et al. 2026 meta-analysis; g = -0.28
+        // is its figure for major depression). Applying it to Anhedonia, and the size, are design choices.
         double anhedonia = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
         double dm0 = depthMidpoint; depthMidpoint += (anhedonia - 0.5) * 0.15;
         ctx.mod(PersonalityFacet.ANHEDONIA, anhedonia, "depthMidpoint", dm0, depthMidpoint);
@@ -1401,7 +1415,7 @@ public final class CognitiveDerivationEngine {
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "lateralityMidpoint", lm0, lateralityMidpoint);
         double cm0 = convergenceMidpoint; convergenceMidpoint -= (perseveration - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.PERSEVERATION, perseveration, "convergenceMidpoint", cm0, convergenceMidpoint);
-        // Rigid Perfectionism — Cognitive flexibility 2025 (r=-.48)
+        // Rigid Perfectionism — design choice: perfectionism taken to lower cognitive flexibility.
         double rigidPerf = facetScore(facets, PersonalityFacet.RIGID_PERFECTIONISM, 0.5);
         cm0 = convergenceMidpoint; convergenceMidpoint -= (rigidPerf - 0.5) * 0.1;
         ctx.mod(PersonalityFacet.RIGID_PERFECTIONISM, rigidPerf, "convergenceMidpoint", cm0, convergenceMidpoint);
@@ -1504,11 +1518,11 @@ public final class CognitiveDerivationEngine {
         int    maxEffort    = (int) (6 + conscientiousness * 8);
         double recoveryRate = 0.3 + conscientiousness * 0.4;
         ctx.mod(PersonalityFacet.IMPULSIVITY, impulsivity, "maxEffort", 6.0, maxEffort);
-        // Anhedonia — Oxford/Cerebral Cortex 2024: aberrant effort-based reward dynamics
+        // Anhedonia — aberrant effort-based reward dynamics (Wen et al. 2024, Cerebral Cortex, nonclinical sample)
         double an = facetScore(facets, PersonalityFacet.ANHEDONIA, 0.5);
         double me0 = maxEffort; maxEffort -= (int) Math.round((an - 0.5) * 3.0);
         ctx.mod(PersonalityFacet.ANHEDONIA, an, "maxEffort", me0, maxEffort);
-        // Depressivity — Pillny 2026 meta (g=-0.28)
+        // Depressivity — less effort for reward in major depression (Pillny et al. 2026 meta-analysis, g = -0.28); size is a design choice
         double dp = facetScore(facets, PersonalityFacet.DEPRESSIVITY, 0.5);
         me0 = maxEffort; maxEffort -= (int) Math.round((dp - 0.5) * 2.0);
         ctx.mod(PersonalityFacet.DEPRESSIVITY, dp, "maxEffort", me0, maxEffort);

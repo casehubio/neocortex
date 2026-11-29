@@ -144,7 +144,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     // Noise floor: skip regulation when effort is negligible (cost optimization, not a theoretical gate)
     static final double EFFORT_NOISE_FLOOR = 0.01;
     static final double SAFETY_FATIGUE_THRESHOLD = 0.7;
-    // Petter 2025 — cognitive resources for reappraisal exhausted above this intensity
+    // Distraction is preferred over reappraisal at high intensity (Sheppes et al. 2011; modelled by Petter et al. 2025).
+    // The 0.75 value is a design choice.
     static final double SAFETY_INTENSITY_THRESHOLD = 0.75;
     static final double REGULATION_CONTRIBUTION_RATE = 0.15;
 

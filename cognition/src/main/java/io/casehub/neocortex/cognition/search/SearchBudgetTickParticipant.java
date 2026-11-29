@@ -38,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Per-parameter logistic activation extending CapsSettler's bare logistic with
  * tunable steepness k and midpoint x0. Laterality has a threat-collapse floor
  * (Frijda, 1986 approach/avoidance). Convergence has a pathological floor
- * (Davis & Nolen-Hoeksema, 1998 perseveration).
+ * (ruminators perseverate more, Davis & Nolen-Hoeksema, 2000; the floor is a design choice).
  */
 public class SearchBudgetTickParticipant implements CognitionTickParticipant {
 

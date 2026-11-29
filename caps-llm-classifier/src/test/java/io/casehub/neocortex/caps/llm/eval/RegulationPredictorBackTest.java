@@ -24,6 +24,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  * a separate LLM acts as a psychology expert judging whether the predicted
  * strategy is appropriate for the given personality + emotion combination.
  * Score 1-5 per case. Gate: mean >= 3.5.
+ *
+ * <p>The judge prompt carries no citations. Its intensity factor follows Petter et al. 2025 and
+ * Sheppes et al. 2011; its personality factors (neuroticism → suppression, openness → reappraisal)
+ * are a design choice, not a finding of Petter et al. (citation audit 2026-11-29).
  */
 @Tag("llm-eval")
 class RegulationPredictorBackTest {
@@ -35,14 +39,14 @@ class RegulationPredictorBackTest {
             You are an emotion regulation expert evaluating whether a computational \
             system's strategy selection is psychologically appropriate.
 
-            The Gross (1998) process model defines five regulation strategies:
+            The process model defines five regulation strategies:
             - SITUATION_SELECTION: avoid triggering contexts
             - SITUATION_MODIFICATION: change the situation
             - ATTENTIONAL_DEPLOYMENT: redirect attention (distraction)
             - COGNITIVE_CHANGE: reappraise the meaning (reframing)
             - RESPONSE_MODULATION: suppress or amplify expression
 
-            Petter et al. (2025) found that strategy selection depends on:
+            Strategy selection depends on:
             - Emotion intensity (high -> distraction, low-moderate -> reappraisal viable)
             - Personality (neuroticism -> suppression, openness -> reappraisal)
             - Controllability (controllable -> reappraisal/suppression, uncontrollable -> distraction)

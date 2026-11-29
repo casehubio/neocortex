@@ -324,7 +324,9 @@ public abstract class CapsEngineContractTest {
     }
 
     @Test
-    void empiricalWeightsResistChange() {
+    void betterSourcedWeightsResistChange() {
+        // No connection in the shipped topology claims an empirical weight (citation audit,
+        // 2026-11-29), so the comparison is consensus against estimated.
         var disposition = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising");
         AgentCapsState state = engine.initializeAgent("t1", "agent1", disposition);
 
@@ -334,7 +336,7 @@ public abstract class CapsEngineContractTest {
             state, new WeightUpdateContext(inputs, 0.3, 1.0, 1.0, "continuous"));
 
         var empiricalConn = engine.topology().connections().stream()
-            .filter(c -> c.provenance() == WeightProvenance.EMPIRICAL)
+            .filter(c -> c.provenance() == WeightProvenance.CONSENSUS)
             .findFirst().orElseThrow();
 
         var estimatedConn = engine.topology().connections().stream()
@@ -343,7 +345,7 @@ public abstract class CapsEngineContractTest {
 
         if (estimatedConn.isPresent()) {
             double empiricalPrecision = updated.weights()
-                .getOrDefault(empiricalConn.id(), new ConnectionWeight(0, 10))
+                .getOrDefault(empiricalConn.id(), new ConnectionWeight(0, 5))
                 .precision();
             double estimatedPrecision = updated.weights()
                 .getOrDefault(estimatedConn.get().id(), new ConnectionWeight(0, 1))

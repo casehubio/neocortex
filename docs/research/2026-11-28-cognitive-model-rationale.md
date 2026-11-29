@@ -43,6 +43,38 @@ Every prompt section, the preamble (`CognitivePreambleGenerator`) and every sect
 
 Basis: design choice. Whether a described state steers a real model better or worse than an instructed one was not checked: all models in these runs are scripted.
 
+`cognitive-runtime`'s capability sections (goals, temporal, memory, entity knowledge, disposition, needs, consolidation, appraisal, inner thoughts) are held to the same standard. `PromptFramingGuardTest` renders every capability with state that makes its section appear and scans every string literal in the module's main sources; the module does not depend on `cognition`, so the check is a test-scope copy of `PromptFraming`'s patterns (`PromptFramingChecker`) that must be kept in step with it. The briefing section is the exception, and the only one: `cognitive-runtime` is the briefed stream (§1.2), and a brief tells the character who it is. The shipped persona briefings instruct in their grounding and echo layers ("Draw on…", "Think and respond as…", "Be direct."), and `briefingSectionsAreTheOnePlaceInstructionIsAllowed` states the rule: instruction in the briefing section, description everywhere else.
+
+### 1.2 Two kinds of character
+
+There are two kinds of character, and the two are not mixed.
+
+- **Emergent** (`cognition`: `CognitionCore`, `CognitivePipelineBuilder`). No briefing. The character comes from its memories, its emotions and its personality facets. Nothing the author wrote to tell it who it is or how to behave reaches any prompt, or any sub-model prompt, that the module builds.
+- **Briefed** (`cognitive-runtime`: `CognitiveAvatar`). A written brief and its echo give the character; the cognitive models drive its goals and motivation and let it learn over time (goals, drives, memories, entity knowledge, temporal focus, consolidation). It leaves out emergent emotion (per-turn appraisal, mood, regulation and coping, CAPS-driven emotional reaction) because that costs a sub-model call per turn and a lot of state; a brief plus echo is good enough for day-to-day tasks such as mentoring or coaching, including in the persona of a fictional or real person.
+
+The emergent pipeline carries the switch, `CharacterSource { EMERGENT, BRIEFED }`, default EMERGENT (`CognitivePipelineBuilder.characterSource`, or `casehub.cognition.character-source` through `CognitionCoreFactory`). BRIEFED restores exactly what the pipeline rendered before the switch existed. A briefing on a descriptor in EMERGENT mode is not an error (hosts share descriptors with other systems): it is left out and logged once per agent at INFO. The capability manifest lists `character-source` and `emergent-lint`.
+
+How author text is classified:
+
+| Source of text | Where it reached a prompt before | Kind | EMERGENT | BRIEFED |
+|---|---|---|---|---|
+| `AgentDescriptor.briefing()` | `CognitiveSystemPromptRenderer` (both branches); inner-life sub-model prompt (`"Personality: <name> — <briefing>"`) | briefing | left out | as before |
+| `AgentDescriptor.voice()` (description, register, accent, catchphrases, speech patterns, vocabulary uses / avoids, quirks, personas) | `CognitiveSystemPromptRenderer` voice block | voice / style (author-scripted manner); ambiguous, excluded by default | left out | as before |
+| `AgentDescriptor.archetype()`, `archetypeAdjectives()` | not rendered by this module | identity label | not rendered | not rendered |
+| Soft constraints (`ConstraintSeverity.SOFT`) | `ConstraintPromptSection` in `CognitionCore.promptSections` | briefing (an author rule for how the character behaves) | left out | as before |
+| Hard constraints | system prompt "Prime Directives" | hard constraint: a guardrail on the agent as software, not character | kept | kept |
+| `AgentDescriptor.name()` | system prompt heading; inner-life prompt | identity (name) | kept (`Name: <name>` in the inner-life prompt) | kept |
+| Disposition profile terms and axes | system prompt personality block (only when a voice was present); inner-life prompt; deductive goal formation | personality facets, as description | kept (personality block rendered whenever there is a profile) | as before |
+| Declared goals (`AgentGoal`) | names only: deductive goal formation sub-model as "existing goals", goal counting; descriptions never rendered | author objectives; ambiguous, unchanged | unchanged | unchanged |
+| Templates (`TemplateRef`) | never rendered by this module (the eidos renderer renders them) | author prompt fragments | not rendered | not rendered |
+| Seeded memories and biography (`memory-seeding`) | memory, reflection, belief and goal sections | memory: the emergent input | kept | kept |
+| Seeded personality-profile archetype family (`archetype-1-family`) | `ShadowArchetypePromptSection` as "You are a <Family>." | personality label from a seed; ambiguous | reworded as description ("Your personality has the shape of the <Family> archetype") | same |
+| Derived state (mood, appraisal, drives, CAPS attractors, beliefs) | every section | derived state | kept | kept |
+
+**The lint.** `EmergentLint` checks for briefing and scripting where an emergent character must not have them: on inputs before a run (`check(AgentDescriptor…)`, `check(CognitiveDefaults)`), on the text a host contributes at run time (`EmergentLintGate`: sections added through a section customizer, standing-context sources, the inner-life prompt's channel context and extra sections; policy OFF / WARN / FAIL, default WARN, FAIL in this repository's tests; not applied in BRIEFED mode), and from a host's own test (`EmergentLint.check(…).assertClean()`). It reuses `PromptFraming` for instruction forms and adds identity scripting ("You are a/an/the …", "You are <Name>", "Your personality is…", "You always / never…", "As <Name>, you…", "stay in character", "respond / speak / talk as or like…", "speak in…") and reuse of six or more consecutive words of the descriptor's briefing, voice, archetype or soft-constraint text. Sub-model task prompts may instruct their sub-model and give it a task role; they are linted for briefing and scripting only. Seeded memories are linted at report level only. The module's own sections are fixed wording over state and are linted by its tests (`EmergentCharacterGuardTest`, `EmergentLintTest`), not at run time; at run time that would lint the agent's own memories as if they were author text.
+
+Basis: the rule is the owner's; the classification and the patterns are design choices. Every pattern is a heuristic that catches wording, not intent: a brief written entirely as third-person description, or written as a memory, passes.
+
 ---
 
 ## 2. Appraisal
@@ -145,7 +177,7 @@ Status: implemented and tested in `cognitive-index` (`prospect` package). It is 
 | Self-standards strictness | Rigid Perfectionism +0.5, Irresponsibility −0.2 | PID-5 facet definitions |
 | Other-standards strictness | Hostility +0.4, Rigid Perfectionism +0.2, Suspiciousness +0.1 | PID-5 antagonism |
 
-Basis: published finding for the direction and for which trait leads each weight. Every coefficient is a design choice; only their order follows the cited effect sizes. The Jungian cognitive-function terms (±0.05 on fear and urgency, ±0.075 on the relationship weight) have no literature basis and are labelled so in the code. Before this pass the fear threshold was led by a Sensing/Intuition term spanning 0.1 to 2.5.
+Basis: published finding for the direction of each term. Which trait leads each weight is read from the PID-5 facet definitions; no effect sizes are cited for these weights, so every coefficient and their order are design choices. The Jungian cognitive-function terms (±0.05 on fear and urgency, ±0.075 on the relationship weight) have no literature basis and are labelled so in the code. Before this pass the fear threshold was led by a Sensing/Intuition term spanning 0.1 to 2.5.
 
 ---
 
@@ -281,7 +313,9 @@ Basis: published model. The update is the delta rule (Widrow & Hoff 1960), which
 
 **Extinction.** A good outcome teaches zero to the punishment expectation, the inhibition system and the fear system. Only cues active in the episode are credited, so a threat met repeatedly with good outcomes loses the fear it had acquired, and other cues are untouched. This is extinction as the Rescorla–Wagner rule has it: the weight falls when the predicted outcome is absent. It is not extinction as new inhibitory learning that leaves the original association in place (Bouton 2004), so the model shows no spontaneous recovery, renewal or reinstatement. Nor is there a floor at the weight the topology starts with: in the long-run scenario 300 safe episodes took the response to a physical threat from 0.80 after acquisition to 0.004, below the 0.51 an agent with no history shows. Enough safe experience removes the unlearned response as well as the learned one. The long-run audit found that before the fear system was named in the safety signal, 300 safe episodes left the acquired fear weight exactly where it was.
 
-**Precision has a ceiling.** Precision rises by a fixed step each time a connection predicts well and the learning rate is divided by it. Without a ceiling 300 confirming episodes took it from 10 to 26.6 and the weight could no longer be unlearned. It is now capped at twice the highest starting precision (20 with the defaults). The ceiling is a design choice.
+**Precision has a ceiling.** Precision rises by a fixed step each time a connection predicts well and the learning rate is divided by it. Without a ceiling 300 confirming episodes took it from 10 to 26.6 and the weight could no longer be unlearned. It is now capped at twice the highest configured starting precision (20 with the defaults). The ceiling is a design choice.
+
+**Starting precision follows provenance.** A connection starts at precision 10 if its weight is marked `empirical`, 5 if `consensus` and 1 if `estimated`; the three values are design choices. The citation audit of 2026-11-29 found that each of the 16 connections marked `empirical` cited an effect size for a different relation, or none, so their weights are design choices. Those 16, and one `consensus` connection whose cited source does not support it (inhibition system → response modulation), are now marked `estimated`: 17 connections in all, starting at precision 1 instead of 10 (5 for the one that was `consensus`). No weight changed. These connections now learn faster at first, by up to ten times, until their precision rises. No connection in the topology is marked `empirical` now, so the highest starting precision any connection has is 5. The ceiling stays 20, because it is computed from the configured empirical value, which is still 10. In the calibration scenarios, 30 fear episodes under physical threat now bring the fear system to 0.70 instead of 0.66 (0.70 instead of 0.67 with social threat added); the other activations in those scenarios move by less than 0.02, and extinction still removes nearly all acquired fear.
 
 **Threat cues can carry a punishment expectation.** Physical, social and psychological threat each have a connection to punishment expectation, starting at 0.20 (design heuristic; direction from Gray & McNaughton 2000, fear as the response to cues of punishment). Before, punishment expectation was a teaching target of every fear episode with no active source to credit, so it stayed at zero. A learned expectation of harm strengthens pulling back, which competes with fleeing (§4.2); the two together rise with repeated fear, while flight alone can fall a little.
 
@@ -322,7 +356,7 @@ Basis: design choice for every modifier size. The direction of each follows the 
 
 Regulation effort is proportional to how far the strongest non-positive emotion is above the intensity regulation aims for (0.3), reduced by fatigue: `effort = 0.5·(1 − depletion)·max(0, intensity − 0.3) / 0.7`. An emotion at or below 0.3 needs no effort and is not regulated.
 
-Basis: published model. Bosse, Pontier & Treur (2010), a computational form of Gross's process model, gives effort proportional to the discrepancy from a desired level, and the 0.3 level. In that model the discrepancy is signed and the desired level is pursued from both sides; counting only the excess above it (regulation turns a felt emotion down; up-regulating a faint negative emotion is not modelled) is a design choice. The long-run audit found that with the absolute discrepancy effort rose as a repeated insult habituated (0.064 at intensity 0.39, 0.210 at 0.007) and every faint repetition was regulated and charged the pool; now effort is 0.186 at 0.56, 0.064 at 0.39 and zero once the emotion has faded to 0.3 or below (all 50 repetitions regulated before, 7 now).
+Basis: published model. Bosse, Pontier & Treur (2010), a computational form of Gross's process model, gives effort proportional to the discrepancy from a desired level, and the 0.3 level (the 0.3 value was not checked against the paper in the 2026-11-29 citation audit). In that model the discrepancy is signed and the desired level is pursued from both sides; counting only the excess above it (regulation turns a felt emotion down; up-regulating a faint negative emotion is not modelled) is a design choice. The long-run audit found that with the absolute discrepancy effort rose as a repeated insult habituated (0.064 at intensity 0.39, 0.210 at 0.007) and every faint repetition was regulated and charged the pool; now effort is 0.186 at 0.56, 0.064 at 0.39 and zero once the emotion has faded to 0.3 or below (all 50 repetitions regulated before, 7 now).
 
 ### 5.2 Choosing a strategy
 
@@ -667,17 +701,19 @@ Citations that earlier work or sub-agents put in Javadoc and comments were check
 
 **Not a research source.** Walker (2013), cited for the fawn response, is a clinical self-help book. The fawn response has no standing in the experimental literature on defensive behaviour; its place in the defensive competition group is a design choice.
 
-Older documents in this tree cite many more papers. Those were not audited.
+A full audit of the citations in the code and in these documents was made on 2026-11-29: `2026-11-29-citation-audit.md`. It supersedes this section where they differ.
 
 ---
 
 ## 13. References
 
+Every entry was audited on 2026-11-29; the result for each, and what was not checked, is in `2026-11-29-citation-audit.md`. Entries marked "(not checked against the source)" could not be confirmed online in that audit.
+
 Anderson, J. R., & Schooler, L. J. (1991). Reflections of the environment in memory. *Psychological Science*, 2, 396–408.
 
 Baker, C. L., Saxe, R., & Tenenbaum, J. B. (2009). Action understanding as inverse planning. *Cognition*, 113, 329–349.
 
-Baumeister, R. F., & Leary, M. R. (1995). The need to belong: Desire for interpersonal attachments as a fundamental human motivation. *Psychological Bulletin*, 117, 497–529.
+Baumeister, R. F., & Leary, M. R. (1995). The need to belong: Desire for interpersonal attachments as a fundamental human motivation. *Psychological Bulletin*, 117, 497–529. (not checked against the source)
 
 Blackford, J. U., Allen, A. H., Cowan, R. L., & Avery, S. N. (2013). Amygdala and hippocampus fail to habituate to faces in individuals with an inhibited temperament. *Social Cognitive and Affective Neuroscience*, 8, 143–150.
 
@@ -691,39 +727,39 @@ Bosse, T., Pontier, M., & Treur, J. (2010). A computational model based on Gross
 
 Botvinick, M. M., Braver, T. S., Barch, D. M., Carter, C. S., & Cohen, J. D. (2001). Conflict monitoring and cognitive control. *Psychological Review*, 108, 624–652.
 
-Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis. *Journal of Psychosomatic Research*, 60, 113–124.
+Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis. *Journal of Psychosomatic Research*, 60, 113–124. (not checked against the source)
 
 Bouton, M. E. (2004). Context and behavioral processes in extinction. *Learning & Memory*, 11, 485–494. (Given from memory; not checked against the source in this revision.)
 
 Carver, C. S., & White, T. L. (1994). Behavioral inhibition, behavioral activation, and affective responses to impending reward and punishment: The BIS/BAS scales. *Journal of Personality and Social Psychology*, 67, 319–333.
 
-Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies. *Journal of Personality and Social Psychology*, 56, 267–283.
+Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies. *Journal of Personality and Social Psychology*, 56, 267–283. (not checked against the source)
 
 Combs, D. R., Penn, D. L., Wicher, M., & Waldheter, E. (2007). The Ambiguous Intentions Hostility Questionnaire. *Cognitive Neuropsychiatry*, 12, 128–143.
 
-Corr, P. J. (2004). Reinforcement sensitivity theory and personality. *Neuroscience and Biobehavioral Reviews*, 28, 317–332.
+Corr, P. J. (2004). Reinforcement sensitivity theory and personality. *Neuroscience and Biobehavioral Reviews*, 28, 317–332. (not checked against the source)
 
-Cowan, N. (2001). The magical number 4 in short-term memory. *Behavioral and Brain Sciences*, 24, 87–114.
+Cowan, N. (2001). The magical number 4 in short-term memory. *Behavioral and Brain Sciences*, 24, 87–114. (not checked against the source)
 
-Ebbinghaus, H. (1885). *Über das Gedächtnis*. Duncker & Humblot.
+Ebbinghaus, H. (1885). *Über das Gedächtnis*. Duncker & Humblot. (not checked against the source)
 
-Elliot, A. J., & Devine, P. G. (1994). On the motivational nature of cognitive dissonance. *Journal of Personality and Social Psychology*, 67, 382–394.
+Elliot, A. J., & Devine, P. G. (1994). On the motivational nature of cognitive dissonance. *Journal of Personality and Social Psychology*, 67, 382–394. (not checked against the source)
 
-Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspective taking as egocentric anchoring and adjustment. *Journal of Personality and Social Psychology*, 87, 327–339.
+Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspective taking as egocentric anchoring and adjustment. *Journal of Personality and Social Psychology*, 87, 327–339. (not checked against the source)
 
-Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press.
+Festinger, L. (1957). *A Theory of Cognitive Dissonance*. Stanford University Press. (not checked against the source)
 
-Fleeson, W. (2001). Toward a structure- and process-integrated view of personality. *Journal of Personality and Social Psychology*, 80, 1011–1027.
+Fleeson, W. (2001). Toward a structure- and process-integrated view of personality. *Journal of Personality and Social Psychology*, 80, 1011–1027. (not checked against the source)
 
-Frijda, N. H. (1986). *The Emotions*. Cambridge University Press.
+Frijda, N. H. (1986). *The Emotions*. Cambridge University Press. (not checked against the source)
 
 Gebhard, P. (2005). ALMA: a layered model of affect. *Proceedings of AAMAS 2005*.
 
 Gilbert, D. T., & Wilson, T. D. (2007). Prospection: experiencing the future. *Science*, 317, 1351–1354.
 
-Gray, J. A., & McNaughton, N. (2000). *The Neuropsychology of Anxiety* (2nd ed.). Oxford University Press.
+Gray, J. A., & McNaughton, N. (2000). *The Neuropsychology of Anxiety* (2nd ed.). Oxford University Press. (not checked against the source)
 
-Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2, 271–299.
+Gross, J. J. (1998). The emerging field of emotion regulation. *Review of General Psychology*, 2, 271–299. (not checked against the source)
 
 Higgins, E. T., King, G. A., & Mavin, G. H. (1982). Individual construct accessibility and subjective impressions and recall. *Journal of Personality and Social Psychology*, 43, 35–47.
 
@@ -731,7 +767,7 @@ Hockey, G. R. J. (1997). Compensatory control in the regulation of human perform
 
 Joormann, J., & Gotlib, I. H. (2010). Emotion regulation in depression: relation to cognitive inhibition. *Cognition and Emotion*, 24, 281–298.
 
-Kamin, L. J. (1969). Predictability, surprise, attention, and conditioning. In *Punishment and Aversive Behavior*. Appleton-Century-Crofts.
+Kamin, L. J. (1969). Predictability, surprise, attention, and conditioning. In *Punishment and Aversive Behavior*. Appleton-Century-Crofts. (not checked against the source)
 
 Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine*, 42, 1879–1890.
 
@@ -739,11 +775,11 @@ Larsen, R. J., & Ketelaar, T. (1991). Personality and susceptibility to positive
 
 Lazarus, R. S. (1991). *Emotion and Adaptation*. Oxford University Press.
 
-Lazarus, R. S., & Folkman, S. (1984). *Stress, Appraisal, and Coping*. Springer.
+Lazarus, R. S., & Folkman, S. (1984). *Stress, Appraisal, and Coping*. Springer. (not checked against the source)
 
 Litman, J. A. (2005). Curiosity and the pleasures of learning. *Cognition and Emotion*, 19, 793–814.
 
-Loewenstein, G. (1987). Anticipation and the valuation of delayed consumption. *The Economic Journal*, 97, 666–684.
+Loewenstein, G. (1987). Anticipation and the valuation of delayed consumption. *The Economic Journal*, 97, 666–684. (not checked against the source)
 
 Loewenstein, G. (1994). The psychology of curiosity. *Psychological Bulletin*, 116, 75–98.
 
@@ -751,29 +787,29 @@ Manning, J., et al. (2014). Personality influences temporal discounting preferen
 
 Mayer, R. C., Davis, J. H., & Schoorman, F. D. (1995). An integrative model of organizational trust. *Academy of Management Review*, 20, 709–734.
 
-Mazur, J. E. (1987). An adjusting procedure for studying delayed reinforcement. In *Quantitative Analyses of Behavior, Vol. 5*. Erlbaum.
+Mazur, J. E. (1987). An adjusting procedure for studying delayed reinforcement. In *Quantitative Analyses of Behavior, Vol. 5*. Erlbaum. (not checked against the source)
 
 McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. *Psychological Review*, 102, 419–457.
 
-McClelland, J. L., & Rumelhart, D. E. (1981). An interactive activation model of context effects in letter perception. *Psychological Review*, 88, 375–407.
+McClelland, J. L., & Rumelhart, D. E. (1981). An interactive activation model of context effects in letter perception. *Psychological Review*, 88, 375–407. (not checked against the source)
 
-McGaugh, J. L. (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. *Annual Review of Neuroscience*, 27, 1–28.
+McGaugh, J. L. (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. *Annual Review of Neuroscience*, 27, 1–28. (not checked against the source)
 
 Mehrabian, A. (1996). Pleasure-arousal-dominance: a general framework for describing and measuring individual differences in temperament. *Current Psychology*, 14, 261–292.
 
-Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63, 81–97.
+Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63, 81–97. (not checked against the source)
 
-Miller, N. E. (1944). Experimental studies of conflict. In *Personality and the Behavior Disorders*. Ronald Press.
+Miller, N. E. (1944). Experimental studies of conflict. In *Personality and the Behavior Disorders*. Ronald Press. (not checked against the source)
 
 Mischel, W., & Shoda, Y. (1995). A cognitive-affective system theory of personality. *Psychological Review*, 102, 246–268.
 
-Nolen-Hoeksema, S. (1991). Responses to depression and their effects on the duration of depressive episodes. *Journal of Abnormal Psychology*, 100, 569–582.
+Nolen-Hoeksema, S. (1991). Responses to depression and their effects on the duration of depressive episodes. *Journal of Abnormal Psychology*, 100, 569–582. (not checked against the source)
 
-Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emotions*. Cambridge University Press.
+Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emotions*. Cambridge University Press. (not checked against the source)
 
-Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: interactive simulacra of human behavior. *Proceedings of UIST 2023*.
+Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative agents: interactive simulacra of human behavior. *Proceedings of UIST 2023*. (not checked against the source)
 
-Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann.
+Pearl, J. (1988). *Probabilistic Reasoning in Intelligent Systems*. Morgan Kaufmann. (not checked against the source)
 
 Perlman, D., & Oskamp, S. (1971). The effects of picture content and exposure frequency on evaluations of Negroes and whites. *Journal of Experimental Social Psychology*, 7, 503–514.
 
@@ -783,13 +819,13 @@ Pulcu, E., et al. (2014). Temporal discounting in major depressive disorder. *Ps
 
 Rankin, C. H., et al. (2009). Habituation revisited: an updated and revised description of the behavioral characteristics of habituation. *Neurobiology of Learning and Memory*, 92, 135–138.
 
-Rescorla, R. A., & Wagner, A. R. (1972). A theory of Pavlovian conditioning. In *Classical Conditioning II*. Appleton-Century-Crofts.
+Rescorla, R. A., & Wagner, A. R. (1972). A theory of Pavlovian conditioning. In *Classical Conditioning II*. Appleton-Century-Crofts. (not checked against the source)
 
 Roseman, I. J. (1996). Appraisal determinants of emotions. *Cognition and Emotion*, 10, 241–277.
 
-Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and Social Psychology*, 39, 1161–1178.
+Russell, J. A. (1980). A circumplex model of affect. *Journal of Personality and Social Psychology*, 39, 1161–1178. (not checked against the source)
 
-Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. In *Appraisal Processes in Emotion*. Oxford University Press.
+Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. In *Appraisal Processes in Emotion*. Oxford University Press. (not checked against the source)
 
 Sheppes, G., Scheibe, S., Suri, G., & Gross, J. J. (2011). Emotion-regulation choice. *Psychological Science*, 22, 1391–1396.
 
@@ -797,12 +833,12 @@ Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13, 67
 
 Swap, W. C. (1977). Interpersonal attraction and repeated exposure to rewarders and punishers. *Personality and Social Psychology Bulletin*, 3, 248–251.
 
-Sutton, R. S., & Barto, A. G. (1998). *Reinforcement Learning: An Introduction*. MIT Press.
+Sutton, R. S., & Barto, A. G. (1998). *Reinforcement Learning: An Introduction*. MIT Press. (not checked against the source)
 
 Silvia, P. J. (2006). *Exploring the Psychology of Interest*. Oxford University Press.
 
 Thompson, R. F., & Spencer, W. A. (1966). Habituation: a model phenomenon for the study of neuronal substrates of behavior. *Psychological Review*, 73, 16–43.
 
-Widrow, B., & Hoff, M. E. (1960). Adaptive switching circuits. *IRE WESCON Convention Record*, 4, 96–104.
+Widrow, B., & Hoff, M. E. (1960). Adaptive switching circuits. *IRE WESCON Convention Record*, 4, 96–104. (not checked against the source)
 
-Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personality and Social Psychology Monograph Supplement*, 9(2, Pt. 2), 1–27.
+Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personality and Social Psychology Monograph Supplement*, 9(2, Pt. 2), 1–27. (not checked against the source)

@@ -65,7 +65,7 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 | `deriveMoodBaseline` | arousal | ↓ | −(an−0.5)×0.3 | Treadway & Zald 2011 |
 | `deriveCuriosity` | categoryWeights (all) | ↓ | −(an−0.5)×0.15 | Silvia 2006; Sherdell et al. 2012 |
 | `deriveSearchBudget` | depthMidpoint | ↓ | −(an−0.5)×0.15 | Pillny et al. 2026 meta (g=−0.28) |
-| `derivePoolConfig` | maxEffort | ↓ | −(an−0.5)×0.15 | Oxford/Cerebral Cortex 2024 |
+| `derivePoolConfig` | maxEffort | ↓ | −(an−0.5)×0.15 | Wen et al. 2024, Cerebral Cortex |
 | `deriveCbrStrategy` | temporalDecayDays | ↑ | +(an−0.5)×30 | Neural delay discounting 2025 |
 
 #### Depressivity
@@ -86,18 +86,18 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 | `deriveRecurringThought` | fixationThreshold | ↓ | −(pv−0.5)×0.15 | Davis & Nolen-Hoeksema 2000 (WCST) |
 | `deriveSearchBudget` | lateralityMidpoint | ↓ | −(pv−0.5)×0.15 | Chamberlain 2006; Robbins 2007 |
 | `deriveSearchBudget` | convergenceMidpoint | ↑ | +(pv−0.5)×0.1 | "Depressive interlock" — Fredrickson 2001 inverse |
-| `deriveHabituation` | habituationRate | ↓ | −(pv−0.5)×0.1 | PERCS framework 2026; GAD no-habituation findings |
-| `deriveHabituation` | repetitionTolerance | ↑ | +(pv−0.5)×1.0 | PERCS 2026 (Repetitive Sequence Stability) |
-| `deriveCapacity` | associativeReach | ↓ | −(pv−0.5)×0.1 | BMC Psychology 2026 (set-shifting → divergent thinking) |
+| `deriveHabituation` | habituationRate | ↓ | −(pv−0.5)×0.1 | design choice (the PERCS 2026 preprint is a persistence framework from mouse experiments and does not support it) |
+| `deriveHabituation` | repetitionTolerance | ↑ | +(pv−0.5)×1.0 | design choice |
+| `deriveCapacity` | associativeReach | ↓ | −(pv−0.5)×0.1 | Feng et al. 2026, BMC Psychology (set-shifting → divergent thinking) |
 
 #### Rigid Perfectionism
 | CDE Method | Parameter | Direction | Coefficient | Citation |
 |---|---|---|---|---|
 | `deriveRecurringThought` | fixationThreshold | ↓ | −(rp−0.5)×0.1 | Xie 2019 meta (k=12, rumination) |
-| `deriveSearchBudget` | convergenceMidpoint | ↑ | +(rp−0.5)×0.1 | Cognitive flexibility r=−.48 (2025) |
+| `deriveSearchBudget` | convergenceMidpoint | ↑ | +(rp−0.5)×0.1 | design choice (the r=−.48 could not be traced to a source) |
 | `deriveSearchBudget` | lateralityMidpoint | ↓ | −(rp−0.5)×0.1 | Egan 2007 (dichotomous thinking) |
 | `deriveHabituation` | habituationRate | ↓ | −(rp−0.5)×0.1 | Stahl 2015 (ERP, N=94) |
-| `deriveHabituation` | repetitionTolerance | ↑ | +(rp−0.5)×1.0 | Bouchard 2009 (NJR + checking) |
+| `deriveHabituation` | repetitionTolerance | ↑ | +(rp−0.5)×1.0 | design choice (Bouchard 2009 could not be found) |
 | `derivePoolConfig` | maxEffort | ↑ | +(rp−0.5)×0.15 | Philp 2012 (overcommitment mediation) |
 | `deriveRegulation` | reappraisalCapacity | ↓ | −(rp−0.5)×0.1 | Vois 2026 (3-wave, N=454; ECP → suppression) |
 
@@ -112,11 +112,11 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 #### Separation Insecurity
 | CDE Method | Parameter | Direction | Coefficient | Citation |
 |---|---|---|---|---|
-| `deriveRecurringThought` | fixationThreshold | ↓ | −(si−0.5)×0.1 | Stanton & Campbell 2015 |
+| `deriveRecurringThought` | fixationThreshold | ↓ | −(si−0.5)×0.1 | design choice (Stanton & Campbell 2015 could not be found) |
 | `deriveAppraisalWeights` | relevance | ↑ | +(si−0.5)×0.15 | Downey & Feldman 1996; Kawamoto 2015 |
 | `deriveExtractionBias` | relationshipBias | ↑ | +(si−0.5)×0.15 | Mikulincer & Shaver 2003 |
 | `deriveMoodBaseline` | arousal | ↑ | +(si−0.5)×0.15 | Attachment anxiety hyperactivation literature |
-| `deriveRegulation` | reappraisalCapacity | ↓ | −(si−0.5)×0.1 | PLOS ONE 2018 (social anxiety mediation) |
+| `deriveRegulation` | reappraisalCapacity | ↓ | −(si−0.5)×0.1 | Read et al. 2018, PLOS ONE (reappraisal partly mediates attachment anxiety → social anxiety) |
 
 ### Tier 2 Facet Rules
 
@@ -124,7 +124,7 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 | CDE Method | Parameter | Direction | Coefficient | Citation |
 |---|---|---|---|---|
 | `deriveExtractionBias` | affectSensitivity | ↓ | −(ra−0.5)×0.2 | Trevisan 2019 meta (66 samples, r=−.162) |
-| `deriveRegulation` | reappraisalCapacity | ↓ | −(ra−0.5)×0.15 | Preece 2022 (N=501) |
+| `deriveRegulation` | reappraisalCapacity | ↓ | −(ra−0.5)×0.15 | Preece et al. 2023 (N=501) |
 
 #### Irresponsibility
 | CDE Method | Parameter | Direction | Coefficient | Citation |
@@ -138,7 +138,7 @@ Extend the PID-5 facet system from 13 to 25 facets across the full pipeline: cla
 |---|---|---|---|---|
 | `deriveCapacity` | workingMemorySpan | ↓ | −(cd−0.5)×0.1 | Siddi 2017 meta (67 studies) |
 | `deriveSearchBudget` | depthMidpoint | ↓ | −(cd−0.5)×0.1 | Guralnik 2000 (DPD attention deficits) |
-| `deriveExtractionBias` | affectSensitivity | ↓ | −(cd−0.5)×0.1 | Ozdemir 2025 meta (alexithymia-schizotypy) |
+| `deriveExtractionBias` | affectSensitivity | ↓ | −(cd−0.5)×0.1 | Ozdemir et al. 2025 meta (alexithymia-schizotypy; association not significant, k = 3; details not confirmed) |
 
 #### Eccentricity
 | CDE Method | Parameter | Direction | Coefficient | Citation |
@@ -299,22 +299,22 @@ For each derivation method that gains new facet rules, add test cases verifying:
 - Chamberlain 2006 — OCD cognitive flexibility deficits
 - Xie 2019 — Perfectionism → perseverative cognition meta-analysis
 - Stahl 2015 — Error monitoring ERPs and perfectionism (N=94)
-- Vois 2026 — Perfectionism → emotion regulation (3-wave, N=454)
+- (2026, Journal of Personality) — Perfectionism → emotion regulation (3-wave, N=454; authorship not confirmed, no within-person effect)
 - Philp 2012 — Perfectionism → overcommitment → burnout mediation
-- Martinussen 2005 — WM deficits in ADHD meta-analysis (d=0.85–1.06)
+- Martinussen et al. 2005 — WM deficits in ADHD meta-analysis (spatial storage d=0.85; the 1.06 upper bound was not found)
 - Smith & Samuel 2016 — PID-5 Distractibility → ADHD (β=.55)
 - Esterman 2014 — Sustained attention fluctuations (fMRI)
 - Stolte 2022 — ADHD divergent thinking (Frontiers in Psychiatry)
 - Downey & Feldman 1996 — Rejection sensitivity
-- Stanton & Campbell 2015 — Attachment anxiety and rumination (JSPR)
+- (Stanton & Campbell 2015, attachment anxiety and rumination: could not be found; removed in the 2026-11-29 citation audit)
 - Mikulincer & Shaver 2003 — Hyperactivating attachment strategies
 - Gasiorowska 2026 — Attachment anxiety → status striving (N=4,456)
 - Trevisan 2019 — Alexithymia and interoception meta-analysis (66 samples)
-- Preece 2022 — Alexithymia and emotion regulation (N=501)
+- Preece et al. 2023 — Alexithymia and emotion regulation (N=501)
 - Credé 2017 — Grit-Conscientiousness meta-analysis (N=66,807)
 - Connor-Smith 2007 — Personality and coping meta-analysis (N=33,094)
 - Siddi 2017 — Schizotypy WM meta-analysis (67 studies)
-- Ozdemir 2025 — Alexithymia-schizotypy meta-analysis
+- Ozdemir et al. 2025 — Alexithymia-schizotypy meta-analysis (bibliographic details not confirmed)
 - Carson 2003 — Reduced latent inhibition and creativity
 - Wang 2018 — Overinclusive thinking mediation
 - Nelson & Rawlings 2010 — Schizotypy as predictor of creative experience

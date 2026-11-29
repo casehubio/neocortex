@@ -100,7 +100,17 @@ class CapsTopologyLoaderTest {
 
         assertThat(conn.id()).isEqualTo("secure_attachment__self_worth");
         assertThat(conn.defaultWeight()).isCloseTo(0.30, within(0.001));
-        assertThat(conn.provenance()).isEqualTo(WeightProvenance.EMPIRICAL);
+        // Estimated, not empirical: the cited meta-analysis measures a different relation (citation audit 2026-11-29).
+        assertThat(conn.provenance()).isEqualTo(WeightProvenance.ESTIMATED);
+    }
+
+    @Test
+    void noConnectionClaimsAnEmpiricalWeight() {
+        // Every weight once marked empirical cited an effect size for a different construct, or none;
+        // the weights are design choices (citation audit 2026-11-29). Mark a weight empirical only
+        // when it is estimated from a measured effect of that same link.
+        var topology = new CapsTopologyLoader().loadFromClasspath("caps-topology.yaml");
+        assertThat(topology.connections()).noneMatch(c -> c.provenance() == WeightProvenance.EMPIRICAL);
     }
 
     @Test

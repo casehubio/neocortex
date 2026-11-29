@@ -443,7 +443,7 @@ class CopingGenerationPhaseTest {
                 basicAppraisalContext(), basicState(), null, DEFAULTS);
         assertThat(msg).contains("planful: strong (0.80)");
         assertThat(msg).contains("avoidance: minimal (0.20)");
-        assertThat(msg).contains("Connor-Smith");
+        assertThat(msg).contains("Coping tendencies (personality-derived):");
     }
 
     @Test

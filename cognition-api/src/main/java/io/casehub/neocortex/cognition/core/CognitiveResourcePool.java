@@ -2,8 +2,8 @@ package io.casehub.neocortex.cognition.core;
 
 /**
  * Shared per-agent cognitive resource pool tracking total cognitive depletion
- * from all effortful subsystems. Models Hockey's (1997) compensatory control:
- * all effortful cognitive activity draws from limited processing capacity.
+ * from all effortful subsystems. A single shared pool is a design choice motivated by
+ * Hockey's (1997) compensatory control model (effort drawn on a limited resource).
  * &lt;p&gt;
  * Sources call {@link #recordEffort} when active and {@link #recordRecovery}
  * when idle. Consumers call {@link #currentDepletion} and apply their own

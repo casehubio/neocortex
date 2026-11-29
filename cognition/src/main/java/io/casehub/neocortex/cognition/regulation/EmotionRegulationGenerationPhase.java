@@ -22,13 +22,39 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Asks a sub-model to choose and describe an emotion regulation strategy after appraisal.
+ *
+ * <p>The prompt text carries no citations (a model does not need one to follow a rule, and an
+ * unsupported one is a false statement in the prompt; {@code PromptCitationTest} checks this). The
+ * sources behind the rules, as classified in {@code docs/research/2026-11-29-citation-audit.md}:
+ * <ul>
+ *   <li>The five strategies of the process model: Gross 1998 (not checked against the source).</li>
+ *   <li>The social strategies: Zaki &amp; Williams 2013 (not checked).</li>
+ *   <li>High intensity favours distraction, low-to-moderate intensity favours reappraisal: Petter et
+ *       al. 2025, <i>Emotion</i> 25(5) (supported); Sheppes et al. 2011 (supported).</li>
+ *   <li>Personality preferences (neuroticism → response modulation, openness → cognitive change,
+ *       conscientiousness → situation selection): design choice. Petter et al. 2025 models choice by
+ *       intensity, not personality, and does not support these rules.</li>
+ *   <li>Cognitive load constraining the choice: design choice.</li>
+ *   <li>Personality-derived regulation capacities: Barańczuk 2019 (record confirmed; the correlations
+ *       not checked).</li>
+ *   <li>Temporal staging: Gross 2015 extended process model (not checked).</li>
+ *   <li>Shame compounding and serial regulation fatigue: design choice. Gross &amp; John 2003 concerns
+ *       habitual reappraisal and suppression, not shame, and does not support it.</li>
+ *   <li>Avoidant withdrawal from shame (compass of shame): Nathanson 1992 (not checked).</li>
+ *   <li>Pure suppression leaving the self-evaluation unaddressed: partly Webb, Miles &amp; Sheeran 2012
+ *       (suppressing the experience of emotion was ineffective, d = −0.04; suppressing its expression
+ *       worked, d = 0.32); the reading for self-evaluation is a design choice.</li>
+ * </ul>
+ */
 public class EmotionRegulationGenerationPhase {
 
     private static final Logger LOG = Logger.getLogger(EmotionRegulationGenerationPhase.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     private static final String SOCIAL_STRATEGIES_PROMPT = """
-                                        Social regulation strategies (Zaki & Williams 2013):
+                                        Social regulation strategies:
                                         
                                         6. SOCIAL_SUPPORT_SEEKING — Seek comfort, reassurance, or advice from \
                                         a specific person present. Intrinsic: regulates YOUR emotions through \
@@ -52,7 +78,7 @@ public class EmotionRegulationGenerationPhase {
                                         You are a character's emotion regulation system — the part that decides \
                                         whether and how to regulate emotional responses after appraisal.
 
-                                        The five regulation strategies (Gross 1998 process model):
+                                        The five regulation strategies (process model):
 
                                         1. SITUATION_SELECTION — Avoid or approach situations likely to trigger \
                                         specific emotions. Environmental strategy: produces a goal directive.
@@ -66,7 +92,7 @@ public class EmotionRegulationGenerationPhase {
                                         after it has been generated. Internal strategy.
 
                                         """ + SOCIAL_STRATEGIES_PROMPT + """
-                                        Strategy selection factors (Petter et al. 2025):
+                                        Strategy selection factors:
                                         - High intensity emotions favor ATTENTIONAL_DEPLOYMENT (distraction) \
                                         because cognitive resources are overwhelmed
                                         - Low-to-moderate intensity favors COGNITIVE_CHANGE (reappraisal) \
@@ -556,7 +582,7 @@ public class EmotionRegulationGenerationPhase {
         }
 
         if (pinnedStrategy == null && regulationDefaults != null) {
-            sb.append("Regulation capacities (personality-derived, Barańczuk 2019):\n")
+            sb.append("Regulation capacities (personality-derived):\n")
               .append("  reappraisal: ").append(capacityLabel(regulationDefaults.reappraisalCapacity()))
               .append(" (").append(String.format("%.2f", regulationDefaults.reappraisalCapacity())).append(")\n")
               .append("  suppression: ").append(capacityLabel(regulationDefaults.suppressionCapacity()))
@@ -634,7 +660,7 @@ public class EmotionRegulationGenerationPhase {
                 && regulationDefaults.reappraisalCapacity() >= 0.40) {
             String impulseStrategy = regulationDefaults.redirectTendency() > regulationDefaults.suppressionCapacity()
                     ? "avoidance/withdrawal (redirect)" : "suppression (response modulation)";
-            sb.append("Temporal staging (Gross 2015 extended process model): This personality's ")
+            sb.append("Temporal staging (extended process model): This personality's ")
               .append("first impulse for controllable emotions is ").append(impulseStrategy)
               .append(". But the personality also has reappraisal capacity (")
               .append(String.format("%.2f", regulationDefaults.reappraisalCapacity()))
@@ -657,7 +683,7 @@ public class EmotionRegulationGenerationPhase {
                   .append("Regulation should reflect shallow engagement, not deep processing.\n\n");
             } else {
                 if (shameContext.isCompounding()) {
-                    sb.append("Shame compounding (Gross & John 2003): ").append(shameContext.episodeCount())
+                    sb.append("Shame compounding: ").append(shameContext.episodeCount())
                       .append(" shame episodes in recent history. Each repeated episode compounds ")
                       .append("the self-evaluative weight — prior wounds reopen alongside the current ")
                       .append("one. Serial regulation fatigue: habitual strategies show diminishing ")
@@ -681,7 +707,7 @@ public class EmotionRegulationGenerationPhase {
                 && (shameContext == null || !shameContext.isSurfaceLevel())) {
             boolean isAvoidant = axes != null && "avoiding".equals(axes.conflictMode());
             if (isAvoidant && shameContext != null && shameContext.isCompounding()) {
-                sb.append("Avoidant shame — exhausted withdrawal (Nathanson 1992): ")
+                sb.append("Avoidant shame — exhausted withdrawal: ")
                   .append("This avoidant personality's default shame response is withdrawal, ")
                   .append("but after ").append(shameContext.episodeCount())
                   .append(" episodes, momentary withdrawal is no longer sufficient — the character ")
@@ -690,7 +716,7 @@ public class EmotionRegulationGenerationPhase {
                   .append("context entirely, restructuring their environment so the shame-producing ")
                   .append("situation cannot recur. Choose SITUATION_SELECTION.\n\n");
             } else if (isAvoidant) {
-                sb.append("Avoidant shame response (Nathanson 1992 compass of shame): ")
+                sb.append("Avoidant shame response (compass of shame): ")
                   .append("The avoidant personality's natural response to shame is full withdrawal ")
                   .append("from the triggering context — not just redirecting attention, but ")
                   .append("removing themselves from the situation that exposed their failure. ")
@@ -701,7 +727,7 @@ public class EmotionRegulationGenerationPhase {
             } else {
                 sb.append("Self-conscious emotion guidance: Shame and remorse are self-evaluative — ")
                   .append("the emotion IS about the self's failure against its own standards. ")
-                  .append("Pure suppression leaves the self-evaluation unaddressed (Webb et al. 2012). ")
+                  .append("Pure suppression leaves the self-evaluation unaddressed. ")
                   .append("Temporal containment is adaptive: ride out the emotional wave with ")
                   .append("self-soothing or attentional strategies, not forced cognitive restructuring. ")
                   .append("This is staged regulation where containment enables later reappraisal.\n\n");

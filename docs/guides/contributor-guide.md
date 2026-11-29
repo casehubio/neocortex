@@ -819,7 +819,7 @@ Pure static utility. Derives `CognitiveDefaults` from `DescriptorView` (agentId,
 | Social cognition | Social orient + conflict | Trust rate, conflict interpretation |
 | Graph structure | Disposition profile | CONNECTIVE/CATEGORICAL/BALANCED |
 | Extraction bias | Function weight ratios | Relationship bias, affect sensitivity |
-| Appraisal weights | PID-5 facets, with small axis and Jungian terms | Each `1 + Σ coefficient × (facet − 0.5)`, clamped to [0.5, 1.5]; neutral profile gives 1.0. fearOnsetThreshold led by Anxiousness (−0.5), urgencyWeight by Emotional Lability (+0.4) and Impulsivity (+0.3), relationshipWeight by Callousness (−0.5), selfStandardsStrictness by Rigid Perfectionism (+0.5), otherStandardsStrictness by Hostility (+0.4). Jungian terms at most ±0.075. Coefficient order follows cited effect sizes; magnitudes are design choices (rationale §2.5) |
+| Appraisal weights | PID-5 facets, with small axis and Jungian terms | Each `1 + Σ coefficient × (facet − 0.5)`, clamped to [0.5, 1.5]; neutral profile gives 1.0. fearOnsetThreshold led by Anxiousness (−0.5), urgencyWeight by Emotional Lability (+0.4) and Impulsivity (+0.3), relationshipWeight by Callousness (−0.5), selfStandardsStrictness by Rigid Perfectionism (+0.5), otherStandardsStrictness by Hostility (+0.4). Jungian terms at most ±0.075. Directions follow the cited findings; no effect sizes are cited, so coefficients and their order are design choices (rationale §2.6) |
 | Personality dominance | FormationPadSummary | Dominance-weighted reward ratio → arousal thresholds for tier activation |
 
 **`deriveAndMerge()`** overlays explicit `CognitiveDefaults` fields (from YAML profile) on the derived base. Explicit non-null fields win. Primary integration point — YAML profiles can override any derived value.
@@ -1328,7 +1328,7 @@ Three interconnected components model how an agent explores, attends to, and get
 
 Per-parameter logistic activation (`1/(1+exp(-k*(x-x0)))`) with configurable steepness and midpoint via `SearchBudgetConfig`. Laterality has a threat-collapse floor (Frijda approach/avoidance): when threat intensity exceeds `lateralityThreatFloor`, laterality drops to 0.
 
-**Pathological threshold** (Davis & Nolen-Hoeksema, 1998): when `arousalScore + habituationFailure > pathologicalThreshold` (default 1.4), convergence collapses to 0.0. Arousal derived from intensity-weighted PAD arousal of appraisal emotions. Habituation failure detected when any observation count exceeds `HabituationConfig.repetitionTolerance` while novelty exceeds `noveltyThreshold`.
+**Pathological threshold** (direction after Davis & Nolen-Hoeksema, 2000: ruminators perseverate more; the rule and the 1.4 default are design choices): when `arousalScore + habituationFailure > pathologicalThreshold` (default 1.4), convergence collapses to 0.0. Arousal derived from intensity-weighted PAD arousal of appraisal emotions. Habituation failure detected when any observation count exceeds `HabituationConfig.repetitionTolerance` while novelty exceeds `noveltyThreshold`.
 
 `SearchBudgetPromptSection` renders cognitive state descriptions. `SearchBudgetDescriptionGenerationPhase` (@Priority(28)) crystallises LLM prose at consolidation time.
 

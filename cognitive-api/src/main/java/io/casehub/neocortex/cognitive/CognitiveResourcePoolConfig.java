@@ -2,9 +2,9 @@ package io.casehub.neocortex.cognitive;
 
 /**
  * Per-agent tuning for the shared cognitive resource pool.
- * Models Hockey's (1997) limited processing capacity — all effortful
+ * Motivated by Hockey's (1997) compensatory control model — all effortful
  * cognitive activity draws from this pool, with personality-derived
- * capacity and recovery rate.
+ * capacity and recovery rate (design choices).
  *
  * @param maxEffort    effort units for full depletion (logarithmic scale)
  * @param recoveryRate accumulator decrement per idle-source recovery call

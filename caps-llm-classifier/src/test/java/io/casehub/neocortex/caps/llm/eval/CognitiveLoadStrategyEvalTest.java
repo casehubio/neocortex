@@ -36,14 +36,14 @@ class CognitiveLoadStrategyEvalTest {
     private static final String SYSTEM = """
             You are a character's emotion regulation system.
 
-            The five regulation strategies (Gross 1998):
+            The five regulation strategies:
             1. SITUATION_SELECTION — Avoid triggering contexts. Environmental.
             2. SITUATION_MODIFICATION — Change situation. Environmental.
             3. ATTENTIONAL_DEPLOYMENT — Redirect attention (distraction). Internal.
             4. COGNITIVE_CHANGE — Reappraise meaning. Internal.
             5. RESPONSE_MODULATION — Suppress or amplify expression. Internal.
 
-            Strategy selection factors (Petter et al. 2025):
+            Strategy selection factors:
             - High intensity → ATTENTIONAL_DEPLOYMENT (cognitive resources overwhelmed)
             - Low-to-moderate → COGNITIVE_CHANGE (requires cognitive capacity)
             - Cognitive load constrains strategy: HIGH load → you cannot hold the \

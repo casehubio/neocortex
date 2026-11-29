@@ -31,7 +31,7 @@ Can we systematically connect PID-5 trait scores to Jungian-derived cognitive de
 3. **MBTI dimensions map to FFM.** McCrae, R.R. & Costa, P.T. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. *Journal of Personality*, 57(1), 17-40. E/I→Extraversion, S/N→Openness, T/F→Agreeableness (inverse), J/P→Conscientiousness.
 
 4. **Specific facet-cognition interactions:**
-   - Impulsivity degrades working memory. Heydarloo et al. (2024) *Memory*; Kofler et al. (2024) *Frontiers in Psychiatry*. Consistent across ADHD, BPD, and non-clinical populations.
+   - Impulsivity goes with lower working memory (association only). A 2024 *Memory* study (authorship not confirmed in the 2026-11-29 citation audit) links working memory to prospective memory through lack of perseverance; Kofler et al. (2024) *Frontiers in Psychiatry* report working-memory load causing inhibition errors in ADHD, the opposite causal direction. The "consistent across ADHD, BPD, and non-clinical populations" claim was not checked.
    - Callousness reduces empathy/relationship processing. Blair, R.J.R. (2005, 2008, 2013) *Nature Reviews Neuroscience*. Amygdala-mediated, meta-analyzed.
    - Anxiousness creates attentional bias toward threat. Bar-Haim, Y. et al. (2007) *Psychological Bulletin*, 133(1), 1-24. 172-study meta-analysis, d=0.45.
 

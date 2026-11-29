@@ -9,8 +9,9 @@ package io.casehub.neocortex.cognitive;
  * Amplification rates scale drive modulations past the peak: positive amplifies,
  * negative compresses.
  * <p>
- * Each parameter can have its own peak threshold (Yerkes-Dodson: complex tasks
- * peak at lower arousal than simple tasks). When a per-parameter peak is null,
+ * Each parameter can have its own peak threshold (after the Yerkes-Dodson law as it is
+ * usually read: harder tasks peak at lower arousal; the 1908 study varied shock strength
+ * and discrimination difficulty). The exponential decline and all values are design choices. When a per-parameter peak is null,
  * the global {@link SearchBudgetConfig#extremePeak()} is used as fallback.
  *
  * @param depthDecay               exponential decay rate for depth past peak (Yerkes-Dodson)
