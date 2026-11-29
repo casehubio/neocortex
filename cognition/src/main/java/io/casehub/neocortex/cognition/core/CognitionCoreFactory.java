@@ -150,6 +150,9 @@ public class CognitionCoreFactory {
         java.time.Clock pipelineClock = clock != null && clock.isResolvable() ? clock.get()
                                                                               : java.time.Clock.systemUTC();
         var builder = CognitivePipelineBuilder.create(resolve(mood), resolve(drives))
+                                              // EMERGENT unless casehub.cognition.character-source=BRIEFED
+                                              .characterSource(io.casehub.neocortex.cognition.character.CharacterConfig.source())
+                                              .emergentLint(io.casehub.neocortex.cognition.character.CharacterConfig.lintPolicy())
                                               .clock(pipelineClock)
                                               .userModel(resolve(userModel))
                                               .mentalModel(resolve(mentalModel))

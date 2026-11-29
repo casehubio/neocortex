@@ -40,7 +40,37 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
+/**
+ * Assembles the cognition pipeline: the <b>emergent</b> stream of character. An emergent character
+ * gets everything from its memories, emotions and personality facets and is never told who it is; by
+ * default ({@link io.casehub.neocortex.cognition.character.CharacterSource#EMERGENT}) no author
+ * briefing, voice, archetype or soft constraint reaches a prompt, and a run-time lint
+ * ({@link io.casehub.neocortex.cognition.character.EmergentLintGate}) checks what hosts add.
+ * {@link #characterSource} with {@code BRIEFED} is the one-place opt-in that restores the briefing.
+ * The briefed stream proper is {@code cognitive-runtime} ({@code CognitiveAvatar}).
+ */
 public final class CognitivePipelineBuilder {
+
+    private io.casehub.neocortex.cognition.character.@Nullable CharacterSource characterSource;
+    private io.casehub.neocortex.cognition.character.@Nullable LintPolicy emergentLint;
+
+    /**
+     * Which kind of character the pipeline runs: EMERGENT (the default) or BRIEFED, which restores the
+     * descriptor briefing, voice and soft constraints in the prompts exactly as before.
+     */
+    public CognitivePipelineBuilder characterSource(io.casehub.neocortex.cognition.character.CharacterSource source) {
+        this.characterSource = source;
+        return this;
+    }
+
+    /**
+     * The run-time lint policy in EMERGENT mode: OFF, WARN (each distinct finding logged once) or FAIL
+     * (rendering throws). Without it the {@code casehub.cognition.emergent-lint} system property, else WARN.
+     */
+    public CognitivePipelineBuilder emergentLint(io.casehub.neocortex.cognition.character.LintPolicy policy) {
+        this.emergentLint = policy;
+        return this;
+    }
 
     private final MoodOrchestrator mood;
     private final DriveOrchestrator drives;
@@ -449,6 +479,12 @@ public final class CognitivePipelineBuilder {
                 mindMapStore, needTierMappingProvider, attentionMediator,
                 engagementPersister, temporalFocus, reflectionOrchestrator,
                 consolidationMediator, sessionPipeline);
+        if (characterSource != null) {
+            core.setCharacterSource(characterSource);
+        }
+        if (emergentLint != null) {
+            core.setEmergentLint(emergentLint);
+        }
         if (idSource != null) {
             core.setIdSource(idSource);
         }

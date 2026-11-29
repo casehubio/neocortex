@@ -38,7 +38,11 @@ public class EntityRenderingSection implements CognitionPromptRenderer {
         return delegate.blockTag();
     }
 
-    CognitionPromptRenderer delegate() {
+    public @Nullable BiFunction<String, String, EntityIdentity> identityLookup() {
+        return identityLookup;
+    }
+
+    public CognitionPromptRenderer delegate() {
         return delegate;
     }
 }

@@ -105,7 +105,7 @@ public class DirectiveSection implements CognitionPromptRenderer {
         return delegate.blockTag();
     }
 
-    CognitionPromptRenderer delegate() {
+    public CognitionPromptRenderer delegate() {
         return delegate;
     }
 
@@ -126,6 +126,9 @@ public class DirectiveSection implements CognitionPromptRenderer {
         }
         if (target instanceof EntityRenderingSection ers) {
             target = ers.delegate();
+        }
+        if (target instanceof io.casehub.neocortex.cognition.character.EmergentLintGate.LintedSection ls) {
+            target = ls.delegate();
         }
         var name = target.getClass().getSimpleName();
         var directive = directiveFor(name);

@@ -207,6 +207,17 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <!-- The emergent-character lint refuses briefing and scripting in this module's tests
+             (production default is WARN). -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <casehub.cognition.emergent-lint>FAIL</casehub.cognition.emergent-lint>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>

@@ -20,6 +20,12 @@ import io.casehub.neocortex.cognition.prompt.CognitionPromptRenderer;
 
 import java.util.List;
 
+/**
+ * The brief of a <b>briefed</b> character ({@link CognitiveAvatar}): author text that tells the
+ * character who it is, rendered as written. This is the briefed stream's defining input and has no
+ * counterpart in the emergent stream ({@code cognition}'s {@code CognitionCore}), which never renders a
+ * briefing.
+ */
 public class BriefingCapability implements CognitiveCapability {
 
     private final BriefingConfig config;

@@ -62,6 +62,28 @@ public class InnerLifeOrchestrator {
     private final DriveOrchestrator        driveOrchestrator;
     private final @Nullable SessionPipeline sessionPipeline;
 
+    private volatile io.casehub.neocortex.cognition.character.CharacterSource characterSource =
+            io.casehub.neocortex.cognition.character.CharacterSource.EMERGENT;
+    private volatile io.casehub.neocortex.cognition.character.@Nullable EmergentLintGate lintGate;
+
+    /**
+     * EMERGENT (the default): the sub-model prompt names the character and leaves the descriptor's
+     * briefing out. BRIEFED: the prompt carries {@code "Personality: <name> — <briefing>"} as before.
+     * The pipeline builder sets this to the pipeline's character source.
+     */
+    public void setCharacterSource(io.casehub.neocortex.cognition.character.CharacterSource source) {
+        this.characterSource = java.util.Objects.requireNonNull(source, "source");
+    }
+
+    public io.casehub.neocortex.cognition.character.CharacterSource characterSource() {
+        return characterSource;
+    }
+
+    /** The pipeline's run-time lint, applied to the prompts this orchestrator sends (null: none). */
+    public void setLintGate(io.casehub.neocortex.cognition.character.@Nullable EmergentLintGate gate) {
+        this.lintGate = gate;
+    }
+
     private final ConcurrentHashMap<String, AgentState> agentStates = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, ReentrantLock> tickLocks = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, java.time.Instant> lastTickTimes = new ConcurrentHashMap<>();
@@ -196,24 +218,24 @@ public class InnerLifeOrchestrator {
 
         state.lastActivityTimestamp = clock.instant();
 
-        var gate = config.contentQualityGate();
+        var qualityGate = config.contentQualityGate();
         var now  = clock.instant();
         var timeSinceLastEval = state.lastLlmEvaluationTimestamp.equals(Instant.EPOCH)
                                 ? Duration.ofDays(365)
                                 : Duration.between(state.lastLlmEvaluationTimestamp, now);
-        boolean quietPeriodTriggered = timeSinceLastEval.compareTo(gate.quietPeriodBypass()) >= 0;
+        boolean quietPeriodTriggered = timeSinceLastEval.compareTo(qualityGate.quietPeriodBypass()) >= 0;
 
         if (eventSnapshot.isEmpty() && rawTextSnapshot.isBlank()) {
             return new InnerLifeTick.Silent(null);
         }
 
         if (!quietPeriodTriggered) {
-            if (observationCount < gate.minObservations()) {
+            if (observationCount < qualityGate.minObservations()) {
                 restoreBuffer(state, eventSnapshot, rawTextSnapshot, observationCount);
                 return new InnerLifeTick.Silent(null);
             }
             double novelty = TokenJaccardDistance.distance(rawTextSnapshot, state.previousObservationText);
-            if (novelty < gate.noveltyThreshold()) {
+            if (novelty < qualityGate.noveltyThreshold()) {
                 restoreBuffer(state, eventSnapshot, rawTextSnapshot, observationCount);
                 return new InnerLifeTick.Silent(null);
             }
@@ -225,7 +247,12 @@ public class InnerLifeOrchestrator {
                 config.maxReflectionSources());
 
         var userPrompt   = assemblePrompt(descriptor, eventSnapshot, reflections, channelContext);
-        var systemPrompt = buildSystemPrompt(driveProfile, additionalSections);
+        var systemPrompt = buildSystemPrompt(driveProfile, additionalSections, descriptor);
+        var gate = this.lintGate;
+        if (gate != null) {
+            // The user prompt carries the host's channel context: briefing and scripting only.
+            gate.checkSubModelText("inner-life user prompt", userPrompt, descriptor);
+        }
 
         MotivationAssessment assessment;
         try {
@@ -276,7 +303,8 @@ public class InnerLifeOrchestrator {
     }
 
     private String buildSystemPrompt(DriveProfile driveProfile,
-                                     List<CognitionPromptRenderer> additionalSections) {
+                                     List<CognitionPromptRenderer> additionalSections,
+                                     AgentDescriptor descriptor) {
         if (additionalSections == null || additionalSections.isEmpty()) {
             return SYSTEM_PROMPT;
         }
@@ -291,6 +319,11 @@ public class InnerLifeOrchestrator {
         var sb = new StringBuilder(SYSTEM_PROMPT);
         for (var section : additionalSections) {
             var rendered = section.render(renderContext);
+            var gate = this.lintGate;
+            if (gate != null) {
+                // Extra sections are the host's character text, linted as a character prompt.
+                gate.checkCharacterText("inner-life section " + section.getClass().getName(), rendered, descriptor);
+            }
             if (rendered != null && !rendered.isBlank()) {
                 sb.append("\n\n").append(rendered);
             }
@@ -326,8 +359,13 @@ public class InnerLifeOrchestrator {
                                    List<String> reflections,
                                    String channelContext) {
         var sb = new StringBuilder();
-        sb.append("Personality: ").append(descriptor.name())
-          .append(" — ").append(descriptor.briefing() != null ? descriptor.briefing() : "").append("\n");
+        if (characterSource == io.casehub.neocortex.cognition.character.CharacterSource.BRIEFED) {
+            sb.append("Personality: ").append(descriptor.name())
+              .append(" — ").append(descriptor.briefing() != null ? descriptor.briefing() : "").append("\n");
+        } else {
+            // EMERGENT: the name only; who the character is comes from its state, not the author.
+            sb.append("Name: ").append(descriptor.name()).append("\n");
+        }
 
         var profile = descriptor.disposition().dispositionProfile();
         if (profile != null && !profile.isEmpty()) {

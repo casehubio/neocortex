@@ -123,16 +123,49 @@ Five related capabilities in one repo:
 
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
-| `cognitive-runtime` | `casehub-neocortex-cognitive-runtime` | `CognitiveCapability` SPI (composable cognitive functions), `CognitiveAvatar` (composition root — wires capabilities from YAML profile), `BriefingCapability` (three-layer evocative identity: identity/grounding/echo), `GoalCapability` (active goals → prompt), `TemporalCapability` (temporal awareness → prompt), `MemoryCapability` (recent memories → prompt), `EntityKnowledgeCapability` (entity resolution → prompt), `DispositionCapability` (personality weights → prompt), `BriefingPromptSection`, `ProfileDescriptorViewSource` (@DefaultBean — YAML-backed, no eidos dependency). Depends on cognitive-index + cognition-api; does NOT depend on cognition or caps-* |
+| `cognitive-runtime` | `casehub-neocortex-cognitive-runtime` | The briefed stream (see *Two kinds of character* below). `CognitiveCapability` SPI (composable cognitive functions), `CognitiveAvatar` (composition root — wires capabilities from YAML profile), `BriefingCapability` (three-layer evocative identity: identity/grounding/echo), `GoalCapability` (active goals → prompt), `TemporalCapability` (temporal awareness → prompt), `MemoryCapability` (recent memories → prompt), `EntityKnowledgeCapability` (entity resolution → prompt), `DispositionCapability` (personality weights → prompt), `BriefingPromptSection`, `ProfileDescriptorViewSource` (@DefaultBean — YAML-backed, no eidos dependency). Depends on cognitive-index + cognition-api; does NOT depend on cognition or caps-* |
 
 ### Cognition and CAPS
 
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
 | `cognition-api` | `casehub-neocortex-cognition-api` | Cognitive pipeline SPIs, orchestrator interfaces, appraisal types (`SecDimensions` incl. optional `self-agency` / `other-agency`), config records, prompt sections |
-| `cognition` | `casehub-neocortex-cognition` | `CognitionCore`, `CognitionCoreFactory`, `CognitivePipelineBuilder`, default beans for every config, strategy and orchestrator (`CognitionDefaultBeans`, `CognitionOrchestratorDefaults`) |
+| `cognition` | `casehub-neocortex-cognition` | The emergent stream (see *Two kinds of character* below). `CognitionCore`, `CognitionCoreFactory`, `CognitivePipelineBuilder`, default beans for every config, strategy and orchestrator (`CognitionDefaultBeans`, `CognitionOrchestratorDefaults`) |
 | `caps-api` | `casehub-neocortex-caps-api` | `CapsEngine` SPI (compare-and-set saves, `updateAndSave`), `WeightUpdateContext`, `TeachingSignals`, `CompetitionGroup` |
 | `caps-engine` | `casehub-neocortex-caps-engine` | SQLite-backed `CapsEngine`, species topology, settler and learning rule |
+
+### Two kinds of character: emergent and briefed
+
+There are two kinds of character in neocortex. Pick one per agent and keep them apart.
+
+| | Emergent | Briefed |
+|---|---|---|
+| Module | `cognition` — `CognitionCore`, `CognitivePipelineBuilder`, `CognitionCoreFactory` | `cognitive-runtime` — `CognitiveAvatar`, `BriefingCapability` |
+| Where the character comes from | its memories, emotions and personality facets; it is never told who it is | a written brief (identity, grounding, echo) |
+| Cognitive models | all of them, including emergent emotion: per-turn appraisal, mood, regulation and coping, CAPS-driven emotional reaction | goals, drives and motivation, memories, entity knowledge, temporal focus, consolidation and learning; no emergent emotion |
+| What a prompt may hold | the character's name, description of its state, its personality facets, hard constraints | the brief (the one section that may instruct), and description of state everywhere else |
+| Cost | a sub-model call per turn (appraisal) plus regulation, coping and CAPS state | no per-turn emotion call: the brief plus echo is good enough for day-to-day tasks (mentoring, coaching, a persona of a fictional or real person) |
+
+In a briefed agent, reading goals, motivation, memories and what it has learned is by design; it leaves out emergent emotion because of its overhead and cost.
+
+**The switch.** The emergent pipeline runs `CharacterSource.EMERGENT` by default. In that mode no author text that tells the character who it is reaches any prompt or sub-model prompt the module builds: the descriptor's `briefing`, its `voice` fields and its soft constraints are left out (archetype and templates are never rendered by this module). The name and hard constraints stay. A descriptor that carries a briefing is not an error: it is left out and logged once per agent at INFO. To keep the old behaviour, say so in one place:
+
+```java
+CognitivePipelineBuilder.create(mood, drives)
+        .characterSource(CharacterSource.BRIEFED)   // briefing, voice and soft constraints reach the prompts as before
+        ...
+        .build();
+```
+
+With `CognitionCoreFactory` set `casehub.cognition.character-source=BRIEFED`. In BRIEFED mode the pipeline logs once at startup that it is running briefed. `core.systemPromptRenderer()` gives a `CognitiveSystemPromptRenderer` in the pipeline's mode; `new CognitiveSystemPromptRenderer(config)` is EMERGENT, `new CognitiveSystemPromptRenderer(config, CharacterSource.BRIEFED)` renders as before. `core.capabilityManifest()` (logged at build) has a `character-source` line saying which mode runs and an `emergent-lint` line with the lint policy.
+
+**The lint.** `EmergentLint` (package `io.casehub.neocortex.cognition.character`) finds briefing and scripting where an emergent character must not have them. Each finding has the field path or prompt origin, the text, the rule, its kind (BRIEFING: tells the character who it is or how to behave; SCRIPTING: dictates lines, words or manner; INSTRUCTION: addresses the model or actor) and what the emergent pipeline does with it (IGNORED, NOT_RENDERED, REACHES_PROMPT, REACHES_SUB_MODEL, REPORT_ONLY). Three ways to run it:
+
+1. *Inputs, before a run:* `EmergentLint.check(descriptors…)` and `EmergentLint.check(cognitiveDefaults)` report briefings, voice fields, archetypes, soft constraints, templates, goal or description text written as instructions, and scripting dressed as a hard constraint.
+2. *Outputs, at run time:* in EMERGENT mode the pipeline checks the text a host can add — sections added through a section customizer, standing-context sources given to the appraisal, the inner-life channel context and extra sections. `CognitivePipelineBuilder.emergentLint(LintPolicy)` (or `casehub.cognition.emergent-lint`): `OFF`, `WARN` (each distinct finding logged once; the production default) or `FAIL` (rendering throws `EmergentLintException`; this repository's tests run at FAIL). Not applied in BRIEFED mode. Sub-model task prompts may instruct their sub-model ("Respond with JSON", "You are a goal formation analyst"); they are checked for briefing and scripting only.
+3. *In your own build:* from a unit test, `EmergentLint.check(myDescriptors).assertClean()` and `EmergentLint.check(renderedPrompt, descriptor).assertClean()` (the descriptor turns on detection of six or more words copied from its briefing or voice). For seeded memories and biography text, `EmergentLint.checkSeedText(where, text)` reports "You always…", second-person imperatives and stage directions; seeded memories are legitimate emergent input, so these findings never fail `assertClean()`.
+
+The patterns are a heuristic: they catch wording, not intent. A brief written entirely as third-person description ("Clara is warm and trusts everyone") or written as a memory ("I have always trusted everyone I meet") passes. Known false positives: a state description that starts a sentence with "You are the …" ("You are the last one awake"); "You never …" describing a learned habit; Markdown emphasis read as a stage direction in seeded text.
 
 ### Corpus
 
@@ -606,6 +639,8 @@ core.tick(agentId, tenantId, descriptor, subjectResolver,
 **Switches.** Dissonance detection and belief revision run by default when a session pipeline exists; turn them off with `casehub.cognition.dissonance.enabled=false` and `casehub.cognition.belief-revision.enabled=false`. The inner-life orchestrator returns speech for the host to deliver; `tick()` does not call it.
 
 **Prompt framing.** Every built-in section states what is the case for the character; none tells the actor or the model what to do. If you add your own `CognitionPromptRenderer`, keep to the same rule; `io.casehub.neocortex.cognition.prompt.PromptFraming.instructionsIn(text)` returns the instruction forms it finds (empty when the text only describes), and wrapped sections without a preface of their own are introduced as "This is part of your present state:".
+
+The `cognitive-runtime` capability sections are held to the same rule and guarded by `PromptFramingGuardTest`, which renders every capability and scans the module's string literals with a test-scope copy of `PromptFraming`'s patterns. The persona briefings in `cognitive-profiles/` are your content: if you write your own, describe the character there too; the shipped ones still instruct in their grounding and echo layers.
 
 **What personality scales.** Besides resting points (mood baseline, thresholds, habituation rate), the agent's PID-5 facets now scale how strongly an appraised event is felt: `AppraisalWeights.negativeReactivity` (Anxiousness, Emotional Lability, Hostility, Depressivity) and `positiveReactivity` (Anhedonia, Withdrawal), derived in `CognitiveDerivationEngine` with the other appraisal weights and clamped to [0.5, 1.5], are applied to negative- and positive-valence emotion intensities after habituation as `1 − (1 − i)^g` (`ReactivityGain`). Mood push and regulation onset follow through the intensity. It works with any appraisal strategy and does not depend on the model reading the personality. An agent without facets, or with every facet at the midpoint, reacts exactly as before. `AppraisalWeights` keeps its five-argument constructor (neutral reactivity). Rules and labels: rationale §2.8.
 

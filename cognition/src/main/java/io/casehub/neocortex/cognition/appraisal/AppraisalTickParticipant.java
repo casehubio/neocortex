@@ -73,10 +73,22 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         standingContextSources.add(source);
     }
 
+    private volatile io.casehub.neocortex.cognition.character.@org.jspecify.annotations.Nullable EmergentLintGate lintGate;
+
+    /**
+     * The pipeline's run-time lint. Standing context is written by the host and reaches the
+     * appraisal sub-model as a description of the character, so it is linted as character text.
+     */
+    public void setLintGate(io.casehub.neocortex.cognition.character.@org.jspecify.annotations.Nullable EmergentLintGate gate) {
+        this.lintGate = gate;
+    }
+
     private @org.jspecify.annotations.Nullable String standingContext(String agentId, String tenantId) {
         var parts = new ArrayList<String>();
+        var gate = this.lintGate;
         for (var source : standingContextSources) {
             String text = source.describe(agentId, tenantId);
+            if (gate != null && !io.casehub.neocortex.cognition.character.ModuleCode.isOwn(source.getClass())) {gate.checkCharacterText("standing context " + source.getClass().getName(), text, null);}
             if (text != null && !text.isBlank()) {parts.add(text);}
         }
         return parts.isEmpty() ? null : String.join(" ", parts);

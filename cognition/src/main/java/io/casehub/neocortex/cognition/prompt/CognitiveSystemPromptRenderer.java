@@ -1,5 +1,6 @@
 package io.casehub.neocortex.cognition.prompt;
 
+import io.casehub.neocortex.cognition.character.CharacterSource;
 import io.casehub.neocortex.cognition.core.CognitionConfig;
 import io.casehub.eidos.api.AgentConstraint;
 import io.casehub.eidos.api.AgentDescriptor;
@@ -13,16 +14,46 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * The system prompt of a character run by the cognition pipeline.
+ *
+ * <p>In {@link CharacterSource#EMERGENT} mode (the default) it holds the character's name, the
+ * personality facets of its disposition profile as a description, its hard constraints (guardrails on
+ * the agent as software) and the description of the mind it has; no author text that tells the
+ * character who it is: the descriptor's briefing and voice are left out, and their presence is logged
+ * once per agent at INFO. In {@link CharacterSource#BRIEFED} mode it renders exactly what it rendered
+ * before the switch existed: the briefing, and with a voice the personality block and voice fields.
+ */
 public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
 
-    private final CognitionConfig config;
+    private static final System.Logger LOG = System.getLogger(CognitiveSystemPromptRenderer.class.getName());
 
+    private final CognitionConfig config;
+    private final CharacterSource source;
+    private final java.util.Set<String> noticed = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** An {@link CharacterSource#EMERGENT} renderer. */
     public CognitiveSystemPromptRenderer(CognitionConfig config) {
+        this(config, CharacterSource.EMERGENT);
+    }
+
+    public CognitiveSystemPromptRenderer(CognitionConfig config, CharacterSource source) {
         this.config = config;
+        this.source = java.util.Objects.requireNonNull(source, "source");
+        if (source == CharacterSource.BRIEFED) {
+            LOG.log(System.Logger.Level.INFO, "System prompt renderer running BRIEFED: descriptor briefings and voice reach the prompt");
+        }
+    }
+
+    public CharacterSource characterSource() {
+        return source;
     }
 
     @Override
     public RenderedPrompt render(AgentDescriptor descriptor, AgentPromptContext context) {
+        if (source == CharacterSource.EMERGENT) {
+            return renderEmergent(descriptor);
+        }
         var sb = new StringBuilder();
 
         sb.append("# ").append(descriptor.name()).append("\n\n");
@@ -56,6 +87,34 @@ public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
             }
         }
 
+        appendHardConstraintsAndMind(sb, descriptor);
+        var content = sb.toString().stripTrailing();
+        var hash    = shortHash(content);
+        return new RenderedPrompt(content, RenderFormat.MARKDOWN, hash, hash, false);
+    }
+
+    private RenderedPrompt renderEmergent(AgentDescriptor descriptor) {
+        boolean hasBriefing = descriptor.briefing() != null && !descriptor.briefing().isBlank();
+        if ((hasBriefing || descriptor.voice() != null) && noticed.add(descriptor.agentId() + "\u0000" + descriptor.tenancyId())) {
+            LOG.log(System.Logger.Level.INFO,
+                    "Character source EMERGENT: agent {0} has {1}; left out of the system prompt",
+                    descriptor.agentId(),
+                    hasBriefing && descriptor.voice() != null ? "a briefing and a voice"
+                            : hasBriefing ? "a briefing" : "a voice");
+        }
+        var sb = new StringBuilder();
+        sb.append("# ").append(descriptor.name()).append("\n\n");
+        if (descriptor.disposition() != null && descriptor.disposition().dispositionProfile() != null
+            && !descriptor.disposition().dispositionProfile().isEmpty()) {
+            renderPersonality(sb, descriptor.disposition());
+        }
+        appendHardConstraintsAndMind(sb, descriptor);
+        var content = sb.toString().stripTrailing();
+        var hash    = shortHash(content);
+        return new RenderedPrompt(content, RenderFormat.MARKDOWN, hash, hash, false);
+    }
+
+    private void appendHardConstraintsAndMind(StringBuilder sb, AgentDescriptor descriptor) {
         var hardConstraints = descriptor.constraints() != null
                               ? descriptor.constraints().stream()
                                           .filter(c -> c.severity() == ConstraintSeverity.HARD)
@@ -71,10 +130,6 @@ public class CognitiveSystemPromptRenderer implements SystemPromptRenderer {
 
         sb.append("## Your Mind\n\n");
         sb.append(CognitivePreambleGenerator.generate(config)).append("\n");
-
-        var content = sb.toString().stripTrailing();
-        var hash    = shortHash(content);
-        return new RenderedPrompt(content, RenderFormat.MARKDOWN, hash, hash, false);
     }
 
     private static void renderPersonality(StringBuilder sb, io.casehub.eidos.api.AgentDisposition disposition) {

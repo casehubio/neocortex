@@ -23,6 +23,15 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * The composition root of the <b>briefed</b> stream of character: a character that is told who it is
+ * by a written brief ({@link BriefingCapability}: identity, grounding, echo) and uses the cognitive
+ * models for its goals, motivation, memories and learning, but not emergent emotion (per-turn
+ * appraisal, mood, regulation and coping), which is left out for its cost. Its briefing section is the
+ * one place in this module where a prompt may instruct; every other section describes state. The
+ * emergent stream, where a character is never briefed and comes from memories, emotions and
+ * personality facets, is the {@code cognition} module's {@code CognitionCore}.
+ */
 public class CognitiveAvatar implements CognitivePromptSource {
 
     private final CognitiveDefaults profile;

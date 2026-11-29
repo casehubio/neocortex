@@ -87,7 +87,10 @@ public class ShadowArchetypePromptSection implements CognitionPromptRenderer {
             var family = resolveArchetypeFamily(context.agentId(), context.tenantId());
             if (family.isPresent()) {
                 archetypeResolved = true;
-                sb.append("\nYou are a ").append(capitalise(family.get())).append(". These shifts are your current felt reality.\n");
+                // Was "You are a <Family>.": an identity statement. The family comes from the seeded
+                // personality profile; it is described, not asserted as who the character is.
+                sb.append("\nYour personality has the shape of the ").append(capitalise(family.get()))
+                  .append(" archetype. These shifts are your current felt reality.\n");
             }
         }
 

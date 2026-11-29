@@ -70,6 +70,14 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+/**
+ * The composition root of the <b>emergent</b> stream of character: a character that gets everything
+ * from its memories, emotions and personality facets and is never told who it is. In the default
+ * {@link io.casehub.neocortex.cognition.character.CharacterSource#EMERGENT} mode no author briefing,
+ * voice, archetype or soft constraint reaches any prompt this module builds; see
+ * {@link #setCharacterSource} for the BRIEFED opt-in and {@link #emergentLintGate()} for the run-time
+ * lint. The briefed stream is {@code cognitive-runtime} ({@code CognitiveAvatar}).
+ */
 public class CognitionCore implements io.casehub.neocortex.cognition.prompt.CognitiveLifecycle, io.casehub.neocortex.cognition.trace.CognitionStateProvider {
 
     private static final System.Logger LOG =
@@ -116,6 +124,14 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
     private final @Nullable ReflectionRetrievalOrchestrator reflectionOrchestrator;
     private final @Nullable InnerLifeOrchestrator innerLife;
     private final @Nullable ConsolidationMediator consolidationMediator;
+
+    /**
+     * Which kind of character this pipeline runs ({@link io.casehub.neocortex.cognition.character.CharacterSource})
+     * and its run-time lint. EMERGENT by default: no author briefing, voice, archetype or soft constraint
+     * reaches any prompt; the lint policy comes from {@code casehub.cognition.emergent-lint} (WARN when unset).
+     */
+    private final io.casehub.neocortex.cognition.character.EmergentLintGate lintGate =
+            io.casehub.neocortex.cognition.character.EmergentLintGate.defaults();
 
     /**
      * What one agent's last tick left behind for prompt assembly. Immutable, so a reader sees
@@ -263,6 +279,10 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         this.goals = goals;
         this.memoryHygiene = memoryHygiene;
         this.innerLife = config.innerLifeEnabled() ? innerLife : null;
+        if (this.innerLife != null) {
+            this.innerLife.setCharacterSource(lintGate.source());
+            this.innerLife.setLintGate(lintGate);
+        }
         this.config = config;
         this.mindMapStore = mindMapStore;
         this.needTierMapping = (needTierMappingProvider != null ? needTierMappingProvider : NeedTierMappingProvider.empty()).tierMapping();
@@ -339,6 +359,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                      @Nullable String targetAgentId,
                      io.casehub.neocortex.cognition.regulation.@Nullable RegulationContext regulationContext) {
         int tickNumber = tickCounter.incrementAndGet();
+        lintGate.noticeInputs(descriptor);
         var tickEventRef = io.casehub.neocortex.cognition.journal.EventRef.tick(tickNumber);
         if (cognitiveJournal instanceof ScopedCognitiveJournal scoped) scoped.beginScope(e -> true);
         try {
@@ -943,6 +964,13 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         out.add(CapabilityStatus.unflagged("journal", cognitiveJournal != io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP, "per-tick cognitive journal"));
         out.add(CapabilityStatus.unflagged("snapshot-store", pipelineSnapshotStore != null, "per-tick pipeline snapshots"));
         out.add(CapabilityStatus.unflagged("cache-eviction", cacheEvictionScheduler != null, "idle-state eviction"));
+        boolean emergent = lintGate.emergent();
+        out.add(CapabilityStatus.unflagged("character-source", true, emergent
+                ? "EMERGENT: no author briefing, voice, archetype or soft constraint in any prompt; character from memories, emotions and personality facets"
+                : "BRIEFED: descriptor briefing, voice and soft constraints reach the prompts (opt-in)"));
+        out.add(CapabilityStatus.unflagged("emergent-lint", lintGate.active(), emergent
+                ? "policy " + lintGate.policy() + ": host sections, standing context and inner-life prompts checked for briefing and scripting"
+                : "not applied in BRIEFED mode"));
         return List.copyOf(out);
     }
 
@@ -1094,7 +1122,9 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         var lastConsolidationArtifacts = agentView != null ? agentView.consolidationArtifacts() : null;
         String lastAgentId = agentView != null ? agentView.agentId() : null;
         String lastTenantId = agentView != null ? agentView.tenantId() : null;
-        if (desc != null && desc.constraints() != null && !desc.constraints().isEmpty()) {
+        // Soft constraints are author rules for how the character behaves: briefed characters only.
+        if (lintGate.source() == io.casehub.neocortex.cognition.character.CharacterSource.BRIEFED
+            && desc != null && desc.constraints() != null && !desc.constraints().isEmpty()) {
             var softConstraints = desc.constraints().stream()
                                       .filter(c -> c.severity() != ConstraintSeverity.HARD)
                                       .toList();
@@ -1191,6 +1221,16 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
         if (sectionCustomizer != null) {
             sections = new ArrayList<>(sectionCustomizer.apply(sections));
         }
+        if (lintGate.active()) {
+            // Sections a host added through a customizer are checked for briefing and scripting when
+            // rendered; the module's own sections are fixed wording over state, linted by its tests.
+            final AgentDescriptor lintDescriptor = desc;
+            var linted = new ArrayList<CognitionPromptRenderer>(sections.size());
+            for (var section : sections) {
+                linted.add(lintHostSections(section, () -> lintDescriptor));
+            }
+            sections = linted;
+        }
         if (config.directivePrompts()) {
             return sections.stream()
                 .map(DirectiveSection::wrap)
@@ -1199,6 +1239,60 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 .toList();
         }
         return sections;
+    }
+
+    /**
+     * The section with every host-contributed renderer inside it wrapped by the lint, keeping the
+     * module's own wrappers (entity rendering, directive preface) outermost.
+     */
+    private CognitionPromptRenderer lintHostSections(CognitionPromptRenderer section,
+                                                     java.util.function.Supplier<@Nullable AgentDescriptor> descriptor) {
+        if (section instanceof io.casehub.neocortex.cognition.character.EmergentLintGate.LintedSection) {return section;}
+        if (section instanceof DirectiveSection ds) {
+            var inner = lintHostSections(ds.delegate(), descriptor);
+            return inner == ds.delegate() ? section : DirectiveSection.wrap(inner);
+        }
+        if (section instanceof io.casehub.neocortex.cognition.prompt.EntityRenderingSection ers) {
+            var inner = lintHostSections(ers.delegate(), descriptor);
+            return inner == ers.delegate() ? section
+                    : new io.casehub.neocortex.cognition.prompt.EntityRenderingSection(inner, ers.identityLookup());
+        }
+        return io.casehub.neocortex.cognition.character.ModuleCode.isOwn(section.getClass())
+               ? section : lintGate.lintHostSection(section, descriptor);
+    }
+
+    /**
+     * Sets which kind of character this pipeline runs. EMERGENT (the default): the character comes
+     * from memories, emotions and personality facets, and no author briefing, voice, archetype or soft
+     * constraint reaches any prompt this module builds. BRIEFED: those reach the prompts as before.
+     * Propagates to the inner-life orchestrator; logs once at INFO when set to BRIEFED.
+     */
+    public void setCharacterSource(io.casehub.neocortex.cognition.character.CharacterSource source) {
+        lintGate.setSource(source);
+        if (innerLife != null) {innerLife.setCharacterSource(source);}
+        if (source == io.casehub.neocortex.cognition.character.CharacterSource.BRIEFED) {
+            System.getLogger(CognitionCore.class.getName()).log(System.Logger.Level.INFO,
+                    "Cognition pipeline running BRIEFED: descriptor briefings, voice and soft constraints reach the prompts; the emergent lint is not applied");
+        }
+    }
+
+    public io.casehub.neocortex.cognition.character.CharacterSource characterSource() {
+        return lintGate.source();
+    }
+
+    /** The run-time lint policy for EMERGENT mode (OFF / WARN / FAIL). */
+    public void setEmergentLint(io.casehub.neocortex.cognition.character.LintPolicy policy) {
+        lintGate.setPolicy(policy);
+    }
+
+    /** The pipeline's run-time lint, for host code that assembles prompts of its own. */
+    public io.casehub.neocortex.cognition.character.EmergentLintGate emergentLintGate() {
+        return lintGate;
+    }
+
+    /** A system-prompt renderer in this pipeline's character source. */
+    public io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer systemPromptRenderer() {
+        return new io.casehub.neocortex.cognition.prompt.CognitiveSystemPromptRenderer(config, lintGate.source());
     }
 
     public void setSectionCustomizer(UnaryOperator<List<CognitionPromptRenderer>> customizer) {
@@ -1214,6 +1308,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
 
     public void setAppraisalParticipant(AppraisalTickParticipant appraisalParticipant) {
         this.appraisalParticipant = appraisalParticipant;
+        if (appraisalParticipant != null) {appraisalParticipant.setLintGate(lintGate);}
     }
 
     public @Nullable AppraisalTickParticipant appraisalParticipant() {
@@ -1242,6 +1337,7 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
                 salienceStrategy, appraisalStrategy, drives, mood, effectiveDefaults, config, mindMapStore,
                 io.casehub.neocortex.cognition.appraisal.AppraisalThresholds.defaults(), situationClassifier);
         this.appraisalParticipant.setClock(clock);
+        this.appraisalParticipant.setLintGate(lintGate);
         if (appraisalStrategy instanceof io.casehub.neocortex.cognition.appraisal.LlmAppraisalStrategy llm) {
             // The onset it stamps on each emotion is read by fading and prospect settling.
             llm.setClock(clock);
@@ -2444,6 +2540,8 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     private void safeRun(Runnable action) {
         try {
             action.run();
+        } catch (io.casehub.neocortex.cognition.character.EmergentLintException e) {
+            throw e;   // the emergent lint at FAIL refuses the prompt; never swallowed
         } catch (Exception e) {
             LOG.log(System.Logger.Level.WARNING, "Orchestrator operation failed", e);
         }
@@ -2452,6 +2550,8 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
     private <T> T safeCall(java.util.function.Supplier<T> action) {
         try {
             return action.get();
+        } catch (io.casehub.neocortex.cognition.character.EmergentLintException e) {
+            throw e;   // the emergent lint at FAIL refuses the prompt; never swallowed
         } catch (Exception e) {
             LOG.log(System.Logger.Level.WARNING, "Orchestrator operation failed", e);
             return null;
