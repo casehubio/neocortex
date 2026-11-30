@@ -1197,15 +1197,18 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                         ? effectiveDefaults.forAgentOrDefaults(tenantId, agentId).moodBaseline().arousal() : 0.0;
                 return java.util.Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(moodState.arousal(), baseline));
             };
-            java.util.function.Supplier<java.util.Map<String, java.util.Set<String>>> competitionAcc = () -> {
-                if (regulationCapsEngine == null) return java.util.Map.of();
+            java.util.Map<String, java.util.Set<String>> competitionMap;
+            if (regulationCapsEngine != null) {
                 var groups = new java.util.HashMap<String, java.util.Set<String>>();
                 for (var group : regulationCapsEngine.topology().competitionGroups()) {
                     var memberSet = new java.util.HashSet<>(group.members());
                     for (String member : group.members()) groups.put(member, memberSet);
                 }
-                return groups;
-            };
+                competitionMap = java.util.Map.copyOf(groups);
+            } else {
+                competitionMap = java.util.Map.of();
+            }
+            java.util.function.Supplier<java.util.Map<String, java.util.Set<String>>> competitionAcc = () -> competitionMap;
             sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant, null,
                     classificationAcc, arousalAcc, competitionAcc, habitConfig));
         }

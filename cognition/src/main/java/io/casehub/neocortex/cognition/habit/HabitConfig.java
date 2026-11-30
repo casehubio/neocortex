@@ -6,10 +6,9 @@ public record HabitConfig(
         double arousalOnset,
         double arousalWidth,
         double automaticBand,
-        double pullBand,
-        double fingerprintRetention
+        double pullBand
 ) {
     public static HabitConfig defaults() {
-        return new HabitConfig(false, 10, 0.3, 0.3, 0.7, 0.3, 0.85);
+        return new HabitConfig(false, 10, 0.3, 0.3, 0.7, 0.3);
     }
 }

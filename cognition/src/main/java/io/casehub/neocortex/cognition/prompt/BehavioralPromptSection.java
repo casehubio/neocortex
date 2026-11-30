@@ -72,23 +72,31 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private void renderHabitPath(CognitionRenderContext context, Map<String, Double> currentVector,
                                  List<MindMapNode> tendencyNodes, StringBuilder sb, Set<String> renderedCapsNodeIds) {
-        String dominantInput = currentVector.entrySet().stream()
-                                            .max(Map.Entry.comparingByValue())
-                                            .map(Map.Entry::getKey).orElse(null);
-        if (dominantInput == null) {return;}
+        List<String> dominantInputs = new java.util.ArrayList<>();
+        currentVector.entrySet().stream()
+                     .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+                     .forEach(e -> {
+                         if (dominantInputs.isEmpty() || e.getValue() > 0.5) {
+                             dominantInputs.add(e.getKey());
+                         }
+                     });
+        if (dominantInputs.isEmpty()) {return;}
 
         ArousalContext arousal = arousalAccessor != null
                                  ? arousalAccessor.apply(context.agentId(), context.tenantId()).orElse(new ArousalContext(0, 0))
                                  : new ArousalContext(0, 0);
 
-        List<MindMapNode> habitCandidates = mindMapStore.search(
-                                                                MindMapQuery.of(context.tenantId(), 100)
-                                                                            .withType(SubgraphTypes.BEHAVIORAL)
-                                                                            .withPropertyFilter("agent-id", context.agentId())
-                                                                            .withPropertyFilter("dominant-input", dominantInput))
-                                                        .stream()
-                                                        .filter(n -> n.traits().contains("CapsGenerated"))
-                                                        .toList();
+        List<MindMapNode> habitCandidates = new java.util.ArrayList<>();
+        for (String dominantInput : dominantInputs) {
+            habitCandidates.addAll(mindMapStore.search(
+                                                       MindMapQuery.of(context.tenantId(), 100)
+                                                                   .withType(SubgraphTypes.BEHAVIORAL)
+                                                                   .withPropertyFilter("agent-id", context.agentId())
+                                                                   .withPropertyFilter("dominant-input", dominantInput))
+                                               .stream()
+                                               .filter(n -> n.traits().contains("CapsGenerated"))
+                                               .toList());
+        }
 
         Map<String, Double>      reliabilities = new LinkedHashMap<>();
         Map<String, MindMapNode> bestByOutput  = new LinkedHashMap<>();

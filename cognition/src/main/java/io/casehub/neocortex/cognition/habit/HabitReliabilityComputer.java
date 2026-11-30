@@ -9,12 +9,14 @@ public final class HabitReliabilityComputer {
     private HabitReliabilityComputer() {}
 
     public static Map<String, Double> parseFingerprint(String fingerprint) {
-        if (fingerprint == null || fingerprint.isEmpty()) return Collections.emptyMap();
+        if (fingerprint == null || fingerprint.isEmpty()) {return Collections.emptyMap();}
         var result = new LinkedHashMap<String, Double>();
         for (String part : fingerprint.split("\\|")) {
             int colon = part.lastIndexOf(':');
             if (colon > 0 && colon < part.length() - 1) {
-                result.put(part.substring(0, colon), Double.parseDouble(part.substring(colon + 1)));
+                try {
+                    result.put(part.substring(0, colon), Double.parseDouble(part.substring(colon + 1)));
+                } catch (NumberFormatException ignored) {}
             }
         }
         return Collections.unmodifiableMap(result);

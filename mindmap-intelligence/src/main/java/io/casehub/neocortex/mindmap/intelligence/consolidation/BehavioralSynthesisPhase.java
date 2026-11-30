@@ -876,7 +876,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
             for (String part : stored.split("\\|")) {
                 int colon = part.lastIndexOf(':');
                 if (colon > 0 && colon < part.length() - 1) {
-                    current.put(part.substring(0, colon), Double.parseDouble(part.substring(colon + 1)));
+                    try {
+                        current.put(part.substring(0, colon), Double.parseDouble(part.substring(colon + 1)));
+                    } catch (NumberFormatException ignored) { }
                 }
             }
         }
