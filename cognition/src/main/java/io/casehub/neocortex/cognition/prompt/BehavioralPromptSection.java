@@ -2,6 +2,9 @@ package io.casehub.neocortex.cognition.prompt;
 
 import io.casehub.neocortex.cognition.gut.GutFeeling;
 import io.casehub.neocortex.cognition.gut.GutFeelingParticipant;
+import io.casehub.neocortex.cognition.habit.ArousalContext;
+import io.casehub.neocortex.cognition.habit.HabitConfig;
+import io.casehub.neocortex.cognition.habit.HabitReliabilityComputer;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
@@ -9,12 +12,24 @@ import io.casehub.neocortex.mindmap.SubgraphTypes;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
 
 public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private final           MindMapStore          mindMapStore;
     private final @Nullable GutFeelingParticipant gutFeelingParticipant;
     private final @Nullable PromptRenderingConfig config;
+    private final @Nullable BiFunction<String, String, Optional<Map<String, Double>>> classificationAccessor;
+    private final @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor;
+    private final @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor;
+    private final           HabitConfig habitConfig;
 
     public BehavioralPromptSection(MindMapStore mindMapStore) {
         this(mindMapStore, null, null);
@@ -28,9 +43,23 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     public BehavioralPromptSection(MindMapStore mindMapStore,
                                    @Nullable GutFeelingParticipant gutFeelingParticipant,
                                    @Nullable PromptRenderingConfig config) {
-        this.mindMapStore          = mindMapStore;
-        this.gutFeelingParticipant = gutFeelingParticipant;
-        this.config                = config;
+        this(mindMapStore, gutFeelingParticipant, config, null, null, null, HabitConfig.defaults());
+    }
+
+    public BehavioralPromptSection(MindMapStore mindMapStore,
+                                   @Nullable GutFeelingParticipant gutFeelingParticipant,
+                                   @Nullable PromptRenderingConfig config,
+                                   @Nullable BiFunction<String, String, Optional<Map<String, Double>>> classificationAccessor,
+                                   @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor,
+                                   @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor,
+                                   HabitConfig habitConfig) {
+        this.mindMapStore            = mindMapStore;
+        this.gutFeelingParticipant   = gutFeelingParticipant;
+        this.config                  = config;
+        this.classificationAccessor  = classificationAccessor;
+        this.arousalAccessor         = arousalAccessor;
+        this.competitionGroupAccessor = competitionGroupAccessor;
+        this.habitConfig             = habitConfig;
     }
 
     private double minStrength()         {return config != null ? config.behavioralMinStrength() : 0.1;}
@@ -41,17 +70,125 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private double trendDelta()          {return config != null ? config.behavioralTrendDelta() : 0.05;}
 
+    private void renderHabitPath(CognitionRenderContext context, Map<String, Double> currentVector,
+                                 List<MindMapNode> tendencyNodes, StringBuilder sb, Set<String> renderedCapsNodeIds) {
+        String dominantInput = currentVector.entrySet().stream()
+                                            .max(Map.Entry.comparingByValue())
+                                            .map(Map.Entry::getKey).orElse(null);
+        if (dominantInput == null) {return;}
+
+        ArousalContext arousal = arousalAccessor != null
+                                 ? arousalAccessor.apply(context.agentId(), context.tenantId()).orElse(new ArousalContext(0, 0))
+                                 : new ArousalContext(0, 0);
+
+        List<MindMapNode> habitCandidates = mindMapStore.search(
+                                                                MindMapQuery.of(context.tenantId(), 100)
+                                                                            .withType(SubgraphTypes.BEHAVIORAL)
+                                                                            .withPropertyFilter("agent-id", context.agentId())
+                                                                            .withPropertyFilter("dominant-input", dominantInput))
+                                                        .stream()
+                                                        .filter(n -> n.traits().contains("CapsGenerated"))
+                                                        .toList();
+
+        Map<String, Double>      reliabilities = new LinkedHashMap<>();
+        Map<String, MindMapNode> bestByOutput  = new LinkedHashMap<>();
+
+        for (MindMapNode node : habitCandidates) {
+            String capsNodeId  = node.property("caps-node-id").orElse("");
+            int    sourceCount = parseInt(node, "source-count");
+            double strength    = parseDouble(node, "strength");
+            String fingerprint = node.property(
+                                             io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.SITUATION_FINGERPRINT)
+                                     .orElse(null);
+
+            double reliability = HabitReliabilityComputer.compute(
+                    currentVector, fingerprint, sourceCount, strength, arousal, habitConfig);
+
+            if (reliability >= habitConfig.pullBand()) {
+                Double existing = reliabilities.get(capsNodeId);
+                if (existing == null || reliability > existing) {
+                    reliabilities.put(capsNodeId, reliability);
+                    bestByOutput.put(capsNodeId, node);
+                }
+            }
+        }
+
+        Map<String, Set<String>> groups = competitionGroupAccessor != null
+                                          ? competitionGroupAccessor.get() : Map.of();
+
+        for (var entry : bestByOutput.entrySet()) {
+            String capsNodeId  = entry.getKey();
+            double reliability = reliabilities.get(capsNodeId);
+
+            boolean capped = isCompetitionCapped(capsNodeId, groups, tendencyNodes);
+            if (capped) {
+                reliability = Math.min(reliability, habitConfig.automaticBand() - 0.01);
+            }
+
+            if (!sb.isEmpty()) {sb.append(" ");}
+            sb.append(renderHabitEntry(capsNodeId, reliability, capped, groups, tendencyNodes));
+            renderedCapsNodeIds.add(capsNodeId);
+        }
+    }
+
+    private boolean isCompetitionCapped(String capsNodeId, Map<String, Set<String>> groups,
+                                        List<MindMapNode> tendencyNodes) {
+        Set<String> rivals = groups.getOrDefault(capsNodeId, Set.of());
+        if (rivals.isEmpty()) {return false;}
+        for (MindMapNode tendency : tendencyNodes) {
+            String tendencyCapsId = tendency.property("caps-node-id").orElse("");
+            if (rivals.contains(tendencyCapsId)
+                && "true".equals(tendency.property(
+                                                 io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE)
+                                         .orElse(null))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String renderHabitEntry(String capsNodeId, double reliability, boolean capped,
+                                    Map<String, Set<String>> groups, List<MindMapNode> tendencyNodes) {
+        String response = capsNodeId.replace('_', ' ');
+        if (reliability >= habitConfig.automaticBand()) {
+            return "Without thinking, you " + response
+                   + " — this is automatic, a pattern from many similar moments.";
+        }
+        if (capped) {
+            String winner = findCompetitionWinner(capsNodeId, groups, tendencyNodes);
+            return "You feel a pull toward " + response
+                   + ", though your stronger tendency is toward " + winner.replace('_', ' ') + ".";
+        }
+        return "You feel a familiar pull toward " + response + " — you've been here before.";
+    }
+
+    private String findCompetitionWinner(String capsNodeId, Map<String, Set<String>> groups,
+                                         List<MindMapNode> tendencyNodes) {
+        Set<String> rivals = groups.getOrDefault(capsNodeId, Set.of());
+        return tendencyNodes.stream()
+                            .filter(n -> rivals.contains(n.property("caps-node-id").orElse("")))
+                            .filter(n -> "true".equals(n.property(
+                                                                io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE)
+                                                        .orElse(null)))
+                            .max(Comparator.comparingDouble(n -> parseDouble(n, "strength")))
+                            .map(n -> n.property("caps-node-id").orElse(""))
+                            .orElse("");
+    }
+
+    private static int parseInt(MindMapNode node, String property) {
+        return node.property(property).map(Integer::parseInt).orElse(0);
+    }
+
+
     @Override
     public @Nullable String render(CognitionRenderContext context) {
-        var attractors = mindMapStore.search(
+        var tendencyNodes = mindMapStore.search(
                                              MindMapQuery.of(context.tenantId(), 100)
                                                          .withType(SubgraphTypes.BEHAVIORAL))
                                      .stream()
                                      .filter(n -> n.traits().contains("CapsGenerated"))
                                      .filter(n -> context.agentId().equals(n.property("agent-id").orElse(null)))
                                      .filter(n -> parseDouble(n, "strength") > minStrength())
-                                     // Consolidation ranks attractors and drops members of the same
-                                     // competition group; an attractor it excluded is not shown.
                                      .filter(n -> !"false".equals(n.property(io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.PROMPT_ELIGIBLE).orElse(null)))
                                      .sorted(Comparator.<MindMapNode, Integer>comparing(n -> {
                                                            String cat = n.property("category").orElse("");
@@ -62,9 +199,18 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                      .toList();
 
         var sb = new StringBuilder();
-        for (int i = 0; i < attractors.size(); i++) {
-            if (i > 0) {sb.append(" ");}
-            sb.append(renderAttractor(attractors.get(i)));
+        Set<String> renderedCapsNodeIds = new HashSet<>();
+
+        if (habitConfig.enabled() && classificationAccessor != null) {
+            classificationAccessor.apply(context.agentId(), context.tenantId())
+                .ifPresent(currentVector -> renderHabitPath(context, currentVector, tendencyNodes, sb, renderedCapsNodeIds));
+        }
+
+        for (MindMapNode attractor : tendencyNodes) {
+            String capsNodeId = attractor.property("caps-node-id").orElse("");
+            if (renderedCapsNodeIds.contains(capsNodeId)) continue;
+            if (!sb.isEmpty()) sb.append(" ");
+            sb.append(renderAttractor(attractor));
         }
 
         if (gutFeelingParticipant != null) {

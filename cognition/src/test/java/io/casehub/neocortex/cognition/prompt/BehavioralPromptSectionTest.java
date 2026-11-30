@@ -10,12 +10,12 @@ import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import java.util.List;
 
 class BehavioralPromptSectionTest {
 
@@ -558,4 +558,130 @@ class BehavioralPromptSectionTest {
     }
 
 
+    @Test
+    void habitAutomatic_whenHighReliability() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "15", "dominant-input", "physical_threat",
+                                       "situation-fingerprint", "physical_threat:0.80|powerlessness:0.55")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.85));
+
+        var rendered = habitSection.render(context);
+        assertThat(rendered).isNotNull();
+        assertThat(rendered).containsIgnoringCase("without thinking");
+        assertThat(rendered).containsIgnoringCase("freeze");
+    }
+
+    @Test
+    void habitPullToward_whenModerateReliability() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.75", "agent-id", "agent1",
+                                       "source-count", "8", "dominant-input", "physical_threat",
+                                       "situation-fingerprint", "physical_threat:0.80|powerlessness:0.55")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.75, "rejection", 0.40)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.85));
+
+        var rendered = habitSection.render(context);
+        assertThat(rendered).isNotNull();
+        assertThat(rendered).containsIgnoringCase("familiar pull");
+    }
+
+    @Test
+    void noHabit_whenHighArousal() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "15", "dominant-input", "physical_threat",
+                                       "situation-fingerprint", "physical_threat:0.80")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.80)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.9, 0.1)),
+                                                       () -> Map.of(),
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.85));
+
+        var rendered = habitSection.render(context);
+        if (rendered != null) {
+            assertThat(rendered).doesNotContainIgnoringCase("without thinking");
+            assertThat(rendered).doesNotContainIgnoringCase("familiar pull");
+        }
+    }
+
+    @Test
+    void habitDisabled_noHabitRendering() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "15", "dominant-input", "physical_threat",
+                                       "prompt-eligible", "true",
+                                       "situation-fingerprint", "physical_threat:0.80")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.80)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       io.casehub.neocortex.cognition.habit.HabitConfig.defaults());
+
+        var rendered = habitSection.render(context);
+        assertThat(rendered).isNotNull();
+        assertThat(rendered).doesNotContainIgnoringCase("without thinking");
+        assertThat(rendered).containsIgnoringCase("deeply ingrained");
+    }
+
+    @Test
+    void habitDeduplication_habitFramingTakesPrecedence() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "15", "dominant-input", "physical_threat",
+                                       "prompt-eligible", "true",
+                                       "situation-fingerprint", "physical_threat:0.80|powerlessness:0.55")),
+                      "t1");
+
+        var habitSection = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.85));
+
+        var rendered = habitSection.render(context);
+        assertThat(rendered).isNotNull();
+        assertThat(rendered).containsIgnoringCase("without thinking");
+        assertThat(rendered).doesNotContainIgnoringCase("deeply ingrained");
+    }
 }
