@@ -59,13 +59,11 @@ import io.casehub.platform.agent.AgentSessionInit;
 import io.casehub.platform.agent.session.SessionPipeline;
 import org.jspecify.annotations.Nullable;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
@@ -194,7 +192,13 @@ private volatile           io.casehub.neocortex.cognition.personality.@org.jspec
 private volatile @org.jspecify.annotations.Nullable CacheEvictionScheduler                                                                     cacheEvictionScheduler;
 private volatile @org.jspecify.annotations.Nullable Consumer<String>                                                                           tenantRegistrar;
 private volatile io.casehub.neocortex.cognition.interaction.@org.jspecify.annotations.Nullable InteractionDynamics                   interactionDynamics;
-private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                                curiosityDriveForDynamics;
+private volatile io.casehub.neocortex.cognition.habit.HabitConfig                                                                    habitConfig = io.casehub.neocortex.cognition.habit.HabitConfig.defaults();
+
+    public void setHabitConfig(io.casehub.neocortex.cognition.habit.HabitConfig config) {
+        this.habitConfig = config;
+    }
+
+    private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                                curiosityDriveForDynamics;
 
 
     private final java.util.concurrent.atomic.AtomicLong moodSuccess = new java.util.concurrent.atomic.AtomicLong();
@@ -1184,7 +1188,26 @@ private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.
             sections.add(new NeedsPyramidPromptSection(mindMapStore, needTierMapping));
         }
         if (config.behavioralEnabled() && mindMapStore != null) {
-            sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant));
+            java.util.function.BiFunction<String, String, java.util.Optional<java.util.Map<String, Double>>> classificationAcc =
+                    appraisalParticipant != null ? appraisalParticipant::freshInputActivations : (a, t) -> java.util.Optional.empty();
+            java.util.function.BiFunction<String, String, java.util.Optional<io.casehub.neocortex.cognition.habit.ArousalContext>> arousalAcc = (agentId, tenantId) -> {
+                var moodState = mood.currentMood(agentId, tenantId).orElse(null);
+                if (moodState == null) return java.util.Optional.empty();
+                double baseline = effectiveDefaults != null
+                        ? effectiveDefaults.forAgentOrDefaults(tenantId, agentId).moodBaseline().arousal() : 0.0;
+                return java.util.Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(moodState.arousal(), baseline));
+            };
+            java.util.function.Supplier<java.util.Map<String, java.util.Set<String>>> competitionAcc = () -> {
+                if (regulationCapsEngine == null) return java.util.Map.of();
+                var groups = new java.util.HashMap<String, java.util.Set<String>>();
+                for (var group : regulationCapsEngine.topology().competitionGroups()) {
+                    var memberSet = new java.util.HashSet<>(group.members());
+                    for (String member : group.members()) groups.put(member, memberSet);
+                }
+                return groups;
+            };
+            sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant, null,
+                    classificationAcc, arousalAcc, competitionAcc, habitConfig));
         }
         if (config.dissonanceEnabled() && dissonancePhase != null && lastAgentId != null) {
             var tensions = dissonancePhase.activeTensionSnapshots(lastAgentId, lastTenantId);

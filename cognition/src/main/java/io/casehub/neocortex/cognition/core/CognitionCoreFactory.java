@@ -110,6 +110,9 @@ public class CognitionCoreFactory {
     Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.RecurringThoughtPhase>       recurringThought;
     @Inject
     Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.EdgeInferencePhase>          edgeInference;
+    @Inject
+    Instance<io.casehub.neocortex.cognition.habit.HabitConfig>                                    habitConfig;
+
 
     /**
      * The readers of experience memories among the consolidation phases this application runs (the
@@ -279,6 +282,9 @@ public class CognitionCoreFactory {
         }
         if (pipelineSnapshotStore != null && pipelineSnapshotStore.isResolvable()) {
             core.configurePipelineSnapshotStore(pipelineSnapshotStore.get());
+        }
+        if (habitConfig != null && habitConfig.isResolvable()) {
+            core.setHabitConfig(habitConfig.get());
         }
         return core;
     }
