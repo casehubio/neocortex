@@ -302,7 +302,7 @@ BehavioralPromptSection gains three constructor dependencies following the estab
 
 ### 9.2 Integration Tests
 
-- BehavioralSynthesisPhase: verify fingerprint property written alongside existing properties
+- BehavioralSynthesisPhase: verify fingerprint property written alongside existing properties; verify per-experience fingerprint sourcing — when a consolidation batch contains experiences with different dominant-inputs, each BEHAVIORAL node's fingerprint uses only classifications whose dominant-input matches the node's key, not the batch composite
 - BehavioralPromptSection: verify two-path rendering, deduplication, competition group capping
 
 ### 9.3 Longitudinal Tests
@@ -315,7 +315,7 @@ BehavioralPromptSection gains three constructor dependencies following the estab
 
 ### 9.4 Empirical Validation
 
-Three limitations identified during review (D7) require empirical validation:
+Four limitations identified during review require empirical validation:
 1. **Sparsity sensitivity:** Most situations activate 3-5 of ~40 input nodes. Cosine similarity may be insensitive to secondary activation shape. Validate against longitudinal test distributions.
 2. **Classifier consistency:** LLM-based classification may produce varying activation vectors for similar situations. Validate that fingerprint EMA averaging smooths this noise.
 3. **Granularity:** Contextually different situations (confrontation with stranger vs. close friend) may produce identical activation vectors. Validate whether dominant-input + fingerprint provides sufficient discrimination.
