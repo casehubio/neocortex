@@ -2,14 +2,13 @@ package io.casehub.neocortex.mindmap.intelligence.consolidation;
 
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsAttractor;
-import io.casehub.neocortex.caps.CapsConnection;
 import io.casehub.neocortex.caps.CapsEngine;
 import io.casehub.neocortex.caps.CapsNode;
-import io.casehub.neocortex.caps.NodeType;
 import io.casehub.neocortex.caps.ClassificationContext;
 import io.casehub.neocortex.caps.ClassificationResult;
 import io.casehub.neocortex.caps.ConvergenceType;
 import io.casehub.neocortex.caps.DriveCompetitionDetector;
+import io.casehub.neocortex.caps.NodeType;
 import io.casehub.neocortex.caps.SituationActivation;
 import io.casehub.neocortex.caps.SituationClassifier;
 import io.casehub.neocortex.caps.WeightUpdateContext;
@@ -68,6 +67,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
      * learned from all the observations it held.
      */
     public static final String CAPS_PROCESSED_COUNT = "caps-processed-count";
+    public static final String SITUATION_FINGERPRINT = "situation-fingerprint";
+    private static final double DEFAULT_FINGERPRINT_RETENTION = 0.85;
+
     private final MindMapStore store;
     private final CapsEngine capsEngine;
     private final SituationClassifier classifier;
@@ -236,19 +238,24 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
             var experienceActivations = new java.util.concurrent.ConcurrentHashMap<String, Double>();
             var classificationCaseIds = new java.util.concurrent.ConcurrentHashMap<String, Boolean>();
+            var perExperienceActivations = new java.util.concurrent.CopyOnWriteArrayList<Map<String, Double>>();
 
             try (var classifyExecutor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
                 var classifyFutures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
                 for (MindMapNode node : agentNodes) {
                     classifyFutures.add(classifyExecutor.submit(() -> {
-                        // Graduated node names are short propositions; classify the full experience.
                         String description = node.property("source-text")
                                                  .filter(t -> !t.isBlank()).orElse(node.name());
                         ClassificationResult classResult = classifier.classify(
                             description, addPersonalityMetadata(nodeMetadata(node), tenantId, agentId),
                             ClassificationContext.of(tenantId));
+                        Map<String, Double> individualActivations = new HashMap<>();
                         for (SituationActivation sa : classResult.activations()) {
                             experienceActivations.merge(sa.nodeId(), sa.confidence(), Math::max);
+                            individualActivations.put(sa.nodeId(), sa.confidence());
+                        }
+                        if (!individualActivations.isEmpty()) {
+                            perExperienceActivations.add(individualActivations);
                         }
                         if (classResult.caseId() != null) {
                             classificationCaseIds.put(classResult.caseId(), Boolean.TRUE);
@@ -291,7 +298,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                     createOrStrengthenAttractor(
                         tenantId, behavioralSgId, agentId, enriched,
                         existingAttractors, nodeNames, dominantInput,
-                        result.convergence());
+                        result.convergence(), perExperienceActivations);
                 }
 
                 // Learning uses the activations the network actually settled on in this
@@ -385,7 +392,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                              Set<String> existingAttractors,
                                              List<String> sourceNodeNames,
                                              String dominantInput,
-                                             ConvergenceType convergence) {
+                                             ConvergenceType convergence,
+                                             List<Map<String, Double>> perExperienceActivations) {
+        Map<String, Double> fingerprintVector = computeFingerprintVector(dominantInput, perExperienceActivations);
+
         Optional<MindMapNode> existing = store.search(
                                                       MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
                                                               .withPropertyFilter("caps-node-id", attractor.nodeId())
@@ -432,6 +442,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
             props.putAll(buildSituationalProperties(agentId, tenantId));
 
+            if (!fingerprintVector.isEmpty()) {
+                String storedFp = node.property(SITUATION_FINGERPRINT).orElse(null);
+                props.put(SITUATION_FINGERPRINT, emaUpdateFingerprint(storedFp, fingerprintVector, DEFAULT_FINGERPRINT_RETENTION));
+            }
+
             store.updateNode(node.id(),
                              NodeUpdate.empty().withPropertiesToSet(props),
                              tenantId);
@@ -455,6 +470,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                 props.put("convergence-type", "oscillation");
             }
             props.putAll(buildSituationalProperties(agentId, tenantId));
+
+            if (!fingerprintVector.isEmpty()) {
+                props.put(SITUATION_FINGERPRINT, serializeFingerprint(fingerprintVector));
+            }
 
             store.addNode(
                     NodeInput.of(attractor.nodeId() + (dominantInput.isEmpty() ? "" : "-" + dominantInput), behavioralSgId)
@@ -609,6 +628,29 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                 MindMapQuery.of(tenantId, 10).withType(SubgraphTypes.PERSON).withText(agentId));
         if (nodes.isEmpty()) {return Optional.empty();}
         return Optional.ofNullable(nodes.getFirst().properties().get("archetype-1-family"));
+    }
+
+    private static Map<String, Double> computeFingerprintVector(String dominantInput,
+                                                                List<Map<String, Double>> perExperienceActivations) {
+        List<Map<String, Double>> matching = perExperienceActivations.stream()
+                                                                     .filter(act -> {
+                                                                         String perExpDominant = act.entrySet().stream()
+                                                                                                    .max(Map.Entry.comparingByValue())
+                                                                                                    .map(Map.Entry::getKey).orElse("");
+                                                                         return dominantInput.equals(perExpDominant);
+                                                                     })
+                                                                     .toList();
+        if (matching.isEmpty()) {return Map.of();}
+        if (matching.size() == 1) {return matching.getFirst();}
+        Map<String, Double> averaged = new HashMap<>();
+        for (Map<String, Double> m : matching) {
+            for (var e : m.entrySet()) {
+                averaged.merge(e.getKey(), e.getValue(), Double::sum);
+            }
+        }
+        double count = matching.size();
+        averaged.replaceAll((k, v) -> v / count);
+        return averaged;
     }
 
 
@@ -819,5 +861,40 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         if (wmSpan >= 1.0) {return null;}
         return io.casehub.neocortex.memory.cbr.CbrOutcome.DEFAULT_LEARNING_RATE * wmSpan;
     }
+
+    static String serializeFingerprint(Map<String, Double> activations) {
+        return activations.entrySet().stream()
+                          .filter(e -> e.getValue() >= 0.1)
+                          .sorted(Map.Entry.comparingByKey())
+                          .map(e -> e.getKey() + ":" + String.format(java.util.Locale.ROOT, "%.2f", e.getValue()))
+                          .collect(Collectors.joining("|"));
+    }
+
+    static String emaUpdateFingerprint(String stored, Map<String, Double> incoming, double retention) {
+        Map<String, Double> current = new java.util.LinkedHashMap<>();
+        if (stored != null && !stored.isEmpty()) {
+            for (String part : stored.split("\\|")) {
+                int colon = part.lastIndexOf(':');
+                if (colon > 0 && colon < part.length() - 1) {
+                    current.put(part.substring(0, colon), Double.parseDouble(part.substring(colon + 1)));
+                }
+            }
+        }
+        Map<String, Double> updated = new java.util.LinkedHashMap<>(current);
+        for (var e : current.entrySet()) {
+            Double inc = incoming.get(e.getKey());
+            updated.put(e.getKey(), inc != null
+                                    ? e.getValue() * retention + inc * (1 - retention)
+                                    : e.getValue() * retention);
+        }
+        for (var e : incoming.entrySet()) {
+            if (!current.containsKey(e.getKey())) {
+                updated.put(e.getKey(), e.getValue() * (1 - retention));
+            }
+        }
+        updated.values().removeIf(v -> v < 0.01);
+        return serializeFingerprint(updated);
+    }
+
 
 }

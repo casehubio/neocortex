@@ -833,4 +833,122 @@ class BehavioralSynthesisPhaseTest {
         assertThat(attractor.properties()).doesNotContainKey("situational-mode");
         assertThat(attractor.properties()).doesNotContainKey("displaced-facets");
     }
+
+    @Test
+    void storesFingerprintOnNewAttractorNode() {
+        SituationClassifier multiInputClassifier = (desc, meta, ctx) ->
+                                                           new ClassificationResult(List.of(
+                                                                   new SituationActivation("physical_threat", 0.80),
+                                                                   new SituationActivation("powerlessness", 0.55)));
+        var fingerprintPhase = new BehavioralSynthesisPhase(store, capsEngine, multiInputClassifier, 20);
+
+        store.addNode(NodeInput.of("Attacked and cornered", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-fp1",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        fingerprintPhase.run(TENANT, List.of());
+
+        List<MindMapNode> behavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(behavioral).isNotEmpty();
+        MindMapNode node = behavioral.stream()
+                                     .filter(n -> n.property("dominant-input").map("physical_threat"::equals).orElse(false))
+                                     .findFirst().orElseThrow();
+        assertThat(node.property(BehavioralSynthesisPhase.SITUATION_FINGERPRINT))
+                .isPresent()
+                .get().asString()
+                .contains("physical_threat:")
+                .contains("powerlessness:");
+    }
+
+    @Test
+    void emaUpdatesFingerprintOnExistingAttractorNode() {
+        SituationClassifier classifier1 = (desc, meta, ctx) ->
+                                                  new ClassificationResult(List.of(
+                                                          new SituationActivation("physical_threat", 0.80),
+                                                          new SituationActivation("powerlessness", 0.60)));
+        var phase1 = new BehavioralSynthesisPhase(store, capsEngine, classifier1, 20);
+
+        store.addNode(NodeInput.of("Cornered by enemy", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-ema1",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+        phase1.run(TENANT, List.of());
+
+        SituationClassifier classifier2 = (desc, meta, ctx) ->
+                                                  new ClassificationResult(List.of(
+                                                          new SituationActivation("physical_threat", 0.80),
+                                                          new SituationActivation("rejection", 0.80)));
+        var phase2 = new BehavioralSynthesisPhase(store, capsEngine, classifier2, 20);
+
+        store.addNode(NodeInput.of("Threatened and rejected", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-ema2",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+        phase2.run(TENANT, List.of());
+
+        MindMapNode node = store.search(
+                                        MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL))
+                                .stream()
+                                .filter(n -> n.property("dominant-input").map("physical_threat"::equals).orElse(false))
+                                .findFirst().orElseThrow();
+        String fp = node.property(BehavioralSynthesisPhase.SITUATION_FINGERPRINT).orElseThrow();
+        assertThat(fp).contains("physical_threat:");
+        assertThat(fp).contains("rejection:");
+    }
+
+    @Test
+    void fingerprintUsesPerExperienceDominantInput() {
+        java.util.concurrent.atomic.AtomicInteger callCount = new java.util.concurrent.atomic.AtomicInteger();
+        SituationClassifier alternatingClassifier = (desc, meta, ctx) -> {
+            int call = callCount.getAndIncrement();
+            if (call == 0) {
+                return new ClassificationResult(List.of(
+                        new SituationActivation("physical_threat", 0.80),
+                        new SituationActivation("powerlessness", 0.40)));
+            } else {
+                return new ClassificationResult(List.of(
+                        new SituationActivation("rejection", 0.70),
+                        new SituationActivation("social_isolation", 0.50)));
+            }
+        };
+        var mixedPhase = new BehavioralSynthesisPhase(store, capsEngine, alternatingClassifier, 20);
+
+        store.addNode(NodeInput.of("Attacked", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-mix1",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+        store.addNode(NodeInput.of("Rejected socially", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-mix2",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        mixedPhase.run(TENANT, List.of());
+
+        List<MindMapNode> behavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        MindMapNode threatNode = behavioral.stream()
+                                           .filter(n -> n.property("dominant-input").map("physical_threat"::equals).orElse(false))
+                                           .findFirst().orElse(null);
+        if (threatNode != null) {
+            String fp = threatNode.property(BehavioralSynthesisPhase.SITUATION_FINGERPRINT).orElse("");
+            assertThat(fp).doesNotContain("rejection:");
+        }
+    }
 }
