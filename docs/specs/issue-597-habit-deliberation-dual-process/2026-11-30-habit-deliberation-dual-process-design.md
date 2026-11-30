@@ -204,7 +204,9 @@ This reflects psychological reality: habitual responses in specific situations c
 
 ### 5.4 Deduplication
 
-If a node appears in both paths, habit framing takes precedence (more situationally specific). Habit entries render before personality tendencies in the prompt (higher behavioral salience).
+**Intra-path (within Path 2).** When multiple dominant-input queries (from multi-dominant-input classification, §5.1) return BEHAVIORAL nodes with the same `caps-node-id`, keep the one with the highest computed reliability. This prevents the same behavioral response from rendering twice with different framings (e.g., "withdraw" learned in both physical_threat and rejection contexts, both matching the current observation). Consistent with how `selectForPrompt()` already handles duplicate caps-node-ids (keeping the strongest per output node).
+
+**Inter-path (between Path 1 and Path 2).** If a node appears in both paths, habit framing takes precedence (more situationally specific). Habit entries render before personality tendencies in the prompt (higher behavioral salience).
 
 ## 6. Habit Dynamics
 
@@ -275,17 +277,21 @@ The situation-fingerprint property is always written during consolidation (low-c
 | `HabitReliabilityComputer` (pure static utility) | `cognition` | Consumer is BehavioralPromptSection |
 | Situation-aware two-path rendering | `cognition` (BehavioralPromptSection) | Extension of existing rendering |
 | `HabitConfig` record | `cognition` | Follows `PromptRenderingConfig` pattern — consumed only by cognition module |
+| `freshInputActivations()` method | `cognition` (AppraisalTickParticipant) | New public accessor: unfaded activations gated on fresh appraisal (§8.1) |
+| `ArousalContext` record | `cognition` | Carries `currentArousal` and `baselineArousal` for the mood accessor (§8.1) |
 | PipelineTrace emission | `cognition` (CognitionCore) | Existing observability infrastructure |
 
 ### 8.1 Accessor Interfaces
 
-BehavioralPromptSection gains two constructor dependencies following the established pattern where sections receive participant references at construction time and call accessor methods during `render()`. This is how `AppraisalPromptSection` receives `AppraisalTickParticipant`, `ShadowArchetypePromptSection` receives `situationalPersonalityParticipant::currentSnapshot`, and `GutFeelingPromptSection` receives `GutFeelingParticipant`.
+BehavioralPromptSection gains three constructor dependencies following the established pattern where sections receive participant references at construction time and call accessor methods during `render()`. This is how `AppraisalPromptSection` receives `AppraisalTickParticipant`, `ShadowArchetypePromptSection` receives `situationalPersonalityParticipant::currentSnapshot`, and `GutFeelingPromptSection` receives `GutFeelingParticipant`.
 
 **Classification accessor.** A `BiFunction<String, String, Optional<Map<String, Double>>>` that takes `(agentId, tenantId)` and returns the raw (unfaded) input activations from the current tick if a fresh appraisal ran, or `empty()` otherwise. Backed by `AppraisalTickParticipant` — requires a new accessor method `freshInputActivations(agentId, tenantId)` that returns activations only when `freshResult` is non-null (the existing `currentInputActivations` applies fading, which is wrong for habit matching — the habit path needs the classification as it was at appraisal time, not decayed).
 
 **Mood accessor.** A `BiFunction<String, String, Optional<ArousalContext>>` that takes `(agentId, tenantId)` and returns a record containing `currentArousal` and `baselineArousal`. Backed by the existing mood participant infrastructure. This follows the accessor pattern established by `SituationalPersonalityParticipant.MoodAccessor`.
 
-**Wiring.** `CognitionCore.promptSectionsInternal()` (currently line ~1198: `new BehavioralPromptSection(mindMapStore, gutFeelingParticipant)`) adds the two accessors as constructor arguments. The classification accessor binds to `appraisalTickParticipant::freshInputActivations`. The mood accessor binds to a function composing `moodOrchestrator.currentMoodState()` and `moodBaseline`.
+**Competition-group accessor.** A `Supplier<Map<String, Set<String>>>` returning per-output-node competition-group membership: for each CAPS output node ID, the set of output node IDs it competes with. Backed by `CapsEngine.topology().competitionGroups()`. The topology is static (loaded from YAML, unchanged at runtime), so a `Supplier` that captures the engine reference is sufficient. Required by §5.3's render-time competition check. The `cognition` module already depends on `caps-api` (via `CapsEngine` in `EmotionRegulationTickParticipant`, `CognitionCore`, `CognitivePipelineBuilder`), so no new module dependency is introduced.
+
+**Wiring.** `CognitionCore.promptSectionsInternal()` (currently line ~1198: `new BehavioralPromptSection(mindMapStore, gutFeelingParticipant)`) adds the three accessors as constructor arguments. The classification accessor binds to `appraisalTickParticipant::freshInputActivations`. The mood accessor binds to a function composing `moodOrchestrator.currentMoodState()` and `moodBaseline`. The competition-group accessor binds to a supplier derived from `capsEngine.topology()`.
 
 ## 9. Testing
 
