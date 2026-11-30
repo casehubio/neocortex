@@ -2,25 +2,42 @@
 
 ## Last Session
 
-Completed #1102 (valenced relationship and goal-outcome signals for disposition evolution). Six commits on branch `issue-1102-valenced-relationship-signals`:
+Completed the XS/Low quick batch from #597 follow-ups: three issues across two stacked branches.
 
-1. Deleted dead `RelationshipPressureSource` and its `@Observes RelationshipRecorded` handler — the class never received non-NEUTRAL events in production
-2. Added `GoalOutcomeDetected` to the `ConsolidationArtifact` sealed hierarchy in mindmap-api
-3. `GoalAffectPhase` emits the artifact on terminal goal states (completed/abandoned, not dormant)
-4. Created `GoalOutcomePressureSource` with OCC emotion→disposition term mapping (satisfaction→dominant, relief/disappointment/distress→auxiliary)
-5. Wired `CognitionCore` drain loop to route `GoalOutcomeDetected` to `DispositionSignalRecorder.onGoalOutcome()`
-6. Integration test proving non-zero activations from real event sequences
+### #1264 — Wire HabitConfig into CognitivePipelineBuilder (branch: issue-1264-habit-config-builder)
 
-Also fixed pre-existing `RelationalSchema` constructor failures in `LlmAppraisalPromptFixesTest` (powerAsymmetry param from #1065). One pre-existing test failure remains: `SituationalDetectorTest.powerAsymmetryAmplifiesHierarchicalEvidence` (from #1065 work in another slot).
+- Added `habitConfig()` accessor to `CognitionCore`
+- Added `habitConfig` field + builder method to `CognitivePipelineBuilder`, wired in `build()`
+- Updated `LongRunPipeline.Options` record with nullable `HabitConfig` field (null = defaults)
+- Fixed all callers: `S09Replay`, `Options.all()`, backward-compatible 4-arg constructor
+- 2 new tests in `CognitivePipelineBuilderTest`
 
-Code review: clean — 1 fix applied (CLAUDE.md stale reference), 5 notes acknowledged.
+### #1266 — EmergentLint validation of habit prompt framing (no code changes)
 
-## Immediate Next Step
+- Verified `PromptFramingTest.noStringLiteralInThePromptSourcesInstructs` already covers all three habit framing strings from BehavioralPromptSection
+- All pass at FAIL lint level. Closed as verified.
 
-#1102 is marked done. Next in queue is #1062 (Consolidate-per-tick-CAPS-settlements). The branch has not been started. `work end` will land #1102 and close its issue before #1062 begins.
+### #1268 — Add habit config to pipeline defaults (branch: issue-1266-emergent-lint-habit, stacked)
+
+- Added 40-line `casehub.cognition.habit.*` section to `cognitive-pipeline-defaults.properties`
+- All 6 parameters documented with defaults, ranges, design-choice annotations, literature references
+
+### Pre-existing test failure
+
+`SituationalDetectorTest.powerAsymmetryAmplifiesHierarchicalEvidence` — from #1065 work, not related to this session.
+
+## Queued Follow-up (4 remaining issues from #597)
+
+| Order | Issue | Scale | Complexity | Blocked by |
+|---|---|---|---|---|
+| 1 | #1265 Full-pipeline integration test | S | Med | — |
+| 2 | #1263 Longitudinal tests for habit dynamics | M | Med | #1264 (now done) |
+| 3 | #1267 Empirical validation of fingerprint limitations | M | High | #1263 |
+| 4 | #1269 Per-agent habit config via cognitive profiles | S | Med | #1263 |
+
+**Critical path:** #1263 → #1267. The habit system should not be enabled without longitudinal validation (#1263).
 
 ## References
 
-- `wsp-casehub-neocortex/specs/issue-1102-valenced-relationship-signals/decisions.md` — D1-D4 design decisions
-- `wsp-casehub-neocortex/plans/2026-11-30-valenced-disposition-signals.md` — implementation plan
-- `docs/blog/2026-11-30-mdp01-the-pipeline-that-wasnt.md` — diary entry
+- `docs/specs/issue-597-habit-deliberation-dual-process/2026-11-30-habit-deliberation-dual-process-design.md` — full design spec
+- `docs/research/2026-11-28-cognitive-model-rationale.md` §4.5 — classification cache rationale
