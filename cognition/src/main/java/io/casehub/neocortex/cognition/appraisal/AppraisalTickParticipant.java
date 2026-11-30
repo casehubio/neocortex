@@ -579,6 +579,13 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         return Map.copyOf(now);
     }
 
+    public Optional<Map<String, Double>> freshInputActivations(String agentId, String tenantId) {
+        var agentKey = agentId + ":" + tenantId;
+        if (!freshThisTick.contains(agentKey)) {return Optional.empty();}
+        var raw = inputActivations.get(agentKey);
+        return raw == null || raw.isEmpty() ? Optional.empty() : Optional.of(Map.copyOf(raw));
+    }
+
 
     public Optional<AppraisalContext> currentContext(String agentId, String tenantId) {
         return Optional.ofNullable(contexts.get(agentId + ":" + tenantId));
