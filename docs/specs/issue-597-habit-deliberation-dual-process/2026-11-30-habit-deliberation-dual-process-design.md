@@ -160,7 +160,7 @@ BehavioralPromptSection runs two query paths:
 
 **Path 1 — Tendency (existing):** Query prompt-eligible BEHAVIORAL nodes. Render with existing framing ("deeply ingrained" / "noticeable" / "emerging"). Unchanged.
 
-**Path 2 — Habit (new, only when classification available):** Query BEHAVIORAL nodes matching current dominant input(s) for this agent, regardless of prompt-eligible. Compute habit reliability. Render by band.
+**Path 2 — Habit (new, only when classification available):** Query BEHAVIORAL nodes matching the current classification's dominant input (the single highest-activation input node) for this agent, regardless of prompt-eligible. If the classification produces multiple inputs above 0.5, query each dominant input separately and merge results (OR semantics). Compute habit reliability per node. Render by band.
 
 ### 5.2 Rendering Bands
 
@@ -172,7 +172,7 @@ BehavioralPromptSection runs two query paths:
 
 ### 5.3 Competition Group Interaction
 
-If a habit node was excluded from the tendency path due to competition group rivalry (e.g., freeze lost to flight), the habit path caps its rendering at the pull-toward band — never automatic. Rendered as: "You feel a pull toward [response], though your stronger tendency is toward [winner]."
+If a habit node shares a competition group (from `CapsEngine.topology()`) with a prompt-eligible tendency node that has higher strength, the habit is competition-capped: its rendering stays at the pull-toward band — never automatic. Detection: for each habit node, look up its `caps-node-id` in the topology's competition groups, then check whether any prompt-eligible node from Path 1 has a `caps-node-id` in the same group with higher strength. Rendered as: "You feel a pull toward [response], though your stronger tendency is toward [winner]."
 
 This reflects psychological reality: deeply ingrained habits create tension with more recently dominant responses, but shouldn't override the competition mechanism that represents current behavioral assessment.
 
