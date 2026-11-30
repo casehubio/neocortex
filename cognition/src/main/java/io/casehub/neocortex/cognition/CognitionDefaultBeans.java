@@ -383,6 +383,14 @@ public class CognitionDefaultBeans {
     @Produces
     @DefaultBean
     @Singleton
+    io.casehub.neocortex.cognition.habit.HabitConfig habitConfig() {
+        return io.casehub.neocortex.cognition.habit.HabitConfig.defaults();
+    }
+
+
+    @Produces
+    @DefaultBean
+    @Singleton
     io.casehub.neocortex.cognitive.RecurringThoughtConfig recurringThoughtConfig() {
         return io.casehub.neocortex.cognitive.RecurringThoughtConfig.defaults();
     }
