@@ -199,6 +199,11 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         this.habitConfig = config;
     }
 
+    public io.casehub.neocortex.cognition.habit.HabitConfig habitConfig() {
+        return habitConfig;
+    }
+
+
     private volatile io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                                curiosityDriveForDynamics;
 
 

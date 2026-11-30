@@ -28,7 +28,7 @@ final class S09Replay {
 
     static Result run() {
         var model = Situations.register(new ScriptedModel());
-        var p = new LongRunPipeline(model, CognitionConfig.all(), new LongRunPipeline.Options(false, true, false, false), true);
+        var p = new LongRunPipeline(model, CognitionConfig.all(), new LongRunPipeline.Options(false, true, false, false, null), true);
         p.addAgent(Scenarios.AGENT, Profiles.NEUTRAL);
         p.initialiseCaps(Scenarios.AGENT);
         var experience = LongitudinalConsolidationAccess.experienceConsolidation(p.memory, p.mindMap);

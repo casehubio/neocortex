@@ -120,6 +120,8 @@ public final class CognitivePipelineBuilder {
     private           io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive                        curiosityDrive;
     private           io.casehub.neocortex.mindmap.intelligence.@org.jspecify.annotations.Nullable CuriosityChannelComputer         curiosityChannelComputer;
     private @Nullable CognitiveResourcePool                                                                                         cognitiveResourcePool;
+    private           io.casehub.neocortex.cognition.habit.@Nullable HabitConfig                                                    habitConfig;
+
     private           double                                                                                                        curiosityDeprivationBias;
     private           double                                                                                                        curiosityBaselineIntensity;
 
@@ -381,6 +383,12 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    public CognitivePipelineBuilder habitConfig(io.casehub.neocortex.cognition.habit.@Nullable HabitConfig habitConfig) {
+        this.habitConfig = habitConfig;
+        return this;
+    }
+
+
     public CognitivePipelineBuilder searchBudget(
             io.casehub.neocortex.cognition.drive.@org.jspecify.annotations.Nullable CuriosityDrive curiosityDrive,
             @Nullable CognitiveResourcePool cognitiveResourcePool) {
@@ -484,6 +492,9 @@ public final class CognitivePipelineBuilder {
         }
         if (emergentLint != null) {
             core.setEmergentLint(emergentLint);
+        }
+        if (habitConfig != null) {
+            core.setHabitConfig(habitConfig);
         }
         if (idSource != null) {
             core.setIdSource(idSource);

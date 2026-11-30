@@ -37,8 +37,8 @@ import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
 import io.casehub.neocortex.cognition.narrative.NarrativeConfig;
 import io.casehub.neocortex.cognition.narrative.NarrativeMemory;
 import io.casehub.neocortex.cognition.narrative.NarrativeOrchestrator;
-import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.prompt.CognitionPromptRenderer;
+import io.casehub.neocortex.cognition.prompt.CognitionRenderContext;
 import io.casehub.neocortex.cognition.regulation.RegulationContext;
 import io.casehub.neocortex.cognition.salience.ConcernBasedSalienceStrategy;
 import io.casehub.neocortex.cognition.salience.EntityAwareSalienceStrategy;
@@ -59,7 +59,6 @@ import io.casehub.neocortex.cognitive.index.CognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.memory.KnowledgeGapSummary;
-import io.casehub.neocortex.memory.cbr.inmem.InMemoryCbrRecordStore;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.memory.reflection.ReflectionOrchestrator;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -69,7 +68,6 @@ import io.casehub.neocortex.mindmap.intelligence.InformationGapDetector;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 
 import java.lang.reflect.Field;
-import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -139,19 +137,23 @@ public final class LongRunPipeline {
      */
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, boolean interactionDynamics,
                            boolean experienceHygiene) {
-        this(model, config, new Options(interactionDynamics, experienceHygiene, false, false));
+        this(model, config, new Options(interactionDynamics, experienceHygiene, false, false, null));
     }
 
     /**
      * Which optional subsystems the pipeline wires.
      *
-     * @param anticipation   standing prospects over the MindMap store, on the simulated clock
+     * @param anticipation    standing prospects over the MindMap store, on the simulated clock
      * @param socialInference hidden-role inference ({@code InMemorySocialInference})
+     * @param habitConfig     habit rendering config (null = defaults)
      */
     public record Options(boolean interactionDynamics, boolean experienceHygiene, boolean anticipation,
-                          boolean socialInference) {
-        /** Every optional subsystem on. */
-        public static Options all() {return new Options(true, true, true, true);}
+                          boolean socialInference,
+                          io.casehub.neocortex.cognition.habit.@org.jspecify.annotations.Nullable HabitConfig habitConfig) {
+        /**
+         * Every optional subsystem on.
+         */
+        public static Options all() {return new Options(true, true, true, true, null);}
     }
 
     public LongRunPipeline(ScriptedModel model, CognitionConfig config, Options options) {
@@ -259,6 +261,9 @@ public final class LongRunPipeline {
         }
         if (options.socialInference()) {
             builder.socialInference(new io.casehub.neocortex.social.inference.InMemorySocialInference());
+        }
+        if (options.habitConfig() != null) {
+            builder.habitConfig(options.habitConfig());
         }
         core = builder.build();
 

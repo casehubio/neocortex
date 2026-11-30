@@ -21,11 +21,6 @@ import io.casehub.neocortex.cognition.drive.DriveConfig;
 import io.casehub.neocortex.cognition.drive.DriveIntensity;
 import io.casehub.neocortex.cognition.drive.DriveOrchestrator;
 import io.casehub.neocortex.cognition.drive.DriveSource;
-import io.casehub.neocortex.cognition.mood.MoodConfig;
-import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 import io.casehub.neocortex.cognition.goal.CognitiveGoalConfig;
 import io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator;
 import io.casehub.neocortex.cognition.goal.GoalEscalationConfig;
@@ -36,6 +31,8 @@ import io.casehub.neocortex.cognition.innerlife.InnerLifeOrchestrator;
 import io.casehub.neocortex.cognition.mentalmodel.MentalModelConfig;
 import io.casehub.neocortex.cognition.mentalmodel.MentalModelOrchestrator;
 import io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge;
+import io.casehub.neocortex.cognition.mood.MoodConfig;
+import io.casehub.neocortex.cognition.mood.MoodOrchestrator;
 import io.casehub.neocortex.cognition.strategy.StrategyLearningConfig;
 import io.casehub.neocortex.cognition.strategy.StrategyLearningOrchestrator;
 import io.casehub.neocortex.cognition.usermodel.UserModelConfig;
@@ -50,10 +47,14 @@ import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import org.junit.jupiter.api.Test;
+
 import java.time.Clock;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class CognitivePipelineBuilderTest {
 
@@ -327,4 +328,24 @@ class CognitivePipelineBuilderTest {
                                           .build();
         assertThat(off.memoryHygiene()).isNull();
     }
+
+    @Test
+    void buildWithHabitConfigWiresIt() {
+        var config = new io.casehub.neocortex.cognition.habit.HabitConfig(true, 15, 0.4, 0.2, 0.8, 0.25, 0.15);
+
+        var core = CognitivePipelineBuilder.create(mood, drives)
+                                           .habitConfig(config)
+                                           .build();
+
+        assertThat(core.habitConfig()).isSameAs(config);
+    }
+
+    @Test
+    void buildWithoutHabitConfigDefaultsToDefaults() {
+        var core = CognitivePipelineBuilder.create(mood, drives)
+                                           .build();
+
+        assertThat(core.habitConfig()).isEqualTo(io.casehub.neocortex.cognition.habit.HabitConfig.defaults());
+    }
+
 }
