@@ -1,0 +1,65 @@
+# Entity name aliases for Charles Darwin biography corpus.
+# Maps dangling edge endpoint names to canonical node names.
+# Used by assemble_corpus.py during edge resolution.
+# Refined after first pipeline run based on dangling edge analysis.
+
+# Subject variants
+"Darwin": "Charles Darwin"
+"Charles": "Charles Darwin"
+"Charles Robert Darwin": "Charles Darwin"
+"Mr Darwin": "Charles Darwin"
+"Mr. Darwin": "Charles Darwin"
+
+# Family
+"Emma": "Emma Darwin"
+"Emma Wedgwood": "Emma Darwin"
+"Annie": "Anne Darwin"
+"Anne": "Anne Darwin"
+"Annie Darwin": "Anne Darwin"
+"Erasmus": "Erasmus Alvey Darwin"
+"Erasmus Darwin": "Erasmus Alvey Darwin"
+"Robert Darwin": "Robert Waring Darwin"
+"Dr Darwin": "Robert Waring Darwin"
+"his father": "Robert Waring Darwin"
+"Susannah": "Susannah Darwin"
+"Henrietta": "Henrietta Darwin"
+
+# Key scientific figures
+"Wallace": "Alfred Russel Wallace"
+"Alfred Wallace": "Alfred Russel Wallace"
+"A. R. Wallace": "Alfred Russel Wallace"
+"Hooker": "Joseph Hooker"
+"Joseph Dalton Hooker": "Joseph Hooker"
+"J. D. Hooker": "Joseph Hooker"
+"Henslow": "John Stevens Henslow"
+"John Henslow": "John Stevens Henslow"
+"Professor Henslow": "John Stevens Henslow"
+"Rev. Henslow": "John Stevens Henslow"
+"Huxley": "Thomas Henry Huxley"
+"Thomas Huxley": "Thomas Henry Huxley"
+"T. H. Huxley": "Thomas Henry Huxley"
+"Lyell": "Charles Lyell"
+"Sir Charles Lyell": "Charles Lyell"
+"FitzRoy": "Robert FitzRoy"
+"Captain FitzRoy": "Robert FitzRoy"
+"Robert FitzRoy": "Robert FitzRoy"
+"Sedgwick": "Adam Sedgwick"
+"Professor Sedgwick": "Adam Sedgwick"
+
+# Places
+"Down House": "Down House"
+"Downe": "Down House"
+"The Beagle": "HMS Beagle"
+"Beagle": "HMS Beagle"
+"the Beagle": "HMS Beagle"
+"Shrewsbury": "Shrewsbury"
+"The Mount": "The Mount"
+"Maer Hall": "Maer Hall"
+"Maer": "Maer Hall"
+"Kew Gardens": "Royal Botanic Gardens Kew"
+"Kew": "Royal Botanic Gardens Kew"
+
+# Organisations
+"the Royal Society": "Royal Society"
+"Linnean Society": "Linnean Society of London"
+"the Linnean Society": "Linnean Society of London"

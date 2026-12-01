@@ -2,42 +2,43 @@
 
 ## Last Session
 
-Completed the XS/Low quick batch from #597 follow-ups: three issues across two stacked branches.
+Landed #761 (transcript provenance links) and #963 (bridge facet-mapped events). Cleaned up 5 stale branches.
 
-### #1264 — Wire HabitConfig into CognitivePipelineBuilder (branch: issue-1264-habit-config-builder)
+### #761 — Transcript provenance links (landed)
 
-- Added `habitConfig()` accessor to `CognitionCore`
-- Added `habitConfig` field + builder method to `CognitivePipelineBuilder`, wired in `build()`
-- Updated `LongRunPipeline.Options` record with nullable `HabitConfig` field (null = defaults)
-- Fixed all callers: `S09Replay`, `Options.all()`, backward-compatible 4-arg constructor
-- 2 new tests in `CognitivePipelineBuilderTest`
+- `TranscriptRef` NodeRef scheme in mindmap-api — `of(entryPath)`, `ofRange(start, end)`, extractors
+- `transcript-ref` / `transcript-ref-end` attribute keys in ExperienceAttributeKeys
+- `ConversationBridge.process()` accepts optional transcript ref (backward-compatible 5-arg overload)
+- `ExperienceConsolidationPhase` propagates transcript-ref from source memories to graduated nodes (range by timestamp)
+- `SubThoughtConsolidationPhase` propagates transcript-ref from first source memory to graduated nodes
 
-### #1266 — EmergentLint validation of habit prompt framing (no code changes)
+### #963 — Bridge onFacetMapped events (landed)
 
-- Verified `PromptFramingTest.noStringLiteralInThePromptSourcesInstructs` already covers all three habit framing strings from BehavioralPromptSection
-- All pass at FAIL lint level. Closed as verified.
+- Found unlanded from prior session. Cherry-picked to canonical, published.
+- `onFacetMapped` added to `DerivationObserver`, wired in `EidosCognitiveProfileBridge`
 
-### #1268 — Add habit config to pipeline defaults (branch: issue-1266-emergent-lint-habit, stacked)
+### Branch cleanup
 
-- Added 40-line `casehub.cognition.habit.*` section to `cognitive-pipeline-defaults.properties`
-- All 6 parameters documented with defaults, ranges, design-choice annotations, literature references
+- `issue-1065`, `issue-1226`: 0 commits ahead — stale pointers
+- `issue-548`: content already on main via earlier landing
+- `issue-1253`: net-zero revert chain
+- `issue-963`: landed this session
 
-### Pre-existing test failure
+## Decisions
 
-`SituationalDetectorTest.powerAsymmetryAmplifiesHierarchicalEvidence` — from #1065 work, not related to this session.
+- TranscriptRef coordinate: ZIP entry path as `NodeRef(scheme="transcript", id=path, qualifier=endPath)` — maps to `CorpusReader.read(path)`
+- Types-and-convention approach — no enrichment step; agency populates refs at recording time
+- Range sorted by memory timestamp, not path string
 
-## Queued Follow-up (4 remaining issues from #597)
+## Next
 
-| Order | Issue | Scale | Complexity | Blocked by |
-|---|---|---|---|---|
-| 1 | #1265 Full-pipeline integration test | S | Med | — |
-| 2 | #1263 Longitudinal tests for habit dynamics | M | Med | #1264 (now done) |
-| 3 | #1267 Empirical validation of fingerprint limitations | M | High | #1263 |
-| 4 | #1269 Per-agent habit config via cognitive profiles | S | Med | #1263 |
-
-**Critical path:** #1263 → #1267. The habit system should not be enabled without longitudinal validation (#1263).
+- #571 (active) — Third biography happy for OCC gap (S/Med)
 
 ## References
 
-- `docs/specs/issue-597-habit-deliberation-dual-process/2026-11-30-habit-deliberation-dual-process-design.md` — full design spec
-- `docs/research/2026-11-28-cognitive-model-rationale.md` §4.5 — classification cache rationale
+| Artifact | Path |
+|----------|------|
+| Design spec | `docs/specs/issue-761-provenance-links-memory/2026-12-01-transcript-provenance-links-design.md` |
+| Plan | `wsp/plans/2026-12-01-transcript-provenance-links.md` |
+| Blog | `docs/blog/2026-12-01-mdp01-transcript-provenance-links.md` |
+| Research | `docs/research/tiered-memory-architecture-research-2026-10-31.md` |
