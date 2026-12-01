@@ -7,3 +7,4 @@
 | [2026-11-29-mdp02-query-knows-what-it-wants.md](2026-11-29-mdp02-query-knows-what-it-wants.md) | 2026-11-29 | MindMapQuery gains property filtering — two predicates push 17 search-then-filter sites into the store, eliminating silent data loss |
 | [2026-11-30-mdp01-the-pipeline-that-wasnt.md](2026-11-30-mdp01-the-pipeline-that-wasnt.md) | 2026-11-30 | JPAF disposition pipeline was verified but inert — fixed with two real signal sources |
 | [2026-11-30-mdp02-settle-once-feel-everything.md](2026-11-30-mdp02-settle-once-feel-everything.md) | 2026-11-30 | CAPS settlement consolidation (3-7 SQLite reads to 1) and PAD extraction on all entity types |
+| [2026-12-01-mdp01-transcript-provenance-links.md](2026-12-01-mdp01-transcript-provenance-links.md) | 2026-12-01 | Transcript provenance backlinks from memories and graduated nodes to source ZIP entries |
