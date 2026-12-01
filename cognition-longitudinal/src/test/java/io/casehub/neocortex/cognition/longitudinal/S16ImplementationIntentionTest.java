@@ -42,17 +42,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class S16ImplementationIntentionTest {
 
-    static final int DAYS = 10;
+    static final int DAYS = 20;
     static final int PER_DAY = 20;
-    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.15);
+
+    static final String CALM_THREAT = "calm_threat";
+    static final String T_CALM_THREAT = "Someone mentioned a weapon nearby";
 
     static LongRunPipeline p;
-    static String goalNodeId;
 
     @BeforeAll
     static void run() {
         p = pipeline(Profiles.NEUTRAL, null);
         p.core.setHabitConfig(HABIT_ON);
+        p.model.situation(CALM_THREAT, new ScriptedModel.Dims(
+                0.40, -0.10, 0.70, 0.10, 0.10, 0.90, 0.90, 0.00, 0.50));
 
         var experience = LongitudinalConsolidationAccess.experienceConsolidation(p.memory, p.mindMap);
         var behavioural = new BehavioralSynthesisPhase(p.mindMap, p.caps,
@@ -90,7 +94,7 @@ class S16ImplementationIntentionTest {
                 .isNotEmpty();
 
         p.step(AGENT, Duration.ofMinutes(1),
-                obs(OVERWHELM, T_OVERWHELM, 999), "attacker");
+                obs(CALM_THREAT, T_CALM_THREAT, 999), "attacker");
 
         var rendered = findBehavioralRendering();
         assertThat(rendered)
@@ -105,34 +109,36 @@ class S16ImplementationIntentionTest {
         var behavioralNodes = p.mindMap.search(
                 MindMapQuery.of(LongRunPipeline.TENANT, 100)
                         .withType(SubgraphTypes.BEHAVIORAL));
-        var threatNode = behavioralNodes.stream()
+        var allThreatNodes = behavioralNodes.stream()
                 .filter(n -> n.traits().contains("CapsGenerated"))
                 .filter(n -> AGENT.equals(n.property("agent-id").orElse(null)))
-                .filter(n -> n.property("dominant-input").isPresent())
-                .findFirst();
-        assertThat(threatNode)
-                .as("Should have a consolidated behavioral node with dominant-input")
-                .isPresent();
-        String dominantInput = threatNode.get().property("dominant-input").get();
-        String capsNodeId = threatNode.get().property("caps-node-id").orElse("");
+                .filter(n -> "physical_threat".equals(n.property("dominant-input").orElse(null)))
+                .toList();
+        assertThat(allThreatNodes)
+                .as("Should have consolidated behavioral nodes with dominant-input=physical_threat")
+                .isNotEmpty();
 
         var goalSgId = p.mindMap.createSubgraph(
                 new SubgraphInput("Goals", SubgraphTypes.GOAL, null), LongRunPipeline.TENANT);
-        goalNodeId = p.mindMap.addNode(NodeInput.of("stay calm and assess the situation", goalSgId)
-                .withProperties(Map.of(
-                        "status", "active",
-                        "intention-trigger", dominantInput,
-                        "intention-suppress", capsNodeId,
-                        "intention-replace", "stay calm and assess the situation")),
-                LongRunPipeline.TENANT);
+        for (var node : allThreatNodes) {
+            String cid = node.property("caps-node-id").orElse("");
+            if (cid.isEmpty()) continue;
+            p.mindMap.addNode(
+                    NodeInput.of("stay calm and assess the situation", goalSgId)
+                            .withProperties(Map.of(
+                                    "status", "active",
+                                    "intention-trigger", "physical_threat",
+                                    "intention-suppress", cid,
+                                    "intention-replace", "stay calm and assess the situation")),
+                    LongRunPipeline.TENANT);
+        }
 
         p.step(AGENT, Duration.ofMinutes(1),
-                obs(OVERWHELM, T_OVERWHELM, 1000), "attacker");
+                obs(CALM_THREAT, T_CALM_THREAT, 1000), "attacker");
 
         var rendered = findBehavioralRendering();
         assertThat(rendered)
-                .as("With active goal intention, rendering should show override framing."
-                    + " Goal targets dominant-input=" + dominantInput + " caps-node-id=" + capsNodeId)
+                .as("With active goal intentions, rendering should show override framing")
                 .isNotNull();
         assertThat(rendered)
                 .as("Override framing should mention the replacement behavior")
@@ -144,14 +150,17 @@ class S16ImplementationIntentionTest {
 
     @Test @Order(3)
     void goalCompletionRemovesOverride_habitRendersNormally() {
-        assertThat(goalNodeId).as("Goal node should have been created in test 2").isNotNull();
-
-        p.mindMap.updateNode(goalNodeId,
-                NodeUpdate.empty().withPropertiesToSet(Map.of("status", "completed")),
-                LongRunPipeline.TENANT);
+        var goalNodes = p.mindMap.search(
+                MindMapQuery.of(LongRunPipeline.TENANT, 100).withType(SubgraphTypes.GOAL));
+        assertThat(goalNodes).as("Goal nodes should have been created in test 2").isNotEmpty();
+        for (var g : goalNodes) {
+            p.mindMap.updateNode(g.id(),
+                    NodeUpdate.empty().withPropertiesToSet(Map.of("status", "completed")),
+                    LongRunPipeline.TENANT);
+        }
 
         p.step(AGENT, Duration.ofMinutes(1),
-                obs(OVERWHELM, T_OVERWHELM, 1001), "attacker");
+                obs(CALM_THREAT, T_CALM_THREAT, 1001), "attacker");
 
         var rendered = findBehavioralRendering();
         assertThat(rendered)
@@ -170,9 +179,11 @@ class S16ImplementationIntentionTest {
 
     @Test @Order(4)
     void intentionWithArousal_highArousalSuppressesBothHabitAndIntention() {
-        p.mindMap.updateNode(goalNodeId,
-                NodeUpdate.empty().withPropertiesToSet(Map.of("status", "active")),
-                LongRunPipeline.TENANT);
+        for (var g : p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 100).withType(SubgraphTypes.GOAL))) {
+            p.mindMap.updateNode(g.id(),
+                    NodeUpdate.empty().withPropertiesToSet(Map.of("status", "active")),
+                    LongRunPipeline.TENANT);
+        }
 
         p.mood.record(new MoodSignal.DirectShift(0, 1.0, 0, "sudden shock"),
                 AGENT, LongRunPipeline.TENANT);
@@ -204,9 +215,11 @@ class S16ImplementationIntentionTest {
                 AGENT, LongRunPipeline.TENANT);
         p.mood.tick(AGENT, LongRunPipeline.TENANT);
 
-        p.mindMap.updateNode(goalNodeId,
-                NodeUpdate.empty().withPropertiesToSet(Map.of("status", "abandoned")),
-                LongRunPipeline.TENANT);
+        for (var g : p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 100).withType(SubgraphTypes.GOAL))) {
+            p.mindMap.updateNode(g.id(),
+                    NodeUpdate.empty().withPropertiesToSet(Map.of("status", "abandoned")),
+                    LongRunPipeline.TENANT);
+        }
 
         var behavioralNodes = p.mindMap.search(
                 MindMapQuery.of(LongRunPipeline.TENANT, 100)
@@ -214,11 +227,12 @@ class S16ImplementationIntentionTest {
         var threatNode = behavioralNodes.stream()
                 .filter(n -> n.traits().contains("CapsGenerated"))
                 .filter(n -> AGENT.equals(n.property("agent-id").orElse(null)))
-                .filter(n -> n.property("dominant-input").isPresent())
+                .filter(n -> "physical_threat".equals(n.property("dominant-input").orElse(null)))
                 .findFirst();
-        assertThat(threatNode).as("Should still have the behavioral node").isPresent();
+        assertThat(threatNode).as("Should still have a behavioral node").isPresent();
 
-        String goalSgId = p.mindMap.getNode(goalNodeId, LongRunPipeline.TENANT).subgraphId();
+        var existingGoals = p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 10).withType(SubgraphTypes.GOAL));
+        String goalSgId = existingGoals.get(0).subgraphId();
         var blockerGoalId = p.mindMap.addNode(
                 NodeInput.of("respond with measured composure", goalSgId)
                         .withProperties(Map.of("status", "active")),
@@ -228,7 +242,7 @@ class S16ImplementationIntentionTest {
                 LongRunPipeline.TENANT);
 
         p.step(AGENT, Duration.ofMinutes(1),
-                obs(OVERWHELM, T_OVERWHELM, 1003), "attacker");
+                obs(CALM_THREAT, T_CALM_THREAT, 1003), "attacker");
 
         var rendered = findBehavioralRendering();
         assertThat(rendered)
