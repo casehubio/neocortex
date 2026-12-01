@@ -10,3 +10,4 @@
 | [2026-12-01-mdp01-transcript-provenance-links.md](2026-12-01-mdp01-transcript-provenance-links.md) | 2026-12-01 | Transcript provenance backlinks from memories and graduated nodes to source ZIP entries |
 | [2026-12-01-mdp02-habits-that-know-their-owner.md](2026-12-01-mdp02-habits-that-know-their-owner.md) | 2026-12-01 | Per-agent habit configuration via PID-5 derivation, integration testing of the accessor chain, and S15 longitudinal validation |
 | [2026-12-01-mdp03-when-the-pull-meets-the-plan.md](2026-12-01-mdp03-when-the-pull-meets-the-plan.md) | 2026-12-01 | Implementation intentions — goal-directed habit overrides in BehavioralPromptSection |
+| [2026-12-01-mdp04-testing-where-the-words-and-feelings-diverge.md](2026-12-01-mdp04-testing-where-the-words-and-feelings-diverge.md) | 2026-12-01 | Longitudinal testing for implementation intentions — the arousal gate discovery and designing stimuli that decouple the classifier pathway from the appraisal pathway |
