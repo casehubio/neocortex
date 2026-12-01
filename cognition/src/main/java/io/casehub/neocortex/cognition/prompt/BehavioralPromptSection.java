@@ -133,7 +133,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                 reliability = Math.min(reliability, habitConfig.automaticBand() - 0.01);
             }
 
-            Optional<IntentionMatch> intention = findMatchingIntention(context, capsNodeId, dominantInputs);
+            Optional<IntentionMatch> intention = findMatchingIntention(context, capsNodeId, dominantInputs, entry.getValue());
             if (intention.isPresent()) {
                 if (!sb.isEmpty()) {sb.append(" ");}
                 sb.append(renderIntentionOverride(capsNodeId, reliability, intention.get()));
@@ -296,7 +296,8 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     record IntentionMatch(String replacementBehavior, String sourceGoalId) {}
 
     private Optional<IntentionMatch> findMatchingIntention(
-            CognitionRenderContext context, String capsNodeId, List<String> dominantInputs) {
+            CognitionRenderContext context, String capsNodeId,
+            List<String> dominantInputs, MindMapNode behavioralNode) {
         var goals = mindMapStore.search(
                 MindMapQuery.of(context.tenantId(), 50)
                             .withType(SubgraphTypes.GOAL)
@@ -311,6 +312,19 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                 return Optional.of(new IntentionMatch(replace, goal.id()));
             }
         }
+
+        var edges = mindMapStore.neighbors(behavioralNode.id(), "blocks", context.tenantId());
+        for (var edge : edges) {
+            if (!edge.targetNodeId().equals(behavioralNode.id())) {continue;}
+            var sourceNode = mindMapStore.getNode(edge.sourceNodeId(), context.tenantId());
+            if (sourceNode == null) {continue;}
+            if (!SubgraphTypes.GOAL.equals(sourceNode.subgraphType())) {continue;}
+            if (!isActiveGoal(sourceNode)) {continue;}
+            String replace = sourceNode.name();
+            if (replace == null || replace.isBlank()) {continue;}
+            return Optional.of(new IntentionMatch(replace, sourceNode.id()));
+        }
+
         return Optional.empty();
     }
 
