@@ -312,7 +312,8 @@ public final class CognitiveDerivationEngine {
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
-        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy);
+        HabitDefaults           habit           = deriveHabitDefaults(axes, facets, ctx);
+        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habit);
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -638,6 +639,41 @@ public final class CognitiveDerivationEngine {
         ctx.output("trustRate", trustRate);
         ctx.stageEnd();
         return new SocialCognitionDefaults(trustRate, CONFLICT_INTERPRETATION.getOrDefault(lower(axes.conflictMode()), ConflictInterpretation.NEUTRAL));
+    }
+
+
+    static HabitDefaults deriveHabitDefaults(DispositionAxes axes, List<PersonalityFacet> facets) {
+        return deriveHabitDefaults(axes, facets, Ctx.NOOP);
+    }
+
+    static HabitDefaults deriveHabitDefaults(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
+        if (axes == null) {return null;}
+        ctx.stageStart("deriveHabitDefaults");
+        int habitThreshold = 10;
+        double arousalOnset = 0.3;
+        double arousalWidth = 0.3;
+        ctx.base("habitThreshold", habitThreshold);
+        ctx.base("arousalOnset", arousalOnset);
+        ctx.base("arousalWidth", arousalWidth);
+        if (facets != null && !facets.isEmpty()) {
+            double im = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            int ht0 = habitThreshold;
+            habitThreshold -= (int) Math.round((im - 0.5) * 8);
+            habitThreshold = Math.max(3, Math.min(20, habitThreshold));
+            ctx.mod(PersonalityFacet.IMPULSIVITY, im, "habitThreshold", ht0, habitThreshold);
+
+            double ax = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            double ao0 = arousalOnset;
+            arousalOnset += (ax - 0.5) * 0.3;
+            arousalOnset = Math.max(0.1, Math.min(0.7, arousalOnset));
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, ax, "arousalOnset", ao0, arousalOnset);
+        }
+        ctx.output("habitThreshold", habitThreshold);
+        ctx.output("arousalOnset", arousalOnset);
+        ctx.output("arousalWidth", arousalWidth);
+        ctx.stageEnd();
+        return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth);
     }
 
 
