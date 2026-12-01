@@ -12,6 +12,8 @@ public final class ExperienceAttributeKeys {
     public static final String ROOM = "room";
     public static final String SOURCE_CHANNEL = "source-channel";
     public static final String OUTCOME_STATUS = "outcome-status";
+    public static final String TRANSCRIPT_REF = "transcript-ref";
+    public static final String TRANSCRIPT_REF_END = "transcript-ref-end";
 
 
     private ExperienceAttributeKeys() {}
