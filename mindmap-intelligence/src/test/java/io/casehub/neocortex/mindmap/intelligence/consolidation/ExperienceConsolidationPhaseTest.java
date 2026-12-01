@@ -10,6 +10,7 @@ import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,8 +19,10 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -529,5 +532,58 @@ class ExperienceConsolidationPhaseTest {
         double      score = Double.parseDouble(node.property("graduation-score").orElse("0"));
         assertEquals(1.0, score, 0.01, "min(1.0, 0.8 * 1.5) = 1.0");
     }
+
+
+    @Test
+    void graduatedNode_propagatesTranscriptRefFromSeedMemory() {
+        storeExperience("a1", "observation", "Bob looks worried",
+                        Map.of("subject", "Bob",
+                               ExperienceAttributeKeys.TRANSCRIPT_REF, "ticks/a1/tick-42.json"),
+                        0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        assertThat(TranscriptRef.entryPath(nodes.get(0)))
+                .isEqualTo(Optional.of("ticks/a1/tick-42.json"));
+        assertThat(TranscriptRef.isRange(nodes.get(0))).isFalse();
+    }
+
+    @Test
+    void graduatedNode_computesRangeFromMultipleSources() {
+        storeExperience("a1", "observation", "Bob looks worried",
+                        Map.of("subject", "Bob",
+                               ExperienceAttributeKeys.TRANSCRIPT_REF, "ticks/a1/tick-42.json",
+                               ExperienceAttributeKeys.TIMESTAMP, "2026-01-01T10:00:00Z"),
+                        0.8);
+        storeExperience("a1", "observation", "Bob looks worried again",
+                        Map.of("subject", "Bob",
+                               ExperienceAttributeKeys.TRANSCRIPT_REF, "ticks/a1/tick-78.json",
+                               ExperienceAttributeKeys.TIMESTAMP, "2026-01-01T11:00:00Z"),
+                        0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        assertThat(TranscriptRef.entryPath(nodes.get(0)))
+                .isEqualTo(Optional.of("ticks/a1/tick-42.json"));
+        assertThat(TranscriptRef.endPath(nodes.get(0)))
+                .isEqualTo(Optional.of("ticks/a1/tick-78.json"));
+    }
+
+    @Test
+    void graduatedNode_noTranscriptRef_noRefAdded() {
+        storeExperience("a1", "observation", "Bob looks worried",
+                        Map.of("subject", "Bob"), 0.8);
+
+        phase.run(TENANT, List.of());
+
+        var nodes = cognitiveNodes();
+        assertEquals(1, nodes.size());
+        assertThat(TranscriptRef.entryPath(nodes.get(0))).isEmpty();
+    }
+
 
 }

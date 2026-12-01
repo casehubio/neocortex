@@ -6,10 +6,12 @@ import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 import io.casehub.neocortex.memory.experience.SubThoughtTypes;
 import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
+import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.SubThoughtRef;
-import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.TranscriptRef;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.BeforeEach;
@@ -270,4 +272,39 @@ class SubThoughtConsolidationPhaseTest {
             SUBJECT, ExperienceEvents.DOMAIN, TENANT,
             null, desc, attrs, null, null, null, null, null, null));
     }
+
+    @Test
+    void graduatedSubThought_propagatesTranscriptRef() {
+        for (int i = 0; i < 3; i++) {
+            var attrs = subThoughtAttrs(SubThoughtTypes.CAUSAL_INFERENCE,
+                                        "Inference " + i, "Sarah");
+            attrs.put(ExperienceAttributeKeys.TRANSCRIPT_REF,
+                      "ticks/a1/tick-" + (42 + i) + ".json");
+            storeMemoryWithAttrs("Experience about Sarah", attrs);
+        }
+
+        phase.run(TENANT, List.of(SubgraphTypes.COGNITIVE));
+
+        var nodes = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)));
+        assertThat(nodes).hasSize(1);
+        assertThat(TranscriptRef.entryPath(nodes.getFirst())).isPresent();
+    }
+
+    @Test
+    void graduatedSubThought_noTranscriptRef_noRefAdded() {
+        for (int i = 0; i < 3; i++) {
+            storeMemoryWithSubThought(SubThoughtTypes.CAUSAL_INFERENCE,
+                                      "Inference " + i, "Tom");
+        }
+
+        phase.run(TENANT, List.of(SubgraphTypes.COGNITIVE));
+
+        var nodes = mindMapStore.search(
+                MindMapQuery.of(TENANT, 100).withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT)));
+        assertThat(nodes).hasSize(1);
+        assertThat(nodes.getFirst().refs().stream()
+                        .filter(r -> "transcript".equals(r.scheme())).toList()).isEmpty();
+    }
+
 }

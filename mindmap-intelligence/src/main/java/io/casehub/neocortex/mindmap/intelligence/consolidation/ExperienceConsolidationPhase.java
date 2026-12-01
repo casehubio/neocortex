@@ -16,6 +16,8 @@ import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
+import io.casehub.neocortex.mindmap.NodeRef;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SignalCategory;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
@@ -521,15 +523,15 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
     }
 
     private NodeInput graduatedNode(Cluster cluster, String tenantId, Map<String, String> agentSubgraphs) {
-        Memory memory = cluster.seed();
+        Memory           memory = cluster.seed();
         GraduationResult result = cluster.result();
-        int n = cluster.members().size();
-        double score = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId)) : cluster.score();
+        int              n      = cluster.members().size();
+        double           score  = n > 1 ? Math.max(cluster.score(), safeScore(memory, n, tenantId)) : cluster.score();
 
         Map<String, String> properties = new HashMap<>(result.properties());
         properties.put("source-memory-id", memory.memoryId());
         properties.put(RECENT_SOURCES, appendBounded(null,
-                cluster.members().stream().map(Memory::memoryId).toList(), ",", MAX_RECENT_SOURCES));
+                                                     cluster.members().stream().map(Memory::memoryId).toList(), ",", MAX_RECENT_SOURCES));
         properties.put("source-text", memory.text() != null ? memory.text() : "");
         properties.put("graduation-score", String.valueOf(score));
         properties.put("event-type",
@@ -540,7 +542,7 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
         properties.put(io.casehub.neocortex.mindmap.NodeActivity.OBSERVATION_COUNT, String.valueOf(n));
         properties.put(io.casehub.neocortex.mindmap.NodeActivity.LAST_OBSERVED, clock.instant().toString());
         properties.put(PENDING_OBSERVATIONS, appendBounded(null,
-                cluster.members().stream().map(m -> observationEntry(m, score)).toList(), ";", MAX_PENDING_OBSERVATIONS));
+                                                           cluster.members().stream().map(m -> observationEntry(m, score)).toList(), ";", MAX_PENDING_OBSERVATIONS));
         if (cluster.identity() != null) {
             properties.put(VALENCE_SIGN, cluster.identity().valence());
             properties.put(IDENTITY_ANCHOR, cluster.identity().anchor());
@@ -550,21 +552,61 @@ public class ExperienceConsolidationPhase implements ConsolidationPhase {
 
         String agentId = memory.subject().id();
         String subgraphId = agentSubgraphs.computeIfAbsent(agentId,
-                id -> SubgraphUtils.ensureNamedSubgraph(mindMapStore,
-                        "cognitive-" + id, SubgraphTypes.COGNITIVE, tenantId));
+                                                           id -> SubgraphUtils.ensureNamedSubgraph(mindMapStore,
+                                                                                                   "cognitive-" + id, SubgraphTypes.COGNITIVE, tenantId));
 
         var origin = result.confidenceOrigin();
-        var base = MindMapConfidenceDefaults.forOrigin(origin, clock.instant());
+        var base   = MindMapConfidenceDefaults.forOrigin(origin, clock.instant());
         NodeInput nodeInput = NodeInput.of(propositionName(result, memory), subgraphId)
                                        .withConfidence(base.withValue(knowledgeConfidence(origin, n)))
                                        .withProvenance("experience-consolidation")
                                        .withProperties(properties);
+
+        Set<NodeRef> transcriptRefs = computeTranscriptRef(cluster.members());
+        if (!transcriptRefs.isEmpty()) {
+            nodeInput = nodeInput.withRefs(transcriptRefs);
+        }
 
         if (memory.pleasure() != null) {nodeInput = nodeInput.withPleasure(memory.pleasure());}
         if (memory.arousal() != null) {nodeInput = nodeInput.withArousal(memory.arousal());}
         if (memory.dominance() != null) {nodeInput = nodeInput.withDominance(memory.dominance());}
         return nodeInput;
     }
+
+    private static Set<NodeRef> computeTranscriptRef(List<Memory> members) {
+        String  earliest     = null;
+        String  latest       = null;
+        Instant earliestTime = null;
+        Instant latestTime   = null;
+
+        for (Memory m : members) {
+            String ref = m.attributes().get(ExperienceAttributeKeys.TRANSCRIPT_REF);
+            if (ref == null || ref.isBlank()) {continue;}
+            Instant ts = parseTimestamp(m.attributes().get(ExperienceAttributeKeys.TIMESTAMP));
+            if (earliest == null || (ts != null && earliestTime != null && ts.isBefore(earliestTime))) {
+                earliest     = ref;
+                earliestTime = ts;
+            }
+            String refEnd       = m.attributes().get(ExperienceAttributeKeys.TRANSCRIPT_REF_END);
+            String candidateEnd = refEnd != null ? refEnd : ref;
+            if (latest == null || (ts != null && latestTime != null && ts.isAfter(latestTime))) {
+                latest     = candidateEnd;
+                latestTime = ts;
+            }
+        }
+
+        if (earliest == null) {return Set.of();}
+        if (earliest.equals(latest)) {
+            return Set.of(TranscriptRef.of(earliest));
+        }
+        return Set.of(TranscriptRef.ofRange(earliest, latest));
+    }
+
+    private static Instant parseTimestamp(String value) {
+        if (value == null || value.isBlank()) {return null;}
+        try {return Instant.parse(value);} catch (Exception e) {return null;}
+    }
+
 
     /** The scorer's score for a memory backed by {@code n} observations in all; 0 when it fails. */
     private double safeScore(Memory memory, int n, String tenantId) {

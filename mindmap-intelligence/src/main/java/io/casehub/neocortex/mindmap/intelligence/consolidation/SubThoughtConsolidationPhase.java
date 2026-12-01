@@ -4,9 +4,11 @@ import io.casehub.neocortex.cognitive.Confidence;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.Memory;
 import io.casehub.neocortex.memory.MemoryScanRequest;
+import io.casehub.neocortex.memory.experience.ExperienceAttributeKeys;
 import io.casehub.neocortex.memory.experience.ExperienceEvents;
 import io.casehub.neocortex.memory.experience.SubThoughtAttributeKeys;
 import io.casehub.neocortex.mindmap.AttentionSignal;
+import io.casehub.neocortex.mindmap.ConsolidationTraits;
 import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
@@ -16,7 +18,7 @@ import io.casehub.neocortex.mindmap.NodeRef;
 import io.casehub.neocortex.mindmap.NodeUpdate;
 import io.casehub.neocortex.mindmap.SignalCategory;
 import io.casehub.neocortex.mindmap.SubThoughtRef;
-import io.casehub.neocortex.mindmap.ConsolidationTraits;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.intelligence.SubgraphUtils;
 import jakarta.annotation.Priority;
@@ -24,7 +26,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -113,6 +114,14 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
 
         if (memories.isEmpty()) return;
 
+        Map<String, String> transcriptRefs = new HashMap<>();
+        for (Memory m : memories) {
+            String ref = m.attributes().get(ExperienceAttributeKeys.TRANSCRIPT_REF);
+            if (ref != null && !ref.isBlank()) {
+                transcriptRefs.put(m.memoryId(), ref);
+            }
+        }
+
         Map<EntityTypePair, List<SubThoughtSource>> accumulation = loadAccumulation(tenantId);
         String lastProcessedId = cursor;
 
@@ -153,7 +162,7 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
         var graduatedNodeIds = new HashMap<EntityTypePair, String>();
         for (var entry : accumulation.entrySet()) {
             if (entry.getValue().size() >= graduationThreshold) {
-                String nodeId = graduateSubThought(entry.getKey(), entry.getValue(), tenantId);
+                String nodeId = graduateSubThought(entry.getKey(), entry.getValue(), tenantId, transcriptRefs);
                 graduated.add(entry.getKey());
                 if (nodeId != null) graduatedNodeIds.put(entry.getKey(), nodeId);
             }
@@ -231,36 +240,45 @@ public class SubThoughtConsolidationPhase implements ConsolidationPhase {
     }
 
     private String graduateSubThought(EntityTypePair pair, List<SubThoughtSource> sources,
-                                       String tenantId) {
+                                      String tenantId, Map<String, String> transcriptRefs) {
         String subgraphId = SubgraphUtils.ensureSubgraph(
-            mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
+                mindMapStore, SubgraphTypes.COGNITIVE, tenantId);
 
         // Sources restored from the persisted accumulation carry only a count, not a memory id.
         Set<NodeRef> refs = new HashSet<>();
         for (var source : sources) {
-            if (PERSISTED_SOURCE.equals(source.memoryId())) continue;
+            if (PERSISTED_SOURCE.equals(source.memoryId())) {continue;}
             refs.add(SubThoughtRef.of(source.memoryId(), source.subThoughtIndex()));
         }
 
+        for (var source : sources) {
+            if (PERSISTED_SOURCE.equals(source.memoryId())) {continue;}
+            String tRef = transcriptRefs.get(source.memoryId());
+            if (tRef != null) {
+                refs.add(TranscriptRef.of(tRef));
+                break;
+            }
+        }
+
         String nodeId = mindMapStore.addNode(
-            NodeInput.of(entityDisplayName(pair.entity(), tenantId) + " — " + pair.type(), subgraphId)
-                .withConfidence(Confidence.inferred(0.7, clock.instant()))
-                .withProvenance("sub-thought-graduation")
-                .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))
-                .withRefs(refs)
-                .withProperties(Map.of(
-                    "cognitiveKind", pair.type(),
-                    "source-count", String.valueOf(sources.size()))),
-            tenantId);
+                NodeInput.of(entityDisplayName(pair.entity(), tenantId) + " — " + pair.type(), subgraphId)
+                         .withConfidence(Confidence.inferred(0.7, clock.instant()))
+                         .withProvenance("sub-thought-graduation")
+                         .withTraits(Set.of(ConsolidationTraits.GRADUATED_SUB_THOUGHT))
+                         .withRefs(refs)
+                         .withProperties(Map.of(
+                                 "cognitiveKind", pair.type(),
+                                 "source-count", String.valueOf(sources.size()))),
+                tenantId);
 
         for (var source : sources) {
             try {
                 memoryStore.enrichAttributes(source.memoryId(),
-                    Map.of(SubThoughtAttributeKeys.graduated(source.subThoughtIndex()), "true"),
-                    tenantId);
+                                             Map.of(SubThoughtAttributeKeys.graduated(source.subThoughtIndex()), "true"),
+                                             tenantId);
             } catch (Exception e) {
                 LOG.warning("Could not mark sub-thought graduated: " + source.memoryId()
-                    + "#" + source.subThoughtIndex());
+                            + "#" + source.subThoughtIndex());
             }
         }
         return nodeId;

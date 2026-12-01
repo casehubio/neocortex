@@ -6,6 +6,7 @@ import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.MutationContext;
 import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.RetrievalAccessTracker;
 import io.casehub.platform.api.identity.PrincipalId;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,7 +14,6 @@ import jakarta.enterprise.event.Event;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -65,10 +65,19 @@ public class ConversationBridge {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
 
+
     public SegmentationResult process(String cleanedText, String tenantId,
                                       List<String> recentEntityNames,
                                       PrincipalId principalId,
                                       ConfidenceOrigin confidenceOrigin) {
+        return process(cleanedText, tenantId, recentEntityNames, principalId, confidenceOrigin, null);
+    }
+
+    public SegmentationResult process(String cleanedText, String tenantId,
+                                      List<String> recentEntityNames,
+                                      PrincipalId principalId,
+                                      ConfidenceOrigin confidenceOrigin,
+                                      String transcriptRef) {
         if (cleanedText == null || cleanedText.isBlank()) {
             return SegmentationResult.EMPTY;
         }
@@ -85,15 +94,17 @@ public class ConversationBridge {
 
             List<String> createdNodeIds = new ArrayList<>();
             for (TextSegment seg : segments) {
-                String nodeId = store.addNode(
-                        NodeInput.of(seg.title(), subgraphId)
-                                 .withConfidence(MindMapConfidenceDefaults.forOrigin(origin, clock.instant()))
-                                 .withProvenance("conversation-bridge")
-                                 .withPrincipalId(principalId)
-                                 .withProperties(Map.of(
-                                         "body", seg.body(),
-                                         "topic", seg.topic())),
-                        tenantId);
+                NodeInput nodeInput = NodeInput.of(seg.title(), subgraphId)
+                                               .withConfidence(MindMapConfidenceDefaults.forOrigin(origin, clock.instant()))
+                                               .withProvenance("conversation-bridge")
+                                               .withPrincipalId(principalId)
+                                               .withProperties(Map.of(
+                                                       "body", seg.body(),
+                                                       "topic", seg.topic()));
+                if (transcriptRef != null) {
+                    nodeInput = nodeInput.withRefs(java.util.Set.of(TranscriptRef.of(transcriptRef)));
+                }
+                String nodeId = store.addNode(nodeInput, tenantId);
                 createdNodeIds.add(nodeId);
             }
 

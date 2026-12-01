@@ -3,6 +3,7 @@ package io.casehub.neocortex.mindmap.intelligence;
 import io.casehub.neocortex.cognitive.ConfidenceOrigin;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.TranscriptRef;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.RetrievalAccessTracker;
 import io.casehub.platform.api.identity.PrincipalId;
@@ -156,5 +157,24 @@ class ConversationBridgeTest {
         assertThat(capturedAgentId.get()).isNull();
     }
 
+
+    @Test
+    void process_withTranscriptRef_addsTranscriptRefToNodes() {
+        var result = bridge.process(
+                "Alice works on AI.", "t1", List.of(), null, null,
+                "ticks/agent-1/tick-42.json");
+        assertThat(result.createdNodeIds()).isNotEmpty();
+        MindMapNode node = store.getNode(result.createdNodeIds().getFirst(), "t1");
+        assertThat(TranscriptRef.entryPath(node))
+                .isEqualTo(java.util.Optional.of("ticks/agent-1/tick-42.json"));
+    }
+
+    @Test
+    void process_nullTranscriptRef_noTranscriptRefOnNodes() {
+        var result = bridge.process(
+                "Alice works on AI.", "t1", List.of(), null, null, null);
+        MindMapNode node = store.getNode(result.createdNodeIds().getFirst(), "t1");
+        assertThat(TranscriptRef.entryPath(node)).isEmpty();
+    }
 
 }
