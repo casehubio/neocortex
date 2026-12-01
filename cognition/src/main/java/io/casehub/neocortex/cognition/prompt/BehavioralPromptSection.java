@@ -293,7 +293,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
         return node.property(property).map(Double::parseDouble).orElse(0.0);
     }
 
-    record IntentionMatch(String replacementBehavior, String sourceGoalId) {}
+    private record IntentionMatch(String replacementBehavior, String sourceGoalId) {}
 
     private Optional<IntentionMatch> findMatchingIntention(
             CognitionRenderContext context, String capsNodeId,
@@ -335,7 +335,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private static boolean triggerMatches(String trigger, List<String> dominantInputs) {
         for (String part : trigger.split("\\|")) {
-            if (dominantInputs.contains(part)) {return true;}
+            if (dominantInputs.contains(part.trim())) {return true;}
         }
         return false;
     }
