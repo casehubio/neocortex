@@ -215,12 +215,12 @@ class SituationalDetectorTest {
     @Test
     void powerAsymmetryAmplifiesHierarchicalEvidence() {
         var withoutPower = SituationalEvidence.builder()
-                                              .situationInputs(Map.of("power_asymmetry", 0.6, "controlled", 0.3))
+                                              .situationInputs(Map.of("power_asymmetry", 0.8, "controlled", 0.3))
                                               .mood(0.0, 0.3, -0.3)
                                               .interlocutor(0.0, 0.0)
                                               .build();
         var withPower = SituationalEvidence.builder()
-                                           .situationInputs(Map.of("power_asymmetry", 0.6, "controlled", 0.3))
+                                           .situationInputs(Map.of("power_asymmetry", 0.8, "controlled", 0.3))
                                            .mood(0.0, 0.3, -0.3)
                                            .interlocutor(0.0, 0.8)
                                            .build();
