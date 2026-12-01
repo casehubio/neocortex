@@ -206,6 +206,9 @@ class S16ImplementationIntentionTest {
             assertThat(rendered)
                     .as("High arousal should suppress kicks-in language")
                     .doesNotContainIgnoringCase("kicks in");
+            assertThat(rendered)
+                    .as("If behavioral rendering survives arousal, it should only contain tendency framing")
+                    .doesNotContainIgnoringCase("familiar pull");
         }
     }
 
