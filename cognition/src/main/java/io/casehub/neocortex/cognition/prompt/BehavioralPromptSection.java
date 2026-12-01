@@ -30,6 +30,8 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     private final @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor;
     private final @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor;
     private final           HabitConfig habitConfig;
+    private final @Nullable BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAccessor;
+
 
     public BehavioralPromptSection(MindMapStore mindMapStore) {
         this(mindMapStore, null, null);
@@ -53,14 +55,28 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                    @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor,
                                    @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor,
                                    HabitConfig habitConfig) {
-        this.mindMapStore            = mindMapStore;
-        this.gutFeelingParticipant   = gutFeelingParticipant;
-        this.config                  = config;
-        this.classificationAccessor  = classificationAccessor;
-        this.arousalAccessor         = arousalAccessor;
-        this.competitionGroupAccessor = competitionGroupAccessor;
-        this.habitConfig             = habitConfig;
+        this(mindMapStore, gutFeelingParticipant, config, classificationAccessor, arousalAccessor,
+             competitionGroupAccessor, habitConfig, null);
     }
+
+    public BehavioralPromptSection(MindMapStore mindMapStore,
+                                   @Nullable GutFeelingParticipant gutFeelingParticipant,
+                                   @Nullable PromptRenderingConfig config,
+                                   @Nullable BiFunction<String, String, Optional<Map<String, Double>>> classificationAccessor,
+                                   @Nullable BiFunction<String, String, Optional<ArousalContext>> arousalAccessor,
+                                   @Nullable Supplier<Map<String, Set<String>>> competitionGroupAccessor,
+                                   HabitConfig habitConfig,
+                                   @Nullable BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAccessor) {
+        this.mindMapStore             = mindMapStore;
+        this.gutFeelingParticipant    = gutFeelingParticipant;
+        this.config                   = config;
+        this.classificationAccessor   = classificationAccessor;
+        this.arousalAccessor          = arousalAccessor;
+        this.competitionGroupAccessor = competitionGroupAccessor;
+        this.habitConfig              = habitConfig;
+        this.habitDefaultsAccessor    = habitDefaultsAccessor;
+    }
+
 
     private double minStrength()         {return config != null ? config.behavioralMinStrength() : 0.1;}
 
@@ -70,8 +86,16 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
     private double trendDelta()          {return config != null ? config.behavioralTrendDelta() : 0.05;}
 
+    private HabitConfig effectiveHabitConfig(String agentId, String tenantId) {
+        if (habitDefaultsAccessor == null) {return habitConfig;}
+        var overrides = habitDefaultsAccessor.apply(agentId, tenantId);
+        return habitConfig.withOverrides(overrides);
+    }
+
+
     private void renderHabitPath(CognitionRenderContext context, Map<String, Double> currentVector,
                                  List<MindMapNode> tendencyNodes, StringBuilder sb, Set<String> renderedCapsNodeIds) {
+        HabitConfig effectiveConfig = effectiveHabitConfig(context.agentId(), context.tenantId());
         List<String> dominantInputs = new java.util.ArrayList<>();
         currentVector.entrySet().stream()
                      .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
@@ -110,9 +134,9 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                      .orElse(null);
 
             double reliability = HabitReliabilityComputer.compute(
-                    currentVector, fingerprint, sourceCount, strength, arousal, habitConfig);
+                    currentVector, fingerprint, sourceCount, strength, arousal, effectiveConfig);
 
-            if (reliability >= habitConfig.pullBand()) {
+            if (reliability >= effectiveConfig.pullBand()) {
                 Double existing = reliabilities.get(capsNodeId);
                 if (existing == null || reliability > existing) {
                     reliabilities.put(capsNodeId, reliability);
@@ -130,7 +154,7 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
 
             boolean capped = isCompetitionCapped(capsNodeId, groups, tendencyNodes);
             if (capped) {
-                reliability = Math.min(reliability, habitConfig.automaticBand() - 0.01);
+                reliability = Math.min(reliability, effectiveConfig.automaticBand() - 0.01);
             }
 
             Optional<IntentionMatch> intention = findMatchingIntention(context, capsNodeId, dominantInputs, entry.getValue());

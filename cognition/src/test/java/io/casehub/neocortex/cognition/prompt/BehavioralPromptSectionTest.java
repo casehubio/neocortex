@@ -974,4 +974,46 @@ class BehavioralPromptSectionTest {
     }
 
 
+    @Test
+    void perAgentHabitDefaults_overridesGlobalConfig() {
+        var sgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), "t1");
+        store.addNode(NodeInput.of("freeze-physical_threat", sgId)
+                               .withTraits(Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze", "category", "conflict",
+                                       "strength", "0.85", "agent-id", "agent1",
+                                       "source-count", "4", "dominant-input", "physical_threat",
+                                       "situation-fingerprint", "physical_threat:0.80|powerlessness:0.55")),
+                      "t1");
+
+        // Global config has threshold 10 — with only 4 sources, reliability is too low for the habit path.
+        // Per-agent override lowers threshold to 3, making 4 sources sufficient.
+        var globalConfig     = new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+        var perAgentOverride = new io.casehub.neocortex.cognitive.index.HabitDefaults(3, null, null);
+
+        var withoutOverride = new BehavioralPromptSection(store, null, null,
+                                                          (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
+                                                          (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                          () -> Map.of(),
+                                                          globalConfig);
+
+        var withOverride = new BehavioralPromptSection(store, null, null,
+                                                       (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
+                                                       (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
+                                                       () -> Map.of(),
+                                                       globalConfig,
+                                                       (a, t) -> perAgentOverride);
+
+        var withoutResult = withoutOverride.render(context);
+        var withResult    = withOverride.render(context);
+
+        // Without override: 4/10 experience depth too low for automatic framing
+        if (withoutResult != null) {
+            assertThat(withoutResult).doesNotContainIgnoringCase("without thinking");
+        }
+        // With override: 4/3 is capped at 1.0, so automatic framing should appear
+        assertThat(withResult).isNotNull();
+        assertThat(withResult).containsIgnoringCase("without thinking");
+    }
 }

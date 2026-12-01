@@ -4,7 +4,9 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HabitReliabilityComputerTest {
 
@@ -153,5 +155,34 @@ class HabitReliabilityComputerTest {
             assertTrue(val >= prev, "smoothstep should be monotonic: f(" + x + ")=" + val + " < f(" + (x - 0.1) + ")=" + prev);
             prev = val;
         }
+    }
+
+    @Test
+    void withOverrides_nullDefaults_returnsSame() {
+        var config = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+        assertSame(config, config.withOverrides(null));
+    }
+
+    @Test
+    void withOverrides_partialOverride_merges() {
+        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, null, 0.4);
+        var resolved  = config.withOverrides(overrides);
+        assertEquals(5, resolved.habitThreshold());
+        assertEquals(0.3, resolved.arousalOnset());
+        assertEquals(0.4, resolved.arousalWidth());
+        assertTrue(resolved.enabled());
+        assertEquals(0.7, resolved.automaticBand());
+        assertEquals(0.3, resolved.pullBand());
+    }
+
+    @Test
+    void withOverrides_fullOverride() {
+        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, 0.5, 0.4);
+        var resolved  = config.withOverrides(overrides);
+        assertEquals(5, resolved.habitThreshold());
+        assertEquals(0.5, resolved.arousalOnset());
+        assertEquals(0.4, resolved.arousalWidth());
     }
 }

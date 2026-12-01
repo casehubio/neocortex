@@ -18,9 +18,9 @@ package io.casehub.neocortex.cognitive.index;
 import io.casehub.neocortex.cognitive.ChannelModulationConfig;
 import io.casehub.neocortex.cognitive.CognitiveCapacityConfig;
 import io.casehub.neocortex.cognitive.CognitiveResourcePoolConfig;
+import io.casehub.neocortex.cognitive.ExtremeInteractionConfig;
 import io.casehub.neocortex.cognitive.HabituationConfig;
 import io.casehub.neocortex.cognitive.RecurringThoughtConfig;
-import io.casehub.neocortex.cognitive.ExtremeInteractionConfig;
 import io.casehub.neocortex.cognitive.SearchBudgetConfig;
 import io.casehub.neocortex.cognitive.SearchFatigueEffects;
 import io.casehub.neocortex.cognitive.observability.DerivationObserver;
@@ -297,6 +297,7 @@ public final class CognitiveDerivationEngine {
         HabituationConfig       habituation     = deriveHabituationConfig(axes, descriptor.goals(), facets, ctx);
         RegulationDefaults      regulation      = deriveRegulationDefaults(axes, facets, ctx);
         CopingDefaults          coping          = deriveCopingDefaults(axes, facets, ctx);
+        HabitDefaults           habitDefaults   = deriveHabitDefaults(axes, facets, ctx);
 
         if (graphStructure != null) {
             ctx.flow("deriveGraphStructure", "connectiveBias", "deriveSearchBudgetDefaults", "connectiveBias", graphStructure.connectiveBias());
@@ -312,7 +313,7 @@ public final class CognitiveDerivationEngine {
         var emotionDefaults = new EmotionDefaults(mood, appraisal, regulation, coping);
         var resourceDefaults = new CognitiveResourceDefaults(capacity, poolConfig, searchBudget, recurringThought, habituation);
         var graphDefs = new GraphDefaults(null, Map.of(), null, null, graphStructure, extractionBias);
-        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy);
+        var behavioralDefaults = new BehavioralDefaults(curiosity, temporalFocus, socialCognition, cbrStrategy, habitDefaults);
 
         observer.onPipelineComplete(descriptor.agentId(), eventRef);
 
@@ -638,6 +639,44 @@ public final class CognitiveDerivationEngine {
         ctx.output("trustRate", trustRate);
         ctx.stageEnd();
         return new SocialCognitionDefaults(trustRate, CONFLICT_INTERPRETATION.getOrDefault(lower(axes.conflictMode()), ConflictInterpretation.NEUTRAL));
+    }
+
+    static HabitDefaults deriveHabitDefaults(DispositionAxes axes, List<PersonalityFacet> facets) {
+        return deriveHabitDefaults(axes, facets, Ctx.NOOP);
+    }
+
+    static HabitDefaults deriveHabitDefaults(DispositionAxes axes, List<PersonalityFacet> facets, Ctx ctx) {
+        axes = canon(axes);
+        if (axes == null) {return null;}
+        ctx.stageStart("deriveHabitDefaults");
+
+        int    habitThreshold = 10;
+        double arousalOnset   = 0.3;
+        double arousalWidth   = 0.3;
+
+        ctx.base("habitThreshold", habitThreshold);
+        ctx.base("arousalOnset", arousalOnset);
+        ctx.base("arousalWidth", arousalWidth);
+
+        if (facets != null && !facets.isEmpty()) {
+            double imp = facetScore(facets, PersonalityFacet.IMPULSIVITY, 0.5);
+            int    t0  = habitThreshold;
+            habitThreshold = (int) Math.round(habitThreshold - (imp - 0.5) * 10);
+            habitThreshold = Math.max(3, Math.min(20, habitThreshold));
+            ctx.mod(PersonalityFacet.IMPULSIVITY, imp, "habitThreshold", t0, habitThreshold);
+
+            double anx = facetScore(facets, PersonalityFacet.ANXIOUSNESS, 0.5);
+            double ao0 = arousalOnset;
+            arousalOnset += (anx - 0.5) * 0.4;
+            arousalOnset = Math.max(0.1, Math.min(0.7, arousalOnset));
+            ctx.mod(PersonalityFacet.ANXIOUSNESS, anx, "arousalOnset", ao0, arousalOnset);
+        }
+
+        ctx.output("habitThreshold", habitThreshold);
+        ctx.output("arousalOnset", arousalOnset);
+        ctx.output("arousalWidth", arousalWidth);
+        ctx.stageEnd();
+        return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth);
     }
 
 

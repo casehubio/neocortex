@@ -6,18 +6,20 @@ public record BehavioralDefaults(
         CuriosityConfig curiosity,
         TemporalFocusConfig temporalFocus,
         SocialCognitionDefaults socialCognition,
-        CbrStrategyDefaults cbrStrategy
+        CbrStrategyDefaults cbrStrategy,
+        HabitDefaults habitDefaults
 ) {
     public static BehavioralDefaults empty() {
-        return new BehavioralDefaults(null, null, null, null);
+        return new BehavioralDefaults(null, null, null, null, null);
     }
 
     public BehavioralDefaults mergeWith(BehavioralDefaults derived) {
-        if (derived == null) return this;
+        if (derived == null) {return this;}
         return new BehavioralDefaults(
                 curiosity != null ? curiosity : derived.curiosity(),
                 temporalFocus != null ? temporalFocus : derived.temporalFocus(),
                 socialCognition != null ? socialCognition : derived.socialCognition(),
-                cbrStrategy != null ? cbrStrategy : derived.cbrStrategy());
+                cbrStrategy != null ? cbrStrategy : derived.cbrStrategy(),
+                habitDefaults != null ? habitDefaults : derived.habitDefaults());
     }
 }

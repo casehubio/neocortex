@@ -92,6 +92,9 @@ public record CognitiveDefaults(
     public SocialCognitionDefaults socialCognition() { return behavioralDefaults.socialCognition(); }
     public CbrStrategyDefaults cbrStrategy() { return behavioralDefaults.cbrStrategy(); }
 
+    public HabitDefaults habitDefaults()     {return behavioralDefaults.habitDefaults();}
+
+
     // --- Group-level withX() methods ---
 
     public CognitiveDefaults withTenantId(String tenantId) {
@@ -220,21 +223,27 @@ public record CognitiveDefaults(
 
     public CognitiveDefaults withCuriosity(CuriosityConfig curiosity) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(curiosity, b.temporalFocus(), b.socialCognition(), b.cbrStrategy()));
+        return withBehavioralDefaults(new BehavioralDefaults(curiosity, b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), b.habitDefaults()));
     }
 
     public CognitiveDefaults withTemporalFocus(TemporalFocusConfig temporalFocus) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), temporalFocus, b.socialCognition(), b.cbrStrategy()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), temporalFocus, b.socialCognition(), b.cbrStrategy(), b.habitDefaults()));
     }
 
     public CognitiveDefaults withSocialCognition(SocialCognitionDefaults socialCognition) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), socialCognition, b.cbrStrategy()));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), socialCognition, b.cbrStrategy(), b.habitDefaults()));
     }
 
     public CognitiveDefaults withCbrStrategy(CbrStrategyDefaults cbrStrategy) {
         var b = behavioralDefaults;
-        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), cbrStrategy));
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), cbrStrategy, b.habitDefaults()));
     }
+
+    public CognitiveDefaults withHabitDefaults(HabitDefaults habitDefaults) {
+        var b = behavioralDefaults;
+        return withBehavioralDefaults(new BehavioralDefaults(b.curiosity(), b.temporalFocus(), b.socialCognition(), b.cbrStrategy(), habitDefaults));
+    }
+
 }

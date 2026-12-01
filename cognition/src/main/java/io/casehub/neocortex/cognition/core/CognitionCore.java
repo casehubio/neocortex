@@ -1209,8 +1209,12 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                 competitionMap = java.util.Map.of();
             }
             java.util.function.Supplier<java.util.Map<String, java.util.Set<String>>> competitionAcc = () -> competitionMap;
+            java.util.function.BiFunction<String, String, io.casehub.neocortex.cognitive.index.HabitDefaults> habitDefaultsAcc =
+                    effectiveDefaults != null
+                            ? (a, t) -> { var d = effectiveDefaults.forAgent(t, a); return d != null ? d.habitDefaults() : null; }
+                            : null;
             sections.add(new BehavioralPromptSection(mindMapStore, gutFeelingParticipant, null,
-                    classificationAcc, arousalAcc, competitionAcc, habitConfig));
+                    classificationAcc, arousalAcc, competitionAcc, habitConfig, habitDefaultsAcc));
         }
         if (config.dissonanceEnabled() && dissonancePhase != null && lastAgentId != null) {
             var tensions = dissonancePhase.activeTensionSnapshots(lastAgentId, lastTenantId);
