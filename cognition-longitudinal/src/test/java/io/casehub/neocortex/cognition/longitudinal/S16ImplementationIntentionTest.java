@@ -224,12 +224,12 @@ class S16ImplementationIntentionTest {
         var behavioralNodes = p.mindMap.search(
                 MindMapQuery.of(LongRunPipeline.TENANT, 100)
                         .withType(SubgraphTypes.BEHAVIORAL));
-        var threatNode = behavioralNodes.stream()
+        var threatNodes = behavioralNodes.stream()
                 .filter(n -> n.traits().contains("CapsGenerated"))
                 .filter(n -> AGENT.equals(n.property("agent-id").orElse(null)))
                 .filter(n -> "physical_threat".equals(n.property("dominant-input").orElse(null)))
-                .findFirst();
-        assertThat(threatNode).as("Should still have a behavioral node").isPresent();
+                .toList();
+        assertThat(threatNodes).as("Should still have behavioral nodes").isNotEmpty();
 
         var existingGoals = p.mindMap.search(MindMapQuery.of(LongRunPipeline.TENANT, 10).withType(SubgraphTypes.GOAL));
         String goalSgId = existingGoals.get(0).subgraphId();
@@ -238,8 +238,10 @@ class S16ImplementationIntentionTest {
                         .withProperties(Map.of("status", "active")),
                 LongRunPipeline.TENANT);
 
-        p.mindMap.addEdge(EdgeInput.of(blockerGoalId, threatNode.get().id(), "blocks"),
-                LongRunPipeline.TENANT);
+        for (var node : threatNodes) {
+            p.mindMap.addEdge(EdgeInput.of(blockerGoalId, node.id(), "blocks"),
+                    LongRunPipeline.TENANT);
+        }
 
         p.step(AGENT, Duration.ofMinutes(1),
                 obs(CALM_THREAT, T_CALM_THREAT, 1003), "attacker");
