@@ -133,6 +133,14 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                 reliability = Math.min(reliability, habitConfig.automaticBand() - 0.01);
             }
 
+            Optional<IntentionMatch> intention = findMatchingIntention(context, capsNodeId, dominantInputs);
+            if (intention.isPresent()) {
+                if (!sb.isEmpty()) {sb.append(" ");}
+                sb.append(renderIntentionOverride(capsNodeId, reliability, intention.get()));
+                renderedCapsNodeIds.add(capsNodeId);
+                continue;
+            }
+
             if (!sb.isEmpty()) {sb.append(" ");}
             sb.append(renderHabitEntry(capsNodeId, reliability, capped, groups, tendencyNodes));
             renderedCapsNodeIds.add(capsNodeId);
@@ -284,4 +292,49 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
     private static double parseDouble(MindMapNode node, String property) {
         return node.property(property).map(Double::parseDouble).orElse(0.0);
     }
+
+    record IntentionMatch(String replacementBehavior, String sourceGoalId) {}
+
+    private Optional<IntentionMatch> findMatchingIntention(
+            CognitionRenderContext context, String capsNodeId, List<String> dominantInputs) {
+        var goals = mindMapStore.search(
+                MindMapQuery.of(context.tenantId(), 50)
+                            .withType(SubgraphTypes.GOAL)
+                            .withPropertyFilter("intention-suppress", capsNodeId));
+
+        for (MindMapNode goal : goals) {
+            if (!isActiveGoal(goal)) {continue;}
+            String trigger = goal.property("intention-trigger").orElse(null);
+            String replace = goal.property("intention-replace").orElse(null);
+            if (trigger == null || replace == null || replace.isBlank()) {continue;}
+            if (triggerMatches(trigger, dominantInputs)) {
+                return Optional.of(new IntentionMatch(replace, goal.id()));
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static boolean isActiveGoal(MindMapNode goal) {
+        String status = goal.property("status").orElse("active");
+        return !status.equals("completed") && !status.equals("abandoned") && !status.equals("dormant");
+    }
+
+    private static boolean triggerMatches(String trigger, List<String> dominantInputs) {
+        for (String part : trigger.split("\\|")) {
+            if (dominantInputs.contains(part)) {return true;}
+        }
+        return false;
+    }
+
+    private String renderIntentionOverride(String capsNodeId, double reliability, IntentionMatch match) {
+        String response = capsNodeId.replace('_', ' ');
+        if (reliability >= habitConfig.automaticBand()) {
+            return "You feel a strong automatic pull to " + response
+                   + ", but you've committed to " + match.replacementBehavior() + " — it takes effort.";
+        }
+        return "You feel the pull to " + response
+               + ", but your commitment to " + match.replacementBehavior() + " kicks in.";
+    }
+
+
 }
