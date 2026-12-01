@@ -14,7 +14,10 @@ import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase;
 import io.casehub.neocortex.mindmap.intelligence.consolidation.LongitudinalConsolidationAccess;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 
 import java.time.Duration;
 import java.util.List;
@@ -30,6 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  * Refs #1263
  */
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class S15HabitDynamicsTest {
 
     static final int DAYS = 10;
@@ -70,14 +74,14 @@ class S15HabitDynamicsTest {
                         .withType(SubgraphTypes.BEHAVIORAL)).size();
     }
 
-    @Test
+    @Test @Order(1)
     void consolidationProducesBehavioralNodes() {
         assertThat(behavioralNodeCount)
                 .as("Repeated experiences should crystallise BEHAVIORAL nodes")
                 .isGreaterThan(0);
     }
 
-    @Test
+    @Test @Order(2)
     void habitFormation_producesHabitRelevantRendering() {
         var nodes = p.mindMap.search(
                 MindMapQuery.of(LongRunPipeline.TENANT, 100)
@@ -109,7 +113,7 @@ class S15HabitDynamicsTest {
                 .isPresent();
     }
 
-    @Test
+    @Test @Order(3)
     void arousalOverride_suppressesAutomaticFraming() {
         p.mood.record(new MoodSignal.DirectShift(0, 1.0, 0, "sudden shock"),
                 AGENT, LongRunPipeline.TENANT);
@@ -126,7 +130,7 @@ class S15HabitDynamicsTest {
         }
     }
 
-    @Test
+    @Test @Order(4)
     void contextDiscrimination_differentContextGetsWeakerFraming() {
         p.mood.record(new MoodSignal.DirectShift(0, -1.0, 0, "calm down"),
                 AGENT, LongRunPipeline.TENANT);
@@ -143,7 +147,7 @@ class S15HabitDynamicsTest {
         }
     }
 
-    @Test
+    @Test @Order(5)
     void extinction_strengthDecaysWithDifferentExperiences() {
         var nodes = p.mindMap.search(
                 MindMapQuery.of(LongRunPipeline.TENANT, 100)
@@ -195,7 +199,7 @@ class S15HabitDynamicsTest {
         }
     }
 
-    @Test
+    @Test @Order(6)
     void personalityContrast_differentProfilesProduceDifferentBehavioralPatterns() {
         var cautious = buildAndConsolidate(Profiles.ANXIOUS_CAUTIOUS);
         var bold = buildAndConsolidate(Profiles.BOLD_CALM);
