@@ -1,0 +1,6657 @@
+{
+  "stats": {
+    "total_entities": 128,
+    "total_temporal": 78,
+    "total_noun_chunks": 1163,
+    "by_type": {
+      "person": 48,
+      "organisation": 29,
+      "unknown": 17,
+      "place": 25,
+      "project": 2,
+      "group": 6,
+      "work-of-art": 1
+    },
+    "by_tier": {
+      "central": 20,
+      "supporting": 44,
+      "peripheral": 64
+    }
+  },
+  "entities": {
+    "darwin": {
+      "canonical": "Darwin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 119,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ],
+      "aliases": [
+        "Darwin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 2707,
+          "end_char": 2713
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3427,
+          "end_char": 3433
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3880,
+          "end_char": 3886
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4042,
+          "end_char": 4048
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4321,
+          "end_char": 4327
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4391,
+          "end_char": 4397
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4611,
+          "end_char": 4617
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4835,
+          "end_char": 4841
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4948,
+          "end_char": 4954
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5116,
+          "end_char": 5122
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5759,
+          "end_char": 5765
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5946,
+          "end_char": 5952
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6047,
+          "end_char": 6053
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6233,
+          "end_char": 6239
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7159,
+          "end_char": 7165
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 7692,
+          "end_char": 7698
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8753,
+          "end_char": 8759
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8985,
+          "end_char": 8991
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 9901,
+          "end_char": 9907
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 10022,
+          "end_char": 10028
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 10132,
+          "end_char": 10138
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 11741,
+          "end_char": 11747
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 12437,
+          "end_char": 12443
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 12604,
+          "end_char": 12610
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 12763,
+          "end_char": 12769
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13219,
+          "end_char": 13225
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13490,
+          "end_char": 13496
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 14238,
+          "end_char": 14244
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 14849,
+          "end_char": 14855
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 14955,
+          "end_char": 14961
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15166,
+          "end_char": 15172
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15531,
+          "end_char": 15537
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 16213,
+          "end_char": 16219
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 16926,
+          "end_char": 16932
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 17150,
+          "end_char": 17156
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 17849,
+          "end_char": 17855
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 18122,
+          "end_char": 18128
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 18315,
+          "end_char": 18321
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19433,
+          "end_char": 19439
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20447,
+          "end_char": 20453
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20618,
+          "end_char": 20624
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20730,
+          "end_char": 20736
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21014,
+          "end_char": 21020
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21337,
+          "end_char": 21343
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21388,
+          "end_char": 21394
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21596,
+          "end_char": 21602
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21703,
+          "end_char": 21709
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21819,
+          "end_char": 21825
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22505,
+          "end_char": 22511
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22894,
+          "end_char": 22900
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23142,
+          "end_char": 23148
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23368,
+          "end_char": 23374
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23520,
+          "end_char": 23526
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23695,
+          "end_char": 23701
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23831,
+          "end_char": 23837
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24051,
+          "end_char": 24057
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24301,
+          "end_char": 24307
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24371,
+          "end_char": 24377
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24571,
+          "end_char": 24577
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 24792,
+          "end_char": 24798
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25118,
+          "end_char": 25124
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25173,
+          "end_char": 25179
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25954,
+          "end_char": 25960
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26189,
+          "end_char": 26195
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26207,
+          "end_char": 26213
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26543,
+          "end_char": 26549
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26867,
+          "end_char": 26873
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26936,
+          "end_char": 26942
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 27167,
+          "end_char": 27173
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27278,
+          "end_char": 27284
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27598,
+          "end_char": 27604
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27729,
+          "end_char": 27735
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27846,
+          "end_char": 27852
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28004,
+          "end_char": 28010
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28391,
+          "end_char": 28397
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28596,
+          "end_char": 28602
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 29022,
+          "end_char": 29028
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29835,
+          "end_char": 29841
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30065,
+          "end_char": 30071
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30229,
+          "end_char": 30235
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30321,
+          "end_char": 30327
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30357,
+          "end_char": 30363
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30399,
+          "end_char": 30405
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30731,
+          "end_char": 30737
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31010,
+          "end_char": 31016
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31239,
+          "end_char": 31245
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31371,
+          "end_char": 31377
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31507,
+          "end_char": 31513
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31894,
+          "end_char": 31900
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32150,
+          "end_char": 32156
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32284,
+          "end_char": 32290
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32359,
+          "end_char": 32365
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32717,
+          "end_char": 32723
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33073,
+          "end_char": 33079
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33124,
+          "end_char": 33130
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33676,
+          "end_char": 33682
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33706,
+          "end_char": 33712
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33891,
+          "end_char": 33897
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33926,
+          "end_char": 33932
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34102,
+          "end_char": 34108
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34414,
+          "end_char": 34420
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34528,
+          "end_char": 34534
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34551,
+          "end_char": 34557
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34654,
+          "end_char": 34660
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34718,
+          "end_char": 34724
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34903,
+          "end_char": 34909
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34977,
+          "end_char": 34983
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35092,
+          "end_char": 35098
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35778,
+          "end_char": 35784
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36346,
+          "end_char": 36352
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36580,
+          "end_char": 36586
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36861,
+          "end_char": 36867
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 37069,
+          "end_char": 37075
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 37631,
+          "end_char": 37637
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 39637,
+          "end_char": 39643
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 40394,
+          "end_char": 40400
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 41076,
+          "end_char": 41082
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 41498,
+          "end_char": 41504
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42686,
+          "end_char": 42692
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 157
+    },
+    "hooker": {
+      "canonical": "Hooker",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 30,
+      "passages": [
+        "p-008",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-021"
+      ],
+      "aliases": [
+        "Hooker"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 15068,
+          "end_char": 15074
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15101,
+          "end_char": 15107
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15362,
+          "end_char": 15368
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20463,
+          "end_char": 20469
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20576,
+          "end_char": 20582
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20749,
+          "end_char": 20755
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20824,
+          "end_char": 20830
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21045,
+          "end_char": 21051
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21236,
+          "end_char": 21242
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21478,
+          "end_char": 21484
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21641,
+          "end_char": 21647
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21757,
+          "end_char": 21763
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21895,
+          "end_char": 21901
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 22063,
+          "end_char": 22069
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 22221,
+          "end_char": 22227
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22516,
+          "end_char": 22522
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22872,
+          "end_char": 22878
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22963,
+          "end_char": 22969
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23174,
+          "end_char": 23180
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23427,
+          "end_char": 23433
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23652,
+          "end_char": 23658
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23674,
+          "end_char": 23680
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23730,
+          "end_char": 23736
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24260,
+          "end_char": 24266
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24336,
+          "end_char": 24342
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26629,
+          "end_char": 26635
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26827,
+          "end_char": 26833
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28432,
+          "end_char": 28438
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34753,
+          "end_char": 34759
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42454,
+          "end_char": 42460
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 44
+    },
+    "wallace": {
+      "canonical": "Wallace",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 29,
+      "passages": [
+        "p-013",
+        "p-014",
+        "p-016"
+      ],
+      "aliases": [
+        "Wallace"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 25260,
+          "end_char": 25267
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25734,
+          "end_char": 25741
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25784,
+          "end_char": 25791
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26002,
+          "end_char": 26009
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26025,
+          "end_char": 26032
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26243,
+          "end_char": 26250
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26413,
+          "end_char": 26420
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26591,
+          "end_char": 26598
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26641,
+          "end_char": 26648
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26692,
+          "end_char": 26699
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26880,
+          "end_char": 26887
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 27102,
+          "end_char": 27109
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27246,
+          "end_char": 27253
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31021,
+          "end_char": 31028
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31100,
+          "end_char": 31107
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31387,
+          "end_char": 31394
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31464,
+          "end_char": 31471
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31578,
+          "end_char": 31585
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31665,
+          "end_char": 31672
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31920,
+          "end_char": 31927
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31933,
+          "end_char": 31940
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31997,
+          "end_char": 32004
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32038,
+          "end_char": 32045
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32124,
+          "end_char": 32131
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32189,
+          "end_char": 32196
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32268,
+          "end_char": 32275
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32474,
+          "end_char": 32481
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32609,
+          "end_char": 32616
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 32875,
+          "end_char": 32882
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 35
+    },
+    "emma": {
+      "canonical": "Emma",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 16,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-018",
+        "p-019",
+        "p-021"
+      ],
+      "aliases": [
+        "Emma"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 12177,
+          "end_char": 12181
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 12559,
+          "end_char": 12563
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 12633,
+          "end_char": 12637
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13897,
+          "end_char": 13901
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 14438,
+          "end_char": 14442
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 17762,
+          "end_char": 17766
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 18436,
+          "end_char": 18440
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19830,
+          "end_char": 19834
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19963,
+          "end_char": 19967
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36106,
+          "end_char": 36110
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36311,
+          "end_char": 36315
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36495,
+          "end_char": 36499
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 38756,
+          "end_char": 38760
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 41718,
+          "end_char": 41722
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42088,
+          "end_char": 42092
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42585,
+          "end_char": 42589
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 30
+    },
+    "henslow": {
+      "canonical": "Henslow",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 10,
+      "passages": [
+        "p-003",
+        "p-017"
+      ],
+      "aliases": [
+        "Henslow"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4111,
+          "end_char": 4118
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4532,
+          "end_char": 4539
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4570,
+          "end_char": 4577
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33721,
+          "end_char": 33728
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33829,
+          "end_char": 33836
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34153,
+          "end_char": 34160
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34429,
+          "end_char": 34436
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34489,
+          "end_char": 34496
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34597,
+          "end_char": 34604
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34618,
+          "end_char": 34625
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 14
+    },
+    "huxley": {
+      "canonical": "Huxley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 10,
+      "passages": [
+        "p-008",
+        "p-014",
+        "p-015",
+        "p-018",
+        "p-021"
+      ],
+      "aliases": [
+        "Huxley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 15093,
+          "end_char": 15099
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28252,
+          "end_char": 28258
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28884,
+          "end_char": 28890
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29630,
+          "end_char": 29636
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29980,
+          "end_char": 29986
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30044,
+          "end_char": 30050
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30179,
+          "end_char": 30185
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30305,
+          "end_char": 30311
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35955,
+          "end_char": 35961
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42446,
+          "end_char": 42452
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-018"
+      ],
+      "aliases": [
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4277,
+          "end_char": 4280
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 17045,
+          "end_char": 17048
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20647,
+          "end_char": 20650
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 22565,
+          "end_char": 22568
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23839,
+          "end_char": 23842
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 24564,
+          "end_char": 24567
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26062,
+          "end_char": 26065
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 36700,
+          "end_char": 36703
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 8,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-018"
+      ],
+      "aliases": [
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6165,
+          "end_char": 6170
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13787,
+          "end_char": 13792
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15116,
+          "end_char": 15121
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15602,
+          "end_char": 15607
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20833,
+          "end_char": 20838
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26474,
+          "end_char": 26479
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27502,
+          "end_char": 27507
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35379,
+          "end_char": 35384
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 22
+    },
+    "charles": {
+      "canonical": "Charles",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-003"
+      ],
+      "aliases": [
+        "Charles"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 671,
+          "end_char": 678
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1194,
+          "end_char": 1201
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1461,
+          "end_char": 1468
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2337,
+          "end_char": 2344
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2567,
+          "end_char": 2574
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3240,
+          "end_char": 3247
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4789,
+          "end_char": 4796
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 11
+    },
+    "lyell": {
+      "canonical": "Lyell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-008",
+        "p-011",
+        "p-013",
+        "p-014"
+      ],
+      "aliases": [
+        "Lyell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8527,
+          "end_char": 8532
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 15076,
+          "end_char": 15081
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 21884,
+          "end_char": 21889
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25208,
+          "end_char": 25213
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25693,
+          "end_char": 25698
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 26817,
+          "end_char": 26822
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28502,
+          "end_char": 28507
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 17
+    },
+    "down house": {
+      "canonical": "Down House",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-007",
+        "p-014",
+        "p-019",
+        "p-021"
+      ],
+      "aliases": [
+        "Down House"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13098,
+          "end_char": 13108
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13663,
+          "end_char": 13673
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28621,
+          "end_char": 28631
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 37694,
+          "end_char": 37704
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 38000,
+          "end_char": 38010
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42003,
+          "end_char": 42013
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42632,
+          "end_char": 42642
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "annie": {
+      "canonical": "Annie",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-010",
+        "p-018"
+      ],
+      "aliases": [
+        "Annie"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 18494,
+          "end_char": 18499
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 18730,
+          "end_char": 18735
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19388,
+          "end_char": 19393
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19683,
+          "end_char": 19688
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 19697,
+          "end_char": 19702
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 20116,
+          "end_char": 20121
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35686,
+          "end_char": 35691
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 11
+    },
+    "london": {
+      "canonical": "London",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-019"
+      ],
+      "aliases": [
+        "London"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 10167,
+          "end_char": 10173
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11007,
+          "end_char": 11013
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13088,
+          "end_char": 13094
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13433,
+          "end_char": 13439
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 38138,
+          "end_char": 38144
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 11
+    },
+    "oxford": {
+      "canonical": "Oxford",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 5,
+      "passages": [
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Oxford"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27915,
+          "end_char": 27921
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29328,
+          "end_char": 29334
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29927,
+          "end_char": 29933
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30463,
+          "end_char": 30469
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30638,
+          "end_char": 30644
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 9
+    },
+    "england": {
+      "canonical": "England",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 4,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-011",
+        "p-014"
+      ],
+      "aliases": [
+        "England"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9064,
+          "end_char": 9071
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 9920,
+          "end_char": 9927
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 20873,
+          "end_char": 20880
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27671,
+          "end_char": 27678
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "origin": {
+      "canonical": "Origin",
+      "type": "project",
+      "spacy_label": "PRODUCT",
+      "mentions": 4,
+      "passages": [
+        "p-014",
+        "p-020"
+      ],
+      "aliases": [
+        "Origin"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 28319,
+          "end_char": 28325
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 28981,
+          "end_char": 28987
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 41064,
+          "end_char": 41070
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 41163,
+          "end_char": 41169
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 8
+    },
+    "robert darwin": {
+      "canonical": "Robert Darwin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-003"
+      ],
+      "aliases": [
+        "Robert Darwin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1039,
+          "end_char": 1052
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3329,
+          "end_char": 3342
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4678,
+          "end_char": 4691
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 7
+    },
+    "cambridge": {
+      "canonical": "Cambridge",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-003",
+        "p-014"
+      ],
+      "aliases": [
+        "Cambridge"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3410,
+          "end_char": 3419
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3785,
+          "end_char": 3794
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27763,
+          "end_char": 27772
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 7
+    },
+    "fitzroy": {
+      "canonical": "FitzRoy",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "FitzRoy"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5819,
+          "end_char": 5826
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6071,
+          "end_char": 6078
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7120,
+          "end_char": 7127
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "beagle": {
+      "canonical": "Beagle",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-005",
+        "p-018"
+      ],
+      "aliases": [
+        "Beagle"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8047,
+          "end_char": 8053
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8677,
+          "end_char": 8683
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 35350,
+          "end_char": 35356
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 7
+    },
+    "richard owen": {
+      "canonical": "Richard Owen",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 3,
+      "passages": [
+        "p-006",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Richard Owen"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 10280,
+          "end_char": 10292
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 27626,
+          "end_char": 27638
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29412,
+          "end_char": 29424
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 9
+    },
+    "the malay archipelago": {
+      "canonical": "the Malay Archipelago",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 3,
+      "passages": [
+        "p-013",
+        "p-016"
+      ],
+      "aliases": [
+        "The Malay Archipelago",
+        "the Malay Archipelago"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 24888,
+          "end_char": 24909
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31135,
+          "end_char": 31156
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 31168,
+          "end_char": 31189
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "hitcham": {
+      "canonical": "Hitcham",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Hitcham"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 33179,
+          "end_char": 33186
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33739,
+          "end_char": 33746
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34510,
+          "end_char": 34517
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "suffolk": {
+      "canonical": "Suffolk",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Suffolk"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 33190,
+          "end_char": 33197
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33649,
+          "end_char": 33656
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 34439,
+          "end_char": 34446
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "shrewsbury": {
+      "canonical": "Shrewsbury",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Shrewsbury"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 320,
+          "end_char": 330
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2077,
+          "end_char": 2087
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "shropshire": {
+      "canonical": "Shropshire",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-004"
+      ],
+      "aliases": [
+        "Shropshire"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 332,
+          "end_char": 342
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6368,
+          "end_char": 6378
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "caroline": {
+      "canonical": "Caroline",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Caroline"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1535,
+          "end_char": 1543
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1630,
+          "end_char": 1638
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-015"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 2936,
+          "end_char": 2939
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 30145,
+          "end_char": 30148
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "edinburgh": {
+      "canonical": "Edinburgh",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Edinburgh"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3560,
+          "end_char": 3569
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4501,
+          "end_char": 4510
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "john stevens henslow": {
+      "canonical": "John Stevens Henslow",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-017"
+      ],
+      "aliases": [
+        "John Stevens Henslow"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3810,
+          "end_char": 3830
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 33027,
+          "end_char": 33047
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "hms beagle": {
+      "canonical": "HMS Beagle",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-004"
+      ],
+      "aliases": [
+        "HMS Beagle"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4666,
+          "end_char": 4676
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5054,
+          "end_char": 5064
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "brazil": {
+      "canonical": "Brazil",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Brazil"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6212,
+          "end_char": 6218
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6990,
+          "end_char": 6996
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "the geological society": {
+      "canonical": "the Geological Society",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "the Geological Society"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 10242,
+          "end_char": 10264
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11407,
+          "end_char": 11429
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "downe": {
+      "canonical": "Downe",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-021"
+      ],
+      "aliases": [
+        "Downe"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13127,
+          "end_char": 13132
+        },
+        {
+          "passage_id": "p-021",
+          "start_char": 42280,
+          "end_char": 42285
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "hundreds": {
+      "canonical": "hundreds",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-011",
+        "p-019"
+      ],
+      "aliases": [
+        "hundreds"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 20883,
+          "end_char": 20891
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 38897,
+          "end_char": 38905
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "victorian": {
+      "canonical": "Victorian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Victorian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 22613,
+          "end_char": 22622
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 23966,
+          "end_char": 23975
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "thousands": {
+      "canonical": "thousands",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-012",
+        "p-013"
+      ],
+      "aliases": [
+        "thousands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 22686,
+          "end_char": 22695
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 25506,
+          "end_char": 25515
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "samuel wilberforce": {
+      "canonical": "Samuel Wilberforce",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Samuel Wilberforce"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27923,
+          "end_char": 27941
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 29343,
+          "end_char": 29361
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "charles robert darwin": {
+      "canonical": "Charles Robert Darwin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Charles Robert Darwin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 200,
+          "end_char": 221
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "mount": {
+      "canonical": "Mount",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Mount"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 258,
+          "end_char": 263
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "georgian": {
+      "canonical": "Georgian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Georgian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 273,
+          "end_char": 281
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the river severn": {
+      "canonical": "the River Severn",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "the River Severn"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 300,
+          "end_char": 316
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "robert waring darwin": {
+      "canonical": "Robert Waring Darwin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Robert Waring Darwin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 356,
+          "end_char": 376
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "over six feet": {
+      "canonical": "over six feet",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "over six feet"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 433,
+          "end_char": 446
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "more than twenty": {
+      "canonical": "more than twenty",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "more than twenty"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 465,
+          "end_char": 481
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "susannah wedgwood darwin": {
+      "canonical": "Susannah Wedgwood Darwin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Susannah Wedgwood Darwin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 567,
+          "end_char": 591
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "josiah wedgwood": {
+      "canonical": "Josiah Wedgwood",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Josiah Wedgwood"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 613,
+          "end_char": 628
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "erasmus": {
+      "canonical": "Erasmus",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Erasmus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1415,
+          "end_char": 1422
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "marianne": {
+      "canonical": "Marianne",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Marianne"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1525,
+          "end_char": 1533
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "susan": {
+      "canonical": "Susan",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Susan"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1545,
+          "end_char": 1550
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "emily catherine": {
+      "canonical": "Emily Catherine",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Emily Catherine"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1556,
+          "end_char": 1571
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "edinburgh university": {
+      "canonical": "Edinburgh University",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Edinburgh University"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 2726,
+          "end_char": 2746
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "anaesthesia": {
+      "canonical": "anaesthesia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "anaesthesia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 2899,
+          "end_char": 2910
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "second": {
+      "canonical": "second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 2995,
+          "end_char": 3001
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "a bachelor of arts": {
+      "canonical": "a Bachelor of Arts",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "a Bachelor of Arts"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3462,
+          "end_char": 3480
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "josiah wedgwood ii": {
+      "canonical": "Josiah Wedgwood II",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Josiah Wedgwood II"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4815,
+          "end_char": 4833
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "robert": {
+      "canonical": "Robert",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Robert"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4931,
+          "end_char": 4937
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "plymouth": {
+      "canonical": "Plymouth",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Plymouth"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5077,
+          "end_char": 5085
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "twenty-two": {
+      "canonical": "twenty-two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "twenty-two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5201,
+          "end_char": 5211
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "robert fitzroy": {
+      "canonical": "Robert FitzRoy",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Robert FitzRoy"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5526,
+          "end_char": 5540
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "genesis": {
+      "canonical": "Genesis",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Genesis"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5908,
+          "end_char": 5915
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "cape verde": {
+      "canonical": "Cape Verde",
+      "type": "project",
+      "spacy_label": "PRODUCT",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Cape Verde"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6182,
+          "end_char": 6192
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "brazilian": {
+      "canonical": "Brazilian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Brazilian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6549,
+          "end_char": 6558
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "south america": {
+      "canonical": "South America",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "South America"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 7644,
+          "end_char": 7657
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "patagonia": {
+      "canonical": "Patagonia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Patagonia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 7710,
+          "end_char": 7719
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "charles lyell's": {
+      "canonical": "Charles Lyell's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Charles Lyell's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 7998,
+          "end_char": 8013
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "principles of geology": {
+      "canonical": "Principles of Geology",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Principles of Geology"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8014,
+          "end_char": 8035
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "chile": {
+      "canonical": "Chile",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Chile"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8236,
+          "end_char": 8241
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "several feet": {
+      "canonical": "several feet",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "several feet"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8312,
+          "end_char": 8324
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "andes": {
+      "canonical": "Andes",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Andes"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8372,
+          "end_char": 8377
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the gal\u00e1pagos islands": {
+      "canonical": "The Gal\u00e1pagos Islands",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "The Gal\u00e1pagos Islands"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8644,
+          "end_char": 8665
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "john gould": {
+      "canonical": "John Gould",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "John Gould"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9096,
+          "end_char": 9106
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "thirteen": {
+      "canonical": "thirteen",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "thirteen"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9152,
+          "end_char": 9160
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the cambridge philosophical society": {
+      "canonical": "the Cambridge Philosophical Society",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "the Cambridge Philosophical Society"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 10053,
+          "end_char": 10088
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "charles lyell": {
+      "canonical": "Charles Lyell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Charles Lyell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 10216,
+          "end_char": 10229
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "marry": {
+      "canonical": "Marry",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Marry"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 11863,
+          "end_char": 11868
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "emma wedgwood": {
+      "canonical": "Emma Wedgwood",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Emma Wedgwood"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 12107,
+          "end_char": 12120
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "darwins": {
+      "canonical": "Darwins",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Darwins"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13069,
+          "end_char": 13076
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "kent": {
+      "canonical": "Kent",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Kent"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13134,
+          "end_char": 13138
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13687,
+          "end_char": 13692
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "thirty-five": {
+      "canonical": "thirty-five",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "thirty-five"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13722,
+          "end_char": 13733
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "gal\u00e1pagos": {
+      "canonical": "Gal\u00e1pagos",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Gal\u00e1pagos"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13856,
+          "end_char": 13865
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "230": {
+      "canonical": "230",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "230"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 14272,
+          "end_char": 14275
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "robert chambers": {
+      "canonical": "Robert Chambers",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Robert Chambers"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 14646,
+          "end_char": 14661
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "vestiges of the natural history of creation": {
+      "canonical": "Vestiges of the Natural History of Creation",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Vestiges of the Natural History of Creation"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 14681,
+          "end_char": 14724
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "chambers": {
+      "canonical": "Chambers",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Chambers"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 14889,
+          "end_char": 14897
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "four": {
+      "canonical": "four",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "four"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 16433,
+          "end_char": 16437
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the royal society's": {
+      "canonical": "the Royal Society's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "the Royal Society's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 16461,
+          "end_char": 16480
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "royal medal": {
+      "canonical": "Royal Medal",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Royal Medal"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 16481,
+          "end_char": 16492
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "anne elizabeth": {
+      "canonical": "Anne Elizabeth",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Anne Elizabeth"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 18147,
+          "end_char": 18161
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "joseph dalton hooker": {
+      "canonical": "Joseph Dalton Hooker",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Joseph Dalton Hooker"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 20238,
+          "end_char": 20258
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "indian": {
+      "canonical": "Indian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Indian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 20426,
+          "end_char": 20432
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "european": {
+      "canonical": "European",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "European"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 20982,
+          "end_char": 20990
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the rajah of sikkim": {
+      "canonical": "the Rajah of Sikkim",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Rajah of Sikkim"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 21674,
+          "end_char": 21693
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the royal botanic gardens": {
+      "canonical": "the Royal Botanic Gardens",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "the Royal Botanic Gardens"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 23006,
+          "end_char": 23031
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "william jackson": {
+      "canonical": "William Jackson",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "William Jackson"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 23070,
+          "end_char": 23085
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "william": {
+      "canonical": "William",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "William"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 23294,
+          "end_char": 23301
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "joseph": {
+      "canonical": "Joseph",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Joseph"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 23319,
+          "end_char": 23325
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "kew gardens": {
+      "canonical": "Kew Gardens",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Kew Gardens"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 23355,
+          "end_char": 23366
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "flora indica": {
+      "canonical": "Flora Indica",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Flora Indica"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 24345,
+          "end_char": 24357
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "alfred russel wallace": {
+      "canonical": "Alfred Russel Wallace",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Alfred Russel Wallace"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 24822,
+          "end_char": 24843
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "depart": {
+      "canonical": "Depart",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Depart"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 24973,
+          "end_char": 24979
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the linnean society": {
+      "canonical": "the Linnean Society",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "the Linnean Society"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 26900,
+          "end_char": 26919
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "charles waring": {
+      "canonical": "Charles Waring",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Charles Waring"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 26975,
+          "end_char": 26989
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the origin of species": {
+      "canonical": "the Origin of Species",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "the Origin of Species"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27414,
+          "end_char": 27435
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "1,250": {
+      "canonical": "1,250",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "1,250"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27519,
+          "end_char": 27524
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "adam sedgwick": {
+      "canonical": "Adam Sedgwick",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Adam Sedgwick"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27714,
+          "end_char": 27727
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bishop": {
+      "canonical": "Bishop",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Bishop"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 27905,
+          "end_char": 27911
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "america": {
+      "canonical": "America",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "America"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 28560,
+          "end_char": 28567
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sedgwick": {
+      "canonical": "Sedgwick",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Sedgwick"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 28837,
+          "end_char": 28845
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the british association for the advancement of science": {
+      "canonical": "the British Association for the Advancement of Science",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "the British Association for the Advancement of Science"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 29270,
+          "end_char": 29324
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "thomas henry huxley": {
+      "canonical": "Thomas Henry Huxley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Thomas Henry Huxley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 29505,
+          "end_char": 29524
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sudbrook park": {
+      "canonical": "Sudbrook Park",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Sudbrook Park"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 29890,
+          "end_char": 29903
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "linnean society": {
+      "canonical": "Linnean Society",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Linnean Society"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 30980,
+          "end_char": 30995
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the geographical distribution of animals": {
+      "canonical": "The Geographical Distribution of Animals",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "The Geographical Distribution of Animals"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 31319,
+          "end_char": 31359
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "gladstone": {
+      "canonical": "Gladstone",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Gladstone"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 32534,
+          "end_char": 32543
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "200": {
+      "canonical": "200",
+      "type": "unknown",
+      "spacy_label": "MONEY",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "200"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 32703,
+          "end_char": 32706
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "christianity": {
+      "canonical": "Christianity",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Christianity"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 35259,
+          "end_char": 35271
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "flood": {
+      "canonical": "Flood",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Flood"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 35468,
+          "end_char": 35473
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "god": {
+      "canonical": "God",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "God"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 36952,
+          "end_char": 36955
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ichneumonidae": {
+      "canonical": "Ichneumonidae",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Ichneumonidae"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 37207,
+          "end_char": 37220
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sandwalk": {
+      "canonical": "Sandwalk",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Sandwalk"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 37777,
+          "end_char": 37785
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the variation of animals": {
+      "canonical": "The Variation of Animals",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "The Variation of Animals"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 39783,
+          "end_char": 39807
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the descent of man (": {
+      "canonical": "The Descent of Man (",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "The Descent of Man ("
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 39907,
+          "end_char": 39927
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the expression of the emotions in man and animals": {
+      "canonical": "The Expression of the Emotions in Man and Animals",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "The Expression of the Emotions in Man and Animals"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 40143,
+          "end_char": 40192
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the descent of man": {
+      "canonical": "The Descent of Man",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "The Descent of Man"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 40480,
+          "end_char": 40498
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "westminster abbey": {
+      "canonical": "Westminster Abbey",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Westminster Abbey"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 42546,
+          "end_char": 42563
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "isaac newton": {
+      "canonical": "Isaac Newton",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-021"
+      ],
+      "aliases": [
+        "Isaac Newton"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-021",
+          "start_char": 42570,
+          "end_char": 42582
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "12 February 1809",
+      "passage_id": "p-002",
+      "start_char": 234,
+      "end_char": 250,
+      "label": "DATE"
+    },
+    {
+      "text": "eight years old",
+      "passage_id": "p-002",
+      "start_char": 683,
+      "end_char": 698,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-002",
+      "start_char": 2039,
+      "end_char": 2044,
+      "label": "TIME"
+    },
+    {
+      "text": "1825",
+      "passage_id": "p-003",
+      "start_char": 2678,
+      "end_char": 2682,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of sixteen",
+      "passage_id": "p-003",
+      "start_char": 2687,
+      "end_char": 2705,
+      "label": "DATE"
+    },
+    {
+      "text": "1828",
+      "passage_id": "p-003",
+      "start_char": 3445,
+      "end_char": 3449,
+      "label": "DATE"
+    },
+    {
+      "text": "August 1831",
+      "passage_id": "p-003",
+      "start_char": 4586,
+      "end_char": 4597,
+      "label": "DATE"
+    },
+    {
+      "text": "27 December 1831",
+      "passage_id": "p-004",
+      "start_char": 5089,
+      "end_char": 5105,
+      "label": "DATE"
+    },
+    {
+      "text": "five years",
+      "passage_id": "p-004",
+      "start_char": 5128,
+      "end_char": 5138,
+      "label": "DATE"
+    },
+    {
+      "text": "The years",
+      "passage_id": "p-005",
+      "start_char": 7631,
+      "end_char": 7640,
+      "label": "DATE"
+    },
+    {
+      "text": "September 1835",
+      "passage_id": "p-005",
+      "start_char": 8695,
+      "end_char": 8709,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-005",
+      "start_char": 9609,
+      "end_char": 9614,
+      "label": "DATE"
+    },
+    {
+      "text": "2 October 1836",
+      "passage_id": "p-006",
+      "start_char": 9931,
+      "end_char": 9945,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-006",
+      "start_char": 9958,
+      "end_char": 9964,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-006",
+      "start_char": 11293,
+      "end_char": 11300,
+      "label": "DATE"
+    },
+    {
+      "text": "November 1838",
+      "passage_id": "p-007",
+      "start_char": 12124,
+      "end_char": 12137,
+      "label": "DATE"
+    },
+    {
+      "text": "29 January 1839",
+      "passage_id": "p-007",
+      "start_char": 12159,
+      "end_char": 12174,
+      "label": "DATE"
+    },
+    {
+      "text": "1842",
+      "passage_id": "p-007",
+      "start_char": 13059,
+      "end_char": 13063,
+      "label": "DATE"
+    },
+    {
+      "text": "1844",
+      "passage_id": "p-008",
+      "start_char": 14232,
+      "end_char": 14236,
+      "label": "DATE"
+    },
+    {
+      "text": "January 1844",
+      "passage_id": "p-008",
+      "start_char": 15152,
+      "end_char": 15164,
+      "label": "DATE"
+    },
+    {
+      "text": "eight-year",
+      "passage_id": "p-008",
+      "start_char": 15903,
+      "end_char": 15913,
+      "label": "DATE"
+    },
+    {
+      "text": "eight years",
+      "passage_id": "p-009",
+      "start_char": 16200,
+      "end_char": 16211,
+      "label": "DATE"
+    },
+    {
+      "text": "1853",
+      "passage_id": "p-009",
+      "start_char": 16496,
+      "end_char": 16500,
+      "label": "DATE"
+    },
+    {
+      "text": "the years",
+      "passage_id": "p-009",
+      "start_char": 16841,
+      "end_char": 16850,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-009",
+      "start_char": 17208,
+      "end_char": 17213,
+      "label": "DATE"
+    },
+    {
+      "text": "working hours",
+      "passage_id": "p-009",
+      "start_char": 17714,
+      "end_char": 17727,
+      "label": "TIME"
+    },
+    {
+      "text": "23 April 1851",
+      "passage_id": "p-010",
+      "start_char": 18107,
+      "end_char": 18120,
+      "label": "DATE"
+    },
+    {
+      "text": "ten years old",
+      "passage_id": "p-010",
+      "start_char": 18300,
+      "end_char": 18313,
+      "label": "DATE"
+    },
+    {
+      "text": "three weeks",
+      "passage_id": "p-010",
+      "start_char": 18398,
+      "end_char": 18409,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-010",
+      "start_char": 18419,
+      "end_char": 18424,
+      "label": "DATE"
+    },
+    {
+      "text": "ten-year-old",
+      "passage_id": "p-010",
+      "start_char": 19523,
+      "end_char": 19535,
+      "label": "DATE"
+    },
+    {
+      "text": "1847",
+      "passage_id": "p-011",
+      "start_char": 20293,
+      "end_char": 20297,
+      "label": "DATE"
+    },
+    {
+      "text": "three-year",
+      "passage_id": "p-011",
+      "start_char": 20314,
+      "end_char": 20324,
+      "label": "DATE"
+    },
+    {
+      "text": "1849",
+      "passage_id": "p-011",
+      "start_char": 21697,
+      "end_char": 21701,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-011",
+      "start_char": 21957,
+      "end_char": 21963,
+      "label": "DATE"
+    },
+    {
+      "text": "the 1850s",
+      "passage_id": "p-012",
+      "start_char": 22540,
+      "end_char": 22549,
+      "label": "DATE"
+    },
+    {
+      "text": "1860s",
+      "passage_id": "p-012",
+      "start_char": 22554,
+      "end_char": 22559,
+      "label": "DATE"
+    },
+    {
+      "text": "1855",
+      "passage_id": "p-012",
+      "start_char": 22957,
+      "end_char": 22961,
+      "label": "DATE"
+    },
+    {
+      "text": "1865",
+      "passage_id": "p-012",
+      "start_char": 23310,
+      "end_char": 23314,
+      "label": "DATE"
+    },
+    {
+      "text": "1854",
+      "passage_id": "p-012",
+      "start_char": 24295,
+      "end_char": 24299,
+      "label": "DATE"
+    },
+    {
+      "text": "June 1858",
+      "passage_id": "p-013",
+      "start_char": 24781,
+      "end_char": 24790,
+      "label": "DATE"
+    },
+    {
+      "text": "twenty years",
+      "passage_id": "p-013",
+      "start_char": 25159,
+      "end_char": 25171,
+      "label": "DATE"
+    },
+    {
+      "text": "1842",
+      "passage_id": "p-013",
+      "start_char": 25300,
+      "end_char": 25304,
+      "label": "DATE"
+    },
+    {
+      "text": "Twenty years",
+      "passage_id": "p-013",
+      "start_char": 25444,
+      "end_char": 25456,
+      "label": "DATE"
+    },
+    {
+      "text": "1 July 1858",
+      "passage_id": "p-013",
+      "start_char": 26923,
+      "end_char": 26934,
+      "label": "DATE"
+    },
+    {
+      "text": "24 November 1859",
+      "passage_id": "p-014",
+      "start_char": 27480,
+      "end_char": 27496,
+      "label": "DATE"
+    },
+    {
+      "text": "the day",
+      "passage_id": "p-014",
+      "start_char": 27544,
+      "end_char": 27551,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-014",
+      "start_char": 29178,
+      "end_char": 29184,
+      "label": "DATE"
+    },
+    {
+      "text": "30 June 1860",
+      "passage_id": "p-015",
+      "start_char": 29238,
+      "end_char": 29250,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-015",
+      "start_char": 30528,
+      "end_char": 30535,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-016",
+      "start_char": 31091,
+      "end_char": 31098,
+      "label": "DATE"
+    },
+    {
+      "text": "1869",
+      "passage_id": "p-016",
+      "start_char": 31193,
+      "end_char": 31197,
+      "label": "DATE"
+    },
+    {
+      "text": "1876",
+      "passage_id": "p-016",
+      "start_char": 31364,
+      "end_char": 31368,
+      "label": "DATE"
+    },
+    {
+      "text": "about 1858",
+      "passage_id": "p-016",
+      "start_char": 31813,
+      "end_char": 31823,
+      "label": "DATE"
+    },
+    {
+      "text": "1879",
+      "passage_id": "p-016",
+      "start_char": 32486,
+      "end_char": 32490,
+      "label": "DATE"
+    },
+    {
+      "text": "1881",
+      "passage_id": "p-016",
+      "start_char": 32695,
+      "end_char": 32699,
+      "label": "DATE"
+    },
+    {
+      "text": "his later years",
+      "passage_id": "p-017",
+      "start_char": 33147,
+      "end_char": 33162,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-017",
+      "start_char": 33559,
+      "end_char": 33566,
+      "label": "DATE"
+    },
+    {
+      "text": "1861",
+      "passage_id": "p-017",
+      "start_char": 34648,
+      "end_char": 34652,
+      "label": "DATE"
+    },
+    {
+      "text": "16 May 1861",
+      "passage_id": "p-017",
+      "start_char": 34705,
+      "end_char": 34716,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-018",
+      "start_char": 35189,
+      "end_char": 35196,
+      "label": "DATE"
+    },
+    {
+      "text": "1851",
+      "passage_id": "p-018",
+      "start_char": 35703,
+      "end_char": 35707,
+      "label": "DATE"
+    },
+    {
+      "text": "eight until noon",
+      "passage_id": "p-019",
+      "start_char": 37865,
+      "end_char": 37881,
+      "label": "TIME"
+    },
+    {
+      "text": "the afternoon",
+      "passage_id": "p-019",
+      "start_char": 37940,
+      "end_char": 37953,
+      "label": "TIME"
+    },
+    {
+      "text": "evening",
+      "passage_id": "p-019",
+      "start_char": 37976,
+      "end_char": 37983,
+      "label": "TIME"
+    },
+    {
+      "text": "working hours",
+      "passage_id": "p-019",
+      "start_char": 39042,
+      "end_char": 39055,
+      "label": "TIME"
+    },
+    {
+      "text": "1868",
+      "passage_id": "p-020",
+      "start_char": 39840,
+      "end_char": 39844,
+      "label": "DATE"
+    },
+    {
+      "text": "1872",
+      "passage_id": "p-020",
+      "start_char": 40194,
+      "end_char": 40198,
+      "label": "DATE"
+    },
+    {
+      "text": "1871",
+      "passage_id": "p-020",
+      "start_char": 40546,
+      "end_char": 40550,
+      "label": "DATE"
+    },
+    {
+      "text": "1859",
+      "passage_id": "p-020",
+      "start_char": 40696,
+      "end_char": 40700,
+      "label": "DATE"
+    },
+    {
+      "text": "1881",
+      "passage_id": "p-020",
+      "start_char": 40986,
+      "end_char": 40990,
+      "label": "DATE"
+    },
+    {
+      "text": "the year",
+      "passage_id": "p-020",
+      "start_char": 40992,
+      "end_char": 41000,
+      "label": "DATE"
+    },
+    {
+      "text": "its first weeks",
+      "passage_id": "p-020",
+      "start_char": 41039,
+      "end_char": 41054,
+      "label": "DATE"
+    },
+    {
+      "text": "last years",
+      "passage_id": "p-021",
+      "start_char": 41486,
+      "end_char": 41496,
+      "label": "DATE"
+    },
+    {
+      "text": "forty years",
+      "passage_id": "p-021",
+      "start_char": 41785,
+      "end_char": 41796,
+      "label": "DATE"
+    },
+    {
+      "text": "19 April 1882",
+      "passage_id": "p-021",
+      "start_char": 42017,
+      "end_char": 42030,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of seventy-three",
+      "passage_id": "p-021",
+      "start_char": 42035,
+      "end_char": 42059,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-021",
+      "start_char": 42379,
+      "end_char": 42386,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "darwin": {
+      "text": "Darwin",
+      "mentions": 84,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 60,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 49,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020",
+        "p-021"
+      ]
+    },
+    "they": {
+      "text": "they",
+      "mentions": 21,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-016",
+        "p-018",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "hooker": {
+      "text": "Hooker",
+      "mentions": 20,
+      "passages": [
+        "p-008",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-021"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 18,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "emma": {
+      "text": "Emma",
+      "mentions": 15,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-018",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "what": {
+      "text": "What",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-008",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-021"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "wallace": {
+      "text": "Wallace",
+      "mentions": 12,
+      "passages": [
+        "p-013",
+        "p-016"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 11,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-010",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "henslow": {
+      "text": "Henslow",
+      "mentions": 10,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-017"
+      ]
+    },
+    "the origin": {
+      "text": "the Origin",
+      "mentions": 10,
+      "passages": [
+        "p-014",
+        "p-015",
+        "p-020"
+      ]
+    },
+    "she": {
+      "text": "She",
+      "mentions": 9,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-010",
+        "p-021"
+      ]
+    },
+    "species": {
+      "text": "species",
+      "mentions": 9,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-014",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "himself": {
+      "text": "himself",
+      "mentions": 9,
+      "passages": [
+        "p-006",
+        "p-010",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "huxley": {
+      "text": "Huxley",
+      "mentions": 9,
+      "passages": [
+        "p-014",
+        "p-015",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "his life": {
+      "text": "his life",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-007",
+        "p-016",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "natural selection": {
+      "text": "natural selection",
+      "mentions": 8,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "this": {
+      "text": "this",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-011",
+        "p-013",
+        "p-018"
+      ]
+    },
+    "down house": {
+      "text": "Down House",
+      "mentions": 7,
+      "passages": [
+        "p-007",
+        "p-014",
+        "p-019",
+        "p-021"
+      ]
+    },
+    "the theory": {
+      "text": "the theory",
+      "mentions": 7,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-015",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "charles": {
+      "text": "Charles",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003"
+      ]
+    },
+    "nothing": {
+      "text": "nothing",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-011",
+        "p-012"
+      ]
+    },
+    "a man": {
+      "text": "a man",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-013",
+        "p-015",
+        "p-019"
+      ]
+    },
+    "lyell": {
+      "text": "Lyell",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-011",
+        "p-013",
+        "p-014"
+      ]
+    },
+    "letters": {
+      "text": "letters",
+      "mentions": 6,
+      "passages": [
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-019"
+      ]
+    },
+    "science": {
+      "text": "science",
+      "mentions": 6,
+      "passages": [
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "his father": {
+      "text": "His father",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-012"
+      ]
+    },
+    "which": {
+      "text": "which",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-009",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "life": {
+      "text": "life",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-010",
+        "p-012",
+        "p-021"
+      ]
+    },
+    "decades": {
+      "text": "decades",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "the book": {
+      "text": "the book",
+      "mentions": 5,
+      "passages": [
+        "p-008",
+        "p-014",
+        "p-016"
+      ]
+    },
+    "pleasure": {
+      "text": "pleasure",
+      "mentions": 5,
+      "passages": [
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014"
+      ]
+    },
+    "his friend": {
+      "text": "His friend",
+      "mentions": 5,
+      "passages": [
+        "p-011",
+        "p-012",
+        "p-018"
+      ]
+    },
+    "anything": {
+      "text": "anything",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-011"
+      ]
+    },
+    "botany": {
+      "text": "Botany",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-011",
+        "p-012",
+        "p-017"
+      ]
+    },
+    "the man": {
+      "text": "the man",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-016",
+        "p-017",
+        "p-021"
+      ]
+    },
+    "the fear": {
+      "text": "The fear",
+      "mentions": 4,
+      "passages": [
+        "p-004",
+        "p-008",
+        "p-009",
+        "p-021"
+      ]
+    },
+    "animals": {
+      "text": "animals",
+      "mentions": 4,
+      "passages": [
+        "p-004",
+        "p-016",
+        "p-020"
+      ]
+    },
+    "specimens": {
+      "text": "specimens",
+      "mentions": 4,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-011",
+        "p-013"
+      ]
+    },
+    "england": {
+      "text": "England",
+      "mentions": 4,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-011",
+        "p-014"
+      ]
+    },
+    "the loss": {
+      "text": "the loss",
+      "mentions": 4,
+      "passages": [
+        "p-007",
+        "p-010",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "their marriage": {
+      "text": "their marriage",
+      "mentions": 4,
+      "passages": [
+        "p-007",
+        "p-010",
+        "p-018",
+        "p-021"
+      ]
+    },
+    "god": {
+      "text": "God",
+      "mentions": 4,
+      "passages": [
+        "p-010",
+        "p-018"
+      ]
+    },
+    "others": {
+      "text": "others",
+      "mentions": 4,
+      "passages": [
+        "p-011",
+        "p-012",
+        "p-017",
+        "p-021"
+      ]
+    },
+    "oxford": {
+      "text": "Oxford",
+      "mentions": 4,
+      "passages": [
+        "p-014",
+        "p-015"
+      ]
+    },
+    "evidence": {
+      "text": "evidence",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-008",
+        "p-015"
+      ]
+    },
+    "robert darwin": {
+      "text": "Robert Darwin",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-003"
+      ]
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Darwin",
+      "nlp_type": "person",
+      "mentions": 119,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hooker",
+      "nlp_type": "organisation",
+      "mentions": 30,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wallace",
+      "nlp_type": "person",
+      "mentions": 29,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emma",
+      "nlp_type": "person",
+      "mentions": 16,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Henslow",
+      "nlp_type": "organisation",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Huxley",
+      "nlp_type": "person",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charles",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lyell",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Down House",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Annie",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "London",
+      "nlp_type": "place",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Oxford",
+      "nlp_type": "place",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "England",
+      "nlp_type": "place",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Origin",
+      "nlp_type": "project",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robert Darwin",
+      "nlp_type": "person",
+      "mentions": 3,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cambridge",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "FitzRoy",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Beagle",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Richard Owen",
+      "nlp_type": "person",
+      "mentions": 3,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Malay Archipelago",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hitcham",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Suffolk",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shrewsbury",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shropshire",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Caroline",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Edinburgh",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "John Stevens Henslow",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "HMS Beagle",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Brazil",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Geological Society",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Downe",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "hundreds",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Victorian",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thousands",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Samuel Wilberforce",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charles Robert Darwin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mount",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Georgian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the River Severn",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robert Waring Darwin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "over six feet",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "more than twenty",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Susannah Wedgwood Darwin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Josiah Wedgwood",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Erasmus",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marianne",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Susan",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emily Catherine",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Edinburgh University",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "anaesthesia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "second",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "a Bachelor of Arts",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Josiah Wedgwood II",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robert",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Plymouth",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twenty-two",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robert FitzRoy",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Genesis",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cape Verde",
+      "nlp_type": "project",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Brazilian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "South America",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Patagonia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charles Lyell's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Principles of Geology",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chile",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "several feet",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Andes",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Gal\u00e1pagos Islands",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "John Gould",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thirteen",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Cambridge Philosophical Society",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charles Lyell",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marry",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Emma Wedgwood",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Darwins",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Kent",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "thirty-five",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Gal\u00e1pagos",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "230",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robert Chambers",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Vestiges of the Natural History of Creation",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chambers",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "four",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Royal Society's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Royal Medal",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Anne Elizabeth",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Joseph Dalton Hooker",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Indian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "European",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Rajah of Sikkim",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Royal Botanic Gardens",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "William Jackson",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "William",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Joseph",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Kew Gardens",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Flora Indica",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alfred Russel Wallace",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Depart",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Linnean Society",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Charles Waring",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Origin of Species",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "1,250",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Adam Sedgwick",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bishop",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "America",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sedgwick",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the British Association for the Advancement of Science",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Thomas Henry Huxley",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sudbrook Park",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Linnean Society",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Geographical Distribution of Animals",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Gladstone",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "200",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Christianity",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Flood",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "God",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ichneumonidae",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sandwalk",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Variation of Animals",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Descent of Man (",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Expression of the Emotions in Man and Animals",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Descent of Man",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Westminster Abbey",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Isaac Newton",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+Import Readiness: FAIL
+  Findings: 37 (critical=1, fixable=1, warning=34, info=1)
+
+  [CRITICAL] missing_required: Required field 'tier' missing on goal nodes (x1)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 117 goal nodes (warn threshold: 60) (x117)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Darwin' → 'Charles Darwin' (x33)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Hooker' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'HMS Beagle' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'evolution' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x14)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'taught-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled-by' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x10)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'participates' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resulted-in' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'blocked' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occasion' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'succeeded-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'pursued' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'treated-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'relational-tension' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'meaning-attribution' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x1)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x1)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: dangling_edges, enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

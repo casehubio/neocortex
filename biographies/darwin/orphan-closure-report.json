@@ -1,0 +1,93 @@
+{
+  "total_orphans": 6,
+  "passages_checked": 9,
+  "gap_entities_found": 20,
+  "edges_added": 29,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 6,
+      "gap_entities": [
+        "Escape oppressive domestic expectations through solitude in nature"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 6,
+      "gap_entities": [
+        "Understand the mechanisms of geological and biological change",
+        "Manage the personal and social risk of publishing a radical theory"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 8,
+      "gap_entities": [
+        "Secure companionship and domestic stability through marriage",
+        "Establish a family and have children",
+        "Create an optimal intellectual environment for scientific work",
+        "Escape London and secure health through environmental relocation",
+        "Manage and control the publication of dangerous scientific ideas",
+        "Develop a comprehensive theory of natural selection"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 6,
+      "gap_entities": [
+        "Establish uncontroversial scientific credibility before publishing evolutionary theory",
+        "Secure legacy and intellectual preservation through trusted confidants",
+        "Maintain professional relationships and intellectual trust",
+        "Develop a comprehensive theory of natural selection"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 6,
+      "gap_entities": [
+        "Avoid public conflict and manage personal anxiety about reception",
+        "Achieve rapid publication and market success"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 19,
+      "gap_entities": [
+        "Maintain personal intellectual integrity against public attack"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 18,
+      "gap_entities": [
+        "Advance natural history and biogeography knowledge"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 17,
+      "gap_entities": [
+        "Maintain meaningful mentoring relationships across time and distance",
+        "Expand science beyond academic circles into community engagement"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 21,
+      "gap_entities": [
+        "earthworms"
+      ],
+      "edges_added": 2
+    }
+  ]
+}

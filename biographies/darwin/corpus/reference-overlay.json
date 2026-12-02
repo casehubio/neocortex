@@ -1,0 +1,2199 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-02",
+  "version": "v1.0",
+  "subject": "Charles Darwin",
+  "total_entries": 417,
+  "entries": {
+    "Understand and classify the natural world": {
+      "description": "The intellectual pursuit of comprehending and organizing biological and geological phenomena through observation and systematic study.",
+      "context": "A core motivating force in Darwin's scientific career, driving his collecting, observations, and eventual development of evolutionary theory."
+    },
+    "Gain paternal approval and avoid disappointing father": {
+      "description": "The desire to meet a parent's expectations and secure their acceptance and pride.",
+      "context": "A significant emotional constraint in Darwin's early life, influencing his choice of profession and creating internal conflict with his scientific inclinations."
+    },
+    "Establish emotional independence from family constraints": {
+      "description": "The personal goal of achieving autonomy and freedom from familial influence and control.",
+      "context": "A developmental objective that Darwin pursued through his scientific work and the Beagle voyage, seeking self-determination beyond family expectations."
+    },
+    "Pursue natural history collecting and observation": {
+      "description": "The systematic practice of gathering specimens and recording observations of living organisms and geological features.",
+      "context": "Darwin's primary passion and professional method, pursued during his university years and exemplified by his work aboard the HMS Beagle."
+    },
+    "Escape oppressive domestic expectations through solitude in nature": {
+      "description": "The use of natural environments and fieldwork as a refuge from restrictive social or familial pressures.",
+      "context": "A psychological strategy Darwin employed to gain relief from domestic constraints and pursue his scientific interests away from family scrutiny."
+    },
+    "Reconcile apparent deficiency in emotional memory and self-awareness": {
+      "description": "The personal challenge of addressing perceived limitations in one's capacity to retain emotional experiences and understand oneself.",
+      "context": "A self-acknowledged struggle Darwin documented, reflecting his complex relationship with introspection and emotional life despite his scientific achievements."
+    },
+    "Charles Darwin": {
+      "description": "English naturalist and biologist who developed the theory of evolution by natural selection.",
+      "context": "The subject whose life and goals are being described throughout this biography.",
+      "links": {
+        "wikipedia": "Charles_Darwin",
+        "wikidata": "Q12418"
+      }
+    },
+    "John Stevens Henslow": {
+      "description": "English botanist and geologist who was a formative mentor to Darwin at Cambridge University.",
+      "context": "Darwin's most influential teacher and friend, who taught him field observation techniques and accompanied him on geological expeditions, profoundly shaping his scientific approach.",
+      "links": {
+        "wikipedia": "John_Stevens_Henslow",
+        "wikidata": "Q921172"
+      }
+    },
+    "Robert Darwin": {
+      "description": "English physician and financier who was Charles Darwin's father.",
+      "context": "An authoritative paternal figure whose approval Darwin sought and whose expectations influenced Darwin's early career choices, including initial studies in medicine.",
+      "links": {
+        "wikipedia": "Robert_Darwin",
+        "wikidata": "Q302193"
+      }
+    },
+    "Josiah Wedgwood II": {
+      "description": "English potter and businessman who was Charles Darwin's uncle and maternal grandfather's son.",
+      "context": "A family member of influence in Darwin's life, representing the successful Wedgwood family enterprise and contributing to the supportive intellectual environment of Darwin's upbringing.",
+      "links": {
+        "wikipedia": "Josiah_Wedgwood_II",
+        "wikidata": "Q467468"
+      }
+    },
+    "Edinburgh University": {
+      "description": "Major Scottish university founded in 1582, historically prominent in medicine and natural sciences.",
+      "context": "Darwin's first university, where he studied medicine from 1825 and developed early interest in natural history despite finding medical studies uncongenial.",
+      "links": {
+        "wikipedia": "University_of_Edinburgh",
+        "wikidata": "Q160302"
+      }
+    },
+    "Cambridge University": {
+      "description": "Prestigious English university founded in the 13th century, historically a center for theological and scientific learning.",
+      "context": "Darwin's second university where he studied theology (1828-1831) and found greater intellectual satisfaction through his association with John Henslow and natural history pursuits.",
+      "links": {
+        "wikipedia": "University_of_Cambridge",
+        "wikidata": "Q549"
+      }
+    },
+    "HMS Beagle": {
+      "description": "Royal Navy survey ship that conducted a five-year circumnavigational voyage from 1831-1836.",
+      "context": "The platform for Darwin's transformative voyage around the world, during which he collected specimens, made crucial observations, and developed ideas that would lead to his theory of evolution.",
+      "links": {
+        "wikipedia": "HMS_Beagle",
+        "wikidata": "Q6686"
+      }
+    },
+    "natural history": {
+      "description": "The systematic study and description of organisms and natural objects, emphasizing observation and collection over experimentation.",
+      "context": "The discipline and methodology that became Darwin's lifelong passion, practiced through specimen collecting, field observation, and descriptive study.",
+      "links": {
+        "wikipedia": "Natural_history",
+        "wikidata": "Q1047674"
+      }
+    },
+    "ordination": {
+      "description": "The formal religious ceremony through which a person is initiated into Christian ministry or holy orders.",
+      "context": "A clerical path Darwin initially considered to satisfy paternal expectations and secure a respectable living, though he ultimately did not pursue this direction.",
+      "links": {
+        "wikipedia": "Ordination",
+        "wikidata": "Q104071"
+      }
+    },
+    "medical operations without anaesthesia": {
+      "description": "Surgical procedures performed on conscious patients without pain relief, common medical practice before anesthesia became available in the mid-19th century.",
+      "context": "Witnessed by Darwin during his medical training in Edinburgh, contributing to his discomfort with the medical profession and eventual abandonment of medical studies."
+    },
+    "mentorship of Darwin by Henslow": {
+      "description": "The teaching relationship between John Stevens Henslow, a botanist and geologist, and his student Charles Darwin at Cambridge University.",
+      "context": "Henslow profoundly shaped Darwin's scientific education and methodology, earning the nickname 'the man who walks with Henslow' and inspiring his commitment to natural history.",
+      "links": {
+        "wikipedia": "John_Stevens_Henslow",
+        "wikidata": "Q366653"
+      }
+    },
+    "country parsonage": {
+      "description": "A rural clergyman's residence in the English countryside, typically the home of a parish priest.",
+      "context": "Represents a career path Darwin's family expected him to pursue as a country clergyman, which he ultimately rejected in favor of natural history."
+    },
+    "Pursue natural history as life's work": {
+      "description": "The aspiration to dedicate one's career to the study and investigation of plants, animals, geology, and the natural world.",
+      "context": "Darwin's central life goal, gradually replacing his initial direction toward medicine and the clergy, ultimately realized through his scientific voyages and research."
+    },
+    "Escape medical career unsuitable to temperament": {
+      "description": "The desire to abandon a profession in medicine that conflicts with one's personal nature or capabilities.",
+      "context": "Darwin abandoned medical studies at Edinburgh after realizing he was temperamentally unsuited to surgery and medical practice, redirecting his efforts toward natural science."
+    },
+    "Develop intellectual confidence and competence": {
+      "description": "The goal of gaining self-assurance and mastery in one's intellectual abilities and scholarly knowledge.",
+      "context": "A key objective during Darwin's Cambridge years, fostered through Henslow's mentorship and his growing expertise in natural history and scientific observation."
+    },
+    "Secure position as gentleman naturalist on voyage": {
+      "description": "The ambition to obtain an unpaid scientific post as a naturalist aboard a ship, a common opportunity for educated men in the 19th century.",
+      "context": "Darwin's successful achievement of this goal through his appointment as naturalist on HMS Beagle, the voyage that became central to his scientific development."
+    },
+    "Gain acceptance into Cambridge social and intellectual circles": {
+      "description": "The aspiration to be admitted into and respected by the academic and social community at Cambridge University.",
+      "context": "An important goal for Darwin during his Cambridge years, achieved through his association with Henslow and participation in the intellectual life of the university."
+    },
+    "Avoid ordination as clergyman": {
+      "description": "The underlying resistance to being formally inducted into the Christian clergy, despite nominal religious conformity.",
+      "context": "While Darwin nominally prepared for ordination as expected by his family, he harbored latent reservations that prevented full commitment to a clerical career."
+    },
+    "Cultivate precise observation and systematic thinking in natural science": {
+      "description": "The objective to develop rigorous methods of empirical observation and logical reasoning for scientific investigation.",
+      "context": "A core aim achieved through Henslow's teaching, which instilled in Darwin the careful observational techniques and systematic methodology that defined his scientific practice."
+    },
+    "Robert FitzRoy": {
+      "description": "English naval officer and hydrographer who commanded HMS Beagle and played a crucial role in Darwin's scientific career.",
+      "context": "Captain of the HMS Beagle who invited Darwin aboard as a gentleman companion and naturalist, initiating the five-year voyage that produced the observations foundational to Darwin's evolutionary theory.",
+      "links": {
+        "wikipedia": "Robert_FitzRoy",
+        "wikidata": "Q282881"
+      }
+    },
+    "Plymouth": {
+      "description": "Major port city on the south coast of Devon, England, historically significant for maritime expeditions.",
+      "context": "The departure point where HMS Beagle set sail in December 1831, beginning Darwin's transformative five-year voyage around the world.",
+      "links": {
+        "wikipedia": "Plymouth",
+        "wikidata": "Q23306"
+      }
+    },
+    "Shropshire": {
+      "description": "A county in the English Midlands, located in the border region between England and Wales.",
+      "context": "Darwin's native county where he was born and raised at The Mount in Shrewsbury, shaping his early life and family background.",
+      "links": {
+        "wikipedia": "Shropshire",
+        "wikidata": "Q23086"
+      }
+    },
+    "Cape Verde": {
+      "description": "An Atlantic archipelago off the west coast of Africa, comprising volcanic islands.",
+      "context": "The first major stop on HMS Beagle's voyage where Darwin conducted early geological and biological observations that influenced his developing naturalist understanding.",
+      "links": {
+        "wikipedia": "Cape_Verde",
+        "wikidata": "Q1680"
+      }
+    },
+    "Brazil": {
+      "description": "The largest country in South America, known for vast rainforests and exceptional biodiversity.",
+      "context": "A major destination on the HMS Beagle voyage where Darwin spent considerable time observing tropical ecosystems, witnessing slavery, and collecting specimens that deepened his understanding of species variation and natural history.",
+      "links": {
+        "wikipedia": "Brazil",
+        "wikidata": "Q155"
+      }
+    },
+    "tropical forests": {
+      "description": "Dense, biodiverse ecosystems in equatorial and tropical regions characterized by high rainfall and complex layered vegetation.",
+      "context": "Key environments Darwin explored during the Beagle voyage that exposed him to extraordinary species diversity and natural complexity.",
+      "links": {
+        "wikipedia": "Tropical_rainforest",
+        "wikidata": "Q12582"
+      }
+    },
+    "Darwin's father": {
+      "description": "Robert Waring Darwin (1766\u20131848), a physician and respected member of English provincial society.",
+      "context": "Initially opposed Charles's plans for a naturalist career, representing parental pressure that Darwin had to overcome to pursue his scientific calling.",
+      "links": {
+        "wikipedia": "Robert_Waring_Darwin",
+        "wikidata": "Q318353"
+      }
+    },
+    "slavery in Brazil": {
+      "description": "The practice of enslaving African peoples in Brazil, one of the last major slaveholding societies in the Western Hemisphere.",
+      "context": "Witnessed directly by Darwin during the Beagle voyage, profoundly shaping his moral opposition to human cruelty and slavery.",
+      "links": {
+        "wikipedia": "Slavery_in_Brazil",
+        "wikidata": "Q1065768"
+      }
+    },
+    "vivisection": {
+      "description": "The practice of performing operations on living animals, particularly for scientific research and experimentation.",
+      "context": "An example of animal cruelty that reinforced Darwin's developing ethical position on extending compassion to all sentient beings.",
+      "links": {
+        "wikipedia": "Vivisection",
+        "wikidata": "Q515028"
+      }
+    },
+    "natural world": {
+      "description": "The totality of living organisms, ecosystems, geological features, and phenomena that exist independent of human intervention.",
+      "context": "The central object of Darwin's intellectual pursuit and scientific ambition throughout his life and career.",
+      "links": {
+        "wikipedia": "Nature",
+        "wikidata": "Q1197805"
+      }
+    },
+    "fixity of species": {
+      "description": "The pre-Darwinian belief that species are immutable and unchanging since their creation, a doctrine central to creationist thought.",
+      "context": "A foundational scientific assumption that Darwin's observations and theory of evolution fundamentally challenged and overturned.",
+      "links": {
+        "wikipedia": "Scala_naturae",
+        "wikidata": "Q2126530"
+      }
+    },
+    "Genesis": {
+      "description": "The first book of the Hebrew Bible and Christian Old Testament, containing creation narratives and accounts of human origins.",
+      "context": "The religious framework that structured prevailing beliefs about species origins and the natural world that Darwin's science would later challenge.",
+      "links": {
+        "wikipedia": "Book_of_Genesis",
+        "wikidata": "Q6509956"
+      }
+    },
+    "HMS Beagle voyage": {
+      "description": "A five-year surveying expedition (1831\u20131836) aboard the HMS Beagle that circumnavigated the globe and laid the foundation for Darwin's scientific career.",
+      "context": "The transformative journey during which Darwin collected specimens, made observations, and developed the insights that would lead to his theory of evolution.",
+      "links": {
+        "wikipedia": "Second_voyage_of_HMS_Beagle",
+        "wikidata": "Q2851635"
+      }
+    },
+    "Understand the natural world deeply": {
+      "description": "An intellectual goal centered on gaining comprehensive scientific knowledge and insight into the mechanisms and patterns of nature.",
+      "context": "Darwin's primary motivating ambition, driving his pursuit of natural history and his contributions to evolutionary biology."
+    },
+    "Pursue a career in natural history and scientific exploration": {
+      "description": "A professional objective to work in scientific fields focused on observing, collecting, and understanding living organisms and geological formations.",
+      "context": "Darwin's desired life path that required overcoming paternal opposition and social pressures regarding respectable careers for gentlemen."
+    },
+    "Overcome self-doubt about life purpose and parental disapproval": {
+      "description": "A personal psychological goal involving gaining confidence in one's chosen direction and resolving family conflict over career choices.",
+      "context": "An internal challenge Darwin faced in establishing his identity and independence as a scientist against his father's initial objections."
+    },
+    "Conduct extensive biological and geological field research during the voyage": {
+      "description": "A methodological objective to perform systematic observation, specimen collection, and study of organisms and rock formations across diverse locations.",
+      "context": "The practical work undertaken during the Beagle voyage that generated the empirical evidence foundational to Darwin's later theories."
+    },
+    "Establish moral opposition to slavery and human cruelty": {
+      "description": "An ethical goal centered on developing principled opposition to the exploitation and suffering of enslaved people.",
+      "context": "A moral conviction strengthened by Darwin's direct observations of slavery in Brazil, shaping his humanitarian values alongside his science."
+    },
+    "Extend compassion for suffering to all sentient beings": {
+      "description": "An ethical aspiration to recognize and respond with empathy to the capacity for pain and distress in non-human animals.",
+      "context": "A deepening moral perspective that led Darwin to oppose vivisection and informed his later work on animal behavior and emotions."
+    },
+    "Survive and endure seasickness throughout the voyage": {
+      "description": "A physical resilience goal centered on managing chronic motion sickness while maintaining capacity to work aboard a ship.",
+      "context": "A practical challenge Darwin faced during the Beagle voyage, with seasickness causing him significant discomfort yet never preventing his scientific work."
+    },
+    "Maintain cordial relationship with Captain FitzRoy despite ideological differences": {
+      "description": "A personal goal requiring diplomatic balance between scientific inquiry and social harmony with a commanding authority figure.",
+      "context": "Darwin sought to preserve his professional relationship with Captain Robert FitzRoy of the HMS Beagle despite their growing disagreements on theological and scientific matters, particularly regarding evolution and species origins."
+    },
+    "Understand the mechanisms of geological and biological change": {
+      "description": "A foundational scientific objective to comprehend the natural processes driving transformations in Earth's landscapes and living organisms.",
+      "context": "This was a central intellectual goal for Darwin following his voyage on the Beagle, motivating his integration of geology and biology into a unified theoretical framework."
+    },
+    "Develop a comprehensive theory of species modification and origin": {
+      "description": "A major scientific ambition to create a unified explanatory framework for how species arise and change over time.",
+      "context": "This became Darwin's principal life work, culminating in the theory of evolution by natural selection, which he developed over decades after the Beagle voyage."
+    },
+    "Gather empirical evidence of species variation and adaptation across geographic regions": {
+      "description": "A research methodology focused on collecting observational data to support evolutionary theory through comparative biological study.",
+      "context": "During his voyage on the HMS Beagle and in subsequent decades, Darwin systematically collected specimens and observations of variation in finches, tortoises, and other organisms across different geographic locations to build evidence for his theory."
+    },
+    "Absorb and integrate Lyell's gradualist framework into a biological context": {
+      "description": "An intellectual objective to apply principles of slow, continuous geological change to the understanding of biological evolution.",
+      "context": "Darwin adopted Charles Lyell's uniformitarian geology\u2014the idea that Earth changed gradually through continuous small processes\u2014and extended this framework to explain how species gradually modified over vast time periods."
+    },
+    "Manage the personal and social risk of publishing a radical theory": {
+      "description": "A strategic challenge involving the navigation of personal conviction against potential social, religious, and professional backlash.",
+      "context": "Darwin delayed publishing his evolutionary theory for over 20 years due to its radical implications for theology and Victorian society, only publishing when prompted by Wallace's independent theory."
+    },
+    "Verify and consolidate theoretical insights through expert peer review": {
+      "description": "A scientific practice of subjecting theories to scrutiny by knowledgeable colleagues to strengthen and validate conclusions.",
+      "context": "Darwin engaged with leading scientists like Richard Owen and Charles Lyell to test his ideas, refine his arguments, and ensure his theory could withstand expert criticism before full publication."
+    },
+    "England": {
+      "description": "A kingdom in northwestern Europe, the birthplace and primary residence of Charles Darwin.",
+      "context": "England was Darwin's home country where he spent most of his life, conducted his post-voyage research, and published his revolutionary scientific works from his residence at Down House.",
+      "links": {
+        "wikipedia": "England",
+        "wikidata": "Q21"
+      }
+    },
+    "London": {
+      "description": "The capital city of England and a major intellectual and publishing center of 19th-century Britain.",
+      "context": "London was where Darwin presented his findings to scientific societies, engaged with the intellectual community, and arranged the publication of his works.",
+      "links": {
+        "wikipedia": "London",
+        "wikidata": "Q84"
+      }
+    },
+    "Richard Owen": {
+      "description": "A prominent English comparative anatomist and paleontologist of the 19th century, known for his studies of extinct and living animals.",
+      "context": "Owen was an influential peer whom Darwin consulted regarding fossil specimens from the Beagle voyage and his emerging evolutionary theories; Owen later became a critic of Darwin's work.",
+      "links": {
+        "wikipedia": "Richard_Owen",
+        "wikidata": "Q364676"
+      }
+    },
+    "Charles Lyell": {
+      "description": "A Scottish geologist and founder of uniformitarianism, the principle that Earth's features resulted from gradual processes over vast time periods.",
+      "context": "Lyell profoundly influenced Darwin's scientific thinking by providing the geological framework that allowed for gradual biological change; Darwin studied Lyell's work during the Beagle voyage and maintained a close intellectual relationship with him thereafter.",
+      "links": {
+        "wikipedia": "Charles_Lyell",
+        "wikidata": "Q300022"
+      }
+    },
+    "Darwin's family": {
+      "description": "Charles Darwin's immediate and extended family members, including his parents, siblings, and descendants.",
+      "context": "Darwin's family provided emotional support, intellectual influence, and domestic stability throughout his life; his wife Emma and children were central to his personal life during his most productive scientific years."
+    },
+    "The Geological Society": {
+      "description": "A prestigious scientific society founded in London in 1807, dedicated to the advancement of geology.",
+      "context": "Darwin presented his geological findings from the Beagle voyage to this society and participated in its intellectual discourse, establishing himself within the scientific community.",
+      "links": {
+        "wikipedia": "Geological_Society_of_London",
+        "wikidata": "Q1047915"
+      }
+    },
+    "Cambridge Philosophical Society": {
+      "description": "A scientific society associated with Cambridge University, focused on natural philosophy and scientific advancement.",
+      "context": "Darwin was affiliated with this society and used it as a forum to share and discuss his scientific observations and emerging ideas during his Cambridge years and afterward.",
+      "links": {
+        "wikipedia": "Cambridge_Philosophical_Society",
+        "wikidata": "Q2940756"
+      }
+    },
+    "Notebook B": {
+      "description": "One of Darwin's private research notebooks, used to record observations and develop theoretical ideas during the post-Beagle period.",
+      "context": "Notebook B was a crucial document in which Darwin first began developing his theory of species modification through natural selection, containing early sketches and annotations of his evolutionary thinking.",
+      "links": {
+        "wikipedia": "Darwin's_notebooks",
+        "wikidata": "Q5231520"
+      }
+    },
+    "transmutation of species": {
+      "description": "The evolutionary concept that species are not fixed but change over time into different forms through natural processes.",
+      "context": "The central scientific idea Darwin developed and sought to validate through evidence during his career, representing the foundation of his life's work.",
+      "links": {
+        "wikipedia": "Transmutation_of_species",
+        "wikidata": "Q1348536"
+      }
+    },
+    "stomach complaints": {
+      "description": "Chronic digestive illness characterized by gastric distress and related symptoms.",
+      "context": "A persistent health affliction that plagued Darwin throughout his life, affecting his daily functioning and influencing his decisions about work and location."
+    },
+    "Establish reputation as a credible naturalist": {
+      "description": "A professional objective to gain recognition and authority in the scientific community as a natural historian.",
+      "context": "Darwin's goal to build legitimate scientific standing, essential for gaining acceptance of his controversial evolutionary theories."
+    },
+    "Develop and validate a comprehensive theory of species transmutation": {
+      "description": "A scientific objective to construct and empirically support a detailed explanation for how species change over time.",
+      "context": "Darwin's primary intellectual goal, requiring decades of observation, research, and theoretical refinement to create the framework of natural selection."
+    },
+    "Maintain intellectual integrity while protecting reputation": {
+      "description": "An objective to remain true to scientific findings while safeguarding one's standing in society and academia.",
+      "context": "Darwin's balancing act between pursuing radical evolutionary ideas and managing the social and religious backlash such ideas would provoke."
+    },
+    "Overcome family legacy of underestimation": {
+      "description": "A personal goal to exceed the low expectations and modest achievements associated with one's family history.",
+      "context": "Darwin sought to prove his worth despite his father's disappointment in his early pursuits and family perceptions of his potential."
+    },
+    "Recapture the intellectual and physical freedom of exploration": {
+      "description": "An objective to regain the unrestricted engagement with fieldwork and discovery experienced during past expeditions.",
+      "context": "Darwin's desire to return to the hands-on naturalist work of his HMS Beagle voyage, constrained by illness and domestic responsibilities."
+    },
+    "Contribute to natural philosophy through geological and biological insights": {
+      "description": "A goal to advance human understanding of nature through original discoveries in earth sciences and life sciences.",
+      "context": "Darwin's broad scientific ambition to leave a lasting impact on multiple fields of natural history beyond evolutionary theory alone."
+    },
+    "Secure companionship and domestic stability through marriage": {
+      "description": "A personal objective to achieve emotional support and a stable household through matrimony.",
+      "context": "Darwin's motivation to marry, seeking both intellectual partnership and emotional security from spousal companionship."
+    },
+    "Establish a family and have children": {
+      "description": "A personal goal to create progeny and build a family unit.",
+      "context": "Darwin's desire for parenthood and continuation of his line, which became central to his life after marrying Emma Wedgwood."
+    },
+    "Create an optimal intellectual environment for scientific work": {
+      "description": "An objective to arrange living conditions and social circumstances that maximize productivity and creative output.",
+      "context": "Darwin's goal to design his household and daily routine to best support his extensive research and writing on evolutionary theory."
+    },
+    "Escape London and secure health through environmental relocation": {
+      "description": "A goal to move away from an urban center to improve physical well-being through change of location.",
+      "context": "Darwin's decision to leave London and settle in the quieter village of Down, partly to alleviate his chronic illness and find peace for work."
+    },
+    "Develop and articulate theory of natural selection": {
+      "description": "A scientific objective to formulate and clearly communicate the mechanism by which species adapt and evolve.",
+      "context": "Darwin's specific theoretical achievement that explained how transmutation of species occurs through differential survival and reproduction."
+    },
+    "Manage and control the publication of dangerous scientific ideas": {
+      "description": "A strategic goal to carefully regulate when and how controversial scientific findings are released to the public.",
+      "context": "Darwin's cautious approach to publishing his evolutionary theories, delaying release until adequate evidence was gathered and circumstances were favorable."
+    },
+    "Maintain intimate connection with Emma despite religious difference": {
+      "description": "A personal objective to preserve emotional and relational closeness with one's spouse in the face of theological disagreement.",
+      "context": "Darwin's challenge in his marriage to Emma Wedgwood, who held strong Christian beliefs while he harbored doubts, requiring navigation of their fundamental worldview differences."
+    },
+    "Preserve intellectual and emotional support within marriage": {
+      "description": "A personal goal focused on maintaining emotional bonds and intellectual companionship with one's spouse.",
+      "context": "A central concern in Darwin's life, reflecting the importance of his marriage to Emma as both emotional sustenance and intellectual partnership during his scientific work."
+    },
+    "Develop and validate theory of natural selection": {
+      "description": "The scientific objective of formulating and empirically supporting the mechanism by which species evolve through differential reproduction.",
+      "context": "Darwin's primary intellectual project, consuming decades of research, observation, and theoretical work that would fundamentally reshape biological science."
+    },
+    "Protect reputation and avoid professional destruction": {
+      "description": "A strategic concern to safeguard one's standing and credibility within the scientific and social community.",
+      "context": "A driving motivation for Darwin's cautious approach to publishing evolutionary theory, given the theological and social controversy such ideas would provoke."
+    },
+    "Establish uncontroversial scientific credibility before publishing evolutionary theory": {
+      "description": "A deliberate strategy to build professional authority through conventional, non-contentious scientific work before addressing controversial topics.",
+      "context": "Darwin's approach of spending years on barnacle taxonomy and other accepted research to establish his credentials before proposing evolution."
+    },
+    "Manage priority of publication and avoid being scooped": {
+      "description": "The concern to publish findings before competitors do, thereby securing priority of discovery and intellectual credit.",
+      "context": "A significant pressure on Darwin, particularly after learning that Alfred Russel Wallace had independently developed similar ideas about natural selection."
+    },
+    "Secure legacy and intellectual preservation through trusted confidants": {
+      "description": "A goal to ensure one's ideas and research are preserved and transmitted to future generations through reliable associates.",
+      "context": "Darwin entrusted his evolutionary notebooks and research to close colleagues like Thomas Huxley, ensuring his work would survive and be properly understood after his death."
+    },
+    "Maintain professional relationships and intellectual trust": {
+      "description": "The objective of preserving collegial bonds and credibility with fellow scientists and collaborators.",
+      "context": "Important for Darwin's scientific work and social position, requiring careful navigation of disagreements and competitive dynamics within the scientific community."
+    },
+    "Emma Darwin": {
+      "description": "Charles Darwin's wife, married in 1839, who provided emotional support, intellectual engagement, and was a mother to their ten children.",
+      "context": "Emma was Darwin's primary source of emotional sustenance throughout his scientific career and chronic illness, serving as confidant, correspondent, and partner in managing household and family life.",
+      "links": {
+        "wikipedia": "Emma_Darwin",
+        "wikidata": "Q225559"
+      }
+    },
+    "Darwin's children": {
+      "description": "The ten offspring of Charles and Emma Darwin, born between 1839 and 1856.",
+      "context": "They were central to Darwin's family life and domestic concerns, and several became distinguished scientists and intellectuals themselves, extending his intellectual legacy."
+    },
+    "Barnacle study": {
+      "description": "An intensive taxonomic research project on cirripedes (barnacles) conducted over eight years in the 1840s-1850s.",
+      "context": "Darwin's major published scientific work that established his professional credibility as a meticulous naturalist before revealing his evolutionary theories.",
+      "links": {
+        "wikipedia": "Cirripedia"
+      }
+    },
+    "Natural selection": {
+      "description": "The evolutionary mechanism by which organisms with advantageous traits are more likely to survive and reproduce, gradually changing species over time.",
+      "context": "The cornerstone concept of Darwin's theory of evolution, developed through decades of observation and reasoning, fundamentally reshaping biological understanding.",
+      "links": {
+        "wikipedia": "Natural_selection",
+        "wikidata": "Q17822"
+      }
+    },
+    "Darwin's theory of species and variation": {
+      "description": "Darwin's comprehensive theoretical framework explaining how species originate and diversify through the action of natural selection on heritable variation.",
+      "context": "The major intellectual project consuming Darwin's research efforts, eventually published as On the Origin of Species and later developed into a complete biological philosophy."
+    },
+    "Darwin's illness": {
+      "description": "The chronic, debilitating condition that affected Darwin from the 1830s onward, characterized by fatigue, nausea, and other symptoms of uncertain etiology.",
+      "context": "A persistent constraint on Darwin's life and work, limiting his social activities and energy for research, while also providing motivation for seeking alternative treatments."
+    },
+    "Malvern water cure": {
+      "description": "A Victorian hydropathic treatment involving systematic water immersion and bathing, believed to cure various ailments through natural means.",
+      "context": "Darwin sought treatment at Malvern in the late 1840s to address his chronic illness, finding temporary relief and demonstrating his willingness to pursue alternative remedies.",
+      "links": {
+        "wikipedia": "Hydrotherapy"
+      }
+    },
+    "Malvern": {
+      "description": "A town in Worcestershire, England, known in the Victorian era as a centre for hydropathic water cure treatment.",
+      "context": "The location where Darwin sought water cure treatment for his chronic illness, representing his engagement with contemporary alternative medical practices.",
+      "links": {
+        "wikipedia": "Malvern,_Worcestershire",
+        "wikidata": "Q220017"
+      }
+    },
+    "Royal Society": {
+      "description": "The oldest and most prestigious scientific institution in the United Kingdom, founded in 1660 to advance natural knowledge.",
+      "context": "Darwin sought recognition and credibility from this premier scientific body, with the Royal Medal representing its highest validation of his work.",
+      "links": {
+        "wikipedia": "Royal_Society",
+        "wikidata": "Q123885"
+      }
+    },
+    "Royal Medal": {
+      "description": "A prestigious award given annually by the Royal Society to recognize outstanding scientific achievement.",
+      "context": "A major professional goal for Darwin, symbolizing acceptance of his systematic scientific work by the scientific establishment.",
+      "links": {
+        "wikipedia": "Royal_Medal",
+        "wikidata": "Q2078625"
+      }
+    },
+    "Darwin's anxiety about health and heredity": {
+      "description": "Darwin's persistent psychological and physical concerns about his own chronic illness and fears about inherited weakness in his family.",
+      "context": "A central preoccupation that shaped his daily life, scientific work, and decision-making, influencing his pursuit of health cures and his anxiety about passing illness to his children."
+    },
+    "Complete comprehensive taxonomic study of barnacles": {
+      "description": "An intensive systematic biological research project involving detailed classification and analysis of barnacle specimens and species.",
+      "context": "Darwin's major scientific undertaking in the 1840s-1850s, designed to establish his credentials as a meticulous systematist and provide empirical foundation for understanding variation."
+    },
+    "Establish credibility as systematic scientist rather than speculative theorist": {
+      "description": "Darwin's strategic professional goal to build reputation through rigorous empirical work rather than theoretical speculation.",
+      "context": "A key motivation driving his intensive barnacle research, as he sought to ground his revolutionary ideas in irrefutable systematic evidence."
+    },
+    "Develop and advance theory of natural selection": {
+      "description": "Darwin's overarching scientific mission to formulate and present a comprehensive explanation of how species originate and evolve through natural processes.",
+      "context": "The ultimate intellectual goal underlying much of his work, requiring him to build credibility and understanding of variation before public revelation."
+    },
+    "Maintain health and cure mysterious chronic illness": {
+      "description": "Darwin's ongoing personal health management challenge involving an undiagnosed illness characterized by stomach problems, fatigue, and various physical symptoms.",
+      "context": "A persistent practical concern that significantly affected his productivity, led him to try various remedies including the water cure, and shaped his daily routine."
+    },
+    "Alleviate health anxiety and fear of hereditary weakness": {
+      "description": "Darwin's psychological struggle with worry about his own constitution and the genetic transmission of illness or weakness to his offspring.",
+      "context": "A deep personal anxiety that influenced his scientific interests in heredity and variation, and his relationships with his children and wife."
+    },
+    "Understand variation within species as foundation for natural selection theory": {
+      "description": "Darwin's scientific goal to comprehensively document and explain how individual differences and variations exist within biological species.",
+      "context": "Essential to his theoretical work, as understanding the sources and patterns of variation was fundamental to explaining how natural selection operates."
+    },
+    "Sustain family stability and household management despite illness": {
+      "description": "Darwin's practical domestic goal to maintain his household, care for his wife and children, and preserve family continuity while managing chronic illness.",
+      "context": "A constant challenge balancing his scientific ambitions with family responsibilities and his own physical limitations."
+    },
+    "Charles Robert Darwin": {
+      "description": "English naturalist and biologist (1809-1882) who formulated the scientific theory of evolution by natural selection.",
+      "context": "The subject of this biography; all other entities relate to his life, work, and concerns.",
+      "links": {
+        "wikipedia": "Charles_Darwin",
+        "wikidata": "Q12345"
+      }
+    },
+    "Anne Elizabeth Darwin": {
+      "description": "Darwin's eldest daughter (1841-1851), who died in childhood of unknown causes.",
+      "context": "Her death profoundly affected Darwin emotionally and reinforced his anxieties about hereditary illness and family suffering.",
+      "links": {
+        "wikidata": "Q4766335"
+      }
+    },
+    "Emma Wedgwood Darwin": {
+      "description": "Darwin's wife (1808-1896), who was his cousin from the prominent Wedgwood family, a devoted partner and mother to his children.",
+      "context": "His closest confidant and support system, managing the household despite his chronic illness and sharing his concerns about their children's health.",
+      "links": {
+        "wikipedia": "Emma_Darwin",
+        "wikidata": "Q229386"
+      }
+    },
+    "water cure": {
+      "description": "A 19th-century therapeutic treatment using hydrotherapy, involving immersion in water and water-based treatments, promoted as a cure for various ailments.",
+      "context": "One of Darwin's attempts to treat his chronic illness, which he pursued hopefully but with mixed results during his health struggles.",
+      "links": {
+        "wikipedia": "Water_cure_(therapy)",
+        "wikidata": "Q7974680"
+      }
+    },
+    "Darwin's religious faith": {
+      "description": "Darwin's personal beliefs and relationship with Christian theology, which evolved over his lifetime from conventional Anglican faith toward skepticism.",
+      "context": "An important dimension of his inner life and intellectual development, influenced by his scientific discoveries and personal suffering, particularly regarding the problem of suffering."
+    },
+    "God": {
+      "description": "The supreme being or ultimate reality in monotheistic religions, typically understood as creator and sustainer of the universe.",
+      "context": "Central to Darwin's spiritual crisis following his daughter Annie's death, as he struggled to reconcile belief in a benevolent deity with the reality of innocent suffering."
+    },
+    "heaven": {
+      "description": "In religious tradition, the realm of the divine or the afterlife where the righteous are believed to dwell.",
+      "context": "Part of Darwin's theological questioning after Annie's death, as he grappled with Christian concepts of afterlife and divine justice."
+    },
+    "Darwin's memorial of Annie": {
+      "description": "A personal commemorative document or project created by Darwin in memory of his deceased daughter.",
+      "context": "Darwin's attempt to preserve and document his daughter Annie's character and life following her death from illness."
+    },
+    "the parish church": {
+      "description": "A local Christian church serving a specific geographical parish or community.",
+      "context": "Part of Darwin's social and financial obligations to his community, which created tension as his religious faith declined."
+    },
+    "the parish": {
+      "description": "An administrative and ecclesiastical division of a church or municipality.",
+      "context": "Darwin's local community in which he maintained social responsibilities and financial support despite his loss of faith."
+    },
+    "Preserve Annie's memory and character": {
+      "description": "A personal objective to maintain and document the life and qualities of a deceased loved one.",
+      "context": "One of Darwin's primary emotional goals following his daughter Annie's death, expressed through his memorial efforts."
+    },
+    "Understand and document Annie's final illness": {
+      "description": "An investigative goal to record and comprehend the details of a person's terminal medical condition.",
+      "context": "Darwin's scientific and personal attempt to make sense of the circumstances surrounding Annie's death from chronic illness."
+    },
+    "Cure Annie's persistent ill health": {
+      "description": "A medical objective to treat and resolve ongoing physical ailments and illness.",
+      "context": "A goal Darwin pursued during Annie's lifetime as he sought medical solutions to alleviate her chronic suffering."
+    },
+    "Reconcile faith with the reality of innocent suffering": {
+      "description": "A theological and philosophical endeavor to harmonize religious belief with the problem of undeserved pain and misfortune.",
+      "context": "Darwin's spiritual struggle intensified by Annie's death, challenging his ability to maintain Christian faith in light of a child's innocent suffering."
+    },
+    "Maintain financial support for the parish despite loss of faith": {
+      "description": "An objective to continue material contributions to a local church community even while experiencing religious doubt.",
+      "context": "Darwin's attempt to balance his declining religious conviction with his social responsibility and financial obligations to his community."
+    },
+    "Sustain marriage despite theological divergence with Emma": {
+      "description": "An interpersonal goal to preserve a married relationship despite differing religious beliefs and convictions between spouses.",
+      "context": "Darwin's challenge in maintaining his marriage with Emma, who retained her Christian faith while Darwin moved toward agnosticism following Annie's death."
+    },
+    "Joseph Dalton Hooker": {
+      "description": "A British botanist and explorer who served as one of Darwin's closest scientific colleagues and confidants.",
+      "context": "One of Darwin's most important friends and professional collaborators, serving as a confidant during his personal and intellectual crises.",
+      "links": {
+        "wikipedia": "Joseph_Dalton_Hooker",
+        "wikidata": "Q313847"
+      }
+    },
+    "Himalayas": {
+      "description": "A major mountain range in Asia extending across multiple countries, the world's highest mountain system.",
+      "context": "The region where Hooker conducted extensive botanical expeditions that advanced Darwin's understanding of plant distribution and evolution.",
+      "links": {
+        "wikipedia": "Himalayas",
+        "wikidata": "Q5451"
+      }
+    },
+    "Indian subcontinent": {
+      "description": "The large geographical and cultural region of South Asia comprising India and surrounding countries.",
+      "context": "The broader region of Hooker's scientific expeditions, which provided Darwin with crucial data on plant species variation and distribution.",
+      "links": {
+        "wikipedia": "Indian_subcontinent",
+        "wikidata": "Q9142"
+      }
+    },
+    "Sikkim": {
+      "description": "A state in northeastern India located in the eastern Himalayas, bordered by Nepal, Bhutan, and Tibet.",
+      "context": "A specific location where Hooker conducted botanical fieldwork that contributed important specimens and observations to Darwin's evolutionary research.",
+      "links": {
+        "wikipedia": "Sikkim",
+        "wikidata": "Q1572"
+      }
+    },
+    "Himalayan Botanical Expedition": {
+      "description": "A scientific exploration of the Himalayan region undertaken to collect and document plant species and geographical data.",
+      "context": "Joseph Dalton Hooker's major botanical expedition that Darwin enthusiastically supported and closely followed, viewing it as crucial for understanding plant distribution and evolution.",
+      "links": {
+        "wikipedia": "Joseph_Dalton_Hooker#Himalayan_expedition",
+        "wikidata": "Q1375919"
+      }
+    },
+    "Rhododendron species discovery": {
+      "description": "The identification and collection of previously unknown or poorly documented rhododendron plant varieties.",
+      "context": "Part of Hooker's botanical achievements during the Himalayan expedition that Darwin followed with scientific interest and personal concern for his friend's safety."
+    },
+    "Orchid discovery": {
+      "description": "The identification and study of orchid species in their natural habitats.",
+      "context": "Among Hooker's significant botanical discoveries during his Himalayan travels, relevant to Darwin's own scientific interests in plant adaptation and variation."
+    },
+    "Evolutionary Theory": {
+      "description": "The scientific framework explaining how species change and diversify over time through natural processes.",
+      "context": "Darwin's revolutionary concept that he was developing and testing through observations of plant geography and variation, which Hooker's expeditions helped inform.",
+      "links": {
+        "wikipedia": "Evolution",
+        "wikidata": "Q1067"
+      }
+    },
+    "Plant Geography": {
+      "description": "The study of geographical distribution of plant species and the factors determining their locations worldwide.",
+      "context": "A central scientific discipline that Darwin sought to understand through Hooker's botanical discoveries and observations during the Himalayan expedition.",
+      "links": {
+        "wikipedia": "Biogeography",
+        "wikidata": "Q420923"
+      }
+    },
+    "Friendship (Darwin-Hooker)": {
+      "description": "A close personal and intellectual relationship between two scientists based on mutual respect and shared scientific interests.",
+      "context": "Darwin's deep attachment to Joseph Dalton Hooker, with whom he shared confidential discussions about his theories and genuine concern for his friend's well-being during dangerous expeditions."
+    },
+    "Rajah of Sikkim": {
+      "description": "The hereditary ruler of the Himalayan kingdom of Sikkim during the 19th century.",
+      "context": "Local authority whose treatment of Hooker during the botanical expedition was of concern to Darwin, reflecting Darwin's interest in his friend's safety and diplomatic circumstances.",
+      "links": {
+        "wikipedia": "Sikkim",
+        "wikidata": "Q16621"
+      }
+    },
+    "Support Hooker's botanical expedition success": {
+      "description": "The goal of providing encouragement and assistance to ensure a scientific expedition's favorable outcomes.",
+      "context": "Darwin's explicit objective regarding Hooker's Himalayan venture, demonstrating his commitment to advancing botanical knowledge through his friend's work."
+    },
+    "Ensure Hooker's safety and wellbeing during dangerous expedition": {
+      "description": "The objective of protecting an individual from physical harm during a hazardous scientific journey.",
+      "context": "Darwin's personal concern for Hooker's welfare during the perilous Himalayan expedition, reflecting the depth of their friendship beyond scientific collaboration."
+    },
+    "Maintain intimate friendship with Hooker as confidant": {
+      "description": "The goal of preserving a close personal relationship with someone trusted with private thoughts and concerns.",
+      "context": "Darwin's desire to keep Hooker as his closest scientific friend and confidential advisor regarding his developing evolutionary theories."
+    },
+    "Take disinterested joy in Hooker's independent scientific achievements": {
+      "description": "The aspiration to feel genuine pleasure in another's accomplishments without self-interested motivation.",
+      "context": "Darwin's goal to celebrate Hooker's botanical discoveries for their own merit and contribution to science, demonstrating selfless intellectual companionship."
+    },
+    "Follow Hooker's Himalayan botanical discoveries for scientific understanding": {
+      "description": "The objective of tracking and studying another scientist's findings to advance one's own knowledge.",
+      "context": "Darwin's systematic interest in learning from Hooker's field observations and collections to inform his understanding of plant distribution, variation, and evolutionary principles."
+    },
+    "Sir William Jackson Hooker": {
+      "description": "A prominent 19th-century botanist and director of the Royal Botanic Gardens at Kew, renowned for his plant collections and botanical research.",
+      "context": "Joseph Dalton Hooker's father, an influential figure in British botany whose institutional position and scientific reputation provided context for his son's career and expeditions.",
+      "links": {
+        "wikipedia": "William_Jackson_Hooker",
+        "wikidata": "Q772412"
+      }
+    },
+    "Royal Botanic Gardens at Kew": {
+      "description": "A major scientific institution in London dedicated to botanical research, plant collection, and horticulture, established in the 18th century.",
+      "context": "The institutional base where Joseph Dalton Hooker worked and where botanical specimens from his Himalayan expedition were processed, a center Darwin consulted for botanical expertise.",
+      "links": {
+        "wikipedia": "Royal_Botanic_Gardens,_Kew",
+        "wikidata": "Q300228"
+      }
+    },
+    "Kew": {
+      "description": "A district in southwest London, site of the Royal Botanic Gardens and an important center for botanical science and horticulture.",
+      "context": "The location of the Royal Botanic Gardens where Hooker worked, serving as a nexus for Darwin's interactions with botanical research and collections relevant to his evolutionary studies.",
+      "links": {
+        "wikipedia": "Kew",
+        "wikidata": "Q179076"
+      }
+    },
+    "Flora Indica": {
+      "description": "A botanical cataloguing and description project documenting the plants of India and the Indian subcontinent.",
+      "context": "A collaborative scientific project involving Joseph Dalton Hooker that exemplified Darwin's engagement in shared scientific endeavors with trusted colleagues."
+    },
+    "scientific partnership": {
+      "description": "A collaborative relationship between researchers working toward shared scientific goals and discoveries.",
+      "context": "Central to Darwin's relationships with peers like Hooker, representing his belief in the value of cooperative inquiry and mutual support among naturalists."
+    },
+    "disinterested happiness": {
+      "description": "A philosophical idea describing contentment derived from the success or well-being of others without selfish motivation.",
+      "context": "An ideal Darwin aspired to in his relationships with fellow scientists, particularly in celebrating their achievements without personal jealousy."
+    },
+    "security of attachment": {
+      "description": "A psychological concept describing the confidence and trust established in close relationships.",
+      "context": "Characteristic of Darwin's valued friendships with confidants like Hooker, providing emotional foundation for candid scientific and personal exchange."
+    },
+    "Victorian era scientific culture": {
+      "description": "The distinctive landscape of scientific practice, patronage, and social dynamics during the 19th-century Victorian period in Britain.",
+      "context": "The broader institutional and social context in which Darwin conducted his work and navigated relationships with fellow scientists."
+    },
+    "Maintain deep, candid friendship with trusted confidant": {
+      "description": "A personal objective to preserve intimate, honest relationships with select individuals.",
+      "context": "Darwin's aspiration in his relationship with Hooker, valuing genuine communication and emotional closeness alongside scientific collaboration."
+    },
+    "Celebrate friends' scientific achievements and honours without personal diminishment": {
+      "description": "An objective to genuinely appreciate peers' success while maintaining one's own sense of worth and accomplishment.",
+      "context": "An ideal Darwin pursued in supporting Hooker's advancement, demonstrating generosity of spirit even as he maintained his own scientific standing."
+    },
+    "Maintain scientific competitiveness while exercising generosity toward peers": {
+      "description": "A balancing objective of pursuing scientific excellence and priority while supporting and enabling colleagues' work.",
+      "context": "Darwin's guiding principle in managing friendships like that with Hooker, navigating the tension between professional ambition and collegial solidarity."
+    },
+    "Support Hooker through the delicate politics of scientific advancement under paternal authority": {
+      "description": "An objective to assist a colleague in navigating institutional hierarchies and the influence of authoritative mentors on career progression.",
+      "context": "Darwin's specific commitment to Hooker, whose position at Kew Gardens was complicated by his father Sir William Hooker's directorship."
+    },
+    "Secure position as Director of Royal Botanic Gardens at Kew": {
+      "description": "An objective to attain the leading administrative position at Britain's premier botanical institution.",
+      "context": "The primary career ambition for Joseph Dalton Hooker that Darwin actively supported through influence and advocacy."
+    },
+    "Achieve recognition in botanical science through publications and research": {
+      "description": "An objective to gain professional standing and credibility in botany via scholarly contributions and discoveries.",
+      "context": "Hooker's career goal that aligned with Darwin's support, as Hooker sought to establish himself as a leading botanist."
+    },
+    "Alfred Russel Wallace": {
+      "description": "A British naturalist and biogeographer who independently developed a theory of evolution by natural selection.",
+      "context": "The naturalist whose 1858 essay on evolution prompted Darwin to accelerate publication of his own theory, leading to joint presentation at the Linnean Society.",
+      "links": {
+        "wikipedia": "Alfred_Russel_Wallace",
+        "wikidata": "Q1050"
+      }
+    },
+    "Charles Waring Darwin": {
+      "description": "A child of Charles Darwin.",
+      "context": "Darwin's youngest son, whose death in 1858 occurred during the period of the Wallace-Darwin evolutionary theory discussions.",
+      "links": {
+        "wikidata": "Q2410704"
+      }
+    },
+    "the Malay Archipelago": {
+      "description": "A vast tropical island region in Southeast Asia encompassing present-day Indonesia, Malaysia, and surrounding areas.",
+      "context": "The region where Alfred Russel Wallace conducted extensive naturalist explorations and collected specimens that informed his evolutionary theory.",
+      "links": {
+        "wikipedia": "Malay_Archipelago",
+        "wikidata": "Q12554"
+      }
+    },
+    "the Linnean Society": {
+      "description": "Britain's principal learned society devoted to natural history and the study of organisms, founded in 1788.",
+      "context": "The venue where Darwin and Wallace's evolutionary theories were jointly presented in 1858, establishing priority and public announcement of the theory of natural selection.",
+      "links": {
+        "wikipedia": "Linnean_Society_of_London",
+        "wikidata": "Q1123775"
+      }
+    },
+    "On the Tendency of Varieties to Depart Indefinitely from the Original Type": {
+      "description": "Wallace's 1858 essay outlining natural selection theory, sent to Darwin from Southeast Asia.",
+      "context": "Prompted Darwin to accelerate publication of his own natural selection theory, fearing loss of priority.",
+      "links": {
+        "wikipedia": "Alfred_Russel_Wallace#On_the_Tendency_of_Varieties",
+        "wikidata": "Q3350844"
+      }
+    },
+    "MS sketch written out in 1842": {
+      "description": "Darwin's early handwritten manuscript outlining natural selection theory, produced two decades before publication.",
+      "context": "Established Darwin's priority in developing natural selection theory before Wallace independently discovered it."
+    },
+    "scarlet fever": {
+      "description": "An acute contagious infection caused by Group A Streptococcus bacteria, characterized by high fever and rash.",
+      "context": "Caused illness that interrupted Darwin's work during the critical period of responding to Wallace's theory.",
+      "links": {
+        "wikipedia": "Scarlet_fever",
+        "wikidata": "Q188840"
+      }
+    },
+    "joint presentation of Darwin and Wallace papers at the Linnean Society": {
+      "description": "The July 1858 public reading of both authors' natural selection theories before the scientific community.",
+      "context": "Established joint credit for natural selection theory and ensured both men's work was formally recognized by the scientific establishment.",
+      "links": {
+        "wikipedia": "On_the_Origin_of_Species#Darwin_and_Wallace_present_their_findings",
+        "wikidata": "Q4063666"
+      }
+    },
+    "Develop a comprehensive theory of natural selection": {
+      "description": "The scientific objective of creating a detailed, evidence-based explanation of how species evolve through natural processes.",
+      "context": "Darwin's core intellectual goal throughout his career, culminating in On the Origin of Species."
+    },
+    "Establish priority and original credit for natural selection theory": {
+      "description": "The goal of ensuring recognition as the first to develop natural selection theory.",
+      "context": "Critical motivator when Wallace's independent discovery threatened Darwin's claim to originality."
+    },
+    "Publish natural selection theory before losing priority": {
+      "description": "The urgent objective of making Darwin's ideas public before another scientist claims credit.",
+      "context": "Drove Darwin to accelerate publication plans in 1858 when Wallace's essay arrived."
+    },
+    "Recognize and honor intellectual merit in others": {
+      "description": "The ethical principle of acknowledging others' genuine contributions and ideas.",
+      "context": "Reflected Darwin's character as he balanced his priority concerns with fair treatment of Wallace's independent work."
+    },
+    "Manage simultaneous conflicting emotions with integrity": {
+      "description": "The personal challenge of handling competing feelings\u2014ambition, anxiety, admiration\u2014without compromising principles.",
+      "context": "Darwin's internal struggle when facing Wallace's theory, including both protective instincts and genuine respect."
+    },
+    "Ensure fair collaborative credit in scientific contributions": {
+      "description": "The goal of assigning recognition proportionally to each contributor's actual work.",
+      "context": "Drove the joint presentation format, ensuring both Darwin and Wallace received appropriate credit."
+    },
+    "Publish comprehensive theory of species origin": {
+      "description": "The objective of making public a detailed, evidence-based account of how biological species originate and change.",
+      "context": "Culminated in Darwin's publication of On the Origin of Species in 1859."
+    },
+    "Establish scientific credibility and acceptance for natural selection theory": {
+      "description": "The goal of gaining the scientific community's respect and belief in natural selection as a valid mechanism.",
+      "context": "Required Darwin to present rigorous evidence and secure support from established scientists."
+    },
+    "Secure scientific allies to defend the theory publicly": {
+      "description": "The objective of building a network of respected scientists willing to publicly advocate for natural selection.",
+      "context": "Led Darwin to cultivate relationships with figures like Thomas Huxley, crucial for defending the theory against criticism."
+    },
+    "Avoid public conflict and manage personal anxiety about reception": {
+      "description": "The goal of minimizing direct confrontation while coping with fear about how the theory would be received.",
+      "context": "Reflected Darwin's cautious temperament and health concerns, influencing his publication strategy."
+    },
+    "Respond to Wallace's challenge with priority publication": {
+      "description": "The strategic objective of asserting priority through rapid public dissemination of Darwin's ideas.",
+      "context": "Drove Darwin's accelerated publication timeline in 1858-1859 following Wallace's essay."
+    },
+    "Achieve rapid publication and market success": {
+      "description": "A strategic objective to bring a work to public audiences quickly and gain commercial viability.",
+      "context": "A goal Darwin pursued regarding the publication and distribution of his evolutionary theories to maximize their reach and impact."
+    },
+    "Thomas Henry Huxley": {
+      "description": "A prominent English biologist and anatomist who became one of the foremost advocates for evolutionary theory in the 19th century.",
+      "context": "Darwin's champion in public scientific debates, most notably at the Oxford debate, where Huxley defended evolutionary theory against religious objections.",
+      "links": {
+        "wikipedia": "Thomas_Henry_Huxley",
+        "wikidata": "Q309210"
+      }
+    },
+    "Samuel Wilberforce": {
+      "description": "An English bishop and politician who was a prominent critic of Darwin's evolutionary theory from a religious perspective.",
+      "context": "Darwin's main antagonist in the famous Oxford debate of 1860, where Wilberforce argued against evolution on theological grounds.",
+      "links": {
+        "wikipedia": "Samuel_Wilberforce",
+        "wikidata": "Q333411"
+      }
+    },
+    "Oxford": {
+      "description": "A historic English university city and one of the world's oldest and most prestigious academic institutions.",
+      "context": "The location of the pivotal 1860 debate between Huxley and Wilberforce that became a defining moment in public discourse over evolutionary theory.",
+      "links": {
+        "wikipedia": "University_of_Oxford",
+        "wikidata": "Q34433"
+      }
+    },
+    "Sudbrook Park": {
+      "description": "A residential estate and location in southwest London with historical significance in 19th-century English society.",
+      "context": "A place associated with Darwin's life or social circles during the period of evolutionary theory's public dissemination.",
+      "links": {
+        "wikipedia": "Sudbrook_Park",
+        "wikidata": "Q7633818"
+      }
+    },
+    "British Association for the Advancement of Science": {
+      "description": "A scientific organization founded in 1831 to promote and advance scientific knowledge and education in Britain.",
+      "context": "The host organization of the 1860 Oxford meeting where the famous debate over evolution took place, a key venue for scientific discourse in Darwin's era.",
+      "links": {
+        "wikipedia": "British_Science_Association",
+        "wikidata": "Q806948"
+      }
+    },
+    "Origin of Species": {
+      "description": "Darwin's revolutionary 1859 scientific work that introduced the theory of evolution by natural selection to the world.",
+      "context": "The seminal publication that presented Darwin's evolutionary theory and became the focal point of public scientific and religious controversy.",
+      "links": {
+        "wikipedia": "On_the_Origin_of_Species",
+        "wikidata": "Q20124"
+      }
+    },
+    "Oxford debate": {
+      "description": "The famous 1860 public confrontation at Oxford between Thomas Huxley and Bishop Samuel Wilberforce over evolutionary theory.",
+      "context": "A pivotal moment in Darwin's public legacy where his theory was robustly defended against theological criticism, shifting scientific discourse in his favor.",
+      "links": {
+        "wikipedia": "Oxford_debate_on_evolution",
+        "wikidata": "Q3882324"
+      }
+    },
+    "evolution": {
+      "description": "The biological process by which organisms change and adapt over time through natural selection and genetic variation.",
+      "context": "The central scientific concept that Darwin developed and championed, fundamentally transforming understanding of life's diversity and origin.",
+      "links": {
+        "wikipedia": "Evolution",
+        "wikidata": "Q1391003"
+      }
+    },
+    "palaeontology": {
+      "description": "The scientific study of fossils and ancient life forms preserved in geological records.",
+      "context": "A discipline providing key evidence for Darwin's evolutionary theory through fossil sequences showing species change over time.",
+      "links": {
+        "wikipedia": "Paleontology",
+        "wikidata": "Q2374925"
+      }
+    },
+    "embryology": {
+      "description": "The branch of biology studying the development of organisms from embryo to adult form.",
+      "context": "A field offering comparative evidence for evolutionary relationships between species through similarities in developmental patterns across different organisms.",
+      "links": {
+        "wikipedia": "Embryology",
+        "wikidata": "Q2374894"
+      }
+    },
+    "genetics": {
+      "description": "The scientific study of heredity, genes, and the mechanisms of inheritance in living organisms.",
+      "context": "A foundational field supporting Darwin's theory by explaining the mechanism of inheritance and variation essential to natural selection.",
+      "links": {
+        "wikipedia": "Genetics",
+        "wikidata": "Q12173"
+      }
+    },
+    "Defend evolutionary theory in public discourse": {
+      "description": "An objective to advocate for and protect a scientific theory through communication and debate in public forums.",
+      "context": "A central goal in Darwin's legacy, accomplished through publications, supporters like Huxley, and engagement with public scientific institutions."
+    },
+    "Establish scientific legitimacy for the theory of evolution": {
+      "description": "An objective to gain acceptance and credibility for a scientific theory within the scientific community and broader intellectual sphere.",
+      "context": "Darwin's primary ambition, pursued through empirical evidence, rigorous methodology, and public vindication of evolutionary theory against skepticism."
+    },
+    "Maintain personal intellectual integrity against public attack": {
+      "description": "An objective to preserve one's personal credibility and intellectual standing despite external criticism or opposition.",
+      "context": "Darwin's personal challenge in facing religious and scientific criticism of his theory while sustaining his reputation as a serious naturalist and scientist."
+    },
+    "Avoid direct public confrontation and controversy": {
+      "description": "A strategic approach to managing controversial ideas by limiting direct personal engagement in public debate.",
+      "context": "Darwin's preferred method for handling the potentially divisive implications of his evolutionary theory, allowing others to defend his ideas publicly while he worked behind the scenes."
+    },
+    "Secure public advocacy allies for scientific ideas": {
+      "description": "The strategy of cultivating supporters who would publicly champion and defend one's scientific theories.",
+      "context": "Darwin's deliberate effort to build a network of prominent scientists and intellectuals who would promote his ideas on natural selection to the broader scientific and public communities."
+    },
+    "William Ewart Gladstone": {
+      "description": "British statesman and Prime Minister who served in multiple terms during the 19th century.",
+      "context": "A politically influential figure whose support Darwin sought, likely to aid in securing recognition and advancement for scientific allies like Wallace.",
+      "links": {
+        "wikipedia": "William_Ewart_Gladstone",
+        "wikidata": "Q4078"
+      }
+    },
+    "Linnean Society": {
+      "description": "The oldest extant learned society dedicated to the study of natural history and biology, founded in 1788.",
+      "context": "The prestigious institution where Darwin and Wallace jointly presented their theory of natural selection in 1858, providing an authoritative platform for their ideas.",
+      "links": {
+        "wikipedia": "Linnean_Society_of_London",
+        "wikidata": "Q1050585"
+      }
+    },
+    "The Geographical Distribution of Animals": {
+      "description": "A scientific work examining how animal species are distributed across different geographical regions and their biogeographical patterns.",
+      "context": "A project Darwin engaged with during his collaboration with Wallace, advancing the understanding of how natural selection shaped species distribution worldwide."
+    },
+    "petition for Wallace's government pension": {
+      "description": "A formal request to the government seeking financial support for a scientist's research and livelihood.",
+      "context": "Darwin's effort to secure financial stability for Alfred Russel Wallace, demonstrating his support for Wallace's scientific recognition and professional advancement despite their competitive relationship."
+    },
+    "joint Linnean Society presentation on natural selection": {
+      "description": "A collaborative public presentation of the theory of natural selection by multiple scientists before a learned society.",
+      "context": "The 1858 joint presentation by Darwin and Wallace at the Linnean Society that officially introduced the theory of natural selection to the scientific community."
+    },
+    "biogeography": {
+      "description": "The scientific discipline studying the geographical distribution of organisms and the factors influencing their spatial patterns.",
+      "context": "A central field of inquiry shared by Darwin and Wallace that provided evidence for natural selection and formed the basis of their collaborative scientific discussions.",
+      "links": {
+        "wikipedia": "Biogeography",
+        "wikidata": "Q605168"
+      }
+    },
+    "natural history writing": {
+      "description": "The literary and scientific practice of describing, documenting, and analyzing the natural world and its phenomena.",
+      "context": "Darwin's primary mode of scientific communication and contribution, through which he shaped understanding of evolutionary theory and natural processes.",
+      "links": {
+        "wikipedia": "Natural_history",
+        "wikidata": "Q1047737"
+      }
+    },
+    "Darwin-Wallace correspondence": {
+      "description": "The exchange of letters between two scientists discussing ideas, findings, and scientific matters.",
+      "context": "The vital communication between Darwin and Wallace that facilitated their collaborative development of natural selection theory and their personal scientific relationship."
+    },
+    "Advance natural history and biogeography knowledge": {
+      "description": "The objective of expanding scientific understanding of living organisms, their characteristics, and spatial distribution.",
+      "context": "A primary goal underlying Darwin's scientific work and his collaboration with Wallace, motivating both his research and his efforts to promote their joint theory."
+    },
+    "Maintain collaborative scientific relationship despite competition": {
+      "description": "The effort to preserve professional cooperation and mutual respect between scientists pursuing similar research areas.",
+      "context": "Darwin's balancing act with Wallace, managing the tension between competing claims to natural selection theory while sustaining their scientific partnership."
+    },
+    "Support Wallace's scientific recognition and professional standing": {
+      "description": "Actions taken to enhance another scientist's reputation, credibility, and advancement within the scientific community.",
+      "context": "Darwin's deliberate support for Wallace's career and recognition, including the joint presentation and pension petition, reflecting his commitment to fair attribution despite priority concerns."
+    },
+    "Secure financial stability for Wallace through government pension": {
+      "description": "The goal of obtaining sustained public financial support for a scientist to enable their research and livelihood.",
+      "context": "Darwin's specific effort to improve Wallace's circumstances by petitioning the government for a pension, addressing both personal generosity and recognition of Wallace's scientific contributions."
+    },
+    "Practice generosity and selflessness toward colleagues": {
+      "description": "The deliberate act of prioritizing the welfare and advancement of fellow scientists above personal advantage.",
+      "context": "A defining aspect of Darwin's character revealed through his actions toward Wallace, including sharing credit for natural selection and advocating for Wallace's pension and recognition."
+    },
+    "Alleviate friend's financial burden and anxiety": {
+      "description": "A personal objective to reduce economic hardship and emotional distress experienced by someone close.",
+      "context": "Darwin's motivation to assist a struggling friend, likely referring to his support of John Stevens Henslow during financial difficulties."
+    },
+    "Hitcham": {
+      "description": "A village in Suffolk, England, in the East Anglian countryside.",
+      "context": "The location where Darwin's mentor John Stevens Henslow served as vicar and conducted his botanical and parish work.",
+      "links": {
+        "wikipedia": "Hitcham",
+        "wikidata": "Q2065217"
+      }
+    },
+    "Suffolk": {
+      "description": "A county in East Anglia, eastern England, known for agricultural and natural history significance.",
+      "context": "The region where Henslow lived and worked, and where Darwin maintained interest in botanical research and local natural phenomena.",
+      "links": {
+        "wikipedia": "Suffolk",
+        "wikidata": "Q23100"
+      }
+    },
+    "community engagement with science": {
+      "description": "The practice of making scientific knowledge and inquiry accessible to and collaborative with general communities rather than limiting it to academic institutions.",
+      "context": "Darwin's valued approach to expanding the reach and practical application of scientific work beyond universities into local communities."
+    },
+    "village schools": {
+      "description": "Educational institutions serving rural communities at the primary or secondary level.",
+      "context": "Part of Henslow's parish work and community engagement in Hitcham, where scientific and practical knowledge was shared with local populations."
+    },
+    "agricultural shows": {
+      "description": "Public events showcasing farming practices, livestock, and agricultural innovations to rural communities.",
+      "context": "Community activities in which Henslow participated as part of his engagement with the local population of Hitcham and Suffolk."
+    },
+    "botanical research on Suffolk flora": {
+      "description": "Scientific study and documentation of plant species native to or found in the Suffolk region.",
+      "context": "Henslow's ongoing naturalistic work that combined his professional scientific interests with his local parish responsibilities."
+    },
+    "parish work in Hitcham": {
+      "description": "Ecclesiastical and community duties performed by a vicar serving a local parish.",
+      "context": "Henslow's primary professional role as vicar of Hitcham, which he combined with his continued naturalistic pursuits."
+    },
+    "Henslow's illness of 1861": {
+      "description": "A period of illness experienced by John Stevens Henslow in the year 1861.",
+      "context": "An event that prompted Darwin's concern and support for his aging mentor during his final years of life."
+    },
+    "Support and celebrate the independent achievements of valued mentors": {
+      "description": "The goal of affirming and encouraging the autonomous accomplishments of respected teachers or guides.",
+      "context": "Darwin's intention to recognize Henslow's remarkable work in parish ministry and science without overshadowing or diminishing his independent contributions."
+    },
+    "Maintain meaningful mentoring relationships across time and distance": {
+      "description": "The commitment to sustaining deep intellectual and personal connections with formative figures despite geographical separation or passage of years.",
+      "context": "Darwin's lifelong devotion to his relationship with Henslow, his most influential teacher, despite living separately for decades."
+    },
+    "Recognize and honor exemplary human character and virtue": {
+      "description": "The practice of acknowledging and celebrating moral excellence and integrity in individuals.",
+      "context": "Darwin's desire to publicly acknowledge Henslow's moral character and virtuous life as integral to honoring his legacy."
+    },
+    "Witness and affirm lives of authentic purpose and social contribution": {
+      "description": "The commitment to acknowledging and validating individuals who live with genuine purpose and benefit their communities.",
+      "context": "Darwin's appreciation for Henslow's authentic dedication to both science and social good through parish ministry and community education."
+    },
+    "Expand science beyond academic circles into community engagement": {
+      "description": "The effort to democratize scientific knowledge and practice by involving non-specialist populations in inquiry and understanding.",
+      "context": "A core value Darwin admired in Henslow's approach to science, integrating botanical research with rural community participation and education."
+    },
+    "Annie Darwin": {
+      "description": "Darwin's eldest daughter (1841-1851), who died in childhood at age ten.",
+      "context": "A profound personal loss that deeply affected Darwin's emotional life and worldview, contributing to his loss of faith and wrestling with suffering and theodicy.",
+      "links": {
+        "wikipedia": "Annie_Darwin",
+        "wikidata": "Q4766305"
+      }
+    },
+    "Thomas Huxley": {
+      "description": "English biologist and anatomist who became one of the foremost defenders of evolutionary theory in the 19th century.",
+      "context": "Darwin's closest scientific ally and advocate who championed his theories publicly, particularly in debates with religious critics.",
+      "links": {
+        "wikipedia": "Thomas_Henry_Huxley",
+        "wikidata": "Q309890"
+      }
+    },
+    "agnosticism": {
+      "description": "The philosophical position that the existence of God or gods is unknown or unknowable.",
+      "context": "Darwin's evolving spiritual position, moving away from Christian faith toward uncertainty about divine matters as his scientific understanding deepened.",
+      "links": {
+        "wikipedia": "Agnosticism",
+        "wikidata": "Q4735"
+      }
+    },
+    "Christianity": {
+      "description": "Abrahamic religion centered on the life and teachings of Jesus Christ.",
+      "context": "The faith of Darwin's upbringing and his wife Emma, which he gradually abandoned while she maintained her belief, creating personal and spiritual tension.",
+      "links": {
+        "wikipedia": "Christianity",
+        "wikidata": "Q5043"
+      }
+    },
+    "Ichneumonidae": {
+      "description": "Family of parasitic wasps that lay their eggs in other insects, with larvae consuming their hosts from within.",
+      "context": "Darwin's example of nature's cruelty that troubled his faith, as he struggled to reconcile such suffering with belief in a benevolent creator.",
+      "links": {
+        "wikipedia": "Ichneumonidae",
+        "wikidata": "Q2621481"
+      }
+    },
+    "Emma's letter about the afterlife": {
+      "description": "A personal letter written by Darwin's wife expressing her beliefs and concerns about eternal life and religious faith.",
+      "context": "A poignant document reflecting the emotional and spiritual divide between Darwin and Emma, preserved as evidence of their intimate theological disagreement."
+    },
+    "the geological record": {
+      "description": "The sequence of rock layers and fossils documenting Earth's physical and biological history.",
+      "context": "Key evidence Darwin used to support evolutionary theory, challenging literal Biblical chronology and the permanence of species.",
+      "links": {
+        "wikipedia": "Geological_record",
+        "wikidata": "Q1047488"
+      }
+    },
+    "the Biblical Flood": {
+      "description": "The Great Deluge described in the Hebrew Bible, particularly in the Book of Genesis, traditionally invoked to explain geological phenomena.",
+      "context": "A literal religious explanation for Earth's geology that Darwin's scientific evidence contradicted, exemplifying the conflict between scripture and scientific observation.",
+      "links": {
+        "wikipedia": "Flood_myth",
+        "wikidata": "Q202308"
+      }
+    },
+    "Reconcile faith with scientific evidence": {
+      "description": "The intellectual goal of harmonizing religious belief with empirical scientific findings.",
+      "context": "Darwin's initial aspiration to maintain both Christian faith and evolutionary understanding, an effort he ultimately found impossible."
+    },
+    "Understand nature's mechanisms truthfully": {
+      "description": "The scientific objective of discovering how natural processes actually function through observation and reasoning.",
+      "context": "Darwin's core commitment to uncover reality through evidence, which increasingly conflicted with his inherited religious worldview."
+    },
+    "Maintain intimate connection with Emma despite theological disagreement": {
+      "description": "The personal relationship goal of preserving emotional and marital closeness across a fundamental spiritual divide.",
+      "context": "A central emotional challenge of Darwin's life, as his loss of faith created distance from his devoutly Christian wife whom he deeply loved."
+    },
+    "Accept agnostic position on God's existence": {
+      "description": "The intellectual achievement of coming to acknowledge uncertainty about divine matters rather than asserting either belief or disbelief.",
+      "context": "Darwin's mature resolution of his faith crisis, adopting a stance of epistemological humility about supernatural questions he believed unknowable."
+    },
+    "Preserve Emma's faith and console her about death despite own doubt": {
+      "description": "The compassionate aim of protecting a loved one's religious comfort and spiritual certainty while personally lacking it.",
+      "context": "Darwin's loving deception and restraint, choosing not to fully disclose his agnosticism to spare Emma the pain his loss of faith had caused him."
+    },
+    "Document the cruelty and suffering in nature": {
+      "description": "The scientific and philosophical project of systematically recording evidence of pain and destruction in the natural world.",
+      "context": "Darwin's response to the theodicy problem: cataloging nature's inherent suffering (parasitism, predation, disease) as evidence problematic for traditional theology."
+    },
+    "Survive the loss of faith without despair": {
+      "description": "The existential challenge of maintaining psychological equilibrium and meaning after abandoning one's foundational religious beliefs.",
+      "context": "Darwin's personal struggle to live authentically without Christian faith while avoiding nihilism, sustained partly through science, family, and intellectual engagement."
+    },
+    "Down House": {
+      "description": "A Victorian country house in Downe, Kent, England, where Darwin lived from 1842 until his death.",
+      "context": "Darwin's home where he conducted most of his scientific work, wrote his major publications, raised his family, and privately grappled with his faith crisis.",
+      "links": {
+        "wikipedia": "Down_House",
+        "wikidata": "Q1053151"
+      }
+    },
+    "Sandwalk": {
+      "description": "A wooded path and walking route on the grounds of Darwin's home in Down House, Kent.",
+      "context": "A central feature of Darwin's daily routine, used as his primary space for contemplation, exercise, and mental clarity during his scientific work.",
+      "links": {
+        "wikipedia": "Sandwalk"
+      }
+    },
+    "London scientific society": {
+      "description": "Refers to the community of scientific institutions and organizations in London during the 19th century, including the Royal Society and geological societies.",
+      "context": "Part of the formal scientific establishment that Darwin largely withdrew from due to his chronic illness and preference for private research over public obligations."
+    },
+    "Darwin's daily regimen": {
+      "description": "A structured schedule of activities and work patterns designed to manage physical limitations and optimize productivity.",
+      "context": "The organized framework through which Darwin maintained his scientific output despite chronic illness, combining rest, work, and exercise."
+    },
+    "correspondence with naturalists": {
+      "description": "Exchange of letters with other naturalists and scientists around the world to discuss observations, theories, and findings.",
+      "context": "Darwin's primary means of engaging with the scientific community and conducting collaborative research without the physical demands of public society."
+    },
+    "greenhouse and garden experiments": {
+      "description": "Controlled botanical and horticultural studies conducted on the grounds of Darwin's home.",
+      "context": "Key venue for Darwin's experimental work, particularly on plant variation and adaptation, conducted within the accessible space of his domestic environment."
+    },
+    "monastic rule": {
+      "description": "A disciplined, ordered way of life following structured principles and routines, traditionally associated with monastic communities.",
+      "context": "A conceptual framework Darwin adopted to describe his self-imposed regimen of work and discipline, suggesting spiritual-like dedication to scientific pursuits."
+    },
+    "domestic cocoon": {
+      "description": "A sheltered, insulated personal space that provides protection and comfort from the outside world.",
+      "context": "The characterization of Darwin's home life at Down House as a withdrawn, intimate sphere that enabled him to manage his illness while maintaining scientific productivity."
+    },
+    "Manage chronic illness through structured daily routine": {
+      "description": "The strategy of using organized schedules and disciplined patterns to cope with physical symptoms and limitations.",
+      "context": "A central goal of Darwin's later life, allowing him to maintain work capacity despite persistent health problems."
+    },
+    "Conduct scientific research and publish findings": {
+      "description": "The core objective of investigating natural phenomena and sharing discoveries through written works.",
+      "context": "Darwin's primary professional goal, sustained throughout his life despite physical constraints through carefully managed work schedules."
+    },
+    "Avoid public social confrontations and scientific society obligations": {
+      "description": "The deliberate withdrawal from formal social engagement and institutional demands.",
+      "context": "A protective strategy Darwin employed to conserve energy and avoid stress that exacerbated his illness, allowing focus on research."
+    },
+    "Maintain intimate domestic stability and family presence": {
+      "description": "The preservation of a secure, stable household environment centered on close family relationships.",
+      "context": "A foundational element of Darwin's life at Down House, providing emotional support and comfort that enabled his scientific work."
+    },
+    "Maintain focus and discipline despite physical limitations": {
+      "description": "The exercise of mental concentration and adherence to routines while managing chronic health challenges.",
+      "context": "A key aspect of Darwin's approach to productivity, requiring vigilant self-regulation to sustain scientific output."
+    },
+    "On the Origin of Species": {
+      "description": "Darwin's foundational work on evolution by natural selection, published in 1859.",
+      "context": "His most famous and influential publication, presenting the theory of evolution that revolutionized biological science.",
+      "links": {
+        "wikipedia": "On_the_Origin_of_Species",
+        "wikidata": "Q20124"
+      }
+    },
+    "The Variation of Animals and Plants under Domestication": {
+      "description": "A major work by Darwin examining heredity and variation in domesticated species, published in 1868.",
+      "context": "Part of Darwin's systematic exploration of evolutionary mechanisms, providing detailed evidence for natural selection through observations of domestic breeding.",
+      "links": {
+        "wikipedia": "The_Variation_of_Animals_and_Plants_under_Domestication",
+        "wikidata": "Q3977488"
+      }
+    },
+    "The Descent of Man": {
+      "description": "Darwin's work applying evolutionary theory to human origins and development, published in 1871.",
+      "context": "An extension of Darwin's evolutionary framework to humanity itself, addressing human ancestry, sexual selection, and moral development.",
+      "links": {
+        "wikipedia": "The_Descent_of_Man",
+        "wikidata": "Q16024"
+      }
+    },
+    "The Expression of the Emotions in Man and Animals": {
+      "description": "Darwin's 1872 work examining how emotions are expressed through facial features, body language, and vocalizations across human and animal species.",
+      "context": "Part of Darwin's later research program extending evolutionary theory to human psychology and demonstrating that emotional expressions are universal biological phenomena shaped by evolution.",
+      "links": {
+        "wikipedia": "The_Expression_of_the_Emotions_in_Man_and_Animals",
+        "wikidata": "Q2095234"
+      }
+    },
+    "human evolution": {
+      "description": "The scientific concept that humans evolved from earlier primate ancestors through the same processes of natural selection that shaped all life.",
+      "context": "A central focus of Darwin's later work, particularly in The Descent of Man, extending his evolutionary theory explicitly to humanity and human origins.",
+      "links": {
+        "wikipedia": "Human_evolution",
+        "wikidata": "Q4821826"
+      }
+    },
+    "emotional expression across species": {
+      "description": "The biological phenomenon of how emotions manifest through facial movements, gestures, and sounds in both humans and animals.",
+      "context": "Darwin's empirical investigation of this topic provided evidence that human emotions share common ancestry with animal emotional displays, supporting evolutionary continuity."
+    },
+    "orchid pollination studies": {
+      "description": "Darwin's detailed botanical research examining the complex mechanisms by which orchids are pollinated by insects, documented in On the Various Contrivances by which British and Foreign Orchids are Fertilised.",
+      "context": "A major late-career research project demonstrating the intricate adaptations produced by natural selection and the interdependence of species in nature.",
+      "links": {
+        "wikipedia": "On_the_Various_Contrivances_by_which_British_and_Foreign_Orchids_are_Fertilised",
+        "wikidata": "Q6681324"
+      }
+    },
+    "insectivorous plants studies": {
+      "description": "Darwin's botanical research investigating carnivorous plants that actively capture and digest insects, published in Insectivorous Plants (1875).",
+      "context": "Part of Darwin's empirical program showing how natural selection produces remarkable adaptations even in plant species, expanding understanding of evolutionary principles.",
+      "links": {
+        "wikipedia": "Insectivorous_Plants",
+        "wikidata": "Q2667485"
+      }
+    },
+    "climbing plants studies": {
+      "description": "Darwin's botanical investigations of how various plant species climb and twine around supports, examining the adaptive mechanisms involved.",
+      "context": "An example of Darwin's detailed observational research on specialized botanical phenomena that illustrated the diversity of evolutionary solutions to environmental challenges.",
+      "links": {
+        "wikipedia": "The_Movements_and_Habits_of_Climbing_Plants",
+        "wikidata": "Q2654649"
+      }
+    },
+    "The Formation of Vegetable Mould Through the Action of Worms": {
+      "description": "Darwin's 1881 final work examining the geological and ecological role of earthworms in soil formation and nutrient cycling.",
+      "context": "Darwin's last major research project, demonstrating how small organisms working over vast periods can produce enormous environmental effects\u2014a central principle of his evolutionary thinking.",
+      "links": {
+        "wikipedia": "The_Formation_of_Vegetable_Mould_Through_the_Action_of_Worms",
+        "wikidata": "Q2616271"
+      }
+    },
+    "earthworms": {
+      "description": "Soil-dwelling invertebrate organisms that Darwin studied for their role in turning and aerating soil and transforming organic matter.",
+      "context": "The subject of Darwin's final research project, through which he illustrated how humble, inconspicuous creatures profoundly shape the environment over time.",
+      "links": {
+        "wikipedia": "Earthworm",
+        "wikidata": "Q128437"
+      }
+    },
+    "small cumulative processes producing enormous effects": {
+      "description": "The principle that gradual, incremental changes accumulating over long periods can result in major transformations, applicable to geology, evolution, and ecology.",
+      "context": "A fundamental concept throughout Darwin's work, exemplified by his studies of orchids, earthworms, and coral reefs, showing how time and small forces yield dramatic results."
+    },
+    "Provide empirical foundation for evolutionary theory": {
+      "description": "The scientific goal of supporting evolutionary theory through detailed observation and experimentation rather than abstract reasoning alone.",
+      "context": "The core motivation behind Darwin's later specialized research projects, each generating specific evidence for how natural selection operates across different biological domains."
+    },
+    "Extend evolutionary theory to human origins and ancestry": {
+      "description": "The objective of applying evolutionary principles explicitly to human beings, demonstrating that humans are products of the same natural processes as other animals.",
+      "context": "A major late-career goal reflected in Darwin's work on human descent and emotional expression, addressing the most controversial implications of his theory."
+    },
+    "Overcome anxiety and dread associated with publication": {
+      "description": "The personal psychological challenge of publishing ideas that contradicted religious orthodoxy and provoked public controversy.",
+      "context": "A motivating factor in Darwin's research strategy, using detailed empirical work on non-human subjects to build confidence for making bolder claims about human nature."
+    },
+    "Demonstrate unity of biological principles across diverse organisms": {
+      "description": "The scientific goal of showing that the same fundamental laws of nature govern the structure, function, and adaptation of all living things.",
+      "context": "The unifying vision behind Darwin's diverse research projects, each illustrating how evolutionary principles apply to orchids, plants, animals, emotions, and earthworms alike."
+    },
+    "Find intellectual satisfaction in detailed observation of humble organisms": {
+      "description": "The personal satisfaction and scientific value gained from meticulous study of seemingly insignificant creatures and phenomena.",
+      "context": "A driving force in Darwin's later work, allowing him to pursue intellectually rewarding research on modest subjects like worms while advancing his larger evolutionary agenda."
+    },
+    "Conduct specialized empirical research on botanical and zoological phenomena": {
+      "description": "The methodological approach of focused, detailed investigation of specific biological subjects through observation and experimentation.",
+      "context": "Darwin's research strategy in his later years, using specialized studies of plants, animals, and their interactions to build an empirical foundation for evolutionary theory."
+    },
+    "Understand emotional expression as continuous with animal behavior": {
+      "description": "A research objective studying how emotional displays connect evolutionarily and functionally with animal behaviors.",
+      "context": "A central goal in Darwin's work, particularly evident in his later writings on human emotion and its animal origins, connecting his evolutionary theory to psychological phenomena."
+    },
+    "Isaac Newton": {
+      "description": "English mathematician, physicist, and author of the Principia Mathematica who established the foundations of classical mechanics and gravitation.",
+      "context": "A towering intellectual predecessor whose mathematical methods and explanatory power influenced Darwin's own ambitions to develop comprehensive natural laws.",
+      "links": {
+        "wikipedia": "Isaac_Newton",
+        "wikidata": "Q9324"
+      }
+    },
+    "Downe": {
+      "description": "A village in Greater London, England, located in the London Borough of Bromley.",
+      "context": "Darwin's longtime residence where he lived from 1842 until his death in 1882, serving as his home, laboratory, and retreat for conducting observations and writing.",
+      "links": {
+        "wikipedia": "Downe",
+        "wikidata": "Q936141"
+      }
+    },
+    "Downe churchyard": {
+      "description": "The burial ground adjacent to St Mary the Virgin Church in the village of Downe.",
+      "context": "Darwin's initial intended burial place, reflecting his long association with the village community and country life."
+    },
+    "Westminster Abbey": {
+      "description": "A historic Gothic abbey church in London serving as a traditional burial site for British monarchs, notable figures, and national heroes.",
+      "context": "Darwin's actual burial place after his death in 1882, honoring his profound scientific contributions to British intellectual life despite his earlier preference for local burial.",
+      "links": {
+        "wikipedia": "Westminster_Abbey",
+        "wikidata": "Q188515"
+      }
+    },
+    "Theory of Evolution by Natural Selection": {
+      "description": "The scientific framework explaining how species adapt and change over time through differential survival and reproduction of individuals with favorable traits.",
+      "context": "Darwin's life work and greatest intellectual achievement, developed over decades through patient observation and published in On the Origin of Species.",
+      "links": {
+        "wikipedia": "Evolution",
+        "wikidata": "Q23"
+      }
+    },
+    "Method of Patient Observation": {
+      "description": "A systematic investigative approach involving prolonged, careful, and detailed recording of natural phenomena without premature conclusions.",
+      "context": "Darwin's fundamental scientific methodology, practiced throughout his life from the voyage of the Beagle onward, forming the basis of his empirical work."
+    },
+    "Honesty, Kindness, and Intellectual Generosity": {
+      "description": "Personal virtues encompassing truthfulness, compassion, and openness in sharing knowledge and credit with others.",
+      "context": "Core values that Darwin aspired to embody in both his personal relationships and scientific practice, shaping his character and approach to intellectual work."
+    },
+    "Maintain intellectual integrity through continued work despite physical decline": {
+      "description": "A commitment to preserving scientific rigor and continuing scholarly pursuits despite deteriorating health.",
+      "context": "A persistent goal throughout Darwin's later decades as chronic illness increasingly affected his productivity, yet he persisted in writing and refining his ideas."
+    },
+    "Build a marriage founded on kindness and honesty rather than comfort": {
+      "description": "An intention to establish a spousal relationship prioritizing genuine emotional connection and truthfulness over material ease.",
+      "context": "Darwin's guiding principle in his marriage to Emma Wedgwood, whom he chose despite personal doubts, valuing authentic partnership over social convenience."
+    },
+    "Prove lifelong adequacy and self-worth through sustained intellectual contribution": {
+      "description": "A personal drive to demonstrate capability and value through continuous meaningful work and achievement.",
+      "context": "A deep psychological motivation underlying Darwin's sustained scientific effort despite chronic illness and self-doubt, connecting productivity to self-validation."
+    },
+    "Develop and refine theory of natural selection through patient observation and courageous inference": {
+      "description": "A methodological commitment combining empirical evidence gathering with bold theoretical reasoning to explain natural patterns.",
+      "context": "Darwin's explicit approach to creating evolutionary theory, balancing careful data collection with willingness to draw radical conclusions that challenged prevailing beliefs."
+    },
+    "Sustain genuine emotional connection and presence with family and friends": {
+      "description": "An intention to maintain authentic bonds and engaged relationships with loved ones despite competing intellectual demands.",
+      "context": "A personal goal reflecting Darwin's struggle to balance scientific absorption with family obligations, particularly important given his isolation in Downe."
+    },
+    "Practice intellectual generosity and honesty in scientific endeavor": {
+      "description": "A commitment to sharing knowledge openly and acknowledging predecessors while maintaining truthfulness in reporting findings.",
+      "context": "Darwin's ethical standard for scientific conduct, manifested in his detailed citations, acknowledgment of challenges to his theory, and willingness to share credit."
+    },
+    "Achieve acceptance of mortality and peace with legacy": {
+      "description": "A later-life aspiration to reconcile oneself with inevitable death and trust in the lasting value of one's contributions.",
+      "context": "An emergent concern in Darwin's final years as illness intensified, reflecting his hope that his work would endure and serve future scientific understanding."
+    },
+    "Delay of species theory publication": {
+      "description": "The postponement of releasing scientific findings, often driven by caution, desire for more evidence, or personal reluctance.",
+      "context": "Darwin's 20-year delay in publishing his theory of natural selection after formulating it on the HMS Beagle, partly due to awareness of its controversial religious implications."
+    },
+    "Psychosomatic stomach complaints": {
+      "description": "Physical digestive ailments arising from or exacerbated by psychological stress, anxiety, or emotional distress.",
+      "context": "Darwin suffered from chronic stomach troubles throughout his life, often intensifying during periods of scientific controversy or emotional strain, affecting his productivity and social life."
+    },
+    "Empirical authority-building through methodical work": {
+      "description": "The establishment of credibility and scientific standing through systematic, careful observation and documentation rather than theoretical assertion.",
+      "context": "Darwin's approach to establishing the validity of his evolutionary theory by accumulating vast amounts of observational evidence and conducting meticulous experiments over decades."
+    },
+    "Disinterested joy in others' scientific success": {
+      "description": "Genuine pleasure in colleagues' achievements and discoveries without self-centered concern or competitive anxiety.",
+      "context": "Darwin's consistent encouragement of fellow naturalists and apparent satisfaction in others' scientific advances, despite potential competition with his own work."
+    },
+    "Indirect autonomy-seeking through intellectual work and trusted allies": {
+      "description": "The pursuit of independence and self-determination by developing original ideas and cultivating relationships with reliable collaborators or advisors.",
+      "context": "Darwin's strategy of building intellectual authority and personal freedom through his scientific work while relying on trusted friends like Joseph Hooker and Charles Lyell for support and validation."
+    },
+    "Moral witnessing deepening compassion and scientific urgency": {
+      "description": "The transformation of emotional response and investigative commitment through direct observation of suffering or injustice.",
+      "context": "Darwin's encounters with slavery and human suffering during the Beagle voyage deepened his humanitarian concerns and may have influenced the urgency with which he pursued understanding human nature scientifically."
+    },
+    "Himalayan Expedition": {
+      "description": "A planned journey to explore the mountainous region in South Asia, never realized by Darwin.",
+      "context": "A proposed scientific expedition that Darwin contemplated but never undertook, representing one of the unrealized ambitions in his exploration plans.",
+      "links": {
+        "wikipedia": "Himalayas",
+        "wikidata": "Q5451"
+      }
+    },
+    "Rajah's imprisonment": {
+      "description": "The confinement of a local ruler or nobleman during Darwin's travels.",
+      "context": "An event Darwin witnessed or learned of during his voyage on the HMS Beagle that may have contributed to his moral witnessing of injustice and human suffering."
+    },
+    "directorship succession anxiety": {
+      "description": "Psychological worry or uncertainty about assuming or relinquishing a formal leadership position.",
+      "context": "Darwin's concerns regarding potential roles or succession within scientific institutions, reflecting his complex relationship with formal authority and social position."
+    },
+    "reciprocal validation engine": {
+      "description": "A relational dynamic in which individuals mutually reinforce each other's credibility, ideas, or achievements through ongoing exchange.",
+      "context": "The network of support and mutual endorsement Darwin maintained with fellow scientists like Hooker, Lyell, and Huxley, who validated his work while he bolstered theirs."
+    },
+    "science in service to communities": {
+      "description": "The application and direction of scientific inquiry toward addressing practical needs, understanding, or welfare of human or natural communities.",
+      "context": "Darwin's broader vision of scientific work as contributing to human knowledge and social understanding, reflected in his varied investigations beyond pure theoretical evolution."
+    },
+    "methodological inheritance": {
+      "description": "The transmission of research approaches, investigative techniques, and intellectual practices from one scholar to another across generations.",
+      "context": "Darwin's adoption and refinement of observational methods from predecessors like Lyell, which he then passed to subsequent naturalists, shaping modern biological methodology."
+    },
+    "intellectual divergence on natural selection": {
+      "description": "Fundamental disagreement or difference of opinion regarding the mechanisms and validity of evolutionary change through differential reproduction.",
+      "context": "Debates and disagreements with contemporaries like Wallace, Huxley, or religious critics over the interpretation and implications of natural selection theory."
+    },
+    "Hitcham parish": {
+      "description": "A parish or ecclesiastical district in England.",
+      "context": "The location associated with Charles Kingsley, a clergyman and naturalist who was a correspondent and intellectual companion of Darwin's, representing the intersection of religious and scientific thought in Victorian England.",
+      "links": {
+        "wikipedia": "Hitcham",
+        "wikidata": "Q1343393"
+      }
+    },
+    "Annie Darwin's death": {
+      "description": "The passing away of a family member, typically a source of profound personal grief.",
+      "context": "The death of Darwin's beloved daughter Annie in 1851 was a devastating loss that intensified his emotional and moral questioning, potentially influencing his scientific worldview regarding suffering and natural processes.",
+      "links": {
+        "wikipedia": "Annie_Darwin",
+        "wikidata": "Q472207"
+      }
+    },
+    "Maternal loss (early childhood)": {
+      "description": "The death of a parent during formative developmental years, creating lasting psychological and emotional impacts.",
+      "context": "Darwin's mother Susannah died when he was eight years old, an early trauma that influenced his emotional reserves and may have shaped his later anxieties and health concerns."
+    },
+    "Theodicy maintenance": {
+      "description": "The philosophical effort to reconcile the existence of evil and suffering with belief in an all-powerful, benevolent God.",
+      "context": "Darwin struggled throughout his life to maintain religious faith while his evolutionary theory undermined traditional theological explanations for life's suffering and apparent design."
+    },
+    "Intellectual honesty as relational cost": {
+      "description": "The principle that truthfulness and adherence to evidence may damage personal relationships and social standing.",
+      "context": "Darwin faced the relational burden of his theory's challenge to faith held by his wife Emma and Victorian society, creating tension between scientific integrity and intimate human bonds."
+    },
+    "Collaborative scientific truth-seeking": {
+      "description": "The collective endeavor of multiple researchers working toward empirical understanding through shared methodology and peer scrutiny.",
+      "context": "Darwin engaged extensively with fellow naturalists, acknowledging predecessors and contemporaries in his work, viewing science as a cumulative communal enterprise rather than individual achievement."
+    },
+    "Subsumption of individual ambition into collective advancement": {
+      "description": "The subordination of personal recognition and achievement to the greater progress of shared knowledge and disciplinary development.",
+      "context": "Darwin frequently deferred credit to collaborators and emphasized the incremental nature of scientific progress, viewing his own work as part of a larger historical movement rather than a personal triumph."
+    },
+    "Confidence expressed through deference": {
+      "description": "A communicative style in which self-assurance is conveyed through modest presentation, careful attribution, and respect for others' contributions.",
+      "context": "Darwin's correspondence and publications characteristically employed cautious language and acknowledged limitations, a rhetorical strategy that paradoxically strengthened rather than weakened his scientific authority."
+    },
+    "Reciprocal regard earned through scientific integrity": {
+      "description": "Mutual respect and credibility developed through consistent demonstration of truthfulness, methodological rigor, and ethical conduct in research.",
+      "context": "Darwin's reputation for honesty, careful observation, and fair treatment of objections earned him deep respect within the scientific community and from critics despite theoretical disagreements."
+    },
+    "Empirical grounding as intellectual attractor": {
+      "description": "The compelling power of evidence-based observation and experimentation in drawing intellectual interest and conviction.",
+      "context": "Darwin's approach of grounding large theoretical claims in meticulous natural observation became his signature method and the foundation of his persuasive scientific authority."
+    },
+    "Emma's letter on the afterlife": {
+      "description": "A written communication expressing personal religious beliefs and concerns about spiritual continuation after death.",
+      "context": "Emma Darwin's letter to Charles expressing her anxiety about their theological separation and her hope for reunion in the afterlife represents the intimate emotional stakes of his loss of faith for their marriage.",
+      "links": {
+        "wikipedia": "Emma_Darwin",
+        "wikidata": "Q155301"
+      }
+    },
+    "Westminster Abbey funeral ceremony": {
+      "description": "An elaborate state funeral held at the historic cathedral church in London, reserved for national figures of exceptional prominence.",
+      "context": "Darwin's 1882 funeral at Westminster Abbey symbolized the full acceptance of his scientific legacy by Victorian society and the Church, despite his theological heterodoxy during life.",
+      "links": {
+        "wikipedia": "Westminster_Abbey",
+        "wikidata": "Q37371"
+      }
+    },
+    "Sustain marriage through theological rupture and chronic illness": {
+      "description": "The effort to maintain intimate partnership across fundamental disagreements about religious belief while managing severe physical ailments.",
+      "context": "Darwin's marriage to Emma endured despite his loss of faith (distressing to his devout wife) and his decades of mysterious chronic illness, requiring sustained emotional commitment from both partners."
+    },
+    "Create and maintain domestic stability as form of profound care": {
+      "description": "The deliberate cultivation of family harmony and secure home environment as an expression of deep affection and responsibility.",
+      "context": "Darwin invested considerable energy in his Down House household, treating domestic life as a sanctuary and stabilizing force that enabled his scientific work and provided mutual support through personal crises."
+    },
+    "psychological penance through barnacle research": {
+      "description": "The unconscious use of rigorous, grueling intellectual labor as a form of self-imposed atonement or psychological restoration.",
+      "context": "Darwin's eight-year obsessive study of barnacles following the Origin's conception may have functioned as psychological penance, channeling anxiety about his theory's implications into meticulous taxonomic work."
+    },
+    "conversion of emotional revulsion into intellectual mastery": {
+      "description": "The psychological process of transforming visceral negative affect into focused analytical engagement and technical expertise.",
+      "context": "Darwin converted his initial disgust at the degenerate parasitic nature of some barnacle species into fascination with their structural adaptations, exemplifying how he transformed discomfort into scientific understanding."
+    },
+    "methodical rebellion against inherited certainty": {
+      "description": "A systematic questioning and testing of received beliefs and inherited worldviews through careful empirical investigation.",
+      "context": "Darwin's scientific method itself represented a form of intellectual rebellion against the fixed certainties of his Anglican upbringing and Victorian orthodoxy, pursued through scrupulous evidence-gathering rather than confrontation."
+    },
+    "Wallace's independent discovery of natural selection": {
+      "description": "Alfred Russel Wallace's simultaneous formulation of evolutionary theory through natural selection, developed independently during fieldwork in the Malay Archipelago around 1858.",
+      "context": "Spurred Darwin to finally publish his long-delayed evolutionary theory, leading to joint presentation of findings to the Linnean Society and ultimately the publication of Origin of Species.",
+      "links": {
+        "wikipedia": "Alfred_Russel_Wallace",
+        "wikidata": "Q1050"
+      }
+    },
+    "fracturing Christian faith through natural selection": {
+      "description": "The existential and theological crisis caused by the mechanistic explanation of life's diversity without divine intervention.",
+      "context": "Darwin's private struggle with the religious implications of his theory, which contradicted literal biblical creation accounts and troubled his faith, documented extensively in his correspondence and autobiography."
+    },
+    "parasitic wasps and predation": {
+      "description": "Natural biological phenomena involving ichneumonid wasps that lay eggs in living hosts and predatory relationships in nature, often cited as evidence of nature's cruelty.",
+      "context": "Darwin used parasitic wasps as examples of nature's apparent design inefficiency and suffering, which troubled his theodicy and intensified his doubts about a benevolent creator.",
+      "links": {
+        "wikipedia": "Ichneumonidae",
+        "wikidata": "Q1123387"
+      }
+    },
+    "Darwin's chronic illness management through spatial design": {
+      "description": "The deliberate arrangement of physical spaces and routines within Down House to accommodate and manage chronic illness symptoms.",
+      "context": "Darwin created a highly structured domestic environment with specific rooms and pathways designed to minimize exertion while maintaining scientific productivity, compensating for debilitating health issues throughout his later life."
+    },
+    "psychosomatic illness pattern": {
+      "description": "The medical concept that physical symptoms arise from or are exacerbated by psychological and emotional causes rather than purely organic disease.",
+      "context": "Darwin's mysterious chronic ailments\u2014never definitively diagnosed\u2014are interpreted by scholars as potentially manifesting psychological stress from his revolutionary ideas, family conflicts, and inner turmoil.",
+      "links": {
+        "wikipedia": "Psychosomatic_medicine",
+        "wikidata": "Q2048220"
+      }
+    },
+    "illness as social permission structure": {
+      "description": "The sociological phenomenon where chronic illness legitimizes withdrawal from social obligations and grants exemption from expected roles.",
+      "context": "Darwin's ill health provided socially acceptable justification for his reclusive lifestyle at Down House and limited public appearances, potentially serving as unconscious protection from scrutiny and conflict."
+    },
+    "reciprocal dependency dynamic": {
+      "description": "A relational pattern where both parties become mutually dependent on each other's presence, roles, and emotional functions.",
+      "context": "Darwin's relationship with his wife Emma and his household created interdependent patterns where his illness management required constant domestic arrangement and care, binding family members to his needs."
+    },
+    "Down House monastic routine": {
+      "description": "The highly ritualized, isolated daily schedule Darwin maintained at his home in Down, Kent, resembling the structured discipline of monastic life.",
+      "context": "Darwin's carefully controlled routine of work, rest, and limited social contact mirrored monastic principles, creating a withdrawn scholarly existence that protected his productivity while isolating him from broader intellectual discourse.",
+      "links": {
+        "wikipedia": "Down_House",
+        "wikidata": "Q5300488"
+      }
+    },
+    "obsessive pattern transferability": {
+      "description": "The psychological concept that obsessive or compulsive patterns can be redirected from one focus to another while retaining their intensity.",
+      "context": "Darwin's obsessive tendencies\u2014evident in his meticulous collecting, cataloging, and experimental work\u2014appear as consistent personality features that transferred across different scientific projects throughout his life."
+    },
+    "Paternal gatekeeping and conditional autonomy": {
+      "description": "A family dynamic where a parent controls access to resources, opportunities, or freedom, granting them conditionally based on approval.",
+      "context": "Darwin's father Robert Waring Darwin controlled financial resources and professional opportunities for Charles, granting him freedom to pursue natural history only after proving himself worthy\u2014a pattern influencing Darwin's later management of his own household."
+    },
+    "Projected thwarted autonomy": {
+      "description": "The psychological projection of one's own unfulfilled desire for independence onto others, often unconsciously limiting their freedom.",
+      "context": "Darwin's experience of paternal constraints may have manifested in his controlling household management and gatekeeping of his children's choices, unconsciously recreating the conditional autonomy he experienced."
+    },
+    "Authority fragility masked by dominance": {
+      "description": "A psychological pattern where insecure authority is compensated by exaggerated displays of control and power.",
+      "context": "Darwin's scientific authority and household dominance may have masked underlying uncertainties about the validity of his controversial ideas and his position in Victorian society, requiring rigid control structures to maintain equilibrium."
+    },
+    "Oxford debate (1860)": {
+      "description": "The famous public debate held at Oxford University between Thomas Huxley and Bishop Samuel Wilberforce concerning the scientific validity and social implications of Darwin's evolutionary theory.",
+      "context": "This pivotal event shaped the public reception of natural selection and Darwin's theory; Darwin did not attend but Huxley's defense of evolution became a watershed moment in the science-religion controversy.",
+      "links": {
+        "wikipedia": "Oxford_debate_on_evolution",
+        "wikidata": "Q2047514"
+      }
+    },
+    "Institutional power structures": {
+      "description": "The formal and informal hierarchies, networks, and mechanisms of authority within scientific societies, universities, and professional communities.",
+      "context": "Darwin navigated institutional power through the Royal Society and scientific establishments, strategically managing publication, patronage, and professional reputation to establish evolutionary theory despite institutional resistance.",
+      "links": {
+        "wikipedia": "Royal_Society",
+        "wikidata": "Q123885"
+      }
+    },
+    "Rhetorical strategy in science": {
+      "description": "The deliberate use of language, argumentation, evidence presentation, and persuasive techniques to convince audiences of scientific claims.",
+      "context": "Darwin employed careful rhetorical strategies in Origin of Species\u2014emphasizing empirical evidence, acknowledging objections, and using accessible language\u2014to make his controversial theory persuasive to both scientific and general audiences."
+    },
+    "Doctrinal authority threat perception": {
+      "description": "The anxiety or resistance arising when scientific findings challenge established religious or institutional doctrines and their authority structures.",
+      "context": "Darwin experienced this tension as his evolutionary theory contradicted prevailing Christian orthodoxy and institutional religious authority of Victorian England."
+    },
+    "intellectual friction with dogmatic worldview": {
+      "description": "The cognitive and social conflict that emerges when empirical evidence clashes with rigid, unquestioned belief systems.",
+      "context": "Darwin struggled with the tension between his observations in nature and the fixed creationist views dominant in his contemporary scientific and religious establishment."
+    },
+    "witnessing natural cruelty and suffering": {
+      "description": "Direct observation of predation, disease, starvation, and violence occurring naturally in ecosystems and animal populations.",
+      "context": "Darwin's encounters with suffering in nature during the HMS Beagle voyage profoundly influenced his understanding of natural selection and challenged benevolent theodicy."
+    },
+    "tension between aspiring to truthful understanding and harsh realities": {
+      "description": "The psychological conflict between seeking objective truth and confronting uncomfortable or disturbing facts about existence.",
+      "context": "Darwin grappled with the gap between his commitment to empirical truthfulness and the disturbing implications of natural selection, including human brutality and apparent design absent morality."
+    },
+    "shift from mentored study to autonomous field investigation": {
+      "description": "A developmental transition from learning under established authorities to conducting independent research and forming original conclusions.",
+      "context": "Darwin evolved from a Cambridge divinity student under clerical mentors to an independent naturalist whose five-year HMS Beagle voyage marked his emergence as an autonomous investigator."
+    },
+    "Public intellectual advocacy for evolutionary theory": {
+      "description": "The deliberate effort to persuade educated society and scientific institutions of the validity of evolutionary principles through writing and speaking.",
+      "context": "After decades of private research, Darwin committed to publishing and publicly defending evolutionary theory, particularly through his major works and correspondence with allies."
+    },
+    "Rhetorical combat as epistemic tool": {
+      "description": "The use of persuasive argumentation and debate as a method for establishing scientific knowledge and validating claims within intellectual communities.",
+      "context": "Darwin and his supporters employed vigorous rhetoric and public debate, particularly against critics like Bishop Wilberforce, to establish evolution's credibility as scientific knowledge."
+    },
+    "Oxford debate with Samuel Wilberforce": {
+      "description": "A famous 1860 confrontation at Oxford University between Thomas Huxley (defending Darwin's evolution) and Bishop Samuel Wilberforce (defending creationism) at the British Association for the Advancement of Science.",
+      "context": "Though Darwin did not attend personally, this debate became a defining moment in public acceptance of evolutionary theory, with Huxley's rhetorical victory advancing Darwin's cause.",
+      "links": {
+        "wikipedia": "Oxford_debate_on_evolution",
+        "wikidata": "Q1352701"
+      }
+    },
+    "Complementary psychological partnership": {
+      "description": "A close interpersonal relationship in which partners' differing temperaments, strengths, or psychological traits provide mutual support and balance.",
+      "context": "Darwin's partnership with Emma Wedgwood (his wife) provided emotional stability and intellectual support; their complementary natures helped him navigate personal crises and professional challenges."
+    },
+    "theodicy problem": {
+      "description": "The philosophical problem of reconciling the existence of evil and suffering with belief in an all-powerful, benevolent deity.",
+      "context": "Natural selection's brutal mechanism deeply troubled Darwin's theodicy\u2014if God designed nature, how could design include predation, parasitism, and mass suffering?\u2014shaking his religious faith.",
+      "links": {
+        "wikipedia": "Theodicy",
+        "wikidata": "Q191023"
+      }
+    },
+    "empirical worldview": {
+      "description": "A philosophical approach prioritizing direct observation, experimentation, and verifiable evidence over abstract reasoning or doctrinal authority.",
+      "context": "Darwin's empirical method, grounded in systematic observation during his voyages and subsequent research, became foundational to his rejection of dogma and embrace of evidence-based explanation.",
+      "links": {
+        "wikipedia": "Empiricism",
+        "wikidata": "Q127916"
+      }
+    },
+    "Oxford debate on evolution": {
+      "description": "The 1860 public scientific debate at Oxford University concerning the validity of evolutionary theory versus creationist doctrine.",
+      "context": "This pivotal public debate, where Huxley championed Darwin's ideas against Wilberforce's theological objections, became a symbolic turning point in evolution's acceptance.",
+      "links": {
+        "wikipedia": "Oxford_debate_on_evolution",
+        "wikidata": "Q1352701"
+      }
+    },
+    "evolutionary theory advocacy network": {
+      "description": "A coalition of scientists, intellectuals, and public figures who actively promoted and defended evolutionary theory against opposition.",
+      "context": "Darwin cultivated a network of allies\u2014including Thomas Huxley, Joseph Hooker, and Asa Gray\u2014who strategically advanced evolutionary theory in scientific societies and public forums."
+    },
+    "rhetorical skill in scientific debate": {
+      "description": "The ability to construct persuasive arguments, employ effective language, and respond strategically in intellectual disputes over scientific claims.",
+      "context": "Darwin and his network, particularly Huxley, demonstrated superior rhetorical skill in debates with opponents, converting public and scientific opinion toward evolution."
+    },
+    "intellectual bridging and validation": {
+      "description": "The process of connecting disparate ideas, mediating between opposing viewpoints, or providing authoritative endorsement to validate new concepts within intellectual communities.",
+      "context": "Darwin's work bridged naturalistic explanation with biological diversity; allies like Gray validated evolution to religious audiences by demonstrating compatibility with faith."
+    },
+    "transmutation theory": {
+      "description": "The evolutionary concept that species are not immutable but gradually change and transform into other species over time.",
+      "context": "The central scientific hypothesis that Darwin developed through his observations and that formed the basis for his theory of evolution by natural selection.",
+      "links": {
+        "wikipedia": "Transmutation_of_species",
+        "wikidata": "Q3047674"
+      }
+    },
+    "gradualism in geology": {
+      "description": "The geological principle that the Earth's features develop through slow, continuous processes rather than catastrophic events.",
+      "context": "Darwin's understanding of gradualism, influenced by Lyell's work, provided the temporal framework and methodological model for his theory of gradual biological change.",
+      "links": {
+        "wikipedia": "Uniformitarianism",
+        "wikidata": "Q641231"
+      }
+    },
+    "Barnacle taxonomy and systematics (1846-1854)": {
+      "description": "A detailed taxonomic study of barnacle species and their systematic classification, involving dissection and morphological analysis.",
+      "context": "Darwin's intensive eight-year project on barnacles served as his methodological apprenticeship in precise observation, provided evidence for variation within species, and delayed publication of his evolutionary theory.",
+      "links": {
+        "wikipedia": "Darwin's_barnacle_research",
+        "wikidata": "Q5042379"
+      }
+    },
+    "Performative rigor": {
+      "description": "A deliberate display or demonstration of methodological precision and scientific thoroughness to establish credibility and authority.",
+      "context": "Darwin's barnacle work exemplified performative rigor, establishing his credentials as a meticulous scientist before presenting the more controversial theory of evolution."
+    },
+    "Deferred gratification through institutional validation": {
+      "description": "A psychological strategy of postponing personal goals or satisfaction in pursuit of obtaining approval and legitimacy from established institutions and authorities.",
+      "context": "Darwin's pattern of delaying the publication of evolutionary theory while pursuing smaller, institutionally-sanctioned projects reflected his reliance on scientific establishment validation."
+    },
+    "Knowledge embodiment in family witness": {
+      "description": "The internalization and transmission of understanding through family members' direct observation of one's work and intellectual development.",
+      "context": "Darwin's wife Emma and close family members served as witnesses to his intellectual struggles and ideas, providing intimate validation of his scientific thinking."
+    },
+    "Inherited health anxiety": {
+      "description": "Psychological or somatic distress regarding one's physical well-being that stems from family history or familial predispositions to illness.",
+      "context": "Darwin suffered from chronic health problems throughout his life, partly shaped by family patterns of illness and his anxiety about physical wellness."
+    },
+    "Family resilience through asymmetric burden": {
+      "description": "A family system's capacity to persist and function when certain members carry disproportionate psychological, emotional, or practical responsibilities.",
+      "context": "Darwin's family supported his scientific work while he managed chronic illness, with Emma and household members bearing much of the family's operational burden."
+    },
+    "Proximity paradox (greatness and fragility)": {
+      "description": "The coexistence or tension between exceptional intellectual or creative capacity and simultaneous physical, emotional, or psychological vulnerability.",
+      "context": "Darwin's simultaneous production of groundbreaking science and persistent health crises exemplified the paradox of profound intellectual achievement alongside personal fragility."
+    },
+    "theory of gradual, cumulative change": {
+      "description": "An explanatory framework positing that large-scale transformations result from the accumulation of small, continuous modifications over extended periods.",
+      "context": "This theory, applied to both geology and biology, became Darwin's fundamental mechanism for explaining the origin of species and biodiversity.",
+      "links": {
+        "wikipedia": "Evolution",
+        "wikidata": "Q1391003"
+      }
+    },
+    "publication deferral pattern": {
+      "description": "A recurrent behavioral pattern of delaying the public dissemination of completed or near-completed intellectual work.",
+      "context": "Darwin repeatedly postponed publishing his evolutionary findings for decades, managing his anxiety about reception through extended research and revision cycles."
+    },
+    "intellectual validation through social hostility paradox": {
+      "description": "A psychological dynamic wherein resistance or opposition from society paradoxically reinforces one's confidence in the importance and truth of one's ideas.",
+      "context": "Darwin's awareness that his evolutionary theory would provoke religious and social opposition may have simultaneously strengthened his conviction in its validity."
+    },
+    "microscopic focus as ideological buffer": {
+      "description": "The strategic concentration on small-scale, concrete, empirical details as a means of avoiding or deferring engagement with larger philosophical or ideological implications.",
+      "context": "Darwin's intensive focus on barnacle anatomy and morphological details served partly as protection against the theological implications of transmutation theory."
+    },
+    "Religious defensiveness as psychological fortress": {
+      "description": "The use of religious sentiment, belief, or rhetoric as an emotional and cognitive mechanism for managing existential anxiety or ideological conflict.",
+      "context": "Darwin maintained religious affiliation and sometimes invoked design arguments, partly as psychological protection against the conflicts between his science and Victorian religious doctrine."
+    },
+    "Cognitive dissonance between observation and doctrine": {
+      "description": "A state of psychological tension arising from the simultaneous holding of contradictory beliefs or values, particularly between empirical evidence and established teachings.",
+      "context": "Darwin experienced sustained cognitive dissonance between his observations supporting evolution and his religious upbringing, shaping his anxiety and publication delays.",
+      "links": {
+        "wikipedia": "Cognitive_dissonance",
+        "wikidata": "Q174027"
+      }
+    },
+    "Captain's dual role conflict": {
+      "description": "A psychological tension arising from occupying two incompatible positions or responsibilities simultaneously.",
+      "context": "Refers to Darwin's position aboard the HMS Beagle as both captain's companion and working naturalist, creating conflicting obligations between social duty and scientific observation."
+    },
+    "chronic illness and physical suffering": {
+      "description": "A medical condition characterized by persistent, long-term pain and debilitating symptoms affecting daily functioning.",
+      "context": "Darwin suffered severe and unexplained chronic illness for most of his adult life following the Beagle voyage, which profoundly shaped his work habits, social withdrawal, and intellectual output."
+    },
+    "geographic and social withdrawal as productive strategy": {
+      "description": "A deliberate retreat from public engagement and relocation to rural isolation employed to enhance concentration and intellectual work.",
+      "context": "Darwin's move to Down House and withdrawal from London society enabled him to manage his health while developing his theory over decades through controlled, domestic-focused research."
+    },
+    "scientific society proximity paradox": {
+      "description": "A contradiction in which physical closeness to scientific institutions and colleagues coexists with epistemic or social distance.",
+      "context": "Despite living near London's scientific establishments and being embedded in scholarly networks, Darwin maintained deliberate isolation to protect his controversial ideas and manage his illness."
+    },
+    "institutional gatekeeping in science": {
+      "description": "The control exerted by established institutions and authorities to regulate access to scientific legitimacy, publication, and recognition.",
+      "context": "Darwin navigated the Royal Society and scientific establishment's role in validating or suppressing evolutionary theory, strategically managing his public claims and private correspondence."
+    },
+    "paradigm shift as existential threat": {
+      "description": "The psychological and social upheaval experienced when fundamental assumptions about reality are fundamentally overturned.",
+      "context": "Darwin's theory challenged religious and philosophical foundations of Victorian thought, creating deep personal anxiety about the implications of his own discoveries for established worldviews."
+    },
+    "moral courage in confronting authority": {
+      "description": "The psychological strength to challenge established institutions, religious doctrine, and intellectual orthodoxy despite social and professional risk.",
+      "context": "Darwin's willingness to pursue and publish evolutionary theory despite theological opposition from church authorities and scientific conservatives demonstrated sustained intellectual courage."
+    },
+    "integration of empirical observation with ethical judgment": {
+      "description": "A cognitive practice of combining rigorous factual evidence-gathering with moral reasoning and value-based interpretation.",
+      "context": "Darwin's scientific method unified detailed natural observation with ethical reflection on the implications of variation, struggle, and species transformation for human morality and dignity."
+    },
+    "challenge to human exceptionalism": {
+      "description": "A philosophical stance rejecting the notion that humanity occupies a uniquely privileged or categorically distinct position in nature.",
+      "context": "Darwin's theory fundamentally challenged the Victorian assumption of human uniqueness by demonstrating continuity between human and animal descent, reshaping philosophical anthropology."
+    },
+    "cognitive dissonance between aesthetic rapture and moral horror": {
+      "description": "An acute psychological conflict between simultaneous experiences of beauty and appreciation alongside distress or revulsion.",
+      "context": "Darwin experienced profound tension between his aesthetic wonder at natural beauty and his moral horror at the violent competition, suffering, and death inherent in natural selection."
+    },
+    "Earthworm studies": {
+      "description": "Scientific investigation of the ecology, behavior, and soil-forming functions of earthworms through experimentation and observation.",
+      "context": "Darwin's late-career work on earthworms demonstrated his commitment to studying humble organisms with rigorous methodology, culminating in a final monograph integrating decades of observations.",
+      "links": {
+        "wikipedia": "The_Formation_of_Vegetable_Mould_through_the_Action_of_Worms"
+      }
+    },
+    "Epistemological stance: truth through accumulated detail": {
+      "description": "A philosophy of knowledge asserting that truth emerges from the patient, systematic collection and examination of concrete particulars rather than abstract theorizing.",
+      "context": "Darwin's scientific approach prioritized meticulous observation and data accumulation; he believed overwhelming detail would eventually establish evolutionary theory's validity regardless of theoretical opposition."
+    },
+    "Malvern water cure establishment": {
+      "description": "A Victorian therapeutic facility using hydrotherapeutic treatments based on alternative medical theories involving water immersion and exposure.",
+      "context": "Darwin sought treatment at Malvern's water cure clinic for his chronic illness, finding temporary relief through the establishment's regimen and reflecting his era's medical options.",
+      "links": {
+        "wikipedia": "Water_cure",
+        "wikidata": "Q186831"
+      }
+    },
+    "chronic illness management": {
+      "description": "The deliberate practices, routines, and therapeutic strategies employed to maintain functioning while living with persistent medical conditions.",
+      "context": "Darwin developed structured daily habits, restricted social engagement, and medical treatments to manage his debilitating symptoms, which became integrated into his working life at Down House."
+    },
+    "grief processing through spatial movement": {
+      "description": "A psychological coping mechanism wherein physical travel or geographic relocation facilitates emotional recovery and integration of loss.",
+      "context": "Darwin's voyages and later movements, including travels for health and to visit family, served as contexts for processing personal losses, including the death of his daughter Annie."
+    },
+    "embodied pain and intellectual work reconciliation": {
+      "description": "The philosophical and practical challenge of maintaining intellectual productivity while experiencing chronic physical illness or suffering.",
+      "context": "Darwin's lifelong struggle with mysterious illness shaped his approach to work, forcing him to develop methods for conducting science from home while managing debilitating symptoms."
+    },
+    "public scientific debate as cultural institution": {
+      "description": "The 19th-century social practice of formal public disputations where scientific ideas were tested through rhetoric and argumentation before educated audiences.",
+      "context": "Public debates served as a mechanism for establishing scientific legitimacy in Victorian culture, exemplified by the Oxford debate where Darwin's ideas faced institutional scrutiny."
+    },
+    "proxy advocacy in science": {
+      "description": "The practice of having others publicly defend or promote one's scientific ideas rather than engaging directly in public controversy.",
+      "context": "Darwin strategically used supporters like Thomas Huxley to defend evolutionary theory in public forums while he retreated from direct confrontation."
+    },
+    "institutional fragility under systematic argumentation": {
+      "description": "The vulnerability of established institutions, hierarchies, or orthodoxies when subjected to rigorous logical critique and evidence-based challenge.",
+      "context": "Darwin's theory exposed how religious and scientific institutions could be destabilized by systematic argumentation, threatening their cultural authority."
+    },
+    "1860 Oxford debate": {
+      "description": "A famous public debate held at Oxford University between Thomas Huxley and Bishop Samuel Wilberforce concerning the validity of evolutionary theory.",
+      "context": "This pivotal event became a symbolic victory for evolutionary theory and demonstrated how Darwin's ideas, defended by proxies, could triumph in institutional venues of authority.",
+      "links": {
+        "wikipedia": "Oxford_debate_1860",
+        "wikidata": "Q866571"
+      }
+    },
+    "cultural legitimacy shift through visible defeat of opposition": {
+      "description": "The process by which scientific ideas gain broader acceptance when their critics are publicly and intellectually overwhelmed in debate.",
+      "context": "Darwin's evolutionary theory gained cultural legitimacy partly through highly publicized exchanges where religious opposition appeared intellectually vulnerable."
+    },
+    "Darwin's strategic delegation during controversy": {
+      "description": "Darwin's deliberate choice to assign public defense of his theories to capable allies while maintaining personal distance from controversy.",
+      "context": "Due to both his illness and temperament, Darwin strategically delegated controversial public engagement to supporters, managing his theory's reception from behind the scenes."
+    },
+    "water cure recovery location": {
+      "description": "A health resort or therapeutic facility offering hydrotherapeutic treatments, fashionable in 19th-century medicine for treating chronic ailments.",
+      "context": "Darwin sought relief from his mysterious illness at water cure establishments, reflecting contemporary medical practices for his chronic condition.",
+      "links": {
+        "wikipedia": "Water_cure",
+        "wikidata": "Q2514594"
+      }
+    },
+    "Suppress evolutionary theory": {
+      "description": "The effort to prevent, withhold, or actively combat the publication and dissemination of ideas concerning biological evolution.",
+      "context": "Darwin delayed publishing his theory for decades, partly due to awareness of opposition and desire to avoid personal controversy, until pressured by Wallace's work."
+    },
+    "Tension between scientific truth and social belonging": {
+      "description": "The psychological and social conflict arising when scientific evidence contradicts the beliefs of one's community, religious tradition, or social class.",
+      "context": "Darwin's theory fundamentally threatened Victorian religious orthodoxy, creating personal tension between his scientific convictions and his social position within believing society."
+    },
+    "Private theorizing as refuge": {
+      "description": "The act of developing and refining ideas in solitude and privacy away from public scrutiny, criticism, or institutional pressure.",
+      "context": "Darwin conducted most of his crucial theoretical work in private correspondence and notebooks at his home, sheltering his developing ideas from premature public judgment."
+    },
+    "Orchids and rhododendrons research": {
+      "description": "Darwin's detailed botanical studies of flowering plants, examining mechanisms of fertilization, adaptation, and cross-pollination.",
+      "context": "These research projects allowed Darwin to pursue rigorous evolutionary science within the respectable domain of botany while remaining reclusive, producing major works on plant adaptation.",
+      "links": {
+        "wikipedia": "On_the_Various_Contrivances_by_Which_Orchids_Are_Fertilised_by_Insects",
+        "wikidata": "Q1346242"
+      }
+    },
+    "Intellectual patronage and enabling as family value": {
+      "description": "The practice of a family providing financial, emotional, and social support to allow talented members to pursue intellectual work without economic pressure.",
+      "context": "Darwin's wealthy family, particularly his father and wife Emma, provided the financial security and domestic support necessary for his life of research and theoretical work."
+    },
+    "Perception of unconventional intellectual potential": {
+      "description": "The recognition by others that an individual possesses creative or analytical capacities despite appearing unremarkable or unorthodox by conventional standards.",
+      "context": "Darwin's family perceived his potential as a naturalist despite his apparent lack of academic distinction, enabling his eventual voyage on the HMS Beagle."
+    },
+    "shared theological framework": {
+      "description": "A common set of religious beliefs, biblical interpretation, or faith-based assumptions held jointly by a group or community.",
+      "context": "Darwin shared Anglican Christian assumptions with Victorian society, making his evolutionary theory particularly threatening to the shared theological certainties of his era."
+    },
+    "Emma's faith intensification": {
+      "description": "The deepening of religious conviction and practice by Emma Wedgwood Darwin throughout her life.",
+      "context": "Emma's strengthening Christian faith created a persistent spiritual divide with Charles during his loss of religious belief, representing a central tension in their domestic life that they navigated through mutual respect and careful compartmentalization."
+    },
+    "Charles's spiritual crisis": {
+      "description": "A period of personal religious doubt and gradual loss of Christian faith experienced by an individual.",
+      "context": "Darwin's crisis of faith\u2014sparked by scientific observations and intellectual struggle\u2014developed privately over decades and contributed to his reluctance to publish evolutionary theory, fearing both personal spiritual consequences and public scandal."
+    },
+    "structural loyalty in marriage": {
+      "description": "A pattern of commitment within a marriage based on consistent adherence to agreed-upon arrangements and boundaries rather than passionate emotion.",
+      "context": "Darwin and Emma maintained their marriage through respectful acceptance of their theological differences and complementary roles, exemplifying how structured mutual support allowed them to coexist despite fundamental disagreements."
+    },
+    "Systematic obscurity as credibility-building strategy": {
+      "description": "A deliberate approach to withholding or obscuring research findings to enhance future scientific authority and credibility.",
+      "context": "Darwin's 20-year period of private research and careful avoidance of public speculation about transmutation allowed him to accumulate overwhelming evidence before publishing, strengthening his eventual argument through demonstrated methodological rigor."
+    },
+    "Method-valuing over status-valuing orientation": {
+      "description": "A psychological orientation prioritizing rigorous process and truthful inquiry over the pursuit of professional rank or social recognition.",
+      "context": "Darwin's character was marked by his commitment to careful observation and honest reasoning above personal advancement, which informed his reluctance to rush into print and his willingness to credit Wallace's independent discoveries."
+    },
+    "Compartmentalized ambition and generosity": {
+      "description": "A psychological pattern of pursuing personal scientific goals while simultaneously displaying genuine magnanimity toward peers and intellectual rivals.",
+      "context": "Darwin could harbor deep professional ambitions regarding natural selection while simultaneously acting with real generosity toward competitors like Wallace, maintaining separate spheres for competitive and altruistic impulses."
+    },
+    "Barnacle Years": {
+      "description": "A period of intense scientific focus (1846-1854) on detailed taxonomic study of cirripedes.",
+      "context": "During this eight-year period, Darwin's public reputation rested on meticulous barnacle classification rather than evolutionary theory, allowing him to establish credentials as a methodical naturalist while continuing secret transmutation research."
+    },
+    "Post-Medal Recognition Period": {
+      "description": "The phase (1854-1860) following formal scientific honors, characterized by heightened visibility and established authority.",
+      "context": "After receiving the Royal Society Medal and other recognition, Darwin's enhanced credibility positioned him to eventually publish revolutionary ideas, as his prior work had demonstrated scientific rigor that lent authority to bolder claims."
+    },
+    "Validation of observational methods through formal recognition": {
+      "description": "The process by which scientific institutions certify and legitimize an individual researcher's approach to gathering and analyzing empirical data.",
+      "context": "Darwin's barnacle work and other detailed studies earned institutional validation that later allowed the scientific community to take his evolutionary theory seriously, as his methods had proven reliable through peer review and professional honors."
+    },
+    "Adam Sedgwick": {
+      "description": "A prominent English geologist and theologian who was a founder of modern stratigraphic geology.",
+      "context": "Sedgwick was Darwin's geology mentor during his Cambridge years and accompanied him on geological fieldwork, profoundly shaping Darwin's scientific method and observational practices before the HMS Beagle voyage.",
+      "links": {
+        "wikipedia": "Adam_Sedgwick",
+        "wikidata": "Q315706"
+      }
+    },
+    "natural-theological consensus": {
+      "description": "The widely accepted 19th-century view that divine design could be inferred from the natural world and its intricate organization.",
+      "context": "This intellectual consensus formed the dominant framework Darwin initially accepted but eventually undermined through evolutionary theory, creating his prolonged internal conflict between his scientific findings and prevailing religious interpretation of nature."
+    },
+    "Wallace's parallel work on natural selection": {
+      "description": "Alfred Russel Wallace's independent development of natural selection theory, formulated while studying variation in the Malay Archipelago.",
+      "context": "Wallace's 1858 manuscript on natural selection forced Darwin's hand to finally publish, as the younger naturalist had independently arrived at similar conclusions, compelling Darwin to establish priority and move Origin of Species toward completion."
+    },
+    "pre-publication secrecy period": {
+      "description": "The extended phase (1838-1858) during which Darwin conducted and concealed transmutation research from public knowledge.",
+      "context": "For two decades Darwin privately refined evolutionary theory while publicly presenting conventional science, using this hidden period to accumulate evidence, test ideas, and prepare intellectual and personal ground before public revelation."
+    },
+    "public defense phase": {
+      "description": "The period (1859-1870) of active public engagement in which a scientist openly advocates for and defends controversial findings against criticism.",
+      "context": "Following Origin of Species publication, Darwin entered a decade of defending evolutionary theory through published responses, correspondence with critics, and strategic positioning of supporters, managing the theory's reception while maintaining his own reserve."
+    },
+    "Asa Gray": {
+      "description": "An eminent American botanist and professor at Harvard University during the 19th century.",
+      "context": "Gray became Darwin's closest American correspondent and the primary champion of evolutionary theory in the United States, defending Origin of Species against religious objections and helping reconcile Darwinism with theistic belief.",
+      "links": {
+        "wikipedia": "Asa_Gray",
+        "wikidata": "Q469401"
+      }
+    },
+    "credibility polyphony": {
+      "description": "The coexistence of multiple, sometimes conflicting sources of authority and credibility within a discourse or field.",
+      "context": "Relevant to Darwin's challenge in establishing evolutionary theory against competing Victorian authorities\u2014religious, scientific, and institutional."
+    },
+    "institutional gatekeeping": {
+      "description": "The control exercised by established institutions over what knowledge, theories, or individuals gain acceptance and legitimacy within a field.",
+      "context": "Darwin faced resistance from academic and religious institutions resistant to evolutionary theory that challenged their authority and doctrines."
+    },
+    "theodicy": {
+      "description": "The theological attempt to reconcile the existence of evil and suffering with belief in an all-powerful, benevolent God.",
+      "context": "Central to Darwin's loss of Christian faith, as his observations of nature's cruelty and suffering made traditional theodicy untenable for him.",
+      "links": {
+        "wikipedia": "Theodicy",
+        "wikidata": "Q46496"
+      }
+    },
+    "loss of Christian faith": {
+      "description": "Darwin's gradual abandonment of Christian belief during his adult life.",
+      "context": "A pivotal transformation in Darwin's life, driven by his inability to reconcile nature's brutality with Christian theology and exacerbated by personal tragedies like his daughter Annie's death."
+    },
+    "moral awakening through empirical observation": {
+      "description": "A psychological process whereby direct observation of natural phenomena leads to shifts in moral understanding and conviction.",
+      "context": "Darwin's encounters with slavery in Brazil and human suffering during the Beagle voyage deepened his moral conscience and informed his later ethical positions."
+    },
+    "rupture of valued relationships for moral principle": {
+      "description": "The breaking of important personal or professional connections as a consequence of standing by ethical convictions.",
+      "context": "Darwin's estrangement from religious friends and family members as his evolutionary views and loss of faith became known conflicted with his desire for social harmony."
+    },
+    "fusion of empirical and moral domains": {
+      "description": "An intellectual framework integrating observational science with ethical reasoning rather than keeping them separate.",
+      "context": "Darwin's work synthesized natural observation with moral philosophy, particularly visible in his later writings on human descent and moral development."
+    },
+    "Manage chronic illness through experimental therapeutics": {
+      "description": "An intentional strategy of treating persistent health conditions by trying novel or unconventional medical treatments.",
+      "context": "Darwin pursued water cure treatment at Malvern and other experimental remedies to manage his chronic digestive and psychosomatic illnesses throughout his adult life."
+    },
+    "Malvern water cure practitioners": {
+      "description": "Medical practitioners offering hydrotherapy treatments at the Malvern spa town, popular during the Victorian era.",
+      "context": "Darwin sought treatment from these practitioners, particularly Dr. James Manby Gully, in attempts to relieve his chronic ailments through water cure protocols."
+    },
+    "Embodied uncertainty and bodily introspection": {
+      "description": "A mode of knowledge-seeking that treats the body's symptoms and responses as sources of information and meaningful signals.",
+      "context": "Darwin's chronic illness and obsessive attention to his bodily states became a form of self-inquiry parallel to his scientific investigations."
+    },
+    "William Jackson Hooker": {
+      "description": "A prominent British botanist and director of the Royal Botanic Gardens, Kew, instrumental in developing imperial botanical science.",
+      "context": "Hooker was a key figure in validating Darwin's evolutionary theory through botanical evidence and represented the institutional establishment Darwin needed to convince.",
+      "links": {
+        "wikipedia": "William_Jackson_Hooker",
+        "wikidata": "Q318225"
+      }
+    },
+    "imperial botanical science": {
+      "description": "The systematic study and cataloging of plant species across the British Empire, serving both scientific and economic colonial interests.",
+      "context": "This institutional framework provided evidence for evolutionary theory through comparative botany and represented the kind of establishment science Darwin engaged with."
+    },
+    "evolutionary theory validation through botanical expertise": {
+      "description": "The use of plant science evidence and botanical authority to establish credibility for Darwinian evolutionary concepts.",
+      "context": "Darwin drew heavily on botanical observations and solicited support from botanists like Hooker to substantiate his evolutionary theory against skeptics."
+    },
+    "Oxford University": {
+      "description": "One of England's oldest and most prestigious universities, a center of theological and scientific authority during the Victorian era.",
+      "context": "Site of the famous 1860 debate between Thomas Huxley and Bishop Samuel Wilberforce, a pivotal moment in the public reception of Darwin's evolutionary theory.",
+      "links": {
+        "wikipedia": "University_of_Oxford",
+        "wikidata": "Q34433"
+      }
+    },
+    "Oxford debate of 1860": {
+      "description": "A legendary public confrontation at Oxford between evolutionary theory proponents and religious opposition, featuring Bishop Wilberforce and Thomas Huxley.",
+      "context": "This debate became iconic in representing the conflict between science and religion regarding Darwinian evolution, though Darwin himself was not present.",
+      "links": {
+        "wikipedia": "Oxford_debate_on_evolution",
+        "wikidata": "Q2270736"
+      }
+    },
+    "cultural legitimacy of evolutionary theory": {
+      "description": "The social and institutional acceptance of evolution as a valid scientific framework worthy of serious academic consideration.",
+      "context": "Darwin struggled throughout his career to establish evolutionary theory as intellectually credible despite religious and scientific opposition, making cultural legitimacy a central concern in his publication strategy."
+    },
+    "empirical evidence": {
+      "description": "Observable, measurable data and facts collected through direct observation or experimentation that support or refute scientific claims.",
+      "context": "Darwin's entire methodology depended on accumulating empirical evidence from the HMS Beagle voyage and subsequent decades of research to substantiate his evolutionary theory."
+    },
+    "Magnanimity in intellectual competition": {
+      "description": "The virtue of responding to rival ideas or competing scientists with generosity, respect, and intellectual grace rather than defensiveness.",
+      "context": "Darwin's relationship with Alfred Russel Wallace, who independently developed similar evolutionary ideas, tested Darwin's capacity for magnanimous engagement with intellectual competition."
+    },
+    "Wallace's pension petition (1881)": {
+      "description": "A formal request submitted on behalf of naturalist Alfred Russel Wallace to secure government financial support for his scientific work.",
+      "context": "Darwin supported Wallace's petition for a government pension, demonstrating his magnanimity toward the man whose work had motivated Darwin to finally publish his own evolutionary theory.",
+      "links": {
+        "wikipedia": "Alfred_Russel_Wallace",
+        "wikidata": "Q1050"
+      }
+    },
+    "Manage anxiety through intellectual productivity": {
+      "description": "A coping mechanism using focused intellectual work and research output as a means to process or contain emotional distress.",
+      "context": "Darwin channeled his anxieties about religious controversy and social disapproval into sustained, meticulous scientific work and writing throughout his life."
+    },
+    "Delay publication of human origins theory": {
+      "description": "The deliberate postponement of releasing scientific findings concerning human evolutionary descent from other species.",
+      "context": "Darwin withheld publishing his controversial theory of human evolution until late in life, publishing 'The Descent of Man' in 1871 only after decades of private research and reflection."
+    },
+    "Navigate tension between scientific conviction and social fear": {
+      "description": "The psychological conflict between holding confident scientific beliefs and fearing their social, religious, or personal consequences.",
+      "context": "Darwin's private correspondence reveals his struggle to reconcile his scientific certainty about evolution with fear of public outcry, particularly regarding implications for human origins."
+    },
+    "Assert unpopular truth despite anticipated resistance": {
+      "description": "The act of defending or proclaiming ideas one believes true even when expecting social, institutional, or ideological opposition.",
+      "context": "Darwin ultimately published revolutionary ideas about evolution knowing they would provoke religious and scientific resistance, choosing truth-telling over comfortable silence."
+    },
+    "Cognitive expansion through sensory immersion": {
+      "description": "Intellectual growth and conceptual development achieved through direct, immersive engagement with natural environments and phenomena.",
+      "context": "Darwin's five-year voyage on the HMS Beagle, involving continuous sensory immersion in diverse landscapes and ecosystems, fundamentally shaped his observational powers and theoretical insights."
+    },
+    "Post-voyage intellectual confinement": {
+      "description": "The loss of mobility and direct environmental engagement that follows an extended period of active field exploration.",
+      "context": "After the Beagle voyage ended, Darwin's chronic illness and domestic circumstances restricted his ability to travel, confining him to his study for decades of theoretical work."
+    },
+    "Empirical patience as internal discipline": {
+      "description": "The deliberate cultivation of sustained, methodical observation and restraint against premature conclusions as a form of scientific and personal self-discipline.",
+      "context": "Darwin's decades-long accumulation of evidence before publishing, and his meticulous pigeon-breeding experiments, exemplified empirical patience as both scientific method and psychological discipline."
+    },
+    "Tension between naturalist mobility and theorist stillness": {
+      "description": "The existential conflict between the active field-based work of collecting natural specimens and the sedentary, contemplative work of theoretical analysis and writing.",
+      "context": "Darwin's life embodied this tension: the HMS Beagle years of constant motion and sensory immersion contrasted sharply with his later decades of illness-enforced stillness devoted to theoretical synthesis."
+    }
+  }
+}

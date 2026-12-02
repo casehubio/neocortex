@@ -1,0 +1,398 @@
+{
+  "total_dangling": 45,
+  "passages_checked": 7,
+  "matched": 34,
+  "created": 19,
+  "dropped": 0,
+  "dropped_edges": 0,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Charles",
+        "The Mount",
+        "Susannah Wedgwood Darwin",
+        "Caroline",
+        "Shrewsbury",
+        "Josiah Wedgwood",
+        "Erasmus",
+        "Marianne",
+        "Susan",
+        "Emily Catherine",
+        "the River Severn"
+      ],
+      "resolutions": [
+        {
+          "name": "Charles",
+          "action": "matched",
+          "match_to": "Charles Robert Darwin"
+        },
+        {
+          "name": "The Mount",
+          "action": "created",
+          "created_as": "The Mount",
+          "type": "place"
+        },
+        {
+          "name": "Susannah Wedgwood Darwin",
+          "action": "created",
+          "created_as": "Susannah Wedgwood Darwin",
+          "type": "person"
+        },
+        {
+          "name": "Caroline",
+          "action": "created",
+          "created_as": "Caroline Darwin",
+          "type": "person"
+        },
+        {
+          "name": "Shrewsbury",
+          "action": "matched",
+          "match_to": "Shropshire"
+        },
+        {
+          "name": "Josiah Wedgwood",
+          "action": "matched",
+          "match_to": "Josiah Wedgwood II"
+        },
+        {
+          "name": "Erasmus",
+          "action": "created",
+          "created_as": "Erasmus Darwin",
+          "type": "person"
+        },
+        {
+          "name": "Marianne",
+          "action": "created",
+          "created_as": "Marianne Darwin",
+          "type": "person"
+        },
+        {
+          "name": "Susan",
+          "action": "created",
+          "created_as": "Susan Darwin",
+          "type": "person"
+        },
+        {
+          "name": "Emily Catherine",
+          "action": "created",
+          "created_as": "Emily Catherine Darwin",
+          "type": "person"
+        },
+        {
+          "name": "the River Severn",
+          "action": "created",
+          "created_as": "River Severn",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Darwin",
+        "South America",
+        "Beagle",
+        "Lyell",
+        "John Gould",
+        "The Gal\u00e1pagos Islands"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "South America",
+          "action": "created",
+          "created_as": "South America",
+          "type": "place"
+        },
+        {
+          "name": "Beagle",
+          "action": "matched",
+          "match_to": "HMS Beagle voyage"
+        },
+        {
+          "name": "Lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "John Gould",
+          "action": "created",
+          "created_as": "John Gould",
+          "type": "person"
+        },
+        {
+          "name": "The Gal\u00e1pagos Islands",
+          "action": "created",
+          "created_as": "Gal\u00e1pagos Islands",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Darwin",
+        "Emma",
+        "Emma Wedgwood",
+        "Kent",
+        "Gal\u00e1pagos",
+        "religious faith"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Emma",
+          "action": "matched",
+          "match_to": "Emma Darwin"
+        },
+        {
+          "name": "Emma Wedgwood",
+          "action": "matched",
+          "match_to": "Emma Wedgwood Darwin"
+        },
+        {
+          "name": "Kent",
+          "action": "created",
+          "created_as": "Kent",
+          "type": "place"
+        },
+        {
+          "name": "Gal\u00e1pagos",
+          "action": "matched",
+          "match_to": "Gal\u00e1pagos Islands"
+        },
+        {
+          "name": "religious faith",
+          "action": "matched",
+          "match_to": "Darwin's religious faith"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Darwin",
+        "Hooker",
+        "Emma",
+        "Develop and validate theory of natural selection",
+        "Lyell",
+        "Huxley",
+        "Robert Chambers"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
+        },
+        {
+          "name": "Emma",
+          "action": "matched",
+          "match_to": "Emma Darwin"
+        },
+        {
+          "name": "Develop and validate theory of natural selection",
+          "action": "matched",
+          "match_to": "Develop and validate a comprehensive theory of species transmutation"
+        },
+        {
+          "name": "Lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "Huxley",
+          "action": "matched",
+          "match_to": "Thomas Henry Huxley"
+        },
+        {
+          "name": "Robert Chambers",
+          "action": "created",
+          "created_as": "Robert Chambers",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Develop and advance theory of natural selection"
+      ],
+      "resolutions": [
+        {
+          "name": "Develop and advance theory of natural selection",
+          "action": "matched",
+          "match_to": "Develop a comprehensive theory of natural selection"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Darwin",
+        "Hooker",
+        "Lyell",
+        "Huxley",
+        "Wallace",
+        "Asa Gray",
+        "Adam Sedgwick"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
+        },
+        {
+          "name": "Lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "Huxley",
+          "action": "matched",
+          "match_to": "Thomas Henry Huxley"
+        },
+        {
+          "name": "Wallace",
+          "action": "matched",
+          "match_to": "Alfred Russel Wallace"
+        },
+        {
+          "name": "Asa Gray",
+          "action": "created",
+          "created_as": "Asa Gray",
+          "type": "person"
+        },
+        {
+          "name": "Adam Sedgwick",
+          "action": "created",
+          "created_as": "Adam Sedgwick",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "darwin",
+        "robert waring darwin",
+        "emma wedgwood",
+        "lyell",
+        "huxley",
+        "origin",
+        "adam sedgwick",
+        "shrewsbury",
+        "Patagonia",
+        "Andes",
+        "Chile",
+        "the mount",
+        "hooker",
+        "hms beagle",
+        "Gal\u00e1pagos Islands"
+      ],
+      "resolutions": [
+        {
+          "name": "darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "robert waring darwin",
+          "action": "matched",
+          "match_to": "Robert Darwin"
+        },
+        {
+          "name": "emma wedgwood",
+          "action": "matched",
+          "match_to": "Emma Wedgwood Darwin"
+        },
+        {
+          "name": "lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "huxley",
+          "action": "matched",
+          "match_to": "Thomas Huxley"
+        },
+        {
+          "name": "origin",
+          "action": "matched",
+          "match_to": "On the Origin of Species"
+        },
+        {
+          "name": "adam sedgwick",
+          "action": "matched",
+          "match_to": "Adam Sedgwick"
+        },
+        {
+          "name": "shrewsbury",
+          "action": "created",
+          "created_as": "Shrewsbury",
+          "type": "place"
+        },
+        {
+          "name": "Patagonia",
+          "action": "created",
+          "created_as": "Patagonia",
+          "type": "place"
+        },
+        {
+          "name": "Andes",
+          "action": "created",
+          "created_as": "Andes",
+          "type": "place"
+        },
+        {
+          "name": "Chile",
+          "action": "created",
+          "created_as": "Chile",
+          "type": "place"
+        },
+        {
+          "name": "the mount",
+          "action": "matched",
+          "match_to": "The Mount"
+        },
+        {
+          "name": "hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
+        },
+        {
+          "name": "hms beagle",
+          "action": "matched",
+          "match_to": "HMS Beagle voyage"
+        },
+        {
+          "name": "Gal\u00e1pagos Islands",
+          "action": "matched",
+          "match_to": "Gal\u00e1pagos Islands"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}
