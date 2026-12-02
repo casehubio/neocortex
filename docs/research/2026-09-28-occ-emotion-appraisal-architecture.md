@@ -307,6 +307,45 @@ The full decision record (15 decisions, validated by standard review with 2 roun
 
 **D9: EmotionSource.ATTRIBUTED over reusing EMPATHIC.** Empathy (Pity — "what happened to them?") and attribution (Reproach — "what did they do?") are fundamentally different appraisal processes. A consumer filtering by source should not conflate the two.
 
+## 8. Vocabulary Enrichment Evaluation (2026-12-02, #824)
+
+The extraction pipeline's LLM consistently generates finer-grained emotion types that the normalisation layer collapses to the canonical 22. An evaluation across two biographical corpora (Frida Kahlo: 278 memories, Napoleon: 327 memories) tested whether any collapsed distinction should be promoted.
+
+### 8.1 Frequency of Non-Canonical Types
+
+| Type | Count (605 total) | Current mapping | Category |
+|------|-------------------|----------------|----------|
+| interest | 168 (27.8%) | hope (Python) / INTEREST (Java) | Drive — not OCC |
+| disgust | 14 (2.3%) | hate | Evaluate |
+| surprise | 11 (1.8%) | fear | Not OCC — attentional |
+| frustration | 8 (1.3%) | anger | Evaluate |
+| ambivalence | 6 (1.0%) | — | Not OCC — mixed valence |
+| defiance | 5 (0.8%) | pride | Acceptable mapping |
+| determination | 5 (0.8%) | hope | Acceptable mapping |
+| sadness | 5 (0.8%) | distress | Acceptable mapping |
+| contempt | 1 (0.2%) | reproach | Too rare |
+| guilt | 1 (0.2%) | remorse | Too rare |
+
+### 8.2 Five-Test Evaluation
+
+Each candidate was tested against: (1) placement — is it appraisal-based (OCC) or better served by another subsystem? (2) behavioural — does the distinction produce different action tendencies? (3) PAD discrimination — different PAD projection? (4) frequency — how often does the LLM generate it? (5) pipeline impact — cost of adding a new type.
+
+| Candidate | Placement | Behavioural | PAD | Frequency | Verdict |
+|-----------|-----------|-------------|-----|-----------|---------|
+| **Disgust** (moral) | ✓ OCC | ✓ Rejection vs sustained hate | ✓ Lower arousal than hate | ✓ 14 (2.3%) | **Defer** — closest candidate, marginal impact |
+| **Frustration** | ✓ OCC | ✓ Persistence (approach) vs blame (antagonism) | ✓ Lower dominance than anger | Marginal: 8 (1.3%) | **Defer** — frequency too low |
+| **Guilt** | ✓ OCC | ✓ Reparative vs withdrawal | ✓ Higher dominance than shame | ✗ 1 | **No** |
+| **Contempt** | ✓ OCC | ✓ Dispositional vs event-specific | ✓ | ✗ 1 | **No** |
+| **Embarrassment** | ✓ OCC | ✓ Transient/social vs persistent/self | ✓ | ✗ 0 | **No** — not generated |
+| **Surprise** | ✗ Attentional interrupt | — | — | ✓ 11 | **No** — novelty/habituation handles it |
+| **Interest** | ✗ Motivational drive | — | — | ✓ 168 | **No** — CuriosityDrive handles it |
+
+### 8.3 Decision
+
+**No vocabulary changes.** No candidate justifies the pipeline cost (EmotionType + AlmaPadTable + EmotionReinforcementMapper + EmotionMapper + Python normalisation) at current corpus sizes. Disgust is the strongest candidate — revisit after 3+ corpora when frequency data is more robust.
+
+**Side finding:** The Java enum includes INTEREST as a first-class type (Silvia 2006) with its own PAD projection, while the Python normalisation maps interest→hope. This discrepancy is pre-existing and tracked separately.
+
 ## References
 
 - Ortony, A., Clore, G. L., & Collins, A. (1988). *The Cognitive Structure of Emotions*. Cambridge University Press.
