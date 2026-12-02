@@ -55,8 +55,17 @@ Source: INTRINSIC (directly felt), EMPATHIC (felt for another), ATTRIBUTED (infe
 - internal_standards, external_standards (Normative check)
 
 ### 4. Action Tendencies [intensity 0.0-1.0]
-9 types: approach, avoidance, attendance, rejection, nonattendance,
-antagonism, interruption, dominance, submission
+9 Frijda action readiness types — classify by what TRIGGERS the impulse, not where it leads:
+- approach: positive, attractive, desired → move toward
+- avoidance: threatening, uncontrollable → move away
+- attendance: novel, unexpected → focus attention
+- rejection: repulsive, violating values → push away
+- nonattendance: irrelevant → disengage
+- antagonism: threatening + high control → confront, oppose
+- interruption: boring, habituated, monotonous → break off current activity (NOT "interrupting others" — this is about breaking one's OWN routine due to low novelty/boredom)
+- dominance: controllable, agency available → assert, lead, take control
+- submission: overwhelming, low control → yield, comply
+Key distinction: INTERRUPTION is triggered by boredom/habituation. If someone seizes control or asserts authority, that is DOMINANCE. If someone seeks something new and exciting, that is APPROACH. INTERRUPTION is specifically the readiness to stop what one is doing because it has become unstimulating.
 Identify the DOMINANT tendency with intensity, plus any secondary tendencies.
 Format: {"dominant": {"type": "approach", "intensity": 0.85}, "secondary": [{"type": "attendance", "intensity": 0.4}]}
 

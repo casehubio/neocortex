@@ -639,7 +639,7 @@ All 8 values are stored as memory attributes with the `sec-` prefix: `sec-releva
 | `ATTENDING` | Novel, unexpected, curious | Discovering Breton's interest in her work |
 | `REJECTION` | Repulsive, violating values | Refusing to be labelled "surrealist" |
 | `ANTAGONISM` | Threatening + high control | Confronting Diego, painting defiant self-portraits |
-| `INTERRUPTION` | Boring, habituated | Leaving Detroit, breaking routine |
+| `INTERRUPTION` | Boring, habituated | Leaving Detroit, breaking routine. NOTE: this is about breaking one's OWN current activity due to boredom — NOT about "interrupting others" or seizing control (that is DOMINANCE). Rare in biographical material since biographies narrate significant events, not moments of monotony. 0% coverage is expected (#572). |
 | `SUBMISSION` | Overwhelming, low control | Accepting medical procedures |
 | `DOMINANCE` | Controllable, agency available | Setting conditions for remarriage |
 | `INDIFFERENCE` | Irrelevant | N/A for most biographical material |

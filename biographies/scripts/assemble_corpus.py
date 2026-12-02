@@ -203,6 +203,11 @@ ALL_ACTION_TENDENCIES = {
     'antagonism', 'interruption', 'dominance', 'submission',
 }
 
+# Tendencies that are valid but rare in biographical material (#572).
+# INTERRUPTION (Frijda: boredom-driven disengagement) is genuine but biographies
+# narrate significant events, not moments of monotony. 0% coverage is expected.
+RARE_ACTION_TENDENCIES = {'interruption', 'nonattendance'}
+
 ALL_DRIVE_AXES = {'curiosity', 'competence', 'affiliation', 'autonomy'}
 
 ALL_SEC_DIMS = {
@@ -295,22 +300,29 @@ def audit_model_coverage(memories: list[dict]) -> dict:
             if name:
                 distortions_found[name.lower()] += 1
 
-    def coverage_table(all_items, found_counter):
+    def coverage_table(all_items, found_counter, expected_rare=None):
         present = {k for k in found_counter if k in all_items}
         missing = all_items - present
-        return {
+        rare = expected_rare or set()
+        actionable_missing = sorted(missing - rare)
+        rare_missing = sorted(missing & rare)
+        result = {
             'total': len(all_items),
             'present': len(present),
-            'missing': sorted(missing),
+            'missing': actionable_missing,
             'coverage_pct': round(len(present) / max(len(all_items), 1) * 100, 1),
             'counts': {k: found_counter[k] for k in sorted(present)},
         }
+        if rare_missing:
+            result['rare_missing'] = rare_missing
+        return result
 
     return {
         'enriched_memories': enriched_count,
         'pad_coverage': pad_count,
         'occ_emotions': coverage_table(ALL_OCC_EMOTIONS, occ_found),
-        'action_tendencies': coverage_table(ALL_ACTION_TENDENCIES, tendencies_found),
+        'action_tendencies': coverage_table(ALL_ACTION_TENDENCIES, tendencies_found,
+                                            expected_rare=RARE_ACTION_TENDENCIES),
         'drive_axes': coverage_table(ALL_DRIVE_AXES, drives_found),
         'sec_dimensions': coverage_table(ALL_SEC_DIMS, sec_found),
         'sub_thought_types': coverage_table(ALL_SUB_THOUGHT_TYPES, sub_thoughts_found),
