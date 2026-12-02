@@ -36,4 +36,14 @@ public interface BehavioralSynthesisConfig {
      */
     @WithDefault("5")
     int promptTopK();
+
+    /**
+     * Strength multiplier applied to competing attractors sharing the same dominant-input
+     * when a different attractor is strengthened. Models counter-habit displacement: a
+     * consistently different response to the same trigger weakens the old response.
+     * At 0.95, an unreinforced competing attractor halves after ~14 consolidation cycles.
+     */
+    @WithDefault("0.95")
+    double displacementDecay();
+
 }

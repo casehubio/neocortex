@@ -78,6 +78,8 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     private final double reinforcementBoostCap;
     private final int reinforcementScale;
     private final int promptTopK;
+    private final double displacementDecay;
+
     private final io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults effectiveDefaults;
     private final CbrRecordStore cbrRecordStore;
     private final java.util.Set<String> pid5FacetSet;
@@ -142,6 +144,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         this.reinforcementBoostCap      = c != null ? c.reinforcementBoostCap() : 0.5;
         this.reinforcementScale         = c != null ? c.reinforcementScale() : 20;
         this.promptTopK                 = c != null ? c.promptTopK() : DEFAULT_PROMPT_TOP_K;
+        this.displacementDecay          = c != null ? c.displacementDecay() : 0.95;
         this.cbrRecordStore             = cbrRecordStore.isResolvable() ? cbrRecordStore.get() : null;
         this.pid5FacetSet               = pid5Config.isResolvable() ? pid5Config.get().pid5FacetSet() : null;
         this.snapshotAccessor           = snapshotAccessor.isResolvable() ? snapshotAccessor.get() : null;
@@ -188,6 +191,7 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         this.reinforcementBoostCap      = 0.5;
         this.reinforcementScale         = 20;
         this.promptTopK                 = DEFAULT_PROMPT_TOP_K;
+        this.displacementDecay          = 0.95;
         this.cbrRecordStore             = cbrRecordStore;
         this.pid5FacetSet               = null;
         this.snapshotAccessor           = snapshotAccessor;
@@ -299,6 +303,25 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                         tenantId, behavioralSgId, agentId, enriched,
                         existingAttractors, nodeNames, dominantInput,
                         result.convergence(), perExperienceActivations);
+                }
+
+                if (displacementDecay < 1.0 && !dominantInput.isEmpty()) {
+                    java.util.Set<String> strengthenedIds = result.attractors().stream()
+                            .map(CapsAttractor::nodeId).collect(java.util.stream.Collectors.toSet());
+                    store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                    .withPropertyFilter("agent-id", agentId)
+                                    .withPropertyFilter("dominant-input", dominantInput))
+                            .stream()
+                            .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
+                            .filter(n -> !strengthenedIds.contains(n.property("caps-node-id").orElse("")))
+                            .forEach(n -> {
+                                double oldStrength = n.property("strength").map(Double::parseDouble).orElse(0.0);
+                                double decayed = oldStrength * displacementDecay;
+                                store.updateNode(n.id(),
+                                        io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                .withPropertiesToSet(Map.of("strength", String.valueOf(decayed))),
+                                        tenantId);
+                            });
                 }
 
                 // Learning uses the activations the network actually settled on in this

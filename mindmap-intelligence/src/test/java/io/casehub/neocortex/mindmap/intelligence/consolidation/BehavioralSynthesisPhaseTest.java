@@ -82,6 +82,72 @@ class BehavioralSynthesisPhaseTest {
     }
 
     @Test
+    void displacementDecay_weakensCompetingAttractorOnSameDominantInput() {
+        // Seed a strong pre-existing "freeze" attractor for physical_threat
+        var behavioralSgId = store.createSubgraph(
+                new SubgraphInput("Behavioral", SubgraphTypes.BEHAVIORAL, null), TENANT);
+        store.addNode(NodeInput.of("freeze-physical_threat", behavioralSgId)
+                               .withTraits(java.util.Set.of("CapsGenerated"))
+                               .withProperties(Map.of(
+                                       "caps-node-id", "freeze",
+                                       "category", "conflict",
+                                       "strength", "0.80",
+                                       "agent-id", AGENT,
+                                       "source-count", "12",
+                                       "dominant-input", "physical_threat")),
+                      TENANT);
+
+        // Classifier maps to physical_threat; CAPS settles on "fight" (not freeze)
+        SituationClassifier fightClassifier = (desc, meta, ctx) ->
+                                                      new ClassificationResult(List.of(new SituationActivation("physical_threat", 0.8)));
+        var fightEngine = new StubCapsEngine() {
+            @Override
+            public SettlingResult settle(AgentCapsState state,
+                                         Map<String, Double> inputActivations) {
+                return new SettlingResult(
+                        inputActivations, 5, ConvergenceType.CONVERGED, 0.1,
+                        List.of(new CapsAttractor(
+                                "fight", "conflict", 0.7,
+                                false, state.generation())));
+            }
+        };
+        fightEngine.initializeAgent(TENANT, AGENT,
+                                    new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising"));
+
+        var displacementPhase = new BehavioralSynthesisPhase(store, fightEngine, fightClassifier, 20);
+
+        // Seed a graduated experience node to trigger consolidation
+        store.addNode(NodeInput.of("Stood up to attacker", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-fight",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        double freezeStrengthBefore = store.search(
+                                                   MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL)
+                                                               .withPropertyFilter("caps-node-id", "freeze"))
+                                           .stream().findFirst()
+                                           .flatMap(n -> n.property("strength"))
+                                           .map(Double::parseDouble).orElse(0.0);
+
+        displacementPhase.run(TENANT, List.of());
+
+        double freezeStrengthAfter = store.search(
+                                                  MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL)
+                                                              .withPropertyFilter("caps-node-id", "freeze"))
+                                          .stream().findFirst()
+                                          .flatMap(n -> n.property("strength"))
+                                          .map(Double::parseDouble).orElse(0.0);
+
+        assertThat(freezeStrengthAfter)
+                .as("Competing attractor 'freeze' should decay when 'fight' is strengthened for the same dominant-input")
+                .isLessThan(freezeStrengthBefore);
+    }
+
+
+    @Test
     void createsAttractorFromGraduatedExperience() {
         store.addNode(NodeInput.of("Was rewarded for helping", cognitiveSubgraphId)
             .withProperties(Map.of(
