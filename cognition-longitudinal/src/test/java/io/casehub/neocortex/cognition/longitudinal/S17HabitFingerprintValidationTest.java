@@ -131,7 +131,7 @@ class S17HabitFingerprintValidationTest {
     // ---- Experiment 2: Classifier consistency / EMA convergence ----
 
     @Test @Order(3)
-    void classifierConsistency_emaSmooothsNoisyClassifications() {
+    void classifierConsistency_emaSmoothsNoisyClassifications() {
         var trueVector = new LinkedHashMap<String, Double>();
         trueVector.put("physical_threat", 0.80);
         trueVector.put("powerlessness", 0.40);
