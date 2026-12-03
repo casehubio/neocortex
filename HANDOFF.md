@@ -1,44 +1,34 @@
 # HANDOFF — casehub-neocortex
 
-## Last Session
+## Branch: issue-1262-cbr-cross-system-feedback
 
-Landed #761 (transcript provenance links) and #963 (bridge facet-mapped events). Cleaned up 5 stale branches.
+**Status:** All 6 queue items complete. Branch ready to land.
 
-### #761 — Transcript provenance links (landed)
+### Queue completed
 
-- `TranscriptRef` NodeRef scheme in mindmap-api — `of(entryPath)`, `ofRange(start, end)`, extractors
-- `transcript-ref` / `transcript-ref-end` attribute keys in ExperienceAttributeKeys
-- `ConversationBridge.process()` accepts optional transcript ref (backward-compatible 5-arg overload)
-- `ExperienceConsolidationPhase` propagates transcript-ref from source memories to graduated nodes (range by timestamp)
-- `SubThoughtConsolidationPhase` propagates transcript-ref from first source memory to graduated nodes
+| Issue | Title | Scale |
+|---|---|---|
+| #1275 | Longitudinal tests for implementation intentions | S/Low |
+| #1265 | Full-pipeline integration test for habit rendering path | S/Med |
+| #1269 | Per-agent habit configuration via cognitive profiles | S/Med |
+| #1261 | Habit replacement training | S/Med |
+| #1267 | Empirical validation of habit fingerprint limitations | M/High |
+| #1277 | Classification-aware batching in BehavioralSynthesisPhase | S/Med |
 
-### #963 — Bridge onFacetMapped events (landed)
+### Last session (#1277)
 
-- Found unlanded from prior session. Cherry-picked to canonical, published.
-- `onFacetMapped` added to `DerivationObserver`, wired in `EidosCognitiveProfileBridge`
+Partitioned `BehavioralSynthesisPhase.run()` by dominant classification input before CAPS settling. Previously, all experiences were max-pooled into one composite activation vector — the dominant context won and minority-context attractors were suppressed (16 nodes all `physical_threat`, 0 `social_threat`). Now each partition settles independently (24 nodes, both contexts represented).
 
-### Branch cleanup
+Key implementation details:
+- `NodeClassification` record tracks per-node classification results
+- `TreeMap` partitioning for deterministic world replay (WorldSavePointTest)
+- Weight learning collected across partitions, applied in one `updateAndSave`
+- One existing test adjusted: tied activations (0.80/0.80) changed to unambiguous (0.80/0.70)
 
-- `issue-1065`, `issue-1226`: 0 commits ahead — stale pointers
-- `issue-548`: content already on main via earlier landing
-- `issue-1253`: net-zero revert chain
-- `issue-963`: landed this session
+### Deferred items (still open)
 
-## Decisions
-
-- TranscriptRef coordinate: ZIP entry path as `NodeRef(scheme="transcript", id=path, qualifier=endPath)` — maps to `CorpusReader.read(path)`
-- Types-and-convention approach — no enrichment step; agency populates refs at recording time
-- Range sorted by memory timestamp, not path string
-
-## Next
-
-- #571 (active) — Third biography happy for OCC gap (S/Med)
-
-## References
-
-| Artifact | Path |
-|----------|------|
-| Design spec | `docs/specs/issue-761-provenance-links-memory/2026-12-01-transcript-provenance-links-design.md` |
-| Plan | `wsp/plans/2026-12-01-transcript-provenance-links.md` |
-| Blog | `docs/blog/2026-12-01-mdp01-transcript-provenance-links.md` |
-| Research | `docs/research/tiered-memory-architecture-research-2026-10-31.md` |
+| Issue | Scale | Notes |
+|---|---|---|
+| #1272 | S/Med | Wire configureSearchBudget/configureCuriosity into builder |
+| #1273 | XS/Med | Fix deriveQualitySignal timing in recordInteraction |
+| #1158 | S/Low | Re-extract biographical profiles with situational data |
