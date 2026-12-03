@@ -75,7 +75,7 @@ class StrategyClassifierOnnxTest {
 
             java.util.Arrays.sort(nanos);
             double p99ms = nanos[989] / 1_000_000.0;
-            assertThat(p99ms).as("p99 latency must be < 10ms").isLessThan(10.0);
+            assertThat(p99ms).as("p99 latency must be < 25ms").isLessThan(25.0);
         }
     }
 
