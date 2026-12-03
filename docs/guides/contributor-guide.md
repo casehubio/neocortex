@@ -86,7 +86,8 @@
 | Module | artifactId | Type | Purpose |
 |--------|-----------|------|---------|
 | `entity-token/` | `casehub-neocortex-entity-token` | Pure Java, zero deps | `EntityIdentity` (type-extensible entity record — canonical name parts, pronouns, preferred forms, aliases → surface forms), `TokenFormat` (parse/emit/extractEntityIds/stripTokens for `{{entity_id:variant:surface_form}}` inline tokens), `SurfaceFormTrie` (Aho-Corasick multi-pattern scanner with word-boundary filtering), `SurfaceFormTrieProvider` (`@FunctionalInterface` — `trieForTenant(tenantId)`, the injectable form of the immutable per-tenant trie), `EntityTokeniser` (text + trie → tokenised text), `EntityRenderer` (tokenised text + identity resolver → display text, `RenderMode` CANONICAL/SURFACE), `ParsedToken`, `SurfaceForm`, `TrieMatch`, `EntityReferenceIndex` SPI (entity→source reverse lookup), `InMemoryEntityReferenceIndex` |
-| `entity-token-cdi/` | `casehub-neocortex-entity-token-cdi` | CDI module | `EntityIdentityCache` (MindMapStore → EntityIdentity per tenant), `SurfaceFormTrieManager` (debounced trie rebuild; produced by `EntityTokenBeans` as the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (CaseEnrichmentStep — tokenises memory text at store time via Aho-Corasick), `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor — strips bracket syntax, triggers trie rebuild after import), `EntityReferenceRecordingObserver` (CDI observer — records entity references from tokenised memories), `SqliteEntityReferenceIndex` (SQLite + HikariCP WAL + Flyway), `EntityMergeTokenHandler`, `EntityErasureTokenHandler`, `MemoryErasureReferenceHandler` |
+| `entity-token-cdi/` | `casehub-neocortex-entity-token-cdi` | CDI module | `EntityIdentityCache` (MindMapStore → EntityIdentity per tenant), `SurfaceFormTrieManager` (debounced trie rebuild; produced by `EntityTokenBeans` as the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (CaseEnrichmentStep — tokenises memory text at store time via Aho-Corasick), `EntityReferenceRecordingObserver` (CDI observer — records entity references from tokenised memories), `SqliteEntityReferenceIndex` (SQLite + HikariCP WAL + Flyway), `EntityMergeTokenHandler`, `EntityErasureTokenHandler`, `MemoryErasureReferenceHandler` |
+| `entity-token-seeding/` | `casehub-neocortex-entity-token-seeding` | CDI bridge | `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor). Depends on entity-token-cdi and memory-seeding; separate so entity-token-cdi has no optional-type beans (neocortex#1279). |
 
 ### CAPS Modules
 
@@ -319,7 +320,7 @@ Entity references are embedded directly in stored text as inline tokens (`{{enti
 
 **Entity ID extraction:** `TokenFormat.extractEntityIds(text)` returns `Set<String>` — regex extraction of all entity IDs from tokenised text. Used by cognitive consumers (`EntityOverlapModulationFactor`, `EntityAwareSalienceStrategy`, `LlmReflectionSynthesizer`) instead of the former annotation index queries.
 
-**Biography import:** `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor) strips bracket syntax (`word[alias]` → `word`) during `preprocess()` and triggers trie rebuild in `afterImport()` so `TokenisingEnrichmentStep` has fresh surface forms for subsequent memory stores.
+**Biography import:** `TokenisingBiographyPreprocessor` (BiographyProfilePreprocessor, in `entity-token-seeding`) strips bracket syntax (`word[alias]` → `word`) during `preprocess()` and triggers trie rebuild in `afterImport()` so `TokenisingEnrichmentStep` has fresh surface forms for subsequent memory stores.
 
 **Reference tracking:** `EntityReferenceRecordingObserver` records entity→memory reverse lookups in `EntityReferenceIndex` from parsed tokens in stored memories.
 
