@@ -11,7 +11,8 @@ import jakarta.inject.Singleton;
  *
  * <p>{@link EntityIdentityCache} and {@link SurfaceFormTrieManager} are plain classes with
  * constructor arguments, so without these producers nothing could inject them:
- * {@link TokenisingEnrichmentStep} and {@link TokenisingBiographyPreprocessor} had an
+ * {@link TokenisingEnrichmentStep} (and {@code TokenisingBiographyPreprocessor} in
+ * entity-token-seeding) had an
  * unsatisfied dependency, and consumers of
  * {@link io.casehub.neocortex.entity.token.SurfaceFormTrieProvider} (for example the
  * sub-thought extractor in mindmap-intelligence) never received a trie.

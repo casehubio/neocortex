@@ -1,4 +1,4 @@
-package io.casehub.neocortex.entity.token.cdi;
+package io.casehub.neocortex.entity.token.seeding;
 
 import org.junit.jupiter.api.Test;
 

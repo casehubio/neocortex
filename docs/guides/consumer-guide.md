@@ -103,7 +103,8 @@ Five related capabilities in one repo:
 | Module | artifactId | What you get |
 |--------|-----------|-------------|
 | `entity-token` | `casehub-neocortex-entity-token` | `EntityIdentity` (type-extensible identity record), `TokenFormat` (parse/emit/extractEntityIds for `{{entity_id:variant:surface_form}}` tokens), `SurfaceFormTrie` (Aho-Corasick scanner), `EntityTokeniser`, `EntityRenderer`, `EntityReferenceIndex` SPI — pure Java, zero deps |
-| `entity-token-cdi` | `casehub-neocortex-entity-token-cdi` | CDI lifecycle: `EntityIdentityCache`, `SurfaceFormTrieManager` (also the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (rewrites memory text into entity tokens at store time — off as a bean unless `casehub.entity-token.enrichment.enabled=true`), `TokenisingBiographyPreprocessor`, `SqliteEntityReferenceIndex`, merge/erasure handlers. Without this module, mindmap-intelligence's `MindMapNameTrieProvider` supplies a trie of node names |
+| `entity-token-cdi` | `casehub-neocortex-entity-token-cdi` | CDI lifecycle: `EntityIdentityCache`, `SurfaceFormTrieManager` (also the `SurfaceFormTrieProvider` bean), `TokenisingEnrichmentStep` (rewrites memory text into entity tokens at store time — off as a bean unless `casehub.entity-token.enrichment.enabled=true`), `SqliteEntityReferenceIndex`, merge/erasure handlers. Without this module, mindmap-intelligence's `MindMapNameTrieProvider` supplies a trie of node names |
+| `entity-token-seeding` | `casehub-neocortex-entity-token-seeding` | Bridge for apps using both entity-token-cdi and memory-seeding: `TokenisingBiographyPreprocessor` (strips `word[alias]` anchors during biography import, rebuilds the surface-form trie afterwards). Kept out of entity-token-cdi so its consumers do not need memory-seeding. |
 
 ### Knowledge Pipeline
 

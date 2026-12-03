@@ -1,4 +1,4 @@
-package io.casehub.neocortex.entity.token.cdi;
+package io.casehub.neocortex.entity.token.seeding;
 
 import io.casehub.neocortex.memory.seeding.biography.ActivityEntry;
 import io.casehub.neocortex.memory.seeding.biography.BeliefEntry;
@@ -9,6 +9,7 @@ import io.casehub.neocortex.memory.seeding.biography.GoalEntry;
 import io.casehub.neocortex.memory.seeding.biography.LifeEventEntry;
 import io.casehub.neocortex.memory.seeding.biography.ProjectEntry;
 import io.casehub.neocortex.memory.seeding.biography.RelationshipEntry;
+import io.casehub.neocortex.entity.token.cdi.SurfaceFormTrieManager;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
