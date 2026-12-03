@@ -220,29 +220,27 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         }
 
         List<MindMapNode> graduated = findUnprocessedGraduated(tenantId);
-        if (graduated.isEmpty()) return;
+        if (graduated.isEmpty()) {return;}
 
         Map<String, List<MindMapNode>> byAgent = graduated.stream()
-            .filter(n -> n.property("agent-id").isPresent())
-            .collect(Collectors.groupingBy(
-                n -> n.property("agent-id").orElseThrow()));
+                                                          .filter(n -> n.property("agent-id").isPresent())
+                                                          .collect(Collectors.groupingBy(
+                                                                  n -> n.property("agent-id").orElseThrow()));
 
-        String behavioralSgId = findOrCreateBehavioralSubgraph(tenantId);
+        String      behavioralSgId     = findOrCreateBehavioralSubgraph(tenantId);
         Set<String> existingAttractors = loadExistingAttractorNodeIds(tenantId);
         for (var agentEntry : byAgent.entrySet()) {
-            String agentId = agentEntry.getKey();
+            String            agentId    = agentEntry.getKey();
             List<MindMapNode> agentNodes = agentEntry.getValue();
 
             AgentCapsState state = capsEngine.loadState(tenantId, agentId);
             if (state == null) {
                 state = capsEngine.initializeAgent(tenantId, agentId,
-                    resolveDispositionForAgent(agentId, tenantId));
+                                                   resolveDispositionForAgent(agentId, tenantId));
                 LOG.info("Auto-initialized CAPS state for agent " + agentId);
             }
 
-            var experienceActivations = new java.util.concurrent.ConcurrentHashMap<String, Double>();
-            var classificationCaseIds = new java.util.concurrent.ConcurrentHashMap<String, Boolean>();
-            var perExperienceActivations = new java.util.concurrent.CopyOnWriteArrayList<Map<String, Double>>();
+            var nodeClassifications = new java.util.concurrent.CopyOnWriteArrayList<NodeClassification>();
 
             try (var classifyExecutor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
                 var classifyFutures = new java.util.ArrayList<java.util.concurrent.Future<?>>();
@@ -251,110 +249,127 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                         String description = node.property("source-text")
                                                  .filter(t -> !t.isBlank()).orElse(node.name());
                         ClassificationResult classResult = classifier.classify(
-                            description, addPersonalityMetadata(nodeMetadata(node), tenantId, agentId),
-                            ClassificationContext.of(tenantId));
+                                description, addPersonalityMetadata(nodeMetadata(node), tenantId, agentId),
+                                ClassificationContext.of(tenantId));
                         Map<String, Double> individualActivations = new HashMap<>();
                         for (SituationActivation sa : classResult.activations()) {
-                            experienceActivations.merge(sa.nodeId(), sa.confidence(), Math::max);
                             individualActivations.put(sa.nodeId(), sa.confidence());
                         }
-                        if (!individualActivations.isEmpty()) {
-                            perExperienceActivations.add(individualActivations);
-                        }
-                        if (classResult.caseId() != null) {
-                            classificationCaseIds.put(classResult.caseId(), Boolean.TRUE);
-                        }
+                        nodeClassifications.add(new NodeClassification(
+                                node, Map.copyOf(individualActivations), classResult.caseId()));
                         return null;
                     }));
                 }
                 for (var f : classifyFutures) {
-                    try { f.get(); } catch (Exception e) { /* logged by classifier */ }
+                    try {f.get();} catch (Exception e) { /* logged by classifier */ }
                 }
             }
 
-            String dominantInput = experienceActivations.entrySet().stream()
-                .max(Map.Entry.comparingByValue())
-                .map(Map.Entry::getKey)
-                .orElse("");
+            List<Map<String, Double>> allPerExperienceActivations = nodeClassifications.stream()
+                                                                                       .map(NodeClassification::activations)
+                                                                                       .filter(a -> !a.isEmpty())
+                                                                                       .toList();
 
-            Map<String, Double> combinedActivations = new HashMap<>(experienceActivations);
-            mergeDriveIntensities(combinedActivations, agentId, tenantId);
-            mergeDissonanceActivations(combinedActivations, agentId, tenantId);
+            // Classification-aware batching (#1277): partition by dominant classification
+            // input so that minority-context attractors are not suppressed by max-pooling.
+            // Sorted by dominant input for deterministic world replay.
+            Map<String, List<NodeClassification>> byDominant = nodeClassifications.stream()
+                    .filter(nc -> !nc.activations().isEmpty())
+                    .sorted(java.util.Comparator.comparing(nc -> nc.node().id()))
+                    .collect(Collectors.groupingBy(NodeClassification::dominantInput,
+                            java.util.TreeMap::new, Collectors.toList()));
 
-            if (combinedActivations.isEmpty()) continue;
+            if (byDominant.isEmpty()) {continue;}
+
+            String                    cacheKey         = tenantId + ":" + agentId;
+            double                    associativeReach = resolveAssociativeReach(tenantId, agentId);
+            List<WeightUpdateContext> learning         = new ArrayList<>();
 
             try {
-                var result = capsEngine.settle(state, combinedActivations);
-                String cacheKey = tenantId + ":" + agentId;
-                lastSettlingResults.put(cacheKey, result);
-                lastInputActivations.put(cacheKey, Map.copyOf(combinedActivations));
+                for (var partEntry : byDominant.entrySet()) {
+                    String                   dominantInput = partEntry.getKey();
+                    List<NodeClassification> partition     = partEntry.getValue();
 
-                List<String> nodeNames = agentNodes.stream()
-                    .map(MindMapNode::name).toList();
+                    Map<String, Double> partitionActivations = new HashMap<>();
+                    for (NodeClassification nc : partition) {
+                        for (var e : nc.activations().entrySet()) {
+                            partitionActivations.merge(e.getKey(), e.getValue(), Math::max);
+                        }
+                    }
 
-                // No expression-style lookup here: ExpressionStyleDefaults is keyed by character-drive
-                // categories (triumph, gloating, scheming, proving-worth, gallantry, distrust,
-                // territorial; CognitiveDerivationEngine.deriveExpressionStyles), not by CAPS output
-                // categories, so a lookup by attractor category never matched. Those labels belong to
-                // the character-drive prompt, not to CAPS attractors.
-                for (CapsAttractor attractor : result.attractors()) {
-                    CapsAttractor enriched = attractor;
-                    createOrStrengthenAttractor(
-                        tenantId, behavioralSgId, agentId, enriched,
-                        existingAttractors, nodeNames, dominantInput,
-                        result.convergence(), perExperienceActivations);
-                }
+                    Map<String, Double> combinedActivations = new HashMap<>(partitionActivations);
+                    mergeDriveIntensities(combinedActivations, agentId, tenantId);
+                    mergeDissonanceActivations(combinedActivations, agentId, tenantId);
 
-                if (displacementDecay < 1.0 && !dominantInput.isEmpty()) {
-                    java.util.Set<String> strengthenedIds = result.attractors().stream()
-                            .map(CapsAttractor::nodeId).collect(java.util.stream.Collectors.toSet());
-                    store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
-                                    .withPropertyFilter("agent-id", agentId)
-                                    .withPropertyFilter("dominant-input", dominantInput))
-                            .stream()
-                            .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
-                            .filter(n -> !strengthenedIds.contains(n.property("caps-node-id").orElse("")))
-                            .forEach(n -> {
-                                double oldStrength = n.property("strength").map(Double::parseDouble).orElse(0.0);
-                                double decayed = oldStrength * displacementDecay;
-                                store.updateNode(n.id(),
-                                        io.casehub.neocortex.mindmap.NodeUpdate.empty()
-                                                .withPropertiesToSet(Map.of("strength", String.valueOf(decayed))),
-                                        tenantId);
-                            });
-                }
+                    if (combinedActivations.isEmpty()) {continue;}
 
-                // Learning uses the activations the network actually settled on in this
-                // episode, so only cues that were present are credited. One trial per
-                // observation not yet learned from, with that observation's emotion and
-                // intensity where the node kept them, otherwise the node's own values.
-                Map<String, Double> episodeActivations = result.activations();
-                double associativeReach = resolveAssociativeReach(tenantId, agentId);
-                List<WeightUpdateContext> learning = new ArrayList<>();
-                int newObservations = 0;
+                    var result = capsEngine.settle(state, combinedActivations);
+                    lastSettlingResults.put(cacheKey, result);
+                    lastInputActivations.put(cacheKey, Map.copyOf(combinedActivations));
 
-                for (MindMapNode node : agentNodes) {
-                    for (Trial trial : pendingTrialsOf(node)) {
-                        newObservations++;
-                        if (trial.emotion() != null) {
-                            double arousal = node.arousal() != null ? Math.abs(node.arousal()) : 0.0;
-                            double salienceMultiplier = 1.0 + 0.3 * arousal;
-                            // The felt emotion is the teaching signal: which systems were engaged, and how strongly.
-                            learning.add(WeightUpdateContext.forTargets(episodeActivations,
-                                    EmotionReinforcementMapper.targetsFor(trial.emotion(), trial.intensity()),
-                                    trial.intensity(), salienceMultiplier, "continuous", associativeReach));
-                        } else {
-                            // Only the outcome is known: the engine derives what the cues should have predicted.
-                            learning.add(new WeightUpdateContext(episodeActivations,
-                                    trial.intensity(), trial.valence(),
-                                    1.0, "continuous", associativeReach));
+                    List<String> nodeNames = partition.stream()
+                                                      .map(nc -> nc.node().name()).toList();
+
+                    for (CapsAttractor attractor : result.attractors()) {
+                        createOrStrengthenAttractor(
+                                tenantId, behavioralSgId, agentId, attractor,
+                                existingAttractors, nodeNames, dominantInput,
+                                result.convergence(), allPerExperienceActivations);
+                    }
+
+                    if (displacementDecay < 1.0 && !dominantInput.isEmpty()) {
+                        java.util.Set<String> strengthenedIds = result.attractors().stream()
+                                                                      .map(CapsAttractor::nodeId).collect(java.util.stream.Collectors.toSet());
+                        store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                                 .withPropertyFilter("agent-id", agentId)
+                                                 .withPropertyFilter("dominant-input", dominantInput))
+                             .stream()
+                             .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
+                             .filter(n -> !strengthenedIds.contains(n.property("caps-node-id").orElse("")))
+                             .forEach(n -> {
+                                 double oldStrength = n.property("strength").map(Double::parseDouble).orElse(0.0);
+                                 double decayed     = oldStrength * displacementDecay;
+                                 store.updateNode(n.id(),
+                                                  io.casehub.neocortex.mindmap.NodeUpdate.empty()
+                                                                                         .withPropertiesToSet(Map.of("strength", String.valueOf(decayed))),
+                                                  tenantId);
+                             });
+                    }
+
+                    Map<String, Double> episodeActivations = result.activations();
+                    for (NodeClassification nc : partition) {
+                        for (Trial trial : pendingTrialsOf(nc.node())) {
+                            if (trial.emotion() != null) {
+                                double arousal            = nc.node().arousal() != null ? Math.abs(nc.node().arousal()) : 0.0;
+                                double salienceMultiplier = 1.0 + 0.3 * arousal;
+                                learning.add(WeightUpdateContext.forTargets(episodeActivations,
+                                                                            EmotionReinforcementMapper.targetsFor(trial.emotion(), trial.intensity()),
+                                                                            trial.intensity(), salienceMultiplier, "continuous", associativeReach));
+                            } else {
+                                learning.add(new WeightUpdateContext(episodeActivations,
+                                                                     trial.intensity(), trial.valence(),
+                                                                     1.0, "continuous", associativeReach));
+                            }
+                        }
+                    }
+
+                    if (cbrRecordStore != null) {
+                        CbrOutcome outcome = ClassificationOutcomeEvaluator.evaluate(
+                                result, clock.instant());
+                        Double effectiveLR = resolveEffectiveCbrLearningRate(tenantId, agentId);
+                        for (NodeClassification nc : partition) {
+                            if (nc.caseId() != null) {
+                                try {
+                                    cbrRecordStore.recordOutcome(nc.caseId(), outcome, tenantId, effectiveLR);
+                                } catch (Exception e) {
+                                    LOG.log(Level.FINE,
+                                            "Failed to record outcome for case " + nc.caseId(), e);
+                                }
+                            }
                         }
                     }
                 }
 
-                // Applied to the stored state at save time, so a writer that saved since this
-                // episode was settled (per-tick regulation, for example) is not overwritten and
-                // this learning is not lost to a stale-state rejection.
                 if (!learning.isEmpty()) {
                     capsEngine.updateAndSave(tenantId, agentId, current -> {
                         AgentCapsState next = current;
@@ -365,33 +380,19 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                     });
                 }
 
-                if (cbrRecordStore != null && !classificationCaseIds.isEmpty()) {
-                    CbrOutcome outcome = ClassificationOutcomeEvaluator.evaluate(
-                        result, clock.instant());
-                    Double effectiveLR = resolveEffectiveCbrLearningRate(tenantId, agentId);
-                    for (String caseId : classificationCaseIds.keySet()) {
-                        try {
-                            cbrRecordStore.recordOutcome(caseId, outcome, tenantId, effectiveLR);
-                        } catch (Exception e) {
-                            LOG.log(Level.FINE,
-                                "Failed to record outcome for case " + caseId, e);
-                        }
-                    }
-                }
-
                 for (MindMapNode node : agentNodes) {
                     store.updateNode(node.id(),
-                        NodeUpdate.empty().withPropertiesToSet(
-                            Map.of("caps-processed", "true",
-                                   CAPS_PROCESSED_COUNT, String.valueOf(observationCount(node)),
-                                   ExperienceConsolidationPhase.PENDING_OBSERVATIONS, "")),
-                        tenantId);
+                                     NodeUpdate.empty().withPropertiesToSet(
+                                             Map.of("caps-processed", "true",
+                                                    CAPS_PROCESSED_COUNT, String.valueOf(observationCount(node)),
+                                                    ExperienceConsolidationPhase.PENDING_OBSERVATIONS, "")),
+                                     tenantId);
                 }
 
                 selectForPrompt(tenantId, agentId);
             } catch (Exception e) {
                 LOG.log(Level.WARNING,
-                    "CAPS settling failed for agent " + agentId, e);
+                        "CAPS settling failed for agent " + agentId, e);
             }
         }
 
@@ -679,6 +680,16 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
 
     /** One learning trial: an observation's emotion (null when none) and intensity, or its outcome valence. */
     record Trial(EmotionType emotion, double intensity, double valence) {}
+
+    record NodeClassification(MindMapNode node, Map<String, Double> activations, String caseId) {
+        String dominantInput() {
+            return activations.entrySet().stream()
+                              .max(Map.Entry.comparingByValue())
+                              .map(Map.Entry::getKey)
+                              .orElse("");
+        }
+    }
+
 
     /** Observations the node holds; a node without a count holds one. */
     static int observationCount(MindMapNode node) {

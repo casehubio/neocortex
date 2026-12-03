@@ -392,6 +392,12 @@ class S17HabitFingerprintValidationTest {
                         : sequentialDominants.equals(batchedDominants)
                         ? "ACCEPTABLE — same dominant input diversity in both"
                         : "UNEXPECTED");
+
+        // Classification-aware batching (#1277): batched pipeline must produce
+        // at least the same dominant-input diversity as sequential.
+        org.assertj.core.api.Assertions.assertThat(batchedDominants)
+                .as("batched pipeline should produce same dominant-input diversity as sequential")
+                .containsAll(sequentialDominants);
     }
 
     @Test @Order(8)
@@ -450,6 +456,12 @@ class S17HabitFingerprintValidationTest {
                 dominants.size() >= 3
                         ? "ACCEPTABLE — most contexts produce distinct attractors"
                         : "CONCERNING — batching suppresses context diversity");
+
+        // Classification-aware batching (#1277): with 4 distinct contexts,
+        // at least 3 dominant inputs should emerge.
+        org.assertj.core.api.Assertions.assertThat(dominants)
+                .as("4-context batch should produce at least 3 distinct dominant inputs")
+                .hasSizeGreaterThanOrEqualTo(3);
     }
 
     // ---- Helpers ----

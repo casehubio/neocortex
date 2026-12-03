@@ -951,7 +951,7 @@ class BehavioralSynthesisPhaseTest {
         SituationClassifier classifier2 = (desc, meta, ctx) ->
                                                   new ClassificationResult(List.of(
                                                           new SituationActivation("physical_threat", 0.80),
-                                                          new SituationActivation("rejection", 0.80)));
+                                                          new SituationActivation("rejection", 0.70)));
         var phase2 = new BehavioralSynthesisPhase(store, capsEngine, classifier2, 20);
 
         store.addNode(NodeInput.of("Threatened and rejected", cognitiveSubgraphId)
