@@ -86,6 +86,14 @@ public final class DivergenceFixtures {
                 .withBehavioralSynthesis(true);
     }
 
+    private static final List<String> EXPERIENCE_TEXTS = List.of(
+            "felt rejected and dismissed by the group",
+            "achieved mastery over the challenging task",
+            "was humiliated in front of everyone",
+            "received warm acceptance from a stranger",
+            "faced an unpredictable danger alone"
+    );
+
     public static InMemoryMindMapStore seededCognitiveStore() {
         var store = new InMemoryMindMapStore();
 
@@ -100,7 +108,8 @@ public final class DivergenceFixtures {
                                                               .withProperties(Map.of(
                                                                       "source-memory-id", "mem-" + agentId + "-" + i,
                                                                       "agent-id", agentId,
-                                                                      "event-type", "observation")),
+                                                                      "event-type", "observation",
+                                                                      "source-text", EXPERIENCE_TEXTS.get(i))),
                         TENANT);
             }
         }
