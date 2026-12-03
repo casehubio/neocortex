@@ -336,7 +336,7 @@ OCC_CANONICAL = frozenset({
     'joy', 'distress', 'hope', 'fear', 'pride', 'shame', 'admiration', 'reproach',
     'love', 'hate', 'happy-for', 'pity', 'resentment', 'gloating', 'gratitude',
     'anger', 'gratification', 'remorse', 'satisfaction', 'disappointment',
-    'relief', 'fears-confirmed',
+    'relief', 'fears-confirmed', 'interest',
 })
 
 OCC_NORMALISATION = {
@@ -357,7 +357,7 @@ OCC_NORMALISATION = {
     'courage': 'hope', 'determination': 'hope', 'defiance': 'pride',
     'creative_defiance': 'pride',
     'betrayal_analog_hate': 'hate',
-    'interest': 'hope', 'disgust': 'hate', 'surprise': 'fear',
+    'disgust': 'hate', 'surprise': 'fear',
 }
 
 
