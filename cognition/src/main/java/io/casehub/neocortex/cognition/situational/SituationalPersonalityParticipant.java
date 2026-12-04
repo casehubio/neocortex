@@ -4,6 +4,7 @@ import io.casehub.neocortex.cognition.core.CognitionTickContext;
 import io.casehub.neocortex.cognition.core.CognitionTickParticipant;
 import io.casehub.neocortex.cognition.journal.CognitiveEntry;
 import io.casehub.neocortex.cognition.journal.CognitiveJournal;
+import io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 
 import java.time.Clock;
@@ -25,6 +26,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
     private final CognitiveJournal journal;
     private final Clock clock;
     private final @org.jspecify.annotations.Nullable TrustAccessor trustAccessor;
+    private final @org.jspecify.annotations.Nullable CapsSettlementParticipant settlementParticipant;
 
     private final java.util.concurrent.ConcurrentHashMap<String, DetectionResult> lastResults = new java.util.concurrent.ConcurrentHashMap<>();
     private final java.util.concurrent.ConcurrentHashMap<String, java.time.Instant> lastResultAccess = new java.util.concurrent.ConcurrentHashMap<>();
@@ -42,7 +44,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
             CognitiveJournal journal,
             Clock clock) {
         this(stateService, detector, integrator, config, effectiveDefaults,
-             appraisalAccessor, moodAccessor, null, journal, clock);
+             appraisalAccessor, moodAccessor, null, null, journal, clock);
     }
 
     public SituationalPersonalityParticipant(
@@ -54,6 +56,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
             AppraisalAccessor appraisalAccessor,
             MoodAccessor moodAccessor,
             @org.jspecify.annotations.Nullable TrustAccessor trustAccessor,
+            @org.jspecify.annotations.Nullable CapsSettlementParticipant settlementParticipant,
             CognitiveJournal journal,
             Clock clock) {
         this.stateService = stateService;
@@ -64,6 +67,7 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         this.appraisalAccessor = appraisalAccessor;
         this.moodAccessor = moodAccessor;
         this.trustAccessor = trustAccessor;
+        this.settlementParticipant = settlementParticipant;
         this.journal = journal;
         this.clock = clock;
     }
@@ -208,8 +212,12 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
         var builder = SituationalEvidence.builder();
         builder.situationInputs(appraisalAccessor.currentInputActivations(agentId, tenantId));
         builder.secDimensions(appraisalAccessor.currentSecDimensions(agentId, tenantId));
-        builder.capsMediating(appraisalAccessor.currentCapsActivations(agentId, tenantId));
-        builder.capsRest(appraisalAccessor.currentCapsRest(agentId, tenantId));
+        if (settlementParticipant != null) {
+            settlementParticipant.currentSettlement(agentId, tenantId).ifPresent(s -> {
+                builder.capsMediating(s.activations());
+                builder.capsRest(s.rest());
+            });
+        }
         builder.mood(
                 moodAccessor.pleasure(agentId, tenantId),
                 moodAccessor.arousal(agentId, tenantId),
@@ -356,12 +364,6 @@ public class SituationalPersonalityParticipant implements CognitionTickParticipa
     public interface AppraisalAccessor {
         Map<String, Double> currentInputActivations(String agentId, String tenantId);
         Map<String, Double> currentSecDimensions(String agentId, String tenantId);
-
-        /** Settled CAPS activations for the current situation; empty when it was not settled. */
-        default Map<String, Double> currentCapsActivations(String agentId, String tenantId) {return Map.of();}
-
-        /** What the same CAPS state settles to with no input; empty when not settled. */
-        default Map<String, Double> currentCapsRest(String agentId, String tenantId) {return Map.of();}
     }
 
     public interface MoodAccessor {

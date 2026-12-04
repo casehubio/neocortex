@@ -519,14 +519,6 @@ class SituationalPersonalityParticipantTest {
     static class StubAppraisalAccessor implements SituationalPersonalityParticipant.AppraisalAccessor {
         Map<String, Double> situationInputs = Map.of();
         Map<String, Double> secDimensions   = Map.of();
-        Map<String, Double> capsActivations = Map.of();
-        Map<String, Double> capsRest        = Map.of();
-
-        @Override
-        public Map<String, Double> currentCapsActivations(String agentId, String tenantId) {return capsActivations;}
-
-        @Override
-        public Map<String, Double> currentCapsRest(String agentId, String tenantId) {return capsRest;}
 
         @Override
         public Map<String, Double> currentInputActivations(String agentId, String tenantId) {
