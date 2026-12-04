@@ -121,13 +121,22 @@ class SituationalPersonalityParticipantTest {
     @Test
     void theParticipantHandsTheDetectorTheSettledCapsEvidence() {
         var yaml = new SituationalPersonalityConfigLoader().loadFromClasspath("situational-personality.yaml");
+        var capsActivations = Map.of("FFFS_activation", 0.75, "BIS_activation", 0.6, "threat_sensitivity", 0.7);
+        var settlement = new io.casehub.neocortex.cognition.settlement.TickCapsSettlement(
+                io.casehub.neocortex.cognition.journal.EventRef.tick(1),
+                Map.of("physical_threat", 0.85), capsActivations, Map.of(),
+                java.util.List.of(), 10, "CONVERGED", 0.9);
+        var mockSettlement = new io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant(
+                null, null, io.casehub.neocortex.cognition.journal.CognitiveJournal.NOOP) {
+            @Override public java.util.Optional<io.casehub.neocortex.cognition.settlement.TickCapsSettlement> currentSettlement(String a, String t) {
+                return java.util.Optional.of(settlement);
+            }
+        };
         var p = new SituationalPersonalityParticipant(stateService, new SituationalDetector(yaml),
                 new PersonalityStateIntegrator(yaml.dynamics()), yaml, effectiveDefaults,
-                appraisalAccessor, moodAccessor, journalEntries::add, clock);
+                appraisalAccessor, moodAccessor, null, mockSettlement, journalEntries::add, clock);
         appraisalAccessor.situationInputs = Map.of("physical_threat", 0.85, "psychological_threat", 0.6);
         appraisalAccessor.secDimensions = Map.of("relevance", 1.0, "conduciveness", -0.95, "controllability", 0.1);
-        appraisalAccessor.capsActivations = Map.of("FFFS_activation", 0.75, "BIS_activation", 0.6, "threat_sensitivity", 0.7);
-        appraisalAccessor.capsRest = Map.of();
         moodAccessor.pleasure = -0.3;
         moodAccessor.arousal = 0.8;
         p.tick(contextWith(descriptorWithStressProfile()));
@@ -181,7 +190,7 @@ class SituationalPersonalityParticipantTest {
                 new PersonalityStateIntegrator(config.dynamics()),
                 config, effectiveDefaults,
                 appraisalAccessor, moodAccessor,
-                trust,
+                trust, null,
                 journalEntries::add, clock);
 
         var contextWithTarget = new CognitionTickContext(AGENT, TENANT,
@@ -355,7 +364,7 @@ class SituationalPersonalityParticipantTest {
                 new SituationalDetector(config),
                 new PersonalityStateIntegrator(config.dynamics()),
                 config, effectiveDefaults,
-                appraisalAccessor, moodAccessor, trustAccessor,
+                appraisalAccessor, moodAccessor, trustAccessor, null,
                 journalEntries::add, clock);
 
         var descriptor = descriptorWithStressProfile();

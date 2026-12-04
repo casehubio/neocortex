@@ -8,6 +8,8 @@ import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsEngine;
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
 import io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant;
+import io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant;
+import io.casehub.neocortex.cognition.settlement.TickCapsSettlement;
 import io.casehub.neocortex.cognition.coping.CopingMicroLoop;
 import io.casehub.neocortex.cognition.coping.CopingState;
 import io.casehub.neocortex.cognition.coping.AttentionDirectiveType;
@@ -78,6 +80,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private final @Nullable DriveOrchestrator driveOrchestrator;
     private final @Nullable CognitiveAttentionMediator attentionMediator;
     private final io.casehub.neocortex.cognition.mood.@Nullable MoodOrchestrator moodOrchestrator;
+    private final @Nullable CapsSettlementParticipant settlementParticipant;
 
 
     private final ConcurrentHashMap<String, StrategyFailureSignal> failureSignals = new ConcurrentHashMap<>();
@@ -158,60 +161,13 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private final ConcurrentHashMap<String, EmotionRegulationResult> results = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, String> historySubgraphByTenant = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, CopingState> copingStates = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, SettledSituation> settledSituations = new ConcurrentHashMap<>();
-
-    /**
-     * The CAPS network's response to the situation of one fresh appraisal.
-     *
-     * @param appraisal   the appraisal it was settled for (identity marks the tick)
-     * @param state       the agent's CAPS state it was settled with
-     * @param inputs      the situation and social-context inputs
-     * @param activations settled activation of every node
-     * @param rest        what the same state settles to with no input
-     * @param attractors  the settling result's attractors
-     */
-    public record SettledSituation(AppraisalResult appraisal, AgentCapsState state, Map<String, Double> inputs,
-                                   Map<String, Double> activations, Map<String, Double> rest,
-                                   List<CapsAttractor> attractors,
-                                   int iterations, String convergenceType, double saturationRatio) {}
-
-    private @Nullable SettledSituation settleSituation(CognitionTickContext context, AppraisalResult appraisal) {
-        var key = context.agentId() + ":" + context.tenantId();
-        settledSituations.remove(key);
-        if (capsEngine == null) {return null;}
-        var state = capsEngine.loadState(context.tenantId(), context.agentId());
-        if (state == null) {return null;}
-        var inputs = assembleSocialContextInputs(context);
-        var settled = capsEngine.settle(state, inputs);
-        var rest = capsEngine.settle(state, Map.of()).activations();
-        var result = new SettledSituation(appraisal, state, inputs,
-                                          settled.activations() == null ? Map.of() : settled.activations(),
-                                          rest == null ? Map.of() : rest,
-                                          settled.attractors() == null ? List.of() : settled.attractors(),
-                                          settled.iterations(),
-                                          settled.convergence() != null ? settled.convergence().name() : "UNKNOWN",
-                                          settled.saturationRatio());
-        settledSituations.put(key, result);
-        return result;
-    }
-
-    /**
-     * The network's settled response to the situation appraised on this tick, if it has been
-     * settled; empty on a tick without a fresh appraisal (a settled state is of its moment).
-     */
-    public Optional<SettledSituation> settledSituation(String agentId, String tenantId) {
-        var cached = settledSituations.get(agentId + ":" + tenantId);
-        if (cached == null) {return Optional.empty();}
-        var fresh = appraisalParticipant.freshResult(agentId, tenantId).orElse(null);
-        return fresh == cached.appraisal() ? Optional.of(cached) : Optional.empty();
-    }
 
     /**
      * Strength of each regulation output the cascade can choose (one named by
      * {@link EmotionRegulationStrategy}): settled activation above the no-input activation, as an
      * attractor's strength is measured (§4.3), including outputs below the attractor margin.
      */
-    Map<String, Double> regulationStrengths(SettledSituation s) {
+    Map<String, Double> regulationStrengths(TickCapsSettlement s) {
         var strengths = new java.util.TreeMap<String, Double>();
         var topology = capsEngine != null ? capsEngine.topology() : null;
         if (topology != null && topology.nodes() != null) {
@@ -347,6 +303,29 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                             @Nullable CognitiveAttentionMediator attentionMediator,
                                             @Nullable CognitiveResourcePool cognitiveResourcePool,
                                             io.casehub.neocortex.cognition.mood.@Nullable MoodOrchestrator moodOrchestrator) {
+        this(appraisalParticipant, config, generationPhase, mindMapStore, cognitiveSubgraphId,
+             effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, regulationTracker,
+             copingMicroLoop, goalOrchestrator, driveOrchestrator, attentionMediator, cognitiveResourcePool,
+             moodOrchestrator, null);
+    }
+
+    public EmotionRegulationTickParticipant(AppraisalTickParticipant appraisalParticipant,
+                                            CognitionConfig config,
+                                            @Nullable EmotionRegulationGenerationPhase generationPhase,
+                                            @Nullable MindMapStore mindMapStore,
+                                            @Nullable String cognitiveSubgraphId,
+                                            @Nullable EffectiveCognitiveDefaults effectiveDefaults,
+                                            @Nullable CognitiveLoadEstimator loadEstimator,
+                                            @Nullable CapsEngine capsEngine,
+                                            @Nullable RegulationCascadeConfig cascadeConfig,
+                                            @Nullable RegulationTracker regulationTracker,
+                                            @Nullable CopingMicroLoop copingMicroLoop,
+                                            @Nullable GoalProposalOrchestrator goalOrchestrator,
+                                            @Nullable DriveOrchestrator driveOrchestrator,
+                                            @Nullable CognitiveAttentionMediator attentionMediator,
+                                            @Nullable CognitiveResourcePool cognitiveResourcePool,
+                                            io.casehub.neocortex.cognition.mood.@Nullable MoodOrchestrator moodOrchestrator,
+                                            @Nullable CapsSettlementParticipant settlementParticipant) {
         this.appraisalParticipant  = appraisalParticipant;
         this.config                = config;
         this.generationPhase       = generationPhase;
@@ -366,6 +345,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         this.driveOrchestrator     = driveOrchestrator;
         this.attentionMediator     = attentionMediator;
         this.moodOrchestrator      = moodOrchestrator;
+        this.settlementParticipant = settlementParticipant;
     }
 
 
@@ -388,10 +368,9 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
 
         if (appraisal.get().emotions().isEmpty()) {return;}
 
-        // The network's response to this situation, settled once per fresh appraisal whether or
-        // not regulation then acts: the CAPS cascade below and the situational-personality
-        // detector (CAPS mediating evidence) both read it.
-        var settledSituation = settleSituation(context, appraisal.get());
+        var settlement = settlementParticipant != null
+                ? settlementParticipant.currentSettlement(context.agentId(), context.tenantId()).orElse(null)
+                : null;
 
         // Normal regulation: non-positive-valence emotions drive maxDiscrepancy
         // Purely positive emotions skip regulation unless they hit the safety gate (intensity > 0.75)
@@ -448,12 +427,12 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                          context.agentId(), currentFatigue, intensity));
         }
 
-        // Layer 2: CAPS settling — once the network engages a regulation output, it chooses among
-        // the regulation outputs in proportion to their learned strength (RegulationChoice).
-        if (pinnedStrategy == null && settledSituation != null && cascadeConfig != null) {
-            capsState            = settledSituation.state();
-            capsInputActivations = settledSituation.inputs();
-            var strengths = regulationStrengths(settledSituation);
+        // Layer 2: CAPS cascade — the settlement participant has already settled the network;
+        // regulation reads the result and chooses among regulation outputs by learned strength.
+        if (pinnedStrategy == null && settlement != null && cascadeConfig != null) {
+            capsState            = capsEngine != null ? capsEngine.loadState(context.tenantId(), context.agentId()) : null;
+            capsInputActivations = settlement.inputs();
+            var strengths = regulationStrengths(settlement);
             double top = strengths.values().stream().mapToDouble(Double::doubleValue).max().orElse(0.0);
             if (top >= cascadeConfig.regulationConfidenceThreshold()) {
                 double u = RegulationChoice.draw(context.agentId(), context.tenantId(), capsState.generation());
@@ -565,8 +544,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
                                        ? loadEstimator.estimate(context.agentId(), context.tenantId()).level()
                                        : null;
 
-        var settled = settledSituations.get(context.agentId() + ":" + context.tenantId());
-        List<CapsAttractor> attractors = settled != null ? settled.attractors() : List.of();
+        var settlement = settlementParticipant != null
+                ? settlementParticipant.currentSettlement(context.agentId(), context.tenantId()).orElse(null)
+                : null;
+        List<CapsAttractor> attractors = settlement != null ? settlement.attractors() : List.of();
 
         var copingState = copingMicroLoop.execute(
                 appraisalContext.get(), appraisal, copingDefaults, axes, loadLevel,
@@ -604,10 +585,10 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         copingStates.put(context.agentId() + ":" + context.tenantId(), copingState);
 
         // CAPS learning on the coping strategy that was used (not the regulation attractor)
-        if (capsEngine != null && result != null && settled != null) {
+        if (capsEngine != null && result != null && settlement != null) {
             String copingNode = copingStrategy == io.casehub.neocortex.cognition.coping.CopingStrategy.ACCEPTANCE
                                 ? "coping_acceptance" : copingStrategy.name();
-            learnAndSave(context, settled.inputs(), copingNode, result);
+            learnAndSave(context, settlement.inputs(), copingNode, result);
         }
 
         // Dispatch accumulated effects from CopingState
@@ -813,68 +794,6 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     }
 
 
-    /**
-     * The situation as the CAPS network should see it when choosing how to regulate: what kind of
-     * situation this is (the appraisal's classification) together with the social context around
-     * it. Every social input comes from something the agent has itself observed or feels.
-     */
-    private Map<String, Double> assembleSocialContextInputs(CognitionTickContext context) {
-        var    regCtx         = context.regulationContext();
-        double maxTrust       = 0.0;
-        double targetDistress = 0.0;
-        RegulationTracker.Trajectory worstTrajectory = null;
-
-        if (regCtx != null && regCtx.interactingAgents() != null) {
-            for (var targetId : regCtx.interactingAgents()) {
-                // One trust per person. In a hidden-role group the social-inference view (how far the
-                // agent believes this person is on its side, from what they have done) is the trust
-                // that decides whether their support can be relied on, and it is used where it exists.
-                // Otherwise it is the relational trust the user model holds, which the relational
-                // schema carries on the [-1, 1] scale.
-                double trust = Double.NaN;
-                var social = this.socialBeliefs;
-                if (social != null) {
-                    var earned = social.trust(context.agentId(), targetId);
-                    if (earned.isPresent()) {trust = earned.getAsDouble();}
-                }
-                if (Double.isNaN(trust) && mindMapStore != null) {
-                    var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
-                    if (schema != null) {trust = (schema.trust() + 1.0) / 2.0;}
-                }
-                if (!Double.isNaN(trust)) {maxTrust = Math.max(maxTrust, trust);}
-                if (regulationTracker != null) {
-                    targetDistress = Math.max(targetDistress,
-                                              regulationTracker.latestDistress(context.agentId(), targetId).orElse(0.0));
-                    var trajectory = regulationTracker.computeTrajectory(context.agentId(), targetId)
-                                                      .map(RegulationTracker.TrajectoryResult::trajectory).orElse(null);
-                    if (trajectory != null
-                        && (worstTrajectory == null || trajectory.ordinal() > worstTrajectory.ordinal())) {
-                        worstTrajectory = trajectory;
-                    }
-                }
-            }
-        }
-        double ownDominance = moodOrchestrator != null
-                              ? moodOrchestrator.currentMood(context.agentId(), context.tenantId())
-                                                .map(m -> m.dominance()).orElse(0.0)
-                              : 0.0;
-
-        var inputs = new HashMap<String, Double>(
-                appraisalParticipant.currentInputActivations(context.agentId(), context.tenantId()));
-        SocialContextInputComputer.computeFromReadings(regCtx, maxTrust, worstTrajectory, targetDistress, ownDominance)
-                                  .forEach((node, value) -> inputs.merge(node, value, Math::max));
-        var dynamics = this.interactionDynamics;
-        if (dynamics != null && config.interactionDynamicsEnabled()) {
-            dynamics.capsInputs(context.agentId(), context.tenantId(), context.targetAgentId())
-                    .forEach((node, value) -> inputs.merge(node, value, Math::max));
-        }
-        var social = this.socialBeliefs;
-        if (social != null) {
-            social.capsInputs(context.agentId()).forEach((node, value) -> inputs.merge(node, value, Math::max));
-        }
-        return Map.copyOf(inputs);
-    }
-
     private @Nullable Map<String, RegulationTracker.TrajectoryResult> assembleDistressTrajectories(
             CognitionTickContext context) {
         if (regulationTracker == null || context.regulationContext() == null
@@ -1041,7 +960,6 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         results.remove(key);
         failureSignals.remove(key);
         copingStates.remove(key);
-        settledSituations.remove(key);
         regulationMonitor.restore(agentId, tenantId, snapshot != null ? snapshot.monitor() : null);
         if (regulationTracker != null) {
             regulationTracker.restoreHistory(agentId, snapshot != null ? snapshot.trajectories() : Map.of());

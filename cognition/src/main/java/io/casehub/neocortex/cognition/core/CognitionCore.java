@@ -172,6 +172,7 @@ public class CognitionCore implements io.casehub.neocortex.cognition.prompt.Cogn
     private volatile @Nullable GutFeelingParticipant gutFeelingParticipant;
     private volatile io.casehub.neocortex.cognition.subthought.SubThoughtTickParticipant subThoughtParticipant;
     private volatile io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant regulationParticipant;
+    private volatile io.casehub.neocortex.cognition.settlement.@org.jspecify.annotations.Nullable CapsSettlementParticipant settlementParticipant;
     private volatile @Nullable CognitiveResourcePool cognitiveResourcePool;
     private volatile io.casehub.neocortex.cognition.situational.@org.jspecify.annotations.Nullable SituationalPersonalityParticipant situationalPersonalityParticipant;
     private volatile io.casehub.neocortex.cognition.dissonance.@org.jspecify.annotations.Nullable DissonanceDetectionPhase           dissonancePhase;
@@ -521,13 +522,6 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             regulationParticipant.currentResult(agentId, tenantId).ifPresent(regResult ->
                     cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.RegulationDecided(
                             tenantId, agentId, tickEventRef, clock.instant(), regResult)));
-            regulationParticipant.settledSituation(agentId, tenantId).ifPresent(settled ->
-                    cognitiveJournal.record(new io.casehub.neocortex.cognition.journal.CognitiveEntry.CapsSettled(
-                            tenantId, agentId, tickEventRef, clock.instant(),
-                            settled.inputs(),
-                            new io.casehub.neocortex.cognition.journal.CapsSettlingResult(
-                                    settled.activations(), settled.iterations(),
-                                    settled.convergenceType(), settled.saturationRatio()))));
         }
 
         if (config.appraisalEnabled() && appraisalParticipant != null && observation != null) {
@@ -1502,6 +1496,28 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                     cascadeConfig);
         }
         this.copingWired = copingLoop != null;
+
+        // ORDERING: settlement MUST be registered after appraisal and before regulation.
+        // CapsSettlementParticipant produces the per-tick settlement artifact that
+        // regulation and situational personality consume.
+        if (this.settlementParticipant != null) {
+            var derived = customParticipants.get(CognitionPhase.DERIVED);
+            if (derived != null) {derived.remove(this.settlementParticipant);}
+        }
+        if (capsEngine != null) {
+            this.settlementParticipant = new io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant(
+                    appraisalParticipant, capsEngine, cognitiveJournal, config,
+                    mindMapStore, regulationTracker, mood);
+            this.settlementParticipant.setClock(clock);
+            if (interactionDynamics != null) {
+                this.settlementParticipant.setInteractionDynamics(interactionDynamics);
+            }
+            if (socialBeliefs != null) {
+                this.settlementParticipant.setSocialBeliefs(socialBeliefs);
+            }
+            addParticipant(CognitionPhase.DERIVED, this.settlementParticipant);
+        }
+
         if (this.regulationParticipant != null) {
             var derived = customParticipants.get(CognitionPhase.DERIVED);
             if (derived != null) {derived.remove(this.regulationParticipant);}
@@ -1509,7 +1525,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         this.regulationParticipant = new io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, mindMapStore, null,
                 effectiveDefaults, loadEstimator, capsEngine, cascadeConfig, regulationTracker,
-                copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood);
+                copingLoop, goals, drives, attentionMediator, cognitiveResourcePool, mood,
+                this.settlementParticipant);
         this.regulationParticipant.setClock(clock);
         if (interactionDynamics != null) {
             this.regulationParticipant.setInteractionDynamics(interactionDynamics);
@@ -1523,6 +1540,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
     public io.casehub.neocortex.cognition.regulation.@Nullable EmotionRegulationTickParticipant regulationParticipant() {
         return regulationParticipant;
+    }
+
+    public io.casehub.neocortex.cognition.settlement.@org.jspecify.annotations.Nullable CapsSettlementParticipant settlementParticipant() {
+        return settlementParticipant;
     }
 
     private io.casehub.neocortex.cognition.regulation.ProactiveRegulationParticipant proactiveRegulationParticipant;
@@ -1589,24 +1610,6 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                                                    .map(io.casehub.neocortex.cognition.appraisal.AppraisalResult::secDimensions)
                                                    .orElse(Map.of());
                     }
-
-                    // Regulation settles the agent's CAPS network on this tick's situation; the
-                    // detector reuses that settle instead of settling a second time.
-                    @Override
-                    public java.util.Map<String, Double> currentCapsActivations(String agentId, String tenantId) {
-                        var r = regulationParticipant;
-                        return r == null ? Map.of() : r.settledSituation(agentId, tenantId)
-                                .map(io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.SettledSituation::activations)
-                                .orElse(Map.of());
-                    }
-
-                    @Override
-                    public java.util.Map<String, Double> currentCapsRest(String agentId, String tenantId) {
-                        var r = regulationParticipant;
-                        return r == null ? Map.of() : r.settledSituation(agentId, tenantId)
-                                .map(io.casehub.neocortex.cognition.regulation.EmotionRegulationTickParticipant.SettledSituation::rest)
-                                .orElse(Map.of());
-                    }
                 };
 
         io.casehub.neocortex.cognition.situational.SituationalPersonalityParticipant.MoodAccessor moodAccessor =
@@ -1638,8 +1641,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
         this.situationalPersonalityParticipant = new io.casehub.neocortex.cognition.situational.SituationalPersonalityParticipant(
                 stateService, detector, integrator, sitConfig, effDefaults,
-                appraisalAccessor, moodAccessor, trustAccessor, cognitiveJournal,
-                clock);
+                appraisalAccessor, moodAccessor, trustAccessor, this.settlementParticipant,
+                cognitiveJournal, clock);
         if (mindMapStore != null) {
             this.situationalPersonalityParticipant.setMindMapStore(mindMapStore);
         }
