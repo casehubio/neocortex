@@ -1,47 +1,43 @@
 package io.casehub.neocortex.cognition.regulation;
 
-import java.util.Locale;
-import io.casehub.neocortex.caps.TeachingSignals;
-import io.casehub.neocortex.caps.WeightUpdateContext;
 import io.casehub.neocortex.caps.AgentCapsState;
 import io.casehub.neocortex.caps.CapsAttractor;
 import io.casehub.neocortex.caps.CapsEngine;
+import io.casehub.neocortex.caps.TeachingSignals;
+import io.casehub.neocortex.caps.WeightUpdateContext;
 import io.casehub.neocortex.cognition.appraisal.AppraisalResult;
 import io.casehub.neocortex.cognition.appraisal.AppraisalTickParticipant;
-import io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant;
-import io.casehub.neocortex.cognition.settlement.TickCapsSettlement;
+import io.casehub.neocortex.cognition.coping.AttentionDirectiveType;
 import io.casehub.neocortex.cognition.coping.CopingMicroLoop;
 import io.casehub.neocortex.cognition.coping.CopingState;
-import io.casehub.neocortex.cognition.coping.AttentionDirectiveType;
-import io.casehub.neocortex.cognition.core.CognitiveAttentionMediator;
-import io.casehub.neocortex.cognition.drive.DriveAxis;
-import io.casehub.neocortex.cognition.drive.DriveOrchestrator;
-import io.casehub.neocortex.mindmap.AttentionBriefing;
-import io.casehub.neocortex.mindmap.AttentionSignal;
-import io.casehub.neocortex.mindmap.SignalCategory;
 import io.casehub.neocortex.cognition.coping.PreCopingSafetyGate;
 import io.casehub.neocortex.cognition.core.CognitionConfig;
 import io.casehub.neocortex.cognition.core.CognitionTickContext;
 import io.casehub.neocortex.cognition.core.CognitionTickParticipant;
+import io.casehub.neocortex.cognition.core.CognitiveAttentionMediator;
 import io.casehub.neocortex.cognition.core.CognitiveResourcePool;
+import io.casehub.neocortex.cognition.drive.DriveAxis;
+import io.casehub.neocortex.cognition.drive.DriveOrchestrator;
 import io.casehub.neocortex.cognition.goal.GoalProposalOrchestrator;
 import io.casehub.neocortex.cognition.prompt.observation.RegulationTracker;
+import io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant;
+import io.casehub.neocortex.cognition.settlement.TickCapsSettlement;
 import io.casehub.neocortex.cognitive.CognitiveEmotion;
 import io.casehub.neocortex.cognitive.EmotionType;
-import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.CopingDefaults;
 import io.casehub.neocortex.cognitive.index.DispositionAxes;
+import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
 import io.casehub.neocortex.cognitive.index.RegulationDefaults;
-import io.casehub.neocortex.cognitive.index.RelationalSchema;
+import io.casehub.neocortex.mindmap.AttentionBriefing;
+import io.casehub.neocortex.mindmap.AttentionSignal;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.OverlayRef;
-import io.casehub.neocortex.mindmap.SubgraphTypes;
+import io.casehub.neocortex.mindmap.SignalCategory;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -66,6 +62,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
     private final           CognitionConfig                  config;
     private final @Nullable EmotionRegulationGenerationPhase generationPhase;
     private final @Nullable MindMapStore                     mindMapStore;
+    private final io.casehub.neocortex.cognition.relationship.@Nullable RelationalSchemaResolver schemaResolver;
     private final @Nullable String                           cognitiveSubgraphId;
     private final @Nullable CognitiveResourcePool            cognitiveResourcePool;
     private final           RegulationMonitor                regulationMonitor;
@@ -330,6 +327,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         this.config                = config;
         this.generationPhase       = generationPhase;
         this.mindMapStore          = mindMapStore;
+        this.schemaResolver        = mindMapStore != null ? new io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver(mindMapStore) : null;
         this.cognitiveSubgraphId   = cognitiveSubgraphId;
         this.cognitiveResourcePool = cognitiveResourcePool;
         this.regulationMonitor     = new RegulationMonitor();
@@ -825,8 +823,8 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         String role      = null;
         if (context.targetAgentId() != null
             && !context.targetAgentId().equals(context.agentId())
-            && mindMapStore != null) {
-            var schema = resolveRelationalSchema(
+            && schemaResolver != null) {
+            var schema = schemaResolver.resolve(
                     context.agentId(), context.targetAgentId(), context.tenantId());
             if (schema != null) {
                 closeness = schema.intimacy();
@@ -855,38 +853,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
         return new ShameContext(shameCount, mostRecent, closeness, role, grandiosity, callousness);
     }
 
-    private @Nullable RelationalSchema resolveRelationalSchema(
-            String observerAgentId, String targetAgentId, String tenantId) {
-        var peopleSg = mindMapStore.listSubgraphs(tenantId).stream()
-                                   .filter(sg -> SubgraphTypes.PERSON.equals(sg.type())
-                                                 || SubgraphTypes.PERSON.equals(sg.name()))
-                                   .findFirst();
-        if (peopleSg.isEmpty()) {return null;}
 
-        var nodes = mindMapStore.nodesIn(peopleSg.get().id(), tenantId);
-
-        String targetNodeId = null;
-        for (var node : nodes) {
-            if (node.traits().contains("overlay")) {continue;}
-            if (targetAgentId.equals(node.property("agentId").orElse(null))) {
-                targetNodeId = node.id();
-                break;
-            }
-        }
-        if (targetNodeId == null) {return null;}
-
-        for (var overlay : nodes) {
-            if (!overlay.traits().contains("overlay")) {continue;}
-            if (!observerAgentId.equals(overlay.property(OverlayRef.AGENT_ID).orElse(null))) {
-                continue;
-            }
-            var sharedId = OverlayRef.sharedNodeId(overlay).orElse(null);
-            if (targetNodeId.equals(sharedId)) {
-                return RelationalSchema.fromProperties(overlay.properties());
-            }
-        }
-        return null;
-    }
 
 
     public Optional<EmotionRegulationResult> currentResult(String agentId, String tenantId) {

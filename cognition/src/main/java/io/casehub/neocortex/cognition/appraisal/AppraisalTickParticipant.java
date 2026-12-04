@@ -14,7 +14,6 @@ import io.casehub.neocortex.cognitive.index.RelationalSchema;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapQuery;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.OverlayRef;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import org.jspecify.annotations.Nullable;
 
@@ -33,7 +32,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
     private final @Nullable EffectiveCognitiveDefaults effectiveDefaults;
     private final CognitionConfig config;
     private final @Nullable MindMapStore mindMapStore;
-
+    private final io.casehub.neocortex.cognition.relationship.@Nullable RelationalSchemaResolver schemaResolver;
 
     private static final String DRIVE_INTENSITY_KIND = "drive-intensity";
     private final AppraisalThresholds thresholds;
@@ -219,6 +218,7 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
         this.effectiveDefaults     = effectiveDefaults;
         this.config               = config;
         this.mindMapStore         = mindMapStore;
+        this.schemaResolver       = mindMapStore != null ? new io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver(mindMapStore) : null;
         this.thresholds           = thresholds;
         this.situationClassifier  = situationClassifier;
     }
@@ -274,8 +274,8 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
         RelationalSchema targetSchema = null;
         List<PersonalityFacet> personalityFacets = null;
-        if (context.targetAgentId() != null && mindMapStore != null) {
-            targetSchema = resolveRelationalSchema(
+        if (context.targetAgentId() != null && schemaResolver != null) {
+            targetSchema = schemaResolver.resolve(
                     context.agentId(), context.targetAgentId(), context.tenantId());
         }
         if (defaults != null && defaults.personalityProfile() != null) {
@@ -702,36 +702,6 @@ public class AppraisalTickParticipant implements CognitionTickParticipant {
 
     private static final io.casehub.neocortex.memory.MemoryDomain CONCERN_DOMAIN =
             new io.casehub.neocortex.memory.MemoryDomain("concern");
-
-    private @Nullable RelationalSchema resolveRelationalSchema(
-            String observerAgentId, String targetAgentId, String tenantId) {
-        var peopleSg = mindMapStore.listSubgraphs(tenantId).stream()
-                .filter(sg -> SubgraphTypes.PERSON.equals(sg.type()) || SubgraphTypes.PERSON.equals(sg.name()))
-                .findFirst();
-        if (peopleSg.isEmpty()) return null;
-
-        var nodes = mindMapStore.nodesIn(peopleSg.get().id(), tenantId);
-
-        String targetNodeId = null;
-        for (var node : nodes) {
-            if (node.traits().contains("overlay")) continue;
-            if (targetAgentId.equals(node.property("agentId").orElse(null))) {
-                targetNodeId = node.id();
-                break;
-            }
-        }
-        if (targetNodeId == null) return null;
-
-        for (var overlay : nodes) {
-            if (!overlay.traits().contains("overlay")) continue;
-            if (!observerAgentId.equals(overlay.property(OverlayRef.AGENT_ID).orElse(null))) continue;
-            var sharedId = OverlayRef.sharedNodeId(overlay).orElse(null);
-            if (targetNodeId.equals(sharedId)) {
-                return RelationalSchema.fromProperties(overlay.properties());
-            }
-        }
-        return null;
-    }
 
     private List<MindMapNode> loadDriveIntensityNodes(String agentId, String tenantId) {
         return mindMapStore.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.COGNITIVE)

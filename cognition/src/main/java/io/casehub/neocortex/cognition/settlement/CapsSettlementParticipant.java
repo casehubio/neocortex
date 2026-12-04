@@ -11,10 +11,7 @@ import io.casehub.neocortex.cognition.journal.CognitiveJournal;
 import io.casehub.neocortex.cognition.journal.EventRef;
 import io.casehub.neocortex.cognition.prompt.observation.RegulationTracker;
 import io.casehub.neocortex.cognition.regulation.SocialContextInputComputer;
-import io.casehub.neocortex.cognitive.index.RelationalSchema;
 import io.casehub.neocortex.mindmap.MindMapStore;
-import io.casehub.neocortex.mindmap.OverlayRef;
-import io.casehub.neocortex.mindmap.SubgraphTypes;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Clock;
@@ -34,6 +31,7 @@ public class CapsSettlementParticipant implements CognitionTickParticipant {
     private final CognitiveJournal journal;
     private final CognitionConfig config;
     private final @Nullable MindMapStore mindMapStore;
+    private final io.casehub.neocortex.cognition.relationship.@Nullable RelationalSchemaResolver schemaResolver;
     private final @Nullable RegulationTracker regulationTracker;
     private final io.casehub.neocortex.cognition.mood.@Nullable MoodOrchestrator moodOrchestrator;
     private volatile io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics;
@@ -60,6 +58,7 @@ public class CapsSettlementParticipant implements CognitionTickParticipant {
         this.journal = journal;
         this.config = config;
         this.mindMapStore = mindMapStore;
+        this.schemaResolver = mindMapStore != null ? new io.casehub.neocortex.cognition.relationship.RelationalSchemaResolver(mindMapStore) : null;
         this.regulationTracker = regulationTracker;
         this.moodOrchestrator = moodOrchestrator;
         this.clock = Clock.systemUTC();
@@ -131,8 +130,8 @@ public class CapsSettlementParticipant implements CognitionTickParticipant {
                     var earned = social.trust(context.agentId(), targetId);
                     if (earned.isPresent()) {trust = earned.getAsDouble();}
                 }
-                if (Double.isNaN(trust) && mindMapStore != null) {
-                    var schema = resolveRelationalSchema(context.agentId(), targetId, context.tenantId());
+                if (Double.isNaN(trust) && schemaResolver != null) {
+                    var schema = schemaResolver.resolve(context.agentId(), targetId, context.tenantId());
                     if (schema != null) {trust = (schema.trust() + 1.0) / 2.0;}
                 }
                 if (!Double.isNaN(trust)) {maxTrust = Math.max(maxTrust, trust);}
@@ -169,36 +168,5 @@ public class CapsSettlementParticipant implements CognitionTickParticipant {
         return Map.copyOf(inputs);
     }
 
-    private @Nullable RelationalSchema resolveRelationalSchema(
-            String observerAgentId, String targetAgentId, String tenantId) {
-        var peopleSg = mindMapStore.listSubgraphs(tenantId).stream()
-                .filter(sg -> SubgraphTypes.PERSON.equals(sg.type())
-                        || SubgraphTypes.PERSON.equals(sg.name()))
-                .findFirst();
-        if (peopleSg.isEmpty()) {return null;}
 
-        var nodes = mindMapStore.nodesIn(peopleSg.get().id(), tenantId);
-
-        String targetNodeId = null;
-        for (var node : nodes) {
-            if (node.traits().contains("overlay")) {continue;}
-            if (targetAgentId.equals(node.property("agentId").orElse(null))) {
-                targetNodeId = node.id();
-                break;
-            }
-        }
-        if (targetNodeId == null) {return null;}
-
-        for (var overlay : nodes) {
-            if (!overlay.traits().contains("overlay")) {continue;}
-            if (!observerAgentId.equals(overlay.property(OverlayRef.AGENT_ID).orElse(null))) {
-                continue;
-            }
-            var sharedId = OverlayRef.sharedNodeId(overlay).orElse(null);
-            if (targetNodeId.equals(sharedId)) {
-                return RelationalSchema.fromProperties(overlay.properties());
-            }
-        }
-        return null;
-    }
 }
