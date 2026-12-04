@@ -1899,6 +1899,9 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
     public void configureSocialInference(io.casehub.neocortex.social.inference.SocialInference inference) {
         this.socialBeliefs = new io.casehub.neocortex.cognition.social.SocialBeliefs(inference, mood, config);
         addParticipant(CognitionPhase.FOUNDATION, this.socialBeliefs);
+        if (settlementParticipant != null) {
+            settlementParticipant.setSocialBeliefs(socialBeliefs);
+        }
         if (regulationParticipant != null) {
             regulationParticipant.setSocialBeliefs(socialBeliefs);
         }
@@ -2082,6 +2085,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         if (appraisal != null) {
             appraisal.setClock(dynamics.clock());
             appraisal.setInteractionDynamics(dynamics);
+        }
+        var settlement = this.settlementParticipant;
+        if (settlement != null) {
+            settlement.setInteractionDynamics(dynamics);
         }
         var regulation = this.regulationParticipant;
         if (regulation != null) {

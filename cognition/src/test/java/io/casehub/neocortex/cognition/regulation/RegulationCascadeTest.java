@@ -32,12 +32,16 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import io.casehub.neocortex.caps.WeightUpdateContext;
+import io.casehub.neocortex.cognition.settlement.CapsSettlementParticipant;
+import io.casehub.neocortex.cognition.settlement.TickCapsSettlement;
+import io.casehub.neocortex.cognition.journal.EventRef;
 
 class RegulationCascadeTest {
 
     private AppraisalTickParticipant appraisalParticipant;
     private EmotionRegulationGenerationPhase generationPhase;
     private CapsEngine capsEngine;
+    private CapsSettlementParticipant settlementParticipant;
     private CognitionTickContext context;
     private CognitionConfig config;
 
@@ -63,6 +67,10 @@ class RegulationCascadeTest {
         var settlingResult = new SettlingResult(Map.of(), 10,
                 ConvergenceType.CONVERGED, 0.5, List.of(attractors));
         when(capsEngine.settle(eq(capsState), any())).thenReturn(settlingResult);
+        var settlement = new TickCapsSettlement(EventRef.tick(1), Map.of(),
+                Map.of(), Map.of(), List.of(attractors), 10, "CONVERGED", 0.5);
+        settlementParticipant = mock(CapsSettlementParticipant.class);
+        when(settlementParticipant.currentSettlement("a1", "t1")).thenReturn(Optional.of(settlement));
     }
 
     @Test
@@ -72,7 +80,8 @@ class RegulationCascadeTest {
 
         var participant = new EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, null, null, null, null,
-                capsEngine, RegulationCascadeConfig.defaults());
+                capsEngine, RegulationCascadeConfig.defaults(), null, null, null, null, null, null, null,
+                settlementParticipant);
         participant.tick(context);
 
         verify(generationPhase).generate(
@@ -94,7 +103,8 @@ class RegulationCascadeTest {
 
         var participant = new EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, null, null, null, null,
-                capsEngine, RegulationCascadeConfig.defaults());
+                capsEngine, RegulationCascadeConfig.defaults(), null, null, null, null, null, null, null,
+                settlementParticipant);
         participant.tick(context);
 
         verify(generationPhase).generate(
@@ -143,7 +153,8 @@ class RegulationCascadeTest {
 
         var participant = new EmotionRegulationTickParticipant(
                 appraisalParticipant, config, generationPhase, null, null, null, null,
-                capsEngine, RegulationCascadeConfig.defaults());
+                capsEngine, RegulationCascadeConfig.defaults(), null, null, null, null, null, null, null,
+                settlementParticipant);
         participant.tick(context);
 
         verify(capsEngine).updateAndSave(eq("t1"), eq("a1"), any());
