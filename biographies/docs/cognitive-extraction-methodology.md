@@ -473,21 +473,24 @@ The tier determines the maximum enrichment investment. Central entities get the 
 
 ### 4.0b Type-Discriminated Checklist
 
-The full 16-item checklist (§4.1–4.16) is the reference. But not every item applies to every entity type. Subagents evaluate ONLY the applicable items — skipped items are not evaluated at all, not marked N/A.
+The full checklist (§4.1–4.35) is the reference. But not every item applies to every entity type. Subagents evaluate ONLY the applicable items — skipped items are not evaluated at all, not marked N/A.
 
 | Entity/Memory type | Applicable items (§ reference) |
 |---|---|
-| **Person node** | All 16 |
-| **Experience memory** | PAD (4.1), OCC (4.2), SEC (4.3), Action tendencies (4.4), Drive impact (4.5), Goal impact (4.7), Relationship (4.8), Confidence (4.9), Sub-thoughts (4.10), Temporal (4.13) |
-| **Relationship memory** | PAD (4.1), OCC (4.2), Relationship (4.8), Confidence (4.9), Drive impact — affiliation axis only (4.5) |
+| **Person node** | All 16 (4.1–4.16), Personality profile (4.17), Situational personality (4.18), Cognitive schemas (4.19), Entity identity (4.20), Behavioural attractors (4.21), Moral foundations (4.25), Defense mechanisms (4.26), Decision-making profile (4.28), Affinity profile (4.29), CAPS training labels (4.35) |
+| **Experience memory** | PAD (4.1), OCC (4.2), SEC (4.3), Action tendencies (4.4), Drive impact (4.5), Goal impact (4.7), Relationship (4.8), Confidence (4.9), Sub-thoughts (4.10), Temporal (4.13), Belief entrenchment (4.30), Expectation-violation (4.32), CAPS training labels (4.35) |
+| **Relationship memory** | PAD (4.1), OCC (4.2), Relationship (4.8), Confidence (4.9), Drive impact — affiliation axis only (4.5), Relationship BDI (4.23), ToM (4.27), Per-relationship state (4.31) |
 | **Reflection memory** | Confidence (4.9), Drive impact (4.5), Goal impact (4.7), Temporal (4.13) |
 | **Mood memory** | PAD only (4.1) — it already IS the PAD values |
 | **Activity node** | PAD (4.1), Confidence (4.9), Temporal (4.13), Traits (4.12), Goal impact (4.7) |
 | **Place node** | Confidence (4.9), Traits (4.12), Temporal (4.13) |
-| **Goal node** | PAD — goal affect (4.1), Goal system (4.7), Confidence (4.9), Temporal (4.13), Drive impact (4.5) |
+| **Goal node** | PAD — goal affect (4.1), Goal system (4.7), Confidence (4.9), Temporal (4.13), Drive impact (4.5), Motivation taxonomy (4.33) |
 | **Project node** | Confidence (4.9), Traits (4.12), Temporal (4.13), Goal impact (4.7) |
 | **Concept node** | Confidence (4.9), Traits (4.12) |
 | **Organisation node** | Confidence (4.9), Traits (4.12) |
+| **Cultural Context node** | Confidence (4.9), Cultural context (4.22) |
+| **Belief node** | Confidence (4.9), Belief system (4.24) |
+| **Cognitive Schema node** | Confidence (4.9), Schema classification (4.19) |
 
 ### 4.0c Two-Pass Enrichment
 
@@ -499,7 +502,7 @@ Applicable items: PAD (4.1), OCC emotions (4.2), SEC appraisal (4.3), Action ten
 
 **Phase 2b — Entity-level enrichment:** Each *central-tier entity* is processed with its full context. The subagent sees the entity's complete node, ALL edges, ALL memories already created, and the graph neighbourhood.
 
-Applicable items: Drive impact (4.5) — needs baseline to assess delta. CAPS input activation (4.6) — needs the person's full psychological profile. Goal system (4.7) — needs the full goal graph. Reflection generation (4.14) — needs multiple experiences to synthesise from. Mood snapshot (4.15) — needs temporal context of surrounding experiences.
+Applicable items: Drive impact (4.5) — needs baseline to assess delta. CAPS input activation (4.6) — needs the person's full psychological profile. Goal system (4.7) — needs the full goal graph. Reflection generation (4.14) — needs multiple experiences to synthesise from. Mood snapshot (4.15) — needs temporal context of surrounding experiences. Cognitive schemas (4.19) — needs pattern evidence across experiences. Entity identity (4.20) — needs full entity context. Behavioural attractors (4.21) — needs recurring pattern evidence. Relationship BDI (4.23) — needs full relationship context. Belief extraction (4.24) — needs cross-experience evidence. Theory of Mind (4.27) — needs relational context.
 
 **Disposition profile extraction (one-time, primary subject only):** After all Phase 2b entity enrichments complete, run a final pass for the primary biographical subject to infer their disposition profile from the cumulative evidence. Assess position on each of the 5 disposition axes:
 
@@ -513,7 +516,13 @@ Applicable items: Drive impact (4.5) — needs baseline to assess delta. CAPS in
 
 This produces the `CognitiveDefaults` seed — the foundation for the `CognitiveDerivationEngine` to derive PersonalityWeights, MoodBaseline, AppraisalWeights, CbrStrategy, SocialCognitionDefaults, GraphStructureDefaults, ExtractionBiasDefaults, AppraisalWeights, and HabituationConfig (all 9 derivation pathways).
 
-**Supporting-tier entities skip Phase 2b entirely.** Peripheral-tier entities skip both phases.
+**Phase 3 — Personality and identity extraction (LLM, one-time per primary subject):** After all Phase 2b entity enrichments complete, run a final extraction pass for the primary biographical subject. This is a holistic assessment requiring the full corpus context — all memories, all edges, the entire graph.
+
+Applicable items: Personality profile (4.17) — 13 frameworks + archetypes. Situational personality (4.18) — per-mode AMPD facet deltas. Moral foundations (4.25). Defense mechanisms (4.26). Decision-making profile (4.28). Affinity profile (4.29).
+
+Phase 3 runs ONCE for the primary subject. Supporting and peripheral entities do not receive Phase 3 treatment.
+
+**Supporting-tier entities skip Phase 2b and Phase 3 entirely.** Peripheral-tier entities skip Phase 2a, 2b, and 3.
 
 The subagent receives:
 1. The original source passage (resolved via provenance — not the stored summary)
@@ -565,7 +574,7 @@ The subagent receives:
 
 **Applies to:** All experience memories. Evaluate for nodes only when the node represents an event or relationship.
 
-For each memory, identify ALL applicable emotions from the 22 OCC types. Most experiences carry 1-3 emotions; complex passages may carry more.
+For each memory, identify ALL applicable emotions from the 23 OCC types. Most experiences carry 1-3 emotions; complex passages may carry more.
 
 | # | Checklist Item | Output |
 |---|---------------|--------|
@@ -574,7 +583,7 @@ For each memory, identify ALL applicable emotions from the 22 OCC types. Most ex
 | E3 | **Secondary emotions:** Any additional emotions present? List all. | `secondary-emotions` attribute (comma-separated: `type:intensity`) |
 | E4 | **Emotion source:** Is each emotion INTRINSIC (directly felt), EMPATHIC (felt for another), or ATTRIBUTED (inferred)? | `emotion-source` attribute |
 
-**The 22 OCC emotions — evaluation guide:**
+**The 23 OCC emotions — evaluation guide:**
 
 | Branch | Emotion | Ask this question |
 |--------|---------|------------------|
@@ -586,6 +595,7 @@ For each memory, identify ALL applicable emotions from the 22 OCC types. Most ex
 | Prospect | `FEARS_CONFIRMED` | Was a feared outcome realised? |
 | Well-being | `JOY` | Is the event desirable for the subject? |
 | Well-being | `DISTRESS` | Is the event undesirable for the subject? |
+| Epistemic | `INTEREST` | Does the subject find this intellectually engaging, curious, or absorbing? (Silvia 2006) |
 | Fortunes (liked) | `HAPPY_FOR` | Is a liked person experiencing something good? |
 | Fortunes (liked) | `PITY` | Is a liked person experiencing something bad? |
 | Fortunes (disliked) | `RESENTMENT` | Is a disliked person experiencing something good? |
@@ -601,11 +611,29 @@ For each memory, identify ALL applicable emotions from the 22 OCC types. Most ex
 | Object | `LOVE` | Does the subject feel deep positive regard for an entity? |
 | Object | `HATE` | Does the subject feel deep negative regard for an entity? |
 
+**Emotion normalisation:** Extraction prompts may produce non-canonical emotion names. The following aliases map to canonical OCC types. Subagents should use canonical names; the pipeline normalises aliases on import.
+
+| Alias | Canonical type |
+|-------|---------------|
+| despair, sadness, grief, melancholy, loss, helplessness, longing, homesickness | DISTRESS |
+| frustration, indignation | ANGER |
+| anxiety, abandonment-anxiety | FEAR |
+| betrayal, contempt | REPROACH |
+| regret, guilt | REMORSE |
+| curiosity, fascination, intrigue | INTEREST |
+| sympathy, sorry-for | PITY |
+| resolve | GRATIFICATION |
+| jealousy | RESENTMENT |
+| awe, inspiration | ADMIRATION |
+| passion | LOVE |
+| yearning, courage, determination | HOPE |
+| defiance, creative-defiance | PRIDE |
+
 ### 4.3 Appraisal (SEC Pipeline)
 
 **Applies to:** All experience memories.
 
-Evaluate the passage through all four stages of the Scherer SEC pipeline. Record all 8 dimensions.
+Evaluate the passage through all four stages of the Scherer SEC pipeline. Record all 8 core dimensions plus 2 optional agency dimensions.
 
 | # | Checklist Item | Dimension | Range | Question |
 |---|---------------|-----------|-------|----------|
@@ -618,7 +646,14 @@ Evaluate the passage through all four stages of the Scherer SEC pipeline. Record
 | S7 | **Internal standards** | `internal-standards` | [0, 1] | Does this conform to the subject's personal values? (Low = violation) |
 | S8 | **External standards** | `external-standards` | [0, 1] | Does this conform to social norms? (Low = violation) |
 
-All 8 values are stored as memory attributes with the `sec-` prefix: `sec-relevance`, `sec-novelty`, etc.
+| S9 | **Self-agency** (optional) | `self-agency` | [0, 1] | Did the subject's own action cause or contribute to this outcome? |
+| S10 | **Other-agency** (optional) | `other-agency` | [0, 1] | Did another person's action cause or contribute to this outcome? |
+
+All 8 core values are stored as memory attributes with the `sec-` prefix: `sec-relevance`, `sec-novelty`, etc.
+
+**When to assess agency:** Evaluate self-agency and other-agency ONLY for experiences involving attribution emotions. If the passage describes an action with a clear agent (self or other), these dimensions disambiguate pride vs. gratitude (self-agency high → pride; other-agency high → gratitude/admiration) and anger vs. shame (other-agency high → anger/reproach; self-agency high → shame/remorse). Skip for experiences without clear causal agents.
+
+Store as `sec-self-agency` and `sec-other-agency` attributes. Null when not assessed.
 
 ### 4.4 Action Tendency Assessment
 
@@ -731,6 +766,48 @@ Store as `cognitive-distortions` attribute on the experience memory, with confid
 | G4 | **Urgency change:** Does this affect the goal's urgency? | Delta to urgency value |
 | G5 | **Goal affect:** What PAD values should be set on the goal node as a result? | P, A, D values on the goal node |
 | G6 | **Need tier mapping:** Which need tier does the goal serve? | `SAFETY`, `TASKS`, `SOCIAL`, `SELF_EXPRESSION`, `UNDERSTANDING` |
+| G7 | **Content domain:** Which of the 9 Talevich domains does this goal serve? | `content-domain` property |
+| G8 | **Content subdomain:** Which of the 23 subdomains? | `content-subdomain` property |
+| G9 | **Motivation origin:** Is this goal intrinsic, identified, introjected, or external? | `motivation-origin` property |
+| G10 | **Clarity:** How clearly articulated is this goal? | `clarity` property [0, 1] |
+| G11 | **Evidence basis:** What biographical evidence supports this goal? | `evidence-basis` property |
+
+**Content domain reference (Talevich 9 domains):**
+
+| Domain | Description |
+|--------|-------------|
+| `morality-and-virtue` | Ethical living, moral principles |
+| `religion-and-spirituality` | Faith, spiritual practice |
+| `self-actualisation` | Personal growth, self-knowledge, fulfilment |
+| `avoidance` | Avoiding harm, stress, conflict, rejection |
+| `social-relating` | Belonging, intimacy, social connection |
+| `health` | Physical and mental well-being |
+| `family` | Family relationships, parenting |
+| `mastery-and-competence` | Skill development, achievement, expertise |
+| `financial-and-occupational` | Career, finances, professional success |
+
+**Content subdomain reference (23 subdomains):**
+
+| Parent domain | Subdomains |
+|---------------|-----------|
+| morality-and-virtue | social-values, personal-morals, help-others, highly-regarded |
+| religion-and-spirituality | religion-and-spirituality |
+| self-actualisation | wisdom-and-serenity, self-knowledge-and-happiness, appreciating-beauty, exploration-and-passions, enjoy-life |
+| avoidance | avoid-stress-harm-rejection-conflict, avoid-hassles |
+| social-relating | relate-and-belong, intimacy, stability, power, leadership |
+| health | health |
+| family | family |
+| mastery-and-competence | achievement, self-efficacy, practical-competence, intellectual-competence |
+| financial-and-occupational | finances, occupational-success |
+
+**Motivation origin reference:**
+
+| Origin | Description | Example |
+|--------|-------------|---------|
+| `intrinsic` | Pursued for inherent satisfaction | Painting for the joy of creation |
+| `identified` | Valued and owned, though not inherently enjoyable | Exercising for health |
+| `introjected` | Internalised external pressure, guilt-driven | Working to prove worth to a parent |
+| `external` | Imposed by others, compliance-driven | Following a doctor's orders under threat |
 
 ### 4.8 Relationship Assessment
 
@@ -874,6 +951,444 @@ Decompose the memory text into typed sub-thoughts. Each sub-thought is a sentenc
 | GF3 | **Intensity:** How strong is the somatic signal? | [0, 1] |
 | GF4 | **Resonance description:** What does the feeling remind the subject of? | Free text |
 
+### 4.17 Personality Profile Assessment
+
+**Applies to:** Primary biographical subject only. Phase 3 (requires full corpus context).
+
+Assess the subject across 13 validated personality frameworks and an archetype taxonomy. Each framework is assessed independently — do not let one framework's result bias another.
+
+| # | Checklist Item | Framework | Output |
+|---|---------------|-----------|--------|
+| PP1 | **OCEAN / Big Five** | 5 dimensions, 0.0–1.0 each | `ocean-openness`, `ocean-conscientiousness`, `ocean-extraversion`, `ocean-agreeableness`, `ocean-neuroticism` |
+| PP2 | **MBTI** | One of 16 types | `mbti-type` |
+| PP3 | **Jungian cognitive function stack** | 8 functions with weights summing to ~1.0 | `jungian-{function}-weight` for ni, te, fi, fe, se, si, ne, ti |
+| PP4 | **Enneagram** | Type (1–9) + optional wing | `enneagram-type`, `enneagram-wing` |
+| PP5 | **DISC** | Primary + optional secondary quadrant | `disc-primary`, `disc-secondary` |
+| PP6 | **Belbin team roles** | Primary + optional secondary | `belbin-primary`, `belbin-secondary` |
+| PP7 | **Thomas-Kilmann conflict mode** | Primary style | `thomas-kilmann-primary` |
+| PP8 | **SDI (Strength Deployment Inventory)** | Primary motivational value | `sdi-primary` |
+| PP9 | **AMPD (DSM-5 Alternative Model)** | 25 PID-5 facets, 0–100 each (50 = population average) | `ampd-{facet}` for each facet |
+| PP10 | **Attachment style** | Style + anxiety (0–1) + avoidance (0–1) | `attachment-style`, `attachment-anxiety`, `attachment-avoidance` |
+| PP11 | **Locus of control** | General (internal/external) + per-domain | `locus-general`, `locus-{domain}` |
+| PP12 | **Archetypes** (Hartwell & Chen) | Primary, secondary, optional tertiary from 48 sub-archetypes | `archetype-{rank}-family`, `archetype-{rank}-sub-archetype` |
+| PP13 | **Published assessments** | Known typings from academic literature | `published-{framework}` |
+
+**PID-5 facets (25 total — PP9):**
+
+| Facet | Population average | Description |
+|-------|:-:|-------------|
+| callousness | 50 | Lack of empathy or concern for others |
+| manipulativeness | 50 | Using others for personal gain |
+| grandiosity | 50 | Inflated self-worth |
+| deceitfulness | 50 | Dishonesty, misrepresentation |
+| attention-seeking | 50 | Need for social visibility |
+| hostility | 50 | Persistent anger, irritability |
+| suspiciousness | 50 | Distrust of others' motives |
+| intimacy-avoidance | 50 | Discomfort with close relationships |
+| emotional-lability | 50 | Emotional instability, rapid shifts |
+| anxiousness | 50 | Persistent worry, nervousness |
+| risk-taking | 50 | Pursuit of risky activities |
+| impulsivity | 50 | Acting without forethought |
+| withdrawal | 50 | Social disengagement |
+| anhedonia | 50 | Inability to experience pleasure |
+| depressivity | 50 | Persistent low mood, hopelessness |
+| perseveration | 50 | Inability to shift focus |
+| rigid-perfectionism | 50 | Inflexible standards |
+| distractibility | 50 | Difficulty maintaining focus |
+| separation-insecurity | 50 | Fear of abandonment |
+| restricted-affectivity | 50 | Limited emotional expression |
+| irresponsibility | 50 | Disregard for obligations |
+| cognitive-perceptual-dysregulation | 50 | Unusual perceptual experiences |
+| eccentricity | 50 | Unusual behaviour or appearance |
+| submissiveness | 50 | Excessive deference |
+| unusual-beliefs | 50 | Idiosyncratic belief systems |
+
+**Why PID-5 matters:** The `CognitiveDerivationEngine` uses PID-5 facets as inputs to 15+ derivation pathways including AppraisalWeights (how strongly fear, urgency, and relationship cues are weighted), MoodBaseline (emotional resting point), RegulationDefaults (reappraisal/suppression capacity), CopingDefaults (8 coping tendencies), SearchBudgetConfig (cognitive exploration style), RecurringThoughtConfig (fixation/obsession/rumination thresholds), and CognitiveResourcePoolConfig (effort capacity). Without PID-5 extraction, all 15+ pathways default to neutral — the agent has no personality-driven differentiation.
+
+**Why Jungian stack matters:** The `CognitiveDerivationEngine` uses the Jungian function stack to derive PersonalityWeights (domain weight multipliers for memory retrieval), GraphStructureDefaults (inference style: connective vs. categorical), and ExtractionBiasDefaults (relationship vs. analytical emphasis). Without the Jungian stack, these three pathways produce neutral defaults.
+
+**Attachment style reference:**
+
+| Style | Anxiety | Avoidance | Pattern |
+|-------|:-------:|:---------:|---------|
+| secure | low | low | Comfortable with intimacy and independence |
+| anxious-preoccupied | high | low | Craves closeness, fears rejection |
+| dismissive-avoidant | low | high | Self-reliant, suppresses attachment needs |
+| fearful-avoidant | high | high | Desires closeness but fears vulnerability |
+
+### 4.18 Situational Personality Assessment
+
+**Applies to:** Primary biographical subject only. Phase 3 (after §4.17, requires AMPD baseline).
+
+For each of 5 situational modes, identify which PID-5 facets shift from the subject's baseline and by how much, based on specific biographical episodes.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| SP1 | **Stress mode:** Facet shifts under threat, loss, illness, pain | `situational-stress-{facet}` delta |
+| SP2 | **Flow mode:** Facet shifts during peak functioning, creative absorption | `situational-flow-{facet}` delta |
+| SP3 | **Social-collaborative mode:** Facet shifts in teamwork, partnerships, mentorship | `situational-social_collaborative-{facet}` delta |
+| SP4 | **Social-competitive mode:** Facet shifts in rivalry, competition, comparison | `situational-social_competitive-{facet}` delta |
+| SP5 | **Social-hierarchical mode:** Facet shifts under authority/subordination, institutional power | `situational-social_hierarchical-{facet}` delta |
+
+**Output format:** Integer deltas in [-50, +50] on the 0–100 AMPD scale. Positive = facet increases in this mode; negative = facet decreases.
+
+**Rules:**
+- Only include facets that demonstrably shift — omit facets with no evidence of change
+- Ground EVERY delta in a specific biographical episode — no speculative shifts
+- Omit modes entirely if biographical evidence is insufficient
+- Large deltas (|delta| > 30) require strong biographical evidence
+
+**Decision guide:**
+
+| Delta range | Interpretation |
+|-------------|---------------|
+| [-50, -20] | Strong decrease (dramatic behavioural shift away from baseline) |
+| [-20, -5] | Moderate decrease |
+| [-5, +5] | No meaningful shift (omit) |
+| [+5, +20] | Moderate increase |
+| [+20, +50] | Strong increase (dramatic behavioural shift toward this facet) |
+
+### 4.19 Cognitive Schema Extraction
+
+**Applies to:** Central-tier PERSON nodes. Phase 2b (entity-level context required).
+
+Identify recurring psychological patterns that crystallise into cognitive templates — stable structures that shape how the subject processes future experiences.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| CS1 | **Schema type:** Classify the pattern into one of 5 types | `schema-type` property |
+| CS2 | **Schema text:** Describe the pattern in one sentence | Node name in COGNITIVE_SCHEMA subgraph |
+| CS3 | **Confidence:** How well-evidenced is this pattern? | `Confidence` on node |
+| CS4 | **Origin:** STATED, INFERRED, or SPECULATED | `Confidence.origin` |
+| CS5 | **Related schemas:** Which other schemas does this connect to? | `related-schema` edges |
+
+**The 5 schema types:**
+
+| Type | Description | Example |
+|------|-------------|---------|
+| `formative` | Early experience patterns that shaped personality | "Physical pain transforms into creative expression" |
+| `distortion-tendency` | Recurring cognitive distortion patterns | "Betrayal is always total — no partial trust" |
+| `appraisal-bias` | Systematic bias in how situations are evaluated | "Medical interventions are threats to autonomy" |
+| `drive-narrative` | Stories linking drives to identity | "Artistic mastery compensates for physical limitation" |
+| `behavioural-pattern` | Recurring action-tendency sequences | "Respond to loss with visible self-transformation" |
+
+**Store as:** MindMap nodes in `SubgraphTypes.COGNITIVE_SCHEMA` with `Schemalike` trait. `schema-type` as a node property. `related-schema` edges between connected schemas.
+
+### 4.20 Entity Identity Extraction
+
+**Applies to:** Central-tier PERSON nodes. Phase 2b (entity-level context required).
+
+Extract the identity structure of each central person entity — how they are named, addressed, and referenced throughout the biography.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| ID1 | **Canonical name:** First name, last name, optional title prefix | `identity-canonical-first`, `identity-canonical-last`, `identity-title-prefix` |
+| ID2 | **Pronouns:** Subject, object, possessive, reflexive | `identity-pronouns-subject`, `-object`, `-possessive`, `-reflexive` |
+| ID3 | **Preferred forms:** Short form (casual), long form (formal) | `identity-preferred-short`, `identity-preferred-long` |
+| ID4 | **Aliases:** All names this person is known by | `identity-alias-{n}` |
+| ID5 | **Alter egos:** Separate identities or personas (if applicable) | Persona nodes with `persona-of` edges |
+
+**Example:**
+- Canonical: Frida / Kahlo / (no title)
+- Pronouns: she / her / her / herself
+- Preferred: "Frida" (short), "Frida Kahlo" (long)
+- Aliases: "Magdalena Carmen Frieda Kahlo y Calderón", "Frieda"
+- Alter ego: none (but a subject like David Bowie would have "Ziggy Stardust" as a persona)
+
+### 4.21 Behavioural Attractor Extraction
+
+**Applies to:** Central-tier PERSON nodes. Phase 2b (requires full experience history to identify patterns).
+
+Identify recurring behavioural patterns that function as psychological attractors — stable action-tendency sequences the subject falls into under specific conditions.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| BA1 | **Attractor name:** Short label for the pattern | Node name in BEHAVIORAL subgraph |
+| BA2 | **Description:** One-sentence description of the behavioural loop | `description` property |
+| BA3 | **Trigger:** What activates this attractor? | `trigger` property |
+| BA4 | **Response:** What does the subject do when triggered? | `response` property |
+| BA5 | **Strength:** How reliably does this pattern fire? | `strength` property [0, 1] |
+
+**Example:**
+
+| Field | Value |
+|-------|-------|
+| Name | "Defiant self-transformation" |
+| Description | "Responds to relational betrayal with visible physical self-alteration" |
+| Trigger | "Betrayal by intimate partner" |
+| Response | "Changes appearance (hair, dress) as declaration of independence" |
+| Strength | 0.85 |
+
+**Store as:** MindMap nodes in `SubgraphTypes.BEHAVIORAL` with `attractor-name` property. Linked to the person node.
+
+### 4.22 Cultural Context Extraction
+
+**Applies to:** Phase 1 (structural extraction). Creates nodes in `SubgraphTypes.CULTURAL`.
+
+Extract the cultural, societal, and historical context that shapes the subject's worldview. Each cultural context is a background force — not an event, but an ambient condition.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| CC1 | **Context description:** What is the cultural force? | Node name in CULTURAL subgraph |
+| CC2 | **Norms:** What social norms does this context enforce? | `norm-{n}-name`, `norm-{n}-strength`, `norm-{n}-description` properties |
+| CC3 | **Associations:** Which entities does this context connect to? | Edges via AssociationProcessor |
+| CC4 | **Properties:** Additional key-value metadata | `context-{key}` properties |
+
+**Example:**
+| Field | Value |
+|-------|-------|
+| Description | "Post-revolutionary Mexican nationalism" |
+| Norm 1 | name: "mexicanidad", strength: 0.8, description: "Cultural pride in indigenous Mexican identity" |
+| Norm 2 | name: "machismo", strength: 0.7, description: "Male dominance in domestic and public life" |
+| Association | entityRef: "diego-rivera", edgeType: "associated-with" |
+
+### 4.23 Relationship BDI Assessment
+
+**Applies to:** Relationship entries. Phase 2b (entity-level context required).
+
+For each significant relationship, assess the subject's BDI (Beliefs, Desires, Intentions) mental model of the other person.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| BDI1 | **Beliefs about the other:** What does the subject believe about this person's character, motives, reliability? | `bdi-beliefs` attribute on relationship memory |
+| BDI2 | **Desires toward the other:** What does the subject want from or for this relationship? | `bdi-desires` attribute |
+| BDI3 | **Intentions regarding the other:** What does the subject plan to do in this relationship? | `bdi-intentions` attribute |
+
+**Decision guide:**
+- Beliefs are what the subject thinks is TRUE about the other
+- Desires are what the subject WANTS the relationship to be
+- Intentions are what the subject PLANS to do about it
+- All three should be grounded in biographical evidence, not speculation
+
+### 4.24 Belief Extraction
+
+**Applies to:** Any passage that reveals the subject's held beliefs, worldview, or epistemological commitments. Phase 2a (passage-level) for explicit beliefs; Phase 2b (entity-level) for synthesised belief systems.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| BL1 | **Belief text:** What does the subject believe? | Node name in COGNITIVE subgraph |
+| BL2 | **Cognitive kind:** What type of belief is this? | `cognitive-kind` property |
+| BL3 | **Confidence:** How firmly is this belief held? | `Confidence` on node |
+| BL4 | **Entity references:** Which entities is this belief about? | `evidence-for` edges |
+| BL5 | **Properties:** Additional metadata | Node properties |
+
+**Cognitive kind values:**
+
+| Kind | Description | Example |
+|------|-------------|---------|
+| `core-belief` | Fundamental self/world belief | "I am defined by my suffering" |
+| `assumption` | Conditional rule about how the world works | "Art requires pain" |
+| `inference` | Conclusion drawn from experience | "Diego cannot be faithful" |
+| `value` | Ethical or aesthetic principle | "Political art serves the revolution" |
+| `schema` | Generalised knowledge structure | "Doctors prolong suffering" |
+
+### 4.25 Moral Foundations Assessment
+
+**Applies to:** Primary biographical subject only. Phase 3.
+
+Assess the subject's moral foundation profile using Haidt's Moral Foundations Theory (Haidt 2001; Graham, Haidt, Koleva, Motyl, Iyer, Wojcik & Ditto 2013). Score each of 6 foundations based on biographical evidence.
+
+| # | Checklist Item | Foundation | Range | Question |
+|---|---------------|-----------|-------|----------|
+| MF1 | **Care/Harm** | `moral-care` | [0, 1] | How much does the subject value preventing suffering and protecting the vulnerable? |
+| MF2 | **Fairness/Cheating** | `moral-fairness` | [0, 1] | How much does the subject value justice, reciprocity, and proportionality? |
+| MF3 | **Loyalty/Betrayal** | `moral-loyalty` | [0, 1] | How much does the subject value group allegiance, patriotism, and self-sacrifice for the group? |
+| MF4 | **Authority/Subversion** | `moral-authority` | [0, 1] | How much does the subject value social hierarchy, deference, and tradition? |
+| MF5 | **Sanctity/Degradation** | `moral-sanctity` | [0, 1] | How much does the subject value purity, sacredness, and bodily integrity? |
+| MF6 | **Liberty/Oppression** | `moral-liberty` | [0, 1] | How much does the subject value individual freedom and resistance to domination? |
+
+**Interpretation:**
+- Scores represent the WEIGHT the subject places on each foundation, not whether they are "moral"
+- A subject with high authority (0.9) and low liberty (0.2) values traditional hierarchy
+- A subject with high care (0.9) and high liberty (0.8) but low authority (0.2) values compassion and freedom but resists hierarchy
+- All 6 foundations should be assessed — a 0.0 score means the foundation is not relevant to the subject's moral reasoning
+
+**Biographical evidence guide:**
+
+| Foundation | Look for in biography |
+|-----------|---------------------|
+| Care | Acts of compassion, concern for suffering, outrage at cruelty |
+| Fairness | Reactions to injustice, reciprocity norms, proportional punishment |
+| Loyalty | Group identification, sacrifice for ingroup, reaction to defection |
+| Authority | Respect for tradition, obedience/disobedience, hierarchical positioning |
+| Sanctity | Disgust reactions, body boundary concerns, sacred/profane distinctions |
+| Liberty | Resistance to control, autonomy assertions, reactions to oppression |
+
+### 4.26 Defense Mechanism Assessment
+
+**Applies to:** Primary biographical subject only. Phase 3.
+
+Identify the subject's dominant defense mechanisms using Vaillant's hierarchy (Vaillant 1992). Assess which mechanisms the subject employs and their maturity level.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| DM1 | **Primary defense:** Most frequently used mechanism | `defense-primary` property |
+| DM2 | **Secondary defenses:** Other mechanisms observed | `defense-secondary-{n}` properties |
+| DM3 | **Maturity level:** Overall defense maturity | `defense-maturity` property |
+| DM4 | **Evidence:** Biographical episodes demonstrating each mechanism | `defense-evidence` property |
+
+**Vaillant's defense hierarchy (4 levels, 16 mechanisms):**
+
+| Level | Maturity | Mechanisms |
+|-------|----------|------------|
+| **Level 4 — Mature** | Healthy | `sublimation` (channelling impulses into socially valued outlets), `humour` (comic relief of internal tension), `suppression` (conscious postponement of attention), `altruism` (service to others as coping) |
+| **Level 3 — Neurotic** | Common | `intellectualisation` (abstract reasoning to avoid affect), `reaction-formation` (expressing opposite of felt impulse), `displacement` (redirecting emotion to safer target), `repression` (unconscious forgetting) |
+| **Level 2 — Immature** | Problematic | `projection` (attributing own feelings to others), `passive-aggression` (indirect hostility), `acting-out` (impulsive action to avoid feeling), `fantasy` (retreat into imagination) |
+| **Level 1 — Pathological** | Severe | `denial` (refusing to accept reality), `distortion` (reshaping reality to fit internal needs), `splitting` (all-good / all-bad categorisation), `delusional-projection` (attributing own delusions to others) |
+
+**Decision guide:**
+- Most biographical subjects use mechanisms across 2–3 levels
+- Defense maturity = predominant level (1–4). A subject who primarily uses sublimation and humour = maturity 4
+- A single instance of a defense mechanism is not sufficient evidence — look for patterns across multiple episodes
+
+### 4.27 Theory of Mind Assessment
+
+**Applies to:** Relationship entries involving central-tier entities. Phase 2b (entity-level context required).
+
+Assess the subject's mental model of what another person believes, desires, and knows — the subject's theory of mind about their relationship partners.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| TM1 | **Attributed beliefs:** What does the subject think the other person believes? | `tom-beliefs` attribute |
+| TM2 | **Attributed desires:** What does the subject think the other person wants? | `tom-desires` attribute |
+| TM3 | **Attributed knowledge:** What does the subject think the other person knows or doesn't know? | `tom-knowledge` attribute |
+| TM4 | **Accuracy assessment:** Based on biographical evidence, is the subject's mental model accurate? | `tom-accuracy` attribute (accurate/partially-accurate/inaccurate/unknown) |
+
+**When to assess:** Only when the biography provides evidence of the subject's beliefs about another person's internal state. Direct quotes ("I knew he wanted to control me") are STATED confidence. Biographer interpretations are INFERRED. Avoid speculating about the subject's mental models without textual evidence.
+
+### 4.28 Decision-Making Profile
+
+**Applies to:** Primary biographical subject only. Phase 3.
+
+Assess two dimensions of decision-making style from biographical evidence.
+
+**4.28a Risk Attitude (Kahneman & Tversky 1979)**
+
+| # | Checklist Item | Output | Range |
+|---|---------------|--------|-------|
+| RA1 | **Risk attitude in gains:** How does the subject behave when facing potential gains? | `risk-gains` | risk-averse / risk-neutral / risk-seeking |
+| RA2 | **Risk attitude in losses:** How does the subject behave when facing potential losses? | `risk-losses` | loss-averse / loss-neutral / loss-tolerant |
+| RA3 | **Loss aversion magnitude:** How much more do losses weigh than equivalent gains? | `loss-aversion` | [1.0, 4.0] (1.0 = no loss aversion, 2.5 = typical, 4.0 = extreme) |
+
+**4.28b Temporal Discounting (Ainslie 1975; Mazur 1987)**
+
+| # | Checklist Item | Output | Range |
+|---|---------------|--------|-------|
+| TD1 | **Discount rate:** How steeply does the subject devalue future rewards? | `temporal-discount-rate` | low / moderate / high / extreme |
+| TD2 | **Domain-specific patience:** Does the discount rate vary by domain? | `temporal-discount-{domain}` | Per-domain: low/moderate/high |
+
+**Decision guide:**
+
+| Biographical pattern | Risk attitude | Temporal discounting |
+|---------------------|--------------|---------------------|
+| Conservative choices, avoids uncertainty | risk-averse in gains | low discount rate |
+| Seeks excitement, gambles | risk-seeking in gains | high discount rate |
+| Holds onto failing relationships/projects too long | loss-averse | low discount rate for sunk costs |
+| Impulsive decisions, short-term gratification | risk-seeking | extreme discount rate |
+| Patient long-term planning, delayed gratification | risk-averse | low discount rate |
+
+### 4.29 Affinity Profile
+
+**Applies to:** Primary biographical subject only. Phase 3.
+
+Extract the subject's domain affinities — areas of persistent interest, engagement, and reward sensitivity.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| AF1 | **Domain affinities:** Which domains does the subject show persistent engagement with? | List of `affinity-{domain}` properties |
+| AF2 | **Affinity strength:** How strong is the engagement? | Per-domain strength [0, 1] |
+| AF3 | **Reward profile:** What type of feedback drives the subject? | `reward-feedback-speed`, `reward-novelty-demand`, `reward-mastery-satisfaction` |
+
+**Domain reference:** Use the same 9 Talevich content domains as §4.7 Goal System (morality-and-virtue, religion-and-spirituality, self-actualisation, avoidance, social-relating, health, family, mastery-and-competence, financial-and-occupational).
+
+**Reward profile dimensions:**
+
+| Dimension | Range | Low | High |
+|-----------|:-----:|-----|------|
+| `feedback-speed` | [0, 1] | Tolerates long feedback cycles | Needs immediate feedback |
+| `novelty-demand` | [0, 1] | Comfortable with routine | Craves novel stimulation |
+| `mastery-satisfaction` | [0, 1] | Low satisfaction from mastery | Deep satisfaction from expertise |
+
+### 4.30 Belief Entrenchment Assessment
+
+**Applies to:** Experience memories and belief nodes. Phase 2a (passage-level) and Phase 2b (entity-level for entrenchment patterns).
+
+When a passage describes a belief being challenged, reinforced, or revised, record the direction and strength of entrenchment change.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| BE1 | **Belief reference:** Which belief is being affected? | `entrenchment-belief` attribute (belief node ID or description) |
+| BE2 | **Direction:** Is the belief being reinforced, challenged, or revised? | `entrenchment-direction` attribute (reinforced / challenged / revised) |
+| BE3 | **Resistance:** How much does the subject resist changing this belief? | `entrenchment-resistance` [0, 1] |
+| BE4 | **Revision count:** How many times has this belief been revised? (entity-level accumulation) | `entrenchment-revision-count` property on belief node |
+
+**Decision guide:**
+- A belief reinforced after a challenge shows high resistance — `resistance` closer to 1.0
+- A belief revised quickly shows low resistance — `resistance` closer to 0.0
+- Track cumulative revision count at the entity level (Phase 2b) — a belief revised 5 times is less entrenched than one never revised
+
+### 4.31 Per-Relationship Cognitive State
+
+**Applies to:** Relationship memories. Extends §4.8 Relationship Assessment with additional cognitive dimensions.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| PRS1 | **Relationship PAD:** Affective state of the relationship itself (not the interaction event) | `rel-pleasure`, `rel-arousal`, `rel-dominance` |
+| PRS2 | **Trust level:** Current trust in this relationship | `rel-trust` [0, 1] |
+| PRS3 | **Relationship SEC:** Appraisal of the relationship as a whole | `rel-sec-relevance`, `rel-sec-conduciveness`, `rel-sec-controllability` |
+| PRS4 | **Relationship gut feeling:** Instinctive reaction to this person | `rel-gut-valence` (APPROACH/AVOID/CAUTIOUS), `rel-gut-intensity` [0, 1] |
+| PRS5 | **Goal relevance:** How relevant is this relationship to the subject's active goals? | `rel-goal-relevance` [0, 1] |
+
+**When to assess:** Assess PRS1-PRS5 at each relationship-significant interaction. These values represent the CUMULATIVE state of the relationship, not the momentary interaction (which is captured by the standard PAD/OCC/SEC in §4.1–4.3).
+
+### 4.32 Expectation-Violation Episodes
+
+**Applies to:** Experience memories where the subject's expectations were violated. Phase 2a.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| EV1 | **Was an expectation violated?** | Yes/No |
+| EV2 | **Expected state:** What did the subject expect to happen? | `prediction-expected` attribute |
+| EV3 | **Actual state:** What actually happened? | `prediction-actual` attribute |
+| EV4 | **Prediction error magnitude:** How large was the discrepancy? | `prediction-error` [0, 1] |
+| EV5 | **Domain:** What domain was the prediction about? | `prediction-domain` (social / physical / professional / emotional) |
+
+**Decision guide:**
+- A prediction error of 0.0 means the outcome matched expectations perfectly
+- A prediction error of 1.0 means the outcome was the opposite of expectations
+- Record ONLY when the biography provides evidence of the subject's prior expectations — do not infer expectations that the text does not support
+
+### 4.33 Motivation Taxonomy Tagging
+
+**Applies to:** Goal nodes. Extends §4.7 with Talevich Y-level (9 domains) and W-level (25 types) classification.
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| MT1 | **Y-level domain:** Which of the 9 Talevich domains? | Use `content-domain` from §4.7 G7 |
+| MT2 | **W-level type:** Which of the 25 Talevich types? | Use `content-subdomain` from §4.7 G8 |
+| MT3 | **Cross-tier links:** Does this goal contribute to or decompose from goals at other tiers? | `contributes-to` and `decomposes-into` edges |
+
+**Note:** This extends §4.7 G7-G8 with explicit cross-tier linking. The domain/subdomain values are the same as §4.7. The addition is item MT3 — requiring that goals are linked across the thematic/strategic/tactical hierarchy.
+
+### 4.34 (Reserved)
+
+Reserved for future social-inference-related extraction if #591 Theory of Mind requires additional per-passage fields beyond §4.27.
+
+### 4.35 CAPS Training Label Annotation
+
+**Applies to:** All experience memories. Phase 2a.
+
+For each experience memory, annotate which CAPS situation categories the experience exemplifies. This produces labelled training data for the ONNX SituationClassifier (#416).
+
+| # | Checklist Item | Output |
+|---|---------------|--------|
+| CL1 | **Situation categories:** Which CAPS input node categories does this experience represent? | `caps-category-{n}` attributes |
+| CL2 | **Category confidence:** How clearly does this experience exemplify the category? | `caps-category-confidence-{n}` [0, 1] |
+
+**Category reference:** Use the CAPS input node categories from §4.6 (relationship, threat, achievement, social, resource, autonomy, consequence, social_context). Each experience may map to multiple categories.
+
+**Distinction from §4.6 CAPS Input Activation:** §4.6 identifies which specific CAPS INPUT NODES are activated with activation levels. §4.35 identifies which SITUATION CATEGORIES the experience belongs to — a higher-level classification for training the ONNX model that will eventually replace rule-based classification.
+
 ---
 
 ## 5. Subagent Pipeline Design
@@ -912,6 +1427,12 @@ Orchestrator
   │   ├── Items: drives, CAPS activation, goal system, reflection, mood
   │   ├── Central tier only (Supporting + Peripheral skipped)
   │   └── Each enrichment tagged with enrichment-version
+  │
+  ├── Phase 3: Personality and identity extraction (LLM, one-time)
+  │   ├── Primary subject only — requires full corpus context
+  │   ├── Items: 13 personality frameworks, archetypes, situational modes,
+  │   │   moral foundations, defense mechanisms, decision-making, affinity
+  │   └── Disposition profile extraction (existing, moved from Phase 2b)
   │
   ├── Step 5b: Reference overlay generation (LLM)
   │   ├── generate_overlay.py: one-line description + biography context per entity
@@ -965,6 +1486,17 @@ Merge: per-passage, combine the three arrays into one result.
 | Reflections + Mood | Reflections, mood snapshots, attractors, disposition | `{"reflections": [...], "mood_snapshots": [...], ...}` |
 
 Merge: per-entity, combine the three dicts into one result.
+
+#### Phase 3 decomposition (extract_personality.py)
+
+| Call | System prompt | Output |
+|------|--------------|--------|
+| Personality frameworks | 13 framework assessments + evidence | `{"frameworks": {...}}` |
+| Archetypes | Hartwell & Chen 48 sub-archetypes | `{"archetypes": [...]}` |
+| Situational profiles | Per-mode AMPD facet deltas | `{"situational_profiles": [...]}` |
+| Forward-looking | Moral foundations, defense mechanisms, decision-making, affinity | `{"moral_foundations": {...}, "defense_mechanisms": {...}, ...}` |
+
+Merge: per-entity, combine into one personality profile result.
 
 #### Anti-patterns
 
@@ -1168,7 +1700,7 @@ Each subagent outputs:
    - PAD values must be in [-1, +1]
    - SEC values must be in [0, 1] (except `conduciveness` which is [-1, +1])
    - Intensity values must be in [0, 1]
-   - Emotion types must be from the 22 OCC enum
+   - Emotion types must be from the 23 OCC enum
    - Action tendencies must be from the 9 Frijda enum
    - ConfidenceOrigin must be one of: `STATED`, `INFERRED`, `SPECULATED`, `UNKNOWN`
    - Confidence value must be in [0, 1]
@@ -1212,6 +1744,38 @@ After all Phase 2 enrichment is complete, verify:
 **Provenance:**
 - [ ] No memory has `extraction-pass=phase-2-enrichment` without `source-uri` (all enrichments trace to source)
 - [ ] No summary-of-summary: every Phase 2 enrichment has an `extraction-method` that is NOT applied to a Phase 1 summary
+
+**Personality:**
+- [ ] Primary subject has AMPD scores for all 25 PID-5 facets
+- [ ] Primary subject has Jungian function stack with 4+ functions and weights summing to ~1.0
+- [ ] Primary subject has OCEAN scores for all 5 dimensions
+- [ ] Primary subject has attachment style with anxiety and avoidance scores
+- [ ] Primary subject has at least 1 situational profile with facet deltas
+
+**Cognitive Schemas:**
+- [ ] Primary subject has at least 3 cognitive schemas across at least 2 schema types
+- [ ] Every cognitive schema node has `schema-type`, `Confidence`, and `Schemalike` trait
+
+**Identity:**
+- [ ] Every central-tier PERSON node has canonical first/last name
+- [ ] Every central-tier PERSON node has pronouns (subject/object/possessive/reflexive)
+
+**Behavioural Attractors:**
+- [ ] Primary subject has at least 2 behavioural attractors with trigger and response
+
+**Beliefs:**
+- [ ] At least 3 belief nodes in COGNITIVE subgraph for primary subject
+- [ ] Every belief node has `cognitive-kind` and `Confidence`
+
+**Cultural Context:**
+- [ ] At least 1 cultural context node in CULTURAL subgraph
+- [ ] Every cultural context node has at least 1 norm
+
+**Forward-looking (soft gates — warn, don't fail):**
+- [ ] Primary subject has moral foundation weights for all 6 dimensions
+- [ ] Primary subject has at least 1 defense mechanism identified
+- [ ] Primary subject has risk attitude assessed
+- [ ] Primary subject has at least 1 affinity domain scored
 
 ### 6.1b Entity Mention Coverage
 
@@ -1282,8 +1846,20 @@ Generate a coverage report showing:
 | **Reference Overlay** | |
 | Overlay entries | N / total entities (%) |
 | Entries with external links (Wikipedia/Wikidata) | N / total (%) |
+| **Personality** | |
+| PID-5 facets extracted | N / 25 |
+| Jungian functions extracted | N / 8 |
+| Situational profiles | N / 5 modes |
+| **Cognitive Schemas** | |
+| Schema nodes | N (by type) |
+| **Identity** | |
+| Central entities with identity | N / total central (%) |
+| **Forward-looking** | |
+| Moral foundations assessed | Yes/No |
+| Defense mechanisms identified | Count |
+| Affinity domains scored | N / 9 |
 | **Tier breakdown** | |
-| Central entities | Count, Phase 2a + 2b completion % |
+| Central entities | Count, Phase 2a + 2b + 3 completion % |
 | Supporting entities | Count, Phase 2a completion % |
 | Peripheral entities | Count (basic nodes only, no enrichment) |
 
@@ -1504,8 +2080,16 @@ period:     1934
 | Reflection | Yes | Level 1 reflection generated |
 | Mood | Yes | Snapshot recorded |
 | Gut Feeling | Yes | AVOID, intensity 0.85 |
+| SEC Agency | Yes | self-agency=0.1 (Frida didn't cause it), other-agency=0.95 (Diego and Cristina did) |
+| Goal Taxonomy | Yes | contentDomain: social-relating, motivationOrigin: intrinsic |
+| CAPS Training Labels | Yes | trust_betrayed:0.95 → ANTAGONISM+AVOIDANCE, social_threat:0.5 → AVOIDANCE |
+| Belief Entrenchment | N/A | First occurrence — no prior belief to revise |
+| Expectation-Violation | Yes | Strong violation — trusted sister, expected loyalty |
 
-**Completion: 16/16 (100%)**
+**Phase 3 items** (§4.17–§4.18, §4.25–§4.29) are assessed at entity level, not per passage. They require the full corpus context and are evaluated once for the primary subject after all passage-level enrichment completes.
+
+**Phase 2 passage-level completion: 21/21 (100%)**
+**Phase 3 items: assessed separately at entity level**
 
 ---
 
@@ -1638,15 +2222,20 @@ Value ranges:
 - PAD dimensions: [-1, +1]
 - SEC dimensions: [0, 1] (except conduciveness: [-1, +1])
 - Intensities: [0, 1]
-- OCC emotions: one of the 22 types (JOY, DISTRESS, HOPE, FEAR, SATISFACTION,
-  DISAPPOINTMENT, RELIEF, FEARS_CONFIRMED, PRIDE, SHAME, REPROACH, ADMIRATION,
-  GRATITUDE, ANGER, REMORSE, GRATIFICATION, HAPPY_FOR, PITY, RESENTMENT,
-  GLOATING, LOVE, HATE)
+- OCC emotions: one of the 23 types (JOY, DISTRESS, INTEREST, HOPE, FEAR,
+  SATISFACTION, DISAPPOINTMENT, RELIEF, FEARS_CONFIRMED, PRIDE, SHAME, REPROACH,
+  ADMIRATION, GRATITUDE, ANGER, REMORSE, GRATIFICATION, HAPPY_FOR, PITY,
+  RESENTMENT, GLOATING, LOVE, HATE)
 - Action tendencies: one of the 9 types (APPROACH, AVOIDANCE, ATTENDING, REJECTION,
   ANTAGONISM, INTERRUPTION, SUBMISSION, DOMINANCE, INDIFFERENCE)
 - Cognitive distortions: any of (all_or_nothing, catastrophizing, overgeneralization,
   mental_filter, disqualifying_positive, mind_reading, fortune_telling, magnification,
   emotional_reasoning, should_statements, labelling, personalization)
+- SEC agency (optional, for attribution episodes only):
+  self-agency [0, 1] — did the subject's own action cause this?
+  other-agency [0, 1] — did another person's action cause this?
+  Assess only when the passage involves attribution emotions (pride, shame, gratitude,
+  admiration, anger, reproach). Store as sec-self-agency and sec-other-agency attributes.
 
 Every value must have a justification. Low/neutral values are valid — they indicate
 emotional neutrality, not a gap.
@@ -1685,8 +2274,19 @@ Your job is to assess the entity-level cognitive dimensions that require full co
 - Drive profile (4 axes: curiosity, competence, affiliation, autonomy)
 - CAPS input activation patterns (which situations consistently activate which inputs?)
 - Goal system assessment (how do goals relate to each other and to the subject's drives?)
+  Include: contentDomain (from: morality-and-virtue, religion-and-spirituality,
+  self-actualisation, avoidance, social-relating, health, family,
+  mastery-and-competence, financial-and-occupational), contentSubdomain,
+  motivationOrigin (intrinsic/identified/introjected/external), clarity [0-1],
+  evidenceBasis
 - Reflection synthesis (what insights emerge from the pattern of experiences?)
-- Behavioural attractors (what recurring approach/avoidance patterns exist?)
+- Behavioural attractors (what recurring approach/avoidance patterns exist?
+  For each: name, description, trigger, response, strength [0-1])
+- Entity identity (canonical names, pronouns, preferred name forms, aliases, alter egos)
+- Relationship BDI (for each significant relationship: beliefs about the other,
+  desires regarding the relationship, intentions toward the other)
+- Belief extraction (core beliefs with cognitiveKind: belief/intention/judgment,
+  entity references, confidence)
 
 For the primary subject, also infer the disposition profile (5 axes).
 ```
@@ -1705,9 +2305,13 @@ Full context:
 Assess:
 1. Overall drive profile (baseline levels, not deltas)
 2. Recurring CAPS input patterns
-3. Goal system coherence
+3. Goal system coherence (with contentDomain, motivationOrigin, clarity, evidenceBasis)
 4. Reflection synthesis (level 1-2)
-5. Disposition profile (if primary subject)
+5. Behavioural attractors (recurring approach/avoidance patterns with triggers)
+6. Entity identity (canonical names, pronouns, preferred forms, aliases)
+7. Relationship BDI (for significant relationships: beliefs, desires, intentions)
+8. Core beliefs (with cognitiveKind, entity references, confidence)
+9. Disposition profile (if primary subject)
 ```
 
 **Expected output:**
@@ -1734,5 +2338,170 @@ Assess:
     "autonomy": { "value": 0.9, "justification": "..." },
     "conflictMode": { "value": 0.7, "justification": "..." }
   }
+}
+```
+
+### A.5 Phase 3: Personality Profile Extraction
+
+**System prompt:**
+
+```
+You are a personality psychologist assessing a biographical subject across multiple
+validated frameworks. For EACH framework, provide your assessment with specific
+biographical evidence citations. Assess independently — do not let one framework's
+result bias another.
+
+Frameworks to assess:
+1. OCEAN / Big Five (5 dimensions, 0.0–1.0 each)
+2. MBTI (one of 16 types)
+3. Jungian cognitive function stack (8 functions with weights summing to ~1.0,
+   top 4: dominant ~0.35, auxiliary ~0.20, tertiary ~0.15, inferior ~0.10)
+4. Enneagram (type 1–9 + optional wing)
+5. DISC (primary + optional secondary quadrant)
+6. Belbin team roles (primary + optional secondary)
+7. Thomas-Kilmann conflict mode (primary style)
+8. SDI — Strength Deployment Inventory (primary motivational value)
+9. AMPD — DSM-5 Alternative Model (25 PID-5 facets, 0–100, 50 = population average):
+   callousness, manipulativeness, grandiosity, deceitfulness, attention-seeking,
+   hostility, suspiciousness, intimacy-avoidance, emotional-lability, anxiousness,
+   risk-taking, impulsivity, withdrawal, anhedonia, depressivity, perseveration,
+   rigid-perfectionism, distractibility, separation-insecurity, restricted-affectivity,
+   irresponsibility, cognitive-perceptual-dysregulation, eccentricity, submissiveness,
+   unusual-beliefs
+10. Attachment style (secure/anxious-preoccupied/dismissive-avoidant/fearful-avoidant
+    + anxiety 0–1 + avoidance 0–1)
+11. Locus of control (internal/external, general + per domain)
+12. Archetypes — Hartwell & Chen taxonomy (primary, secondary, optional tertiary
+    from 48 sub-archetypes across 12 families)
+13. Published assessments (if known from academic literature — note but assess
+    independently)
+
+Additionally assess:
+- Situational personality profiles: for each of 5 modes (stress, flow,
+  social_collaborative, social_competitive, social_hierarchical), identify
+  which AMPD facets shift and by how much (integer deltas, range [-50, +50]).
+  Only include modes and facets with clear biographical evidence.
+- Moral foundations (Haidt): 6 dimensions [0, 1] — care, fairness, loyalty,
+  authority, sanctity, liberty
+- Defense mechanisms (Vaillant): primary + secondary mechanisms, maturity level 1–4
+- Risk attitude: loss_aversion_magnitude [0, 1], reference_point_sensitivity [0, 1]
+- Affinity profile: domain preferences from (morality-and-virtue,
+  religion-and-spirituality, self-actualisation, avoidance, social-relating,
+  health, family, mastery-and-competence, financial-and-occupational),
+  each [0, 1]
+
+Respond with JSON only.
+```
+
+**User prompt:**
+
+```
+Subject: {{subjectName}}
+
+Full corpus context:
+- All memories ({{memoryCount}} total): {{memorySummary}}
+- All edges: {{edgeList}}
+- All Phase 2a + 2b enrichments: {{enrichmentSummary}}
+- Biographical timeline: {{timeline}}
+
+Assess all frameworks, situational profiles, and forward-looking dimensions.
+```
+
+**Expected output:**
+
+```json
+{
+  "frameworks": {
+    "ocean": {"openness": 0.8, "conscientiousness": 0.4, ...},
+    "mbti": {"type": "INFP"},
+    "jungian_stack": [{"function": "fi", "weight": 0.35}, ...],
+    "enneagram": {"type": "type-4", "wing": "5"},
+    "ampd": {"callousness": 25, "emotional-lability": 72, ...},
+    "attachment": {"style": "fearful-avoidant", "anxiety": 0.7, "avoidance": 0.6}
+  },
+  "archetypes": [{"rank": 1, "family": "creator", "sub_archetype": "artist"}],
+  "situational_profiles": [
+    {"mode": "stress", "facet_deltas": {"anxiousness": 15, "emotional-lability": 12}}
+  ],
+  "moral_foundations": {"care": 0.9, "fairness": 0.7, "loyalty": 0.4, ...},
+  "defense_mechanisms": {"primary": "sublimation", "maturity": 4},
+  "risk_attitude": {"loss_aversion": 0.6, "reference_point_sensitivity": 0.7},
+  "affinity_profile": {"self-actualisation": 0.9, "social-relating": 0.7, ...}
+}
+```
+
+### A.6 Phase 3: Cognitive Schema Extraction
+
+**System prompt:**
+
+```
+You are a cognitive psychologist identifying recurring psychological patterns in a
+biographical subject's life. Extract cognitive schemas — stable mental structures
+that organise experience, bias perception, and guide behaviour.
+
+Schema types to identify:
+1. formative — foundational schemas from childhood/adolescence that persist into
+   adulthood (e.g., "abandonment leads to self-reliance")
+2. distortion-tendency — systematic biases in thinking (e.g., tendency toward
+   catastrophizing under medical stress)
+3. appraisal-bias — consistent patterns in how events are evaluated (e.g.,
+   "creative challenges are appraised as high-relevance, high-controllability")
+4. drive-narrative — recurring motivational themes (e.g., "autonomy is non-negotiable
+   and worth any relational cost")
+5. behavioural-pattern — stable response patterns to recurring situations (e.g.,
+   "betrayal triggers creative transformation, not withdrawal")
+
+For each schema:
+- text: a concise description of the schema (1-2 sentences)
+- confidence: how confident you are this schema exists [0, 1]
+- origin: STATED (subject explicitly articulated it), INFERRED (clear from pattern),
+  or SPECULATED (plausible but limited evidence)
+- relatedSchemas: IDs of other schemas this one connects to
+- properties: any additional structured attributes
+
+Respond with JSON only.
+```
+
+**User prompt:**
+
+```
+Subject: {{subjectName}}
+
+Full context:
+- Memories by domain: {{domainSummary}}
+- Phase 2a enrichments (PAD, OCC, SEC patterns): {{enrichmentPatterns}}
+- Graph structure: {{graphSummary}}
+- Behavioural attractors identified: {{attractors}}
+- Personality profile: {{personalityProfile}}
+
+Extract cognitive schemas across all 5 types. Minimum 3 schemas, no maximum.
+Focus on schemas with cross-episode evidence — a schema appearing once is an
+observation, not a schema.
+```
+
+**Expected output:**
+
+```json
+{
+  "schemas": [
+    {
+      "id": "schema-001",
+      "schemaType": "formative",
+      "text": "Physical suffering is inseparable from creative expression — pain is the medium, not the obstacle.",
+      "confidence": 0.85,
+      "origin": "INFERRED",
+      "relatedSchemas": ["schema-003"],
+      "properties": {"developmental-period": "adolescence", "trigger": "bus accident 1925"}
+    },
+    {
+      "id": "schema-002",
+      "schemaType": "behavioural-pattern",
+      "text": "Betrayal triggers creative transformation — the response to relational destruction is artistic construction.",
+      "confidence": 0.90,
+      "origin": "INFERRED",
+      "relatedSchemas": ["schema-001"],
+      "properties": {"trigger": "betrayal", "response": "artistic-output"}
+    }
+  ]
 }
 ```
