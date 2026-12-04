@@ -60,7 +60,9 @@ class S04ShockRecoveryTest {
     static DetectionResult detectNow(LongRunPipeline p) {
         var app = p.appraisal();
         var mood = p.mood.currentMood(AGENT, LongRunPipeline.TENANT).orElseThrow();
-        var settled = p.core.regulationParticipant().settledSituation(AGENT, LongRunPipeline.TENANT);
+        var settled = p.core.settlementParticipant() != null
+                ? p.core.settlementParticipant().currentSettlement(AGENT, LongRunPipeline.TENANT)
+                : java.util.Optional.<io.casehub.neocortex.cognition.settlement.TickCapsSettlement>empty();
         var evidence = SituationalEvidence.builder()
                 .capsMediating(settled.map(s -> s.activations()).orElse(java.util.Map.of()))
                 .capsRest(settled.map(s -> s.rest()).orElse(java.util.Map.of()))

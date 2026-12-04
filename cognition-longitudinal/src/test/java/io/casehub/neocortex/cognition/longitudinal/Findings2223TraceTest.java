@@ -114,11 +114,12 @@ class Findings2223TraceTest {
                 String used = log.size() > logBefore ? String.join("|", log.subList(logBefore, log.size())) : "none";
                 logBefore = log.size();
                 var r = rp.currentResult(AGENT, LongRunPipeline.TENANT).orElse(null);
-                var settled = rp.settledSituation(AGENT, LongRunPipeline.TENANT).orElse(null);
+                var sp = p.core.settlementParticipant();
+                var settled = sp != null ? sp.currentSettlement(AGENT, LongRunPipeline.TENANT).orElse(null) : null;
                 String strengths = "";
                 if (settled != null) {
                     var m = EmotionRegulationTickParticipant.class.getDeclaredMethod("regulationStrengths",
-                            EmotionRegulationTickParticipant.SettledSituation.class);
+                            io.casehub.neocortex.cognition.settlement.TickCapsSettlement.class);
                     m.setAccessible(true);
                     @SuppressWarnings("unchecked")
                     var s = (Map<String, Double>) m.invoke(rp, settled);
