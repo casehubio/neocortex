@@ -434,7 +434,7 @@ public class EmotionRegulationTickParticipant implements CognitionTickParticipan
             capsInputActivations = settlement.inputs();
             var strengths = regulationStrengths(settlement);
             double top = strengths.values().stream().mapToDouble(Double::doubleValue).max().orElse(0.0);
-            if (top >= cascadeConfig.regulationConfidenceThreshold()) {
+            if (top >= cascadeConfig.regulationConfidenceThreshold() && capsState != null) {
                 double u = RegulationChoice.draw(context.agentId(), context.tenantId(), capsState.generation());
                 String chosen = RegulationChoice.choose(strengths, cascadeConfig.regulationChoiceTemperature(), u);
                 if (chosen != null) {
