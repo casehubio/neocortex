@@ -133,8 +133,10 @@ public class BehavioralPromptSection implements CognitionPromptRenderer {
                                              io.casehub.neocortex.mindmap.intelligence.consolidation.BehavioralSynthesisPhase.SITUATION_FINGERPRINT)
                                      .orElse(null);
 
+            double contextOutcomeEma = node.property("context-outcome-ema")
+                    .map(Double::parseDouble).orElse(1.0);
             double reliability = HabitReliabilityComputer.compute(
-                    currentVector, fingerprint, sourceCount, strength, arousal, effectiveConfig);
+                    currentVector, fingerprint, sourceCount, strength, arousal, effectiveConfig, contextOutcomeEma);
 
             if (reliability >= effectiveConfig.pullBand()) {
                 Double existing = reliabilities.get(capsNodeId);
