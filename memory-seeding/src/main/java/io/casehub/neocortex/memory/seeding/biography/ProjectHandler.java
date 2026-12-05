@@ -1,6 +1,7 @@
 package io.casehub.neocortex.memory.seeding.biography;
 
 import io.casehub.neocortex.cognitive.Confidence;
+import io.casehub.neocortex.mindmap.EdgeInput;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -50,6 +51,16 @@ public class ProjectHandler implements BiographyHandler {
                     .withProvenance("biographical-import")
                     .withProperties(props),
                 tenantId);
+            if (entry.activityRefs() != null) {
+                for (String activityRef : entry.activityRefs()) {
+                    String targetId = AssociationProcessor.resolveAcrossSubgraphs(activityRef, store, tenantId);
+                    if (targetId != null) {
+                        store.addEdge(EdgeInput.of(nodeId, targetId, "associated-with")
+                            .withProvenance("biographical-import"), tenantId);
+                    }
+                }
+            }
+
             AssociationProcessor.process(entry.associations(), nodeId, store, tenantId, clock.instant());
         }
     }

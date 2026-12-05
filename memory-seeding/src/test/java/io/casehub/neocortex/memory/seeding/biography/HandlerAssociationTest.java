@@ -60,6 +60,40 @@ class HandlerAssociationTest {
     }
 
     @Test
+    void projectHandlerWiresActivityRefs() {
+        setupTargetNode("Morning Walk", SubgraphTypes.ACTIVITY);
+        var handler = new ProjectHandler(store);
+
+        var entry = new ProjectEntry("proj-2", null, "Wellness Project",
+            "A health initiative", List.of("Morning Walk"), null, null);
+
+        handler.handle(profileWithProjects(List.of(entry)), AGENT, TENANT);
+
+        var projectNodes = store.search(
+            MindMapQuery.of(TENANT, 10).withType(SubgraphTypes.PROJECT));
+        assertThat(projectNodes).hasSize(1);
+        var edges = store.neighbors(projectNodes.getFirst().id(), TENANT);
+        assertThat(edges).anyMatch(e -> e.edgeType().equals("associated-with"));
+    }
+
+    @Test
+    void projectHandlerSkipsUnresolvableActivityRefs() {
+        store = new InMemoryMindMapStore();
+        var handler = new ProjectHandler(store);
+
+        var entry = new ProjectEntry("proj-3", null, "Solo Project",
+            null, List.of("Nonexistent Activity"), null, null);
+
+        handler.handle(profileWithProjects(List.of(entry)), AGENT, TENANT);
+
+        var projectNodes = store.search(
+            MindMapQuery.of(TENANT, 10).withType(SubgraphTypes.PROJECT));
+        assertThat(projectNodes).hasSize(1);
+        var edges = store.neighbors(projectNodes.getFirst().id(), TENANT);
+        assertThat(edges).isEmpty();
+    }
+
+    @Test
     void culturalContextHandlerProcessesAssociations() {
         setupTargetNode("Mexico", SubgraphTypes.PLACE);
         var handler = new CulturalContextHandler(store);
