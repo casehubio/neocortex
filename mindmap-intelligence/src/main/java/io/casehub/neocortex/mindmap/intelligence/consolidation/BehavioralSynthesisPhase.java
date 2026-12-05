@@ -324,11 +324,23 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                     List<String> nodeNames = partition.stream()
                                                       .map(nc -> nc.node().name()).toList();
 
+                    double partitionOutcomeEma = outcomeFeedbackEnabled
+                        ? store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                       .withPropertyFilter("agent-id", agentId)
+                                       .withPropertyFilter("dominant-input", dominantInput))
+                               .stream()
+                               .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
+                               .flatMap(n -> n.property(CONTEXT_OUTCOME_EMA).stream())
+                               .mapToDouble(Double::parseDouble)
+                               .min().orElse(1.0)
+                        : 1.0;
+
                     for (CapsAttractor attractor : result.attractors()) {
                         createOrStrengthenAttractor(
                                 tenantId, behavioralSgId, agentId, attractor,
                                 existingAttractors, nodeNames, dominantInput,
-                                result.convergence(), allPerExperienceActivations);
+                                result.convergence(), allPerExperienceActivations,
+                                partitionOutcomeEma);
                     }
 
                     if (displacementDecay < 1.0 && !dominantInput.isEmpty()) {
@@ -367,20 +379,40 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                         }
                     }
 
+                    CbrOutcome partitionOutcome = ClassificationOutcomeEvaluator.evaluate(
+                            result, clock.instant());
+
                     if (cbrRecordStore != null) {
-                        CbrOutcome outcome = ClassificationOutcomeEvaluator.evaluate(
-                                result, clock.instant());
                         Double effectiveLR = resolveEffectiveCbrLearningRate(tenantId, agentId);
                         for (NodeClassification nc : partition) {
                             if (nc.caseId() != null) {
                                 try {
-                                    cbrRecordStore.recordOutcome(nc.caseId(), outcome, tenantId, effectiveLR);
+                                    cbrRecordStore.recordOutcome(nc.caseId(), partitionOutcome, tenantId, effectiveLR);
                                 } catch (Exception e) {
                                     LOG.log(Level.FINE,
                                             "Failed to record outcome for case " + nc.caseId(), e);
                                 }
                             }
                         }
+                    }
+
+                    if (outcomeFeedbackEnabled) {
+                        double successRate = partitionOutcome.successRate();
+                        store.search(MindMapQuery.of(tenantId, 2000).withType(SubgraphTypes.BEHAVIORAL)
+                                     .withPropertyFilter("agent-id", agentId)
+                                     .withPropertyFilter("dominant-input", dominantInput))
+                             .stream()
+                             .filter(n -> n.traits().contains(CAPS_GENERATED_TRAIT))
+                             .forEach(n -> {
+                                 double oldEma = n.property(CONTEXT_OUTCOME_EMA)
+                                                  .map(Double::parseDouble).orElse(1.0);
+                                 double newEma = oldEma * outcomeEmaRetention
+                                                 + successRate * (1 - outcomeEmaRetention);
+                                 store.updateNode(n.id(),
+                                     NodeUpdate.empty().withPropertiesToSet(
+                                         Map.of(CONTEXT_OUTCOME_EMA, String.valueOf(newEma))),
+                                     tenantId);
+                             });
                     }
                 }
 
@@ -431,7 +463,8 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                              List<String> sourceNodeNames,
                                              String dominantInput,
                                              ConvergenceType convergence,
-                                             List<Map<String, Double>> perExperienceActivations) {
+                                             List<Map<String, Double>> perExperienceActivations,
+                                             double outcomeEma) {
         Map<String, Double> fingerprintVector = computeFingerprintVector(dominantInput, perExperienceActivations);
 
         Optional<MindMapNode> existing = store.search(
@@ -450,8 +483,11 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
                                    .map(Integer::parseInt).orElse(0);
             double reinforcementBoost = Math.min(reinforcementBoostCap, Math.log1p(currentCount) / Math.log1p(reinforcementScale));
             double boostedStrength    = Math.min(1.0, attractor.strength() * (1 + reinforcementBoost));
+            double outcomeModulation = outcomeFeedbackEnabled
+                ? cautionFloor + outcomeEma * (1 - cautionFloor) : 1.0;
+            double modulatedStrength = boostedStrength * outcomeModulation;
             double newStrength = Math.min(1.0,
-                                          currentStrength * emaRetention + boostedStrength * (1 - emaRetention));
+                                          currentStrength * emaRetention + modulatedStrength * (1 - emaRetention));
 
             String currentNames = node.property("source-names").orElse("");
 

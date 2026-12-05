@@ -642,6 +642,129 @@ class BehavioralSynthesisPhaseTest {
         assertThat(recordingStore.recordedOutcomes).isEmpty();
     }
 
+    @Test
+    void outcomeFeedback_badOutcomesSlowFormation() {
+        // Run 5 passes WITHOUT outcome feedback to establish baseline strength
+        for (int i = 1; i <= 5; i++) {
+            store.addNode(NodeInput.of("Baseline experience " + i, cognitiveSubgraphId)
+                                   .withProperties(Map.of(
+                                           "source-memory-id", "mem-base-" + i,
+                                           "agent-id", AGENT,
+                                           "event-type", "observation",
+                                           "graduation-score", "0.7")),
+                          TENANT);
+            phase.run(TENANT, List.of());
+        }
+        List<MindMapNode> baselineBehavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(baselineBehavioral).hasSize(1);
+        double baselineStrength = Double.parseDouble(
+                baselineBehavioral.getFirst().property("strength").orElse("0"));
+
+        // Now create a FRESH store with outcome feedback enabled
+        var store2  = new InMemoryMindMapStore();
+        var engine2 = new StubCapsEngine();
+        engine2.initializeAgent(TENANT, AGENT,
+                                new io.casehub.neocortex.cognitive.index.DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "compromising"));
+        var cogSg2 = store2.createSubgraph(new SubgraphInput("Cognitive", SubgraphTypes.COGNITIVE, null), TENANT);
+
+        var feedbackPhase = new BehavioralSynthesisPhase(store2, engine2,
+                                                         (desc, meta, ctx) -> new ClassificationResult(List.of(new SituationActivation("reward", 0.8))),
+                                                         20);
+        feedbackPhase.setOutcomeFeedback(true, 0.8, 0.5);
+
+        // First pass: creates the BEHAVIORAL node naturally
+        store2.addNode(NodeInput.of("Feedback seed", cogSg2)
+                                .withProperties(Map.of(
+                                        "source-memory-id", "mem-fb-seed",
+                                        "agent-id", AGENT,
+                                        "event-type", "observation",
+                                        "graduation-score", "0.7")),
+                       TENANT);
+        feedbackPhase.run(TENANT, List.of());
+
+        // Set bad outcome EMA on the created node
+        List<MindMapNode> created = store2.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(created).hasSize(1);
+        store2.updateNode(created.getFirst().id(),
+                          io.casehub.neocortex.mindmap.NodeUpdate.empty().withPropertiesToSet(
+                                  Map.of("context-outcome-ema", "0.2")),
+                          TENANT);
+
+        // Run 4 more passes with the bad EMA
+        for (int i = 1; i <= 4; i++) {
+            store2.addNode(NodeInput.of("Feedback experience " + i, cogSg2)
+                                    .withProperties(Map.of(
+                                            "source-memory-id", "mem-fb-" + i,
+                                            "agent-id", AGENT,
+                                            "event-type", "observation",
+                                            "graduation-score", "0.7")),
+                           TENANT);
+            feedbackPhase.run(TENANT, List.of());
+        }
+        List<MindMapNode> feedbackBehavioral = store2.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(feedbackBehavioral).hasSize(1);
+        double feedbackStrength = Double.parseDouble(
+                feedbackBehavioral.getFirst().property("strength").orElse("0"));
+
+        assertThat(feedbackStrength)
+                .as("Bad outcome EMA (0.2) should produce lower strength than baseline (no feedback)")
+                .isLessThan(baselineStrength);
+    }
+
+    @Test
+    void outcomeFeedback_disabledToggle_noEmaWrite() {
+        store.addNode(NodeInput.of("Experience without feedback", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-nofb",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        phase.run(TENANT, List.of());
+
+        List<MindMapNode> behavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(behavioral).isNotEmpty();
+        assertThat(behavioral.getFirst().property(BehavioralSynthesisPhase.CONTEXT_OUTCOME_EMA))
+                .as("Toggle disabled: no context-outcome-ema should be written")
+                .isEmpty();
+    }
+
+    @Test
+    void outcomeFeedback_enabledToggle_writesEma() {
+        var feedbackPhase = new BehavioralSynthesisPhase(store, capsEngine,
+                                                         (desc, meta, ctx) -> new ClassificationResult(
+                                                                 List.of(new SituationActivation("reward", 0.8)), "case-1"),
+                                                         20, new RecordingCbrStore());
+        feedbackPhase.setOutcomeFeedback(true, 0.8, 0.5);
+
+        store.addNode(NodeInput.of("Experience with feedback", cognitiveSubgraphId)
+                               .withProperties(Map.of(
+                                       "source-memory-id", "mem-fb1",
+                                       "agent-id", AGENT,
+                                       "event-type", "observation",
+                                       "graduation-score", "0.7")),
+                      TENANT);
+
+        feedbackPhase.run(TENANT, List.of());
+
+        List<MindMapNode> behavioral = store.search(
+                MindMapQuery.of(TENANT, 100).withType(SubgraphTypes.BEHAVIORAL));
+        assertThat(behavioral).isNotEmpty();
+        assertThat(behavioral.getFirst().property(BehavioralSynthesisPhase.CONTEXT_OUTCOME_EMA))
+                .as("Toggle enabled: context-outcome-ema should be written")
+                .isPresent();
+        double ema = Double.parseDouble(
+                behavioral.getFirst().property(BehavioralSynthesisPhase.CONTEXT_OUTCOME_EMA).orElse("0"));
+        assertThat(ema).as("First write should be close to 1.0 (optimistic prior EMA-updated with outcome)")
+                       .isGreaterThan(0.5);
+    }
+
+
     record RecordedOutcome(String caseId, CbrOutcome outcome, String tenantId) {}
 
     static class RecordingCbrStore extends InMemoryCbrRecordStore {
