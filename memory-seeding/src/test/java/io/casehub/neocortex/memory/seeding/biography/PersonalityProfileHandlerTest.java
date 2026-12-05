@@ -235,6 +235,64 @@ class PersonalityProfileHandlerTest {
             List.of(entry), List.of());
     }
 
+    @Test
+    void writesReconciliationProperties() {
+        var store = new InMemoryMindMapStore();
+        var handler = new PersonalityProfileHandler(store, true);
+
+        var subgraph = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, TENANT);
+        store.addNode(NodeInput.of("Frida Kahlo", subgraph).withProvenance("test"), TENANT);
+
+        var disagreement = new PersonalityProfileEntry.Disagreement(
+            "OCEAN", "0.85", "0.70", "openness",
+            "highly creative artistic output", "published norm scores", "retained extracted");
+        var recon = new PersonalityProfileEntry.Reconciliation(
+            List.of("Herrera 1983", "Zamora 1990"), List.of(disagreement));
+
+        var entry = new PersonalityProfileEntry("pp-1", "Frida Kahlo",
+            null, null, null, recon, List.of(), List.of());
+
+        handler.handle(new BiographyProfile(AGENT, TENANT,
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(entry), List.of()), AGENT, TENANT);
+
+        var node = store.resolveNode("Frida Kahlo", subgraph, TENANT);
+        assertThat(node.properties())
+            .containsEntry("reconciliation-published-sources", "Herrera 1983,Zamora 1990")
+            .containsEntry("reconciliation-disagreement-0-framework", "OCEAN")
+            .containsEntry("reconciliation-disagreement-0-axis", "openness")
+            .containsEntry("reconciliation-disagreement-0-extracted", "0.85")
+            .containsEntry("reconciliation-disagreement-0-published", "0.70")
+            .containsEntry("reconciliation-disagreement-0-resolution", "retained extracted");
+    }
+
+    @Test
+    void writesInconsistencies() {
+        var store = new InMemoryMindMapStore();
+        var handler = new PersonalityProfileHandler(store, true);
+
+        var subgraph = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, TENANT);
+        store.addNode(NodeInput.of("Frida Kahlo", subgraph).withProvenance("test"), TENANT);
+
+        var entry = new PersonalityProfileEntry("pp-1", "Frida Kahlo",
+            null, null, null, null,
+            List.of("OCEAN neuroticism conflicts with attachment stability",
+                     "Enneagram wing inconsistent with DISC profile"),
+            List.of());
+
+        handler.handle(new BiographyProfile(AGENT, TENANT,
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(entry), List.of()), AGENT, TENANT);
+
+        var node = store.resolveNode("Frida Kahlo", subgraph, TENANT);
+        assertThat(node.properties()).containsEntry("personality-inconsistencies",
+            "OCEAN neuroticism conflicts with attachment stability,Enneagram wing inconsistent with DISC profile");
+    }
+
     private BiographyProfile buildProfileWithPhaseSalience() {
         var archetypes = List.of(
                 new PersonalityProfileEntry.ArchetypeSelection(1, "creator", "artist",

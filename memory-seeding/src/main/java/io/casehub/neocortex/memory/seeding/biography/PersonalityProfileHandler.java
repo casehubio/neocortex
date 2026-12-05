@@ -35,6 +35,10 @@ public class PersonalityProfileHandler implements BiographyHandler {
             writeArchetypes(entry.archetypes(), props);
             writeDisposition(entry.disposition(), props);
             writeSituationalProfiles(entry.situationalProfiles(), props);
+            writeReconciliation(entry.reconciliation(), props);
+            if (entry.inconsistencies() != null && !entry.inconsistencies().isEmpty()) {
+                props.put("personality-inconsistencies", String.join(",", entry.inconsistencies()));
+            }
 
             if (!props.isEmpty()) {
                 store.updateNode(nodeId, NodeUpdate.empty().withPropertiesToSet(props), tenantId);
@@ -171,6 +175,25 @@ public class PersonalityProfileHandler implements BiographyHandler {
         }
     }
 
+
+    private void writeReconciliation(PersonalityProfileEntry.Reconciliation recon,
+                                      HashMap<String, String> props) {
+        if (recon == null) return;
+
+        if (!recon.publishedSources().isEmpty()) {
+            props.put("reconciliation-published-sources", String.join(",", recon.publishedSources()));
+        }
+
+        for (int i = 0; i < recon.disagreements().size(); i++) {
+            var d = recon.disagreements().get(i);
+            String prefix = "reconciliation-disagreement-" + i;
+            if (d.framework() != null) props.put(prefix + "-framework", d.framework());
+            if (d.axis() != null) props.put(prefix + "-axis", d.axis());
+            if (d.extracted() != null) props.put(prefix + "-extracted", d.extracted());
+            if (d.published() != null) props.put(prefix + "-published", d.published());
+            if (d.resolution() != null) props.put(prefix + "-resolution", d.resolution());
+        }
+    }
 
     private void putIfNonNull(HashMap<String, String> props, String key, Number value) {
         if (value != null) props.put(key, String.valueOf(value));
