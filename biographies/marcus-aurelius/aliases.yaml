@@ -1,0 +1,21 @@
+# Entity name aliases for Marcus Aurelius biography corpus.
+# Maps dangling edge endpoint names to canonical node names.
+# Used by assemble_corpus.py during edge resolution.
+
+# Short name → canonical
+"Marcus": "Marcus Aurelius"
+"Antoninus": "Antoninus Pius"
+"Verus": "Lucius Verus"
+"Faustina": "Faustina the Younger"
+"Commodus": "Lucius Aurelius Commodus"
+"Rusticus": "Junius Rusticus"
+"Fronto": "Marcus Cornelius Fronto"
+"Cassius": "Avidius Cassius"
+
+# Variant → canonical
+"Apollonius": "Apollonius of Chalcedon"
+"Sextus": "Sextus of Chaeronea"
+"Alexander": "Alexander of Cotiaeum"
+"Epictetus": "Epictetus"
+"Hadrian": "Emperor Hadrian"
+"Natalia": "Natalia Sedova"
