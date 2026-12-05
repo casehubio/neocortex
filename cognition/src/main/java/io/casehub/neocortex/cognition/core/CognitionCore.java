@@ -788,21 +788,18 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         // insult is felt less each time but is still an insult; reading the faded felt valence
         // counted it as neutral once it fell inside the band, and familiarity grew with each
         // further insult (long-run audit, finding 9).
-        Double conduciveness = appraisalParticipant == null ? null
-                : appraisalParticipant.freshResult(agentId, tenantId)
-                                      .map(r -> r.secDimensions().get(io.casehub.neocortex.cognition.appraisal.SecDimensions.CONDUCIVENESS))
-                                      .filter(Double::isFinite)
-                                      .orElse(null);
+        var freshAppraisal = appraisalParticipant == null ? java.util.Optional.<io.casehub.neocortex.cognition.appraisal.AppraisalResult>empty()
+                : appraisalParticipant.freshResult(agentId, tenantId);
+        Double conduciveness = freshAppraisal
+                .map(r -> r.secDimensions().get(io.casehub.neocortex.cognition.appraisal.SecDimensions.CONDUCIVENESS))
+                .filter(Double::isFinite)
+                .orElse(null);
         if (conduciveness != null) {
             pleasure = conduciveness;
         } else if (delta != null) {
             pleasure = delta[0];
-        } else if (appraisalParticipant != null
-                   && appraisalParticipant.freshResult(agentId, tenantId).isPresent()) {
-            // Fresh appraisal exists but had no finite conduciveness: derive from its emotions.
-            var emotions = appraisalParticipant.freshResult(agentId, tenantId)
-                                               .map(io.casehub.neocortex.cognition.appraisal.AppraisalResult::emotions)
-                                               .orElse(List.of());
+        } else if (freshAppraisal.isPresent()) {
+            var emotions = freshAppraisal.get().emotions();
             double total = emotions.stream().mapToDouble(e -> e.intensity()).sum();
             if (total > 0) {
                 pleasure = emotions.stream().mapToDouble(e -> e.intensity() * e.pad().pleasure()).sum() / total;
