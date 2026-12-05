@@ -104,6 +104,44 @@ class HandlerAssociationTest {
     }
 
     @Test
+    void activityHandlerWiresParticipantRole() {
+        setupTargetNode("Frida Kahlo", SubgraphTypes.PERSON);
+        var handler = new ActivityHandler(store);
+
+        var participant = new ActivityEntry.Participant("Frida Kahlo", "organizer");
+        var entry = new ActivityEntry("act-2", null, "Art Show", null, null,
+            null, List.of(participant), null, null);
+
+        handler.handle(profileWithActivities(List.of(entry)), AGENT, TENANT);
+
+        var activityNodes = store.search(
+            MindMapQuery.of(TENANT, 10).withType(SubgraphTypes.ACTIVITY));
+        assertThat(activityNodes).hasSize(1);
+        var edges = store.neighbors(activityNodes.getFirst().id(), TENANT);
+        assertThat(edges).anyMatch(e ->
+            e.edgeType().equals("participated") && e.property("role").orElse("").equals("organizer"));
+    }
+
+    @Test
+    void activityHandlerSkipsNullRole() {
+        setupTargetNode("Frida Kahlo", SubgraphTypes.PERSON);
+        var handler = new ActivityHandler(store);
+
+        var participant = new ActivityEntry.Participant("Frida Kahlo", null);
+        var entry = new ActivityEntry("act-3", null, "Gallery Visit", null, null,
+            null, List.of(participant), null, null);
+
+        handler.handle(profileWithActivities(List.of(entry)), AGENT, TENANT);
+
+        var activityNodes = store.search(
+            MindMapQuery.of(TENANT, 10).withType(SubgraphTypes.ACTIVITY));
+        assertThat(activityNodes).hasSize(1);
+        var edges = store.neighbors(activityNodes.getFirst().id(), TENANT);
+        assertThat(edges).anyMatch(e ->
+            e.edgeType().equals("participated") && e.property("role").isEmpty());
+    }
+
+    @Test
     void culturalContextHandlerProcessesAssociations() {
         setupTargetNode("Mexico", SubgraphTypes.PLACE);
         var handler = new CulturalContextHandler(store);

@@ -61,8 +61,10 @@ public class ActivityHandler implements BiographyHandler {
                 String personSubgraphId = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, tenantId);
                 for (var participant : entry.participants()) {
                     String personId = resolveOrCreate(participant.entityRef(), personSubgraphId, tenantId);
-                    store.addEdge(EdgeInput.of(personId, activityId, "participated")
-                        .withProvenance("biographical-import"), tenantId);
+                    var edge = EdgeInput.of(personId, activityId, "participated")
+                        .withProvenance("biographical-import");
+                    if (participant.role() != null) edge = edge.withProperty("role", participant.role());
+                    store.addEdge(edge, tenantId);
                 }
             }
 
