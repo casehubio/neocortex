@@ -34,6 +34,13 @@ public class DispositionProfileHandler implements BiographyHandler {
             if (entry.riskAppetite() != null) props.put("disposition-riskAppetite", entry.riskAppetite());
             if (entry.autonomy() != null) props.put("disposition-autonomy", entry.autonomy());
             if (entry.conflictMode() != null) props.put("disposition-conflictMode", entry.conflictMode());
+            if (entry.dispositionProfile() != null) {
+                for (var term : entry.dispositionProfile()) {
+                    if (term.function() != null && term.weight() != null) {
+                        props.put("jungian-function-" + term.function(), String.valueOf(term.weight()));
+                    }
+                }
+            }
             props.put("provenance", "biographical-import");
 
             if (props.size() > 1) { // more than just "provenance"
