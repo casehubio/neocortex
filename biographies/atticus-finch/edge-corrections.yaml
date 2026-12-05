@@ -1,0 +1,7 @@
+# Factual edge corrections for Atticus Finch biography corpus.
+# Applied by assemble_corpus.py during edge correction pass.
+#
+# Each entry specifies a pattern to match and the correction to apply.
+# 'action' can be: retype (change edge type), remove (delete edge)
+#
+# No corrections needed yet — populate after initial extraction run.

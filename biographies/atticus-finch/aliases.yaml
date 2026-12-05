@@ -1,0 +1,29 @@
+# Entity name aliases for Atticus Finch biography corpus.
+# Maps dangling edge endpoint names to canonical node names.
+# Used by assemble_corpus.py during edge resolution.
+
+# Short name → full name
+"Scout": "Jean Louise Finch"
+"Jean Louise": "Jean Louise Finch"
+"Jem": "Jeremy Atticus Finch"
+"Jeremy": "Jeremy Atticus Finch"
+"Boo": "Arthur Radley"
+"Boo Radley": "Arthur Radley"
+"Cal": "Calpurnia"
+"Dill": "Charles Baker Harris"
+"Miss Maudie": "Maudie Atkinson"
+"Tom": "Tom Robinson"
+"Aunt Alexandra": "Alexandra Hancock"
+"Alexandra": "Alexandra Hancock"
+
+# Title variants
+"Mr Finch": "Atticus Finch"
+"Mr. Finch": "Atticus Finch"
+"One-Shot Finch": "Atticus Finch"
+
+# Full name variants
+"Bob Ewell": "Robert E. Lee Ewell"
+"Mayella Ewell": "Mayella Ewell"
+"Walter Cunningham": "Walter Cunningham Sr."
+"Heck Tate": "Sheriff Heck Tate"
+"Mrs Dubose": "Henry Lafayette Dubose"
