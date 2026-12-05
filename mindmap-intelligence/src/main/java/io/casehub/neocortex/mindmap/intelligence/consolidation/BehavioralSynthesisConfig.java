@@ -46,4 +46,14 @@ public interface BehavioralSynthesisConfig {
     @WithDefault("0.95")
     double displacementDecay();
 
+    @WithDefault("false")
+    boolean outcomeFeedbackEnabled();
+
+    @WithDefault("0.8")
+    double outcomeEmaRetention();
+
+    @WithDefault("0.5")
+    double cautionFloor();
+
+
 }

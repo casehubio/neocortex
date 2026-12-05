@@ -85,6 +85,10 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     private final java.util.Set<String> pid5FacetSet;
     private final io.casehub.neocortex.cognition.situational.SituationalSnapshotAccessor snapshotAccessor;
     private final io.casehub.neocortex.cognition.dissonance.DissonanceActivationSource   dissonanceActivationSource;
+    private volatile boolean                                                             outcomeFeedbackEnabled;
+    private volatile double                                                              outcomeEmaRetention = 0.8;
+    private volatile double                                                              cautionFloor        = 0.5;
+    public static final String                                                           CONTEXT_OUTCOME_EMA = "context-outcome-ema";
 
 
     private final java.util.concurrent.ConcurrentHashMap<String, io.casehub.neocortex.caps.SettlingResult> lastSettlingResults = new java.util.concurrent.ConcurrentHashMap<>();
@@ -145,6 +149,9 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
         this.reinforcementScale         = c != null ? c.reinforcementScale() : 20;
         this.promptTopK                 = c != null ? c.promptTopK() : DEFAULT_PROMPT_TOP_K;
         this.displacementDecay          = c != null ? c.displacementDecay() : 0.95;
+        this.outcomeFeedbackEnabled     = c != null && c.outcomeFeedbackEnabled();
+        this.outcomeEmaRetention        = c != null ? c.outcomeEmaRetention() : 0.8;
+        this.cautionFloor               = c != null ? c.cautionFloor() : 0.5;
         this.cbrRecordStore             = cbrRecordStore.isResolvable() ? cbrRecordStore.get() : null;
         this.pid5FacetSet               = pid5Config.isResolvable() ? pid5Config.get().pid5FacetSet() : null;
         this.snapshotAccessor           = snapshotAccessor.isResolvable() ? snapshotAccessor.get() : null;
@@ -206,6 +213,13 @@ public class BehavioralSynthesisPhase implements ConsolidationPhase,
     public void setClock(java.time.Clock clock) {
         this.clock = java.util.Objects.requireNonNull(clock, "clock");
     }
+
+    public void setOutcomeFeedback(boolean enabled, double emaRetention, double cautionFloor) {
+        this.outcomeFeedbackEnabled = enabled;
+        this.outcomeEmaRetention    = emaRetention;
+        this.cautionFloor           = cautionFloor;
+    }
+
 
     @Override
     public String name() {
