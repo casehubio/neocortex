@@ -32,6 +32,11 @@ public class BiographyLoader {
         var dispositionProfiles = new ArrayList<DispositionProfileEntry>();
         var personalityProfiles = new ArrayList<PersonalityProfileEntry>();
         var currentStates = new ArrayList<CurrentStateEntry>();
+        var cognitiveSchemas = new ArrayList<CognitiveSchemaEntry>();
+        var moralFoundations = new ArrayList<MoralFoundationsEntry>();
+        var defenseMechanisms = new ArrayList<DefenseMechanismsEntry>();
+        var decisionMaking = new ArrayList<DecisionMakingEntry>();
+        var affinityProfiles = new ArrayList<AffinityProfileEntry>();
 
         try (Stream<Path> files = Files.list(biographyDir)) {
             files.filter(p -> p.toString().endsWith(".yaml"))
@@ -39,7 +44,9 @@ public class BiographyLoader {
                  .forEach(p -> loadFile(p, culturalContexts, formativeExperiences,
                      lifeEvents, places, activities, projects, organisations,
                      relationships, goals, beliefs, entityEnrichments,
-                     dispositionProfiles, personalityProfiles, currentStates));
+                     dispositionProfiles, personalityProfiles, currentStates,
+                     cognitiveSchemas, moralFoundations, defenseMechanisms,
+                     decisionMaking, affinityProfiles));
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to list biography directory " + biographyDir, e);
         }
@@ -47,7 +54,9 @@ public class BiographyLoader {
         var profile = new BiographyProfile(agentId, tenantId,
             culturalContexts, formativeExperiences, lifeEvents, places,
             activities, projects, organisations, relationships, goals, beliefs,
-            entityEnrichments, dispositionProfiles, personalityProfiles, currentStates);
+            entityEnrichments, dispositionProfiles, personalityProfiles, currentStates,
+            cognitiveSchemas, moralFoundations, defenseMechanisms,
+            decisionMaking, affinityProfiles);
 
         validate(profile);
         return profile;
@@ -62,7 +71,12 @@ public class BiographyLoader {
                           List<BeliefEntry> be, List<EntityEnrichmentEntry> ee,
                           List<DispositionProfileEntry> dp,
                           List<PersonalityProfileEntry> pp,
-                          List<CurrentStateEntry> cs) {
+                          List<CurrentStateEntry> cs,
+                          List<CognitiveSchemaEntry> cse,
+                          List<MoralFoundationsEntry> mf,
+                          List<DefenseMechanismsEntry> dm,
+                          List<DecisionMakingEntry> dme,
+                          List<AffinityProfileEntry> ap) {
         try {
             var header = mapper.readValue(file.toFile(), TypeHeader.class);
             if (header.type() == null) {
@@ -97,6 +111,16 @@ public class BiographyLoader {
                     pp.addAll(mapper.readValue(file.toFile(), PersonalityProfileFile.class).entries());
                 case BiographyTemplateTypes.CURRENT_STATE ->
                     cs.addAll(mapper.readValue(file.toFile(), CurrentStateFile.class).entries());
+                case BiographyTemplateTypes.COGNITIVE_SCHEMA ->
+                    cse.addAll(mapper.readValue(file.toFile(), CognitiveSchemaFile.class).entries());
+                case BiographyTemplateTypes.MORAL_FOUNDATIONS ->
+                    mf.addAll(mapper.readValue(file.toFile(), MoralFoundationsFile.class).entries());
+                case BiographyTemplateTypes.DEFENSE_MECHANISMS ->
+                    dm.addAll(mapper.readValue(file.toFile(), DefenseMechanismsFile.class).entries());
+                case BiographyTemplateTypes.DECISION_MAKING ->
+                    dme.addAll(mapper.readValue(file.toFile(), DecisionMakingFile.class).entries());
+                case BiographyTemplateTypes.AFFINITY_PROFILE ->
+                    ap.addAll(mapper.readValue(file.toFile(), AffinityProfileFile.class).entries());
                 default -> throw new IllegalStateException("Unknown type: " + header.type() + " in " + file);
             }
         } catch (IOException e) {
@@ -119,6 +143,12 @@ public class BiographyLoader {
         validateIds(ids, profile.entityEnrichments().stream().map(EntityEnrichmentEntry::id).toList());
         validateIds(ids, profile.dispositionProfiles().stream().map(DispositionProfileEntry::id).toList());
         validateIds(ids, profile.currentStates().stream().map(CurrentStateEntry::id).toList());
+        validateIds(ids, profile.personalityProfiles().stream().map(PersonalityProfileEntry::id).toList());
+        validateIds(ids, profile.cognitiveSchemas().stream().map(CognitiveSchemaEntry::id).toList());
+        validateIds(ids, profile.moralFoundations().stream().map(MoralFoundationsEntry::id).toList());
+        validateIds(ids, profile.defenseMechanisms().stream().map(DefenseMechanismsEntry::id).toList());
+        validateIds(ids, profile.decisionMaking().stream().map(DecisionMakingEntry::id).toList());
+        validateIds(ids, profile.affinityProfiles().stream().map(AffinityProfileEntry::id).toList());
     }
 
     private void validateIds(HashSet<String> seen, List<String> newIds) {
@@ -148,4 +178,9 @@ public class BiographyLoader {
     @JsonIgnoreProperties(ignoreUnknown = true) record DispositionProfileFile(List<DispositionProfileEntry> entries) {}
     @JsonIgnoreProperties(ignoreUnknown = true) record PersonalityProfileFile(List<PersonalityProfileEntry> entries) {}
     @JsonIgnoreProperties(ignoreUnknown = true) record CurrentStateFile(List<CurrentStateEntry> entries) {}
+    @JsonIgnoreProperties(ignoreUnknown = true) record CognitiveSchemaFile(List<CognitiveSchemaEntry> entries) {}
+    @JsonIgnoreProperties(ignoreUnknown = true) record MoralFoundationsFile(List<MoralFoundationsEntry> entries) {}
+    @JsonIgnoreProperties(ignoreUnknown = true) record DefenseMechanismsFile(List<DefenseMechanismsEntry> entries) {}
+    @JsonIgnoreProperties(ignoreUnknown = true) record DecisionMakingFile(List<DecisionMakingEntry> entries) {}
+    @JsonIgnoreProperties(ignoreUnknown = true) record AffinityProfileFile(List<AffinityProfileEntry> entries) {}
 }
