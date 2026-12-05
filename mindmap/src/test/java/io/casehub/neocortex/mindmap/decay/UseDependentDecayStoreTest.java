@@ -97,4 +97,30 @@ class UseDependentDecayStoreTest {
         var results = store.search(io.casehub.neocortex.mindmap.MindMapQuery.of(TENANT, 10).withMinConfidence(0.5));
         assertThat(results).extracting(n -> n.name()).containsExactly("seen");
     }
+
+    @Test
+    void edgeDecayUsesPerTypeHalfLifeFromVocabulary() {
+        var shortLivedType = new io.casehub.neocortex.mindmap.EdgeTypeDefinition("ephemeral-link",
+                                                                                 java.util.Set.of(), 7.0);
+        raw.registerVocabulary(new io.casehub.neocortex.mindmap.MindMapVocabulary(
+                java.util.List.of(shortLivedType)));
+
+        String a = raw.addNode(NodeInput.of("A", sg).withConfidence(Confidence.inferred(0.8, T0)), TENANT);
+        String b = raw.addNode(NodeInput.of("B", sg).withConfidence(Confidence.inferred(0.8, T0)), TENANT);
+
+        String defaultEdge = raw.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(a, b, "relates-to")
+                                                                               .withConfidence(Confidence.inferred(0.8, T0)), TENANT);
+        String shortEdge = raw.addEdge(io.casehub.neocortex.mindmap.EdgeInput.of(a, b, "ephemeral-link")
+                                                                             .withConfidence(Confidence.inferred(0.8, T0)), TENANT);
+
+        double defaultDecayed = store.getEdge(defaultEdge, TENANT).confidence().value();
+        double shortDecayed   = store.getEdge(shortEdge, TENANT).confidence().value();
+
+        assertThat(shortDecayed).isLessThan(defaultDecayed);
+
+        double expectedDefault = 0.8 * Math.pow(2, -60.0 / 30.0);
+        double expectedShort   = 0.8 * Math.pow(2, -60.0 / 7.0);
+        assertThat(defaultDecayed).isCloseTo(expectedDefault, within(1e-6));
+        assertThat(shortDecayed).isCloseTo(expectedShort, within(1e-6));
+    }
 }
