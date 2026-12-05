@@ -5,6 +5,10 @@ import io.casehub.neocortex.memory.MemoryInput;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.mood.MoodEvents;
 import io.casehub.neocortex.memory.mood.MoodState;
+import io.casehub.neocortex.mindmap.MindMapNode;
+import io.casehub.neocortex.mindmap.MindMapStore;
+import io.casehub.neocortex.mindmap.NodeUpdate;
+import io.casehub.neocortex.mindmap.SubgraphTypes;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -24,10 +28,12 @@ public class CurrentStateHandler implements BiographyHandler {
     }
 
     private final CaseMemoryStore memoryStore;
+    private final MindMapStore mindMapStore;
 
     @Inject
-    public CurrentStateHandler(CaseMemoryStore memoryStore) {
+    public CurrentStateHandler(CaseMemoryStore memoryStore, MindMapStore mindMapStore) {
         this.memoryStore = memoryStore;
+        this.mindMapStore = mindMapStore;
     }
 
     @Override public Set<String> handledTypes() { return Set.of(BiographyTemplateTypes.CURRENT_STATE); }
@@ -54,6 +60,18 @@ public class CurrentStateHandler implements BiographyHandler {
                     Subject.of("agent", agentId), MoodEvents.DOMAIN, tenantId,
                     entry.recentContext())
                     .withAttributes(attrs));
+            }
+
+            if (entry.activeGoals() != null) {
+                String goalSubgraphId = BiographyUtils.ensureSubgraph(mindMapStore, SubgraphTypes.GOAL, tenantId);
+                for (String goalName : entry.activeGoals()) {
+                    MindMapNode goal = mindMapStore.resolveNode(goalName, goalSubgraphId, tenantId);
+                    if (goal != null) {
+                        mindMapStore.updateNode(goal.id(),
+                            NodeUpdate.empty().withPropertiesToSet(Map.of("status", "active")),
+                            tenantId);
+                    }
+                }
             }
         }
     }

@@ -1,11 +1,15 @@
 package io.casehub.neocortex.memory.seeding.biography;
 
+import io.casehub.neocortex.memory.inmem.InMemoryMemoryStore;
 import io.casehub.neocortex.mindmap.MindMapQuery;
+import io.casehub.neocortex.mindmap.NodeInput;
 import io.casehub.neocortex.mindmap.SubgraphTypes;
 import io.casehub.neocortex.mindmap.inmem.InMemoryMindMapStore;
+import io.casehub.platform.api.identity.CurrentPrincipal;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -13,6 +17,12 @@ class HandlerAssociationTest {
 
     private static final String AGENT = "test-agent";
     private static final String TENANT = "test-tenant";
+    private static final CurrentPrincipal PRINCIPAL = new CurrentPrincipal() {
+        @Override public String actorId() { return "test-actor"; }
+        @Override public Set<String> groups() { return Set.of(); }
+        @Override public String tenancyId() { return TENANT; }
+        @Override public boolean isCrossTenantAdmin() { return false; }
+    };
 
     private InMemoryMindMapStore store;
 
@@ -150,10 +160,50 @@ class HandlerAssociationTest {
             List.of(), List.of(), List.of(), List.of());
     }
 
+    @Test
+    void currentStateHandlerSetsActiveGoalStatus() {
+        store = new InMemoryMindMapStore();
+        var goalSubgraphId = BiographyUtils.ensureSubgraph(store, SubgraphTypes.GOAL, TENANT);
+        store.addNode(NodeInput.of("Learn Spanish", goalSubgraphId)
+            .withProvenance("test"), TENANT);
+
+        var memoryStore = new InMemoryMemoryStore(PRINCIPAL);
+        var handler = new CurrentStateHandler(memoryStore, store);
+
+        var entry = new CurrentStateEntry("cs-1", null, null, null,
+            List.of("Learn Spanish"), null);
+
+        handler.handle(profileWithCurrentStates(List.of(entry)), AGENT, TENANT);
+
+        var goalNodes = store.search(
+            MindMapQuery.of(TENANT, 10).withType(SubgraphTypes.GOAL));
+        assertThat(goalNodes).hasSize(1);
+        assertThat(goalNodes.getFirst().properties()).containsEntry("status", "active");
+    }
+
+    @Test
+    void currentStateHandlerSkipsUnresolvableGoals() {
+        store = new InMemoryMindMapStore();
+        var memoryStore = new InMemoryMemoryStore(PRINCIPAL);
+        var handler = new CurrentStateHandler(memoryStore, store);
+
+        var entry = new CurrentStateEntry("cs-2", null, null, null,
+            List.of("Nonexistent Goal"), null);
+
+        handler.handle(profileWithCurrentStates(List.of(entry)), AGENT, TENANT);
+    }
+
     private BiographyProfile profileWithBeliefs(List<BeliefEntry> entries) {
         return new BiographyProfile(AGENT, TENANT,
             List.of(), List.of(), List.of(), List.of(), List.of(),
             List.of(), List.of(), List.of(), List.of(), entries,
             List.of(), List.of(), List.of(), List.of());
+    }
+
+    private BiographyProfile profileWithCurrentStates(List<CurrentStateEntry> entries) {
+        return new BiographyProfile(AGENT, TENANT,
+            List.of(), List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), entries);
     }
 }
