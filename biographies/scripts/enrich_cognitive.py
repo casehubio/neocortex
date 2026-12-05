@@ -119,7 +119,44 @@ If no gut feeling present, omit this field.
 ### 14. Temporal Anchoring
 - temporal_period: year or date if identifiable from context
 
-Respond with JSON: {"enrichments": [{"memory_index": 0, "pad": {...}, "pad_justification": "...", "occ_emotions": [...], "sec": {...}, "action_tendencies": {...}, "sub_thoughts": [...], "cognitive_distortions": [...], "drive_impact": {...}, "drive_justification": "...", "confidence": {...}, "confidence_justification": "...", "habituation": {...}, "caps_inputs": {...}, "goal_impacts": [...], "relationship": {...}, "gut_feeling": {...}, "temporal_period": "..."}]}"""
+### 15. Belief Extraction (when the passage reveals a held belief)
+- belief_extraction: {"beliefs": [{"text": "belief statement", "cognitive_kind": "core-belief|assumption|inference|value|schema", "confidence": 0.0-1.0, "entity_refs": ["entity the belief is about"]}]}
+Cognitive kinds:
+  core-belief: Fundamental self/world belief ("I am defined by my suffering")
+  assumption: Conditional rule about how the world works ("Art requires pain")
+  inference: Conclusion drawn from experience ("Diego cannot be faithful")
+  value: Ethical or aesthetic principle ("Political art serves the revolution")
+  schema: Generalised knowledge structure ("Doctors prolong suffering")
+If no beliefs present, omit this field.
+
+### 16. Expectation-Violation Episodes (when the subject's expectations were violated)
+- expectation_violation: {"expected": "what subject expected", "actual": "what actually happened", "prediction_error": 0.0-1.0, "domain": "social|physical|professional|emotional"}
+  prediction_error: 0.0 = outcome matched expectations; 1.0 = opposite of expectations
+  domain: social (interpersonal), physical (bodily/environmental), professional (career/achievement), emotional (feeling/reaction)
+  ONLY record when the biography provides evidence of prior expectations — do not infer unstated expectations.
+If no expectation violation present, omit this field.
+
+### 17. CAPS Training Label Annotation (situation category classification)
+- caps_training_labels: {"categories": [{"category": "relationship|threat|achievement|social|resource|autonomy|consequence|social_context", "confidence": 0.0-1.0}]}
+  This is DIFFERENT from §10 CAPS Input Activation. §10 identifies which specific input nodes are activated.
+  This item identifies which SITUATION CATEGORY the experience belongs to — a higher-level classification.
+  Each experience may map to multiple categories. Only include categories with confidence > 0.3.
+  Categories: relationship (trust, intimacy, rejection), threat (criticism, danger, abandonment),
+  achievement (success, failure, challenge), social (groups, comparison, norms),
+  resource (scarcity, abundance, gain/loss), autonomy (choice, agency, novelty/routine),
+  consequence (outcome evaluation), social_context (others' distress, trust context)
+If no clear category, omit this field.
+
+### 18. Belief Entrenchment (when a belief is being challenged, reinforced, or revised)
+- belief_entrenchment: {"belief": "the belief text", "direction": "reinforced|challenged|revised", "resistance": 0.0-1.0}
+  direction: reinforced (belief strengthened by experience), challenged (belief tested but held), revised (belief changed)
+  resistance: 0.0 = readily changed; 1.0 = firmly entrenched despite challenge
+  A belief reinforced AFTER a challenge shows high resistance (closer to 1.0).
+  A belief revised quickly shows low resistance (closer to 0.0).
+  ONLY record when the passage explicitly describes a belief being tested or changed.
+If no belief entrenchment present, omit this field.
+
+Respond with JSON: {"enrichments": [{"memory_index": 0, "pad": {...}, "pad_justification": "...", "occ_emotions": [...], "sec": {...}, "action_tendencies": {...}, "sub_thoughts": [...], "cognitive_distortions": [...], "drive_impact": {...}, "drive_justification": "...", "confidence": {...}, "confidence_justification": "...", "habituation": {...}, "caps_inputs": {...}, "goal_impacts": [...], "relationship": {...}, "gut_feeling": {...}, "temporal_period": "...", "belief_extraction": {...}, "expectation_violation": {...}, "caps_training_labels": {...}, "belief_entrenchment": {...}}]}"""
 
 
 def enrich_single_memory(client, passage_text, memory):
@@ -179,6 +216,20 @@ def validate_enrichment(enrichment):
             check_range(sec.get(dim), 0.0, 1.0, f"SEC {dim}")
         check_range(sec.get('conduciveness'), -1.0, 1.0, "SEC conduciveness")
 
+    ev = enrichment.get('expectation_violation', {})
+    if isinstance(ev, dict):
+        check_range(ev.get('prediction_error'), 0.0, 1.0, "prediction_error")
+
+    caps_labels = enrichment.get('caps_training_labels', {})
+    if isinstance(caps_labels, dict):
+        for cat in caps_labels.get('categories', []):
+            if isinstance(cat, dict):
+                check_range(cat.get('confidence'), 0.0, 1.0, "CAPS label confidence")
+
+    be = enrichment.get('belief_entrenchment', {})
+    if isinstance(be, dict):
+        check_range(be.get('resistance'), 0.0, 1.0, "entrenchment resistance")
+
     return len(errors) == 0, errors
 
 
@@ -192,7 +243,9 @@ def apply_enrichment(memory, enrichment):
                       'cognitive_distortions', 'drive_impact', 'drive_justification',
                       'sub_thoughts', 'confidence', 'confidence_justification',
                       'habituation', 'caps_inputs', 'caps_expected_outputs',
-                      'goal_impacts', 'relationship', 'gut_feeling', 'temporal_period'):
+                      'goal_impacts', 'relationship', 'gut_feeling', 'temporal_period',
+                      'belief_extraction', 'expectation_violation',
+                      'caps_training_labels', 'belief_entrenchment'):
         if extra_key in enrichment:
             memory[extra_key] = enrichment[extra_key]
     pad = enrichment.get('pad', {})

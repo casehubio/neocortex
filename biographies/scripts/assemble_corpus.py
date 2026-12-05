@@ -915,7 +915,9 @@ ENRICHMENT_EXPECTATIONS = {
         'required': ['pad', 'occ_emotions', 'sec_appraisal', 'action_tendencies',
                      'sub_thoughts', 'drive_impact', 'confidence', 'habituation',
                      'caps_inputs', 'goal_impacts'],
-        'recommended': ['cognitive_distortions', 'gut_feeling', 'relationship'],
+        'recommended': ['cognitive_distortions', 'gut_feeling', 'relationship',
+                       'belief_extraction', 'expectation_violation',
+                       'caps_training_labels', 'belief_entrenchment'],
     },
     'reflection': {
         'required': ['pad', 'occ_emotions', 'sec_appraisal', 'drive_impact', 'confidence'],
