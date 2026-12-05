@@ -36,8 +36,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentSkipListMap;
 
 @Alternative
@@ -366,7 +364,7 @@ public class InMemoryMindMapStore implements MindMapStore,
     public List<MindMapNode> search(MindMapQuery query) {
         Set<String> connectedByEdgeType = null;
         if (query.edgeType() != null) {
-            String resolved = canonicalEdgeTypes.getOrDefault(query.edgeType(), query.edgeType());
+            String resolved = canonicalEdgeTypes.getOrDefault(query.edgeType().toLowerCase(), query.edgeType());
             connectedByEdgeType = new HashSet<>();
             for (StoredEdge e : edges.values()) {
                 if (e.tenantId.equals(query.tenantId()) && e.edgeType.equals(resolved)) {
@@ -378,24 +376,28 @@ public class InMemoryMindMapStore implements MindMapStore,
         Set<String> edgeTypeNodes = connectedByEdgeType;
 
         return nodes.values().stream()
-            .filter(n -> n.tenantId.equals(query.tenantId()))
-            .filter(n -> !n.isSuperseded() || query.includeSuperseded())
-            .filter(n -> query.subgraphId() == null || n.subgraphId.equals(query.subgraphId()))
-            .filter(n -> query.type() == null || n.subgraphType().equals(query.type()))
-            .filter(n -> query.text() == null || matchesText(n, query.text()))
-            .filter(n -> query.traits() == null || n.traits.containsAll(query.traits()))
-            .filter(n -> query.minConfidence() == null || n.confidence.value() >= query.minConfidence())
-            .filter(n -> query.confidenceOrigin() == null || n.confidence.origin() == query.confidenceOrigin())
-            .filter(n -> edgeTypeNodes == null || edgeTypeNodes.contains(n.id))
-            .filter(n -> query.validAfter() == null || (n.validFrom != null && n.validFrom.isAfter(query.validAfter())))
-            .filter(n -> query.validBefore() == null || (n.validFrom != null && n.validFrom.isBefore(query.validBefore())))
-            .filter(n -> query.updatedAfter() == null || (n.updatedAt != null && n.updatedAt.isAfter(query.updatedAfter())))
-            .filter(n -> query.callerPrincipal() == null || PrincipalVisibility.isVisible(query.callerPrincipal().value(), n.principalId != null ? n.principalId.value() : null, n.sharedWith))
-            .filter(n -> query.propertyFilters() == null || query.propertyFilters().entrySet().stream().allMatch(e -> e.getValue().equals(n.properties.get(e.getKey()))))
-            .filter(n -> query.requiredProperties() == null || query.requiredProperties().stream().allMatch(k -> n.properties.containsKey(k)))
-            .limit(query.limit())
-            .map(n -> (MindMapNode) n)
-            .toList();
+                    .filter(n -> n.tenantId.equals(query.tenantId()))
+                    .filter(n -> !n.isSuperseded() || query.includeSuperseded())
+                    .filter(n -> query.subgraphId() == null || n.subgraphId.equals(query.subgraphId()))
+                    .filter(n -> query.type() == null || n.subgraphType().equals(query.type()))
+                    .filter(n -> query.text() == null || matchesText(n, query.text()))
+                    .filter(n -> query.traits() == null || n.traits.containsAll(query.traits()))
+                    .filter(n -> query.minConfidence() == null || n.confidence.value() >= query.minConfidence())
+                    .filter(n -> query.confidenceOrigin() == null || n.confidence.origin() == query.confidenceOrigin())
+                    .filter(n -> edgeTypeNodes == null || edgeTypeNodes.contains(n.id))
+                    .filter(n -> query.validAfter() == null || (n.validFrom != null && n.validFrom.isAfter(query.validAfter())))
+                    .filter(n -> query.validBefore() == null || (n.validFrom != null && n.validFrom.isBefore(query.validBefore())))
+                    .filter(n -> query.updatedAfter() == null || (n.updatedAt != null && n.updatedAt.isAfter(query.updatedAfter())))
+                    .filter(n -> query.callerPrincipal() == null || PrincipalVisibility.isVisible(query.callerPrincipal().value(), n.principalId != null ? n.principalId.value() : null, n.sharedWith))
+                    .filter(n -> query.propertyFilters() == null || query.propertyFilters().entrySet().stream().allMatch(e -> e.getValue().equals(n.properties.get(e.getKey()))))
+                    .filter(n -> query.propertyInFilters() == null || query.propertyInFilters().entrySet().stream().allMatch(e -> {
+                        String v = n.properties.get(e.getKey());
+                        return v != null && e.getValue().contains(v);
+                    }))
+                    .filter(n -> query.requiredProperties() == null || query.requiredProperties().stream().allMatch(k -> n.properties.containsKey(k)))
+                    .limit(query.limit())
+                    .map(n -> (MindMapNode) n)
+                    .toList();
     }
 
     private boolean matchesText(StoredNode node, String text) {

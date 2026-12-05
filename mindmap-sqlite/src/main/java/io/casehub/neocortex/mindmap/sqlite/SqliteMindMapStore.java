@@ -703,7 +703,7 @@ public class SqliteMindMapStore implements MindMapStore {
 
     @Override
     public List<MindMapNode> search(MindMapQuery query) {
-        var sql = new StringBuilder("SELECT n.*, sg.type AS sg_type FROM mindmap_node n JOIN mindmap_subgraph sg ON n.subgraph_id = sg.subgraph_id WHERE n.tenant_id = ?");
+        var sql    = new StringBuilder("SELECT n.*, sg.type AS sg_type FROM mindmap_node n JOIN mindmap_subgraph sg ON n.subgraph_id = sg.subgraph_id WHERE n.tenant_id = ?");
         var params = new ArrayList<Object>();
         params.add(query.tenantId());
 
@@ -767,6 +767,19 @@ public class SqliteMindMapStore implements MindMapStore {
             }
         }
 
+        if (query.propertyInFilters() != null && !query.propertyInFilters().isEmpty()) {
+            for (var entry : query.propertyInFilters().entrySet()) {
+                var placeholders = new StringBuilder();
+                for (int i = 0; i < entry.getValue().size(); i++) {
+                    if (i > 0) {placeholders.append(",");}
+                    placeholders.append("?");
+                }
+                sql.append(" AND json_extract(n.properties, '$.' || ?) IN (").append(placeholders).append(")");
+                params.add(entry.getKey());
+                params.addAll(entry.getValue());
+            }
+        }
+
         if (query.requiredProperties() != null && !query.requiredProperties().isEmpty()) {
             for (var key : query.requiredProperties()) {
                 sql.append(" AND json_extract(n.properties, '$.' || ?) IS NOT NULL");
@@ -777,7 +790,7 @@ public class SqliteMindMapStore implements MindMapStore {
         if (query.traits() != null && !query.traits().isEmpty()) {
             var placeholders = new StringBuilder();
             for (int i = 0; i < query.traits().size(); i++) {
-                if (i > 0) placeholders.append(",");
+                if (i > 0) {placeholders.append(",");}
                 placeholders.append("?");
             }
             sql.append(" AND (SELECT COUNT(*) FROM json_each(n.traits) je WHERE je.value IN (")
@@ -793,9 +806,11 @@ public class SqliteMindMapStore implements MindMapStore {
              PreparedStatement ps = conn.prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {
                 Object p = params.get(i);
-                if (p instanceof String s) ps.setString(i + 1, s);
-                else if (p instanceof Double d) ps.setDouble(i + 1, d);
-                else if (p instanceof Integer n) ps.setInt(i + 1, n);
+                if (p instanceof String s) {ps.setString(i + 1, s);} else if (p instanceof Double d) {
+                    ps.setDouble(i + 1, d);
+                } else if (p instanceof Integer n) {
+                    ps.setInt(i + 1, n);
+                }
             }
             List<MindMapNode> results = collectNodes(ps);
             return results;

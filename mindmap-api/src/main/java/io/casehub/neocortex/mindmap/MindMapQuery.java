@@ -21,7 +21,8 @@ public record MindMapQuery(
         Instant validAfter, Instant validBefore, Instant updatedAfter, int limit,
         PrincipalId callerPrincipal,
         Map<String, String> propertyFilters,
-        Set<String> requiredProperties
+        Set<String> requiredProperties,
+        Map<String, Set<String>> propertyInFilters
 ) {
 
     public MindMapQuery {
@@ -30,83 +31,90 @@ public record MindMapQuery(
         traits             = traits == null ? null : Set.copyOf(traits);
         propertyFilters    = propertyFilters == null ? null : Map.copyOf(propertyFilters);
         requiredProperties = requiredProperties == null ? null : Set.copyOf(requiredProperties);
+        if (propertyInFilters != null) {
+            var copy = new java.util.LinkedHashMap<String, Set<String>>();
+            for (var entry : propertyInFilters.entrySet()) {
+                copy.put(entry.getKey(), Set.copyOf(entry.getValue()));
+            }
+            propertyInFilters = Map.copyOf(copy);
+        }
     }
 
     public static MindMapQuery of(String tenantId, int limit) {
         return new MindMapQuery(tenantId, null, null, null, null, null,
-                                null, null, false, null, null, null, limit, null, null, null);
+                                null, null, false, null, null, null, limit, null, null, null, null);
     }
 
     public MindMapQuery withSubgraphId(String subgraphId) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withType(String type) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withText(String text) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withEdgeType(String edgeType) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withTraits(Set<String> traits) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withMinConfidence(Double minConfidence) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withConfidenceOrigin(ConfidenceOrigin confidenceOrigin) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withIncludeSuperseded(boolean includeSuperseded) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withValidAfter(Instant validAfter) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withValidBefore(Instant validBefore) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withUpdatedAfter(Instant updatedAfter) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withCallerPrincipal(PrincipalId callerPrincipal) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withPropertyFilter(String key, String value) {
@@ -116,13 +124,24 @@ public record MindMapQuery(
         filters.put(key, value);
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, filters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, filters, requiredProperties, propertyInFilters);
     }
 
     public MindMapQuery withPropertyFilters(Map<String, String> propertyFilters) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
+    }
+
+    public MindMapQuery withPropertyIn(String key, Set<String> values) {
+        Objects.requireNonNull(key, "key");
+        Objects.requireNonNull(values, "values");
+        if (values.isEmpty()) {throw new IllegalArgumentException("values must not be empty");}
+        var filters = propertyInFilters == null ? new java.util.LinkedHashMap<String, Set<String>>() : new java.util.LinkedHashMap<>(propertyInFilters);
+        filters.put(key, values);
+        return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
+                                minConfidence, confidenceOrigin, includeSuperseded,
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, filters);
     }
 
     public MindMapQuery withRequiredProperty(String key) {
@@ -131,12 +150,12 @@ public record MindMapQuery(
         keys.add(key);
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, keys);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, keys, propertyInFilters);
     }
 
     public MindMapQuery withRequiredProperties(Set<String> requiredProperties) {
         return new MindMapQuery(tenantId, subgraphId, type, text, edgeType, traits,
                                 minConfidence, confidenceOrigin, includeSuperseded,
-                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties);
+                                validAfter, validBefore, updatedAfter, limit, callerPrincipal, propertyFilters, requiredProperties, propertyInFilters);
     }
 }

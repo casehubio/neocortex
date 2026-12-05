@@ -861,6 +861,65 @@ public abstract class MindMapStoreContractTest {
         assertThat(results.getFirst().name()).isEqualTo("Alice");
     }
 
+    @Test
+    void search_byPropertyIn_matchesAnyValue() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId).withProperty("cognitiveKind", "regulation"), TENANT);
+        store.addNode(NodeInput.of("Carol", subgraphId).withProperty("cognitiveKind", "other"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyIn("cognitiveKind", Set.of("drive-intensity", "regulation")));
+        assertThat(results).hasSize(2);
+        assertThat(results).extracting(MindMapNode::name).containsExactlyInAnyOrder("Alice", "Bob");
+    }
+
+    @Test
+    void search_byPropertyIn_nonMatchingReturnsEmpty() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("cognitiveKind", "drive-intensity"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyIn("cognitiveKind", Set.of("other", "unknown")));
+        assertThat(results).isEmpty();
+    }
+
+    @Test
+    void search_byPropertyIn_nodeWithoutPropertyExcluded() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyIn("cognitiveKind", Set.of("drive-intensity")));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
+    @Test
+    void search_byPropertyIn_combinedWithExactPropertyFilter() {
+        store.addNode(NodeInput.of("Alice", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId)
+                               .withProperty("agent-id", "a2").withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Carol", subgraphId)
+                               .withProperty("agent-id", "a1").withProperty("cognitiveKind", "regulation"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyFilter("agent-id", "a1")
+                                               .withPropertyIn("cognitiveKind", Set.of("drive-intensity", "regulation")));
+        assertThat(results).hasSize(2);
+        assertThat(results).extracting(MindMapNode::name).containsExactlyInAnyOrder("Alice", "Carol");
+    }
+
+    @Test
+    void search_byPropertyIn_singleValueBehavesLikeExactFilter() {
+        store.addNode(NodeInput.of("Alice", subgraphId).withProperty("cognitiveKind", "drive-intensity"), TENANT);
+        store.addNode(NodeInput.of("Bob", subgraphId).withProperty("cognitiveKind", "regulation"), TENANT);
+
+        var results = store.search(MindMapQuery.of(TENANT, 100)
+                                               .withPropertyIn("cognitiveKind", Set.of("drive-intensity")));
+        assertThat(results).hasSize(1);
+        assertThat(results.getFirst().name()).isEqualTo("Alice");
+    }
+
 
     @Test
     void tenantIsolation_edgeInvisibleAcrossTenants() {
