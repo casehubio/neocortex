@@ -159,14 +159,14 @@ class HabitReliabilityComputerTest {
 
     @Test
     void withOverrides_nullDefaults_returnsSame() {
-        var config = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+        var config = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
         assertSame(config, config.withOverrides(null));
     }
 
     @Test
     void withOverrides_partialOverride_merges() {
-        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
-        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, null, 0.4);
+        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, null, 0.4, null);
         var resolved  = config.withOverrides(overrides);
         assertEquals(5, resolved.habitThreshold());
         assertEquals(0.3, resolved.arousalOnset());
@@ -178,11 +178,61 @@ class HabitReliabilityComputerTest {
 
     @Test
     void withOverrides_fullOverride() {
-        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
-        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, 0.5, 0.4);
+        var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, 0.5, 0.4, null);
         var resolved  = config.withOverrides(overrides);
         assertEquals(5, resolved.habitThreshold());
         assertEquals(0.5, resolved.arousalOnset());
         assertEquals(0.4, resolved.arousalWidth());
     }
+
+    @Test
+    void compute_badOutcomeEma_lowersReliabilityUnderArousal() {
+        var current = Map.of("physical_threat", 0.8, "powerlessness", 0.6);
+        var arousal = new ArousalContext(0.2, 0);
+        var config  = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+
+        double goodResult = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80|powerlessness:0.55",
+                15, 0.85, arousal, config, 1.0);
+        double badResult = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80|powerlessness:0.55",
+                15, 0.85, arousal, config, 0.0);
+
+        assertTrue(goodResult > badResult,
+                   "Bad outcome EMA should lower reliability: good=" + goodResult + " bad=" + badResult);
+    }
+
+    @Test
+    void compute_goodOutcomeEma_matchesExistingBehaviour() {
+        var current = Map.of("physical_threat", 0.8, "powerlessness", 0.6);
+        var arousal = new ArousalContext(0.2, 0);
+        var config  = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+
+        double withEma = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80|powerlessness:0.55",
+                15, 0.85, arousal, config, 1.0);
+        double without = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80|powerlessness:0.55",
+                15, 0.85, arousal, config);
+
+        assertEquals(withEma, without, 1e-9,
+                     "contextOutcomeEma=1.0 should match the no-arg overload");
+    }
+
+    @Test
+    void compute_zeroArousal_outcomeEmaHasNoEffect() {
+        var current = Map.of("physical_threat", 0.8);
+        var arousal = new ArousalContext(0, 0);
+        var config  = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+
+        double good = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80", 15, 0.85, arousal, config, 1.0);
+        double bad = HabitReliabilityComputer.compute(
+                current, "physical_threat:0.80", 15, 0.85, arousal, config, 0.0);
+
+        assertEquals(good, bad, 1e-9,
+                     "At zero arousal, outcome EMA should have no effect on reliability");
+    }
+
 }

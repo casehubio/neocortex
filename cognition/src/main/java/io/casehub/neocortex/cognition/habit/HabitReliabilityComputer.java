@@ -40,15 +40,23 @@ public final class HabitReliabilityComputer {
     }
 
     public static double compute(Map<String, Double> currentVector, String storedFingerprint,
-                                  int sourceCount, double strength,
-                                  ArousalContext arousal, HabitConfig config) {
-        Map<String, Double> fingerprint = parseFingerprint(storedFingerprint);
-        if (fingerprint.isEmpty()) return 0.0;
+                                 int sourceCount, double strength,
+                                 ArousalContext arousal, HabitConfig config) {return compute(currentVector, storedFingerprint, sourceCount, strength, arousal, config, 1.0);}
 
-        double contextMatch = cosineSimilarity(currentVector, fingerprint);
+    public static double compute(Map<String, Double> currentVector, String storedFingerprint,
+                                 int sourceCount, double strength,
+                                 ArousalContext arousal, HabitConfig config,
+                                 double contextOutcomeEma) {
+        Map<String, Double> fingerprint = parseFingerprint(storedFingerprint);
+        if (fingerprint.isEmpty()) {return 0.0;}
+
+        double contextMatch    = cosineSimilarity(currentVector, fingerprint);
         double experienceDepth = Math.min(1.0, sourceCount / (double) config.habitThreshold());
-        double arousalGate = 1.0 - smoothstep((arousal.delta() - config.arousalOnset()) / config.arousalWidth());
+        double effectiveOnset = config.arousalOnset()
+                                - (1 - contextOutcomeEma) * config.maxOnsetReduction();
+        double arousalGate = 1.0 - smoothstep((arousal.delta() - effectiveOnset) / config.arousalWidth());
 
         return contextMatch * experienceDepth * strength * arousalGate;
     }
+
 }

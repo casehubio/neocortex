@@ -80,7 +80,7 @@ class HabitRenderingPipelineTest {
                 .capsEngine(caps)
                 .build();
 
-        core.setHabitConfig(new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+        core.setHabitConfig(new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
         return core;
     }
 

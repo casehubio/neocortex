@@ -106,7 +106,7 @@ class OutcomeFeedbackSpikeTest {
         System.out.printf("%-12s %-12s %-12s %-12s%n", "OutcomeEma", "ArousalD=0", "ArousalD=.2", "ArousalD=.4");
         for (double ema : new double[]{1.0, 0.7, 0.4, 0.1}) {
             double onset = effectiveArousalOnset(ema, maxOnsetReduction);
-            HabitConfig cfg = new HabitConfig(true, 10, onset, DEFAULT_AROUSAL_WIDTH, 0.7, 0.3);
+            HabitConfig cfg = new HabitConfig(true, 10, onset, DEFAULT_AROUSAL_WIDTH, 0.7, 0.3, 0.15);
             double r0 = HabitReliabilityComputer.compute(currentVector, fingerprint, sourceCount, strength, new ArousalContext(0, 0), cfg);
             double r2 = HabitReliabilityComputer.compute(currentVector, fingerprint, sourceCount, strength, new ArousalContext(0.2, 0), cfg);
             double r4 = HabitReliabilityComputer.compute(currentVector, fingerprint, sourceCount, strength, new ArousalContext(0.4, 0), cfg);
@@ -136,7 +136,7 @@ class OutcomeFeedbackSpikeTest {
                 strength = emaUpdate(strength, boosted * outcomeModulation(ema, cautionFloor), emaRetention);
             }
             double onset = effectiveArousalOnset(ema, maxOnsetReduction);
-            HabitConfig config = new HabitConfig(true, 10, onset, DEFAULT_AROUSAL_WIDTH, 0.7, 0.3);
+            HabitConfig config = new HabitConfig(true, 10, onset, DEFAULT_AROUSAL_WIDTH, 0.7, 0.3, 0.15);
             double reliability = HabitReliabilityComputer.compute(currentVector, fingerprint, sourceCount, strength, new ArousalContext(0.15, 0), config);
             String band = reliability > 0.7 ? "automatic" : reliability > 0.3 ? "pull-toward" : "tendency";
             String notes = ema == 1.0 ? "stable" : ema == 0.7 ? "mostly good" : ema == 0.5 ? "mixed" : ema == 0.3 ? "mostly bad" : "volatile";

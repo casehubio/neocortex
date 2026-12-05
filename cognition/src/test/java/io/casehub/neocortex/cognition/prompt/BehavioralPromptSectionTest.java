@@ -575,7 +575,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -600,7 +600,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("physical_threat", 0.75, "rejection", 0.40)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -624,7 +624,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("physical_threat", 0.80)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.9, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         if (rendered != null) {
@@ -677,7 +677,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -712,7 +712,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80, "rejection", 0.45)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -750,7 +750,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.75, "rejection", 0.40)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -786,7 +786,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80, "rejection", 0.45)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -821,7 +821,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -856,7 +856,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -891,7 +891,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("rejection", 0.80)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -923,7 +923,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80, "rejection", 0.45)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -965,7 +965,7 @@ class BehavioralPromptSectionTest {
                                                        (a, t) -> Optional.of(Map.of("social_evaluation", 0.80)),
                                                        (a, t) -> Optional.of(new io.casehub.neocortex.cognition.habit.ArousalContext(0.1, 0.1)),
                                                        () -> Map.of(),
-                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3));
+                                                       new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15));
 
         var rendered = habitSection.render(context);
         assertThat(rendered).isNotNull();
@@ -989,8 +989,8 @@ class BehavioralPromptSectionTest {
 
         // Global config has threshold 10 — with only 4 sources, reliability is too low for the habit path.
         // Per-agent override lowers threshold to 3, making 4 sources sufficient.
-        var globalConfig     = new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
-        var perAgentOverride = new io.casehub.neocortex.cognitive.index.HabitDefaults(3, null, null);
+        var globalConfig     = new io.casehub.neocortex.cognition.habit.HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
+        var perAgentOverride = new io.casehub.neocortex.cognitive.index.HabitDefaults(3, null, null, null);
 
         var withoutOverride = new BehavioralPromptSection(store, null, null,
                                                           (a, t) -> Optional.of(Map.of("physical_threat", 0.80, "powerlessness", 0.60)),

@@ -6,10 +6,11 @@ public record HabitConfig(
         double arousalOnset,
         double arousalWidth,
         double automaticBand,
-        double pullBand
+        double pullBand,
+        double maxOnsetReduction
 ) {
     public static HabitConfig defaults() {
-        return new HabitConfig(false, 10, 0.3, 0.3, 0.7, 0.3);
+        return new HabitConfig(false, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
     }
 
     public HabitConfig withOverrides(io.casehub.neocortex.cognitive.index.HabitDefaults overrides) {
@@ -20,7 +21,8 @@ public record HabitConfig(
                 overrides.arousalOnset() != null ? overrides.arousalOnset() : arousalOnset,
                 overrides.arousalWidth() != null ? overrides.arousalWidth() : arousalWidth,
                 automaticBand,
-                pullBand
+                pullBand,
+                overrides.maxOnsetReduction() != null ? overrides.maxOnsetReduction() : maxOnsetReduction
         );
     }
 

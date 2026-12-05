@@ -38,7 +38,7 @@ class S15HabitDynamicsTest {
 
     static final int DAYS = 10;
     static final int PER_DAY = 20;
-    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3);
+    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
 
     static LongRunPipeline p;
     static int behavioralNodeCount;

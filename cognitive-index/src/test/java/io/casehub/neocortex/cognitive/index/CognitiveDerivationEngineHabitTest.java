@@ -90,7 +90,7 @@ class CognitiveDerivationEngineHabitTest {
     void deriveAndMerge_explicitHabitDefaultsWins() {
         var axes = new DispositionAxes("collaborative", "principled", "measured", "semi-autonomous", "collaborating");
         var facets = List.of(new PersonalityFacet(PersonalityFacet.IMPULSIVITY, 0.8, "test"));
-        var explicitHabit = new HabitDefaults(5, 0.5, 0.4);
+        var explicitHabit = new HabitDefaults(5, 0.5, 0.4, null);
         var explicit = CognitiveDefaults.empty("agent-habit7")
                 .withTenantId("t1")
                 .withHabitDefaults(explicitHabit)

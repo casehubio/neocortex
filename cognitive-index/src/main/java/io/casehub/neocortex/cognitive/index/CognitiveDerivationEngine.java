@@ -676,7 +676,7 @@ public final class CognitiveDerivationEngine {
         ctx.output("arousalOnset", arousalOnset);
         ctx.output("arousalWidth", arousalWidth);
         ctx.stageEnd();
-        return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth);
+        return new HabitDefaults(habitThreshold, arousalOnset, arousalWidth, null);
     }
 
 

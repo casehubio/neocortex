@@ -44,7 +44,7 @@ class S16ImplementationIntentionTest {
 
     static final int DAYS = 20;
     static final int PER_DAY = 20;
-    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.15);
+    static final HabitConfig HABIT_ON = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.15, 0.15);
 
     static final String CALM_THREAT = "calm_threat";
     static final String T_CALM_THREAT = "Someone mentioned a weapon nearby";
