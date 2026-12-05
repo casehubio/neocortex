@@ -930,7 +930,9 @@ ENRICHMENT_EXPECTATIONS = {
     },
     'relationship': {
         'required': ['pad', 'occ_emotions', 'drive_impact', 'confidence'],
-        'recommended': ['sec_appraisal', 'action_tendencies', 'relationship'],
+        'recommended': ['sec_appraisal', 'action_tendencies', 'relationship',
+                       'bdi_beliefs', 'bdi_desires', 'bdi_intentions',
+                       'tom_beliefs', 'tom_desires', 'tom_knowledge', 'tom_accuracy'],
     },
 }
 

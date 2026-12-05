@@ -187,6 +187,21 @@ When a passage describes a RELATIONSHIP change, create BOTH:
 
 Respond with JSON only: {"memories": [...]}"""
 
+CULTURAL_CONTEXT_SYSTEM = """You are a biographical knowledge graph builder. Extract CULTURAL CONTEXTS from the passage — the cultural norms, values, and societal influences that shape the subject.
+
+For each cultural context:
+- description: what is the cultural influence? (1-2 sentences)
+- norms: list of associated norms, each with:
+  * name: norm name (e.g., "machismo", "marianismo", "artistic bohemia")
+  * strength: 0.0-1.0 (how strongly this norm influenced the subject)
+  * description: how this norm manifests in the subject's life
+- context_properties: key-value metadata (e.g., {"era": "post-revolution", "region": "Mexico City"})
+- associations: entities this cultural context connects to: [{"name": "entity name", "type": "influenced-by|shaped-by|rejected|embraced"}]
+
+Only extract cultural contexts when the passage explicitly discusses cultural, societal, or normative influences. Do not infer cultural context from ethnicity or nationality alone.
+
+Respond with JSON only: {"cultural_contexts": [...]}"""
+
 CROSS_PASSAGE_EDGE_SYSTEM = """You are a knowledge graph edge inference agent. Given pairs of entities and the context where they co-occur in memories, determine if a relationship exists.
 
 For each pair with a relationship, produce an edge. Skip pairs with no relationship.
@@ -355,6 +370,9 @@ def extract_passage(client, passage, candidates):
     mem_result = call_llm(client, MEMORY_SYSTEM, text, candidate_text, 'memories',
                           entity_context=entity_ctx)
 
+    cultural_result = call_llm(client, CULTURAL_CONTEXT_SYSTEM, text, candidate_text,
+                               'cultural contexts')
+
     llm_edges = edge_result.get('edges', [])
     memories = mem_result.get('memories', [])
 
@@ -362,6 +380,7 @@ def extract_passage(client, passage, candidates):
         'entities': all_entities,
         'edges': llm_edges,
         'memories': memories,
+        'cultural_contexts': cultural_result.get('cultural_contexts', []),
     }
 
 
@@ -631,6 +650,7 @@ def main():
     all_entities = {}
     all_edges = []
     all_memories = []
+    all_cultural_contexts = []
     collected_edge_types = set()
     edge_dedup = {}
 
@@ -738,6 +758,11 @@ def main():
                 mem['extraction_phase'] = 'phase-1-structural'
             all_memories.append(mem)
 
+        for cc in result.get('cultural_contexts', []):
+            cc['source_passage'] = passage['id']
+            cc['extraction_phase'] = 'phase-1-structural'
+            all_cultural_contexts.append(cc)
+
         for e in result.get('edges', []):
             if not e.get('source') or not e.get('target') or not e.get('type'):
                 continue
@@ -747,10 +772,12 @@ def main():
 
         interim = {
             'stats': {'entities': len(all_entities), 'edges': len(edge_dedup),
-                      'memories': len(all_memories), 'passages_processed': i + 1},
+                      'memories': len(all_memories), 'cultural_contexts': len(all_cultural_contexts),
+                      'passages_processed': i + 1},
             'entities': list(all_entities.values()),
             'edges': list(edge_dedup.values()),
             'memories': all_memories,
+            'cultural_contexts': all_cultural_contexts,
         }
         atomic_write(args.output, interim)
 
@@ -773,12 +800,14 @@ def main():
             'entities': len(all_entities),
             'edges': len(edge_dedup),
             'memories': len(all_memories),
+            'cultural_contexts': len(all_cultural_contexts),
             'passages_processed': len(passages),
             'edge_types': sorted(collected_edge_types),
         },
         'entities': entity_list,
         'edges': list(edge_dedup.values()),
         'memories': all_memories,
+        'cultural_contexts': all_cultural_contexts,
         'coverage': {
             'node_fields': {'populated': node_report.populated, 'total': node_report.total,
                             'pct': node_report.pct, 'gate': node_report.gate},

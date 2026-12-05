@@ -63,7 +63,46 @@ Format: {"summary": "...", "conflicts": [{"goals": ["A", "B"], "nature": "..."}]
 For key relationships, identify stage transitions across time:
 Format: [{"other_agent": "a close associate", "transitions": [{"from": "passionate", "to": "estranged", "period": "YYYY", "trigger": "betrayal"}]}]
 
-Respond with JSON only: {"goal_coherence": {...}, "relationship_stages": [...]}"""
+### 3. Relationship BDI (Beliefs, Desires, Intentions about each key relationship)
+For each key relationship, assess:
+- bdi_beliefs: What does the subject believe about this person/relationship? (list of strings)
+- bdi_desires: What does the subject want from this relationship? (list of strings)
+- bdi_intentions: What does the subject plan to do regarding this relationship? (list of strings)
+Format: [{"other_agent": "person-name", "bdi_beliefs": ["..."], "bdi_desires": ["..."], "bdi_intentions": ["..."]}]
+
+### 4. Theory of Mind (what does the subject believe this person believes/wants/knows?)
+For each key relationship, assess:
+- tom_beliefs: What does the subject think this person believes? (list of strings)
+- tom_desires: What does the subject think this person wants? (list of strings)
+- tom_knowledge: What does the subject think this person knows? (list of strings)
+- tom_accuracy: How accurate is the subject's model of this person? [0.0-1.0]
+  Assess from biographical evidence of predictions vs outcomes.
+Format: [{"other_agent": "person-name", "tom_beliefs": ["..."], "tom_desires": ["..."], "tom_knowledge": ["..."], "tom_accuracy": 0.0-1.0}]
+
+### 5. Per-Relationship Cognitive State (the relationship itself, not specific interactions)
+For each key relationship, assess the cognitive state of the relationship as a whole:
+- rel_pleasure: [-1.0, 1.0] overall emotional valence of the relationship
+- rel_arousal: [-1.0, 1.0] activation level of the relationship
+- rel_dominance: [-1.0, 1.0] sense of control within the relationship
+- rel_trust: [0.0, 1.0] current trust level
+- rel_sec_relevance: [0.0, 1.0] how relevant is this relationship?
+- rel_sec_conduciveness: [-1.0, 1.0] does this relationship help or hinder?
+- rel_sec_controllability: [0.0, 1.0] how much control does the subject have?
+- rel_gut_valence: "APPROACH" | "AVOID" | "CAUTIOUS"
+- rel_gut_intensity: [0.0, 1.0]
+- rel_goal_relevance: [0.0, 1.0] relevance to active goals
+Format: [{"other_agent": "person-name", "rel_pleasure": 0.0, "rel_arousal": 0.0, "rel_dominance": 0.0, "rel_trust": 0.0, "rel_sec_relevance": 0.0, "rel_sec_conduciveness": 0.0, "rel_sec_controllability": 0.0, "rel_gut_valence": "APPROACH", "rel_gut_intensity": 0.0, "rel_goal_relevance": 0.0}]
+
+### 6. Motivation Taxonomy (Talevich Y-level and W-level classification for goals)
+For each identified goal, classify:
+- goal_name: the goal text
+- content_domain: Y-level domain — one of: achievement, affiliation, altruism, autonomy, balance, closure, engagement, mastery-and-competence, self-expression
+- content_subdomain: W-level type (25 Talevich types, e.g. achievement, power, intimacy, nurturance, etc.)
+- motivation_origin: "intrinsic" | "extrinsic" | "internalised" | "identified"
+- cross_tier_links: [{"target_goal": "goal name", "relationship": "contributes-to|decomposes-into"}]
+Format: [{"goal_name": "...", "content_domain": "...", "content_subdomain": "...", "motivation_origin": "...", "cross_tier_links": [...]}]
+
+Respond with JSON only: {"goal_coherence": {...}, "relationship_stages": [...], "relationship_bdi": [...], "theory_of_mind": [...], "relationship_cognitive_state": [...], "motivation_taxonomy": [...]}"""
 
 REFLECTIONS_MOOD_SYSTEM = """You are a cognitive psychologist synthesising reflections, mood patterns, and behavioural tendencies from biographical data.
 
@@ -78,6 +117,17 @@ Format: [{"period": "1920-1925", "pleasure": 0.3, "arousal": 0.5, "dominance": 0
 ### 3. Behavioural Attractors
 What recurring approach/avoidance patterns exist? What situations trigger consistent responses?
 Format: [{"name": "defiance-through-art", "description": "...", "trigger": "...", "response": "...", "strength": 0.8}]
+
+### 4. Cognitive Schemas
+Identify generalised knowledge structures that the entity uses to interpret situations.
+Schema types:
+  core-belief: Fundamental self/world schema ("I am defined by my suffering")
+  assumption: Conditional rules about how the world works ("If I show weakness, I will be abandoned")
+  value: Ethical or aesthetic principles that guide decisions ("Art must serve the revolution")
+  schema: Generalised explanatory framework ("Doctors prolong suffering to profit")
+  coping-strategy: Automatic responses to recurring situations ("When in pain, channel it into art")
+For each schema: text (the schema statement), schema_type (one of above), confidence [0.0-1.0].
+Format: [{"text": "...", "schema_type": "core-belief|assumption|value|schema|coping-strategy", "confidence": 0.0-1.0, "related_schemas": ["other schema text if connected"]}]
 
 {disposition_section}
 
@@ -176,7 +226,7 @@ def enrich_entity(client, entity_name, entity, edges, memories, is_primary):
     goals = call_llm(client, GOALS_RELATIONS_SYSTEM, context, 'goals+relationships', entity_name)
 
     disp_section = DISPOSITION_SECTION if is_primary else ''
-    resp_format = '{"reflections": [...], "mood_snapshots": [...], "behavioural_attractors": [...], "disposition_profile": {...}}' if is_primary else '{"reflections": [...], "mood_snapshots": [...], "behavioural_attractors": [...]}'
+    resp_format = '{"reflections": [...], "mood_snapshots": [...], "behavioural_attractors": [...], "cognitive_schemas": [...], "disposition_profile": {...}}' if is_primary else '{"reflections": [...], "mood_snapshots": [...], "behavioural_attractors": [...], "cognitive_schemas": [...]}'
     reflect_system = REFLECTIONS_MOOD_SYSTEM.replace('{disposition_section}', disp_section).replace('{response_format}', resp_format)
     reflect = call_llm(client, reflect_system, context, 'reflections+mood', entity_name)
 
@@ -277,6 +327,11 @@ def main():
                 'goal_coherence': result.get('goal_coherence'),
                 'behavioural_attractors': result.get('behavioural_attractors'),
                 'relationship_stages': result.get('relationship_stages'),
+                'relationship_bdi': result.get('relationship_bdi'),
+                'theory_of_mind': result.get('theory_of_mind'),
+                'relationship_cognitive_state': result.get('relationship_cognitive_state'),
+                'motivation_taxonomy': result.get('motivation_taxonomy'),
+                'cognitive_schemas': result.get('cognitive_schemas'),
                 'synthesis_pass': args.pass_num,
             }
 
