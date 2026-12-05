@@ -174,16 +174,18 @@ class HabitReliabilityComputerTest {
         assertTrue(resolved.enabled());
         assertEquals(0.7, resolved.automaticBand());
         assertEquals(0.3, resolved.pullBand());
+        assertEquals(0.15, resolved.maxOnsetReduction());
     }
 
     @Test
     void withOverrides_fullOverride() {
         var config    = new HabitConfig(true, 10, 0.3, 0.3, 0.7, 0.3, 0.15);
-        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, 0.5, 0.4, null);
+        var overrides = new io.casehub.neocortex.cognitive.index.HabitDefaults(5, 0.5, 0.4, 0.25);
         var resolved  = config.withOverrides(overrides);
         assertEquals(5, resolved.habitThreshold());
         assertEquals(0.5, resolved.arousalOnset());
         assertEquals(0.4, resolved.arousalWidth());
+        assertEquals(0.25, resolved.maxOnsetReduction());
     }
 
     @Test

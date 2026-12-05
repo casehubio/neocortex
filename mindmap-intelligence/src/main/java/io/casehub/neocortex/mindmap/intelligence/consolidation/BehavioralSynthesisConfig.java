@@ -55,5 +55,4 @@ public interface BehavioralSynthesisConfig {
     @WithDefault("0.5")
     double cautionFloor();
 
-
 }

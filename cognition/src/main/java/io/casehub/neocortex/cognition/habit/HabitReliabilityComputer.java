@@ -41,7 +41,9 @@ public final class HabitReliabilityComputer {
 
     public static double compute(Map<String, Double> currentVector, String storedFingerprint,
                                  int sourceCount, double strength,
-                                 ArousalContext arousal, HabitConfig config) {return compute(currentVector, storedFingerprint, sourceCount, strength, arousal, config, 1.0);}
+                                 ArousalContext arousal, HabitConfig config) {
+        return compute(currentVector, storedFingerprint, sourceCount, strength, arousal, config, 1.0);
+    }
 
     public static double compute(Map<String, Double> currentVector, String storedFingerprint,
                                  int sourceCount, double strength,
