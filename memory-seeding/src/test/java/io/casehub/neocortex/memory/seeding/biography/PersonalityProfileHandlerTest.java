@@ -113,6 +113,50 @@ class PersonalityProfileHandlerTest {
     }
 
     @Test
+    void writesDispositionScoreAndJustification() {
+        var store = new InMemoryMindMapStore();
+        var sgId = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, TENANT);
+        store.addNode(NodeInput.of("Frida Kahlo", sgId).withProvenance("test"), TENANT);
+
+        var handler = new PersonalityProfileHandler(store, true);
+        handler.handle(buildProfile(), AGENT, TENANT);
+
+        var node = store.resolveNode("Frida Kahlo", sgId, TENANT);
+        assertThat(node.properties())
+            .containsEntry("disposition-socialOrient-score", "0.7")
+            .containsEntry("disposition-socialOrient-justification", "socially engaged")
+            .containsEntry("disposition-riskAppetite-score", "0.75")
+            .containsEntry("disposition-riskAppetite-justification", "risk-taking");
+    }
+
+    @Test
+    void skipsNullScoreAndJustification() {
+        var store = new InMemoryMindMapStore();
+        var sgId = BiographyUtils.ensureSubgraph(store, SubgraphTypes.PERSON, TENANT);
+        store.addNode(NodeInput.of("Test Entity", sgId).withProvenance("test"), TENANT);
+
+        var disposition = new PersonalityProfileEntry.Disposition(
+            new PersonalityProfileEntry.DispositionAxis(null, "cooperative", null),
+            null, null, null, null);
+
+        var entry = new PersonalityProfileEntry("pp-1", "Test Entity",
+            null, null, disposition, null, List.of(), List.of());
+
+        var handler = new PersonalityProfileHandler(store, true);
+        handler.handle(new BiographyProfile(AGENT, TENANT,
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(), List.of(), List.of(), List.of(),
+            List.of(entry), List.of()), AGENT, TENANT);
+
+        var node = store.resolveNode("Test Entity", sgId, TENANT);
+        assertThat(node.properties())
+            .containsEntry("disposition-socialOrient", "cooperative")
+            .doesNotContainKey("disposition-socialOrient-score")
+            .doesNotContainKey("disposition-socialOrient-justification");
+    }
+
+    @Test
     void skipsWhenNodeNotFound() {
         var store = new InMemoryMindMapStore();
         var handler = new PersonalityProfileHandler(store, true);

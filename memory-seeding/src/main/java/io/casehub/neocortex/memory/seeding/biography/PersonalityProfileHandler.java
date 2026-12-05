@@ -156,9 +156,10 @@ public class PersonalityProfileHandler implements BiographyHandler {
 
     private void writeDispositionAxis(HashMap<String, String> props, String key,
                                        PersonalityProfileEntry.DispositionAxis axis) {
-        if (axis != null && axis.term() != null) {
-            props.put(key, axis.term());
-        }
+        if (axis == null) return;
+        if (axis.term() != null) props.put(key, axis.term());
+        if (axis.score() != null) props.put(key + "-score", String.valueOf(axis.score()));
+        if (axis.justification() != null) props.put(key + "-justification", axis.justification());
     }
 
     private void writeSituationalProfiles(java.util.List<PersonalityProfileEntry.SituationalProfileEntry> profiles,
