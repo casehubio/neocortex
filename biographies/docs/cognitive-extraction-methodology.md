@@ -6,6 +6,97 @@ A prescriptive, checklist-driven methodology for extracting a complete cognitive
 
 ---
 
+## 0. Biography Source Authoring
+
+The extraction pipeline processes source text — it cannot extract what the source does not contain. When authoring a biography for cognitive extraction, the source document determines the ceiling of the resulting cognitive model. A biography rich in emotional episodes, moral reasoning, relationship dynamics, and internal conflict produces a dense, high-fidelity engram. A flat chronological narrative produces an impoverished one.
+
+This section applies to **LLM-authored** biographies (fictional characters, synthetic test subjects) and to **authored reconstructions** of historical figures. For pre-existing biographical texts being fed into the pipeline, these are quality assessment criteria rather than authoring instructions.
+
+### 0.1 Passage Architecture
+
+The source document is a markdown file structured as numbered sections with `---` separators. Each section becomes one passage after chunking. Aim for **15–25 passages** of **300–600 words** each, totaling 8,000–15,000 words.
+
+**Chronological spine:** Passages follow the subject's life chronologically. Each passage covers a coherent period, episode, or thematic strand — not a calendar year. A decade of quiet routine is one passage; a single crisis day can be its own passage.
+
+### 0.2 Cognitive Richness Dimensions
+
+Every passage should be **thick** — rich enough for the extraction pipeline to find material across multiple cognitive dimensions. A passage that only narrates external events ("X happened, then Y happened") is thin. A passage that shows the subject's inner response — what they felt, what they concluded, what it changed in them — is thick.
+
+The extraction pipeline looks for material along these dimensions. A good biography provides natural material for all of them:
+
+| Dimension | What the pipeline extracts | What the source must contain |
+|-----------|---------------------------|------------------------------|
+| **Affect (PAD)** | Pleasure, arousal, dominance per episode | Emotional language: how the subject felt, not just what happened |
+| **OCC emotions** | 22 discrete emotion types (joy, distress, pride, shame, gratitude, anger, etc.) | Episodes that evoke specific emotions — not "was upset" but the particular quality of the feeling |
+| **SEC appraisal** | Relevance, novelty, conduciveness, controllability, agency | Episodes showing the subject evaluating a situation: is this relevant? Can I control it? Is it good or bad for my goals? |
+| **Action tendencies** | Approach, avoidance, fight, flight, freeze, submission, dominance, attending, interrupting | Behavioral responses to emotional situations — what the subject did or wanted to do |
+| **Drive impact** | Curiosity, competence, affiliation, autonomy | Episodes affecting the subject's core motivational drives |
+| **CAPS inputs** | Threat cues, reward signals, social context, goal obstruction | Situations that activate personality-level processing |
+| **Goal system** | Aspirations, obstacles, progress, abandonment | Explicit and implied goals — what the subject wanted, pursued, was blocked from, gave up on |
+| **Relationships** | Trust, intimacy, conflict, power dynamics, BDI (beliefs-desires-intentions about others) | Interaction scenes with specific people showing how the subject perceived, felt about, and acted toward them |
+| **Cognitive distortions** | All-or-nothing thinking, catastrophizing, personalization, etc. | Moments of biased reasoning — the subject drawing conclusions that reveal systematic thinking patterns |
+| **Moral reasoning** | Moral foundations (care/harm, fairness, loyalty, authority, sanctity) | Ethical dilemmas, moral choices, judgments about right and wrong |
+| **Defense mechanisms** | Sublimation, intellectualization, denial, projection, etc. | How the subject coped with threatening or painful material |
+| **Theory of mind** | What the subject believed others were thinking/feeling | Scenes showing the subject reading or misreading other people |
+| **Cultural context** | Norms, expectations, social structures | The world the subject inhabited — what was expected, what was forbidden, what was valued |
+| **Sub-thoughts** | Affect-observations, causal inferences, evaluations, intentions, self-reflections, associations, concerns | Inner monologue or reconstructed internal processing during key moments |
+| **Habituation** | Repeated exposure, pattern changes | How responses to recurring stimuli changed over time |
+
+### 0.3 Passage Types for Full Coverage
+
+A cognitively complete biography includes passages of these types. Not every passage must be a different type, but the full set should be represented:
+
+| Passage type | What it provides | Example |
+|-------------|-----------------|---------|
+| **Formative episode** | Childhood/early experiences that shaped the subject | A parent's death, a first success, an early trauma |
+| **Relationship arc** | Deep interaction with a specific person over time | A mentorship, a marriage, a rivalry, a betrayal |
+| **Moral crisis** | A situation forcing an ethical choice | Choosing between safety and justice, loyalty and truth |
+| **Achievement/mastery** | Pursuit and attainment of a skill or goal | Training, practice, breakthrough, recognition |
+| **Loss/failure** | Defeat, disappointment, grief | Death of a loved one, a project that failed, a reputation destroyed |
+| **Internal conflict** | Competing drives, desires, or values | Duty vs desire, ambition vs relationships, public role vs private self |
+| **Transformation** | A moment that changed the subject's worldview | A revelation, a conversion, a disillusionment |
+| **Routine/habit** | Patterns of daily life and habitual behavior | Rituals, recurring activities, stable relationships |
+| **Social context** | The subject within their community or society | Status, reputation, expectations, conformity or rebellion |
+| **Late reflection** | The subject looking back on their life | Wisdom, regret, reinterpretation of earlier events |
+
+### 0.4 Writing Style
+
+**Third-person biographical narrative.** Write as if documenting a real person for a psychologist who will build a computational model of their mind. The prose should be:
+
+- **Specific rather than general.** "She snapped at him and left the room" rather than "She was often angry."
+- **Internally focused.** Show what the subject thought, felt, and concluded — not just what they did.
+- **Analytically honest.** Don't romanticize or moralize. Report the subject's flaws, contradictions, and self-deceptions alongside their strengths.
+- **Relationship-rich.** Name specific people and show specific interactions. "Her father" is a node; "her father, who taught her chess and punished her for losing" is a relationship.
+- **Temporally grounded.** Anchor events in time — ages, years, periods. The pipeline uses temporal anchoring for valid_from/valid_until on nodes.
+
+### 0.5 Fictional vs Historical Subjects
+
+**Historical subjects:** The biography synthesizes established scholarship. The writer's job is selection and emphasis — choosing which documented episodes are most cognitively rich and presenting them with enough internal detail for extraction.
+
+**Fictional subjects:** The biography synthesizes the character as presented in the source work(s). Write from the text, not from fan interpretation or adaptation. When the source is ambiguous about internal states, the biography should present the ambiguity rather than resolving it. Mark inferences with language like "he may have felt" or "this suggests" to signal extraction-time confidence calibration.
+
+**Key difference:** Fictional characters have canonical source material that constrains what can be stated. A claim about Atticus Finch's childhood that isn't in the novels should be clearly marked as inferred or speculative. Historical figures have competing scholarly interpretations — the biography should follow established consensus and note where it departs.
+
+### 0.6 Volume and Goal Guidance
+
+**Goal extraction** is the dimension most prone to over-generation. The extraction pipeline typically produces 2–4 goals per passage. With 20 passages, that's 40–80 raw goals before deduplication.
+
+To keep goal counts manageable:
+- Write passages that imply goals through behavior rather than stating them explicitly in multiple formulations
+- Avoid restating the same aspiration in different words across passages — the pipeline will extract each restatement as a separate goal
+- Use consistent language when referring to the same aspiration in different life periods
+
+**Target volumes after full pipeline (including dedup):**
+
+| Metric | Target | Acceptable range |
+|--------|--------|-----------------|
+| Nodes | 80–150 | 60–200 |
+| Goals | 40–60 | 30–80 |
+| Memories | 150–300 | 100–400 |
+| Edges | 200–400 | 150–500 |
+
+---
+
 ## Foundational Principles
 
 These principles apply to every step of the pipeline. They are non-negotiable.
