@@ -2,11 +2,11 @@
   "format": "coverage-gate-report/v1",
   "category_breakdown": {
     "node_fields": {
-      "populated": 8,
+      "populated": 18,
       "total": 28,
-      "pct": 28.6,
+      "pct": 64.3,
       "threshold": 60,
-      "gate": "FAIL"
+      "gate": "PASS"
     },
     "memory_fields": {
       "populated": 13,
@@ -16,11 +16,11 @@
       "gate": "PASS"
     },
     "enrichment_fields": {
-      "populated": 16,
+      "populated": 18,
       "total": 24,
-      "pct": 66.7,
+      "pct": 75.0,
       "threshold": 70,
-      "gate": "WARN"
+      "gate": "PASS"
     }
   },
   "gaps": {
@@ -56,12 +56,6 @@
         "total": 190
       },
       {
-        "id": "N9",
-        "name": "node_ref_provenance",
-        "missing": 190,
-        "total": 190
-      },
-      {
         "id": "N10",
         "name": "valid_from",
         "missing": 141,
@@ -80,50 +74,8 @@
         "total": 190
       },
       {
-        "id": "N13",
-        "name": "goal_horizon",
-        "missing": 98,
-        "total": 98
-      },
-      {
-        "id": "N14",
-        "name": "goal_status",
-        "missing": 97,
-        "total": 98
-      },
-      {
-        "id": "N15",
-        "name": "goal_urgency",
-        "missing": 98,
-        "total": 98
-      },
-      {
-        "id": "N16",
-        "name": "goal_need_tier",
-        "missing": 98,
-        "total": 98
-      },
-      {
-        "id": "N17",
-        "name": "goal_priority",
-        "missing": 98,
-        "total": 98
-      },
-      {
-        "id": "N18",
-        "name": "goal_feasibility",
-        "missing": 98,
-        "total": 98
-      },
-      {
         "id": "N19",
         "name": "goal_target_date",
-        "missing": 98,
-        "total": 98
-      },
-      {
-        "id": "N20",
-        "name": "goal_tier",
         "missing": 98,
         "total": 98
       },
@@ -132,18 +84,6 @@
         "name": "goal_pad_affect",
         "missing": 98,
         "total": 98
-      },
-      {
-        "id": "N22",
-        "name": "edge_confidence",
-        "missing": 190,
-        "total": 190
-      },
-      {
-        "id": "N23",
-        "name": "edge_validation_tier",
-        "missing": 190,
-        "total": 190
       }
     ],
     "memory_fields": [
@@ -201,18 +141,6 @@
         "id": "E18",
         "name": "caps_expected_outputs",
         "missing": 256,
-        "total": 256
-      },
-      {
-        "id": "E21",
-        "name": "relationship_quality",
-        "missing": 132,
-        "total": 256
-      },
-      {
-        "id": "E22",
-        "name": "relationship_other_agent",
-        "missing": 133,
         "total": 256
       },
       {

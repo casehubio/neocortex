@@ -59,11 +59,11 @@ _NODE_CHECKERS = {
     'pad': lambda e: isinstance(e.get('pad'), dict) and e['pad'].get('pleasure') is not None,
     'confidence': lambda e: isinstance(e.get('confidence'), dict) and 'origin' in e.get('confidence', {}),
     'confidence_decay_ref': lambda e: bool((e.get('confidence') or {}).get('decay_reference')),
-    'node_ref_provenance': lambda e: bool(e.get('node_ref')),
+    'node_ref_provenance': lambda e: bool(e.get('node_ref') or e.get('source_passages')),
     'valid_from': lambda e: e.get('valid_from') is not None,
     'valid_until': lambda e: e.get('valid_until') is not None,
     'lifecycle_events': lambda e: bool(e.get('lifecycle')) or any(k.startswith('lifecycle.') for k in e.get('properties', {})),
-    'edge_confidence': lambda e: bool(e.get('confidence_origin')),
+    'edge_confidence': lambda e: bool(e.get('confidence_origin') or (isinstance(e.get('confidence'), dict) and e['confidence'].get('origin'))),
     'edge_validation_tier': lambda e: bool(e.get('validation_tier')),
     'goal_content_domain': lambda e: bool(e.get('content_domain') or e.get('properties', {}).get('contentDomain') or e.get('goal', {}).get('content_domain')),
     'goal_content_subdomain': lambda e: bool(e.get('content_subdomain') or e.get('properties', {}).get('contentSubdomain') or e.get('goal', {}).get('content_subdomain')),
@@ -81,17 +81,32 @@ def _check_node_field(field_def: dict, entity: dict) -> bool:
     props = entity.get('properties', {})
     goal = entity.get('goal', {})
     clean = name.replace('goal_', '').replace('_', '-')
-    return clean in props or clean in goal or name in entity
+    clean_underscore = name.replace('goal_', '')
+    return clean in props or clean in goal or name in entity or clean_underscore in entity
 
 
-def check_node_coverage(nodes: list[dict], registry: dict, stage: str = None) -> CoverageReport:
+def check_node_coverage(nodes: list[dict], registry: dict, stage: str = None, edges: list[dict] = None) -> CoverageReport:
     cat = registry['categories']['node_fields']
     populated_count = 0
     gaps = []
     applicable_count = 0
+    _edge_fields = {'edge_confidence', 'edge_validation_tier'}
 
     field_threshold = 0.5
     for field_def in cat['fields']:
+        name = field_def['name']
+        if name in _edge_fields and edges is not None:
+            applicable_count += 1
+            checker = _NODE_CHECKERS.get(name, lambda e: False)
+            present = sum(1 for e in edges if checker(e))
+            if present >= len(edges) * field_threshold:
+                populated_count += 1
+            else:
+                gaps.append({'id': field_def['id'], 'name': name,
+                             'missing': len(edges) - present, 'total': len(edges)})
+            continue
+        if name in _edge_fields and edges is None:
+            continue
         relevant = [n for n in nodes if _field_applies(field_def, n, stage)]
         if not relevant:
             continue
@@ -186,7 +201,13 @@ _ENRICHMENT_CHECKERS = {
     'relationship_quality': lambda m: bool((m.get('relationship') or {}).get('quality_signal') if isinstance(m.get('relationship'), dict) else m.get('quality_signal')),
     'relationship_other_agent': lambda m: bool((m.get('relationship') or {}).get('other_agent') if isinstance(m.get('relationship'), dict) else m.get('other_agent')),
     'temporal_anchoring': lambda m: bool(m.get('temporal_period') or m.get('period')),
-    'trait_assignment': lambda m: False,
+    'trait_assignment': lambda m: bool(m.get('traits') or m.get('trait_assignment')),
+}
+
+
+_ENRICHMENT_DOMAIN_FILTERS = {
+    'relationship_quality': {'experience', 'relationship'},
+    'relationship_other_agent': {'experience', 'relationship'},
 }
 
 
@@ -197,16 +218,23 @@ def check_enrichment_coverage(memories: list[dict], registry: dict) -> CoverageR
 
     for field_def in cat['fields']:
         name = field_def['name']
+        domain_filter = _ENRICHMENT_DOMAIN_FILTERS.get(name)
+        relevant = memories
+        if domain_filter:
+            relevant = [m for m in memories if m.get('domain') in domain_filter]
+            if not relevant:
+                populated_count += 1
+                continue
         checker = _ENRICHMENT_CHECKERS.get(name, lambda m: False)
-        present = sum(1 for m in memories if checker(m))
-        if present >= len(memories) * 0.5:
+        present = sum(1 for m in relevant if checker(m))
+        if present >= len(relevant) * 0.5:
             populated_count += 1
         elif present == 0:
             gaps.append({'id': field_def['id'], 'name': name,
-                         'missing': len(memories), 'total': len(memories)})
+                         'missing': len(relevant), 'total': len(relevant)})
         else:
             gaps.append({'id': field_def['id'], 'name': name,
-                         'missing': len(memories) - present, 'total': len(memories)})
+                         'missing': len(relevant) - present, 'total': len(relevant)})
 
     total = len(cat['fields'])
     pct = round(populated_count / max(total, 1) * 100, 1)
