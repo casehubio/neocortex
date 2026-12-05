@@ -565,10 +565,46 @@ def run_convergence(args):
 
         time.sleep(0.2)
 
+    traits_assigned = assign_default_traits(structure.get('entities', []))
+    if traits_assigned:
+        print(f"  Default traits assigned to {traits_assigned} entities")
+        atomic_write(args.output, structure)
+
     print(f"\nConvergence extraction complete:")
     print(f"  NEW_ENTITIES={total_new_entities}")
     print(f"  NEW_EDGES={total_new_edges}")
     print(f"  NEW_MEMORIES={total_new_memories}")
+
+
+DEFAULT_TRAITS_BY_TYPE = {
+    'person': ['Personable'],
+    'project': ['Projectlike'],
+    'place': ['Locatable'],
+    'goal': ['Goallike'],
+    'organisation': ['Organisational'],
+    'activity': ['Eventlike', 'Temporal'],
+    'concept': [],
+}
+
+
+def assign_default_traits(entities):
+    """Backfill default traits on entities that the LLM didn't assign any.
+
+    Accepts a dict (keyed by name) or a list of entity dicts.
+    """
+    items = entities.values() if isinstance(entities, dict) else entities
+    assigned = 0
+    for ent in items:
+        etype = ent.get('type', 'concept')
+        defaults = DEFAULT_TRAITS_BY_TYPE.get(etype, [])
+        if not defaults:
+            continue
+        existing = ent.get('traits', [])
+        if existing:
+            continue
+        ent['traits'] = list(defaults)
+        assigned += 1
+    return assigned
 
 
 FIRST_EXISTENCE_LABELS = {
@@ -788,6 +824,10 @@ def main():
                                             edge_dedup, args.edge_inference_top_n)
 
     derive_temporal_from_lifecycle(all_entities)
+
+    traits_assigned = assign_default_traits(all_entities)
+    if traits_assigned:
+        print(f"  Default traits assigned to {traits_assigned} entities")
 
     registry_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'field-registry.yaml')
     entity_list = list(all_entities.values())
