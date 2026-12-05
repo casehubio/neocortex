@@ -609,11 +609,12 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             && response != null && !response.isBlank() && !subjectId.equals(agentId)) {
             safeRun(() -> dynamics.recordOwnTurn(agentId, tenantId, subjectId, response));
         }
+        InteractionSignal derivedSignal = null;
         if (subjectId != null) {
             if (config.userModelEnabled() && userModel != null) {
                 var signal = (impact != null && impact.userModelSignal() != null)
                              ? impact.userModelSignal()
-                             : deriveQualitySignal(agentId, tenantId, userMessage);
+                             : (derivedSignal = deriveQualitySignal(agentId, tenantId, userMessage));
                 safeRun(() -> userModel.record(signal, agentId, subjectId, tenantId));
             }
             if (config.mentalModelEnabled() && mentalModel != null
@@ -664,7 +665,8 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
         if (dispositionSignalRecorder != null) {
             var quality = (impact != null && impact.userModelSignal() != null)
                           ? impact.userModelSignal().quality()
-                          : deriveQualitySignal(agentId, tenantId, userMessage).quality();
+                          : (derivedSignal != null ? derivedSignal
+                             : (derivedSignal = deriveQualitySignal(agentId, tenantId, userMessage))).quality();
             var appraised = new io.casehub.neocortex.cognition.personality.InteractionAppraised(
                     tenantId, agentId, subjectId, quality, clock.instant());
             safeRun(() -> dispositionSignalRecorder.onInteractionAppraised(appraised));
@@ -795,9 +797,10 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
             pleasure = conduciveness;
         } else if (delta != null) {
             pleasure = delta[0];
-        } else if (appraisalParticipant != null) {
-            // No separate mood appraisal ran: read valence from this exchange's own appraisal.
-            var emotions = appraisalParticipant.currentResult(agentId, tenantId)
+        } else if (appraisalParticipant != null
+                   && appraisalParticipant.freshResult(agentId, tenantId).isPresent()) {
+            // Fresh appraisal exists but had no finite conduciveness: derive from its emotions.
+            var emotions = appraisalParticipant.freshResult(agentId, tenantId)
                                                .map(io.casehub.neocortex.cognition.appraisal.AppraisalResult::emotions)
                                                .orElse(List.of());
             double total = emotions.stream().mapToDouble(e -> e.intensity()).sum();

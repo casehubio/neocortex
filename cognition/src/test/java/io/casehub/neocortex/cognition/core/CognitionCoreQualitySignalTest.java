@@ -7,7 +7,14 @@ import io.casehub.neocortex.memory.relationship.QualitySignal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class CognitionCoreQualitySignalTest {
 
@@ -75,4 +82,33 @@ class CognitionCoreQualitySignalTest {
 
         assertThat(signal.quality()).isEqualTo(QualitySignal.POSITIVE);
     }
+
+    @Test
+    void staleAppraisal_doesNotLeakIntoPreviousExchangeQuality() {
+        io.casehub.neocortex.cognition.appraisal.AppraisalStrategy strategy =
+                ctx -> new io.casehub.neocortex.cognition.appraisal.AppraisalResult(
+                        List.of(), List.of(), null, null,
+                        Map.of(io.casehub.neocortex.cognition.appraisal.SecDimensions.CONDUCIVENESS, 0.6));
+        var drives = mock(io.casehub.neocortex.cognition.drive.DriveOrchestrator.class);
+        when(drives.currentDrives(any(), any())).thenReturn(java.util.Optional.empty());
+        var appraisalCore = CognitivePipelineBuilder.create(mood, drives)
+                .config(CognitionConfig.none().with("mood", true).with("appraisal", true))
+                .appraisal(strategy, new io.casehub.neocortex.cognition.appraisal.NoOpSalienceStrategy())
+                .build();
+
+        appraisalCore.tick("agent1", "t1", null, (a, t) -> Set.of(), "Sam praised me", "sam", null);
+        var afterTick = appraisalCore.deriveQualitySignal("agent1", "t1", "msg");
+        assertThat(afterTick.quality())
+                .as("Fresh appraisal with positive conduciveness should be POSITIVE")
+                .isEqualTo(QualitySignal.POSITIVE);
+
+        // Tick 2: idle, no observation — clears freshResult
+        appraisalCore.tick("agent1", "t1", null, (a, t) -> Set.of(), null, null, null);
+        var afterIdle = appraisalCore.deriveQualitySignal("agent1", "t1", "msg");
+        // No fresh result, no mood delta — should be NEUTRAL, not stale positive
+        assertThat(afterIdle.quality())
+                .as("After an idle tick with no observation, quality should not leak from the previous exchange")
+                .isEqualTo(QualitySignal.NEUTRAL);
+    }
+
 }
