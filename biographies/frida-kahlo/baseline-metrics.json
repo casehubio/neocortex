@@ -1,0 +1,23 @@
+{
+  "nodes": 189,
+  "edges": 657,
+  "memories": 278,
+  "goals": 113,
+  "formative_experiences": 0,
+  "lifecycle_nodes": 39,
+  "memory_domains": {
+    "experience": 104,
+    "relationship": 19,
+    "reflection": 89,
+    "mood": 66
+  },
+  "node_types": {
+    "goal": 113,
+    "person": 26,
+    "place": 17,
+    "organisation": 6,
+    "activity": 3,
+    "project": 13,
+    "concept": 11
+  }
+}

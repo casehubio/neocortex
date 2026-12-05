@@ -1,12 +1,28 @@
 {
-  "overall_coverage_pct": 26.4,
-  "covered": 15,
+  "overall_coverage_pct": 30.0,
+  "covered": 19,
   "fuzzy_matched": 14,
   "noise_dismissed": 42,
-  "real_gaps": 81,
+  "real_gaps": 77,
   "total_nlp_entities": 152,
   "classification": {
     "covered": [
+      {
+        "entity": "Frida",
+        "nlp_type": "organisation",
+        "mentions": 64,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Diego",
+        "nlp_type": "person",
+        "mentions": 35,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
       {
         "entity": "La Casa Azul",
         "nlp_type": "organisation",
@@ -24,14 +40,6 @@
         "noise_confidence": 0.0
       },
       {
-        "entity": "Coyoac\u00e1n",
-        "nlp_type": "place",
-        "mentions": 3,
-        "tier": "central",
-        "status": "covered",
-        "noise_confidence": 0.0
-      },
-      {
         "entity": "Los Cachuchas",
         "nlp_type": "place",
         "mentions": 3,
@@ -42,6 +50,14 @@
       {
         "entity": "Diego Rivera",
         "nlp_type": "organisation",
+        "mentions": 3,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Trotsky",
+        "nlp_type": "person",
         "mentions": 3,
         "tier": "central",
         "status": "covered",
@@ -64,6 +80,14 @@
         "noise_confidence": 0.0
       },
       {
+        "entity": "Henry Ford Hospital",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
         "entity": "The Two Fridas",
         "nlp_type": "work-of-art",
         "mentions": 2,
@@ -72,42 +96,34 @@
         "noise_confidence": 0.0
       },
       {
-        "entity": "Lupe Mar\u00edn",
+        "entity": "Juan Farill",
         "nlp_type": "person",
-        "mentions": 1,
-        "tier": "peripheral",
+        "mentions": 2,
+        "tier": "supporting",
         "status": "covered",
         "noise_confidence": 0.0
       },
       {
-        "entity": "Edward Weston",
-        "nlp_type": "person",
-        "mentions": 1,
-        "tier": "peripheral",
+        "entity": "The Broken Column",
+        "nlp_type": "work-of-art",
+        "mentions": 2,
+        "tier": "supporting",
         "status": "covered",
         "noise_confidence": 0.0
       },
       {
-        "entity": "Jean Charlot",
-        "nlp_type": "person",
+        "entity": "Europe",
+        "nlp_type": "place",
         "mentions": 1,
-        "tier": "peripheral",
+        "tier": "supporting",
         "status": "covered",
         "noise_confidence": 0.0
       },
       {
-        "entity": "Julien Levy",
+        "entity": "Tina Modotti",
         "nlp_type": "person",
         "mentions": 1,
-        "tier": "peripheral",
-        "status": "covered",
-        "noise_confidence": 0.0
-      },
-      {
-        "entity": "Leon Trotsky",
-        "nlp_type": "person",
-        "mentions": 1,
-        "tier": "peripheral",
+        "tier": "supporting",
         "status": "covered",
         "noise_confidence": 0.0
       },
@@ -126,27 +142,25 @@
         "tier": "peripheral",
         "status": "covered",
         "noise_confidence": 0.0
+      },
+      {
+        "entity": "What the Water Gave Me",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "The Wounded Deer",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
       }
     ],
     "fuzzy_matched": [
-      {
-        "entity": "Frida",
-        "nlp_type": "organisation",
-        "mentions": 64,
-        "tier": "central",
-        "status": "fuzzy-matched",
-        "noise_confidence": 0.8,
-        "matched_to": "frida's mother"
-      },
-      {
-        "entity": "Diego",
-        "nlp_type": "person",
-        "mentions": 35,
-        "tier": "central",
-        "status": "fuzzy-matched",
-        "noise_confidence": 0.8,
-        "matched_to": "diego rivera"
-      },
       {
         "entity": "Mexico",
         "nlp_type": "place",
@@ -154,16 +168,7 @@
         "tier": "central",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "mexico city"
-      },
-      {
-        "entity": "Trotsky",
-        "nlp_type": "person",
-        "mentions": 3,
-        "tier": "central",
-        "status": "fuzzy-matched",
-        "noise_confidence": 0.8,
-        "matched_to": "leon trotsky"
+        "matched_to": "mexican folk art"
       },
       {
         "entity": "Stalin",
@@ -181,16 +186,7 @@
         "tier": "supporting",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "self-portrait with cropped hair"
-      },
-      {
-        "entity": "Juan Farill",
-        "nlp_type": "person",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "fuzzy-matched",
-        "noise_confidence": 0.8,
-        "matched_to": "dr juan farill"
+        "matched_to": "self-portraits"
       },
       {
         "entity": "Frida Kahlo Calder\u00f3n",
@@ -199,16 +195,7 @@
         "tier": "supporting",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "frida kahlo"
-      },
-      {
-        "entity": "Cuauhtemotzin",
-        "nlp_type": "organisation",
-        "mentions": 1,
-        "tier": "supporting",
-        "status": "fuzzy-matched",
-        "noise_confidence": 0.8,
-        "matched_to": "cuauhtemotzin and cinco de mayo"
+        "matched_to": "frida's dead children"
       },
       {
         "entity": "the Red Cross Hospital",
@@ -218,6 +205,42 @@
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
         "matched_to": "red cross hospital"
+      },
+      {
+        "entity": "Modotti",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "tina modotti"
+      },
+      {
+        "entity": "the Ministry of Education",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "ministry of education"
+      },
+      {
+        "entity": "the Henry Ford Hospital",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "henry ford hospital"
+      },
+      {
+        "entity": "Leon Trotsky",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "trotsky"
       },
       {
         "entity": "The Frame",
@@ -235,7 +258,16 @@
         "tier": "peripheral",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "frida's mother"
+        "matched_to": "frida's dead children"
+      },
+      {
+        "entity": "the Mexican Communist Party",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "communist party"
       },
       {
         "entity": "Diego's Trotskyism",
@@ -244,7 +276,7 @@
         "tier": "peripheral",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "trotskyism"
+        "matched_to": "diego"
       },
       {
         "entity": "Frida Kahlo's",
@@ -662,6 +694,14 @@
         "noise_confidence": 0.1
       },
       {
+        "entity": "Coyoac\u00e1n",
+        "nlp_type": "place",
+        "mentions": 3,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
         "entity": "Matilde",
         "nlp_type": "person",
         "mentions": 3,
@@ -718,14 +758,6 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "Henry Ford Hospital",
-        "nlp_type": "person",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
         "entity": "Natalia",
         "nlp_type": "place",
         "mentions": 2,
@@ -744,14 +776,6 @@
       {
         "entity": "Muray",
         "nlp_type": "person",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "The Broken Column",
-        "nlp_type": "work-of-art",
         "mentions": 2,
         "tier": "supporting",
         "status": "real-gap",
@@ -878,7 +902,7 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "Cinco de Mayo",
+        "entity": "Cuauhtemotzin",
         "nlp_type": "organisation",
         "mentions": 1,
         "tier": "supporting",
@@ -886,24 +910,8 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "Europe",
-        "nlp_type": "place",
-        "mentions": 1,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "Tina Modotti",
-        "nlp_type": "person",
-        "mentions": 1,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "Modotti",
-        "nlp_type": "person",
+        "entity": "Cinco de Mayo",
+        "nlp_type": "organisation",
         "mentions": 1,
         "tier": "supporting",
         "status": "real-gap",
@@ -918,10 +926,34 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "the Ministry of Education",
-        "nlp_type": "organisation",
+        "entity": "Lupe Mar\u00edn",
+        "nlp_type": "person",
         "mentions": 1,
-        "tier": "supporting",
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Edward Weston",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Jean Charlot",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Julien Levy",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
         "status": "real-gap",
         "noise_confidence": 0.3
       },
@@ -976,14 +1008,6 @@
       {
         "entity": "the Detroit Institute of Arts",
         "nlp_type": "organisation",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "the Henry Ford Hospital",
-        "nlp_type": "place",
         "mentions": 1,
         "tier": "peripheral",
         "status": "real-gap",
@@ -1158,32 +1182,8 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "the Mexican Communist Party",
-        "nlp_type": "organisation",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
         "entity": "Masonite",
         "nlp_type": "project",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "What the Water Gave Me",
-        "nlp_type": "work-of-art",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "The Wounded Deer",
-        "nlp_type": "work-of-art",
         "mentions": 1,
         "tier": "peripheral",
         "status": "real-gap",

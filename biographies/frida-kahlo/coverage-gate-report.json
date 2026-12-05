@@ -1,0 +1,226 @@
+{
+  "format": "coverage-gate-report/v1",
+  "category_breakdown": {
+    "node_fields": {
+      "populated": 8,
+      "total": 28,
+      "pct": 28.6,
+      "threshold": 60,
+      "gate": "FAIL"
+    },
+    "memory_fields": {
+      "populated": 13,
+      "total": 17,
+      "pct": 76.5,
+      "threshold": 50,
+      "gate": "PASS"
+    },
+    "enrichment_fields": {
+      "populated": 16,
+      "total": 24,
+      "pct": 66.7,
+      "threshold": 70,
+      "gate": "WARN"
+    }
+  },
+  "gaps": {
+    "node_fields": [
+      {
+        "id": "N3",
+        "name": "properties",
+        "missing": 97,
+        "total": 190
+      },
+      {
+        "id": "N4",
+        "name": "traits",
+        "missing": 143,
+        "total": 190
+      },
+      {
+        "id": "N5",
+        "name": "trait_properties",
+        "missing": 151,
+        "total": 190
+      },
+      {
+        "id": "N6",
+        "name": "pad",
+        "missing": 136,
+        "total": 190
+      },
+      {
+        "id": "N8",
+        "name": "confidence_decay_ref",
+        "missing": 190,
+        "total": 190
+      },
+      {
+        "id": "N9",
+        "name": "node_ref_provenance",
+        "missing": 190,
+        "total": 190
+      },
+      {
+        "id": "N10",
+        "name": "valid_from",
+        "missing": 141,
+        "total": 190
+      },
+      {
+        "id": "N11",
+        "name": "valid_until",
+        "missing": 184,
+        "total": 190
+      },
+      {
+        "id": "N12",
+        "name": "lifecycle_events",
+        "missing": 141,
+        "total": 190
+      },
+      {
+        "id": "N13",
+        "name": "goal_horizon",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N14",
+        "name": "goal_status",
+        "missing": 97,
+        "total": 98
+      },
+      {
+        "id": "N15",
+        "name": "goal_urgency",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N16",
+        "name": "goal_need_tier",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N17",
+        "name": "goal_priority",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N18",
+        "name": "goal_feasibility",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N19",
+        "name": "goal_target_date",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N20",
+        "name": "goal_tier",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N21",
+        "name": "goal_pad_affect",
+        "missing": 98,
+        "total": 98
+      },
+      {
+        "id": "N22",
+        "name": "edge_confidence",
+        "missing": 190,
+        "total": 190
+      },
+      {
+        "id": "N23",
+        "name": "edge_validation_tier",
+        "missing": 190,
+        "total": 190
+      }
+    ],
+    "memory_fields": [
+      {
+        "id": "M6",
+        "name": "related_entities",
+        "missing": 130,
+        "total": 256
+      },
+      {
+        "id": "M7",
+        "name": "source_provenance",
+        "missing": 256,
+        "total": 256
+      },
+      {
+        "id": "M10",
+        "name": "passage_id",
+        "missing": 130,
+        "total": 256
+      },
+      {
+        "id": "M17",
+        "name": "mentioned_entities",
+        "missing": 130,
+        "total": 256
+      }
+    ],
+    "enrichment_fields": [
+      {
+        "id": "E2",
+        "name": "pad_justification",
+        "missing": 133,
+        "total": 256
+      },
+      {
+        "id": "E10",
+        "name": "drive_justification",
+        "missing": 132,
+        "total": 256
+      },
+      {
+        "id": "E14",
+        "name": "confidence_justification",
+        "missing": 133,
+        "total": 256
+      },
+      {
+        "id": "E16",
+        "name": "gut_feeling",
+        "missing": 152,
+        "total": 256
+      },
+      {
+        "id": "E18",
+        "name": "caps_expected_outputs",
+        "missing": 256,
+        "total": 256
+      },
+      {
+        "id": "E21",
+        "name": "relationship_quality",
+        "missing": 132,
+        "total": 256
+      },
+      {
+        "id": "E22",
+        "name": "relationship_other_agent",
+        "missing": 133,
+        "total": 256
+      },
+      {
+        "id": "E24",
+        "name": "trait_assignment",
+        "missing": 256,
+        "total": 256
+      }
+    ]
+  }
+}

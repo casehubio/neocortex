@@ -1,0 +1,213 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-05T08:55:47.684421+00:00",
+  "summary": {
+    "total_findings": 10,
+    "critical": 0,
+    "fixable": 0,
+    "warning": 9,
+    "info": 1,
+    "gate": "WARN"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "vocabulary_violation",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "assembler",
+      "fix_description": "Invalid content_domain values not in GoalVocabulary.CONTENT_DOMAINS",
+      "count": 1,
+      "details": {
+        "field": "content_domain",
+        "violations": [
+          {
+            "node": "financial self-sufficiency",
+            "value": "finance"
+          }
+        ],
+        "valid_values": [
+          "avoidance",
+          "family",
+          "financial-and-occupational",
+          "health",
+          "mastery-and-competence",
+          "morality-and-virtue",
+          "religion-and-spirituality",
+          "self-actualisation",
+          "social-relating"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "vocabulary_violation",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "assembler",
+      "fix_description": "Invalid content_subdomain values not in GoalVocabulary.CONTENT_SUBDOMAINS",
+      "count": 1,
+      "details": {
+        "field": "content_subdomain",
+        "violations": [
+          {
+            "node": "financial self-sufficiency",
+            "value": "finance"
+          }
+        ],
+        "valid_values": [
+          "achievement",
+          "appreciating-beauty",
+          "avoid-hassles",
+          "avoid-stress-harm-rejection-conflict",
+          "enjoy-life",
+          "exploration-and-passions",
+          "family",
+          "finances",
+          "health",
+          "help-others",
+          "highly-regarded",
+          "intellectual-competence",
+          "intimacy",
+          "leadership",
+          "occupational-success",
+          "personal-morals",
+          "power",
+          "practical-competence",
+          "relate-and-belong",
+          "religion-and-spirituality",
+          "self-efficacy",
+          "self-knowledge-and-happiness",
+          "social-values",
+          "stability",
+          "wisdom-and-serenity"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "98 goal nodes (warn threshold: 60)",
+      "count": 98,
+      "details": {
+        "entity_type": "goal",
+        "count": 98,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'accompanied'",
+      "count": 1,
+      "details": {
+        "edge_type": "accompanied",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'commissioned'",
+      "count": 3,
+      "details": {
+        "edge_type": "commissioned",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contributed-to'",
+      "count": 7,
+      "details": {
+        "edge_type": "contributed-to",
+        "occurrences": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'conflicts with (inferred from exiled status)'",
+      "count": 1,
+      "details": {
+        "edge_type": "conflicts with (inferred from exiled status)",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exile from'",
+      "count": 1,
+      "details": {
+        "edge_type": "exile from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'enabled'",
+      "count": 2,
+      "details": {
+        "edge_type": "enabled",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'conflicts-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "conflicts-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "dangling_edges",
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "sub_thought_types",
+    "subject_alignment",
+    "vocabulary_motivation_origin"
+  ]
+}

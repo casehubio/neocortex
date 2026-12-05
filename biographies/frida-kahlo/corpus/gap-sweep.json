@@ -1,56 +1,49 @@
 {
   "stats": {
     "passages_scanned": 16,
-    "new_entities_found": 111
+    "new_entities_found": 104
   },
   "new_entities": [
     {
-      "name": "Epilepsy",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "suffered from epilepsy and carried a quiet melancholy",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Photography",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "a German-Hungarian photographer who had emigrated to Mexico in 1891",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Polio",
+      "name": "polio",
       "type": "concept",
       "confidence": 0.95,
-      "passage_text": "In 1913, at the age of six, Frida contracted polio",
+      "passage_text": "In 1913, at the age of six, Frida contracted polio. The disease confined her to bed for nine months and left her right leg permanently thinner and shorter than her left.",
       "source_passage": "p-002"
     },
     {
-      "name": "Physical disability",
+      "name": "defiance as a response to bodily betrayal",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The pattern \u2014 defiance as a response to bodily betrayal \u2014 would define her life.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "photography",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "He taught her photography, took her on walks to collect insects and plants in the parks of Coyoac\u00e1n, and showed her how to use a microscope.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "disability",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Frida absorbed the lesson that disability was something you attacked with action, not something you surrendered to.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "epilepsy",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Her father, a German-Hungarian photographer who had emigrated to Mexico in 1891, suffered from epilepsy and carried a quiet melancholy that Frida recognised even as a small child.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "physical boldness",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "Frida absorbed the lesson that disability was something you attacked with action, not something you surrendered to",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Bodily defiance",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "The pattern \u2014 defiance as a response to bodily betrayal \u2014 would define her life",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Political commitment",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "She later claimed to have been born in 1910 rather than 1907, tying her birth to the Revolution and declaring herself a child of the new Mexico",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Coyoac\u00e1n parks",
-      "type": "place",
-      "confidence": 0.7,
-      "passage_text": "took her on walks to collect insects and plants in the parks of Coyoac\u00e1n",
+      "passage_text": "Guillermo believed physical boldness could counteract what the disease had taken.",
       "source_passage": "p-002"
     },
     {
@@ -61,34 +54,6 @@
       "source_passage": "p-003"
     },
     {
-      "name": "Mexican nationalism",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "Mexican nationalism",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "socialism",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "socialism",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "medicine",
-      "type": "goal",
-      "confidence": 0.8,
-      "passage_text": "she wanted to study medicine",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "anatomy",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "the precision of anatomy",
-      "source_passage": "p-003"
-    },
-    {
       "name": "Alejandro G\u00f3mez Arias",
       "type": "person",
       "confidence": 0.9,
@@ -96,10 +61,31 @@
       "source_passage": "p-003"
     },
     {
-      "name": "the role of art in revolution",
+      "name": "socialism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "They debated Mexican nationalism, socialism, and the role of art in revolution",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Mexican nationalism",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "the role of art in revolution",
+      "passage_text": "They debated Mexican nationalism, socialism, and the role of art in revolution",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "medicine",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "she wanted to study medicine, drawn by the precision of anatomy and the challenge of understanding the body from the inside",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "anatomy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "drawn by the precision of anatomy and the challenge of understanding the body from the inside",
       "source_passage": "p-003"
     },
     {
@@ -127,55 +113,41 @@
       "name": "self-portraits",
       "type": "project",
       "confidence": 0.85,
-      "passage_text": "The self-portraits from this period are stiff and formal, influenced by European portrait conventions",
+      "passage_text": "The self-portraits from this period are stiff and formal, influenced by European portrait conventions, but already marked by an unflinching directness.",
       "source_passage": "p-005"
     },
     {
-      "name": "physical vulnerability",
+      "name": "Mexican muralism movement",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "she began circulating in the artistic community around the Mexican muralism movement.",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "physical vulnerability and emotional dependency",
       "type": "concept",
       "confidence": 0.7,
-      "passage_text": "The loss taught her that physical vulnerability made her emotionally dependent, and that dependency was dangerous",
+      "passage_text": "The loss taught her that physical vulnerability made her emotionally dependent, and that dependency was dangerous because it gave others the power to leave.",
       "source_passage": "p-005"
     },
     {
       "name": "financial self-sufficiency",
       "type": "goal",
       "confidence": 0.8,
-      "passage_text": "She resolved to be financially self-sufficient, recognising that her father's household could not support her indefinitely",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "Mexican muralism movement",
-      "type": "organisation",
-      "confidence": 0.85,
-      "passage_text": "she began circulating in the artistic community around the Mexican muralism movement",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "Tina Modotti's salon",
-      "type": "place",
-      "confidence": 0.8,
-      "passage_text": "She was drawn to the Italian-born photographer Tina Modotti, whose salon brought together artists, intellectuals, and political activists.",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "Diego Rivera's portrait",
-      "type": "project",
-      "confidence": 0.8,
-      "passage_text": "She painted his portrait \u2014 a careful, almost reverential study that suggested she was already looking at him as something more than a critic.",
+      "passage_text": "She resolved to be financially self-sufficient, recognising that her father's household could not support her indefinitely and that marriage \u2014 the conventional path for Mexican women of her class \u2014 required a surrender of autonomy she was not willing to make.",
       "source_passage": "p-005"
     },
     {
       "name": "Frida's mother",
       "type": "person",
-      "confidence": 0.85,
+      "confidence": 0.95,
       "passage_text": "Her mother disapproved, calling the marriage \"a union between an elephant and a dove.\"",
       "source_passage": "p-006"
     },
     {
       "name": "Frida's father",
       "type": "person",
-      "confidence": 0.85,
+      "confidence": 0.95,
       "passage_text": "Her father, more pragmatic, noted that Diego was at least financially capable.",
       "source_passage": "p-006"
     },
@@ -197,21 +169,35 @@
       "name": "European traditions",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "He encouraged her to paint from her own experience rather than imitating the European traditions she had studied during her recovery.",
+      "passage_text": "He encouraged her to paint from her own experience rather than imitating the European traditions she had studied",
       "source_passage": "p-006"
     },
     {
       "name": "surrealists",
       "type": "organisation",
-      "confidence": 0.75,
+      "confidence": 0.85,
       "passage_text": "a rotating cast of Communist intellectuals, exiled revolutionaries, and visiting surrealists",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "revolutionary principle",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Diego was a serial philanderer who considered sexual freedom a revolutionary principle",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "political equality",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "treating sexual autonomy as a form of political equality",
       "source_passage": "p-006"
     },
     {
       "name": "political salon",
       "type": "place",
-      "confidence": 0.7,
-      "passage_text": "They established a household that was as much a political salon as a home.",
+      "confidence": 0.8,
+      "passage_text": "They established a household that was as much a political salon as a home",
       "source_passage": "p-006"
     },
     {
@@ -224,163 +210,142 @@
     {
       "name": "therapeutic abortion",
       "type": "activity",
-      "confidence": 0.8,
+      "confidence": 0.9,
       "passage_text": "after a therapeutic abortion in 1930 that her doctors had recommended",
-      "source_passage": "p-007"
-    },
-    {
-      "name": "Henry Ford Hospital miscarriage",
-      "type": "event",
-      "confidence": 0.85,
-      "passage_text": "On 4 July 1932, she suffered a miscarriage at the Henry Ford Hospital",
       "source_passage": "p-007"
     },
     {
       "name": "Henry Ford Hospital",
       "type": "place",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "passage_text": "she suffered a miscarriage at the Henry Ford Hospital",
       "source_passage": "p-007"
     },
     {
-      "name": "Portrait of Dr Leo Eloesser",
-      "type": "project",
+      "name": "miscarriage",
+      "type": "activity",
       "confidence": 0.9,
-      "passage_text": "She was grateful for his honesty and rewarded it with a portrait: \"Portrait of Dr Leo Eloesser\" (1931)",
+      "passage_text": "On 4 July 1932, she suffered a miscarriage at the Henry Ford Hospital",
       "source_passage": "p-007"
     },
     {
-      "name": "Henry Ford Hospital",
+      "name": "Henry Ford Hospital (painting)",
       "type": "project",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "passage_text": "she began painting \"Henry Ford Hospital\" (1932)",
       "source_passage": "p-007"
     },
     {
       "name": "motherhood",
       "type": "goal",
-      "confidence": 0.85,
-      "passage_text": "She had wanted motherhood with a ferocity that startled even Diego",
+      "confidence": 0.9,
+      "passage_text": "The goal of motherhood remained active, painful, and unfulfilled for the rest of her life",
       "source_passage": "p-007"
     },
     {
-      "name": "catastrophic thinking",
+      "name": "damaged spine",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "This was catastrophic thinking in its clinical sense",
+      "passage_text": "Eloesser examined her damaged spine",
       "source_passage": "p-007"
     },
     {
-      "name": "Twin Houses in San \u00c1ngel",
+      "name": "San \u00c1ngel twin houses",
       "type": "place",
-      "confidence": 0.85,
+      "confidence": 0.95,
       "passage_text": "the twin houses in San \u00c1ngel designed by Juan O'Gorman \u2014 two separate structures connected by a bridge",
       "source_passage": "p-008"
     },
     {
-      "name": "Bridge connecting the twin houses",
+      "name": "bridge connecting twin houses",
       "type": "place",
-      "confidence": 0.75,
+      "confidence": 0.85,
       "passage_text": "two separate structures connected by a bridge, a physical metaphor for their marriage",
       "source_passage": "p-008"
     },
     {
-      "name": "Infidelity",
+      "name": "infidelity",
       "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "Diego had slept with models, students, and political acquaintances before, and Frida had learned to absorb these episodes",
+      "confidence": 0.9,
+      "passage_text": "Diego had slept with models, students, and political acquaintances before",
       "source_passage": "p-008"
     },
     {
-      "name": "Marriage betrayal through affair with family",
+      "name": "sibling bond",
       "type": "concept",
-      "confidence": 0.78,
-      "passage_text": "The betrayal was qualitatively different from his other infidelities...Cristina was family. The affair violated not just the marriage but the sibling bond",
+      "confidence": 0.85,
+      "passage_text": "The affair violated not just the marriage but the sibling bond, the childhood trust, the shared blood",
       "source_passage": "p-008"
     },
     {
-      "name": "Tehuana dress",
-      "type": "project",
-      "confidence": 0.72,
-      "passage_text": "She stopped wearing the Tehuana dresses that Diego loved",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "Hair cutting",
+      "name": "newspaper story",
       "type": "activity",
       "confidence": 0.7,
-      "passage_text": "She cut her hair",
+      "passage_text": "When asked about the painting, she said it was based on a newspaper story",
       "source_passage": "p-008"
     },
     {
-      "name": "Apartment in central Mexico City",
-      "type": "place",
-      "confidence": 0.8,
-      "passage_text": "She moved out of the San \u00c1ngel house temporarily, taking an apartment in central Mexico City",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "Divorce consideration",
-      "type": "goal",
-      "confidence": 0.75,
+      "name": "divorce",
+      "type": "activity",
+      "confidence": 0.9,
       "passage_text": "She considered divorce",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "bisexuality",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Her bisexuality was not a political statement \u2014 it was a fact of her desire",
       "source_passage": "p-008"
     },
     {
       "name": "My Grandparents, My Parents, and I",
       "type": "project",
-      "confidence": 0.99,
+      "confidence": 0.95,
       "passage_text": "She painted \"My Grandparents, My Parents, and I\" (1936), a family tree rendered as a biological diagram",
       "source_passage": "p-009"
     },
     {
       "name": "Fulang-Chang and I",
       "type": "project",
-      "confidence": 0.99,
+      "confidence": 0.95,
       "passage_text": "She painted \"Fulang-Chang and I\" (1937), a self-portrait with a pet monkey",
       "source_passage": "p-009"
     },
     {
       "name": "Surrealism",
       "type": "concept",
-      "confidence": 0.95,
-      "passage_text": "Breton's catalogue essay infuriated her. He described her work as surrealist \u2014 a classification she vehemently rejected",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "autonomy",
-      "type": "goal",
-      "confidence": 0.85,
-      "passage_text": "she had achieved the goal she had set during her recovery, when she recognised that autonomy required economic self-sufficiency",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "first solo exhibition",
-      "type": "activity",
       "confidence": 0.9,
-      "passage_text": "He wrote the catalogue essay for her first solo exhibition, held at the Julien Levy Gallery in New York in November 1938",
+      "passage_text": "He described her work as surrealist \u2014 a classification she vehemently rejected... Surrealism, as she understood it, was a European movement rooted in Freudian dream interpretation",
       "source_passage": "p-009"
     },
     {
-      "name": "economic self-sufficiency",
-      "type": "goal",
+      "name": "Mexican racial identity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the family tree was also a claim about Mexican racial identity",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "women's reproductive fate",
+      "type": "concept",
       "confidence": 0.8,
-      "passage_text": "autonomy required economic self-sufficiency",
+      "passage_text": "the monkey painting was also a comment on women's reproductive fate",
       "source_passage": "p-009"
     },
     {
-      "name": "Freudian dream interpretation",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "Surrealism, as she understood it, was a European movement rooted in Freudian dream interpretation",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Surrealism",
-      "type": "concept",
+      "name": "Mexican government",
+      "type": "organisation",
       "confidence": 0.9,
-      "passage_text": "The surrealists she met \u2014 including Marcel Duchamp",
-      "source_passage": "p-010"
+      "passage_text": "placed the Riveras under surveillance by both Stalinist agents and the Mexican government",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "broken spinal column",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "When she painted herself with a broken spinal column, she was not dreaming \u2014 she was describing",
+      "source_passage": "p-009"
     },
     {
       "name": "pre-Columbian imagery",
@@ -397,17 +362,38 @@
       "source_passage": "p-010"
     },
     {
-      "name": "1939 Paris exhibition",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "an exhibition organised by Breton",
+      "name": "Tehuana dress",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "the Tehuana dress was not costume but conviction",
       "source_passage": "p-010"
     },
     {
       "name": "kidney infection",
       "type": "activity",
       "confidence": 0.75,
-      "passage_text": "She fell ill in Paris \u2014 a kidney infection that confined her to the American Hospital",
+      "passage_text": "She fell ill in Paris \u2014 a kidney infection",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "cosmopolitanism",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "her identity was Mexican, not cosmopolitan",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "surrealist movement",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "The surrealists she met \u2014 including Marcel Duchamp",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Parisian intellectual culture",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She found Parisian intellectual culture pretentious, self-regarding, and disconnected from material reality",
       "source_passage": "p-010"
     },
     {
@@ -427,7 +413,7 @@
     {
       "name": "all-or-nothing thinking",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.75,
       "passage_text": "one of the clearest expressions of all-or-nothing thinking in visual art",
       "source_passage": "p-011"
     },
@@ -435,77 +421,84 @@
       "name": "Mexican song",
       "type": "project",
       "confidence": 0.7,
-      "passage_text": "lyrics from a Mexican song written across the top: 'Look, if I loved you it was because of your hair. Now that you're bald, I don't love you anymore.'",
+      "passage_text": "with lyrics from a Mexican song written across the top",
       "source_passage": "p-011"
     },
     {
-      "name": "Self-Portrait with Cropped Hair",
-      "type": "project",
-      "confidence": 0.95,
-      "passage_text": "'Self-Portrait with Cropped Hair' (1940)",
+      "name": "divorce",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "In September 1939, Frida and Diego divorced",
       "source_passage": "p-011"
     },
     {
-      "name": "shame",
-      "type": "concept",
+      "name": "remarriage",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "They remarried on 8 December 1940",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "December 8, 1940",
+      "type": "activity",
       "confidence": 0.8,
-      "passage_text": "This was shame: the recognition that her self-reliance was performative",
+      "passage_text": "They remarried on 8 December 1940, Diego's birthday, in a civil ceremony in San Francisco",
       "source_passage": "p-011"
     },
     {
-      "name": "art world",
-      "type": "organisation",
-      "confidence": 0.75,
-      "passage_text": "she would lose access to the art world's attention",
-      "source_passage": "p-011"
-    },
-    {
-      "name": "San \u00c1ngel twin houses",
+      "name": "San \u00c1ngel studio",
       "type": "place",
       "confidence": 0.85,
       "passage_text": "The twin houses in San \u00c1ngel became Diego's studio",
       "source_passage": "p-012"
     },
     {
+      "name": "The Broken Column",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "\"The Broken Column\" (1944) shows her torso split open to reveal a crumbling Ionic column in place of her spine",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Marxism Will Give Health to the Sick",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "She painted \"Marxism Will Give Health to the Sick\" (1954), a late work in which Marx's giant hands support her body",
+      "source_passage": "p-012"
+    },
+    {
       "name": "orthopaedic corsets",
       "type": "project",
       "confidence": 0.8,
-      "passage_text": "she wore increasingly elaborate orthopaedic corsets \u2014 some made of plaster, some of leather, some of steel. She painted several of them, transforming medical appliances into art objects.",
+      "passage_text": "she wore increasingly elaborate orthopaedic corsets \u2014 some made of plaster, some of leather, some of steel. She painted several of them, transforming medical appliances into art objects",
       "source_passage": "p-012"
     },
     {
-      "name": "Mexican identity",
+      "name": "folk art",
       "type": "concept",
       "confidence": 0.75,
-      "passage_text": "a carefully constructed expression of Mexican identity",
+      "passage_text": "She filled it with folk art, pre-Columbian sculptures, Judas figures, and the hairless Xoloitzcuintli dogs",
       "source_passage": "p-012"
     },
     {
-      "name": "chronic pain",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "The nails are in the exact locations of her chronic pain",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Trotskyism",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "Diego's Trotskyism",
+      "name": "pre-Columbian sculptures",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "She filled it with folk art, pre-Columbian sculptures, Judas figures",
       "source_passage": "p-012"
     },
     {
       "name": "Mexican working class",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "the same system that impoverished the Mexican working class",
+      "passage_text": "her broken body was a symptom of the same system that impoverished the Mexican working class",
       "source_passage": "p-012"
     },
     {
-      "name": "collective political action",
+      "name": "Trotskyism",
       "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "she genuinely believed that collective political action could transform individual suffering",
+      "confidence": 0.85,
+      "passage_text": "a position that put her at odds with Diego's Trotskyism",
       "source_passage": "p-012"
     },
     {
@@ -525,7 +518,7 @@
     {
       "name": "dead children",
       "type": "person",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "the accident, Diego, her dead children, her parents, a volcano",
       "source_passage": "p-013"
     },
@@ -539,8 +532,8 @@
     {
       "name": "the accident",
       "type": "activity",
-      "confidence": 0.75,
-      "passage_text": "floating images from her life \u2014 the accident, Diego, her dead children",
+      "confidence": 0.8,
+      "passage_text": "the accident, Diego, her dead children, her parents, a volcano",
       "source_passage": "p-013"
     },
     {
@@ -560,7 +553,7 @@
     {
       "name": "medical textbooks",
       "type": "project",
-      "confidence": 0.75,
+      "confidence": 0.7,
       "passage_text": "these were painted from medical textbooks and from her own experience of surgery",
       "source_passage": "p-013"
     },
@@ -568,7 +561,7 @@
       "name": "spinal fusion operation",
       "type": "activity",
       "confidence": 0.95,
-      "passage_text": "underwent a spinal fusion operation in New York",
+      "passage_text": "Frida underwent a spinal fusion operation in New York",
       "source_passage": "p-014"
     },
     {
@@ -581,85 +574,57 @@
     {
       "name": "bone infection",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.85,
       "passage_text": "She developed a bone infection",
       "source_passage": "p-014"
     },
     {
       "name": "plaster corset",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "encased in another plaster corset",
+      "type": "object",
+      "confidence": 0.8,
+      "passage_text": "She was encased in another plaster corset",
       "source_passage": "p-014"
     },
     {
       "name": "sugar skulls",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "decorated with sugar skulls, political posters, and a mirror",
-      "source_passage": "p-014"
-    },
-    {
-      "name": "political posters",
-      "type": "concept",
+      "type": "object",
       "confidence": 0.75,
-      "passage_text": "decorated with sugar skulls, political posters, and a mirror",
-      "source_passage": "p-014"
-    },
-    {
-      "name": "mirror mounted on the ceiling",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "a mirror mounted on the ceiling so she could paint in bed",
+      "passage_text": "she decorated with sugar skulls, political posters, and a mirror mounted on the ceiling",
       "source_passage": "p-014"
     },
     {
       "name": "morphine",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "she took Demerol and morphine",
       "source_passage": "p-014"
     },
     {
       "name": "Self-Portrait with the Portrait of Dr Farill",
       "type": "project",
-      "confidence": 0.98,
-      "passage_text": "\"Self-Portrait with the Portrait of Dr Farill\" (1951)",
+      "confidence": 0.95,
+      "passage_text": "\"Self-Portrait with the Portrait of Dr Farill\" (1951), in which she sits in a wheelchair holding a palette shaped like a heart",
       "source_passage": "p-014"
     },
     {
       "name": "wheelchair",
-      "type": "concept",
-      "confidence": 0.85,
+      "type": "object",
+      "confidence": 0.75,
       "passage_text": "she sits in a wheelchair holding a palette shaped like a heart",
       "source_passage": "p-014"
     },
     {
-      "name": "palette shaped like a heart",
+      "name": "diary",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "She wrote in her diary: \"Feet, what do I need you for when I have wings to fly?\"",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "paralysis",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "holding a palette shaped like a heart",
-      "source_passage": "p-014"
-    },
-    {
-      "name": "dependency",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "It is a painting about dependency, about gratitude",
-      "source_passage": "p-014"
-    },
-    {
-      "name": "gratitude",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "about gratitude, and about the fear",
-      "source_passage": "p-014"
-    },
-    {
-      "name": "her diary",
-      "type": "project",
-      "confidence": 0.95,
-      "passage_text": "She wrote in her diary",
+      "passage_text": "the surgery might stabilise her, or it might leave her paralysed",
       "source_passage": "p-014"
     },
     {
@@ -684,13 +649,6 @@
       "source_passage": "p-015"
     },
     {
-      "name": "still lifes of fruit",
-      "type": "project",
-      "confidence": 0.9,
-      "passage_text": "a series of still lifes of fruit",
-      "source_passage": "p-015"
-    },
-    {
       "name": "VIVA LA VIDA",
       "type": "concept",
       "confidence": 0.95,
@@ -698,30 +656,30 @@
       "source_passage": "p-015"
     },
     {
-      "name": "four-poster bed",
-      "type": "place",
-      "confidence": 0.8,
-      "passage_text": "She arranged for her four-poster bed to be transported from La Casa Azul to the gallery",
+      "name": "still lifes of fruit",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "a series of still lifes of fruit",
       "source_passage": "p-015"
     },
     {
-      "name": "amputation below the knee",
+      "name": "amputation",
       "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "her right leg was amputated below the knee",
+      "confidence": 0.9,
+      "passage_text": "In August 1953, her right leg was amputated below the knee",
       "source_passage": "p-015"
     },
     {
       "name": "CIA-orchestrated coup against Guatemala",
       "type": "activity",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "passage_text": "a political demonstration protesting the CIA-orchestrated coup against the democratically elected government of Guatemala",
       "source_passage": "p-016"
     },
     {
       "name": "pulmonary embolism",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "The official cause of death was pulmonary embolism",
       "source_passage": "p-016"
     },
@@ -733,52 +691,45 @@
       "source_passage": "p-016"
     },
     {
-      "name": "medical surgeries",
-      "type": "activity",
-      "confidence": 0.8,
-      "passage_text": "thirty-two surgeries",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "Frida's paintings",
+      "name": "pre-Columbian urn",
       "type": "project",
-      "confidence": 0.85,
-      "passage_text": "two hundred paintings",
+      "confidence": 0.8,
+      "passage_text": "Diego collected her ashes in a pre-Columbian urn",
       "source_passage": "p-016"
     },
     {
-      "name": "feminism",
-      "type": "concept",
-      "confidence": 0.85,
+      "name": "feminist movement",
+      "type": "organisation",
+      "confidence": 0.75,
       "passage_text": "She has been claimed by feminists",
       "source_passage": "p-016"
     },
     {
       "name": "disability rights movement",
       "type": "organisation",
-      "confidence": 0.85,
+      "confidence": 0.75,
       "passage_text": "by disability rights advocates",
       "source_passage": "p-016"
     },
     {
       "name": "LGBTQ communities",
       "type": "organisation",
-      "confidence": 0.9,
+      "confidence": 0.8,
       "passage_text": "by LGBTQ communities",
       "source_passage": "p-016"
     },
     {
-      "name": "Mexican nationalism",
+      "name": "joined eyebrows",
       "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "by Mexican nationalists",
+      "confidence": 0.7,
+      "passage_text": "Frida Kahlo's face \u2014 the joined eyebrows, the flower crown, the steady gaze",
       "source_passage": "p-016"
     },
     {
-      "name": "pre-Columbian urn",
-      "type": "object",
-      "confidence": 0.8,
-      "passage_text": "Diego collected her ashes in a pre-Columbian urn",
+      "name": "flower crown",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the flower crown, the steady gaze",
       "source_passage": "p-016"
     }
   ]

@@ -1,0 +1,59 @@
+{
+  "occ_emotions": {
+    "covered": 19,
+    "total": 22,
+    "pct": 86.4,
+    "missing": [
+      "fears-confirmed",
+      "gloating",
+      "happy-for"
+    ]
+  },
+  "action_tendencies": {
+    "covered": 5,
+    "total": 9,
+    "pct": 55.6,
+    "missing": [
+      "agonistic",
+      "attending",
+      "being-with",
+      "interrupting"
+    ]
+  },
+  "drive_axes": {
+    "covered": 4,
+    "total": 4,
+    "pct": 100.0,
+    "missing": []
+  },
+  "sec_dimensions": {
+    "covered": 6,
+    "total": 8,
+    "pct": 75.0,
+    "missing": [
+      "external-standards",
+      "internal-standards"
+    ]
+  },
+  "sub_thought_types": {
+    "covered": 7,
+    "total": 7,
+    "pct": 100.0,
+    "missing": []
+  },
+  "cognitive_distortions": {
+    "covered": 4,
+    "total": 12,
+    "pct": 33.3,
+    "missing": [
+      "all-or-nothing",
+      "disqualifying-positive",
+      "emotional-reasoning",
+      "jumping-to-conclusions",
+      "labeling",
+      "mental-filter",
+      "minimization",
+      "should-statements"
+    ]
+  }
+}
