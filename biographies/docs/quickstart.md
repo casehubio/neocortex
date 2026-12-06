@@ -59,15 +59,32 @@ This produces `gaps.yaml` and `inclusions.yaml` alongside the biography.
     --schema biographies/<subject>/verify_schema.yaml
 ```
 
-This runs:
-- Phase 0: NLP baseline (spaCy NER + heuristic coreference + sentiment)
-- Phase 0.5: LLM gap sweep
-- Phase 1: Structural extraction (entities, edges, memories)
-- Phase 2a: Passage-level cognitive enrichment (18 checklist items)
-- Phase 2b: Entity-level synthesis (drives, CAPS, goals, relationships)
-- Phase 3: Personality profile extraction
-- Assembly: entity dedup, goal dedup (cluster + semantic sweep), edge normalization, coverage gate
-- Post-assembly: dangling resolution, orphan closure, verification
+This runs a convergence loop — after entity synthesis produces new memories,
+those go through structural extraction and enrichment until no new memories
+are generated (or max passes reached). Then post-convergence steps finalize.
+
+**Pass 1 (initial extraction):**
+- Step 1: Chunk — split biography into addressable passages
+- Step 2: NLP baseline — spaCy NER + heuristic coreference + sentiment
+- Step 3: LLM gap sweep — LLM identifies entities/relationships NLP missed
+- Step 4: Structural extraction — entities, edges, memories
+- Step 5a: Passage-level cognitive enrichment (§4.1–§4.35 checklist)
+- Step 5b: Entity-level synthesis (drives, CAPS, goals, relationships)
+- Step 5c: Backfill enrichment — enrich new memories created by entity synthesis
+
+**Convergence passes (2–N):**
+- Convergence extraction → backfill enrichment → incremental entity synthesis → backfill new memories
+- Loop terminates when no new memories are generated
+
+**Post-convergence:**
+- Step 5d: Personality profile extraction (13 frameworks + archetypes)
+- Step 6: Reference overlay — passage↔entity linkage for provenance
+- Step 6.5: Trajectory synthesis — connect per-memory point estimates into longitudinal trajectories
+- Step 7: Assembly — entity dedup, goal dedup (cluster + semantic sweep), edge normalization, coverage gate
+- Step 7.5: Dangling edge resolution — name matching + entity back-fill
+- Step 7.6: Co-location gap closure — passage-level connectivity repair
+- Step 8: Verification — import readiness gate
+- Step 9: Dimensional richness — scores 15 §0.2 dimensions as RICH/ADEQUATE/THIN
 
 ### 5. Check results
 
@@ -86,6 +103,12 @@ print(f'Edges: {len(c[\"edges\"])}')
 
 # Verification report
 cat biographies/<subject>/verification-report.json | python3 -m json.tool | head -30
+
+# Dimensional richness
+cat biographies/<subject>/richness-report.json | python3 -m json.tool | head -30
+
+# Cross-memory trajectories
+cat biographies/<subject>/corpus/trajectories.json | python3 -m json.tool | head -30
 ```
 
 ### 6. Update aliases and edge corrections

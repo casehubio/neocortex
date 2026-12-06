@@ -1462,6 +1462,11 @@ Orchestrator
   │   ├── Provenance: source model, generation date, version
   │   └── Output: reference-overlay.json (separate from cognitive model)
   │
+  ├── Trajectory Synthesis
+  │   ├── synthesize_trajectories.py: connect per-memory point estimates
+  │   │   into longitudinal trajectories (habituation, affect, drive, trust, goal)
+  │   └── Output: trajectories.json
+  │
   ├── Corpus Assembly
   │   ├── assemble_corpus.py: combine nodes, edges, enriched memories
   │   ├── Entity Mention Indexing (this IS the "import time" detection from Foundational Principles):
@@ -1541,7 +1546,9 @@ Pass 2+ (convergence):
   → check: new_memories == 0 → converged
 
 Post-convergence:
-  generate_overlay → assemble_corpus
+  extract_personality → generate_overlay → synthesize_trajectories
+  → assemble_corpus → dangling_resolution → orphan_closure
+  → verify_corpus → dimensional_richness
 ```
 
 Typically converges in 2-3 passes. Safety bound: `--max-passes` (default 5).
@@ -1843,7 +1850,7 @@ extraction-pass: phase-1-structural
 
 ### 7.2 Phase 2a Enrichment — Passage-Level Checklist
 
-#### 3.1 Affect (PAD)
+#### 4.1 Affect (PAD)
 
 | Dimension | Value | Justification |
 |-----------|-------|---------------|
@@ -1851,7 +1858,7 @@ extraction-pass: phase-1-structural
 | A (Arousal) | **+0.60** | Highly activated — compelled to take visible action (cutting hair, changing dress) |
 | D (Dominance) | **-0.40** | Loss of relational power, but reclaiming agency through defiance |
 
-#### 3.2 OCC Emotions
+#### 4.2 OCC Emotions
 
 | # | Emotion | Intensity | Source | Justification |
 |---|---------|-----------|--------|---------------|
@@ -1861,7 +1868,7 @@ extraction-pass: phase-1-structural
 | Secondary | **SHAME** | 0.30 | INTRINSIC | Self-blame component — "what did I fail to provide?" |
 | Secondary | **HATE** | 0.40 | INTRINSIC | Negative object-based emotion toward the situation |
 
-#### 3.3 Appraisal (SEC)
+#### 4.3 Appraisal (SEC)
 
 | Dimension | Value | Justification |
 |-----------|-------|---------------|
@@ -1874,7 +1881,7 @@ extraction-pass: phase-1-structural
 | `internal-standards` | **0.2** | Deep violation of personal values (loyalty, family) |
 | `external-standards` | **0.3** | Affair with a sibling violates social norms |
 
-#### 3.4 Action Tendencies
+#### 4.4 Action Tendencies
 
 | Tendency | Intensity | Justification |
 |----------|-----------|---------------|
@@ -1882,7 +1889,7 @@ extraction-pass: phase-1-structural
 | **AVOIDANCE** (secondary) | 0.50 | Withdrawal from the intimacy symbols that defined the marriage |
 | **DOMINANCE** (secondary) | 0.45 | Reclaiming personal agency through self-directed transformation |
 
-#### 3.5 Drive Impact
+#### 4.5 Drive Impact
 
 | Axis | Delta | Justification |
 |------|-------|---------------|
@@ -1904,7 +1911,7 @@ extraction-pass: phase-1-structural
 
 **Expected CAPS outputs:** High `withdraw` + high `assert` + moderate `fight` — approach-avoidance conflict typical of betrayal trauma.
 
-#### 3.7 Goal Impact
+#### 4.7 Goal Impact
 
 | Goal | Relationship | State Impact | Urgency Delta |
 |------|-------------|-------------|---------------|
@@ -1932,7 +1939,7 @@ Additional relationship memory for Cristina:
 | Trust trajectory | **Decreasing** |
 | Stage transition | Family → Betrayed |
 
-#### 3.9 Confidence
+#### 4.9 Confidence
 
 | Field | Value | Justification |
 |-------|-------|---------------|
@@ -1949,7 +1956,7 @@ Additional relationship memory for Cristina:
 | 3 | "I cut my hair" | `intention` (executed) | frida-kahlo |
 | 4 | "stopped wearing the Tehuana dresses he loved" | `intention` (executed) | frida-kahlo |
 
-#### 3.11 Habituation
+#### 4.11 Habituation
 
 | Field | Value | Justification |
 |-------|-------|---------------|
@@ -1969,7 +1976,7 @@ No new traits required — Diego, Cristina, and Frida already have `Personable` 
 | validFrom | (approximate — set on related activity node if one exists) |
 | Ordering | After "Marriage to Diego (1929)", before "Paris Exhibition (1939)" |
 
-#### 3.14 Reflection Candidate
+#### 4.14 Reflection Candidate
 
 **Yes** — this passage warrants a reflection.
 
@@ -1993,7 +2000,7 @@ dominance:  -0.30
 period:     1934
 ```
 
-#### 3.16 Gut Feeling
+#### 4.16 Gut Feeling
 
 **Yes** — the passage describes an instinctive physical response (cutting hair is a somatic act).
 
@@ -2036,9 +2043,27 @@ period:     1934
 
 ---
 
-## 8. Assembly and Post-Assembly
+## 8. Post-Convergence, Assembly and Post-Assembly
 
-After extraction (Phases 0–2) and personality profiling (Phase 3), the pipeline assembles the final engram and runs post-assembly repair and verification steps. These steps are implemented in `assemble_corpus.py`, `dangling_resolution.py`, `orphan_closure.py`, and `verify_corpus.py`.
+After extraction (Phases 0–2), convergence, personality profiling (Phase 3), and reference overlay generation, the pipeline runs trajectory synthesis, assembles the final engram, and applies post-assembly repair and verification steps.
+
+### 8.0a Reference Overlay (`generate_overlay.py`)
+
+Generates one-line contextual descriptions for each entity from the structural extraction output. The overlay provides navigational context (biography quotes, external references) without adding to the cognitive model itself. Output: `reference-overlay.json` (separate from `engram.json`). See §1 (Foundational Principles) for the overlay separation principle.
+
+### 8.0b Trajectory Synthesis (`synthesize_trajectories.py`)
+
+Connects per-memory point estimates into longitudinal trajectories. Runs between enrichment and assembly — reads `enriched.json`, produces `trajectories.json`. Synthesizes:
+
+| Trajectory type | What it tracks |
+|-----------------|---------------|
+| **Habituation** | Groups memories by stimulus type (via echoes + entity overlap) and tracks how response intensity changes over repeated exposure |
+| **Affect** | Tracks PAD trajectories per entity or relationship over time |
+| **Drive** | Tracks curiosity/competence/affiliation/autonomy drive levels across temporal periods |
+| **Trust** | Tracks trust level changes in key relationships |
+| **Goal progress** | Tracks goal state transitions and outcome patterns |
+
+Trajectories are consumed by `assemble_corpus.py` to enrich the engram with cross-memory longitudinal data that individual passage-level enrichment cannot capture.
 
 ### 8.1 Corpus Assembly (`assemble_corpus.py`)
 
@@ -2091,6 +2116,32 @@ The final quality gate before the engram is imported into the cognitive engine. 
 | **Memory domain check** | All memories have valid domains (experience, relationship, reflection, mood) |
 
 **Exit codes:** 0 = pass, 1 = critical failures (blocks import). The `--fix` flag attempts auto-repair for common issues.
+
+### 8.5 Dimensional Richness Scoring (`dimensional_richness.py`)
+
+The final pipeline step scores each of the 15 §0.2 cognitive richness dimensions (from `biography-authoring.md`) as **RICH**, **ADEQUATE**, or **THIN** based on heuristics applied to the assembled engram.
+
+| Dimension | RICH criteria | THIN criteria |
+|-----------|--------------|---------------|
+| Affect (PAD) | High coverage of extreme + moderate values | Most memories at neutral PAD |
+| OCC emotions | Diverse emotion types, compound emotions present | Single emotion type dominates |
+| SEC appraisal | All 8 SEC dimensions populated with range | Sparse or missing dimensions |
+| Action tendencies | Multiple tendency types across memories | Only approach/avoidance present |
+| Drive impact | All 4 axes represented | Single axis dominates |
+| CAPS inputs | Diverse situation types | Narrow category coverage |
+| Goal system | Multi-tier hierarchy with cross-domain goals | Flat list, single domain |
+| Relationships | Trust trajectories, conflict, repair arcs | Static characterizations |
+| Cognitive distortions | Multiple distortion types with context | Absent or unvaried |
+| Moral reasoning | Multiple foundations, moral conflict | Single foundation or absent |
+| Defense mechanisms | Hierarchy levels, context-dependent | Absent or single mechanism |
+| Theory of mind | Multiple ToM types with reasoning | Absent |
+| Cultural context | Intersecting cultural dimensions | Generic or absent |
+| Sub-thoughts | Diverse types (affect, causal, evaluative) | Single type or absent |
+| Habituation | Repeated stimuli with response change | No repeated stimuli |
+
+**Output:** `richness-report.json` (per-dimension grades + evidence counts). Corpus-wide mode (`--corpus`) produces a coverage matrix across all subjects.
+
+The richness report is advisory — it identifies where a biography's cognitive coverage is thin and would benefit from additional authoring passes (§0.7 in `biography-authoring.md`).
 
 ---
 
