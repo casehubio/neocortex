@@ -594,7 +594,7 @@ The subagent receives:
 
 **Applies to:** All experience memories. Evaluate for nodes only when the node represents an event or relationship.
 
-For each memory, identify ALL applicable emotions from the 23 OCC types. Most experiences carry 1-3 emotions; complex passages may carry more.
+For each memory, identify ALL applicable emotions from the 23 OCC types (the standard 22 plus INTEREST, a custom extension for epistemic curiosity not in the original OCC model). Most experiences carry 1-3 emotions; complex passages may carry more.
 
 | # | Checklist Item | Output |
 |---|---------------|--------|
@@ -1853,7 +1853,7 @@ Generate a coverage report showing:
 |--------|-------|
 | **NLP baseline** | |
 | NLP entities identified | N (by type) |
-| NLP coverage after Phase 1 | % per type (see §2.5) |
+| NLP coverage after Phase 1 | % per type (see §6.3) |
 | NLP gaps without documented reason | Count (must be 0) |
 | Temporal expressions unanchored | Count |
 | **Phase 1** | |
