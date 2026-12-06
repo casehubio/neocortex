@@ -63,7 +63,7 @@ Biographical source material must be chunked into **addressable passages** befor
 | Rule | Rationale |
 |------|-----------|
 | One passage = one coherent episode or topic | Keeps provenance meaningful |
-| Maximum ~500 words per passage | Fits in an LLM context window alongside the checklist |
+| 300–600 words per passage (see `biography-authoring.md` §0.1) | Fits in an LLM context window alongside the checklist |
 | Preserve paragraph boundaries | Natural semantic breaks |
 | Assign a stable passage ID: `{document}:{index}` | Enables re-processing |
 
@@ -450,6 +450,20 @@ Before proceeding to Phase 2, verify:
 - [ ] No orphan nodes (nodes with zero edges) unless intentional (standalone concepts)
 - [ ] Deduplication complete — no two nodes with the same name in the same subgraph
 - [ ] Every unresolved temporal expression (from the NLP temporal index) has been either anchored to an ACTIVITY node or documented as irrelevant
+
+### 3.3 Goal Deduplication
+
+The extraction pipeline typically produces 2–4 goals per passage. With 20 passages, that yields 40–80 raw goals — many of which are the same aspiration restated in different words across different life periods. Goal deduplication runs during corpus assembly (`assemble_corpus.py`) in three stages:
+
+**Stage 1 — Mechanical dedup:** Merge goals that are near-identical by text. Two guards must BOTH pass: Jaro-Winkler similarity ≥ 0.90 AND Jaccard word overlap ≥ 0.5. Only merges within the same `goal_tier` and compatible `content_domain`. High-precision, low-recall — catches "Achieve artistic independence" ↔ "Achieve artistic independence and originality" but misses conceptual duplicates.
+
+**Stage 2 — Cluster-based LLM dedup:** Near-miss pairs (JW ≥ 0.75 OR Jaccard ≥ 0.4) are clustered into connected components via union-find (edge threshold: JW ≥ 0.85 OR Jaccard ≥ 0.4). Each cluster is sent to the LLM as a group, asking: "which of these are the same goal expressed differently?" The LLM returns merge groups within each cluster. This catches text-similar duplicates the mechanical pass missed due to domain or tier mismatch.
+
+**Stage 3 — Semantic sweep:** All remaining goals (post-stage-2) are sent to the LLM asking for any conceptual duplicates that differ in wording but express the same intent. This catches duplicates that text similarity cannot find at all — e.g., "Transform physical suffering into artistic expression" ↔ "Process emotional trauma through art."
+
+**Merge rules:** The longest name in each merge group becomes canonical. Source passages are unioned. `merged_from` tracks which goals were absorbed.
+
+**Diagnostic:** A goal-to-passage ratio > 4 after all three dedup stages suggests the extraction is hallucinating goals rather than finding them in the source text.
 
 ---
 
@@ -1376,9 +1390,11 @@ When a passage describes a belief being challenged, reinforced, or revised, reco
 
 **Note:** This extends §4.7 G7-G8 with explicit cross-tier linking. The domain/subdomain values are the same as §4.7. The addition is item MT3 — requiring that goals are linked across the thematic/strategic/tactical hierarchy.
 
-### 4.34 (Reserved)
+### 4.34 Social Inference (Runtime-only — not extracted)
 
-Reserved for future social-inference-related extraction if #591 Theory of Mind requires additional per-passage fields beyond §4.27.
+The `social-inference` module (`InMemorySocialInference`, `SocialMind`) provides evidence-based belief about hidden roles in group settings. It is populated at runtime by live game events (witness, hear, shield, night-with-no-murder) — not by biographical extraction. Social inference requires a running game with structured events; biographical text does not provide the structured evidence format the module consumes.
+
+Theory of Mind extraction from biographical material is covered by §4.27. Social inference is a distinct capability that operates on structured event streams, not narrative text.
 
 ### 4.35 CAPS Training Label Annotation
 
@@ -1777,6 +1793,10 @@ After all Phase 2 enrichment is complete, verify:
 - [ ] At least 1 cultural context node in CULTURAL subgraph
 - [ ] Every cultural context node has at least 1 norm
 
+**Pending implementation (prescribed but not yet in extraction scripts — warn, don't fail):**
+- [ ] Every Central-tier experience memory has `caps-expected-outputs` (CAPS output activations expected from the input situation) — extraction script not yet implemented
+- [ ] Every Central-tier entity has assigned traits beyond base type traits — extraction script not yet implemented
+
 **Forward-looking (soft gates — warn, don't fail):**
 - [ ] Primary subject has moral foundation weights for all 6 dimensions
 - [ ] Primary subject has at least 1 defense mechanism identified
@@ -1821,7 +1841,9 @@ The NLP concordance index (Phase 0) is the completeness audit tool. After Phase 
 | `DATE` | **90%** | Temporal anchoring is critical for timeline construction — most dates matter |
 | `WORK_OF_ART` | **85%** | Creative works are usually significant in an artist's biography |
 
-If coverage falls below these thresholds, the gap report must be reviewed before proceeding to Phase 2. Gaps are not automatically wrong — but every gap must have a reason.
+These thresholds represent **NER detection accuracy** — the percentage of NLP-detected entities that Phase 1 accounts for. They do not represent effective coverage after noise filtering and fuzzy matching. Effective coverage (the coverage-report.json metric) is typically 25–35% because the high-recall, low-precision NLP strategy (§2.1) intentionally over-generates candidates — many are noise (common words, nationalities, short unknown tokens) that are correctly dismissed rather than covered.
+
+If NER coverage falls below these thresholds, the gap report must be reviewed before proceeding to Phase 2. Gaps are not automatically wrong — but every gap must have a reason.
 
 ### 6.4 Coverage Report
 
@@ -1904,7 +1926,7 @@ extraction-method: llm-extract
 extraction-pass: phase-1-structural
 ```
 
-### 7.2 Phase 2 Enrichment — Full Checklist
+### 7.2 Phase 2a Enrichment — Passage-Level Checklist
 
 #### 3.1 Affect (PAD)
 
@@ -2096,6 +2118,64 @@ period:     1934
 
 **Phase 2 passage-level completion: 21/21 (100%)**
 **Phase 3 items: assessed separately at entity level**
+
+---
+
+## 8. Assembly and Post-Assembly
+
+After extraction (Phases 0–2) and personality profiling (Phase 3), the pipeline assembles the final engram and runs post-assembly repair and verification steps. These steps are implemented in `assemble_corpus.py`, `dangling_resolution.py`, `orphan_closure.py`, and `verify_corpus.py`.
+
+### 8.1 Corpus Assembly (`assemble_corpus.py`)
+
+Assembly consolidates extracted entities, edges, and memories into a single `engram.json` with the following processing steps:
+
+| Step | What it does |
+|------|-------------|
+| **Goal vocabulary normalization** | Normalizes `content_domain`, `content_subdomain`, and `motivation_origin` on goal nodes to canonical values from `GoalVocabulary` |
+| **Lifecycle label normalization** | Standardizes lifecycle property labels per `LifecycleEvents` conventions |
+| **Entity deduplication** | Merges duplicate non-goal entities within the same `subgraph_type` via JW + Jaccard similarity |
+| **Goal deduplication** | Three-stage dedup — see §3.3 |
+| **PAD derivation** | For entities without PAD values, derives them from the average PAD of memories that mention the entity |
+| **Edge correction** | Applies per-corpus `edge-corrections.yaml` rules: retype incorrect edges, remove erroneous edges |
+| **Edge resolution** | Resolves dangling edge endpoints to canonical node names via: explicit aliases (`aliases.yaml`), dedup aliases (`merged_from`), first-name matching, parenthetical stripping |
+| **Cross-tier edge creation** | Creates `decomposes-into` edges between goal tiers (thematic→strategic→tactical) based on content domain and name similarity |
+| **Coverage gate** | Runs the field registry checker to audit node, memory, and enrichment field coverage against prescribed thresholds |
+
+**Output:** `engram.json` — the consolidated corpus ready for post-assembly repair.
+
+### 8.2 Dangling Edge Resolution (`dangling_resolution.py`)
+
+After assembly, some edge endpoints may reference entities not in the node list (typos, name variants, entities mentioned only in edges). Dangling resolution:
+
+1. Scans all edges for source/target names not matching any node
+2. Attempts name matching via Jaro-Winkler similarity to existing nodes
+3. For unresolvable entities, creates minimal back-fill nodes (name + inferred subgraph type)
+4. Reports all resolutions and remaining dangles in `dangling-resolution-report.json`
+
+### 8.3 Co-location Gap Closure (`orphan_closure.py`)
+
+Repairs connectivity gaps by exploiting passage co-location: if two entities appear in the same source passage but have no edge between them, the passage implies a relationship. Orphan closure:
+
+1. Identifies orphan nodes (zero or low edge count)
+2. Checks which passages mention both the orphan and other entities
+3. Infers edges based on co-occurrence and passage context
+4. Reports all closures in `orphan-closure-report.json`
+
+### 8.4 Import Verification (`verify_corpus.py`)
+
+The final quality gate before the engram is imported into the cognitive engine. Verification checks:
+
+| Check | What it validates |
+|-------|-------------------|
+| **Schema conformance** | Node fields match `verify_schema.yaml` per entity type |
+| **Vocabulary compliance** | Enumerated fields (content_domain, goal_tier, etc.) use valid values |
+| **Range validation** | PAD values in [-1, 1], confidence in [0, 1], etc. |
+| **Volume thresholds** | Goal count vs `warn_above` threshold (default 60) |
+| **Edge validity** | Edge types are from the allowed set in `verify_schema.yaml` |
+| **Dangling check** | No edge endpoints reference non-existent nodes (post-resolution) |
+| **Memory domain check** | All memories have valid domains (experience, relationship, reflection, mood) |
+
+**Exit codes:** 0 = pass, 1 = critical failures (blocks import). The `--fix` flag attempts auto-repair for common issues.
 
 ---
 
