@@ -40,6 +40,61 @@ The extraction pipeline looks for material along these dimensions. A good biogra
 | **Sub-thoughts** | Affect-observations, causal inferences, evaluations, intentions, self-reflections, associations, concerns | Inner monologue or reconstructed internal processing during key moments |
 | **Habituation** | Repeated exposure, pattern changes | How responses to recurring stimuli changed over time |
 
+### 0.2a Dimension Exemplars — RICH vs THIN Source Material
+
+For each §0.2 dimension, what thick authoring looks like versus what produces impoverished extraction. Measured evidence from the richness scorer across 5 existing corpora confirms which dimensions are hardest to author well: **theory of mind** (2/5 THIN), **defense mechanisms** (1/5 THIN, 2/5 ADEQUATE), **habituation** (2/5 ADEQUATE), and **relationships** (2/5 ADEQUATE).
+
+| Dimension | RICH source material | THIN source material |
+|-----------|---------------------|---------------------|
+| **Affect** | "She felt the familiar tightening in her chest — not rage, exactly, but a cold certainty that something fundamental had broken between them." | "She was upset about the situation." |
+| **OCC emotions** | "The telegram brought a rush of pride so intense it startled her — she had never expected to feel vindicated by an institution she despised." | "She felt happy about the news." |
+| **SEC appraisal** | "He assessed the situation methodically: this was a threat to everything he had built, but one he could contain if he acted within the week." | "He thought about what to do." |
+| **Action tendencies** | "Every instinct told her to walk out, but she forced herself to sit, hands folded, waiting for him to finish — the stillness itself a form of defiance." | "She decided to stay." |
+| **Drive impact** | "The discovery sparked a hunger she hadn't felt since her student days — the thrill of a question no one had thought to ask." | "She found the work interesting." |
+| **CAPS inputs** | "His father's criticism landed in a place that had grown calloused over twenty years, but the callous cracked — this time the old man was right." | "His father criticized him." |
+| **Goal system** | "She realized the gallery show was no longer the point — it had become a proxy for proving to her mother that art was not frivolity." | "She wanted to have a gallery show." |
+| **Relationships** | "He trusted her judgment on scientific matters implicitly but had learned never to ask her opinion on his children — she saw weakness where he saw tenderness." | "They had a good working relationship." |
+| **Cognitive distortions** | "He took the committee's silence as proof that they agreed with his critics — a conclusion that required ignoring three letters of support already on record." | "He worried about the committee." |
+| **Moral reasoning** | "He knew the servants would suffer if he left — but staying meant lending his name to a regime he found repugnant. He chose reputation over responsibility and told himself it was the other way around." | "He decided to leave because it was the right thing." |
+| **Defense mechanisms** | "She funneled the humiliation of the public scandal into a six-month painting frenzy that produced her most technically accomplished work — creation as the antidote to destruction." | "She coped well with the scandal." |
+| **Theory of mind** | "She could see him rehearsing his excuse in the hallway — the way he straightened his cuffs meant he was about to lie. She had been right about this three times before, and twice she had been wrong." | "She didn't know what he was thinking." |
+| **Cultural context** | "In 1930s Mexico, a woman who painted and drank with the muralists was either an artist's wife or a scandal — Frida chose to be both and dared anyone to say which." | "She lived in Mexico." |
+| **Sub-thoughts** | "Three things hit her simultaneously: relief that it was over, guilt that relief was her first reaction, and a cold recognition that she had been rehearsing this moment for months." | "She had mixed feelings." |
+| **Habituation** | "The first time Diego disappeared for a week she couldn't eat. By the third time she still couldn't eat, but she could paint. By the seventh she ate, painted, and took a lover." | "He kept leaving and she got used to it." |
+
+#### Writing Guidance for Weak Dimensions
+
+**Theory of mind** (THIN in 2/5 corpora). Authors under-write this dimension because it requires showing *what the subject believed someone else was thinking* — not just what the other person did. Three patterns to include:
+
+1. **Accurate reading:** The subject correctly anticipates someone's reaction. "He knew Darwin would refuse the honor — the old man's distaste for ceremony was genuine, not performance."
+2. **Misreading:** The subject misjudges someone's motives. "She assumed his withdrawal meant disapproval. Years later she learned he had been protecting her from news of his diagnosis."
+3. **Metacognition about reading:** The subject reflects on their own ability to understand others. "He prided himself on reading a room, though Josephine had pointed out — correctly — that he confused agreement with loyalty."
+
+Include at least one of each across the biography. The pipeline extracts `theory_of_mind` entries with accuracy tagging (accurate/inaccurate/unknown), so passages need enough context for the extraction agent to judge.
+
+**Defense mechanisms** (THIN in 1/5, ADEQUATE in 2/5). The problem is not absence — everyone has defenses — but authorial sympathy. Authors describe coping *as a virtue* rather than *as a pattern*. Write the behavior, not the clinical label:
+
+- **Sublimation:** "He poured the fury of the rejection into redesigning the entire fortification system in a single night" — not "he sublimated his anger."
+- **Intellectualization:** "She responded to the diagnosis by reading every published paper on the condition, assembling a bibliography before she allowed herself to cry" — not "she intellectualized."
+- **Denial:** "He insisted the tremor was fatigue long after his physicians had stopped pretending to agree" — not "he was in denial."
+- **Projection:** "She accused her sister of jealousy — the same jealousy she had described in her own diary three weeks earlier" — not "she projected."
+
+Show the defense recurring across situations to establish a pattern. A single instance is anecdotal; three instances in different contexts make a personality trait.
+
+**Habituation** (ADEQUATE in 2/5). This requires the **same stimulus type recurring across multiple passages** with the subject's response changing. Authors write each episode as self-contained, losing the longitudinal signal. Techniques:
+
+1. **Explicit callbacks:** "When the reviews were hostile again — the fourth time now — she noticed she reached for her sketchbook before she reached for the bottle. Progress, perhaps."
+2. **Diminishing response:** "The first border crossing had terrified him. By the tenth, it was merely tedious. By the fiftieth, he barely noticed the guards."
+3. **Sensitization (the opposite):** "Each subsequent surgery was harder, not easier — his body had learned to anticipate the pain before it arrived."
+
+The pipeline looks for `habituation.echoes` and `habituation.repetition_count`. Without recurring stimuli across passages, these fields are empty.
+
+**Cognitive distortions** (measured RICH across corpora, but identified by adversarial review as "too sympathetic"). Every person has systematic thinking biases. The challenge is authorial honesty:
+
+- **Don't excuse:** "His catastrophizing about the expedition was, in retrospect, well-founded" avoids the point. Write: "He catastrophized about every expedition — this time the disaster he predicted actually happened, which reinforced his belief that his anxiety was prophetic rather than habitual."
+- **Don't omit:** A biography that describes only moments of clear thinking omits half the subject's cognitive life. Include the bad reasoning alongside the good.
+- **Name the pattern, not the label:** "She generalized from one hostile reviewer to 'the entire establishment is against me'" is extractable. "She showed all-or-nothing thinking" is not — it tells instead of shows.
+
 ### 0.3 Passage Types for Full Coverage
 
 A cognitively complete biography includes passages of these types. Not every passage must be a different type, but the full set should be represented:
