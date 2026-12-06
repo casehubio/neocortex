@@ -501,3 +501,22 @@ The reversal signal is exactly the defect, whatever causes it.
 - **Renaming to `DispositionReturned` with no alerting.** *Rejected:* it loses the symptom signal that made Rule 3 preferable to a parameter check.
 
 **Status:** amended (cross-cutting round 3)
+
+## D31: Store of record for lived personality
+
+**Choice:** Option (A) — neocortex-owned lived state. Eidos keeps only authored identity; neocortex owns the lived personality state vector (`PersonalityState` node). Composition happens at read time via `LivedComposition` / `EffectiveCognitiveDefaults`.
+
+**Alternatives:**
+- **(B) Registry-as-store-of-record.** Eidos registry mutated to reflect evolution; re-registration preserves evolved fields. Rejected: 5 independent correctness conditions (eidos#235, boot preservation, per-tick re-read, two-store intent protocols, propagator observation), verified boot defect (DELETE + persist reverts evolution), and no (B) components exist in code.
+
+**Rationale (first principles):**
+1. One writer per state kind — Eidos for authored, neocortex for lived.
+2. Deltas stay as deltas (PID-5), absolutes carry fingerprints (JPAF) — storage matches semantics.
+3. 1 failure condition vs 5 — failure domain minimisation.
+4. Code already implements (A) — `LivedComposition`, `LivedDescriptors`, `PersonalityStateService` all present; no `IdentityChangePropagator` or `DispositionProfileStore`.
+5. Matches #712 layering: single continuously evolving state vector between identity store and CDE.
+
+**Trade-offs:** Eidos consumers reading `AgentRegistry` directly don't see lived personality — they need `EffectiveCognitiveDefaults` or the composed SPI proposed in #1304.
+
+**Sources:** §Open decision in the spec, `LivedComposition.java`, `PersonalityStateService.java`
+**Status:** decided (2026-12-06, #1107)
