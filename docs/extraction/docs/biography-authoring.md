@@ -300,18 +300,18 @@ The Author incorporates all INCLUDE items (minus successful appeals) and any AUT
 
 The Judge receives a **corpus coverage matrix** showing which §0.2 dimensions are thin across all biographies in the corpus. If habituation is weak in 4 of 5 biographies, the Judge should boost habituation-related content in the remaining one. This prevents the entire corpus from sharing the same blind spots.
 
-The coverage matrix is computed from existing engrams (or from the adversarial reviews if no engrams exist yet):
+The coverage matrix is computed by the dimensional richness scorer (`dimensional_richness.py`) from existing engrams. Current matrix (from `richness-matrix.json`):
 
 ```
             Affect  OCC  SEC  Action  Drive  CAPS  Goals  Rel  Distort  Moral  Defense  ToM  Cultural  Sub-thought  Habit
-Frida       RICH    RICH RICH RICH    RICH   ADQ   RICH   RICH RICH     ADQ    RICH     ADQ  RICH      RICH         THIN
-Napoleon    RICH    RICH ADQ  RICH    RICH   RICH  RICH   ADQ  RICH     ADQ    ADQ      ADQ  RICH      ADQ          THIN
-Darwin      RICH    ADQ  ADQ  ADQ    ADQ    THIN  ADQ    RICH ADQ      ADQ    ADQ      THIN ADQ       ADQ          THIN
-Atticus     ADQ     ADQ  ADQ  ADQ    ADQ    ADQ   ADQ    ADQ  THIN     RICH   ADQ      ADQ  ADQ       ADQ          THIN
-Marcus      RICH    ADQ  ADQ  ADQ    ADQ    THIN  ADQ    ADQ  THIN     RICH   ADQ      ADQ  ADQ       ADQ          THIN
+Atticus     RICH    RICH RICH RICH    RICH   RICH  RICH   RICH RICH     RICH   RICH     RICH RICH      RICH         ADQ
+Darwin      RICH    RICH RICH RICH    RICH   RICH  RICH   ADQ  RICH     RICH   ADQ      THIN RICH      RICH         RICH
+Frida       RICH    RICH RICH RICH    RICH   RICH  RICH   RICH RICH     RICH   THIN     RICH RICH      RICH         RICH
+Marcus      RICH    RICH RICH RICH    RICH   RICH  RICH   RICH RICH     RICH   ADQ      RICH RICH      RICH         RICH
+Napoleon    RICH    RICH RICH RICH    RICH   RICH  RICH   ADQ  RICH     RICH   RICH     THIN RICH      RICH         ADQ
 ```
 
-Corpus-wide THIN columns (Habituation, Cognitive Distortions) signal that every biography's Judge should boost those dimensions.
+Weak dimensions: **Theory of mind** (2/5 THIN), **Defense mechanisms** (1/5 THIN, 2/5 ADEQUATE), **Habituation** (2/5 ADEQUATE), **Relationships** (2/5 ADEQUATE). The Judge should boost these dimensions when scoring findings.
 
 #### Why three agents, not one?
 

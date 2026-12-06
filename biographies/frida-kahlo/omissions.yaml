@@ -1,0 +1,82 @@
+# omissions.yaml — Author's manifest of deliberate exclusions and thin areas
+# Biography: Frida Kahlo
+# Generated during three-agent pipeline validation (#1302)
+
+omissions:
+  - topic: "Defense mechanisms as recurring patterns across life phases"
+    reason: "Biography describes individual coping episodes (painting after the affair, returning to routine after surgery) but does not explicitly connect them as instances of the same defense mechanism recurring across contexts. Sublimation is implied throughout but never shown as a pattern the subject relied on reflexively."
+    dimensions_affected: [defense_mechanisms, habituation]
+    source_available: full
+    author_recommendation: include
+
+  - topic: "Relationship with Cristina post-reconciliation (1936–1954)"
+    reason: "§8 covers the betrayal and immediate aftermath. The 18-year period of resumed daily contact — how trust was or was not rebuilt, what the sibling dynamic became — is absent."
+    dimensions_affected: [relationships, habituation, theory_of_mind, defense_mechanisms]
+    source_available: partial
+    author_recommendation: include_if_inferrable
+
+  - topic: "Frida's relationship with her mother Matilde in depth"
+    reason: "§1 describes Matilde as 'emotionally distant' and §7 notes her death, but the ongoing mother-daughter dynamic through adolescence and adulthood is thin. No scenes of direct interaction beyond childhood."
+    dimensions_affected: [relationships, theory_of_mind, defense_mechanisms]
+    source_available: partial
+    author_recommendation: include_if_inferrable
+
+  - topic: "Frida's experience of disability in daily life beyond pain"
+    reason: "The biography focuses on pain episodes and surgeries but underrepresents the daily social experience of disability — how others treated her, how she navigated public spaces, what accommodations she required beyond painting position."
+    dimensions_affected: [cultural_context, action_tendencies, caps_inputs]
+    source_available: partial
+    author_recommendation: include_if_inferrable
+
+  - topic: "Explicit defense mechanism patterns: denial of medical reality"
+    reason: "Frida's pattern of overriding medical advice (attending exhibitions, the Guatemala protest) is documented as defiance but not connected to denial as a defense mechanism. She consistently minimized medical severity until crisis forced acknowledgment."
+    dimensions_affected: [defense_mechanisms, cognitive_distortions]
+    source_available: full
+    author_recommendation: include
+
+  - topic: "Frida's humor as a defense mechanism"
+    reason: "The biography references her wit (telling jokes at the exhibition, §18) but does not show humor deployed as a coping strategy across multiple situations — gallows humor about her body, sardonic remarks about Diego's affairs, jokes during medical procedures."
+    dimensions_affected: [defense_mechanisms, habituation]
+    source_available: full
+    author_recommendation: include
+
+  - topic: "Frida's reaction formation: performing strength while experiencing collapse"
+    reason: "The biography describes her as defiant but doesn't explore the gap between public performance and private experience as a consistent pattern — dressing elaborately for the bed exhibition while in agony, insisting on cooking while unable to stand."
+    dimensions_affected: [defense_mechanisms, sub_thoughts, cognitive_distortions]
+    source_available: full
+    author_recommendation: include
+
+  - topic: "Frida's relationships with her students (Los Fridos) in depth"
+    reason: "§14 mentions teaching but no specific student interactions. The mentor-student dynamic — a relationship where she held authority without Diego's mediation — is thin."
+    dimensions_affected: [relationships, theory_of_mind, drive_impact]
+    source_available: partial
+    author_recommendation: include_if_inferrable
+
+  - topic: "Frida's relationship with Lupe Marín (Diego's ex-wife)"
+    reason: "§5 mentions Lupe's humiliating comment at the wedding but the ongoing dynamic — rivalry, grudging respect, eventual friendship — is absent."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Early childhood relationship with sisters Matilde and Adriana"
+    reason: "§1 names them but provides no interaction scenes. The family dynamics beyond the Guillermo-Frida bond are thin."
+    dimensions_affected: [relationships]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Frida's experience of chronic pain habituation vs sensitization"
+    reason: "The biography documents escalating pain but doesn't consistently show whether her subjective response habituated (got used to baseline pain) or sensitized (each episode felt worse). §16 mentions sensitization in the medication cycle but earlier periods lack this dimension."
+    dimensions_affected: [habituation, defense_mechanisms, caps_inputs]
+    source_available: partial
+    author_recommendation: include_if_inferrable
+
+  - topic: "Frida's intellectual life and reading habits"
+    reason: "§2 mentions reading Hegel, Marx, and Spengler. Her ongoing intellectual engagement — what she read, what influenced her thinking, how her political and philosophical views evolved through reading — is absent after the Preparatoria."
+    dimensions_affected: [drive_impact, goal_system]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Frida's financial relationship with Diego and economic dependency"
+    reason: "§4 notes her desire for financial independence and §10 mentions achieving it through sales. The ongoing financial dynamic during the marriage — who paid for what, how financial power mapped to relational power — is thin."
+    dimensions_affected: [relationships, drive_impact]
+    source_available: partial
+    author_recommendation: omit
