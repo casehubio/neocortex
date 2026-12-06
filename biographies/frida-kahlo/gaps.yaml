@@ -1,0 +1,306 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Frida Kahlo
+# Generated during three-agent pipeline validation (#1302)
+#
+# Total findings: 22
+#   - Blind scan: 11 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 4 (both identified independently)
+#   - Manifest challenge: 7 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 4 (Lupe Marín, pain habituation, intellectual life, financial dynamics)
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Cristina's children (Isolda and Antonio) as surrogate family"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Frida's attachment to Cristina's children is widely documented as a partial resolution
+      of her thwarted motherhood after three miscarriages. This displacement pattern — channeling
+      maternal affect through niece and nephew — matters for drive impact and goal system.
+      The biography mentions her desire for children repeatedly but never shows how she
+      partially fulfilled it.
+    dimensions_affected: [relationships, drive_impact, goal_system, defense_mechanisms]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Theory of mind — Frida's readings of Diego's internal states"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The biography describes what Frida felt about Diego but rarely shows her modeling
+      what Diego was thinking or feeling. What did she believe motivated his infidelities?
+      Did she believe he loved her? Did her model of his love change over time? The diary
+      (§17) has 'Diego is not anybody's husband' but this is sparse for 25 years of marriage.
+    dimensions_affected: [theory_of_mind, relationships, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Catastrophizing disguised as clinical insight"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The biography identifies some cognitive distortions (§8, §12) but presents them
+      sympathetically. It misses the pattern where Frida's genuine medical insight served as
+      a vehicle for cognitive distortion — accurate observation generating sweeping verdicts
+      ('the accident had taken not just her mobility but her future') that conflate precise
+      facts with overgeneralized conclusions.
+    dimensions_affected: [cognitive_distortions, sub_thoughts, sec_appraisal]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "1940–1943 remarriage adjustment period"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      The biography jumps from remarriage in December 1940 to daily routine in §13
+      (1941–1946) without covering the transition. How did the remarriage terms (separate
+      finances, no intimacy) work in practice during the first years? This 2–3 year period
+      of adjustment to a radically restructured marriage is narrated as a settled state
+      rather than a process.
+    dimensions_affected: [relationships, habituation, goal_system, action_tendencies]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Frida's self-evaluation of her own art"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      For a woman who painted 200 works over 28 years, the internal quality-assessment
+      process — moments of satisfaction, creative block, and breakthrough — is absent.
+      §5 notes fear that 'without Diego's validation, her work might not be real art'
+      but this thread is never developed. Creative self-evaluation serves drive_impact
+      and sec_appraisal.
+    dimensions_affected: [drive_impact, sec_appraisal, sub_thoughts, goal_system]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Political ideology vs personal privilege contradiction"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      A committed communist who lived in a large house with expensive folk art, employed
+      servants, and socialised with international elites. The biography notes her political
+      commitment but never examines how she reconciled revolutionary politics with bourgeois
+      comfort. Rich cognitive distortion opportunity — did she acknowledge or deny the
+      contradiction?
+    dimensions_affected: [cognitive_distortions, moral_reasoning, cultural_context]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Self-sufficiency narrative vs actual dependency as a through-line"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      The biography identifies this tension in isolated passages (§4, §12) but treats it
+      as resolved by the remarriage. The dependency persisted and deepened through the
+      1940s–1950s. The contradiction was never resolved, only managed through performance.
+      This longitudinal pattern is noted but never connected as a cross-biography through-line.
+    dimensions_affected: [cognitive_distortions, goal_system, defense_mechanisms, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Drug dependency lived experience (1946–1954)"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      §16 describes the dependency cycle in a single passage. The 8-year lived experience —
+      daily decisions about medication, awareness of diminishing capacity, moments of
+      lucidity and fog, effects on relationships — gets one paragraph. For habituation
+      extraction this is critical: response to the same chemical stimulus changing over years.
+    dimensions_affected: [habituation, affect, action_tendencies, drive_impact, cognitive_distortions]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Theory of mind about Natalia Trotsky during the affair"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §9 describes the Trotsky affair with moral complexity but never shows Frida modeling
+      Natalia's internal states. What did Frida believe Natalia knew or suspected? Did she
+      consider Natalia's feelings? The passage notes moral complexity 'privately' but doesn't
+      show active theory-of-mind work about the person being betrayed in her own house.
+    dimensions_affected: [theory_of_mind, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Physical relationship with Diego post-remarriage"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      The remarriage terms specified 'no intimate life' but the biography never addresses
+      whether this held, changed, or created specific emotional dynamics. For a woman whose
+      physical body was central to her identity, the elimination of physical intimacy from
+      her primary relationship is a significant psychological absence left unstated.
+    dimensions_affected: [relationships, affect, drive_impact]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Relationships with domestic staff"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §13 mentions servants in passing. For someone increasingly dependent on others for
+      basic physical functions, the relationships with people who bathed, dressed, and
+      transported her daily represent an under-explored dependency dynamic with power,
+      gratitude, and potentially shame dimensions.
+    dimensions_affected: [relationships, cultural_context, moral_reasoning]
+    source_available: partial
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Defense mechanisms as recurring patterns across life phases"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Individual defense mechanisms appear in isolated episodes (sublimation in §8,
+      suppression of the Cristina reconciliation) but are never mapped as recurring
+      patterns. Sublimation appears at least three times (after the affair, after
+      miscarriages, during decline) but is never connected longitudinally. The same
+      defense across multiple situations is what distinguishes a personality-level
+      mechanism from a one-off coping response.
+    dimensions_affected: [defense_mechanisms, habituation, caps_inputs]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Relationship with Cristina post-reconciliation (1936–1954)"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      §8 covers the betrayal and reconciliation in a single paragraph, then Cristina
+      vanishes for 18 years. Daily contact continued, Cristina's children became surrogate
+      family, yet the most psychologically complex sibling dynamic — trust rebuilt or
+      permanently scarred — is absent. The longest continuous relationship gap in the
+      biography.
+    dimensions_affected: [relationships, habituation, theory_of_mind, defense_mechanisms, cognitive_distortions]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Mother Matilde relationship depth"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Matilde is described as 'emotionally distant' with 'conditional approval' in §1,
+      and her death in §7 gets one paragraph. The ongoing mother-daughter dynamic
+      through adolescence and adulthood — especially during the years Frida was bedridden —
+      is under-explored given its attachment-pattern significance.
+    dimensions_affected: [relationships, habituation, theory_of_mind, defense_mechanisms]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Chronic pain habituation vs sensitization trajectory"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The biography documents escalating pain but doesn't consistently show whether
+      her subjective response habituated or sensitized. §16 mentions the medication cycle
+      but earlier periods lack this dimension. The 1950 hospital stay recreates the 1925
+      bed-and-mirror setup — this cyclical return is noted but its psychological impact
+      is not explored.
+    dimensions_affected: [habituation, affect, action_tendencies, caps_inputs]
+    source_available: inferrable
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable with source_available: partial. §16 contains
+      enough material to construct the trajectory — the medication cycle, the 1950/1925
+      parallel, the surgery count. Source should be inferrable and recommendation should
+      be include.
+
+  # === MANIFEST CHALLENGES (Author omissions with challenged recommendations) ===
+
+  - topic: "Frida's experience of disability in daily life beyond pain"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author correctly identified this gap. The biography focuses on pain episodes and
+      surgeries but underrepresents daily social experience of disability — how others
+      treated her, public space navigation, accommodations beyond painting position.
+      No challenge to the recommendation.
+    dimensions_affected: [cultural_context, action_tendencies, caps_inputs]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Denial of medical reality as recurring defense pattern"
+    category: missing_pattern
+    found_in: manifest_challenge
+    description: >
+      Author correctly identified this. The pattern of overriding medical advice
+      (attending exhibitions, the Guatemala protest) is documented as defiance but
+      not connected to denial as a defense mechanism. No challenge.
+    dimensions_affected: [defense_mechanisms, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Humor as defense mechanism across situations"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author correctly identified this. The biography references wit once (§18 exhibition)
+      but doesn't show humor deployed as coping strategy across multiple situations.
+      No challenge.
+    dimensions_affected: [defense_mechanisms, habituation]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Reaction formation — performing strength during collapse"
+    category: missing_pattern
+    found_in: manifest_challenge
+    description: >
+      Author correctly identified this. The gap between public performance and private
+      experience is not traced as a consistent pattern. No challenge.
+    dimensions_affected: [defense_mechanisms, sub_thoughts, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Relationship with Lupe Marín (Diego's ex-wife)"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. The rivalry-to-friendship arc (wedding humiliation →
+      eventual respect) is a longitudinal relationship shift that serves habituation and
+      theory_of_mind. Worth at least a paragraph showing how Frida's model of Lupe changed.
+    dimensions_affected: [relationships, theory_of_mind, habituation]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The rivalry→friendship trajectory is a rare example of a
+      relationship that improved over time in Frida's life — most of her relationships
+      either stayed turbulent or deteriorated. This contrast serves habituation (changing
+      response to the same person) and theory_of_mind (Frida revising her model of Lupe).
+      Upgrade to consider.
+
+  - topic: "Intellectual life and reading habits post-Preparatoria"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. §2 mentions reading Hegel, Marx, Spengler. Her ongoing
+      intellectual engagement — what she read, how her views evolved — is absent after
+      adolescence. This gap leaves the drive_impact dimension thin for intellectual
+      curiosity after the Preparatoria years.
+    dimensions_affected: [drive_impact, goal_system, sub_thoughts]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. Intellectual curiosity was one of Frida's core drives
+      (she wanted to be a doctor, joined political debates, engaged with Trotsky's
+      dialectics). Dropping this after §2 makes it look like her intellectual life
+      ended at 18. Upgrade to consider.
+
+  - topic: "Financial relationship with Diego and economic power dynamics"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. §4 notes her desire for financial independence, §10 notes
+      achievement through sales, §12 notes the remarriage terms (separate finances).
+      But the ongoing financial dynamic — who paid for what, how economic power mapped
+      to relational power, whether separate finances actually worked — is thin.
+    dimensions_affected: [relationships, drive_impact, moral_reasoning]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. Financial dynamics are central to the
+      self-sufficiency-vs-dependency contradiction identified elsewhere. The separate
+      finances term of the remarriage is stated but never evaluated — did it work?
+      Did she actually achieve economic independence? Upgrade to consider.
