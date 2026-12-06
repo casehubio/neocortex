@@ -1,0 +1,6624 @@
+{
+  "stats": {
+    "total_entities": 123,
+    "total_temporal": 63,
+    "total_noun_chunks": 1493,
+    "by_type": {
+      "place": 25,
+      "group": 11,
+      "organisation": 33,
+      "person": 23,
+      "unknown": 29,
+      "activity": 1,
+      "work-of-art": 1
+    },
+    "by_tier": {
+      "central": 19,
+      "supporting": 43,
+      "peripheral": 61
+    }
+  },
+  "entities": {
+    "marcus": {
+      "canonical": "Marcus",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 114,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Marcus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1163,
+          "end_char": 1169
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1743,
+          "end_char": 1749
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2076,
+          "end_char": 2082
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2255,
+          "end_char": 2261
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2509,
+          "end_char": 2515
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2788,
+          "end_char": 2794
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2935,
+          "end_char": 2941
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3221,
+          "end_char": 3227
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4010,
+          "end_char": 4016
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4088,
+          "end_char": 4094
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4224,
+          "end_char": 4230
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5124,
+          "end_char": 5130
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5733,
+          "end_char": 5739
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6271,
+          "end_char": 6277
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6556,
+          "end_char": 6562
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6624,
+          "end_char": 6630
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7050,
+          "end_char": 7056
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7150,
+          "end_char": 7156
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7517,
+          "end_char": 7523
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7548,
+          "end_char": 7554
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7727,
+          "end_char": 7733
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7865,
+          "end_char": 7871
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7914,
+          "end_char": 7920
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8183,
+          "end_char": 8189
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8510,
+          "end_char": 8516
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9006,
+          "end_char": 9012
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9134,
+          "end_char": 9140
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9428,
+          "end_char": 9434
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9619,
+          "end_char": 9625
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9893,
+          "end_char": 9899
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10292,
+          "end_char": 10298
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10855,
+          "end_char": 10861
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12288,
+          "end_char": 12294
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12470,
+          "end_char": 12476
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13137,
+          "end_char": 13143
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13342,
+          "end_char": 13348
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13572,
+          "end_char": 13578
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13691,
+          "end_char": 13697
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14321,
+          "end_char": 14327
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14813,
+          "end_char": 14819
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15049,
+          "end_char": 15055
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15747,
+          "end_char": 15753
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17616,
+          "end_char": 17622
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18174,
+          "end_char": 18180
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19780,
+          "end_char": 19786
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19819,
+          "end_char": 19825
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20885,
+          "end_char": 20891
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20895,
+          "end_char": 20901
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 21139,
+          "end_char": 21145
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 22790,
+          "end_char": 22796
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23356,
+          "end_char": 23362
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23524,
+          "end_char": 23530
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 23940,
+          "end_char": 23946
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24112,
+          "end_char": 24118
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24172,
+          "end_char": 24178
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24387,
+          "end_char": 24393
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24497,
+          "end_char": 24503
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24554,
+          "end_char": 24560
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24915,
+          "end_char": 24921
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25123,
+          "end_char": 25129
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25214,
+          "end_char": 25220
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25402,
+          "end_char": 25408
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25782,
+          "end_char": 25788
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26596,
+          "end_char": 26602
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27279,
+          "end_char": 27285
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28321,
+          "end_char": 28327
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29093,
+          "end_char": 29099
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29632,
+          "end_char": 29638
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29933,
+          "end_char": 29939
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30082,
+          "end_char": 30088
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30909,
+          "end_char": 30915
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31226,
+          "end_char": 31232
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31369,
+          "end_char": 31375
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31629,
+          "end_char": 31635
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31750,
+          "end_char": 31756
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32035,
+          "end_char": 32041
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32532,
+          "end_char": 32538
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32575,
+          "end_char": 32581
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32671,
+          "end_char": 32677
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33110,
+          "end_char": 33116
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33259,
+          "end_char": 33265
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33384,
+          "end_char": 33390
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33860,
+          "end_char": 33866
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 34566,
+          "end_char": 34572
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 35197,
+          "end_char": 35203
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 35360,
+          "end_char": 35366
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36271,
+          "end_char": 36277
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36578,
+          "end_char": 36584
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37022,
+          "end_char": 37028
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37736,
+          "end_char": 37742
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 38041,
+          "end_char": 38047
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 38829,
+          "end_char": 38835
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 39305,
+          "end_char": 39311
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40026,
+          "end_char": 40032
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40928,
+          "end_char": 40934
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41618,
+          "end_char": 41624
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41833,
+          "end_char": 41839
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42304,
+          "end_char": 42310
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42799,
+          "end_char": 42805
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43116,
+          "end_char": 43122
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43515,
+          "end_char": 43521
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43723,
+          "end_char": 43729
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46461,
+          "end_char": 46467
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46680,
+          "end_char": 46686
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 47901,
+          "end_char": 47907
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 48580,
+          "end_char": 48586
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 48966,
+          "end_char": 48972
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 49717,
+          "end_char": 49723
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50649,
+          "end_char": 50655
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 51518,
+          "end_char": 51524
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 52326,
+          "end_char": 52332
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 52510,
+          "end_char": 52516
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 52970,
+          "end_char": 52976
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 53753,
+          "end_char": 53759
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 146
+    },
+    "roman": {
+      "canonical": "Roman",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 17,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-017"
+      ],
+      "aliases": [
+        "Roman"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 592,
+          "end_char": 597
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2131,
+          "end_char": 2136
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6054,
+          "end_char": 6059
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7455,
+          "end_char": 7460
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9867,
+          "end_char": 9872
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14233,
+          "end_char": 14238
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14305,
+          "end_char": 14310
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15506,
+          "end_char": 15511
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17219,
+          "end_char": 17224
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 27960,
+          "end_char": 27965
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29824,
+          "end_char": 29829
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30844,
+          "end_char": 30849
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 36522,
+          "end_char": 36527
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 39837,
+          "end_char": 39842
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40428,
+          "end_char": 40433
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42157,
+          "end_char": 42162
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 53879,
+          "end_char": 53884
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 39
+    },
+    "meditations": {
+      "canonical": "Meditations",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 16,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Meditations"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 9040,
+          "end_char": 9051
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10351,
+          "end_char": 10362
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16356,
+          "end_char": 16367
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16721,
+          "end_char": 16732
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20581,
+          "end_char": 20592
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 21898,
+          "end_char": 21909
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 23285,
+          "end_char": 23296
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 27047,
+          "end_char": 27058
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28373,
+          "end_char": 28384
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32746,
+          "end_char": 32757
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 37077,
+          "end_char": 37088
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41107,
+          "end_char": 41118
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 41402,
+          "end_char": 41413
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46743,
+          "end_char": 46754
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 49028,
+          "end_char": 49039
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 54022,
+          "end_char": 54033
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 40
+    },
+    "commodus": {
+      "canonical": "Commodus",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 16,
+      "passages": [
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-017"
+      ],
+      "aliases": [
+        "Commodus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 31260,
+          "end_char": 31268
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31619,
+          "end_char": 31627
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31931,
+          "end_char": 31939
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32297,
+          "end_char": 32305
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32702,
+          "end_char": 32710
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33139,
+          "end_char": 33147
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33304,
+          "end_char": 33312
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33407,
+          "end_char": 33415
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42748,
+          "end_char": 42756
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42963,
+          "end_char": 42971
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43235,
+          "end_char": 43243
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43562,
+          "end_char": 43570
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44571,
+          "end_char": 44579
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 45664,
+          "end_char": 45672
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46341,
+          "end_char": 46349
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 52377,
+          "end_char": 52385
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 24
+    },
+    "rome": {
+      "canonical": "Rome",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 15,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-013",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Rome"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 473,
+          "end_char": 477
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7126,
+          "end_char": 7130
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12889,
+          "end_char": 12893
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13525,
+          "end_char": 13529
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14796,
+          "end_char": 14800
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15590,
+          "end_char": 15594
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17437,
+          "end_char": 17441
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17878,
+          "end_char": 17882
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19813,
+          "end_char": 19817
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 22250,
+          "end_char": 22254
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29254,
+          "end_char": 29258
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 39947,
+          "end_char": 39951
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42612,
+          "end_char": 42616
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 43066,
+          "end_char": 43070
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46496,
+          "end_char": 46500
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 33
+    },
+    "hadrian": {
+      "canonical": "Hadrian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 13,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-006",
+        "p-011"
+      ],
+      "aliases": [
+        "Hadrian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 818,
+          "end_char": 825
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2658,
+          "end_char": 2665
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2890,
+          "end_char": 2897
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3102,
+          "end_char": 3109
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3253,
+          "end_char": 3260
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3541,
+          "end_char": 3548
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3591,
+          "end_char": 3598
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4201,
+          "end_char": 4208
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4944,
+          "end_char": 4951
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5020,
+          "end_char": 5027
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5673,
+          "end_char": 5680
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13624,
+          "end_char": 13631
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31006,
+          "end_char": 31013
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 21
+    },
+    "verus": {
+      "canonical": "Verus",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 13,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-006",
+        "p-007"
+      ],
+      "aliases": [
+        "Verus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1923,
+          "end_char": 1928
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12589,
+          "end_char": 12594
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13669,
+          "end_char": 13674
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14333,
+          "end_char": 14338
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14441,
+          "end_char": 14446
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14600,
+          "end_char": 14605
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14868,
+          "end_char": 14873
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14961,
+          "end_char": 14966
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15201,
+          "end_char": 15206
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17906,
+          "end_char": 17911
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19940,
+          "end_char": 19945
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20043,
+          "end_char": 20048
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 20340,
+          "end_char": 20345
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 21
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 11,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-014",
+        "p-016"
+      ],
+      "aliases": [
+        "First",
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 657,
+          "end_char": 662
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1311,
+          "end_char": 1316
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4825,
+          "end_char": 4830
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6861,
+          "end_char": 6866
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11839,
+          "end_char": 11844
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13395,
+          "end_char": 13400
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17282,
+          "end_char": 17287
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 21275,
+          "end_char": 21280
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 21965,
+          "end_char": 21970
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41754,
+          "end_char": 41759
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50393,
+          "end_char": 50398
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 29
+    },
+    "stoic": {
+      "canonical": "Stoic",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-009",
+        "p-012",
+        "p-015",
+        "p-016"
+      ],
+      "aliases": [
+        "Stoic"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4748,
+          "end_char": 4753
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7620,
+          "end_char": 7625
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8666,
+          "end_char": 8671
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 16060,
+          "end_char": 16065
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25981,
+          "end_char": 25986
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 35070,
+          "end_char": 35075
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 35861,
+          "end_char": 35866
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44468,
+          "end_char": 44473
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 45719,
+          "end_char": 45724
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 48823,
+          "end_char": 48828
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 49245,
+          "end_char": 49250
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 25
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-016"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1526,
+          "end_char": 1529
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3823,
+          "end_char": 3826
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12355,
+          "end_char": 12358
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13544,
+          "end_char": 13547
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 33831,
+          "end_char": 33834
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 35690,
+          "end_char": 35693
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41961,
+          "end_char": 41964
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44042,
+          "end_char": 44045
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 45811,
+          "end_char": 45814
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 47363,
+          "end_char": 47366
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 28
+    },
+    "danube": {
+      "canonical": "Danube",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 10,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-014",
+        "p-016"
+      ],
+      "aliases": [
+        "Danube"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13901,
+          "end_char": 13907
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16874,
+          "end_char": 16880
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17133,
+          "end_char": 17139
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17938,
+          "end_char": 17944
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20524,
+          "end_char": 20530
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24596,
+          "end_char": 24602
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 32090,
+          "end_char": 32096
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41601,
+          "end_char": 41607
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41992,
+          "end_char": 41998
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 50688,
+          "end_char": 50694
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 24
+    },
+    "faustina": {
+      "canonical": "Faustina",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 9,
+      "passages": [
+        "p-005",
+        "p-009",
+        "p-010"
+      ],
+      "aliases": [
+        "Faustina"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9443,
+          "end_char": 9451
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9641,
+          "end_char": 9649
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24341,
+          "end_char": 24349
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26410,
+          "end_char": 26418
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 27846,
+          "end_char": 27854
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28357,
+          "end_char": 28365
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28585,
+          "end_char": 28593
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29944,
+          "end_char": 29952
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 30240,
+          "end_char": 30248
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "antoninus": {
+      "canonical": "Antoninus",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-010",
+        "p-013"
+      ],
+      "aliases": [
+        "Antoninus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3799,
+          "end_char": 3808
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4075,
+          "end_char": 4084
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6331,
+          "end_char": 6340
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11746,
+          "end_char": 11755
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12397,
+          "end_char": 12406
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16968,
+          "end_char": 16977
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 29049,
+          "end_char": 29058
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 39933,
+          "end_char": 39942
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 8,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-015"
+      ],
+      "aliases": [
+        "One",
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13310,
+          "end_char": 13313
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13932,
+          "end_char": 13935
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15465,
+          "end_char": 15468
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17779,
+          "end_char": 17782
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 27654,
+          "end_char": 27657
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30748,
+          "end_char": 30751
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 39617,
+          "end_char": 39620
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44069,
+          "end_char": 44072
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "cassius": {
+      "canonical": "Cassius",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 8,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Cassius"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 24141,
+          "end_char": 24148
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24365,
+          "end_char": 24372
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 24732,
+          "end_char": 24739
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25007,
+          "end_char": 25014
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25291,
+          "end_char": 25298
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25434,
+          "end_char": 25441
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26448,
+          "end_char": 26455
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26706,
+          "end_char": 26713
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "senate": {
+      "canonical": "Senate",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-009"
+      ],
+      "aliases": [
+        "Senate"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 688,
+          "end_char": 694
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2090,
+          "end_char": 2096
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3414,
+          "end_char": 3420
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6180,
+          "end_char": 6186
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13503,
+          "end_char": 13509
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25533,
+          "end_char": 25539
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 25569,
+          "end_char": 25575
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 17
+    },
+    "fronto": {
+      "canonical": "Fronto",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 6,
+      "passages": [
+        "p-001",
+        "p-004",
+        "p-010"
+      ],
+      "aliases": [
+        "Fronto"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 242,
+          "end_char": 248
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7200,
+          "end_char": 7206
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8333,
+          "end_char": 8339
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8449,
+          "end_char": 8455
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 8528,
+          "end_char": 8534
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28404,
+          "end_char": 28410
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "marcus aurelius": {
+      "canonical": "Marcus Aurelius",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-015",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Marcus Aurelius"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 20537,
+          "end_char": 20552
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 27552,
+          "end_char": 27567
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30726,
+          "end_char": 30741
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 43843,
+          "end_char": 43858
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 47038,
+          "end_char": 47053
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 51171,
+          "end_char": 51186
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 18
+    },
+    "lucius verus": {
+      "canonical": "Lucius Verus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007"
+      ],
+      "aliases": [
+        "Lucius Verus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3923,
+          "end_char": 3935
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4107,
+          "end_char": 4119
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 12057,
+          "end_char": 12069
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13424,
+          "end_char": 13436
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19700,
+          "end_char": 19712
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 13
+    },
+    "marcus annius verus": {
+      "canonical": "Marcus Annius Verus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-003"
+      ],
+      "aliases": [
+        "Marcus Annius Verus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 425,
+          "end_char": 444
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 718,
+          "end_char": 737
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1132,
+          "end_char": 1151
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3833,
+          "end_char": 3852
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "germanic": {
+      "canonical": "Germanic",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-006",
+        "p-013",
+        "p-014",
+        "p-017"
+      ],
+      "aliases": [
+        "Germanic"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13878,
+          "end_char": 13886
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 40229,
+          "end_char": 40237
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41556,
+          "end_char": 41564
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 52129,
+          "end_char": 52137
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "danubian": {
+      "canonical": "Danubian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 4,
+      "passages": [
+        "p-013",
+        "p-015"
+      ],
+      "aliases": [
+        "Danubian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 39148,
+          "end_char": 39156
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44625,
+          "end_char": 44633
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 45632,
+          "end_char": 45640
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46376,
+          "end_char": 46384
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "greek": {
+      "canonical": "Greek",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-008"
+      ],
+      "aliases": [
+        "Greek"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1657,
+          "end_char": 1662
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2009,
+          "end_char": 2014
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20803,
+          "end_char": 20808
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "epictetus": {
+      "canonical": "Epictetus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-003",
+        "p-016"
+      ],
+      "aliases": [
+        "Epictetus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4575,
+          "end_char": 4584
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 47781,
+          "end_char": 47790
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 47980,
+          "end_char": 47989
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "italy": {
+      "canonical": "Italy",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-004",
+        "p-007"
+      ],
+      "aliases": [
+        "Italy"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6084,
+          "end_char": 6089
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17270,
+          "end_char": 17275
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17324,
+          "end_char": 17329
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "at least fourteen": {
+      "canonical": "at least fourteen",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-011"
+      ],
+      "aliases": [
+        "at least fourteen"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9762,
+          "end_char": 9779
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 28949,
+          "end_char": 28966
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30766,
+          "end_char": 30783
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "trajan": {
+      "canonical": "Trajan",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 3,
+      "passages": [
+        "p-007",
+        "p-011",
+        "p-014"
+      ],
+      "aliases": [
+        "Trajan"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 18901,
+          "end_char": 18907
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30998,
+          "end_char": 31004
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 42191,
+          "end_char": 42197
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-009"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 746,
+          "end_char": 751
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 26283,
+          "end_char": 26288
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "second": {
+      "canonical": "second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-008"
+      ],
+      "aliases": [
+        "Second",
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3668,
+          "end_char": 3674
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 22178,
+          "end_char": 22184
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "titus aurelius antoninus": {
+      "canonical": "Titus Aurelius Antoninus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-003",
+        "p-005"
+      ],
+      "aliases": [
+        "Titus Aurelius Antoninus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3694,
+          "end_char": 3718
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10031,
+          "end_char": 10055
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "pius": {
+      "canonical": "Pius",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-004",
+        "p-006"
+      ],
+      "aliases": [
+        "Pius"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5915,
+          "end_char": 5919
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12830,
+          "end_char": 12834
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "latin": {
+      "canonical": "Latin",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-004",
+        "p-008"
+      ],
+      "aliases": [
+        "Latin"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6772,
+          "end_char": 6777
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20846,
+          "end_char": 20851
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "rusticus": {
+      "canonical": "Rusticus",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Rusticus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7713,
+          "end_char": 7721
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 9064,
+          "end_char": 9072
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "the marcomannic wars": {
+      "canonical": "the Marcomannic Wars",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 2,
+      "passages": [
+        "p-005",
+        "p-008"
+      ],
+      "aliases": [
+        "the Marcomannic Wars"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10185,
+          "end_char": 10205
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20474,
+          "end_char": 20494
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "augustus": {
+      "canonical": "Augustus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-006",
+        "p-011"
+      ],
+      "aliases": [
+        "Augustus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13470,
+          "end_char": 13478
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 31956,
+          "end_char": 31964
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "caesar": {
+      "canonical": "Caesar",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-006",
+        "p-007"
+      ],
+      "aliases": [
+        "Caesar"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13491,
+          "end_char": 13497
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18913,
+          "end_char": 18919
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "parthia": {
+      "canonical": "Parthia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Parthia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13850,
+          "end_char": 13857
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 15242,
+          "end_char": 15249
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "armenia": {
+      "canonical": "Armenia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Armenia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14255,
+          "end_char": 14262
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 14684,
+          "end_char": 14691
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "avidius cassius": {
+      "canonical": "Avidius Cassius",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-006",
+        "p-009"
+      ],
+      "aliases": [
+        "Avidius Cassius"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14578,
+          "end_char": 14593
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 23898,
+          "end_char": 23913
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "aquileia": {
+      "canonical": "Aquileia",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Aquileia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17245,
+          "end_char": 17253
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 19792,
+          "end_char": 19800
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "cassius dio": {
+      "canonical": "Cassius Dio",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-015"
+      ],
+      "aliases": [
+        "Cassius Dio"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 24647,
+          "end_char": 24658
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 44188,
+          "end_char": 44199
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "177": {
+      "canonical": "177",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-011",
+        "p-014"
+      ],
+      "aliases": [
+        "177"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 31968,
+          "end_char": 31971
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 41547,
+          "end_char": 41550
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "marcomannia": {
+      "canonical": "Marcomannia",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Marcomannia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 42001,
+          "end_char": 42012
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46635,
+          "end_char": 46646
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "sarmatia": {
+      "canonical": "Sarmatia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Sarmatia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 42017,
+          "end_char": 42025
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 46651,
+          "end_char": 46659
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "cassius dio's": {
+      "canonical": "Cassius Dio's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Cassius Dio's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 250,
+          "end_char": 263
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "roman history": {
+      "canonical": "Roman History",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Roman History"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 264,
+          "end_char": 277
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the historia augusta": {
+      "canonical": "the Historia Augusta",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "the Historia Augusta"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 279,
+          "end_char": 299
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "mclynn 2009": {
+      "canonical": "McLynn 2009",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "McLynn 2009"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 338,
+          "end_char": 349
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "26": {
+      "canonical": "26",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "26"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 457,
+          "end_char": 459
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "spanish": {
+      "canonical": "Spanish",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Spanish"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 513,
+          "end_char": 520
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "baetica": {
+      "canonical": "Baetica",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Baetica"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 921,
+          "end_char": 928
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "spain": {
+      "canonical": "Spain",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Spain"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 954,
+          "end_char": 959
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "domitia lucilla": {
+      "canonical": "Domitia Lucilla",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Domitia Lucilla"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1614,
+          "end_char": 1629
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "republic": {
+      "canonical": "Republic",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Republic"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1950,
+          "end_char": 1958
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "136": {
+      "canonical": "136",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "136"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3248,
+          "end_char": 3251
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "ceionius commodus": {
+      "canonical": "Ceionius Commodus",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Ceionius Commodus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3276,
+          "end_char": 3293
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "lucius aelius caesar": {
+      "canonical": "Lucius Aelius Caesar",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Lucius Aelius Caesar"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3369,
+          "end_char": 3389
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "lucius ceionius commodus's": {
+      "canonical": "Lucius Ceionius Commodus's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Lucius Ceionius Commodus's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3872,
+          "end_char": 3898
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the palatine hill": {
+      "canonical": "the Palatine Hill",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "the Palatine Hill"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4964,
+          "end_char": 4981
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "treasury": {
+      "canonical": "treasury",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "treasury"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6213,
+          "end_char": 6221
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the discourses of epictetus": {
+      "canonical": "the Discourses of Epictetus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "the Discourses of Epictetus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7746,
+          "end_char": 7773
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "sextus": {
+      "canonical": "Sextus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Sextus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 8713,
+          "end_char": 8719
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "chaeronea": {
+      "canonical": "Chaeronea",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Chaeronea"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 8723,
+          "end_char": 8732
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "alexander of cotiaeum": {
+      "canonical": "Alexander of Cotiaeum",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Alexander of Cotiaeum"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 8857,
+          "end_char": 8878
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "145": {
+      "canonical": "145",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "145"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9423,
+          "end_char": 9426
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "younger": {
+      "canonical": "Younger",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Younger"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9456,
+          "end_char": 9463
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "only six": {
+      "canonical": "only six",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "only six"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9798,
+          "end_char": 9806
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "149": {
+      "canonical": "149",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "149"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10025,
+          "end_char": 10028
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tiberius aelius aurelius": {
+      "canonical": "Tiberius Aelius Aurelius",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Tiberius Aelius Aurelius"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10060,
+          "end_char": 10084
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "marcus annius verus caesar": {
+      "canonical": "Marcus Annius Verus Caesar",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Marcus Annius Verus Caesar"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10117,
+          "end_char": 10143
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "169": {
+      "canonical": "169",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "169"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10173,
+          "end_char": 10176
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "nature": {
+      "canonical": "Nature",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Nature"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10569,
+          "end_char": 10575
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "lorium": {
+      "canonical": "Lorium",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Lorium"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 12872,
+          "end_char": 12878
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the parthian empire": {
+      "canonical": "the Parthian Empire",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "the Parthian Empire"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14201,
+          "end_char": 14220
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "statius priscus": {
+      "canonical": "Statius Priscus",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Statius Priscus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14558,
+          "end_char": 14573
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "antioch": {
+      "canonical": "Antioch",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Antioch"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14618,
+          "end_char": 14625
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mesopotamia": {
+      "canonical": "Mesopotamia",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Mesopotamia"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14707,
+          "end_char": 14718
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "parthian": {
+      "canonical": "Parthian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Parthian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14736,
+          "end_char": 14744
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ctesiphon": {
+      "canonical": "Ctesiphon",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Ctesiphon"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14753,
+          "end_char": 14762
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "165": {
+      "canonical": "165",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "165"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14773,
+          "end_char": 14776
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "armeniacus": {
+      "canonical": "Armeniacus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Armeniacus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 14884,
+          "end_char": 14894
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "165\u2013166": {
+      "canonical": "165\u2013166",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "165\u2013166"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15284,
+          "end_char": 15291
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the antonine plague": {
+      "canonical": "the Antonine Plague",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "the Antonine Plague"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15444,
+          "end_char": 15463
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "an estimated two thousand": {
+      "canonical": "an estimated two thousand",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "an estimated two thousand"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15546,
+          "end_char": 15571
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "five million": {
+      "canonical": "five million",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "five million"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15653,
+          "end_char": 15665
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "roughly a third": {
+      "canonical": "roughly a third",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "roughly a third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 15693,
+          "end_char": 15708
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "marcomanni": {
+      "canonical": "Marcomanni",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Marcomanni"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16887,
+          "end_char": 16897
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sarmatians": {
+      "canonical": "Sarmatians",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Sarmatians"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16914,
+          "end_char": 16924
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "166": {
+      "canonical": "166",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "166"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17046,
+          "end_char": 17049
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "168": {
+      "canonical": "168",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "168"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17886,
+          "end_char": 17889
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "third": {
+      "canonical": "Third",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 22378,
+          "end_char": 22383
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "fourth": {
+      "canonical": "Fourth",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Fourth"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 22624,
+          "end_char": 22630
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "syria": {
+      "canonical": "Syria",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Syria"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 23983,
+          "end_char": 23988
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "halala": {
+      "canonical": "Halala",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Halala"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 26526,
+          "end_char": 26532
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "cappadocia": {
+      "canonical": "Cappadocia",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Cappadocia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 26536,
+          "end_char": 26546
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "175\u2013176": {
+      "canonical": "175\u2013176",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "175\u2013176"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 26565,
+          "end_char": 26572
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the puellae faustinianae": {
+      "canonical": "the Puellae Faustinianae",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "the Puellae Faustinianae"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 26958,
+          "end_char": 26982
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "faustinopolis": {
+      "canonical": "Faustinopolis",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Faustinopolis"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 27024,
+          "end_char": 27037
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "historia augusta": {
+      "canonical": "Historia Augusta",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Historia Augusta"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 27729,
+          "end_char": 27745
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "lucius aurelius commodus": {
+      "canonical": "Lucius Aurelius Commodus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Lucius Aurelius Commodus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30657,
+          "end_char": 30681
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "161": {
+      "canonical": "161",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "161"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30691,
+          "end_char": 30694
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "antonine": {
+      "canonical": "Antonine",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Antonine"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30880,
+          "end_char": 30888
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "four": {
+      "canonical": "four",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "four"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30971,
+          "end_char": 30975
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "nerva": {
+      "canonical": "Nerva",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Nerva"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30991,
+          "end_char": 30996
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "gibbon": {
+      "canonical": "Gibbon",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Gibbon"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 31167,
+          "end_char": 31173
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the five good emperors": {
+      "canonical": "the Five Good Emperors",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Five Good Emperors"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 31202,
+          "end_char": 31224
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the julio-claudian dynasty": {
+      "canonical": "the Julio-Claudian dynasty",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Julio-Claudian dynasty"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 31576,
+          "end_char": 31602
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "millions": {
+      "canonical": "millions",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "millions"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 33754,
+          "end_char": 33762
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "marcus aurelius's": {
+      "canonical": "Marcus Aurelius's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Marcus Aurelius's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 34118,
+          "end_char": 34135
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "asia": {
+      "canonical": "Asia",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Asia"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 38194,
+          "end_char": 38198
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "europe": {
+      "canonical": "Europe",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Europe"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 38203,
+          "end_char": 38209
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mount athos": {
+      "canonical": "Mount Athos",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Mount Athos"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 38295,
+          "end_char": 38306
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "fifty-six": {
+      "canonical": "fifty-six",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "fifty-six"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 41630,
+          "end_char": 41639
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the second marcomannic war": {
+      "canonical": "The Second Marcomannic War",
+      "type": "activity",
+      "spacy_label": "EVENT",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "The Second Marcomannic War"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 41688,
+          "end_char": 41714
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dacia": {
+      "canonical": "Dacia",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Dacia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 42212,
+          "end_char": 42217
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "180": {
+      "canonical": "180",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "180"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 42559,
+          "end_char": 42562
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "twelve": {
+      "canonical": "twelve",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "twelve"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 43138,
+          "end_char": 43144
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "vindobona": {
+      "canonical": "Vindobona",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Vindobona"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 43905,
+          "end_char": 43914
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "vienna": {
+      "canonical": "Vienna",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Vienna"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 43924,
+          "end_char": 43930
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "plato": {
+      "canonical": "Plato",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Plato"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 50997,
+          "end_char": 51002
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "good": {
+      "canonical": "Good",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Good"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 51142,
+          "end_char": 51146
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "western": {
+      "canonical": "Western",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Western"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 51247,
+          "end_char": 51254
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "alexander the great": {
+      "canonical": "Alexander the Great",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Alexander the Great"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 53161,
+          "end_char": 53180
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "1987",
+      "passage_id": "p-001",
+      "start_char": 332,
+      "end_char": 336,
+      "label": "DATE"
+    },
+    {
+      "text": "1998",
+      "passage_id": "p-001",
+      "start_char": 357,
+      "end_char": 361,
+      "label": "DATE"
+    },
+    {
+      "text": "April 121",
+      "passage_id": "p-002",
+      "start_char": 460,
+      "end_char": 469,
+      "label": "DATE"
+    },
+    {
+      "text": "three years old",
+      "passage_id": "p-002",
+      "start_char": 1174,
+      "end_char": 1189,
+      "label": "DATE"
+    },
+    {
+      "text": "1 January",
+      "passage_id": "p-003",
+      "start_char": 3519,
+      "end_char": 3528,
+      "label": "DATE"
+    },
+    {
+      "text": "sixteen",
+      "passage_id": "p-003",
+      "start_char": 3859,
+      "end_char": 3866,
+      "label": "DATE"
+    },
+    {
+      "text": "seven-year-old",
+      "passage_id": "p-003",
+      "start_char": 3908,
+      "end_char": 3922,
+      "label": "DATE"
+    },
+    {
+      "text": "sixteen",
+      "passage_id": "p-003",
+      "start_char": 4425,
+      "end_char": 4432,
+      "label": "DATE"
+    },
+    {
+      "text": "forty years",
+      "passage_id": "p-003",
+      "start_char": 4788,
+      "end_char": 4799,
+      "label": "DATE"
+    },
+    {
+      "text": "10 July 138",
+      "passage_id": "p-003",
+      "start_char": 5689,
+      "end_char": 5700,
+      "label": "DATE"
+    },
+    {
+      "text": "seventeen",
+      "passage_id": "p-003",
+      "start_char": 5745,
+      "end_char": 5754,
+      "label": "DATE"
+    },
+    {
+      "text": "last twenty-three years",
+      "passage_id": "p-003",
+      "start_char": 5797,
+      "end_char": 5820,
+      "label": "DATE"
+    },
+    {
+      "text": "overnight",
+      "passage_id": "p-004",
+      "start_char": 8215,
+      "end_char": 8224,
+      "label": "TIME"
+    },
+    {
+      "text": "the age of seven",
+      "passage_id": "p-005",
+      "start_char": 10153,
+      "end_char": 10169,
+      "label": "DATE"
+    },
+    {
+      "text": "7 March 161",
+      "passage_id": "p-006",
+      "start_char": 12843,
+      "end_char": 12854,
+      "label": "DATE"
+    },
+    {
+      "text": "the day",
+      "passage_id": "p-006",
+      "start_char": 13025,
+      "end_char": 13032,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of thirty-nine",
+      "passage_id": "p-006",
+      "start_char": 13367,
+      "end_char": 13389,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-006",
+      "start_char": 14193,
+      "end_char": 14199,
+      "label": "DATE"
+    },
+    {
+      "text": "the winter",
+      "passage_id": "p-006",
+      "start_char": 15270,
+      "end_char": 15280,
+      "label": "DATE"
+    },
+    {
+      "text": "the next fifteen years",
+      "passage_id": "p-006",
+      "start_char": 15607,
+      "end_char": 15629,
+      "label": "DATE"
+    },
+    {
+      "text": "more than two centuries earlier",
+      "passage_id": "p-007",
+      "start_char": 17367,
+      "end_char": 17398,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of forty-five",
+      "passage_id": "p-007",
+      "start_char": 17810,
+      "end_char": 17831,
+      "label": "DATE"
+    },
+    {
+      "text": "twelve years",
+      "passage_id": "p-007",
+      "start_char": 17983,
+      "end_char": 17995,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-007",
+      "start_char": 18602,
+      "end_char": 18607,
+      "label": "TIME"
+    },
+    {
+      "text": "January 169",
+      "passage_id": "p-007",
+      "start_char": 19721,
+      "end_char": 19732,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-008",
+      "start_char": 20953,
+      "end_char": 20958,
+      "label": "DATE"
+    },
+    {
+      "text": "the morning",
+      "passage_id": "p-008",
+      "start_char": 21340,
+      "end_char": 21351,
+      "label": "TIME"
+    },
+    {
+      "text": "today",
+      "passage_id": "p-008",
+      "start_char": 21391,
+      "end_char": 21396,
+      "label": "DATE"
+    },
+    {
+      "text": "April 175",
+      "passage_id": "p-009",
+      "start_char": 23887,
+      "end_char": 23896,
+      "label": "DATE"
+    },
+    {
+      "text": "July 175",
+      "passage_id": "p-009",
+      "start_char": 25055,
+      "end_char": 25063,
+      "label": "DATE"
+    },
+    {
+      "text": "three months",
+      "passage_id": "p-009",
+      "start_char": 25065,
+      "end_char": 25077,
+      "label": "DATE"
+    },
+    {
+      "text": "the winter",
+      "passage_id": "p-009",
+      "start_char": 26551,
+      "end_char": 26561,
+      "label": "DATE"
+    },
+    {
+      "text": "more than a century",
+      "passage_id": "p-010",
+      "start_char": 27786,
+      "end_char": 27805,
+      "label": "DATE"
+    },
+    {
+      "text": "thirty-one years",
+      "passage_id": "p-010",
+      "start_char": 28917,
+      "end_char": 28933,
+      "label": "DATE"
+    },
+    {
+      "text": "two millennia",
+      "passage_id": "p-011",
+      "start_char": 31304,
+      "end_char": 31317,
+      "label": "DATE"
+    },
+    {
+      "text": "the age of fifteen",
+      "passage_id": "p-011",
+      "start_char": 31976,
+      "end_char": 31994,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-012",
+      "start_char": 34274,
+      "end_char": 34279,
+      "label": "DATE"
+    },
+    {
+      "text": "each day",
+      "passage_id": "p-012",
+      "start_char": 34629,
+      "end_char": 34637,
+      "label": "DATE"
+    },
+    {
+      "text": "morning",
+      "passage_id": "p-012",
+      "start_char": 34793,
+      "end_char": 34800,
+      "label": "TIME"
+    },
+    {
+      "text": "evening",
+      "passage_id": "p-012",
+      "start_char": 35724,
+      "end_char": 35731,
+      "label": "TIME"
+    },
+    {
+      "text": "day",
+      "passage_id": "p-012",
+      "start_char": 35791,
+      "end_char": 35794,
+      "label": "DATE"
+    },
+    {
+      "text": "evening",
+      "passage_id": "p-012",
+      "start_char": 36446,
+      "end_char": 36453,
+      "label": "TIME"
+    },
+    {
+      "text": "two or three days",
+      "passage_id": "p-012",
+      "start_char": 36630,
+      "end_char": 36647,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-012",
+      "start_char": 36952,
+      "end_char": 36957,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-012",
+      "start_char": 37249,
+      "end_char": 37254,
+      "label": "DATE"
+    },
+    {
+      "text": "eight years",
+      "passage_id": "p-013",
+      "start_char": 39174,
+      "end_char": 39185,
+      "label": "DATE"
+    },
+    {
+      "text": "seventy years earlier",
+      "passage_id": "p-014",
+      "start_char": 42218,
+      "end_char": 42239,
+      "label": "DATE"
+    },
+    {
+      "text": "three years",
+      "passage_id": "p-014",
+      "start_char": 42317,
+      "end_char": 42328,
+      "label": "DATE"
+    },
+    {
+      "text": "eighteen",
+      "passage_id": "p-014",
+      "start_char": 42789,
+      "end_char": 42797,
+      "label": "DATE"
+    },
+    {
+      "text": "the last fourteen years",
+      "passage_id": "p-014",
+      "start_char": 43148,
+      "end_char": 43171,
+      "label": "DATE"
+    },
+    {
+      "text": "17 March 180",
+      "passage_id": "p-015",
+      "start_char": 43867,
+      "end_char": 43879,
+      "label": "DATE"
+    },
+    {
+      "text": "the third year of the second Marcomannic War",
+      "passage_id": "p-015",
+      "start_char": 43940,
+      "end_char": 43984,
+      "label": "DATE"
+    },
+    {
+      "text": "fifty-eight years old",
+      "passage_id": "p-015",
+      "start_char": 43993,
+      "end_char": 44014,
+      "label": "DATE"
+    },
+    {
+      "text": "fifteen years",
+      "passage_id": "p-015",
+      "start_char": 44138,
+      "end_char": 44151,
+      "label": "DATE"
+    },
+    {
+      "text": "his final days",
+      "passage_id": "p-015",
+      "start_char": 44508,
+      "end_char": 44522,
+      "label": "DATE"
+    },
+    {
+      "text": "the following morning",
+      "passage_id": "p-015",
+      "start_char": 45874,
+      "end_char": 45895,
+      "label": "TIME"
+    },
+    {
+      "text": "twelve years",
+      "passage_id": "p-015",
+      "start_char": 46030,
+      "end_char": 46042,
+      "label": "DATE"
+    },
+    {
+      "text": "twelve years later",
+      "passage_id": "p-015",
+      "start_char": 46574,
+      "end_char": 46592,
+      "label": "DATE"
+    },
+    {
+      "text": "every morning",
+      "passage_id": "p-015",
+      "start_char": 46899,
+      "end_char": 46912,
+      "label": "TIME"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-016",
+      "start_char": 49999,
+      "end_char": 50004,
+      "label": "DATE"
+    },
+    {
+      "text": "evening",
+      "passage_id": "p-016",
+      "start_char": 50020,
+      "end_char": 50027,
+      "label": "TIME"
+    },
+    {
+      "text": "two millennia",
+      "passage_id": "p-017",
+      "start_char": 53836,
+      "end_char": 53849,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-017",
+      "start_char": 54424,
+      "end_char": 54429,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "marcus": {
+      "text": "Marcus",
+      "mentions": 94,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 79,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 60,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 44,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "what": {
+      "text": "what",
+      "mentions": 31,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the meditations": {
+      "text": "the Meditations",
+      "mentions": 21,
+      "passages": [
+        "p-001",
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 21,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "they": {
+      "text": "They",
+      "mentions": 18,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "you": {
+      "text": "you",
+      "mentions": 18,
+      "passages": [
+        "p-004",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "commodus": {
+      "text": "Commodus",
+      "mentions": 16,
+      "passages": [
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "rome": {
+      "text": "Rome",
+      "mentions": 14,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-013",
+        "p-014",
+        "p-015"
+      ]
+    },
+    "himself": {
+      "text": "himself",
+      "mentions": 14,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015"
+      ]
+    },
+    "which": {
+      "text": "which",
+      "mentions": 14,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "she": {
+      "text": "She",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-009",
+        "p-010"
+      ]
+    },
+    "the empire": {
+      "text": "The empire",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "faustina": {
+      "text": "Faustina",
+      "mentions": 11,
+      "passages": [
+        "p-005",
+        "p-009",
+        "p-010"
+      ]
+    },
+    "verus": {
+      "text": "Verus",
+      "mentions": 11,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007"
+      ]
+    },
+    "this": {
+      "text": "this",
+      "mentions": 11,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "power": {
+      "text": "power",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-007",
+        "p-010",
+        "p-012",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-010",
+        "p-012",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "a man": {
+      "text": "a man",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-008",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the danube": {
+      "text": "the Danube",
+      "mentions": 8,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-014",
+        "p-016"
+      ]
+    },
+    "fronto": {
+      "text": "Fronto",
+      "mentions": 7,
+      "passages": [
+        "p-001",
+        "p-004",
+        "p-010"
+      ]
+    },
+    "the senate": {
+      "text": "the Senate",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-009"
+      ]
+    },
+    "hadrian": {
+      "text": "Hadrian",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-003"
+      ]
+    },
+    "antoninus": {
+      "text": "Antoninus",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-013"
+      ]
+    },
+    "the cosmos": {
+      "text": "the cosmos",
+      "mentions": 7,
+      "passages": [
+        "p-008",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "his life": {
+      "text": "his life",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-007",
+        "p-009",
+        "p-012",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "philosophy": {
+      "text": "philosophy",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-016"
+      ]
+    },
+    "emperor": {
+      "text": "emperor",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-013",
+        "p-014"
+      ]
+    },
+    "the man": {
+      "text": "the man",
+      "mentions": 6,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-009",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "death": {
+      "text": "death",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-015"
+      ]
+    },
+    "marcus aurelius": {
+      "text": "Marcus Aurelius",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "cassius": {
+      "text": "Cassius",
+      "mentions": 6,
+      "passages": [
+        "p-009"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 6,
+      "passages": [
+        "p-009",
+        "p-010"
+      ]
+    },
+    "attention": {
+      "text": "Attention",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "itself": {
+      "text": "itself",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-013",
+        "p-016"
+      ]
+    },
+    "a philosopher": {
+      "text": "a philosopher",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-011",
+        "p-012",
+        "p-017"
+      ]
+    },
+    "rhetoric": {
+      "text": "rhetoric",
+      "mentions": 5,
+      "passages": [
+        "p-004"
+      ]
+    },
+    "no one": {
+      "text": "no one",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-007",
+        "p-011"
+      ]
+    },
+    "the discipline": {
+      "text": "the discipline",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-008",
+        "p-012",
+        "p-017"
+      ]
+    },
+    "the marriage": {
+      "text": "The marriage",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-010"
+      ]
+    },
+    "the age": {
+      "text": "the age",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-011"
+      ]
+    },
+    "the practice": {
+      "text": "the practice",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-012",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "others": {
+      "text": "others",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-016"
+      ]
+    },
+    "his philosophy": {
+      "text": "his philosophy",
+      "mentions": 5,
+      "passages": [
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "marcus annius verus": {
+      "text": "Marcus Annius Verus",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-003"
+      ]
+    },
+    "a child": {
+      "text": "a child",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-010",
+        "p-013",
+        "p-016"
+      ]
+    },
+    "epictetus": {
+      "text": "Epictetus",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-016"
+      ]
+    },
+    "antoninus pius": {
+      "text": "Antoninus Pius",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006"
+      ]
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Marcus",
+      "nlp_type": "place",
+      "mentions": 114,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Roman",
+      "nlp_type": "group",
+      "mentions": 17,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Meditations",
+      "nlp_type": "organisation",
+      "mentions": 16,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Commodus",
+      "nlp_type": "person",
+      "mentions": 16,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Rome",
+      "nlp_type": "place",
+      "mentions": 15,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hadrian",
+      "nlp_type": "group",
+      "mentions": 13,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Verus",
+      "nlp_type": "person",
+      "mentions": 13,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 11,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Stoic",
+      "nlp_type": "group",
+      "mentions": 11,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Danube",
+      "nlp_type": "person",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Faustina",
+      "nlp_type": "place",
+      "mentions": 9,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Antoninus",
+      "nlp_type": "place",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cassius",
+      "nlp_type": "organisation",
+      "mentions": 8,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Senate",
+      "nlp_type": "organisation",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Fronto",
+      "nlp_type": "organisation",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcus Aurelius",
+      "nlp_type": "organisation",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lucius Verus",
+      "nlp_type": "organisation",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcus Annius Verus",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Germanic",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Danubian",
+      "nlp_type": "group",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Greek",
+      "nlp_type": "group",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Epictetus",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Italy",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "at least fourteen",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Trajan",
+      "nlp_type": "group",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "second",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Titus Aurelius Antoninus",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Pius",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Latin",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Rusticus",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Marcomannic Wars",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Augustus",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Caesar",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Parthia",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Armenia",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Avidius Cassius",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Aquileia",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cassius Dio",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "177",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcomannia",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sarmatia",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cassius Dio's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Roman History",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Historia Augusta",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "McLynn 2009",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "26",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Spanish",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Baetica",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Spain",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Domitia Lucilla",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Republic",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "136",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ceionius Commodus",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lucius Aelius Caesar",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lucius Ceionius Commodus's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Palatine Hill",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "treasury",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Discourses of Epictetus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sextus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chaeronea",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alexander of Cotiaeum",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "145",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Younger",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "only six",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "149",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tiberius Aelius Aurelius",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcus Annius Verus Caesar",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "169",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nature",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lorium",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Parthian Empire",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Statius Priscus",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Antioch",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mesopotamia",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Parthian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ctesiphon",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "165",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Armeniacus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "165\u2013166",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Antonine Plague",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "an estimated two thousand",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "five million",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "roughly a third",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcomanni",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sarmatians",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "166",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "168",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Third",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Fourth",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Syria",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Halala",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cappadocia",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "175\u2013176",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Puellae Faustinianae",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Faustinopolis",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Historia Augusta",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lucius Aurelius Commodus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "161",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Antonine",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "four",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nerva",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Gibbon",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Five Good Emperors",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Julio-Claudian dynasty",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "millions",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Marcus Aurelius's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Asia",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Europe",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mount Athos",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "fifty-six",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Second Marcomannic War",
+      "nlp_type": "activity",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dacia",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "180",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twelve",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Vindobona",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Vienna",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Plato",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Good",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Western",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alexander the Great",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "total_dangling": 45,
+  "passages_checked": 15,
+  "matched": 36,
+  "created": 18,
+  "dropped": 5,
+  "dropped_edges": 9,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Marcus Annius Verus"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus Annius Verus",
+          "action": "matched",
+          "match_to": "Marcus Annius Verus (grandfather)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Marcus Annius Verus"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus Annius Verus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Marcus",
+        "Pius",
+        "Junius Rusticus",
+        "Sextus",
+        "Marcus Cornelius Fronto",
+        "Apollonius of Chalcedon",
+        "Alexander of Cotiaeum",
+        "Italy",
+        "Chaeronea"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "Pius",
+          "action": "matched",
+          "match_to": "Antoninus Pius"
+        },
+        {
+          "name": "Junius Rusticus",
+          "action": "created",
+          "created_as": "Junius Rusticus",
+          "type": "person"
+        },
+        {
+          "name": "Sextus",
+          "action": "created",
+          "created_as": "Sextus of Chaeronea",
+          "type": "person"
+        },
+        {
+          "name": "Marcus Cornelius Fronto",
+          "action": "matched",
+          "match_to": "Fronto"
+        },
+        {
+          "name": "Apollonius of Chalcedon",
+          "action": "created",
+          "created_as": "Apollonius of Chalcedon",
+          "type": "person"
+        },
+        {
+          "name": "Alexander of Cotiaeum",
+          "action": "created",
+          "created_as": "Alexander of Cotiaeum",
+          "type": "person"
+        },
+        {
+          "name": "Italy",
+          "action": "matched",
+          "match_to": "Rome"
+        },
+        {
+          "name": "Chaeronea",
+          "action": "created",
+          "created_as": "Chaeronea",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Reform or abolish gladiatorial games"
+      ],
+      "resolutions": [
+        {
+          "name": "Reform or abolish gladiatorial games",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a hypothetical action Marcus did not take. The passage explicitly states he 'lacked the political power to abolish it and, perhaps, the moral courage to condemn it publicly while Antoninus lived.' It represents an unrealized intention or moral conflict, not a concrete entity, project, or outcome that belongs in the knowledge graph. The actual nodes that capture this dynamic are his attendance at 'gladiatorial games' (an activity he performed) and his internal conflict between private revulsion and public compliance (captured by existing nodes about maintaining philosophical integrity while fulfilling imperial duties)."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Marcus",
+        "Verus",
+        "Avidius Cassius",
+        "Pius",
+        "Stoic",
+        "Statius Priscus",
+        "Roman",
+        "Antioch",
+        "Lorium",
+        "the Parthian Empire",
+        "Armenia"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "Verus",
+          "action": "matched",
+          "match_to": "Lucius Verus"
+        },
+        {
+          "name": "Avidius Cassius",
+          "action": "created",
+          "created_as": "Avidius Cassius",
+          "type": "person"
+        },
+        {
+          "name": "Pius",
+          "action": "matched",
+          "match_to": "Antoninus Pius"
+        },
+        {
+          "name": "Stoic",
+          "action": "matched",
+          "match_to": "Stoicism"
+        },
+        {
+          "name": "Statius Priscus",
+          "action": "created",
+          "created_as": "Statius Priscus",
+          "type": "person"
+        },
+        {
+          "name": "Roman",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "Generic adjective referring to entities already in graph (Roman Empire, Roman Senate, etc.). Not a distinct entity."
+        },
+        {
+          "name": "Antioch",
+          "action": "created",
+          "created_as": "Antioch",
+          "type": "place"
+        },
+        {
+          "name": "Lorium",
+          "action": "created",
+          "created_as": "Lorium",
+          "type": "place"
+        },
+        {
+          "name": "the Parthian Empire",
+          "action": "created",
+          "created_as": "Parthian Empire",
+          "type": "organisation"
+        },
+        {
+          "name": "Armenia",
+          "action": "created",
+          "created_as": "Armenia",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Marcus",
+        "Verus",
+        "Roman"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "Verus",
+          "action": "matched",
+          "match_to": "Lucius Verus"
+        },
+        {
+          "name": "Roman",
+          "action": "matched",
+          "match_to": "Roman Empire"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Marcus",
+        "Avidius Cassius",
+        "Faustina",
+        "Halala",
+        "Syria",
+        "Eastern provinces",
+        "Cappadocia"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "Avidius Cassius",
+          "action": "matched",
+          "match_to": "Avidius Cassius"
+        },
+        {
+          "name": "Faustina",
+          "action": "matched",
+          "match_to": "Faustina the Younger"
+        },
+        {
+          "name": "Halala",
+          "action": "created",
+          "created_as": "Halala",
+          "type": "place"
+        },
+        {
+          "name": "Syria",
+          "action": "created",
+          "created_as": "Syria",
+          "type": "place"
+        },
+        {
+          "name": "Eastern provinces",
+          "action": "matched",
+          "match_to": "Restore stability to eastern provinces following rebellion"
+        },
+        {
+          "name": "Cappadocia",
+          "action": "created",
+          "created_as": "Cappadocia",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Process and express grief authentically without philosophical reframing"
+      ],
+      "resolutions": [
+        {
+          "name": "Process and express grief authentically without philosophical reframing",
+          "action": "matched",
+          "match_to": "Process and express grief authentically without philosophical reframing (Faustina)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Commodus",
+        "gladiatorial combat"
+      ],
+      "resolutions": [
+        {
+          "name": "Commodus",
+          "action": "created",
+          "created_as": "Commodus",
+          "type": "person"
+        },
+        {
+          "name": "gladiatorial combat",
+          "action": "matched",
+          "match_to": "gladiatorial games"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "Marcus"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Marcus",
+        "Commodus"
+      ],
+      "resolutions": [
+        {
+          "name": "Marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "Commodus",
+          "action": "matched",
+          "match_to": "Commodus"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Commodus",
+        "Stoic",
+        "Vindobona",
+        "Danubian campaign",
+        "Vienna",
+        "second Marcomannic War"
+      ],
+      "resolutions": [
+        {
+          "name": "Commodus",
+          "action": "matched",
+          "match_to": "Commodus"
+        },
+        {
+          "name": "Stoic",
+          "action": "matched",
+          "match_to": "Stoicism"
+        },
+        {
+          "name": "Vindobona",
+          "action": "created",
+          "created_as": "Vindobona",
+          "type": "place"
+        },
+        {
+          "name": "Danubian campaign",
+          "action": "matched",
+          "match_to": "Complete the Danubian campaign and conquer the provinces"
+        },
+        {
+          "name": "Vienna",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Vienna is a modern geographic reference to the same location as Vindobona. Since Vindobona is the historically relevant entity in the graph context, Vienna is a transient modern designation, not a distinct graph entity."
+        },
+        {
+          "name": "second Marcomannic War",
+          "action": "created",
+          "created_as": "second Marcomannic War",
+          "type": "activity"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Achieve equanimity in face of external misfortune"
+      ],
+      "resolutions": [
+        {
+          "name": "Achieve equanimity in face of external misfortune",
+          "action": "matched",
+          "match_to": "Achieve emotional equanimity through cosmological perspective"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "Commodus",
+        "Achieve equanimity and self-discipline",
+        "Accept and document the impermanence of achievements",
+        "Plato"
+      ],
+      "resolutions": [
+        {
+          "name": "Commodus",
+          "action": "matched",
+          "match_to": "Commodus"
+        },
+        {
+          "name": "Achieve equanimity and self-discipline",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "This is an abstract state/outcome rather than a discrete entity. The passage discusses equanimity and self-discipline as personal qualities Marcus possessed, but these are philosophical concepts/practices, not actionable entities in the graph. Related nodes like 'Achieve emotional equanimity through cosmological perspective' and 'Develop virtuous character through disciplined self-work' already capture these ideas more specifically."
+        },
+        {
+          "name": "Accept and document the impermanence of achievements",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This describes an abstract philosophical stance and mental practice rather than a concrete entity or project. The passage discusses Marcus's acceptance of impermanence as a philosophical principle, but this is a cognitive/emotional state, not a graph entity. Related nodes like 'Recognize and internalize impermanence' and 'Meditations' capture the relevant aspects."
+        },
+        {
+          "name": "Plato",
+          "action": "created",
+          "created_as": "Plato",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "marcus",
+        "danube frontier",
+        "germanic tribes",
+        "roman",
+        "commodus",
+        "armenia",
+        "parthia",
+        "junius rusticus",
+        "stoic"
+      ],
+      "resolutions": [
+        {
+          "name": "marcus",
+          "action": "matched",
+          "match_to": "Marcus Aurelius"
+        },
+        {
+          "name": "danube frontier",
+          "action": "matched",
+          "match_to": "Danube"
+        },
+        {
+          "name": "germanic tribes",
+          "action": "matched",
+          "match_to": "Create permanent Roman provinces in Germanic tribal territories"
+        },
+        {
+          "name": "roman",
+          "action": "matched",
+          "match_to": "Roman Empire"
+        },
+        {
+          "name": "commodus",
+          "action": "matched",
+          "match_to": "Commodus"
+        },
+        {
+          "name": "armenia",
+          "action": "matched",
+          "match_to": "Armenia"
+        },
+        {
+          "name": "parthia",
+          "action": "matched",
+          "match_to": "Parthian Empire"
+        },
+        {
+          "name": "junius rusticus",
+          "action": "matched",
+          "match_to": "Junius Rusticus"
+        },
+        {
+          "name": "stoic",
+          "action": "matched",
+          "match_to": "Stoicism"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 0
+}

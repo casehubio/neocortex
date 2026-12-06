@@ -1,0 +1,47 @@
+Import Readiness: WARN
+  Findings: 21 (critical=0, fixable=0, warning=20, info=1)
+
+  [INFO] volume_anomaly: 89 goal nodes (warn threshold: 60) (x89)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Marcus Annius Verus' not found in nodes (x24)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Govern according to philosophical principles' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Synthesize historical scholarship on Marcus Aurelius' not found in nodes (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Accept and internalize the impermanence of all things' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'member-of' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subjected-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-concept' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes-to' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'pursued' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'conflicts-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplified-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'practiced' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x3)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x3)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x3)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'realization' (x1)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: dangling_edges, enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

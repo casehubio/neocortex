@@ -1,0 +1,351 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-06T02:31:53.092919+00:00",
+  "summary": {
+    "total_findings": 21,
+    "critical": 0,
+    "fixable": 0,
+    "warning": 20,
+    "info": 1,
+    "gate": "WARN"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "89 goal nodes (warn threshold: 60)",
+      "count": 89,
+      "details": {
+        "entity_type": "goal",
+        "count": 89,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Marcus Annius Verus' not found in nodes",
+      "count": 24,
+      "details": {
+        "subject": "Marcus Annius Verus",
+        "affected_memories": 24
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes",
+      "count": 4,
+      "details": {
+        "subject": "Understand Marcus Aurelius through primary sources",
+        "affected_memories": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Govern according to philosophical principles' not found in nodes",
+      "count": 4,
+      "details": {
+        "subject": "Govern according to philosophical principles",
+        "affected_memories": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Synthesize historical scholarship on Marcus Aurelius' not found in nodes",
+      "count": 3,
+      "details": {
+        "subject": "Synthesize historical scholarship on Marcus Aurelius",
+        "affected_memories": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Accept and internalize the impermanence of all things' not found in nodes",
+      "count": 4,
+      "details": {
+        "subject": "Accept and internalize the impermanence of all things",
+        "affected_memories": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'member-of'",
+      "count": 2,
+      "details": {
+        "edge_type": "member-of",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'subjected-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "subjected-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'motivates'",
+      "count": 2,
+      "details": {
+        "edge_type": "motivates",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'depicts-concept'",
+      "count": 1,
+      "details": {
+        "edge_type": "depicts-concept",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'causes-to'",
+      "count": 2,
+      "details": {
+        "edge_type": "causes-to",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'pursued'",
+      "count": 1,
+      "details": {
+        "edge_type": "pursued",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F013",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'depicts'",
+      "count": 2,
+      "details": {
+        "edge_type": "depicts",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F014",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'conflicts-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "conflicts-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F015",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'enabled-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "enabled-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F016",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exemplified-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "exemplified-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F017",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'practiced'",
+      "count": 1,
+      "details": {
+        "edge_type": "practiced",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F018",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'affect_observation'",
+      "count": 3,
+      "details": {
+        "type": "affect_observation",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'causal_inference'",
+      "count": 3,
+      "details": {
+        "type": "causal_inference",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'self_reflection'",
+      "count": 3,
+      "details": {
+        "type": "self_reflection",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'realization'",
+      "count": 1,
+      "details": {
+        "type": "realization",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "dangling_edges",
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "vocabulary_content_domain",
+    "vocabulary_content_subdomain",
+    "vocabulary_motivation_origin"
+  ]
+}

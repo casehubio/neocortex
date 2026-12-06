@@ -1,0 +1,80 @@
+{
+  "total_orphans": 0,
+  "passages_checked": 7,
+  "gap_entities_found": 15,
+  "edges_added": 22,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-004",
+      "total_entities": 6,
+      "gap_entities": [
+        "Seek genuine intellectual companionship and mentorship"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 9,
+      "gap_entities": [
+        "Manage empire with composure and equanimity",
+        "Fund plague relief without burdening taxpayers",
+        "Practice Stoic acceptance of death and grief",
+        "Maintain rational Stoic theology despite public religious expectations"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 4,
+      "gap_entities": [
+        "Share the burden of imperial rule with an equal"
+      ],
+      "edges_added": 1,
+      "standalone": [
+        {
+          "name": "Share the burden of imperial rule with an equal",
+          "reason": "This entity represents Marcus's relationship with Verus and the loss of that companionship after Verus's death in 169. While it is thematically connected to the other entities (which represent Marcus's leadership qualities and challenges), it is explicitly addressed in the passage's final section where Marcus is left 'entirely alone at the summit of power.' The added edge shows the temporal and causal relationship: Verus's death ended the possibility of sharing imperial burden, leaving Marcus to lead through his individual moral character and to manage his health challenges while securing frontiers\u2014all without an equal partner."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 8,
+      "gap_entities": [
+        "Respond militarily to Cassius's rebellion",
+        "Restore stability to eastern provinces following rebellion",
+        "Establish charitable foundation supporting girls (Puellae Faustinianae)",
+        "Maintain internal consistency between competing truths about Faustina",
+        "Refuse remarriage to honor Faustina's irreplaceability"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 21,
+      "gap_entities": [
+        "imperial succession"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain personal discipline and endurance on the frontier"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain emotional control and rational judgment under pressure",
+        "Pay daily attention to what matters"
+      ],
+      "edges_added": 4
+    }
+  ]
+}
