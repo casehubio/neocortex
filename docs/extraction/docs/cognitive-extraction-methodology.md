@@ -8,7 +8,7 @@ A prescriptive, checklist-driven methodology for extracting a complete cognitive
 
 ## 0. Biography Source Authoring
 
-**→ See ** — the complete authoring methodology including the three-agent quality pipeline (Author, Adversary, Judge), cognitive richness dimensions, passage types, and inclusion scoring.
+**→ See `biography-authoring.md`** — the complete authoring methodology including the three-agent quality pipeline (Author, Adversary, Judge), cognitive richness dimensions, passage types, and inclusion scoring.
 
 ---
 

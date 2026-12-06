@@ -2,7 +2,7 @@
 
 Prescriptive guidance for authoring biography source documents for the cognitive extraction pipeline. This document defines the three-agent authoring quality pipeline: Author, Adversary, and Judge.
 
-**Companion document:**  — defines the extraction process that consumes these biographies.
+**Companion document:** `cognitive-extraction-methodology.md` — defines the extraction process that consumes these biographies.
 
 ---
 
@@ -102,14 +102,16 @@ Biography authoring is a **three-agent pipeline**, not a single-author task. The
 | Agent | Role | Input | Output |
 |-------|------|-------|--------|
 | **Author** | Writes the biography | Subject identity, §0 guidance, source material | `biography.md` + `omissions.yaml` |
-| **Adversary** | Finds gaps the Author missed | `biography.md` + `omissions.yaml` | `gaps.yaml` |
-| **Judge** | Decides what gets incorporated | `omissions.yaml` + `gaps.yaml` | `inclusions.yaml` (scored decisions) |
+| **Adversary** | Finds gaps the Author missed | Phase A: `biography.md` only. Phase B: adds `omissions.yaml` | `gaps.yaml` |
+| **Judge** | Decides what gets incorporated | `omissions.yaml` + `gaps.yaml` + corpus coverage matrix | `inclusions.yaml` (scored decisions) |
 
-After the Judge decides, the Author incorporates the approved additions and the cycle repeats once (two passes total).
+After the Judge decides, the Author incorporates the approved additions. The Author may appeal any INCLUDE verdict with evidence. The cycle repeats once (two full passes: Author → Adversary → Judge → incorporate → Adversary → Judge → done).
 
 #### Step 1: Author writes + records omissions
 
 The Author produces the biography AND a companion `omissions.yaml` listing what was deliberately excluded and why. This is not optional — the act of authoring involves hundreds of scope decisions, and those decisions are lost the moment the agent finishes unless captured.
+
+The manifest captures **intentional** scope decisions. It cannot capture what the Author didn't know they missed — that is the Adversary's job.
 
 ```yaml
 # omissions.yaml
@@ -118,11 +120,16 @@ omissions:
     reason: "Sources document external events but not internal states for this period"
     dimensions_affected: [relationships, habituation, theory_of_mind]
     source_available: partial
+    author_recommendation: include_if_inferrable
 ```
 
-#### Step 2: Adversary identifies gaps
+#### Step 2: Adversary identifies gaps (two-phase)
 
-A fresh agent — no knowledge of the Author's reasoning — reads only `biography.md` and identifies what's missing. It also reads `omissions.yaml` to challenge the Author's justifications. The Adversary must be hostile: assume the Author was lazy or uninformed.
+A fresh agent with no knowledge of the Author's reasoning. The Adversary works in two phases to preserve independence:
+
+**Phase A — Blind scan:** Read only `biography.md`. Identify everything that's missing without being primed by the Author's decisions. This catches genuine blind spots.
+
+**Phase B — Manifest challenge:** Now read `omissions.yaml`. Challenge the Author's justifications: "you said insufficient source material, but §8 contains enough to infer the trajectory." Also flag any blind-spot findings from Phase A that the Author didn't even list in their manifest.
 
 The Adversary assesses five categories:
 
@@ -141,35 +148,33 @@ Each finding goes into `gaps.yaml`:
 gaps:
   - topic: "Cristina relationship post-reconciliation (1936-1954)"
     category: missing_relationship
+    found_in: blind_scan  # or manifest_challenge
     description: "The most psychologically complex sibling dynamic in the corpus. 18 years of daily contact after betrayal — how did trust rebuild, or not?"
     dimensions_affected: [relationships, habituation, theory_of_mind, defense_mechanisms]
     source_available: inferrable
     adversary_recommendation: include
     challenges_omission: "Author claimed insufficient source material, but §8 contains enough to infer the trajectory"
-
-  - topic: "Theory of Mind failures — when Frida misread people"
-    category: thin_dimension
-    description: "Every person she assesses is assessed correctly. Real ToM extraction needs failures."
-    dimensions_affected: [theory_of_mind]
-    source_available: yes
-    adversary_recommendation: include
 ```
 
 #### Step 3: Judge scores and decides
 
-The Judge reviews both `omissions.yaml` and `gaps.yaml` and scores each candidate against **inclusion dimensions**. The Judge does not write prose — it produces structured scores so decisions are traceable and debatable.
+The Judge reviews `omissions.yaml`, `gaps.yaml`, and the **corpus coverage matrix** (which §0.2 dimensions are thin across all biographies in the corpus). The Judge does not write prose — it produces structured scores so decisions are traceable and debatable.
 
-**Inclusion dimensions:**
+**Inclusion dimensions** (all normalized to 0.0–1.0):
 
-| Dimension | Question | Score range |
-|-----------|----------|-------------|
-| **Extraction value** | How many §0.2 cognitive dimensions does this content serve? | 0–15 (count of dimensions affected) |
+| Dimension | Question | Score |
+|-----------|----------|-------|
+| **Extraction value** | What fraction of §0.2 cognitive dimensions does this content serve? | count / 15 |
 | **Uniqueness** | Does any existing passage already cover this? | 0.0 (fully covered) – 1.0 (entirely absent) |
 | **Pattern contribution** | Does this reveal or complete a recurring psychological pattern? | 0.0 (isolated episode) – 1.0 (completes a cross-biography pattern) |
 | **Contradiction depth** | Does this surface or deepen an internal tension? | 0.0 (no tension) – 1.0 (central unresolved contradiction) |
 | **Source reliability** | How well-evidenced is this content? | 0.0 (speculative) – 1.0 (documented/canonical) |
 | **Relationship richness** | Does this involve specific named people in specific interactions? | 0.0 (no people) – 1.0 (deep interpersonal scene) |
 | **Temporal coverage** | Does this fill a gap in the chronological spine? | 0.0 (period already covered) – 1.0 (entire life phase missing) |
+| **Emotional diversity** | Does this introduce an OCC emotion type not yet represented? | 0.0 (all emotions already covered) – 1.0 (introduces a novel emotion) |
+| **Network density** | Does this create edges between non-subject nodes? | 0.0 (star topology — only subject↔entity) – 1.0 (rich inter-entity edges) |
+
+**Composite:** unweighted mean of all 9 dimensions. All dimensions are 0.0–1.0, so the composite is directly comparable.
 
 **Decision output** (`inclusions.yaml`):
 
@@ -177,46 +182,82 @@ The Judge reviews both `omissions.yaml` and `gaps.yaml` and scores each candidat
 # inclusions.yaml
 decisions:
   - topic: "Cristina relationship post-reconciliation"
-    source: gaps.yaml  # or omissions.yaml
+    source: gaps.yaml
     scores:
-      extraction_value: 4      # relationships, habituation, ToM, defense mechanisms
-      uniqueness: 0.9           # no existing passage covers this period
-      pattern_contribution: 0.8 # completes the betrayal-recovery arc
-      contradiction_depth: 0.7  # tension between dependency and resentment
-      source_reliability: 0.5   # inferrable but not directly documented
+      extraction_value: 0.27   # 4/15 dimensions
+      uniqueness: 0.9
+      pattern_contribution: 0.8
+      contradiction_depth: 0.7
+      source_reliability: 0.5
       relationship_richness: 0.9
-      temporal_coverage: 0.8    # 1936-1954 is a gap
-    composite: 0.80             # weighted mean
+      temporal_coverage: 0.8
+      emotional_diversity: 0.3  # shame, resentment partially covered elsewhere
+      network_density: 0.6      # Cristina↔Diego edge, not just Frida↔Cristina
+    composite: 0.64
     verdict: INCLUDE
-    reason: "High extraction value across 4 dimensions, fills an 18-year gap, completes the betrayal arc"
+    reason: "Above threshold — fills an 18-year gap, completes the betrayal arc"
 
   - topic: "Gift-giving as attachment behavior"
     source: gaps.yaml
     scores:
-      extraction_value: 2
+      extraction_value: 0.13   # 2/15
       uniqueness: 0.6
       pattern_contribution: 0.4
       contradiction_depth: 0.1
       source_reliability: 0.7
       relationship_richness: 0.3
       temporal_coverage: 0.1
-    composite: 0.37
+      emotional_diversity: 0.0
+      network_density: 0.1
+    composite: 0.27
     verdict: OMIT
-    reason: "Low composite — the pattern is real but adding a passage for it doesn't serve enough dimensions"
+    reason: "Below threshold — the pattern is real but doesn't serve enough dimensions"
 ```
 
 **Composite score thresholds:**
 
 | Composite | Verdict |
 |-----------|---------|
-| ≥ 0.6 | **INCLUDE** — Author must add content for this topic |
-| 0.4–0.6 | **AUTHOR'S DISCRETION** — Include if it fits naturally; don't force it |
-| < 0.4 | **OMIT** — Not worth the word investment |
+| ≥ 0.55 | **INCLUDE** — Author must add content or appeal with evidence |
+| 0.35–0.55 | **AUTHOR'S DISCRETION** — Include if it fits naturally; don't force it |
+| < 0.35 | **OMIT** — Not worth the word investment |
 
-#### Step 4: Author incorporates + second pass
+These thresholds are initial values calibrated against the first adversarial review results (5 biographies, ~30 findings). Adjust as the corpus grows.
 
-The Author incorporates all INCLUDE items and any AUTHOR'S DISCRETION items they choose. Then one more Adversary pass runs as the quality gate. If the second pass finds only items below 0.6 composite, the biography is ready for extraction.
+#### Step 4: Author appeals (optional)
+
+The Author may appeal any INCLUDE verdict by providing evidence the Judge didn't have:
+- Source material that doesn't exist ("no primary sources document Atticus's childhood")
+- Factual errors in the Adversary's finding
+- An existing passage that already covers the topic (with specific passage reference)
+
+Appeals go back to the Judge for re-scoring. The appeal mechanism prevents the pipeline from forcing content that can't be credibly written.
+
+#### Step 5: Author incorporates + second pass
+
+The Author incorporates all INCLUDE items (minus successful appeals) and any AUTHOR'S DISCRETION items they choose. Then one more full cycle runs:
+
+1. Second Adversary pass (same two-phase: blind scan → manifest challenge, using the updated biography)
+2. Second Judge pass (scores any new findings)
+3. Quality gate: if no second-pass finding scores ≥ 0.55 composite, the biography is ready for extraction
+
+#### Corpus-level awareness
+
+The Judge receives a **corpus coverage matrix** showing which §0.2 dimensions are thin across all biographies in the corpus. If habituation is weak in 4 of 5 biographies, the Judge should boost habituation-related content in the remaining one. This prevents the entire corpus from sharing the same blind spots.
+
+The coverage matrix is computed from existing engrams (or from the adversarial reviews if no engrams exist yet):
+
+```
+            Affect  OCC  SEC  Action  Drive  CAPS  Goals  Rel  Distort  Moral  Defense  ToM  Cultural  Sub-thought  Habit
+Frida       RICH    RICH RICH RICH    RICH   ADQ   RICH   RICH RICH     ADQ    RICH     ADQ  RICH      RICH         THIN
+Napoleon    RICH    RICH ADQ  RICH    RICH   RICH  RICH   ADQ  RICH     ADQ    ADQ      ADQ  RICH      ADQ          THIN
+Darwin      RICH    ADQ  ADQ  ADQ    ADQ    THIN  ADQ    RICH ADQ      ADQ    ADQ      THIN ADQ       ADQ          THIN
+Atticus     ADQ     ADQ  ADQ  ADQ    ADQ    ADQ   ADQ    ADQ  THIN     RICH   ADQ      ADQ  ADQ       ADQ          THIN
+Marcus      RICH    ADQ  ADQ  ADQ    ADQ    THIN  ADQ    ADQ  THIN     RICH   ADQ      ADQ  ADQ       ADQ          THIN
+```
+
+Corpus-wide THIN columns (Habituation, Cognitive Distortions) signal that every biography's Judge should boost those dimensions.
 
 #### Why three agents, not one?
 
-A single author asked to "also identify what you left out" produces shallow omissions — they rationalise their own choices. A single adversary without the author's omissions manifest searches blind and duplicates known decisions. The Judge with structured scoring prevents both the author's self-justification and the adversary's severity from driving decisions — the dimensions make the reasoning visible and debatable.
+A single author asked to "also identify what you left out" produces shallow omissions — they rationalise their own choices. A single adversary without the author's omissions manifest searches blind and duplicates known decisions. The Judge with structured scoring prevents both the author's self-justification and the adversary's severity from driving decisions — the dimensions make the reasoning visible and debatable. The two-phase adversarial review (blind scan then manifest challenge) preserves the Adversary's independence while still leveraging the Author's self-knowledge.
