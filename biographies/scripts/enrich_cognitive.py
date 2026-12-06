@@ -28,14 +28,30 @@ For EACH memory, apply the COMPLETE type-discriminated checklist. Every field mu
 
 ### 1. PAD Affect [-1.0 to 1.0 each]
 - pleasure: positive/negative valence
-- arousal: activation/deactivation level. USE THE FULL RANGE:
-  -0.8 to -0.4 = deep calm, sleep, torpor, numbness
-  -0.3 to 0.0 = relaxed, peaceful, quiet reflection, convalescence
-  0.1 to 0.3 = mild engagement, routine activity, calm attention
+- arousal: activation/deactivation level. USE THE FULL RANGE [-1, 1]:
+  -0.8 to -0.4 = deep calm, sleep, torpor, numbness, exhaustion
+  -0.3 to 0.0 = relaxed, peaceful, quiet reflection, convalescence, resting
+  0.1 to 0.3 = mild engagement, routine activity, calm attention, painting alone
   0.4 to 0.6 = moderate activation, animated conversation, focused work
   0.7 to 0.9 = high intensity, crisis, passion, acute pain, confrontation
   1.0 = extreme physiological activation (accident, birth, death)
-  Quiet biographical facts (childhood, painting alone, recovery) should be LOW arousal.
+
+  AROUSAL BIAS WARNING: Dramatic biographies inflate arousal. Even subjects with
+  intense lives spend most of their time in ordinary states — convalescence, daily
+  routine, domestic life, quiet creative work. A biography mentioning that someone
+  "painted during recovery" is LOW arousal (0.0 to 0.2), not moderate. Reserve
+  arousal above 0.5 for genuinely activated states: arguments, acute pain, public
+  confrontations, passionate encounters, emergencies. A well-calibrated biography
+  should have roughly equal numbers of memories above and below arousal 0.3.
+
+  Calibration examples:
+  - "She spent months in bed recovering from surgery" → arousal -0.3 (torpor, low energy)
+  - "She painted still lifes alone in her studio" → arousal 0.1 (calm focused attention)
+  - "She attended a dinner party with friends" → arousal 0.3 (social but relaxed)
+  - "She wrote letters to her estranged husband" → arousal 0.2 (reflective, mild tension)
+  - "She publicly exhibited her most provocative painting" → arousal 0.6 (exposure, anticipation)
+  - "She discovered her husband's affair with her sister" → arousal 0.9 (shock, betrayal)
+
 - dominance: sense of control/submission
 - pad_justification: one sentence per dimension explaining why these values
 
@@ -384,6 +400,43 @@ def run_backfill(args):
     print_coverage(all_mems, enrichment_count, args.backfill)
 
 
+def check_pad_distribution(memories):
+    """Check PAD value distributions for compression or bias."""
+    import math
+    values = {'pleasure': [], 'arousal': [], 'dominance': []}
+    for mem in memories:
+        pad = mem.get('pad') or (mem.get('cognitive', {}) or {}).get('pad')
+        if not isinstance(pad, dict):
+            continue
+        for dim in values:
+            v = pad.get(dim)
+            if isinstance(v, (int, float)):
+                values[dim].append(float(v))
+
+    warnings = []
+    for dim, vals in values.items():
+        if len(vals) < 5:
+            continue
+        mean = sum(vals) / len(vals)
+        variance = sum((v - mean) ** 2 for v in vals) / len(vals)
+        stdev = math.sqrt(variance)
+        below_zero = sum(1 for v in vals if v < 0)
+        pct_negative = below_zero / len(vals) * 100
+
+        status = "OK"
+        if stdev < 0.20:
+            status = "COMPRESSED"
+            warnings.append(f"{dim}: stdev {stdev:.3f} < 0.20 threshold")
+        print(f"    {dim}: mean={mean:.3f}, stdev={stdev:.3f}, n={len(vals)}, "
+              f"negative={pct_negative:.0f}% [{status}]")
+
+    if warnings:
+        print(f"  ⚠ PAD compression detected:")
+        for w in warnings:
+            print(f"    - {w}")
+    return warnings
+
+
 def print_coverage(memories, enrichment_count, output_path):
     registry_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'field-registry.yaml')
     registry = load_registry(registry_path)
@@ -391,6 +444,8 @@ def print_coverage(memories, enrichment_count, output_path):
 
     print(f"\nEnrichment complete:")
     print(f"  Memories enriched: {enrichment_count}/{len(memories)}")
+    print(f"  PAD distribution:")
+    check_pad_distribution(memories)
     print(f"\n{format_report([enrich_report])}")
     print(f"\nOutput: {output_path}")
 
