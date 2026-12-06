@@ -380,6 +380,49 @@ def normalise_occ_emotions(emotions: list) -> list:
     return result
 
 
+def normalise_sub_thought_types(sub_thoughts: list) -> list:
+    """Normalise sub-thought type names: underscores→hyphens, lowercase."""
+    if not sub_thoughts:
+        return sub_thoughts
+    for st in sub_thoughts:
+        if isinstance(st, dict) and 'type' in st:
+            st['type'] = st['type'].lower().replace('_', '-')
+            if st['type'] not in ALL_SUB_THOUGHT_TYPES:
+                closest = st['type'].split('-')[0]
+                for valid in ALL_SUB_THOUGHT_TYPES:
+                    if closest in valid:
+                        st['original_type'] = st['type']
+                        st['type'] = valid
+                        break
+    return sub_thoughts
+
+
+_EDGE_TYPE_NORMALISATION = {
+    'depicts-concept': 'embodies',
+    'causes-to': 'resulted-in',
+    'pursued': 'pursues',
+    'depicts': 'embodies',
+    'conflicts-with': 'opposes',
+    'enabled-by': 'enables',
+    'exemplified-by': 'exemplifies',
+    'practiced': 'embodies',
+}
+
+
+def normalise_edge_types(edges: list, valid_types: set = None) -> tuple[list, dict]:
+    """Normalise non-standard edge types to canonical types."""
+    normalised_count = 0
+    dropped_count = 0
+    for edge in edges:
+        etype = edge.get('type', '')
+        if etype in _EDGE_TYPE_NORMALISATION:
+            edge['original_type'] = etype
+            edge['type'] = _EDGE_TYPE_NORMALISATION[etype]
+            normalised_count += 1
+    report = {'normalised': normalised_count, 'dropped': dropped_count}
+    return edges, report
+
+
 _CONTENT_DOMAIN_NORMALISATION = {
     'career-development': 'financial-and-occupational',
     'professional-growth': 'financial-and-occupational',
@@ -1453,6 +1496,8 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
             memory['sec_appraisal'] = memory.pop('sec')
         if memory.get('occ_emotions'):
             memory['occ_emotions'] = normalise_occ_emotions(memory['occ_emotions'])
+        if memory.get('sub_thoughts'):
+            memory['sub_thoughts'] = normalise_sub_thought_types(memory['sub_thoughts'])
         memories.append(memory)
 
     for ref in enriched.get('phase2b_reflections', []):
@@ -1529,6 +1574,7 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
         if os.path.exists(candidate):
             corrections_file_path = candidate
     edges, edge_correction_report = correct_edge_errors(edges, nodes, corrections_file=corrections_file_path)
+    edges, edge_normalisation_report = normalise_edge_types(edges)
 
     cross_tier_edges = create_cross_tier_edges(nodes)
     edges.extend(cross_tier_edges)

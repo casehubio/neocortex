@@ -250,6 +250,16 @@ categories:
       - importer
       type_filter: goal
       status: done
+    - id: N29
+      name: entity_identity
+      ref: §4.20
+      stages:
+      - extraction
+      - corpus
+      - importer
+      type_filter: person
+      status: done
+      note: canonical_name, pronouns, preferred_forms, aliases, role_description
   memory_fields:
     threshold: 50
     fields:
