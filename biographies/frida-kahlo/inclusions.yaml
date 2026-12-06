@@ -1,0 +1,412 @@
+# inclusions.yaml — Judge decisions for Frida Kahlo biography
+# Generated during three-agent pipeline validation (#1302)
+#
+# Corpus coverage boost: +0.05 per weak dimension served
+#   Weak dimensions: defense_mechanisms, theory_of_mind, habituation, relationships
+#   Max boost: +0.15
+#
+# Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+
+decisions:
+
+  # === BLIND SPOT FINDINGS ===
+
+  - topic: "Cristina's children (Isolda and Antonio) as surrogate family"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: relationships, drive_impact, goal_system, defense_mechanisms
+      uniqueness: 0.9          # entirely absent — no mention of the children as emotional substitutes
+      pattern_contribution: 0.8 # completes the motherhood-loss → displacement arc
+      contradiction_depth: 0.5  # partial: desire vs substitute fulfillment
+      source_reliability: 0.8   # well-documented in scholarship
+      relationship_richness: 0.8 # Frida↔Isolda, Frida↔Antonio, mediated by Cristina
+      temporal_coverage: 0.6    # fills 1930s-1950s maternal thread
+      emotional_diversity: 0.5  # tenderness, bittersweet satisfaction — present elsewhere but new context
+      network_density: 0.7      # Cristina↔children, children↔Frida edges
+    composite: 0.65
+    corpus_boost: 0.10         # defense_mechanisms + relationships
+    adjusted_composite: 0.75
+    verdict: INCLUDE
+    reason: "High uniqueness and pattern contribution — completes the motherhood arc, strong corpus boost from defense_mechanisms and relationships"
+
+  - topic: "Theory of mind — Frida's readings of Diego's internal states"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: theory_of_mind, relationships, cognitive_distortions
+      uniqueness: 0.9          # almost entirely absent — only one diary quote
+      pattern_contribution: 0.7 # ToM about primary partner is a central thread
+      contradiction_depth: 0.6  # her model of Diego's love vs evidence
+      source_reliability: 0.7   # diary entries and letters provide good evidence
+      relationship_richness: 0.9 # core Frida↔Diego dynamic
+      temporal_coverage: 0.7    # 25-year span
+      emotional_diversity: 0.5  # confusion, resigned understanding — partially covered
+      network_density: 0.3      # mostly Frida↔Diego dyad
+    composite: 0.61
+    corpus_boost: 0.10         # theory_of_mind + relationships
+    adjusted_composite: 0.71
+    verdict: INCLUDE
+    reason: "Theory of mind about primary partner is the highest-value ToM content — corpus boost from both theory_of_mind and relationships being weak"
+
+  - topic: "Catastrophizing disguised as clinical insight"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, sub_thoughts, sec_appraisal
+      uniqueness: 0.6          # distortions exist but this specific pattern is new
+      pattern_contribution: 0.7 # names a recurring pattern across medical episodes
+      contradiction_depth: 0.5  # accuracy masking overgeneralization
+      source_reliability: 0.5   # inferrable from existing text
+      relationship_richness: 0.1 # internal process, no specific people
+      temporal_coverage: 0.3    # medical episodes already covered
+      emotional_diversity: 0.4  # despair variants, partially represented
+      network_density: 0.0      # purely internal
+    composite: 0.37
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.37
+    verdict: DISCRETION
+    reason: "Marginally above threshold — a real pattern but adding it means rewriting existing passages rather than adding new ones"
+
+  - topic: "1940–1943 remarriage adjustment period"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: relationships, habituation, goal_system, action_tendencies
+      uniqueness: 0.7          # remarriage mentioned but adjustment process absent
+      pattern_contribution: 0.5 # specific period, not a cross-biography pattern
+      contradiction_depth: 0.6  # remarriage terms vs lived reality
+      source_reliability: 0.5   # documented but internal states less certain
+      relationship_richness: 0.7 # Diego, new terms, daily navigation
+      temporal_coverage: 0.8    # clear 2-3 year gap in chronological spine
+      emotional_diversity: 0.5  # negotiation, cautious hope — partially new
+      network_density: 0.3      # mostly Frida↔Diego
+    composite: 0.54
+    corpus_boost: 0.10         # habituation + relationships
+    adjusted_composite: 0.64
+    verdict: INCLUDE
+    reason: "Clear chronological gap with high temporal_coverage score — corpus boost pushes above threshold"
+
+  - topic: "Frida's self-evaluation of her own art"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: drive_impact, sec_appraisal, sub_thoughts, goal_system
+      uniqueness: 0.8          # creative self-evaluation almost entirely absent
+      pattern_contribution: 0.6 # creative doubt as recurring process
+      contradiction_depth: 0.5  # 'not real art' vs international recognition
+      source_reliability: 0.6   # diary and letters document self-doubt
+      relationship_richness: 0.3 # mostly internal, some Diego mediation
+      temporal_coverage: 0.5    # spans career but not a chronological gap
+      emotional_diversity: 0.6  # creative satisfaction, doubt — new emotional territory
+      network_density: 0.2      # internal evaluation process
+    composite: 0.49
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "Strong uniqueness but no weak-dimension boost — worth including if it fits naturally in a revision"
+
+  - topic: "Political ideology vs personal privilege contradiction"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, moral_reasoning, cultural_context
+      uniqueness: 0.8          # noted but never examined
+      pattern_contribution: 0.5 # specific contradiction, not a recurring pattern
+      contradiction_depth: 0.9  # central unresolved tension
+      source_reliability: 0.8   # well-documented historical record
+      relationship_richness: 0.3 # political comrades, servants — but not deep scenes
+      temporal_coverage: 0.4    # spans adult life but not a gap
+      emotional_diversity: 0.4  # guilt, denial — partially present
+      network_density: 0.4      # communist party members, servant relationships
+    composite: 0.50
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.50
+    verdict: DISCRETION
+    reason: "High contradiction depth (0.9) but low relationship richness — a powerful insight that may work better as a thread woven into existing passages than a standalone addition"
+
+  - topic: "Self-sufficiency narrative vs actual dependency as a through-line"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: cognitive_distortions, goal_system, defense_mechanisms, sub_thoughts
+      uniqueness: 0.5          # identified in isolated passages but not connected
+      pattern_contribution: 0.8 # longitudinal through-line is exactly what's missing
+      contradiction_depth: 0.8  # never resolved, only managed
+      source_reliability: 0.6   # inferrable from existing content
+      relationship_richness: 0.4 # Diego dependency, but also self-concept
+      temporal_coverage: 0.6    # spans adult life
+      emotional_diversity: 0.3  # shame, defiance — present elsewhere
+      network_density: 0.2      # mostly internal contradiction
+    composite: 0.49
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.54
+    verdict: DISCRETION
+    reason: "High pattern contribution and contradiction depth but just below threshold — defense_mechanisms boost not quite enough; worth connecting existing passages rather than adding new ones"
+
+  - topic: "Drug dependency lived experience (1946–1954)"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.33   # 5/15: habituation, affect, action_tendencies, drive_impact, cognitive_distortions
+      uniqueness: 0.8          # one paragraph for 8 years
+      pattern_contribution: 0.8 # classic habituation trajectory — the core of the dimension
+      contradiction_depth: 0.5  # relief vs dependency
+      source_reliability: 0.5   # documented but intimate details less certain
+      relationship_richness: 0.4 # affects Diego, nurses, doctors
+      temporal_coverage: 0.7    # 8-year period condensed
+      emotional_diversity: 0.6  # desperation, relief, shame, numbness — several new
+      network_density: 0.3      # medical staff, Diego
+    composite: 0.55
+    corpus_boost: 0.05         # habituation
+    adjusted_composite: 0.60
+    verdict: INCLUDE
+    reason: "Highest extraction_value of any finding (5 dimensions) — a core habituation trajectory; temporal coverage of 8 years in one paragraph is a clear gap"
+
+  - topic: "Theory of mind about Natalia Trotsky during the affair"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: theory_of_mind, moral_reasoning
+      uniqueness: 0.7          # Trotsky affair covered, but not from Natalia's perspective in Frida's mind
+      pattern_contribution: 0.4 # specific instance, not a cross-biography pattern
+      contradiction_depth: 0.6  # moral complexity acknowledged but not modeled
+      source_reliability: 0.4   # inferrable but speculative about Frida's inner model
+      relationship_richness: 0.5 # Frida↔Natalia, Frida↔Trotsky, Natalia↔Trotsky
+      temporal_coverage: 0.2    # period already covered
+      emotional_diversity: 0.4  # guilt, compartmentalization — partially present
+      network_density: 0.6      # three-way relationship dynamic
+    composite: 0.44
+    corpus_boost: 0.05         # theory_of_mind
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "Moderate value — the ToM boost helps but source reliability is low; worth a sentence or two rather than a full passage"
+
+  - topic: "Physical relationship with Diego post-remarriage"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, affect, drive_impact
+      uniqueness: 0.7          # 'no intimate life' stated but never revisited
+      pattern_contribution: 0.4 # specific to remarriage terms
+      contradiction_depth: 0.5  # body-identity vs physical absence
+      source_reliability: 0.3   # very private, speculative
+      relationship_richness: 0.6 # Frida↔Diego intimate dynamic
+      temporal_coverage: 0.4    # 1941-1954 thread
+      emotional_diversity: 0.4  # loss, acceptance — partially present
+      network_density: 0.1      # purely dyadic
+    composite: 0.38
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Low source reliability (0.3) limits value — speculation about intimate life without evidence is risky for extraction confidence"
+
+  - topic: "Relationships with domestic staff"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, cultural_context, moral_reasoning
+      uniqueness: 0.8          # completely absent
+      pattern_contribution: 0.3 # dependency pattern, but different from Diego dependency
+      contradiction_depth: 0.4  # communist employing servants
+      source_reliability: 0.3   # limited documentation of daily household dynamics
+      relationship_richness: 0.4 # unnamed people, power dynamic more than personal
+      temporal_coverage: 0.3    # background throughout, not a gap
+      emotional_diversity: 0.3  # gratitude, shame — partially covered elsewhere
+      network_density: 0.3      # staff↔Frida, staff↔Diego
+    composite: 0.34
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.39
+    verdict: DISCRETION
+    reason: "Just above OMIT threshold after boost — low source reliability and relationship richness; would need to name specific individuals to be extractable"
+
+  # === SHARED FINDINGS ===
+
+  - topic: "Defense mechanisms as recurring patterns across life phases"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: defense_mechanisms, habituation, caps_inputs
+      uniqueness: 0.8          # individual instances exist, longitudinal pattern absent
+      pattern_contribution: 0.9 # this IS the missing pattern — connects isolated episodes
+      contradiction_depth: 0.3  # not primarily a contradiction
+      source_reliability: 0.9   # existing biography text provides the evidence
+      relationship_richness: 0.3 # mostly internal
+      temporal_coverage: 0.7    # spans entire life
+      emotional_diversity: 0.3  # emotions already present, pattern connection is new
+      network_density: 0.1      # internal process
+    composite: 0.48
+    corpus_boost: 0.10         # defense_mechanisms + habituation
+    adjusted_composite: 0.58
+    verdict: INCLUDE
+    reason: "Highest pattern_contribution (0.9) of any finding — this is the single most impactful change for Frida's THIN defense_mechanisms dimension; corpus boost from both defense_mechanisms and habituation"
+
+  - topic: "Relationship with Cristina post-reconciliation (1936–1954)"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.33   # 5/15: relationships, habituation, theory_of_mind, defense_mechanisms, cognitive_distortions
+      uniqueness: 0.9          # 18-year gap completely absent
+      pattern_contribution: 0.8 # trust rebuilding/scarring over time
+      contradiction_depth: 0.7  # sisterly love vs betrayal wound
+      source_reliability: 0.5   # documented daily contact, internal states partial
+      relationship_richness: 0.9 # Frida↔Cristina, plus the children
+      temporal_coverage: 0.9    # 18-year gap — largest chronological hole
+      emotional_diversity: 0.6  # forgiveness, wariness, resigned love — partially new
+      network_density: 0.7      # Cristina↔Diego, Cristina↔children, Frida↔children
+    composite: 0.72
+    corpus_boost: 0.15         # defense_mechanisms + theory_of_mind + habituation (capped)
+    adjusted_composite: 0.87
+    verdict: INCLUDE
+    reason: "Highest raw composite (0.72) and highest adjusted composite (0.87) of all findings — 18-year gap, 5 dimensions served, maximum corpus boost; this is the single highest-priority addition"
+
+  - topic: "Mother Matilde relationship depth"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: relationships, habituation, theory_of_mind, defense_mechanisms
+      uniqueness: 0.7          # mentioned but thin — one paragraph
+      pattern_contribution: 0.6 # attachment pattern foundation
+      contradiction_depth: 0.4  # conditional love vs seeking approval
+      source_reliability: 0.5   # limited primary sources for the internal dynamic
+      relationship_richness: 0.7 # Matilde↔Frida, mediated by Guillermo
+      temporal_coverage: 0.6    # childhood through death
+      emotional_diversity: 0.5  # rejection, longing — partially present
+      network_density: 0.5      # Matilde↔Guillermo, Matilde↔siblings
+    composite: 0.54
+    corpus_boost: 0.15         # defense_mechanisms + theory_of_mind + relationships (capped)
+    adjusted_composite: 0.69
+    verdict: INCLUDE
+    reason: "Maximum corpus boost (3 weak dimensions) pushes above threshold — the attachment pattern with Matilde is foundational for understanding later relationship dynamics"
+
+  - topic: "Chronic pain habituation vs sensitization trajectory"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: habituation, affect, action_tendencies, caps_inputs
+      uniqueness: 0.7          # pain documented but trajectory absent
+      pattern_contribution: 0.8 # THE habituation example for this biography
+      contradiction_depth: 0.3  # not primarily contradictory
+      source_reliability: 0.6   # medical records + diary
+      relationship_richness: 0.2 # mostly somatic/internal
+      temporal_coverage: 0.7    # 30 years of pain experience
+      emotional_diversity: 0.5  # changing response quality is the point
+      network_density: 0.1      # internal experience
+    composite: 0.44
+    corpus_boost: 0.05         # habituation
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "High pattern contribution (0.8) but low relationship richness and network density drag the composite — worth weaving into existing medical passages rather than a standalone addition"
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Frida's experience of disability in daily life beyond pain"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cultural_context, action_tendencies, caps_inputs
+      uniqueness: 0.7          # disability mentioned but daily social experience thin
+      pattern_contribution: 0.5 # specific to disability navigation
+      contradiction_depth: 0.4  # public defiance vs private limitation
+      source_reliability: 0.6   # documented in letters, witness accounts
+      relationship_richness: 0.4 # interactions with public, strangers
+      temporal_coverage: 0.5    # chronic, not a gap
+      emotional_diversity: 0.5  # frustration, determination — partially present
+      network_density: 0.2      # mostly subject↔world
+    composite: 0.43
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "No corpus boost — the gap is real but doesn't serve weak corpus dimensions; best woven into existing passages about daily life"
+
+  - topic: "Denial of medical reality as recurring defense pattern"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: defense_mechanisms, cognitive_distortions
+      uniqueness: 0.6          # defiance documented, denial framing absent
+      pattern_contribution: 0.8 # connects isolated defiance episodes into a defense pattern
+      contradiction_depth: 0.5  # medical knowledge vs denial behavior
+      source_reliability: 0.8   # episodes well-documented
+      relationship_richness: 0.3 # mostly internal
+      temporal_coverage: 0.5    # across medical episodes
+      emotional_diversity: 0.3  # defiance, fear — present elsewhere
+      network_density: 0.1      # internal process
+    composite: 0.44
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "High pattern contribution (0.8) but narrow extraction value (2 dimensions) — best handled by reframing existing defiance passages as denial rather than adding new content"
+
+  - topic: "Humor as defense mechanism across situations"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: defense_mechanisms, habituation
+      uniqueness: 0.7          # one instance exists, pattern absent
+      pattern_contribution: 0.7 # humor as coping is a distinct defense pattern
+      contradiction_depth: 0.3  # humor vs suffering
+      source_reliability: 0.7   # documented in many sources
+      relationship_richness: 0.4 # humor deployed in social contexts
+      temporal_coverage: 0.4    # across life
+      emotional_diversity: 0.5  # dark humor as emotional response — new texture
+      network_density: 0.2      # mostly subject-outward
+    composite: 0.43
+    corpus_boost: 0.10         # defense_mechanisms + habituation
+    adjusted_composite: 0.53
+    verdict: DISCRETION
+    reason: "Corpus boost from defense_mechanisms + habituation raises it but not quite to INCLUDE — a valuable addition if natural, 3 specific instances needed"
+
+  - topic: "Reaction formation — performing strength during collapse"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: defense_mechanisms, sub_thoughts, cognitive_distortions
+      uniqueness: 0.6          # bed exhibition exists, pattern not named
+      pattern_contribution: 0.7 # recurring performance-vs-reality pattern
+      contradiction_depth: 0.7  # public persona vs private collapse
+      source_reliability: 0.8   # well-documented public appearances vs private accounts
+      relationship_richness: 0.3 # mostly internal
+      temporal_coverage: 0.4    # across later life
+      emotional_diversity: 0.4  # pride masking despair — partially present
+      network_density: 0.1      # internal process
+    composite: 0.44
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "Strong contradiction depth and reliable sources but low network density — reframe existing passages (bed exhibition, gallery appearance) to name the pattern"
+
+  - topic: "Relationship with Lupe Marín (Diego's ex-wife)"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, theory_of_mind, habituation
+      uniqueness: 0.7          # wedding humiliation only, rest absent
+      pattern_contribution: 0.5 # one of few relationships that improved
+      contradiction_depth: 0.3  # rivalry → respect
+      source_reliability: 0.5   # documented but internal states speculative
+      relationship_richness: 0.6 # Lupe↔Frida↔Diego triangle
+      temporal_coverage: 0.5    # spans marriage years
+      emotional_diversity: 0.4  # grudging respect — partially new
+      network_density: 0.5      # Lupe↔Diego, Lupe↔Frida
+    composite: 0.44
+    corpus_boost: 0.15         # relationships + theory_of_mind + habituation (capped)
+    adjusted_composite: 0.59
+    verdict: INCLUDE
+    reason: "Maximum corpus boost from 3 weak dimensions pushes above threshold — the rivalry→friendship trajectory is a rare positive-direction relationship change in the corpus"
+
+  - topic: "Intellectual life and reading habits post-Preparatoria"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: drive_impact, goal_system, sub_thoughts
+      uniqueness: 0.7          # mentioned once in §2, then vanishes
+      pattern_contribution: 0.4 # intellectual curiosity as ongoing drive
+      contradiction_depth: 0.2  # not primarily contradictory
+      source_reliability: 0.4   # limited documentation of reading habits
+      relationship_richness: 0.2 # mostly internal
+      temporal_coverage: 0.5    # 30-year gap in intellectual thread
+      emotional_diversity: 0.3  # intellectual excitement — partially present
+      network_density: 0.1      # internal
+    composite: 0.32
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.32
+    verdict: OMIT
+    reason: "Below threshold — low source reliability and no corpus boost; intellectual drive is secondary to artistic and relational drives for this subject"
+
+  - topic: "Financial relationship with Diego and economic power dynamics"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, drive_impact, moral_reasoning
+      uniqueness: 0.6          # separate finances mentioned, dynamics absent
+      pattern_contribution: 0.5 # financial independence as autonomy drive
+      contradiction_depth: 0.5  # independence goals vs financial dependency
+      source_reliability: 0.4   # financial details poorly documented
+      relationship_richness: 0.5 # Frida↔Diego financial dynamic
+      temporal_coverage: 0.4    # across marriage
+      emotional_diversity: 0.2  # frustration — already present
+      network_density: 0.2      # mostly dyadic
+    composite: 0.37
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "Marginally above OMIT — low source reliability; better served by one sentence in the remarriage passage than a standalone addition"
