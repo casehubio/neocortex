@@ -6,11 +6,11 @@ Measured all 5 engrams against the 15 cognitive richness dimensions. Found: zero
 
 ## Immediate Next Step
 
-Start #1292 (arousal compression fix) — first item in the agreed execution order. Then #1293, #1298 (assembly whitelist bug — XS), #1295 (richness scorer), then the new extraction fields and cross-memory synthesis.
+Start #1298 (add belief/expectation/entrenchment fields to assembly carry-forward — XS). Queue is sorted: #1298 is active.
 
 ## References
 
 - `docs/specs/pipeline-quality-overhaul/2026-12-06-pipeline-quality-overhaul-design.md` — full spec with all 7 phases
 - `docs/specs/pipeline-quality-overhaul/decisions.md` — 6 design decisions with rationale
 - `docs/blog/2026-12-06-mdp02-the-engram-knows-what-it-doesnt-have.md` — session diary
-- Execution order: #1292 → #1293 → #1298 → #1295 → #1299 → #1300 → #1296 → #1301 → #1302 → #1303 → #1294
+- Execution order (matches queue): #1298 → #1295 → #1299 → #1300 → #1296 → #1301 → #1302 → #1303 → #1294 → #578 → #577
