@@ -7,11 +7,13 @@ and an optional corpus-wide coverage matrix.
 Usage:
     python3 dimensional_richness.py <engram.json> [-o report.json]
     python3 dimensional_richness.py --corpus <biographies-dir> [-o matrix.json]
+    python3 dimensional_richness.py <engram.json> --compare <baseline-report.json> [-o regression.json]
 """
 
 import argparse
 import json
 import os
+import sys
 from dataclasses import dataclass, field, asdict
 
 
@@ -707,11 +709,96 @@ def print_matrix(result: dict) -> None:
         print(f"Corpus-wide THIN columns: {', '.join(thin_names)}")
 
 
+GRADE_ORDER = {THIN_THRESHOLD: 0, ADEQUATE_THRESHOLD: 1, RICH_THRESHOLD: 2}
+
+
+@dataclass
+class RegressionEntry:
+    dimension: str
+    baseline_grade: str
+    current_grade: str
+    baseline_evidence: int
+    current_evidence: int
+    direction: str
+
+
+@dataclass
+class RegressionReport:
+    subject: str
+    regressions: list[RegressionEntry] = field(default_factory=list)
+    improvements: list[RegressionEntry] = field(default_factory=list)
+    stable: list[str] = field(default_factory=list)
+    verdict: str = "PASS"
+
+
+def compare_reports(baseline: dict, current: RichnessReport) -> RegressionReport:
+    """Compare a current richness report against a baseline and detect regressions."""
+    baseline_dims = {d["dimension"]: d for d in baseline.get("dimensions", [])}
+    report = RegressionReport(subject=current.subject)
+
+    for dim_score in current.dimensions:
+        dim = dim_score.dimension
+        base = baseline_dims.get(dim)
+        if not base:
+            report.stable.append(dim)
+            continue
+
+        base_grade = base.get("grade", THIN_THRESHOLD)
+        cur_grade = dim_score.grade
+        base_order = GRADE_ORDER.get(base_grade, 0)
+        cur_order = GRADE_ORDER.get(cur_grade, 0)
+
+        entry = RegressionEntry(
+            dimension=dim,
+            baseline_grade=base_grade,
+            current_grade=cur_grade,
+            baseline_evidence=base.get("evidence_count", 0),
+            current_evidence=dim_score.evidence_count,
+            direction="regression" if cur_order < base_order else "improvement" if cur_order > base_order else "stable",
+        )
+
+        if cur_order < base_order:
+            report.regressions.append(entry)
+        elif cur_order > base_order:
+            report.improvements.append(entry)
+        else:
+            report.stable.append(dim)
+
+    if report.regressions:
+        report.verdict = "REGRESSION"
+
+    return report
+
+
+def print_regression(report: RegressionReport) -> None:
+    print(f"=== Quality Regression Report: {report.subject} ===")
+    print(f"Verdict: {report.verdict}")
+    print()
+
+    if report.regressions:
+        print("REGRESSIONS (quality decreased):")
+        for r in report.regressions:
+            print(f"  ✗ {r.dimension:25s} {r.baseline_grade} → {r.current_grade}  "
+                  f"(evidence: {r.baseline_evidence} → {r.current_evidence})")
+        print()
+
+    if report.improvements:
+        print("IMPROVEMENTS (quality increased):")
+        for r in report.improvements:
+            print(f"  ✓ {r.dimension:25s} {r.baseline_grade} → {r.current_grade}  "
+                  f"(evidence: {r.baseline_evidence} → {r.current_evidence})")
+        print()
+
+    print(f"Stable: {len(report.stable)}, Improved: {len(report.improvements)}, "
+          f"Regressed: {len(report.regressions)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Dimensional richness scorer for cognitive engrams")
     parser.add_argument("engram", nargs="?", help="Path to engram.json")
     parser.add_argument("-o", "--output", help="Output report path (JSON)")
     parser.add_argument("--corpus", help="Biographies directory for corpus-wide matrix")
+    parser.add_argument("--compare", help="Baseline richness report (JSON) for regression detection")
     args = parser.parse_args()
 
     if args.corpus:
@@ -730,6 +817,17 @@ def main():
         engram = json.load(f)
 
     report = score_engram(engram)
+
+    if args.compare:
+        with open(args.compare) as f:
+            baseline = json.load(f)
+        regression = compare_reports(baseline, report)
+        print_regression(regression)
+        if args.output:
+            with open(args.output, "w") as f:
+                json.dump(asdict(regression), f, indent=2)
+            print(f"\nRegression report written to {args.output}")
+        sys.exit(1 if regression.verdict == "REGRESSION" else 0)
 
     print(f"=== Dimensional Richness Report: {report.subject} ===")
     print(f"Memories: {report.total_memories}  Nodes: {report.total_nodes}  Edges: {report.total_edges}")

@@ -333,5 +333,67 @@ class TestCorpusMatrix(unittest.TestCase):
             self.assertIn("matrix", result)
 
 
+class TestRegressionDetection(unittest.TestCase):
+
+    def test_regression_detected(self):
+        from dimensional_richness import compare_reports, score_engram, RichnessReport
+        from dataclasses import asdict
+
+        rich_mems = [_exp_memory(
+            pad={"pleasure": 0.8, "arousal": 0.6, "dominance": 0.4},
+            occ_emotions=[{"type": "joy", "intensity": 0.8}, {"type": "pride", "intensity": 0.6}],
+            sec={"relevance": 0.9, "novelty": 0.7, "conduciveness": 0.6, "controllability": 0.5},
+            action_tendencies=[{"tendency": "approach", "intensity": 0.8}, {"tendency": "attending", "intensity": 0.5}],
+            drive_impact={"curiosity": 0.7, "competence": 0.6},
+            sub_thoughts=[{"type": "evaluative", "text": "good"}, {"type": "causal-inference", "text": "because"}],
+        ) for _ in range(20)]
+
+        rich_engram = _make_engram(memories=rich_mems, subject="Test")
+        rich_report = score_engram(rich_engram)
+        baseline = asdict(rich_report)
+
+        thin_mems = [_exp_memory(pad={"pleasure": 0.5}) for _ in range(5)]
+        thin_engram = _make_engram(memories=thin_mems, subject="Test")
+        thin_report = score_engram(thin_engram)
+
+        regression = compare_reports(baseline, thin_report)
+        self.assertEqual(regression.verdict, "REGRESSION")
+        self.assertGreater(len(regression.regressions), 0)
+
+    def test_no_regression_when_stable(self):
+        from dimensional_richness import compare_reports, score_engram
+        from dataclasses import asdict
+
+        mems = [_exp_memory(pad={"pleasure": 0.5}) for _ in range(10)]
+        engram = _make_engram(memories=mems, subject="Test")
+        report = score_engram(engram)
+        baseline = asdict(report)
+
+        regression = compare_reports(baseline, report)
+        self.assertEqual(regression.verdict, "PASS")
+        self.assertEqual(len(regression.regressions), 0)
+
+    def test_improvement_detected(self):
+        from dimensional_richness import compare_reports, score_engram
+        from dataclasses import asdict
+
+        thin_mems = [_exp_memory() for _ in range(5)]
+        thin_engram = _make_engram(memories=thin_mems, subject="Test")
+        thin_report = score_engram(thin_engram)
+        baseline = asdict(thin_report)
+
+        occ_types = ["joy", "pride", "anger", "distress", "shame", "gratitude", "hope", "fear", "reproach", "admiration", "love"]
+        rich_mems = [_exp_memory(
+            pad={"pleasure": 0.8, "arousal": 0.6, "dominance": 0.4},
+            occ_emotions=[{"type": occ_types[i % len(occ_types)], "intensity": 0.8}],
+        ) for i in range(20)]
+        rich_engram = _make_engram(memories=rich_mems, subject="Test")
+        rich_report = score_engram(rich_engram)
+
+        regression = compare_reports(baseline, rich_report)
+        self.assertEqual(regression.verdict, "PASS")
+        self.assertGreater(len(regression.improvements), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

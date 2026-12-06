@@ -119,6 +119,24 @@ After reviewing the engram:
 - Add entries to `edge-corrections.yaml` for factual errors
 - Re-run assembly: `scripts/assemble_corpus.py biographies/<subject>/corpus/enriched.json ...`
 
+### 7. Quality regression check (re-runs only)
+
+When re-running the pipeline after authoring changes, the pipeline automatically:
+1. Snapshots the existing `richness-report.json` as a baseline
+2. Scores the new engram
+3. Compares current vs baseline — flags any dimension that decreased (RICH→ADEQUATE, ADEQUATE→THIN)
+
+The regression report is written to `regression-report.json`. Exit code 1 on regression.
+
+Manual comparison:
+```bash
+python3 scripts/dimensional_richness.py biographies/<subject>/engram.json \
+    --compare biographies/<subject>/richness-baseline.json \
+    -o biographies/<subject>/regression-report.json
+```
+
+After each pipeline run, the corpus-wide coverage matrix (`richness-matrix.json`) is automatically refreshed. This matrix feeds the Judge's corpus coverage boost in the three-agent pipeline (§0.7).
+
 ## Reference Documents
 
 | Document | What it covers |

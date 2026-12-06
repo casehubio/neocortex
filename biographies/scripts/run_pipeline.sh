@@ -349,9 +349,31 @@ fi
 echo ""
 
 echo "--- Step 9: Dimensional Richness ---"
+RICHNESS_BASELINE=""
+if [ -f "$OUTDIR/richness-report.json" ]; then
+    RICHNESS_BASELINE="$OUTDIR/richness-baseline.json"
+    cp "$OUTDIR/richness-report.json" "$RICHNESS_BASELINE"
+fi
 $VENV "$SCRIPT_DIR/dimensional_richness.py" "$OUTDIR/engram.json" \
     -o "$OUTDIR/richness-report.json"
 echo ""
+
+if [ -n "$RICHNESS_BASELINE" ]; then
+    echo "--- Step 9b: Quality Regression Check ---"
+    $VENV "$SCRIPT_DIR/dimensional_richness.py" "$OUTDIR/engram.json" \
+        --compare "$RICHNESS_BASELINE" \
+        -o "$OUTDIR/regression-report.json" || true
+    echo ""
+fi
+
+# Update corpus-wide richness matrix if biographies root is discoverable
+BIOS_ROOT="$(dirname "$OUTDIR")"
+if [ -d "$BIOS_ROOT" ] && ls "$BIOS_ROOT"/*/engram.json >/dev/null 2>&1; then
+    echo "--- Updating corpus coverage matrix ---"
+    $VENV "$SCRIPT_DIR/dimensional_richness.py" --corpus "$BIOS_ROOT" \
+        -o "$BIOS_ROOT/richness-matrix.json"
+    echo ""
+fi
 
 # Print convergence summary
 echo "=== Pipeline Complete ==="
