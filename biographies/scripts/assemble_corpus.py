@@ -1649,6 +1649,13 @@ def main():
         if os.path.exists(default_aliases):
             alias_file = default_aliases
     corpus = assemble(enriched, llm_client=llm_client, alias_file=alias_file)
+
+    trajectories_path = os.path.join(os.path.dirname(args.enriched), 'trajectories.json')
+    if os.path.exists(trajectories_path):
+        with open(trajectories_path, 'r') as f:
+            corpus['trajectories'] = json.load(f)
+        print(f"  Trajectories loaded from {trajectories_path}")
+
     coverage = build_coverage_report(enriched.get('entities', []), baseline)
     model_cov = audit_model_coverage(enriched.get('memories', []))
 

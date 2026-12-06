@@ -310,6 +310,11 @@ echo "--- Step 6: Reference Overlay ---"
 $VENV "$SCRIPT_DIR/generate_overlay.py" "$CORPUS/structure.json" "$CORPUS/passages.json" -o "$CORPUS/reference-overlay.json" --subject "$SUBJECT"
 echo ""
 
+echo "--- Step 6.5: Trajectory Synthesis ---"
+$VENV "$SCRIPT_DIR/synthesize_trajectories.py" "$CORPUS/enriched.json" \
+    -o "$CORPUS/trajectories.json"
+echo ""
+
 echo "--- Step 7: Assemble Corpus ---"
 $VENV "$SCRIPT_DIR/assemble_corpus.py" "$CORPUS/enriched.json" "$CORPUS/nlp-baseline.json" -o "$OUTDIR/engram.json" -r "$CORPUS/coverage-report.json" --llm-dedup
 echo ""
@@ -362,6 +367,7 @@ echo "  $CORPUS/structure.json       — extracted graph structure"
 echo "  $CORPUS/enriched.json        — cognitively enriched data"
 echo "  $OUTDIR/engram.json          — consolidated engram"
 echo "  $CORPUS/manifest.json        — convergence state"
+echo "  $CORPUS/trajectories.json    — cross-memory trajectories"
 echo "  $CORPUS/coverage-report.json — coverage audit"
 echo "  $OUTDIR/dangling-resolution-report.json — dangling edge resolution"
 echo "  $OUTDIR/orphan-closure-report.json — co-location gap closure"
