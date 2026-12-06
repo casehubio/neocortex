@@ -672,12 +672,14 @@ def dedup_goals(nodes: list[dict], jw_threshold: float = 0.90,
     remove_indices = set(merged_into.keys())
     surviving = [n for i, n in enumerate(nodes) if i not in remove_indices]
 
+    sorted_near_misses = sorted(near_misses, key=lambda x: -x['jw_score'])
     report = {
         'before': len(goals),
         'after': len(goals) - len(remove_indices),
         'merged': len(remove_indices),
         'clusters': clusters,
-        'near_misses': sorted(near_misses, key=lambda x: -x['jw_score'])[:20],
+        'near_misses': sorted_near_misses,
+        'near_misses_display': sorted_near_misses[:20],
         'needs_llm': len(near_misses),
     }
     return report, surviving
@@ -1378,7 +1380,7 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
             'memories': len(memories),
             'enriched_memories': sum(1 for m in memories if m.get('pad')),
             'domains': dict(Counter(m.get('domain', 'experience') for m in memories)),
-            'goal_dedup': dedup_report,
+            'goal_dedup': {k: v for k, v in dedup_report.items() if k != 'near_misses' and k != 'near_misses_display'} | {'near_misses': dedup_report.get('near_misses_display', [])},
             'entity_dedup': entity_dedup_report,
             'llm_dedup': llm_dedup_report,
             'edge_correction': edge_correction_report,
