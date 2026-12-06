@@ -66,11 +66,17 @@ They established a household that was as much a political salon as a home. Their
 
 ---
 
-## 6. The United States: Detroit and New York (1930–1933)
+## 6. The United States: San Francisco and Cultural Displacement (1930–1932)
 
 In November 1930, Diego received a commission to paint murals at the San Francisco Stock Exchange and the California School of Fine Arts. Frida accompanied him. It was her first time outside Mexico, and her reaction was sharply divided. She was fascinated by the energy of American cities, the sophistication of the museums, and the attention she received from American socialites who treated her Tehuana dresses and pre-Columbian jewellery as exotic performance. But she was repelled by what she saw as the country's materialism, its racial segregation, and its indifference to poverty. She called the United States "Gringolandia" and complained in letters that Americans were obsessed with money and had no culture worth the name — a sweeping overgeneralization that revealed her homesickness as much as her political convictions.
 
 In San Francisco, she met Dr Leo Eloesser, a thoracic surgeon who would become her most trusted medical advisor and one of her closest friends for the rest of her life. Eloesser examined her damaged spine, gave her his honest prognosis — the damage was permanent, the pain would worsen with age — and treated her with a directness she found liberating after years of doctors who softened their diagnoses to spare her feelings. She was grateful for his honesty and rewarded it with a portrait: "Portrait of Dr Leo Eloesser" (1931), one of her most affectionate paintings.
+
+The experience of living in the United States revealed a cognitive tension Frida would never fully resolve. She despised American capitalism and its cultural shallowness, yet she craved the recognition that American institutions could provide. She resented being treated as an exotic specimen — "Diego Rivera's colourful wife" — yet she deliberately performed her Mexicanness through dress, jewellery, and language in ways that invited exactly that treatment. She wore the Tehuana dress more emphatically in the United States than she ever had in Mexico, transforming a regional costume into a political declaration that was also, unavoidably, a form of self-exoticisation. She was aware of this contradiction and it bothered her, but she could not find a way out of it: to dress like an American would have been a surrender she refused; to dress like a Mexican was to accept being consumed as spectacle. She chose the spectacle and resented the consumption — a pattern of approaching what repelled her that echoed her relationship to physical pain.
+
+---
+
+## 7. Detroit: The Miscarriage and the Painting of Fact (1932–1933)
 
 In April 1932, the couple moved to Detroit, where Diego had been commissioned to paint murals at the Detroit Institute of Arts. Frida was pregnant — her second pregnancy, after a therapeutic abortion in 1930 that her doctors had recommended due to the damage the accident had caused to her pelvis. This time she wanted to carry the child to term, despite the medical risks. On 4 July 1932, she suffered a miscarriage at the Henry Ford Hospital. She was thirteen weeks pregnant. The event was physically violent and emotionally annihilating.
 
@@ -78,9 +84,13 @@ Frida lay in the hospital, bleeding, and asked for medical textbooks so she coul
 
 The loss of the child was the beginning of a grief that never fully resolved. She had wanted motherhood with a ferocity that startled even Diego, who already had children from previous marriages and was ambivalent about more. She interpreted the miscarriage as confirmation that her broken body would never function normally — that the accident had taken not just her mobility but her future. This was catastrophic thinking in its clinical sense: a single event generalised into a permanent verdict on her entire biological capacity. She would attempt pregnancy at least twice more, each time ending in loss or medically mandated termination. The goal of motherhood remained active, painful, and unfulfilled for the rest of her life.
 
+During the remaining months in Detroit, Frida's homesickness intensified into something closer to existential displacement. She painted "Self-Portrait on the Borderline Between Mexico and the United States" (1932), in which she stands on a stone pedestal between two worlds: on the left, ancient Mexican ruins, tropical plants, and a fertility goddess; on the right, American factories belching smoke, electrical pylons, and the Ford Motor Company logo. She holds a small Mexican flag and a cigarette. She is not choosing — she is showing herself caught. The painting is a theory of mind exercise directed at herself: she was trying to understand her own divided loyalties by externalising them into a diagram. The composition suggests she believed the choice was binary — Mexico or America, roots or modernity, life or machinery — but her life would prove the binary false. She would live with the division, not resolve it.
+
+In March 1933, her mother Matilde died in Mexico City while Frida was still in Detroit. Frida could not return for the funeral. The grief compounded the loss of the child: two failures of the body — her own and her mother's — in the same year. She painted "My Birth" (1932), in which an adult Frida's head emerges from between the legs of a woman whose face is covered by a sheet — a dead mother giving birth to a living daughter, or a living daughter imagining herself born from death. The painting is about provenance: where do you come from when the person who made you is gone?
+
 ---
 
-## 7. Betrayal: Diego and Cristina (1934–1935)
+## 8. Betrayal: Diego and Cristina (1934–1935)
 
 In 1934, after the couple returned to Mexico and moved into the twin houses in San Ángel designed by Juan O'Gorman — two separate structures connected by a bridge, a physical metaphor for their marriage — Frida discovered that Diego was having an affair with her younger sister Cristina. The betrayal was qualitatively different from his other infidelities. Diego had slept with models, students, and political acquaintances before, and Frida had learned to absorb these episodes with a mixture of resentment and forced indifference. But Cristina was family. The affair violated not just the marriage but the sibling bond, the childhood trust, the shared blood. Frida experienced it as a double loss — Diego's disloyalty compounded by Cristina's.
 
@@ -92,11 +102,23 @@ During this period she began her own affairs with greater deliberateness. She ha
 
 ---
 
-## 8. Independence and First Solo Exhibitions (1936–1938)
+## 9. Trotsky, Power, and Moral Complexity (1937)
+
+In January 1937, Leon Trotsky and his wife Natalia Sedova arrived in Mexico as political refugees, hosted by Diego and Frida at La Casa Azul. Trotsky was in exile from Stalin's Soviet Union, hunted by agents who would eventually murder him. Providing sanctuary was an act of political commitment that placed the Riveras under surveillance by both Stalinist agents and the Mexican government. The household became a fortress — guards at the doors, windows bricked up, an atmosphere of constant vigilance that excited Frida and exhausted everyone else.
+
+Frida was drawn to Trotsky intellectually before she was attracted to him personally. She admired his dialectical rigour, his willingness to hold positions against the entire weight of institutional communism, and the personal courage required to live as a marked man without capitulating to paranoia. He was sixty-seven, she was twenty-nine. The age gap mirrored the pattern established with Diego — the older man of intellectual authority whose attention conferred significance — but the power dynamic was different. Trotsky was a guest in her house, dependent on her hospitality, vulnerable in a way Diego never was. For the first time, Frida was the one with structural power in a romantic relationship.
+
+Their affair lasted several months. They communicated in English — a language Natalia did not speak — passing notes inside books they exchanged in front of Natalia and Diego. The secrecy was part of the excitement: Frida experienced the affair as an exercise in agency, a demonstration that she could attract a man of global historical significance on her own terms, without Diego's mediation. She gave Trotsky a self-portrait inscribed "For Leon Trotsky, with all love" on 7 November 1937 — his birthday and the anniversary of the Russian Revolution — a layering of personal and political symbolism that was characteristically Frida.
+
+The moral complexity of the affair was something she acknowledged privately but never resolved publicly. She was betraying Natalia, who was a guest in her home and a woman whose husband's fidelity was one of the few stable elements in an otherwise terrifying life. She was also betraying Diego, though her sense of betrayal had been dulled by his serial infidelities — she felt she had earned the right to reciprocity. But Trotsky was not just another lover; he was a political figure whose personal scandals could have provided ammunition to his enemies. If the affair had become public, it could have compromised the asylum that was keeping him alive. Frida knew this and pursued the affair anyway — a calculation that prioritised her emotional needs over another person's safety, and that she later described with the uncomfortable honesty of someone who understood her own selfishness without being willing to change it.
+
+She ended the affair in late 1937. Trotsky was devastated. Frida was not — she had gotten what she needed, which was the proof that she could be desired for herself, independent of Diego's shadow. She later dismissed the affair as "not worth remembering," a minimisation that served her self-image as someone who did not need male validation even as the affair itself had been precisely about obtaining it.
+
+---
+
+## 10. Independence and First Solo Exhibitions (1937–1938)
 
 Between 1936 and 1938, Frida produced some of her most significant work while Diego was preoccupied with political controversies and a major retrospective. She painted "My Grandparents, My Parents, and I" (1936), a family tree rendered as a biological diagram — roots, branches, and gametes — that positioned her identity as the product of both European and indigenous Mexican heritage. She painted "Fulang-Chang and I" (1937), a self-portrait with a pet monkey that served as a surrogate for the child she could not have. Each painting was simultaneously personal and political: the family tree was also a claim about Mexican racial identity; the monkey painting was also a comment on women's reproductive fate.
-
-In January 1937, Leon Trotsky and his wife Natalia Sedova arrived in Mexico as political refugees, hosted by Diego and Frida at La Casa Azul. Trotsky was in exile from Stalin's Soviet Union, and providing him sanctuary was an act of political commitment that placed the Riveras under surveillance by both Stalinist agents and the Mexican government. Frida was intellectually attracted to Trotsky — she admired his dialectical rigour, his willingness to hold positions against the entire weight of institutional communism, and his personal courage. Their affair, which lasted several months in 1937, was conducted partly in English, a language Natalia Sedova did not speak. Frida later dismissed the affair as trivial, but at the time it made her feel powerful in a way painting could not — it was proof that a man of global historical significance found her not just attractive but intellectually compelling.
 
 In 1938, the French surrealist André Breton visited Mexico and was captivated by Frida's work. He wrote the catalogue essay for her first solo exhibition, held at the Julien Levy Gallery in New York in November 1938. The exhibition was a commercial success — half the paintings sold. Frida was elated. She had proved that she could sell her work independently, without Diego's name attached, without the "wife of" prefix that had shadowed her career. She was financially independent for the first time. The satisfaction was both artistic and strategic: she had achieved the goal she had set during her recovery, when she recognised that autonomy required economic self-sufficiency.
 
@@ -106,7 +128,7 @@ The relationship with the American photographer Nickolas Muray, which began duri
 
 ---
 
-## 9. Paris and the Louvre (January–March 1939)
+## 11. Paris and the Louvre (January–March 1939)
 
 In January 1939, Frida travelled to Paris for an exhibition organised by Breton. The trip was a disaster of logistics and a triumph of recognition. Breton had failed to arrange the gallery, the paintings were stuck in customs, and Frida arrived to find nothing prepared. She was furious. She wrote to Nickolas Muray: "You have no idea the kind of bitches these people are. They make me vomit. They are so damn intellectual and rotten that I can't stand them anymore." She found Parisian intellectual culture pretentious, self-regarding, and disconnected from material reality. The surrealists she met — including Marcel Duchamp, who she described as the only person in Paris worth talking to — were more interested in theorising about revolution than in actually doing anything. She missed Mexico with a physical ache.
 
@@ -116,7 +138,7 @@ She fell ill in Paris — a kidney infection that confined her to the American H
 
 ---
 
-## 10. Divorce and The Two Fridas (1939–1940)
+## 12. Divorce and The Two Fridas (1939–1940)
 
 In September 1939, Frida and Diego divorced. The reasons were accumulative rather than singular — his infidelities, her affairs, their political disagreements (Frida had begun to move closer to Stalinism while Diego remained a Trotskyist), and the simple exhaustion of a decade of emotional turbulence. Diego later said the divorce was intended to protect Frida from the political dangers surrounding him after Trotsky's assassination was being planned. Frida said it was because she could no longer tolerate his cruelty. Both were probably telling partial truths.
 
@@ -130,19 +152,31 @@ They remarried on 8 December 1940, Diego's birthday, in a civil ceremony in San 
 
 ---
 
-## 11. La Casa Azul and Political Deepening (1941–1946)
+## 13. La Casa Azul: Daily Life and the Painting Ritual (1941–1946)
 
 After the remarriage, Frida and Diego settled into La Casa Azul as their primary residence. The twin houses in San Ángel became Diego's studio; La Casa Azul became Frida's domain. She filled it with folk art, pre-Columbian sculptures, Judas figures, and the hairless Xoloitzcuintli dogs she adored. The house was simultaneously a home, a museum, a political meeting place, and a carefully constructed expression of Mexican identity. Visitors described it as overwhelming — every surface decorated, every object chosen for its cultural resonance. Frida was the house and the house was Frida.
+
+Her daily routine was structured around pain management and the discipline of painting. She rose late — the mornings were the worst for pain, as the night's immobility caused her joints to stiffen and her spine to seize. She bathed with assistance, dressed slowly and deliberately in the Tehuana costumes that were simultaneously cultural statement and practical solution — the long skirts concealed her withered leg, the elaborate headpieces drew the eye upward and away from her body. She ate little in the morning, took her first medications, and went to her studio by midday. She painted for three to four hours when health permitted, sitting in a specially constructed chair with a easel mounted at the correct height for her limited range of motion. When she could not sit, she painted lying down, using the mirror on her bed canopy — the same arrangement her mother had devised in 1925.
+
+The painting sessions were exercises in sustained attention despite pain. She worked in silence, occasionally speaking to the animals that wandered through the studio — spider monkeys, parrots, the Xoloitzcuintli dogs. She kept a detailed colour journal where she recorded the specific pigments she used for each painting and her emotional associations with each colour: yellow for madness, fear, and sickness; cobalt blue for electricity, purity, and love; magenta for the Aztec blood of prickly pear fruit. The associations were personal and consistent — a private symbology that functioned as a cognitive map linking perception to feeling.
+
+Afternoons were social. Friends visited, students came for informal instruction, political meetings convened in the garden. Frida cooked elaborate Mexican meals — she was a skilled cook who took pleasure in feeding people, treating the kitchen as another arena for the expression of cultural identity. The cooking was also one of the few physical activities that her body still permitted without pain, and she guarded it fiercely, refusing to let servants take over even when she could barely stand. Evenings were for Diego's return from San Ángel, for conversation, for the endless negotiation of two people who loved each other without being able to live together without pain.
+
+This routine repeated with minor variations for years. The habituation was both its function and its cost: the regularity of the schedule kept the chaos of her health contained, but it also meant that every disruption — a surgery, a hospitalisation, a pain episode that exceeded the medications' capacity — was experienced as a violation of the structure that made life bearable. She coped with disruptions by returning to the routine as quickly as possible, treating the schedule as a form of psychological architecture: if the walls held, the person inside them might hold too.
+
+---
+
+## 14. Political Deepening and Teaching (1943–1946)
 
 Her health continued to decline. Between 1940 and 1946, she wore increasingly elaborate orthopaedic corsets — some made of plaster, some of leather, some of steel. She painted several of them, transforming medical appliances into art objects. She also painted them into her work: "The Broken Column" (1944) shows her torso split open to reveal a crumbling Ionic column in place of her spine, her body held together only by the white straps of a surgical corset, her skin pierced by dozens of nails. The painting is the most direct expression of her relationship to pain — not metaphorical, not symbolic, but descriptive. The nails are in the exact locations of her chronic pain. The column is genuinely broken. The tears on her face are the tears she shed while painting it.
 
 She began teaching at the Ministry of Education's School of Painting and Sculpture, known as "La Esmeralda," in 1943. She was popular with students — informal, generous, and willing to hold classes at La Casa Azul when her health prevented her from travelling to the school. Her students called themselves "Los Fridos." She taught them to paint from observation, to draw what they saw rather than what they imagined, and to find subjects in ordinary Mexican life rather than European art history. Teaching gave her a sense of competence that was independent of Diego's approval — a source of self-worth rooted in her own knowledge and the visible progress of her students.
 
-Her political commitment deepened during this period. She joined the Mexican Communist Party formally in 1943, having been associated with it informally since her student days. She admired Stalin — a position that put her at odds with Diego's Trotskyism and created one of the few political disagreements that neither of them could resolve by simply ignoring it. She painted "Marxism Will Give Health to the Sick" (1954), a late work in which Marx's giant hands support her body while she discards her crutches. The painting is sincere: she genuinely believed that collective political action could transform individual suffering, that the personal was political in the most literal sense, and that her broken body was a symptom of the same system that impoverished the Mexican working class. Whether this was insight or self-delusion — or both — she never questioned.
+Her political commitment deepened during this period. She joined the Mexican Communist Party formally in 1943, having been associated with it informally since her student days. She admired Stalin — a position that put her at odds with Diego's Trotskyism and created one of the few political disagreements that neither of them could resolve by simply ignoring it. The political divergence was also a theory-of-mind challenge: Frida could not understand how Diego, who had personally hosted Trotsky, could fail to see that Stalin represented the future of the revolution. Diego could not understand how Frida, who had been intimate with Trotsky, could betray that intimacy by aligning with the man who ordered his assassination. Each believed the other was engaged in self-deception, and both were probably right — Frida's Stalinism was partly a rebellion against Diego's intellectual authority, and Diego's Trotskyism was partly an attachment to the memory of a personal friendship. The disagreement revealed a limitation in both of their theories of mind: neither could model the other's political reasoning without filtering it through the lens of their personal relationship.
 
 ---
 
-## 12. The Paintings as Autobiography (1926–1954)
+## 15. The Paintings as Autobiography (1926–1954)
 
 Frida produced approximately 200 paintings in her lifetime, of which 55 are self-portraits. She painted on small formats — typically Masonite boards or metal sheets no larger than a mirror. The intimacy of scale was deliberate: these were not public declarations but private examinations, meant to be viewed at arm's length, the way you would look at your own face.
 
@@ -154,11 +188,13 @@ She was interested in anatomy — she had wanted to be a doctor, and the medical
 
 ---
 
-## 13. Health Decline and Surgeries (1946–1952)
+## 16. Health Decline, Surgeries, and the Loss of Control (1946–1952)
 
 In 1946, Frida underwent a spinal fusion operation in New York, performed by Dr Philip Wilson at the Hospital for Special Surgery. The operation was intended to stabilise her lower spine using a bone graft and a metal plate. It failed. The bone graft did not hold. She developed a bone infection. She was encased in another plaster corset and sent home, worse than before.
 
 Between 1946 and 1950, she underwent at least six additional spinal operations. She spent most of 1950 in the Hospital Inglés in Mexico City, where she occupied a room that she decorated with sugar skulls, political posters, and a mirror mounted on the ceiling so she could paint in bed — a recreation of the configuration from 1925, as if her life were a circle returning to its origin. She painted constantly when the pain permitted. When it did not, she took Demerol and morphine, and the paintings she produced under their influence show a loosening of her normally precise brushwork — the lines wobble, the proportions drift, the colours blur. She was aware of the deterioration and it frightened her. She feared losing the one capacity that still made her life meaningful.
+
+The drug dependency developed gradually and then accelerated. What began as prescribed pain management became a dependency that she could not disentangle from the medical necessity. She needed Demerol to function, but functioning on Demerol meant functioning at diminished capacity — her judgment was affected, her emotional regulation weakened, her painting hand unreliable. She entered a cycle familiar to chronic pain patients: the medication that made work possible also degraded the work, which increased her distress, which increased her need for medication. She was aware of the cycle and could describe it with clinical precision — this was a woman who had studied her own pathology since the age of eighteen — but awareness did not translate into control. The gap between understanding and agency was itself a source of anguish: she could see the trap and could not escape it.
 
 Dr Juan Farill operated on her spine again in 1951, attempting a second bone graft. He was honest about the odds: the surgery might stabilise her, or it might leave her paralysed. She painted his portrait before the operation, as if to fix his image in case she could not paint afterward — "Self-Portrait with the Portrait of Dr Farill" (1951), in which she sits in a wheelchair holding a palette shaped like a heart, the portrait of the surgeon on an easel beside her. It is a painting about dependency, about gratitude, and about the fear that the hands that might save her are also the hands that might end her capacity to paint.
 
@@ -166,7 +202,21 @@ Her emotional state during this period alternated between defiance and despair. 
 
 ---
 
-## 14. The First Solo Exhibition in Mexico and the Amputation (1953)
+## 17. The Diary: A Window into Cognitive Process (1944–1954)
+
+Frida kept a diary during the last decade of her life — a 170-page journal now held at La Casa Azul museum. Unlike her paintings, which were composed, deliberate, and intended for an audience, the diary was private, spontaneous, and uncensored. It is the closest available record of her cognitive process in its raw form: the associative leaps, the contradictions, the emotional states that her paintings refined into controlled compositions.
+
+The diary is a mixture of text and image. She drew in it, painted in it, and wrote in streams of consciousness that move between Spanish, English, and inventive word-play. Some entries are love letters to Diego that he never read. Some are political declarations. Some are catalogues of pain — she listed her symptoms with the same precision she brought to her colour journal, noting which medications produced which side effects, which positions aggravated which vertebrae, which times of day the pain peaked. The clinical detail is striking: even at her most distressed, she maintained the observational stance she had learned during her first recovery, treating her body as a subject to be documented rather than merely endured.
+
+The diary reveals cognitive patterns that the paintings present in finished form. Where "The Two Fridas" shows a completed diagram of psychic splitting, the diary shows the process — entries that oscillate between self-love and self-hatred within a single page, declarations of strength followed by confessions of terror. "I am disintegration," she wrote on one page, and on the next drew a self-portrait wreathed in flowers with the caption "I am life." The contradiction was not carelessness — it was accuracy. She experienced both states, sometimes simultaneously, and the diary was the only medium where she allowed both to coexist without resolution.
+
+Her handwriting deteriorated over the final two years, becoming larger, more erratic, the letters sometimes floating apart from each other. The late entries are often illegible without magnification. Some scholars attribute this to the effects of medication; others to the progression of her spinal damage affecting her hand control. The diary also contains drawings of increasing abstraction — faces dissolving into geometries, bodies merging with landscapes — that suggest either artistic experimentation or cognitive fragmentation, or both. She did not distinguish between the two, and the diary does not resolve the ambiguity.
+
+The most revealing entries are the ones that show her theory of mind in operation — her attempts to model other people's internal states. She wrote about Diego with the analytical precision of a diagnostician: "Diego is not anybody's husband and never will be, but he is a great companion." She wrote about Cristina with a forgiveness that was deliberate and hard-won: "My sister and I suffered the same, but differently." She wrote about herself with an oscillation between grandiosity and self-loathing that suggests borderline cognitive patterns: magnificent and worthless, all in the same breath, with no middle ground and no stable resting point.
+
+---
+
+## 18. The First Solo Exhibition in Mexico and the Amputation (1953)
 
 In April 1953, the photographer Lola Álvarez Bravo organised Frida's first solo exhibition in Mexico at the Galería Arte Contemporáneo in Mexico City. Frida had waited her entire career for this — recognition in her own country, from her own people, on her own terms. But by 1953, she was too ill to attend the opening standing. Her doctors forbade her to go. She went anyway.
 
@@ -178,7 +228,7 @@ She painted very little after the amputation. The paintings she did complete —
 
 ---
 
-## 15. Final Days and Death (1954)
+## 19. Final Days and Death (1954)
 
 On 2 July 1954, against her doctors' orders, Frida attended a political demonstration protesting the CIA-orchestrated coup against the democratically elected government of Guatemala. She was in a wheelchair, wrapped in blankets, holding a sign demanding peace. It was her last public appearance. She was photographed by the press, gaunt and defiant, her face showing the full cost of twenty-nine years of pain, thirty-two surgeries, three miscarriages, one amputation, one marriage, one divorce, one remarriage, and two hundred paintings.
 
@@ -186,4 +236,12 @@ She died on 13 July 1954, at La Casa Azul. The official cause of death was pulmo
 
 Her body was displayed at the Palace of Fine Arts in Mexico City. Her coffin was draped with a Communist flag — a gesture that caused a political controversy but would have delighted Frida, who had always insisted that the personal and the political were the same thing. She was cremated at the Panteón Civil de Dolores. According to witnesses, as the flames consumed her body, the heat caused her to sit upright one final time and her hair formed a halo of fire around her face. Diego collected her ashes in a pre-Columbian urn, which he placed in La Casa Azul, where it remains.
 
-La Casa Azul was opened as a museum in 1958. It is the most visited house museum in Mexico. Frida Kahlo's face — the joined eyebrows, the flower crown, the steady gaze — has become one of the most reproduced images in the history of art. She has been claimed by feminists, by disability rights advocates, by LGBTQ communities, by Mexican nationalists, and by the global art market. She would have had complicated feelings about all of these appropriations: gratified by the recognition, suspicious of the motives, and certain that none of them understood what the paintings actually meant. The paintings meant: this is my body, this is my pain, this is my love, this is my country, this is my reality. Look at it. Do not look away.
+---
+
+## 20. Legacy: The Appropriation and the Reality (Reflection)
+
+La Casa Azul was opened as a museum in 1958. It is the most visited house museum in Mexico. Frida Kahlo's face — the joined eyebrows, the flower crown, the steady gaze — has become one of the most reproduced images in the history of art. She has been claimed by feminists, by disability rights advocates, by LGBTQ communities, by Mexican nationalists, and by the global art market. She would have had complicated feelings about all of these appropriations: gratified by the recognition, suspicious of the motives, and certain that none of them understood what the paintings actually meant.
+
+The appropriation follows a pattern she would have recognised from her own experience with Breton and the surrealists: an external authority reframes her work to fit a category she did not choose, extracts the elements that serve its narrative, and discards the rest. The feminist icon Frida is the strong woman who painted through pain — but not the woman who returned to Diego because she could not function without him. The disability hero Frida is the artist who transcended her broken body — but not the woman who took Demerol until her brushwork disintegrated. The queer icon Frida is the bisexual woman who loved freely — but not the woman whose same-sex relationships were partly a strategy for managing Diego's infidelities. Each appropriation is true and incomplete, and the incompleteness is not accidental — it is the mechanism by which an individual life is converted into a usable symbol.
+
+What the appropriations miss is the central fact of Frida's cognitive life: the refusal to look away. She painted her broken spine, her miscarried children, her severed artery, her amputated leg — not because she was brave (though she was), and not because suffering was her brand (though it became one), but because looking was how she understood. The mirror on the bed canopy, the medical textbooks after the miscarriage, the colour journal, the diary — these were all instruments of the same project: the attempt to convert raw experience into comprehensible form through sustained, unflinching observation. It was an approach to the unbearable, and it worked — not in the sense that it eliminated the pain, but in the sense that it made the pain something other than waste. The paintings meant: this is my body, this is my pain, this is my love, this is my country, this is my reality. Look at it. Do not look away.
