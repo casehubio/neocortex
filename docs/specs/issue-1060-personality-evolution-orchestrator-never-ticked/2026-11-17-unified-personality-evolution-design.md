@@ -1,8 +1,8 @@
 # Unified Personality Evolution
 
 **Issue:** casehubio/neocortex#1060
-**Refs:** #712 (situational modulation, Era 7b), #1055 (EffectiveCognitiveDefaults), #126 (JPAF orchestrator), #1080 (absorbed)
-**Prerequisites:** #1082, #1063; under option (B) only: casehubio/eidos#235, casehubio/eidos#239 (see §Prerequisites; R1-01)
+**Refs:** #712 (situational modulation, Era 7b), #1055 (EffectiveCognitiveDefaults), #126 (JPAF orchestrator)
+**Prerequisites:** #1082, #1063
 **Follow-ups:** #1102, #1104 (single-instance deployment contract), #1089 (eviction; not closed here), #1107 (verify R3 amendments after collapse), casehubio/agency#487, casehubio/eidos#237, casehubio/eidos#242 (swap dead zone), #1132 (LivedDispositionSource — done), #1135 (facet composition in findEffective), #1147 (livedDescriptor field-drop fix)
 **Date:** 2026-11-17 (rev 2, after the round-1 structure review; robustness amendments marked **[R]**, after the round-1 robustness review; structure round-2 amendments marked **[S2]**; cross-cutting round-1 amendments marked **[X1]**; round-2 amendments marked **[X2]**; round-3 amendments marked **[X3]**)
 
@@ -43,20 +43,20 @@ Both personality families do share one *outcome*: lasting change to who the agen
 
 **Unified elements, one each:**
 
-- **Store of record for lived results** *[depends on R1-01]*. Under (B): `AgentDescriptor.disposition` in Eidos `AgentRegistry`, written through a real `DispositionProfileStore` (eidos#235). Under (A): the per-agent `PersonalityState` node; Eidos holds authored identity only.
-- **Propagation path** *[depends on R1-01]*. Under (B): registry `register` → `AgentDescriptorUpdated` → `EffectiveCognitiveDefaults.updateBase` with the owner's descriptor; `CognitionCore`'s per-tick re-base reads the same owner. Under (A): `PersonalityStateService.transition` commits; `EffectiveCognitiveDefaults` **pulls** the committed state at its next read (§[X1] Derived view pulls lived state). No writer publishes. The per-tick authored `updateBase` is correct by construction, because a slot is fresh only while both its base version and its state version are current.
+- **Store of record for lived results.** The per-agent `PersonalityState` node; Eidos holds authored identity only.
+- **Propagation path.** `PersonalityStateService.transition` commits; `EffectiveCognitiveDefaults` **pulls** the committed state at its next read (§[X1] Derived view pulls lived state). No writer publishes. The per-tick authored `updateBase` is correct by construction, because a slot is fresh only while both its base version and its state version are current.
 - **Time basis:** wall-clock grids, independent of tick rate and scheduler cadence (Era 7b key decision 4). PID-5 uses the integrator's hourly grid. JPAF uses a reflection-period grid.
 - **Cadence owner:** consolidation phases in `cognition`, ordered explicitly.
 - **Audit:** `CognitiveJournal` entries, plus attention signals for significant events.
 
-### Personality change model, per family *[promotion and transition targets depend on R1-01; the diagram shows (B)]*
+### Personality change model, per family
 
 ```
 PID-5 facets (owner: situational state, cognition.situational)
   Displacement   per tick           integrator.pull                 existing (#712)
   Home offset    hourly grid        integrator.closeHour            existing (#712)
   Baseline       hourly grid,       SituationalDeformationPhase     NEW (this issue)
-  promotion      dwell-gated        → DispositionProfileStore.updateFacets
+  promotion      dwell-gated        → PersonalityStateService.transition
 
 Disposition profile (owner of evaluation: Eidos JPAF; cadence: cognition.personality)
   Activation     event time         DispositionSignalRecorder       NEW (replaces PEO.record)
@@ -64,111 +64,26 @@ Disposition profile (owner of evaluation: Eidos JPAF; cadence: cognition.persona
   Reflection     reflection grid    DispositionEvolutionPhase       NEW (replaces PEO.tick)
                                     → DispositionHealth.probe
   Transition     on EvolutionPending→Evolved                        NEW
-                                    → DispositionProfileStore.update
+                                    → PersonalityStateService.transition (lived profile)
 ```
 
-### Identity of record and propagation *[depends on R1-01: this section describes option (B)]*
+### Store of record for lived personality (coherence review R1-01 / R1-11)
 
-**Eidos owns identity.** eidos#235 delivers a registry-backed `DispositionProfileStore` with:
+**Resolved: Option (A).** Neocortex stores lived results; Eidos keeps evaluating them. Decided 2026-12-06. See first-principles analysis in the collapse commit.
 
-- `update(agentId, tenancyId, List<DispositionValue>)`, which already exists in the SPI and now gets a real implementation;
-- `updateFacets(agentId, tenancyId, Map<String, Integer> absoluteScores)`, which is new. Writes are absolute, so a retried write is idempotent.
+**Rationale.** The registry-as-store-of-record path (option B) has a verified boot defect: `JpaAgentRegistry.register` is `DELETE` + `persist`, reverting any evolved profile on every restart. Under option A, Eidos owns authored identity (boot re-registration is correct by construction) and neocortex owns the lived personality state vector (Era 7b decision 1). Every evolution result commits in one `PersonalityStateService.transition`. The five independent conditions required by option B (eidos#235, boot preservation, per-tick re-reads, intent protocols, propagator observes every write) are not required.
 
-Both run as a transactional read-modify-`register`, guarded against lost updates. `AgentRegistry.updateGoalLifecycleState` already follows this pattern. `register` fires `AgentDescriptorUpdated` in both the JPA and in-memory registries.
+**What option A provides:**
+- JPAF *evaluation* stays in Eidos. The *result* is stored in neocortex lived state through `PersonalityStateService.transition`.
+- The phase probes with the **lived descriptor**: the authored descriptor with the lived profile substituted via `LivedDescriptors.compose`.
+- PID-5 promotion moves `homeOffset` into the non-decaying `FacetState.promoted` component. `promoted` is a lived component: resting = `baseline_authored + promoted + homeOffset`.
+- `EffectiveCognitiveDefaults` composes `authored ⊕ lived`. The per-tick authored `updateBase` is correct by construction.
+- Neocortex calls no `DispositionProfileStore`. eidos#235 is not a prerequisite.
+- Eidos consumers that read `AgentRegistry` directly must read lived personality from `EffectiveCognitiveDefaults` (agency#487).
 
-**Propagation (absorbs #1080).** `IdentityChangePropagator` lives in `cognitive-eidos`, alongside `EidosDescriptorViewSource`:
+**Structure-review evidence.** Four of five round-2 findings (R2-01, R2-02, R2-03, R2-05) came from evolution results crossing a store boundary. Under option A, every evolution result commits in one `transition`.
 
-```java
-@ApplicationScoped
-class IdentityChangePropagator {
-    void onUpdated(@Observes(during = TransactionPhase.AFTER_SUCCESS) AgentDescriptorUpdated e) {
-        var d = e.current();
-        effectiveDefaults.updateBase(d.tenancyId(),
-                EidosCognitiveProfileBridge.toDescriptorView(d), "identity-update");
-    }
-}
-```
-
-- `AFTER_SUCCESS` means a rolled-back identity write never reaches derived cognition. Outside JTA, the observer is notified immediately.
-- The view comes from the descriptor the owner just committed, so this call refreshes from the owner. It is not a second writer.
-- This also covers every other registry update path (for example goal lifecycle and admin edits), which #1080 was filed for.
-
-**Per-tick re-base consistency.** `CognitionCore.tick()` keeps re-basing from the caller's descriptor. That stays correct as long as the caller resolves the descriptor from `AgentRegistry` on each tick. Agency's `CognitionAvatarAdapter` resolves it through `agentRegistry.findById`. agency#487 verifies there is no caching.
-
-**No neocortex component writes the base layer directly any more.** The direct `updateBase` / `updateState` calls from evolution logic in rev 1 are removed.
-
-| Change | Writer | Propagation |
-|---|---|---|
-| JPAF type transition | `DispositionEvolutionPhase` → `DispositionProfileStore.update` | registry → `AgentDescriptorUpdated` → `IdentityChangePropagator` → `updateBase` |
-| PID-5 baseline promotion | `SituationalDeformationPhase` → `DispositionProfileStore.updateFacets` | same path. `homeOffset` reduction is published through the existing `updateState` snapshot |
-| PID-5 `homeOffset` drift | integrator (existing) | `updateState` (existing, unchanged) |
-
-### Open decision: store of record for lived personality (coherence review R1-01 / R1-11)
-
-**Defect in the registry-as-store-of-record path, verified in code.** Authored descriptors are re-registered on every boot:
-
-1. `AgentDescriptorYamlRegistrar.register` (eidos runtime) maps the classpath YAML and calls `registry::register`.
-2. `JpaAgentRegistry.register` is `DELETE` + `persist`, a wholesale replace, and fires `AgentDescriptorUpdated(previous, authored)`.
-
-So after every restart:
-- A JPAF transition written through `DispositionProfileStore.update` is reverted to the authored `dispositionProfile`, and `IdentityChangePropagator` propagates the reversion.
-- A PID-5 promotion written through `updateFacets` is reverted, but neocortex `FacetState` still holds `homeOffset − delta` and `promoted + delta`. The lived facet score therefore **drops by `delta`** below its pre-promotion value, and the promotion budget accounting no longer matches identity.
-
-Neither eidos#235 nor this spec handles it. The defect is noted on eidos#235.
-
-**Options:**
-
-- **(A) Neocortex stores lived results; Eidos keeps evaluating them (recommended).**
-  - JPAF *evaluation* stays in Eidos, per issue-126 D1/D2. `DispositionHealth.probe` and `DispositionEvolution.evaluate` are pure functions of `(descriptor, signal counts)`.
-  - The *result* is stored in neocortex lived state, next to `homeOffset`. The phase writes the evolved profile into the per-agent `PersonalityState` node (property `profile.<term>.weight`) through `PersonalityStateService.transition`. *[C2]* Neocortex calls **no** `DispositionProfileStore` under (A). Implementing the Eidos SPI only to call it from the same module would be indirection with no architectural benefit, and it would compete with eidos#235's bean.
-  - The phase probes with the **lived descriptor**: the authored descriptor with the lived profile substituted.
-  - PID-5 promotion moves `homeOffset` into the non-decaying `FacetState.promoted` component. It is not written to Eidos. *[C2]* The **meaning of `promoted` differs by option**. Under (A) it is a lived component of the resting score. Under (B) it is a bookkeeping counter of what was already written into the registry baseline (see the option table below).
-  - `EffectiveCognitiveDefaults` composes `authored ⊕ lived` (lived profile replaces authored weights; resting facet = `baseline + promoted + homeOffset`). The per-tick authored `updateBase` from `CognitionCore` becomes correct by construction, because `recompute` carries the state snapshot across base updates.
-  - What this removes: the two-store intent/replay protocol, the registry lost-update locking (eidos#235 item 3), `IdentityChangePropagator`'s role in evolution, and the boot defect.
-  - What it costs: Eidos consumers that read `AgentRegistry` directly, such as the agency prompt section, must read lived personality from `EffectiveCognitiveDefaults`. That goes into agency#487.
-  - It matches the #712 layering, where the personality state vector modulates between the identity store and the CDE (Era 7b decision 1, "one model": a single continuously evolving state vector).
-- **(B) Registry stays store of record; Eidos separates authored from evolved.** eidos#235 is extended so that re-registration preserves evolved `dispositionProfile`/`ampdFacets`, or so that an evolved layer is stored separately and composed in `findById`. This keeps every `AgentRegistry` reader seeing lived identity. The costs:
-  - an authored/evolved split is still built, just inside the registry;
-  - cross-store promotion stays crash-sensitive, because neocortex `promoted` and Eidos `ampdFacets` must agree;
-  - registry write contention remains.
-
-Until this is decided, the propagation table above is correct only for an uninterrupted process lifetime.
-
-**[C2] Option-dependent text and rewrite scope.** Sections whose text depends on R1-01 are tagged *[depends on R1-01]*, or carry inline *(A)*/*(B)* variants. Untagged prose that names the registry, `IdentityChangePropagator`, `profileStore` or `updateFacets` describes option (B). This table is the complete (A) delta:
-
-| Section | As written (B) | Under (A) |
-|---|---|---|
-| §Core principle, §Identity of record and propagation | Registry of record; `AgentDescriptorUpdated` → `IdentityChangePropagator` → `updateBase` | `PersonalityState` of record; `transition` commits and `EffectiveCognitiveDefaults` pulls it on the next read (**[X1]**: `transition` never publishes, and no writer calls `updateState`, which is deleted). The propagator stays only for non-evolution registry updates (goal lifecycle, admin edits; the #1080 scope) |
-| `DispositionProfileStore` bean | eidos#235 registry-backed bean, called by both phases | Not called by neocortex; no second bean to arbitrate; eidos#235 is not a #1060 prerequisite |
-| §DispositionEvolutionPhase: descriptor probed | `agentRegistry.findById` (registry = lived) | **Lived descriptor**: the registry descriptor with `dispositionProfile` replaced by `PersonalityState.livedProfile` when present |
-| §DispositionSignalRecorder: dominant/auxiliary ranking | Registry descriptor | **[X1]** The **authored** descriptor (§[X1] Target anchoring). Membership is the same as the lived profile's: `DefaultDispositionEvolution` swap, replacement and reorganisation only re-weight terms already in the profile. *(B) delta:* the registry loses the authored profile at the first transition, so (B) must also persist the authored profile, for example in the ledger |
-| §JPAF commit ordering | Steps (1)–(5) across state, registry, signal store and CBR | (1)+(2) are one `transition` (intent + lived profile). (3) clear and (4) CBR follow, then (5) is a **separate** `transition` that clears the intent. See the correction in §JPAF commit ordering |
-| §Promotion rule: `promoted` | Bookkeeping: the registry baseline already includes it, so resting = `baseline_registry + homeOffset` | Lived component: resting = `baseline_authored + promoted + homeOffset`, and the authored baseline is never mutated. The budget test `|promoted + homeOffset| ≤ promotionBudget` is identical in both |
-| §Promotion rule: `delta` | `round` to an integer AMPD `targetScore`; `delta = targetScore/100 − baseline` | No rounding: `delta = clamp01(baseline + promoted + homeOffset) − (baseline + promoted)` |
-| §Promotion transaction | Two `transition`s around `updateFacets`, with `pendingPromotions` | One `transition` (already written as the *(A)* block) |
-| §Prerequisites | eidos#235, eidos#239 hard | Neither required |
-| §Testing items 4–6 | Assert registry `dispositionProfile`/`ampdFacets`, propagator | Assert `PersonalityState` and `forAgent()`. Item 8 (tick → evict → restart) is unchanged and must pass under either option |
-
-**[S2] Structure-review evidence for the decision.** Round 2 of the structure review raised five findings. Four of them come from evolution results crossing a store boundary: R2-01 (cross-store double count), R2-02 (publication order across two layers), R2-03 (facet-key contract on writes) and R2-05 (three-store JPAF commit).
-
-- **Under (A):** every evolution result commits in **one** `PersonalityStateService.transition` (§Lived personality state). The only remaining cross-store step is clearing the Eidos signal store, and it is ordered so that a failure under-counts.
-- **Under (B):** each of those findings needs its own protocol (intent/replay, ordered publication, canonical-key writes, registry locking). Those protocols are specified below for (B), but they are cost that (A) does not pay.
-
-Structure therefore also recommends **(A)**. It is the option with one owner per kind of data:
-- **Eidos** owns *authored* identity. Boot re-registration from YAML is then correct by construction.
-- **Neocortex** owns the *lived* personality state vector (Era 7b decision 1).
-
-Wherever a protocol below differs between the options, it is tagged *(A)* / *(B)*.
-
-**[X1] Option (B) is frozen as of round 3 (cross-cutting R1-07).** The store-of-record decision is still the human's, and it was not taken at the cross-cutting round-1 pause. Carrying two maintained architectures now has a correctness cost, because every new rule would have to be specified and tested twice. So:
-- From cross-cutting round 1 onward, new and amended rules are specified for **(A)** only, each with at most a one-line *(B) delta*.
-- (B) text is not re-verified against new rules.
-- If (B) is chosen, the spec reopens for a (B)-specific review pass. The [X1] amendments already add (B)-only costs: the authored profile must be persisted for target anchoring, and the pull contract must cover the registry propagation path.
-- Verification of the deferred R3 amendments after the collapse is tracked in #1107.
-
-### [S3] *(A)* Lived composition and authored edits
-
-This applies under option (A) only. It is written to drop into the collapsed spec verbatim (structure R3-02, R3-03). Under (B) the registry *is* the lived descriptor, and neither rule is needed.
+### [S3] Lived composition and authored edits
 
 #### One owner of "authored ⊕ lived" (R3-03)
 
@@ -278,12 +193,7 @@ The reviewer's alternative, per-term deltas mirroring PID-5, is rejected for the
 - Unchanged YAML re-registration keeps the lived profile.
 - A facet re-authoring keeps `promoted` composed over the new baseline.
 
-**Collapse plan when (A) is chosen.** The edit is mechanical:
-- Delete §Identity of record and propagation, the (B) promotion block, `pendingPromotions`, the (1b) publication rule, every *(B)* bullet, the [C2] option table, and the eidos#235/#239 prerequisite rows.
-- Replace the JPAF pseudocode's `agentRegistry.findById` with `LivedDescriptors.compose`, and step (2) with the lived-profile write in the same `transition` as (1).
-- Add step 0a above.
-- Un-absorb #1080 (no longer the evolution propagation path; non-ticking agents only).
-- Add `LivedComposition`, `LivedProfile`, the snapshot fields and `LivedDescriptors` to §Module placement, and remove `IdentityChangePropagator`.
+**Collapse applied 2026-12-06.** Option (A) chosen; (B) text removed per #1107.
 
 ### [S2] Lived personality state: one owner for all per-agent evolution state
 
@@ -479,7 +389,7 @@ A reversal is exactly the defect, whatever causes it, and every input needed to 
 
 `@ApplicationScoped @Priority(50)`. Implements the `mindmap-intelligence` `ConsolidationPhase` SPI, following the precedent of `SituationalDeformationPhase`, `RelationalSchemaEvolutionPhase` (@20), `RelationshipStagePhase` (@18), `DriveAdaptationPhase` (@17) and `BeliefRevisionPhase` (@14). It lives in `cognition` because `cognition` depends on `mindmap-intelligence` (`cognition/pom.xml:66`) and not the other way round.
 
-It injects the Eidos SPIs `DispositionHealth`, `DispositionEvolution`, *(B) only:* `DispositionProfileStore`, and `AgentRegistry`. **[R3]** It never injects `DispositionSignalStore` directly: every signal-store call (decay, clear) goes through `DispositionSignalWriter` (§DispositionSignalRecorder, [R3] Signal writer). It also injects `CbrRecordStore`, `EffectiveCognitiveDefaults` (read-only, for `relationalComplexity`), `PersonalityStateService` (owner of the reflection ledger; see [S2]) and `Clock`.
+It injects the Eidos SPIs `DispositionHealth`, `DispositionEvolution`, and `AgentRegistry`. **[R3]** It never injects `DispositionSignalStore` directly: every signal-store call (decay, clear) goes through `DispositionSignalWriter` (§DispositionSignalRecorder, [R3] Signal writer). It also injects `CbrRecordStore`, `EffectiveCognitiveDefaults` (read-only, for `relationalComplexity`), `PersonalityStateService` (owner of the reflection ledger; see [S2]) and `Clock`.
 
 **`run(tenantId, subgraphPriority)`:**
 
@@ -492,8 +402,7 @@ for agentId in effectiveDefaults.agentIds(tenantId) ∪ stateService.agentIds(te
 
     // R. [R2] Recovery: every run, BEFORE the wall-clock gate (R2-04)
     if r.pendingEvolution != null:                                       // committed decision, epoch not yet closed
-        (B) profileStore.update(agentId, tenantId, r.pendingEvolution.newProfile)   // absolute, idempotent
-            //  (A): nothing to do; the lived profile was written with the intent at (1)
+        // nothing to do for the lived profile; it was written with the intent at (1)
         signalWriter.clear(tenantId, agentId)                            // (3) close the epoch  [R3] via writer
         s = stateService.transition(..., st -> st.withReflection(st.reflection().closeEpoch()))
             // (5) one write: pendingEvolution := null, lastTransitionAt := intent.at,
@@ -514,7 +423,7 @@ for agentId in effectiveDefaults.agentIds(tenantId) ∪ stateService.agentIds(te
     if r.pendingEvolution != null: continue                             // recovery failed above: never probe
 
     authored = agentRegistry.findById(agentId, tenantId)                 // empty → debug skip, ledger untouched
-    descriptor = LivedDescriptors.compose(authored, s)                    // [R2] (A): lived profile; (B): identity
+    descriptor = LivedDescriptors.compose(authored, s)                    // lived profile substituted
     if descriptor has no dispositionProfile: advance ledger via transition; continue
 
     signalWriter.drain(tenantId, agentId)                                // [X2] R2-03: coalesced activations reach the
@@ -585,9 +494,8 @@ for agentId in effectiveDefaults.agentIds(tenantId) ∪ stateService.agentIds(te
                  (no commit; signals keep decaying; no attention signal)   [R] rate bound, [X1] rc-scaled
     Evolved:  s = stateService.transition(..., st -> st.withReflection(
                       st.reflection().withPendingEvolution(intentId, e.newProfile, case, at = now))
-                      (A): .withLivedProfile(e.newProfile, fingerprint(authored)).withReauthor(null))
-                                                                          // (1) intent (+ (2) under A)
-              (B) profileStore.update(agentId, tenantId, e.newProfile)            // (2) absolute identity write
+                      .withLivedProfile(e.newProfile, fingerprint(authored)).withReauthor(null))
+                                                                          // (1) intent + (2) lived profile
               signalWriter.clear(tenantId, agentId)                               // (3) close the signal epoch
               s = stateService.transition(..., st -> st.withReflection(st.reflection().closeEpoch()))   // (5)
               s = flushAuditOutbox(s)                                             // (4) best effort, off the critical path
@@ -630,11 +538,10 @@ Without this, one agent's exception (for example an Eidos `DispositionValue` val
 - **Duplicates:** possible only from a crash between `store` and `remove`, and identifiable by `intent_id`. The guarantee is at-least-once.
 
 **[R] JPAF commit ordering** (revised in [R2]):
-1. intent, plus under (A) the lived profile and its fingerprint, in one `transition`;
-2. (B) only: absolute identity write;
-3. `clear`, which closes the signal epoch;
-4. `closeEpoch`: intent cleared, case moved to the outbox;
-5. outbox flush.
+1. intent + lived profile + fingerprint, in one `transition`;
+2. `clear`, which closes the signal epoch;
+3. `closeEpoch`: intent cleared, case moved to the outbox;
+4. outbox flush.
 
 Rev 2's original order was identity write → CBR → clear. A crash after the identity write and before `clear` makes the next reflection probe the *new* identity with the *old* counts, which can commit a spurious second transition. The intent guards against this, because the phase never probes while an intent exists. *[C2 correction, preserved]* The intent is never cleared in the same write as (1), only after `clear` has succeeded.
 
@@ -960,11 +867,6 @@ The integrator already owns displacement and `homeOffset`. This issue adds only 
 
 Both are persisted by `PersonalityStateService.toProperties` / `fromProperties` like the existing fields.
 
-**[C2] `pendingPromotions` (option (B) only; absent under (A)).** This is the durable intent D8's replay depends on. It lives on `PersonalityState`, not `FacetState`, because one intent covers every facet in one `updateFacets` call:
-- **Type.** `PendingPromotions(String intentId, Map<String, Integer> absoluteScores)`, or `null`. Keys are canonical AMPD facet names (eidos#239). Values are the absolute 0–100 target scores. Replay therefore needs neither baselines nor name derivation.
-- **Encoding.** Properties `pendingPromotion.id = <uuid>` and `pendingPromotion.score.<facet> = <int>`. `fromProperties` reads every key with the `pendingPromotion.score.` prefix. A missing `pendingPromotion.id` means no intent.
-- **Writes.** Set at step (1) and cleared at step (3), each inside `transition`. It therefore shares the state's lock, version and failure atomicity. The enumeration-survives-restart requirement guarantees replay after a restart.
-
 At each `closeHour` boundary:
 
 - If `|homeOffset| ≥ promoteFraction · dMax` (default 0.8 · 0.10 = 0.08) and `saturatedSince == null`, set `saturatedSince` to the boundary.
@@ -978,14 +880,9 @@ At each `closeHour` boundary:
 - `now − saturatedSince ≥ promoteDwell` (default 30 d)
 - `|promoted + homeOffset| ≤ promotionBudget` (default 0.20 on the 0–1 facet scale)
 
-The values are computed as follows:
-
-- *(B)*: `targetScore = round(100 · clamp01(baseline + homeOffset))` (Eidos AMPD scores are integer 0–100), and `delta = targetScore/100 − baseline`, the exact amount the identity write will apply. `baseline` here is the registry baseline, which already includes past promotions, so `promoted` is not added.
-- *(A)* *[C3]*: no `targetScore` and no rounding. `delta = clamp01(baseline + promoted + homeOffset) − (baseline + promoted)`, where `baseline` is the authored baseline and `promoted` is a lived component.
+The delta is computed as: `delta = clamp01(baseline + promoted + homeOffset) − (baseline + promoted)`, where `baseline` is the authored baseline and `promoted` is a lived component. No rounding.
 - **[S2] Facet-key contract: the identity owner owns it (structure R2-03).** The canonical AMPD facet names are the 13 title-case names already enforced by `AmpdFacetShift.VALID_FACETS`. Neocortex's `PersonalityFacet` constants and `PersonalityStateService` keys are the same names. eidos#239 makes Eidos the single owner of the contract: `AmpdFacet` canonicalises its name on construction and on deserialisation, rejects unknown names, and rejects duplicate facets in a descriptor. After that, `EidosCognitiveProfileBridge.titleCase` is a no-op guard, not a load-bearing step.
-  - *(A):* no facet write crosses the boundary (promotion moves `homeOffset` into `FacetState.promoted`), so the contract is read-only. #239 is hygiene, not a prerequisite.
-  - *(B):* `updateFacets` is keyed by **canonical AMPD names only**, and eidos#239 is a **hard prerequisite** of B. The rev-2 workaround (map each state key to whatever authored spelling `titleCase`s to it) is superseded: it put an identity-boundary contract in the consumer, and it fails silently when two authored spellings collide.
-  - Either way, a state facet with no authored counterpart has no baseline to promote into. It is skipped and logged at `FINE`.
+  No facet write crosses the boundary (promotion moves `homeOffset` into `FacetState.promoted`), so the contract is read-only. eidos#239 is hygiene, not a prerequisite. A state facet with no authored counterpart has no baseline to promote into. It is skipped and logged at `FINE`.
 
 **Why these defaults:** `dMax` is 0.10, so any promotion threshold above `dMax` is unreachable. Rev 1's 0.3 could never fire. Sustained near-saturation for a month is the TESSERA criterion: repeated states over a long period, not a transient. The 180-day `tauSetpoint` already treats `homeOffset` as lasting. Promotion makes it *identity*, which is not subject to setpoint decay. The cumulative budget caps lifetime identity drift per facet. Without it, re-saturation after each promotion would allow unbounded drift over years.
 
@@ -993,7 +890,7 @@ The values are computed as follows:
 
 Ordering is chosen so that every failure under-counts and never double-counts.
 
-**[S2] Under (A)**, one transition, with no identity write and no intent:
+One transition, with no identity write and no intent:
 
 ```
 s = stateService.transition(t, a, now, st -> {
@@ -1001,43 +898,17 @@ s = stateService.transition(t, a, now, st -> {
         c  = integrator.promotionCandidates(st, baselines(descriptorView), now)
         return st.applyPromotions(c)          // homeOffset -= delta, promoted += delta, saturatedSince := null
     })
-// [X1] no updateState: the committed version is pulled at the next read;
-//      resting = baseline + promoted + homeOffset, unchanged by promotion
+// no updateState: the committed version is pulled at the next read;
+// resting = baseline + promoted + homeOffset, unchanged by promotion
 journal / signal as below
 ```
 
-**Under (B)** (rev 2 with the [R] and [S2] amendments; **frozen** per §Open decision [X1]. *(B) delta for [X1] pull:* the `updateState` lines below are deleted. The reduced offset committed at (1) is already visible to every read before (2), which is what (1b) achieved):
+For facets blocked only by the budget ([R2] edge-triggered via `FacetState.cappedSince`):
+- `null → set`: journal `PersonalityPromotionCapped(...)`
+- `set → null`: journal `PersonalityPromotionUncapped(...)`
+- unchanged: nothing (a facet that stays capped journals once, not ~288×/day)
 
-```
-s = stateService.transition(..., st -> integrator.advance(st, now))
-if s.pendingPromotions non-empty:                             // recover an interrupted run
-    effectiveDefaults.updateState(snapshot(s))                // [S2] reduced offset visible first
-    profileStore.updateFacets(agent, tenant, pending absolute scores)   // idempotent, canonical keys (#239)
-    s = stateService.transition(..., st -> st.withPendingPromotions(empty))
-
-baselines = baselines(descriptorView)                         // gathered before the transition (fn is pure)
-s = stateService.transition(..., st -> {                      // [S3] candidates computed on the CURRENT state, inside fn
-        c = integrator.promotionCandidates(st, baselines, now)
-        return st.applyPromotions(c)            // (1) homeOffset -= delta, promoted += delta,
-    })                                          //     saturatedSince := null, pendingPromotions := c
-candidates = s.pendingPromotions                              // the committed candidates drive (2)
-if candidates non-empty:
-    effectiveDefaults.updateState(snapshot(s))                // (1b) [S2] publish the REDUCED offset before (2)
-    profileStore.updateFacets(agent, tenant, absolute scores) // (2) identity write → propagator → updateBase
-    s = stateService.transition(..., st -> st.withPendingPromotions(empty))   // (3) intent cleared
-    journal.record(PersonalityFacetPromoted(...)); signal PERSONALITY_EVOLVED (0.8)
-for facets blocked only by the budget: [R2] edge-triggered via FacetState.cappedSince, under both options:
-    null → set:  journal.record(PersonalityPromotionCapped(...))
-    set → null:  journal.record(PersonalityPromotionUncapped(...))
-    unchanged:   nothing (a facet that stays capped journals once, not ~288×/day)
-
-effectiveDefaults.updateState(snapshot(s))    // final publication (higher version)
-```
-
-**[S2] Publication order (structure R2-02).** Under (B), step (2) fires `AgentDescriptorUpdated`, and outside JTA (the in-memory registry) the propagator runs `updateBase(baseline + δ)` synchronously inside (2). `EffectiveCognitiveDefaults.recompute` carries the existing state snapshot across a base update. If the reduced snapshot had not already been published, derived cognition would compose `(baseline + δ) + h`, an **overshoot** of δ, until the final `updateState`. A failure in (3) or in the journal write would make that overshoot last until the next tick. Publishing the reduced snapshot at (1b) means the only possible transient is `baseline + (h − δ)`, an undershoot, which is consistent with D8. Under (A) the question does not arise: the base never changes and resting is continuous by construction.
-
-- **Continuity.** *[C2] Narrowed. [X1]: under pull, "(1b)" is simply the first read after (1).* **Persisted state** is continuous: `(baseline + delta) + (homeOffset − delta) = baseline + homeOffset`. **Derived cognition** under (B) has one bounded transient. Between (1b) and the propagator's `updateBase`, it composes `baseline + homeOffset − delta`, an undershoot of `delta` and never an overshoot. The undershoot lasts until the propagator runs: inside (2) outside JTA, at commit under `AFTER_SUCCESS`, or at the next replay if (2) throws. When (2) throws, the per-agent catch still leaves the reduced state published, because (1b) already ran. Under (A) there is one `transition` and one publication, so derived cognition sees no jump.
-- **Failure between (1) and (2).** The resting score is low by `delta` until the next run replays the pending absolute write. That is conservative: identity never overshoots.
+- **Continuity.** There is one `transition` and the derived view pulls it, so derived cognition sees no jump. **Persisted state** is continuous: `(baseline + delta) + (homeOffset − delta) = baseline + homeOffset`.
 - **No double count.** The identity write is absolute, and the state reduction happens before it.
 - **[R] Per-agent isolation.** The same try/catch / journal / continue contract as `DispositionEvolutionPhase` applies here. A promotion that fails for one agent cannot stop deformation or promotion for the rest of the tenant.
 - **[R] Bounded arithmetic.**
@@ -1132,11 +1003,10 @@ No signal is emitted for ordinary hourly `homeOffset` drift. It changes every ho
 | `TraitPressureSource.relevant` (default method) | cognition-api | SPI addition |
 | Promotion (`FacetState` fields, `promotionCandidates`, baselines) | cognition (`cognition.situational`) | state owner |
 | Promotion step, `@Priority(46)` | cognition (`SituationalDeformationPhase`) | |
-| `IdentityChangePropagator` | cognitive-eidos | absorbs #1080 *(B only)* |
-| **[S3]** *(A)* `LivedComposition`, `LivedProfile` | cognitive-index | the one "authored ⊕ lived" rule; replaces `EffectiveCognitiveDefaults.composeFacets` |
-| **[S3]** *(A)* `PersonalityStateSnapshot` + `LivedProfile livedProfile`, `FacetDisplacement.promoted` | cognitive-index | raw lived state; composed in `EffectiveCognitiveDefaults` |
-| **[S3]** *(A)* `EidosCognitiveProfileBridge.livedDescriptor(AgentDescriptor, LivedProfile)` | cognitive-eidos | `DispositionValue` ↔ `WeightedTerm`, delegates to `LivedComposition.profile` |
-| **[S3]** *(A)* `LivedDescriptors` | cognition (`cognition.personality`) | single Eidos-facing composer for the phase and the recorder |
+| `LivedComposition`, `LivedProfile` | cognitive-index | the one "authored ⊕ lived" rule; replaces `EffectiveCognitiveDefaults.composeFacets` |
+| `PersonalityStateSnapshot` + `LivedProfile livedProfile`, `FacetDisplacement.promoted` | cognitive-index | raw lived state; composed in `EffectiveCognitiveDefaults` |
+| `EidosCognitiveProfileBridge.livedDescriptor(AgentDescriptor, LivedProfile)` | cognitive-eidos | `DispositionValue` ↔ `WeightedTerm`, delegates to `LivedComposition.profile` |
+| `LivedDescriptors` | cognition (`cognition.personality`) | single Eidos-facing composer for the phase |
 | **[R]** `InteractionAppraised`, `InteractionPressureSource` | cognition (`cognition.personality`) | live valenced source; emitted by `CognitionCore.recordInteraction` |
 | **[R3]** `DispositionSignalWriter` | cognition (`cognition.personality`) | sole neocortex mutator of `DispositionSignalStore`; per-agent serialised |
 | **[R3]** `IsolatedTransactions` (port) | cognition-api | runtime-neutral REQUIRES_NEW |
@@ -1161,7 +1031,7 @@ No signal is emitted for ordinary hourly `homeOffset` drift. It changes every ho
 
 The Agency producers of the orchestrator are removed in agency#487, in the same change window.
 
-**Not deprecated:** `DispositionSignalStore`, `DispositionHealth`, `DispositionEvolution`. They remain the JPAF accumulator and evaluator (issue-126 D1, reaffirmed). **[S2]** Neocortex stops using `SignalValence`: `TraitActivation.valence` is removed. The Eidos type itself is Eidos's to keep or remove (eidos#237 comment). `DispositionProfileStore` becomes real (eidos#235).
+**Not deprecated:** `DispositionSignalStore`, `DispositionHealth`, `DispositionEvolution`. They remain the JPAF accumulator and evaluator (issue-126 D1, reaffirmed). **[S2]** Neocortex stops using `SignalValence`: `TraitActivation.valence` is removed. The Eidos type itself is Eidos's to keep or remove (eidos#237 comment). `DispositionProfileStore` is not called by neocortex (eidos#235 is not a prerequisite).
 
 ### [R] Production wiring (in scope; #1060 does not close without it)
 
@@ -1219,7 +1089,7 @@ All gates are wall-clock: reflection grid, interval, dwell, and integrator hours
 
 | Dependency | Kind | Effect if absent |
 |---|---|---|
-| casehubio/eidos#235: registry-backed `DispositionProfileStore` + `updateFacets` *[depends on R1-01]* | (B): **Hard.** Lands first, and must also preserve evolved fields across boot re-registration. (A): not required | (B): every identity change is discarded (NoOp) |
+| casehubio/eidos#235: registry-backed `DispositionProfileStore` + `updateFacets` | Not required | Neocortex does not call `DispositionProfileStore` |
 | **[C2]** Production `EffectiveCognitiveDefaults` producer and real `PersonalityStateSource` (Problem 5) | **In scope** (§Production wiring), not external | Correct evolution reaches nothing in production; evicted or restarted slots lose lived state |
 | #1063: scheduler starvation and restart tenant loss | **Hard for production effect** | Both phases are cadence-invariant (wall-clock grids with exact catch-up), so they are *correct* under any schedule. But they *never run* for busy deployments or unregistered tenants |
 | #1082: situational participant registration | **Hard for PID-5 promotion in production** | Without the participant there is no displacement, so `homeOffset` never saturates. **[R]** The state service, integrator, deformation phase and promotion are production-wired by this issue, and only the displacement source remains in #1082 |
@@ -1228,7 +1098,7 @@ All gates are wall-clock: reflection grid, interval, dwell, and integrator hours
 | casehubio/eidos#237: fractional activation weights | Not blocking | Integer truncation biases low counts; the reflection grid limits the damage |
 | **[R2]** casehubio/eidos#241: signal-store concurrency (atomic upsert, bulk decay, `REQUIRES_NEW`, in-memory races and keys) | Not blocking **[R3]** | Neocortex's own writers are serialised per agent by `DispositionSignalWriter`, so a single-instance deployment has no lost updates. #241 covers multi-instance (#1104) and non-neocortex writers. The round-2 "only under-counts" rationale is withdrawn: under normalisation, a lost increment can *cause* a swap |
 | **[X1]** casehubio/eidos#242: swap-criterion dead zone | Not blocking | Near-balanced busy input alternates the JPAF type at the rc-scaled rate bound (§[X1] Dynamics). One-sided and leaning input is stable without it |
-| **[S2]** casehubio/eidos#239: canonical `AmpdFacet` names | **Hard under (B)**; hygiene under (A) | (B): `updateFacets` keyed by an uncanonicalised name appends a duplicate facet or misses the stored spelling |
+| **[S2]** casehubio/eidos#239: canonical `AmpdFacet` names | Hygiene | No facet write crosses the boundary |
 
 **What #1060 closes:** the structural defect. Evolution is evaluated on a durable wall-clock cadence. Its result is committed to one store of record, which R1-01 chooses. It reaches `EffectiveCognitiveDefaults` through one path for both families. *[C2]* That path exists in production only because this issue also delivers the `EffectiveCognitiveDefaults` producer and a real `PersonalityStateSource` (Problem 5, §Production wiring).
 
@@ -1265,17 +1135,13 @@ All gates are wall-clock: reflection grid, interval, dwell, and integrator hours
    - *(B)*: `delta` matches integer rounding exactly. *(A)* *[C3]*: `delta` equals the clamped transfer exactly, with no rounding.
    - Continuity: the resting facet is identical before and after promotion.
    - Baselines replace the hard-coded 0.5 in clamping.
-4. **`SituationalDeformationPhase` promotion tests** *[(B) as written; (A) per the [C2] option table]*:
-   - The ordering persist(intent) → `updateFacets` → persist(clear).
-   - Crash recovery: a pending intent is replayed idempotently on the next run.
-   - No double count when the identity write is replayed.
-5. **`IdentityChangePropagator` tests** *[(B) evolution path; under (A), non-evolution registry updates only]*:
-   - `AgentDescriptorUpdated` → `updateBase` with the current descriptor's view.
-   - Not invoked on rollback (`AFTER_SUCCESS`).
-6. **Integration** (in-memory Eidos registry and stores, synthetic valenced `RelationshipRecorded`):
-   - Events → activations → reflection → `Evolved` → registry descriptor changed → `EffectiveCognitiveDefaults.forAgent` reflects the new dominant function.
+4. **`SituationalDeformationPhase` promotion tests:**
+   - Promotion is one `transition`, with no `DispositionProfileStore` interaction and no `pendingPromotions`.
+   - No double count.
+5. **Integration** (in-memory Eidos registry and stores, synthetic valenced `RelationshipRecorded`):
+   - Events → activations → reflection → `Evolved` → `PersonalityState.livedProfile` changed → `EffectiveCognitiveDefaults.forAgent` reflects the new dominant function.
    - A following simulated `CognitionCore` tick with a registry-sourced descriptor does **not** revert it.
-   - PID-5: sustained displacement over simulated weeks → saturation → promotion → registry `ampdFacets` updated → effective facet continuous across the promotion.
+   - PID-5: sustained displacement over simulated weeks → saturation → promotion → `FacetState.promoted` updated → effective facet continuous across the promotion.
    - **[R]** Uses the real `DefaultDispositionHealth`/`DefaultDispositionEvolution`, not mocks. `PersonalityEvolutionOrchestratorTest` mocks both, so "parity" with it specifies orchestration only.
 7. **[R] CDI production-wiring test (`@QuarkusTest`).** It must show all of the following:
    - `EffectiveCognitiveDefaults` resolves, and its `PersonalityStateSource` is `PersonalityStateService`.
@@ -1301,15 +1167,13 @@ All gates are wall-clock: reflection grid, interval, dwell, and integrator hours
 10. **[S2] Structure round-2 tests:**
     - **Interleaving (R2-01):** a participant tick is latched between the deformation phase's load and its commit. Afterwards, `promoted + homeOffset` equals the pre-promotion offset plus the tick's own drift, with no double count and no lost `promoted`.
     - **First-sight race:** two concurrent first `read`s of a new agent create exactly one node.
-    - **Publication order (R2-02, option B):** sample `restingFor` after every step of the promotion transaction, including with (3) forced to throw. It never exceeds the pre-promotion resting score.
+    - **Continuity (R2-02):** `restingFor` sampled before and after the promotion `transition` are equal to 1e-9 for every facet.
     - **Ledger across restart (R2-06):** first sight, then a restart at 0.5 × `reflectionPeriod`, then another restart. The reflection fires one period after the *original* first sight.
     - **Single subgraph (R2-07):** concurrent first use by the participant and `DispositionEvolutionPhase` for a new tenant yields exactly one `PERSONALITY_STATE` subgraph.
     - **No valence (R2-04):** `TraitActivation` has no valence component. A NEGATIVE relationship increments the auxiliary's count, never decrements the dominant's.
-    - **Facet keys (R2-03, option B):** `updateFacets` is called only with names in the canonical AMPD set.
 11. **[S3] Structure round-3 tests:**
-    - *(A)* **One composer (R3-03):** the phase's probed descriptor and `forAgent()` expose the same profile for: no lived profile, a matching lived profile, and a stale lived profile. **[X1]** The recorder's targets are the authored dominant and auxiliary in all three cases (D23).
-    - *(A)* **Authored edits (R3-02):** an edit after a transition makes readers use the authored profile at once. **[R3]** The lived profile turns dormant, not deleted. It reactivates on revert, and a mismatch held for one period confirms once (§[S3] Authored edits tests). An added authored term is recordable. Unchanged YAML re-registration keeps the lived profile. A facet re-authoring keeps `promoted` over the new baseline.
-    - *(B)* **Candidates on current state (R3-04):** a participant tick that lowers `|homeOffset|` below the threshold between the advance `transition` and the promotion `transition` yields no promotion.
+    - **One composer (R3-03):** the phase's probed descriptor and `forAgent()` expose the same profile for: no lived profile, a matching lived profile, and a stale lived profile. The recorder's targets are the authored dominant and auxiliary in all three cases (D23).
+    - **Authored edits (R3-02):** an edit after a transition makes readers use the authored profile at once. The lived profile turns dormant, not deleted. It reactivates on revert, and a mismatch held for one period confirms once (§[S3] Authored edits tests). An added authored term is recordable. Unchanged YAML re-registration keeps the lived profile. A facet re-authoring keeps `promoted` over the new baseline.
 12. **[R2] Robustness round-2 tests:**
     - **Exactly-once decay (R2-03):** `probe` throws on 10 consecutive runs within one period. Counts are decayed exactly once, the ledger advances with `Failed`, and one `DispositionEvolutionFailed` is journaled. A failing `decayedThrough` transition (MindMap down) applies no decay at all.
     - **Recovery and outbox (R2-04):**
@@ -1325,12 +1189,9 @@ All gates are wall-clock: reflection grid, interval, dwell, and integrator hours
       - **[X1] Reversed (D23).** After a lived `TI-NE → NE-TI` swap, a NEGATIVE interaction increments the authored auxiliary `ne`.
       - The second transition's CBR case has `old_dominant = ne`.
       - Promotion with authored 0.85, promoted 0.10 and `homeOffset` 0.09 promotes 0.05 and leaves 0.04 in `homeOffset`.
-    - *(A)* **Continuity (R2-01):** `restingFor` is sampled immediately before and after the promotion `transition`. The values are equal to 1e-9 for every facet. The JPAF analogue: **[X1]** the first `forAgent()` read after the commit of step (1) shows the new type label; every read before it shows the old one; and no later step changes it.
-    - **Per-option replacements for items 4 and 6.**
-      - *(A)* Item 4: the promotion is one `transition`, with no `DispositionProfileStore` interaction (the phase has no such injection point under (A)) and no `pendingPromotions`.
-      - *(A)* Item 6: assert `PersonalityState.livedProfile`, `FacetState.promoted` and `forAgent()`, never registry `dispositionProfile`/`ampdFacets`.
-      - *(B)* Items 4 and 6 as written.
-      - Item 8 is unchanged and must pass under both options.
+    - **Continuity (R2-01):** `restingFor` is sampled immediately before and after the promotion `transition`. The values are equal to 1e-9 for every facet. The JPAF analogue: the first `forAgent()` read after the commit of step (1) shows the new type label; every read before it shows the old one; and no later step changes it.
+    - Item 4: the promotion is one `transition`, with no `DispositionProfileStore` interaction and no `pendingPromotions`.
+    - Item 5: assert `PersonalityState.livedProfile`, `FacetState.promoted` and `forAgent()`, never registry `dispositionProfile`/`ampdFacets`.
     - **Budget invariant (R1-17):** `DynamicsConfig` with `promotionBudget = 0.05`, `promoteFraction = 0.8`, `dMax = 0.10` is rejected.
     - **Capped edge (R2-08):** a facet that stays capped for 48 simulated hours journals `PersonalityPromotionCapped` exactly once, and `PersonalityPromotionUncapped` once on exit.
     - **Inert input (R2-09):** with mood disabled, there is one startup WARN, the `personality.signal.irrelevant{interaction}` counter increments, and one `DispositionInputInert` is journaled per inert episode.
@@ -1388,7 +1249,7 @@ See `decisions.md`. *[C3: complete index]*
 | D29 | Freshness on a quantised composition version (amends D25) | [X2] |
 | D30 | D23 precondition on Eidos parameters; reversals observed; **[X3]** oscillation = reversal streak ≥ 2 at the bound (amends D23) | [X2], [X3] |
 
-The store-of-record choice (R1-01) is deliberately not a numbered decision until the human makes it.
+D31: Store of record for lived personality: option (A), neocortex-owned. Decided 2026-12-06.
 
 ## References
 
