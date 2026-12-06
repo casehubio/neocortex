@@ -249,8 +249,10 @@ decisions:
       emotional_diversity: 0.3  # shame, resentment partially covered elsewhere
       network_density: 0.6      # Cristina↔Diego edge, not just Frida↔Cristina
     composite: 0.64
+    corpus_boost: 0.15         # defense_mechanisms + theory_of_mind + relationships
+    adjusted_composite: 0.79
     verdict: INCLUDE
-    reason: "Above threshold — fills an 18-year gap, completes the betrayal arc"
+    reason: "Above threshold — fills an 18-year gap, completes the betrayal arc, corpus boost from 3 weak dimensions"
 
   - topic: "Gift-giving as attachment behavior"
     source: gaps.yaml
@@ -265,6 +267,8 @@ decisions:
       emotional_diversity: 0.0
       network_density: 0.1
     composite: 0.27
+    corpus_boost: 0.0
+    adjusted_composite: 0.27
     verdict: OMIT
     reason: "Below threshold — the pattern is real but doesn't serve enough dimensions"
 ```
@@ -277,7 +281,9 @@ decisions:
 | 0.35–0.55 | **AUTHOR'S DISCRETION** — Include if it fits naturally; don't force it |
 | < 0.35 | **OMIT** — Not worth the word investment |
 
-These thresholds are initial values calibrated against the first adversarial review results (5 biographies, ~30 findings). Adjust as the corpus grows.
+These thresholds were validated on the Frida Kahlo biography (#1302): 22 findings produced 8 INCLUDE (36%), 13 DISCRETION (59%), 1 OMIT (5%). The selectivity is appropriate — the pipeline catches important gaps without accepting everything.
+
+**Corpus coverage boost:** When a gap serves a dimension that is THIN or ADEQUATE across the corpus (per the coverage matrix), the Judge adds +0.05 to the composite per weak dimension served, up to +0.15 max. This ensures the corpus doesn't share the same blind spots. During validation, the boost elevated 3 items from DISCRETION to INCLUDE — all serving genuinely weak dimensions (defense mechanisms, theory of mind, relationships).
 
 #### Step 4: Author appeals (optional)
 
