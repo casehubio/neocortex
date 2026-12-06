@@ -1047,6 +1047,7 @@ def create_cross_tier_edges(nodes: list[dict]) -> list[dict]:
     return edges
 
 
+# DEPRECATED — pairwise dedup replaced by cluster-based approach. Kept for test compatibility.
 LLM_DEDUP_SYSTEM = """You are a knowledge graph deduplication expert. For each pair of goals, classify as:
 - DUPLICATE: same goal expressed differently — should be merged
 - RELATED: connected goals but distinct — should NOT be merged
@@ -1073,7 +1074,7 @@ Each merge_group lists the indices of goals that should be merged into one. Goal
 
 
 def build_dedup_batches(near_misses: list[dict], batch_size: int = 20) -> list[list[dict]]:
-    """Split near-miss pairs into batches for LLM classification."""
+    """Deprecated — superseded by cluster_near_misses. Kept for test compatibility."""
     if not near_misses:
         return []
     batches = []
@@ -1141,37 +1142,14 @@ def cluster_near_misses(near_misses: list[dict], nodes: list[dict],
 
 
 def _parse_json_response(text: str) -> dict | None:
-    """Extract the first valid JSON object from an LLM response.
-
-    Handles cases where the LLM produces text before/after the JSON,
-    or multiple JSON objects (takes the first one with merge_groups).
-    """
-    start = text.find('{')
-    if start < 0:
-        return None
-    depth = 0
-    for i in range(start, len(text)):
-        if text[i] == '{':
-            depth += 1
-        elif text[i] == '}':
-            depth -= 1
-            if depth == 0:
-                try:
-                    result = json.loads(text[start:i + 1])
-                    if 'merge_groups' in result or 'verdicts' in result:
-                        return result
-                except json.JSONDecodeError:
-                    pass
-                start = text.find('{', i + 1)
-                if start < 0:
-                    return None
-                depth = 0
-                i = start - 1
+    """Deprecated — delegates to llm_utils.parse_json_response."""
+    from llm_utils import parse_json_response
+    return parse_json_response(text)
     return None
 
 
 def union_find_merge(verdicts: list[dict]) -> list[list[str]]:
-    """Merge DUPLICATE pairs transitively via union-find."""
+    """Deprecated — superseded by cluster-based dedup. Kept for test compatibility."""
     parent = {}
 
     def find(x):

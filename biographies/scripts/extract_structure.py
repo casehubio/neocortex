@@ -22,6 +22,7 @@ import sys
 import time
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
 from coverage import load_registry, check_node_coverage, check_memory_coverage, format_report
 from pipeline_state import atomic_write, clamp_confidence
 
@@ -325,7 +326,7 @@ def infer_cross_passage_edges(client, all_entities, all_memories, edge_dedup, to
 
 def call_llm(client, system_prompt, passage_text, candidates_text, chunk_name,
              entity_context=None, user_prompt=None):
-    """Make a single focused LLM call and parse JSON response."""
+    """Make a single focused LLM call with retry and robust JSON parsing."""
     if user_prompt is None:
         sections = [f"Passage:\n\n{passage_text}\n\n---"]
         sections.append(f"NLP candidate entities:\n{candidates_text if candidates_text else '  (none)'}")
@@ -335,17 +336,10 @@ def call_llm(client, system_prompt, passage_text, candidates_text, chunk_name,
         user_prompt = '\n\n'.join(sections)
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=4096,
-            system=system_prompt,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            return json.loads(text[start:end])
+        text = call_llm_with_retry(client, model_id(), system_prompt, user_prompt,
+                                   max_tokens=4096)
+        result = parse_json_response(text)
+        return result if result else {}
     except Exception as e:
         print(f"    Warning: {chunk_name} failed: {e}", file=sys.stderr)
     return {}
@@ -565,46 +559,10 @@ def run_convergence(args):
 
         time.sleep(0.2)
 
-    traits_assigned = assign_default_traits(structure.get('entities', []))
-    if traits_assigned:
-        print(f"  Default traits assigned to {traits_assigned} entities")
-        atomic_write(args.output, structure)
-
     print(f"\nConvergence extraction complete:")
     print(f"  NEW_ENTITIES={total_new_entities}")
     print(f"  NEW_EDGES={total_new_edges}")
     print(f"  NEW_MEMORIES={total_new_memories}")
-
-
-DEFAULT_TRAITS_BY_TYPE = {
-    'person': ['Personable'],
-    'project': ['Projectlike'],
-    'place': ['Locatable'],
-    'goal': ['Goallike'],
-    'organisation': ['Organisational'],
-    'activity': ['Eventlike', 'Temporal'],
-    'concept': [],
-}
-
-
-def assign_default_traits(entities):
-    """Backfill default traits on entities that the LLM didn't assign any.
-
-    Accepts a dict (keyed by name) or a list of entity dicts.
-    """
-    items = entities.values() if isinstance(entities, dict) else entities
-    assigned = 0
-    for ent in items:
-        etype = ent.get('type', 'concept')
-        defaults = DEFAULT_TRAITS_BY_TYPE.get(etype, [])
-        if not defaults:
-            continue
-        existing = ent.get('traits', [])
-        if existing:
-            continue
-        ent['traits'] = list(defaults)
-        assigned += 1
-    return assigned
 
 
 FIRST_EXISTENCE_LABELS = {
@@ -825,9 +783,25 @@ def main():
 
     derive_temporal_from_lifecycle(all_entities)
 
-    traits_assigned = assign_default_traits(all_entities)
-    if traits_assigned:
-        print(f"  Default traits assigned to {traits_assigned} entities")
+    print("\nPhase 1 quality gate (advisory)...")
+    gate_warnings = 0
+    for ent in all_entities.values():
+        etype = ent.get('type', 'concept')
+        name = ent.get('name', '?')
+        has_edge = any(e.get('source', '').lower() == name.lower() or e.get('target', '').lower() == name.lower() for e in edge_dedup.values())
+        if etype == 'person' and not has_edge:
+            print(f"  WARN: PERSON '{name}' has no edges", file=sys.stderr)
+            gate_warnings += 1
+        if etype == 'goal' and not ent.get('goal_horizon') and not ent.get('goal_status'):
+            print(f"  WARN: GOAL '{name}' missing horizon and status", file=sys.stderr)
+            gate_warnings += 1
+        if etype == 'activity' and not ent.get('valid_from'):
+            print(f"  WARN: ACTIVITY '{name}' missing valid_from", file=sys.stderr)
+            gate_warnings += 1
+    if gate_warnings:
+        print(f"  Phase 1 quality gate: {gate_warnings} warnings")
+    else:
+        print("  Phase 1 quality gate: PASS")
 
     registry_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'field-registry.yaml')
     entity_list = list(all_entities.values())

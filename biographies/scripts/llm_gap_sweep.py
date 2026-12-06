@@ -18,6 +18,7 @@ import sys
 import time
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
 
 SYSTEM_PROMPT = """You are an entity extraction specialist. You will be given a passage of biographical text and a list of entities already identified by NLP tools.
 
@@ -39,7 +40,8 @@ Respond with JSON only: {"new_entities": [...]}
 If no new entities found: {"new_entities": []}"""
 
 
-def sweep_passage(client, passage: dict, known_entities: list[str]) -> list[dict]:
+def sweep_passage(client, passage: dict, known_entities: list[str],
+                  report: ExtractionReport) -> list[dict]:
     """Ask LLM to find entities NLP missed in one passage."""
     entity_list = ', '.join(known_entities[:50]) if known_entities else '(none found)'
 
@@ -54,21 +56,18 @@ Entities already identified by NLP in this passage: {entity_list}
 What entities are mentioned in this passage that are NOT in the list above?"""
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=1000,
-            system=SYSTEM_PROMPT,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            result = json.loads(text[start:end])
-            return result.get('new_entities', [])
+        text = call_llm_with_retry(client, model_id(), SYSTEM_PROMPT, user_prompt,
+                                   max_tokens=1000)
+        result = parse_json_response(text)
+        if result:
+            entities = result.get('new_entities', [])
+            report.record_success(passage['id'])
+            return entities
+        report.record_success(passage['id'])
+        return []
     except Exception as e:
-        print(f"  Warning: failed on {passage['id']}: {e}", file=sys.stderr)
-    return []
+        report.record_failure(passage['id'], e)
+        return []
 
 
 def main():
@@ -91,11 +90,12 @@ def main():
         for pid in ent.get('passages', []):
             entities_by_passage.setdefault(pid, []).append(ent['canonical'])
 
+    report = ExtractionReport('Gap Sweep')
     all_new = []
     for i, passage in enumerate(passages):
         known = entities_by_passage.get(passage['id'], [])
         print(f"  [{i+1}/{len(passages)}] {passage['id']}: {passage['section'][:40]}... ({len(known)} known entities)")
-        new_entities = sweep_passage(client, passage, known)
+        new_entities = sweep_passage(client, passage, known, report)
         for ne in new_entities:
             ne['source_passage'] = passage['id']
         all_new.extend(new_entities)
@@ -105,6 +105,7 @@ def main():
         'stats': {
             'passages_scanned': len(passages),
             'new_entities_found': len(all_new),
+            'failed_passages': len(report.failed),
         },
         'new_entities': all_new,
     }
@@ -112,6 +113,7 @@ def main():
     with open(args.output, 'w') as f:
         json.dump(output, f, indent=2)
 
+    report.print_summary()
     print(f"\nGap sweep complete: {len(all_new)} new entities found across {len(passages)} passages")
     print(f"Output: {args.output}")
 

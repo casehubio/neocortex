@@ -17,6 +17,7 @@ import sys
 import time
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response, ExtractionReport
 from coverage import load_registry, check_enrichment_coverage, format_report
 from pipeline_state import atomic_write
 
@@ -117,10 +118,20 @@ If none present, explain why: "no_distortions_justification": "..."
 - habituation_score: 0.0-1.0 (1.0 = completely novel)
 - echoes: what prior experiences this echoes (comma-separated descriptions)
 
+### 9b. Trait Assignment
+List any traits that should be assigned to entities mentioned in this passage based on what the passage reveals:
+Format: [{"entity": "entity name", "trait": "Personable|Locatable|Eventlike|Goallike|Reviewable|Temporal", "properties": {"role": "artist", "occupation": "painter"}}]
+Only include when the passage provides clear evidence for trait assignment. Omit if no traits are revealed.
+
 ### 10. CAPS Input Activation [0.0-1.0 per activated node]
 Which CAPS input nodes does this experience activate?
 Categories: Relationship (trust_offered, trust_betrayed, intimacy_available, rejection, relationship_loss, social_support), Threat (criticism_received, social_threat, physical_threat, psychological_threat, abandonment_threat), Achievement (achievement_opportunity, failure_experienced, skill_challenge, recognition_received), Social (group_inclusion, group_exclusion, social_comparison, authority_present, norm_violation_observed), Resource (resource_scarcity, resource_abundance, loss_experienced, gain_experienced), Autonomy (choice_available, choice_restricted, agency_granted, agency_denied, novelty_encountered, routine_established)
 Format: {"trust_betrayed": 0.9, "social_threat": 0.5}
+
+### 10b. CAPS Expected Outputs
+Given the CAPS input activations above, list the CAPS mediating/output nodes you would expect to activate:
+Format: ["punishment_expectation", "behavioral_inhibition", "fight_response"]
+Valid output nodes: reward_expectation, punishment_expectation, behavioral_activation, behavioral_inhibition, fight_response, flight_response, freeze_response, approach_motivation, avoidance_motivation, autonomic_activation
 
 ### 11. Goal Impact
 - goal_impacts: [{"goal": "goal name", "relationship": "blocks|enables|contributes-to|requires", "urgency_delta": 0.0-1.0, "state_change": "active|blocked|completed|dormant|abandoned" or null}]
@@ -176,7 +187,7 @@ Respond with JSON: {"enrichments": [{"memory_index": 0, "pad": {...}, "pad_justi
 
 
 def enrich_single_memory(client, passage_text, memory):
-    """Apply cognitive checklist to one memory."""
+    """Apply cognitive checklist to one memory with retry and robust parsing."""
     mem_type = memory.get('event_type', memory.get('domain', 'experience'))
     user_prompt = f"""Context:
 
@@ -191,17 +202,10 @@ Apply the cognitive enrichment checklist to this memory.
 Respond with a single JSON object (not wrapped in "enrichments")."""
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=4096,
-            system=CHECKLIST_PROMPT,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            return json.loads(text[start:end])
+        text = call_llm_with_retry(client, model_id(), CHECKLIST_PROMPT, user_prompt,
+                                   max_tokens=4096)
+        result = parse_json_response(text)
+        return result
     except Exception as e:
         print(f"    Warning: enrichment failed: {e}", file=sys.stderr)
     return None
@@ -261,7 +265,8 @@ def apply_enrichment(memory, enrichment):
                       'habituation', 'caps_inputs', 'caps_expected_outputs',
                       'goal_impacts', 'relationship', 'gut_feeling', 'temporal_period',
                       'belief_extraction', 'expectation_violation',
-                      'caps_training_labels', 'belief_entrenchment'):
+                      'caps_training_labels', 'belief_entrenchment',
+                      'trait_assignment'):
         if extra_key in enrichment:
             memory[extra_key] = enrichment[extra_key]
     pad = enrichment.get('pad', {})

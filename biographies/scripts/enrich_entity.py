@@ -20,6 +20,7 @@ import sys
 import time
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response
 from pipeline_state import atomic_write, clamp_confidence
 
 DRIVES_CAPS_SYSTEM = """You are a cognitive psychologist assessing an entity's motivational drives and situational activation patterns from biographical data.
@@ -51,7 +52,17 @@ Valid input node IDs (use ONLY these):
 
 Format: [{"pattern": "betrayal → trust_violation → AUTONOMY_ASSERTION", "frequency": 3, "confidence": 0.87, "input_activations": {"betrayal": 0.9, "abandonment": 0.6}}]
 
-Respond with JSON only: {"drive_baselines": {...}, "caps_patterns": [...]}"""
+### 3. Entity Identity (for person entities only)
+Canonical identity record for the entity-token module:
+- canonical_name: full canonical name
+- pronouns: "she/her" | "he/him" | "they/them" | other
+- preferred_forms: list of forms the subject uses (e.g., ["Frida", "Kahlo", "Frida Kahlo"])
+- aliases: list of all known name variants
+- role_description: one-sentence role description
+Format: {"canonical_name": "...", "pronouns": "...", "preferred_forms": [...], "aliases": [...], "role_description": "..."}
+Omit for non-person entities.
+
+Respond with JSON only: {"drive_baselines": {...}, "caps_patterns": [...], "entity_identity": {...}}"""
 
 GOALS_RELATIONS_SYSTEM = """You are a cognitive psychologist assessing an entity's goal system and relationship dynamics from biographical data.
 
@@ -198,19 +209,12 @@ Neighbours: {', '.join(neighbours[:20])}"""
 
 
 def call_llm(client, system_prompt, user_prompt, chunk_name, entity_name):
-    """Make a single focused LLM call and parse JSON response."""
+    """Make a single focused LLM call with retry and robust JSON parsing."""
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=4096,
-            system=system_prompt,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            return json.loads(text[start:end])
+        text = call_llm_with_retry(client, model_id(), system_prompt, user_prompt,
+                                   max_tokens=4096)
+        result = parse_json_response(text)
+        return result if result else {}
     except Exception as e:
         print(f"    Warning: {chunk_name} failed for {entity_name}: {e}", file=sys.stderr)
     return {}
@@ -332,6 +336,7 @@ def main():
                 'relationship_cognitive_state': result.get('relationship_cognitive_state'),
                 'motivation_taxonomy': result.get('motivation_taxonomy'),
                 'cognitive_schemas': result.get('cognitive_schemas'),
+                'entity_identity': result.get('entity_identity'),
                 'synthesis_pass': args.pass_num,
             }
 
