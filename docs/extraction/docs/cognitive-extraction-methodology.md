@@ -95,6 +95,51 @@ To keep goal counts manageable:
 | Memories | 150–400+ | — |
 | Edges | 200–500+ | — |
 
+### 0.7 Adversarial Gap Review
+
+After authoring (or expanding) a biography, run an adversarial gap review before pipeline extraction. The pipeline cannot extract what the source doesn't contain — gaps here become permanent holes in the cognitive model.
+
+**Author's omissions manifest:** The authoring agent produces the biography AND a companion file `omissions.yaml` listing what was deliberately excluded and why. This is not optional — the act of authoring involves hundreds of scope decisions, and those decisions are lost the moment the agent finishes unless captured.
+
+```yaml
+# omissions.yaml — authored alongside biography.md
+omissions:
+  - topic: "Relationship with sister Cristina after Diego's affair"
+    reason: "Insufficient source material for internal states — only external events documented"
+    cognitive_impact: "Missing betrayal-processing, sibling rivalry, trust repair"
+    recommendation: "SHOULD ADD if source material can be found or inferred"
+
+  - topic: "Daily routine 1945-1950"
+    reason: "Sources disagree on this period, drug dependency makes accounts unreliable"
+    cognitive_impact: "Missing habituation dimension for late period"
+    recommendation: "NICE TO HAVE — earlier routine passage partially covers"
+```
+
+**Two-pass review:**
+
+1. **First pass** (after initial authoring): The adversarial reviewer reads the biography AND `omissions.yaml`. It challenges the author's justifications ("you said insufficient source material, but the following passages in the biography itself contain enough for inference: ...") and identifies gaps the author didn't even notice — blind spots not in the manifest.
+2. **Second pass** (after fixes): Catch what the fixes introduced or missed. This is the quality gate — if the second pass finds only NICE TO HAVE items, the biography is ready for extraction.
+
+**What the reviewer assesses:**
+
+| Category | What to look for |
+|----------|-----------------|
+| **Missing life periods** | Years, decades, or phases of life unaccounted for. For fictional characters: canonical scenes or arcs absent from the source. |
+| **Missing relationships** | Important people not covered or mentioned only in passing. Name specific people and what their inclusion adds. |
+| **Thin cognitive dimensions** | Which of the 15 §0.2 dimensions lack sufficient source material for RICH (not token) extraction? |
+| **Missing psychological patterns** | Recurring coping mechanisms, cognitive errors, relationship patterns, emotional regulation strategies, or belief systems that drive behavior but aren't articulated. |
+| **Missing contradictions** | Internal tensions between stated values and behavior, between competing drives, between self-perception and others' perception. |
+
+**Verdict per gap:**
+
+| Rating | Meaning |
+|--------|---------|
+| **SHOULD ADD** | Would materially improve the cognitive model. Author must address or justify omitting. |
+| **NICE TO HAVE** | Adds depth but not critical. Author's discretion. |
+| **CORRECTLY OMITTED** | The biography is right to exclude this — reviewer explains why. |
+
+**The reviewer must be adversarial.** Assume the author was lazy or uninformed. "Missing relationship material" is useless feedback. "Missing the Frida-Cristina relationship after the affair with Diego — the most psychologically complex sibling dynamic in the corpus" is actionable.
+
 ---
 
 ## Foundational Principles
