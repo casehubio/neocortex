@@ -14,7 +14,7 @@ This section applies to **LLM-authored** biographies (fictional characters, synt
 
 ### 0.1 Passage Architecture
 
-The source document is a markdown file structured as numbered sections with `---` separators. Each section becomes one passage after chunking. Aim for **15–25 passages** of **300–600 words** each, totaling 8,000–15,000 words.
+The source document is a markdown file structured as numbered sections with `---` separators. Each section becomes one passage after chunking. Aim for **at least 15 passages** of **300–600 words** each, totaling **at least 8,000 words**. There is no upper limit — if a subject's life warrants 30 passages and 20,000 words, write them. Every passage that covers a distinct episode or dimension adds extraction value. The constraint is depth per passage (don't pad), not total volume.
 
 **Chronological spine:** Passages follow the subject's life chronologically. Each passage covers a coherent period, episode, or thematic strand — not a calendar year. A decade of quiet routine is one passage; a single crisis day can be its own passage.
 
@@ -86,14 +86,14 @@ To keep goal counts manageable:
 - Avoid restating the same aspiration in different words across passages — the pipeline will extract each restatement as a separate goal
 - Use consistent language when referring to the same aspiration in different life periods
 
-**Target volumes after full pipeline (including dedup):**
+**Indicative volumes after full pipeline (including dedup).** These are descriptive ranges from existing corpora, not targets to constrain toward. A richer biography produces more of everything — that's correct, not a problem. The only metric that signals an extraction problem is the goal-to-passage ratio: more than ~4 goals per passage suggests the extraction is hallucinating goals rather than finding them.
 
-| Metric | Target | Acceptable range |
-|--------|--------|-----------------|
-| Nodes | 80–150 | 60–200 |
-| Goals | 40–60 | 30–80 |
-| Memories | 150–300 | 100–400 |
-| Edges | 200–400 | 150–500 |
+| Metric | Typical range | Watch for |
+|--------|--------------|-----------|
+| Nodes | 80–200+ | — |
+| Goals | 40–80 | >4 per passage suggests over-generation |
+| Memories | 150–400+ | — |
+| Edges | 200–500+ | — |
 
 ---
 
