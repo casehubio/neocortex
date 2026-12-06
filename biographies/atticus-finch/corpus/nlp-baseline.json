@@ -1,0 +1,5566 @@
+{
+  "stats": {
+    "total_entities": 93,
+    "total_temporal": 34,
+    "total_noun_chunks": 1271,
+    "by_type": {
+      "place": 17,
+      "person": 40,
+      "organisation": 20,
+      "unknown": 10,
+      "group": 3,
+      "activity": 1,
+      "work-of-art": 2
+    },
+    "by_tier": {
+      "central": 14,
+      "supporting": 33,
+      "peripheral": 46
+    }
+  },
+  "entities": {
+    "atticus": {
+      "canonical": "Atticus",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 113,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ],
+      "aliases": [
+        "Atticus"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1676,
+          "end_char": 1683
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2021,
+          "end_char": 2028
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2194,
+          "end_char": 2201
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 2796,
+          "end_char": 2803
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3034,
+          "end_char": 3041
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3212,
+          "end_char": 3219
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3320,
+          "end_char": 3327
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3583,
+          "end_char": 3590
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3687,
+          "end_char": 3694
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4008,
+          "end_char": 4015
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4793,
+          "end_char": 4800
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5040,
+          "end_char": 5047
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5771,
+          "end_char": 5778
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6147,
+          "end_char": 6154
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6514,
+          "end_char": 6521
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6624,
+          "end_char": 6631
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6866,
+          "end_char": 6873
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7183,
+          "end_char": 7190
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8159,
+          "end_char": 8166
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8635,
+          "end_char": 8642
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8985,
+          "end_char": 8992
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10013,
+          "end_char": 10020
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10126,
+          "end_char": 10133
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11187,
+          "end_char": 11194
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11252,
+          "end_char": 11259
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11602,
+          "end_char": 11609
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12063,
+          "end_char": 12070
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12852,
+          "end_char": 12859
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13445,
+          "end_char": 13452
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13820,
+          "end_char": 13827
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14207,
+          "end_char": 14214
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14438,
+          "end_char": 14445
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14632,
+          "end_char": 14639
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15358,
+          "end_char": 15365
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15734,
+          "end_char": 15741
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15844,
+          "end_char": 15851
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16413,
+          "end_char": 16420
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16985,
+          "end_char": 16992
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17749,
+          "end_char": 17756
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17897,
+          "end_char": 17904
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18122,
+          "end_char": 18129
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18400,
+          "end_char": 18407
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18630,
+          "end_char": 18637
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19050,
+          "end_char": 19057
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19270,
+          "end_char": 19277
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19571,
+          "end_char": 19578
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19670,
+          "end_char": 19677
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19992,
+          "end_char": 19999
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 20730,
+          "end_char": 20737
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 20770,
+          "end_char": 20777
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 21382,
+          "end_char": 21389
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 21687,
+          "end_char": 21694
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22856,
+          "end_char": 22863
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22882,
+          "end_char": 22889
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22985,
+          "end_char": 22992
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23450,
+          "end_char": 23457
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23778,
+          "end_char": 23785
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24186,
+          "end_char": 24193
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24707,
+          "end_char": 24714
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 25445,
+          "end_char": 25452
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 26288,
+          "end_char": 26295
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27111,
+          "end_char": 27118
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27144,
+          "end_char": 27151
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27405,
+          "end_char": 27412
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27662,
+          "end_char": 27669
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27952,
+          "end_char": 27959
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28154,
+          "end_char": 28161
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28350,
+          "end_char": 28357
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28784,
+          "end_char": 28791
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 29409,
+          "end_char": 29416
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30707,
+          "end_char": 30714
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31122,
+          "end_char": 31129
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31559,
+          "end_char": 31566
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31745,
+          "end_char": 31752
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32010,
+          "end_char": 32017
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32162,
+          "end_char": 32169
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32691,
+          "end_char": 32698
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32817,
+          "end_char": 32824
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33250,
+          "end_char": 33257
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33465,
+          "end_char": 33472
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33533,
+          "end_char": 33540
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33779,
+          "end_char": 33786
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33975,
+          "end_char": 33982
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34558,
+          "end_char": 34565
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 34983,
+          "end_char": 34990
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 35483,
+          "end_char": 35490
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 35829,
+          "end_char": 35836
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 36828,
+          "end_char": 36835
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37517,
+          "end_char": 37524
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37586,
+          "end_char": 37593
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37924,
+          "end_char": 37931
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 38324,
+          "end_char": 38331
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 39048,
+          "end_char": 39055
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40154,
+          "end_char": 40161
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40332,
+          "end_char": 40339
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40560,
+          "end_char": 40567
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40813,
+          "end_char": 40820
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41116,
+          "end_char": 41123
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41285,
+          "end_char": 41292
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41499,
+          "end_char": 41506
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41796,
+          "end_char": 41803
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 42094,
+          "end_char": 42101
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 42756,
+          "end_char": 42763
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 43407,
+          "end_char": 43414
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 44220,
+          "end_char": 44227
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 45053,
+          "end_char": 45060
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 45139,
+          "end_char": 45146
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 45345,
+          "end_char": 45352
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46003,
+          "end_char": 46010
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46204,
+          "end_char": 46211
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46483,
+          "end_char": 46490
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 47573,
+          "end_char": 47580
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 48280,
+          "end_char": 48287
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 151
+    },
+    "jem": {
+      "canonical": "Jem",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 35,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Jem"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3017,
+          "end_char": 3020
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4631,
+          "end_char": 4634
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5049,
+          "end_char": 5052
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7386,
+          "end_char": 7389
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8799,
+          "end_char": 8802
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10675,
+          "end_char": 10678
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11433,
+          "end_char": 11436
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14167,
+          "end_char": 14170
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16190,
+          "end_char": 16193
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22792,
+          "end_char": 22795
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22899,
+          "end_char": 22902
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23056,
+          "end_char": 23059
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23127,
+          "end_char": 23130
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 26616,
+          "end_char": 26619
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 26858,
+          "end_char": 26861
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27092,
+          "end_char": 27095
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27738,
+          "end_char": 27741
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28015,
+          "end_char": 28018
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28498,
+          "end_char": 28501
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28808,
+          "end_char": 28811
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30107,
+          "end_char": 30110
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30306,
+          "end_char": 30309
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30386,
+          "end_char": 30389
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30562,
+          "end_char": 30565
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30619,
+          "end_char": 30622
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30739,
+          "end_char": 30742
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 38909,
+          "end_char": 38912
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 39297,
+          "end_char": 39300
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 39769,
+          "end_char": 39772
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 39923,
+          "end_char": 39926
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40020,
+          "end_char": 40023
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40179,
+          "end_char": 40182
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40454,
+          "end_char": 40457
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40849,
+          "end_char": 40852
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41438,
+          "end_char": 41441
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 57
+    },
+    "scout": {
+      "canonical": "Scout",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 31,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-017"
+      ],
+      "aliases": [
+        "Scout"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1884,
+          "end_char": 1889
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 2923,
+          "end_char": 2928
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 2999,
+          "end_char": 3004
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3650,
+          "end_char": 3655
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5054,
+          "end_char": 5059
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5544,
+          "end_char": 5549
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5733,
+          "end_char": 5738
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7376,
+          "end_char": 7381
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7546,
+          "end_char": 7551
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7954,
+          "end_char": 7959
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10757,
+          "end_char": 10762
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11367,
+          "end_char": 11372
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15641,
+          "end_char": 15646
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15792,
+          "end_char": 15797
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17231,
+          "end_char": 17236
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18339,
+          "end_char": 18344
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 21616,
+          "end_char": 21621
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23668,
+          "end_char": 23673
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24735,
+          "end_char": 24740
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24879,
+          "end_char": 24884
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 25232,
+          "end_char": 25237
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 25270,
+          "end_char": 25275
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 25863,
+          "end_char": 25868
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 26648,
+          "end_char": 26653
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 28000,
+          "end_char": 28005
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30296,
+          "end_char": 30301
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30413,
+          "end_char": 30418
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31502,
+          "end_char": 31507
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33118,
+          "end_char": 33123
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 39876,
+          "end_char": 39881
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41656,
+          "end_char": 41661
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 57
+    },
+    "robinson": {
+      "canonical": "Robinson",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 20,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Robinson"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7162,
+          "end_char": 7170
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8229,
+          "end_char": 8237
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11235,
+          "end_char": 11243
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12223,
+          "end_char": 12231
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12985,
+          "end_char": 12993
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13796,
+          "end_char": 13804
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19080,
+          "end_char": 19088
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19136,
+          "end_char": 19144
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19292,
+          "end_char": 19300
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19432,
+          "end_char": 19440
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19743,
+          "end_char": 19751
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19921,
+          "end_char": 19929
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23534,
+          "end_char": 23542
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24318,
+          "end_char": 24326
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 25834,
+          "end_char": 25842
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 26722,
+          "end_char": 26730
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30250,
+          "end_char": 30258
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32582,
+          "end_char": 32590
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33058,
+          "end_char": 33066
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 35445,
+          "end_char": 35453
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 42
+    },
+    "tom robinson": {
+      "canonical": "Tom Robinson",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 13,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-014",
+        "p-018",
+        "p-020"
+      ],
+      "aliases": [
+        "Tom Robinson"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9850,
+          "end_char": 9862
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11005,
+          "end_char": 11017
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13485,
+          "end_char": 13497
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13975,
+          "end_char": 13987
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16007,
+          "end_char": 16019
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16693,
+          "end_char": 16705
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17335,
+          "end_char": 17347
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 18823,
+          "end_char": 18835
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 19848,
+          "end_char": 19860
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 26994,
+          "end_char": 27006
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34661,
+          "end_char": 34673
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 42517,
+          "end_char": 42529
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 47258,
+          "end_char": 47270
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 31
+    },
+    "calpurnia": {
+      "canonical": "Calpurnia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 12,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-014",
+        "p-020"
+      ],
+      "aliases": [
+        "Calpurnia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5065,
+          "end_char": 5074
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5217,
+          "end_char": 5226
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5799,
+          "end_char": 5808
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6115,
+          "end_char": 6124
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6248,
+          "end_char": 6257
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6530,
+          "end_char": 6539
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6903,
+          "end_char": 6912
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7310,
+          "end_char": 7319
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7566,
+          "end_char": 7575
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7751,
+          "end_char": 7760
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34646,
+          "end_char": 34655
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 47376,
+          "end_char": 47385
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "ewell": {
+      "canonical": "Ewell",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 12,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-013",
+        "p-017"
+      ],
+      "aliases": [
+        "Ewell"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11627,
+          "end_char": 11632
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11984,
+          "end_char": 11989
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 21247,
+          "end_char": 21252
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30353,
+          "end_char": 30358
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30495,
+          "end_char": 30500
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30754,
+          "end_char": 30759
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30930,
+          "end_char": 30935
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31016,
+          "end_char": 31021
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 39997,
+          "end_char": 40002
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40753,
+          "end_char": 40758
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40864,
+          "end_char": 40869
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41454,
+          "end_char": 41459
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "boo": {
+      "canonical": "Boo",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 11,
+      "passages": [
+        "p-013",
+        "p-017"
+      ],
+      "aliases": [
+        "Boo"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 29269,
+          "end_char": 29272
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 29614,
+          "end_char": 29617
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 29737,
+          "end_char": 29740
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30530,
+          "end_char": 30533
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30579,
+          "end_char": 30582
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31001,
+          "end_char": 31004
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31058,
+          "end_char": 31061
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31291,
+          "end_char": 31294
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31589,
+          "end_char": 31592
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41575,
+          "end_char": 41578
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41735,
+          "end_char": 41738
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 15
+    },
+    "maycomb": {
+      "canonical": "Maycomb",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 10,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Maycomb"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1081,
+          "end_char": 1088
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1485,
+          "end_char": 1492
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1586,
+          "end_char": 1593
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3553,
+          "end_char": 3560
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5377,
+          "end_char": 5384
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10392,
+          "end_char": 10399
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13465,
+          "end_char": 13472
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32372,
+          "end_char": 32379
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32900,
+          "end_char": 32907
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 35005,
+          "end_char": 35012
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 24
+    },
+    "finch": {
+      "canonical": "Finch",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 9,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "Finch"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 430,
+          "end_char": 435
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1875,
+          "end_char": 1880
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3498,
+          "end_char": 3503
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5246,
+          "end_char": 5251
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6748,
+          "end_char": 6753
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7671,
+          "end_char": 7676
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33031,
+          "end_char": 33036
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33520,
+          "end_char": 33525
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 35754,
+          "end_char": 35759
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 19
+    },
+    "alexandra": {
+      "canonical": "Alexandra",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 9,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-014"
+      ],
+      "aliases": [
+        "Alexandra"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3600,
+          "end_char": 3609
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6078,
+          "end_char": 6087
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6237,
+          "end_char": 6246
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32966,
+          "end_char": 32975
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33201,
+          "end_char": 33210
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33554,
+          "end_char": 33563
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34590,
+          "end_char": 34599
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34632,
+          "end_char": 34641
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34691,
+          "end_char": 34700
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-016",
+        "p-020"
+      ],
+      "aliases": [
+        "One",
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2666,
+          "end_char": 2669
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8874,
+          "end_char": 8877
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9591,
+          "end_char": 9594
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17603,
+          "end_char": 17606
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 20397,
+          "end_char": 20400
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 27398,
+          "end_char": 27401
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 39276,
+          "end_char": 39279
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 48201,
+          "end_char": 48204
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 22
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-019",
+        "p-020"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3009,
+          "end_char": 3012
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3238,
+          "end_char": 3241
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9306,
+          "end_char": 9309
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 44733,
+          "end_char": 44736
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 44940,
+          "end_char": 44943
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 45222,
+          "end_char": 45225
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46577,
+          "end_char": 46580
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 49065,
+          "end_char": 49068
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 16
+    },
+    "bob ewell": {
+      "canonical": "Bob Ewell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-019"
+      ],
+      "aliases": [
+        "Bob Ewell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11096,
+          "end_char": 11105
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11916,
+          "end_char": 11925
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 20932,
+          "end_char": 20941
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22448,
+          "end_char": 22457
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30277,
+          "end_char": 30286
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 39827,
+          "end_char": 39836
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46238,
+          "end_char": 46247
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 19
+    },
+    "black": {
+      "canonical": "Black",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-008"
+      ],
+      "aliases": [
+        "Black"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 5080,
+          "end_char": 5085
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 7202,
+          "end_char": 7207
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10156,
+          "end_char": 10161
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12462,
+          "end_char": 12467
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17627,
+          "end_char": 17632
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18281,
+          "end_char": 18286
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 16
+    },
+    "tate": {
+      "canonical": "Tate",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 6,
+      "passages": [
+        "p-013",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Tate"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 30910,
+          "end_char": 30914
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31028,
+          "end_char": 31032
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31408,
+          "end_char": 31412
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37492,
+          "end_char": 37496
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40738,
+          "end_char": 40742
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41397,
+          "end_char": 41401
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 12
+    },
+    "maycomb county": {
+      "canonical": "Maycomb County",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-008",
+        "p-016"
+      ],
+      "aliases": [
+        "Maycomb County"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 455,
+          "end_char": 469
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11171,
+          "end_char": 11185
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12713,
+          "end_char": 12727
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16036,
+          "end_char": 16050
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37963,
+          "end_char": 37977
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 13
+    },
+    "alabama": {
+      "canonical": "Alabama",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004"
+      ],
+      "aliases": [
+        "Alabama"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 471,
+          "end_char": 478
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 772,
+          "end_char": 779
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2431,
+          "end_char": 2438
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3416,
+          "end_char": 3423
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6827,
+          "end_char": 6834
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 11
+    },
+    "mrs dubose": {
+      "canonical": "Mrs Dubose",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-019"
+      ],
+      "aliases": [
+        "Mrs Dubose"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9381,
+          "end_char": 9391
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22535,
+          "end_char": 22545
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 22950,
+          "end_char": 22960
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23136,
+          "end_char": 23146
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46254,
+          "end_char": 46264
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 11
+    },
+    "boo radley": {
+      "canonical": "Boo Radley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "Boo Radley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 22615,
+          "end_char": 22625
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30437,
+          "end_char": 30447
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41422,
+          "end_char": 41432
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 42627,
+          "end_char": 42637
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 12
+    },
+    "maudie": {
+      "canonical": "Maudie",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-014",
+        "p-016",
+        "p-018"
+      ],
+      "aliases": [
+        "Maudie"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 32597,
+          "end_char": 32603
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 32783,
+          "end_char": 32789
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 37906,
+          "end_char": 37912
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 42182,
+          "end_char": 42188
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 10
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-001",
+        "p-007",
+        "p-014"
+      ],
+      "aliases": [
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 259,
+          "end_char": 264
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15046,
+          "end_char": 15051
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34728,
+          "end_char": 34733
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 9
+    },
+    "negroes": {
+      "canonical": "Negroes",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-008",
+        "p-010"
+      ],
+      "aliases": [
+        "Negroes"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 17446,
+          "end_char": 17453
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17468,
+          "end_char": 17475
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 21789,
+          "end_char": 21796
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "atticus finch": {
+      "canonical": "Atticus Finch",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-001",
+        "p-002"
+      ],
+      "aliases": [
+        "Atticus Finch"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 238,
+          "end_char": 251
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1043,
+          "end_char": 1056
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "southern": {
+      "canonical": "Southern",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-011"
+      ],
+      "aliases": [
+        "Southern"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 827,
+          "end_char": 835
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 24588,
+          "end_char": 24596
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "radleys": {
+      "canonical": "Radleys",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-013"
+      ],
+      "aliases": [
+        "Radleys"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1355,
+          "end_char": 1362
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 29440,
+          "end_char": 29447
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "mayella ewell": {
+      "canonical": "Mayella Ewell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-006",
+        "p-008"
+      ],
+      "aliases": [
+        "Mayella Ewell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11058,
+          "end_char": 11071
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16444,
+          "end_char": 16457
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "tom robinson's": {
+      "canonical": "Tom Robinson's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-006",
+        "p-015"
+      ],
+      "aliases": [
+        "Tom Robinson's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11833,
+          "end_char": 11847
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 36696,
+          "end_char": 36710
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "dill": {
+      "canonical": "Dill",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-008"
+      ],
+      "aliases": [
+        "Dill"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14189,
+          "end_char": 14193
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 16199,
+          "end_char": 16203
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "cunningham": {
+      "canonical": "Cunningham",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Cunningham"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14574,
+          "end_char": 14584
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15819,
+          "end_char": 15829
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "sykes": {
+      "canonical": "Sykes",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Sykes"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 16251,
+          "end_char": 16256
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18328,
+          "end_char": 18333
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "first purchase church": {
+      "canonical": "First Purchase Church",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-015"
+      ],
+      "aliases": [
+        "First Purchase Church"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 16274,
+          "end_char": 16295
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 36739,
+          "end_char": 36760
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "jean louise": {
+      "canonical": "Jean Louise",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-008",
+        "p-019"
+      ],
+      "aliases": [
+        "Jean Louise"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 18352,
+          "end_char": 18363
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 44358,
+          "end_char": 44369
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "radley": {
+      "canonical": "Radley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Radley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 29465,
+          "end_char": 29471
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30219,
+          "end_char": 30225
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "atticus finch's": {
+      "canonical": "Atticus Finch's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-017",
+        "p-020"
+      ],
+      "aliases": [
+        "Atticus Finch's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 41033,
+          "end_char": 41048
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 47010,
+          "end_char": 47025
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "citizens' council": {
+      "canonical": "Citizens' Council",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Citizens' Council"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 44264,
+          "end_char": 44281
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 45584,
+          "end_char": 45601
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "jean louise's": {
+      "canonical": "Jean Louise's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Jean Louise's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 45929,
+          "end_char": 45942
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46504,
+          "end_char": 46517
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "harper lee's": {
+      "canonical": "Harper Lee's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Harper Lee's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 162,
+          "end_char": 174
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "simon finch": {
+      "canonical": "Simon Finch",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Simon Finch"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 486,
+          "end_char": 497
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "methodist": {
+      "canonical": "Methodist",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Methodist"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 537,
+          "end_char": 546
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "england": {
+      "canonical": "England",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "England"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 554,
+          "end_char": 561
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the alabama river": {
+      "canonical": "the Alabama River",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "the Alabama River"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 638,
+          "end_char": 655
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "simon": {
+      "canonical": "Simon",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Simon"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 657,
+          "end_char": 662
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the civil war": {
+      "canonical": "the Civil War",
+      "type": "activity",
+      "spacy_label": "EVENT",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "the Civil War"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1145,
+          "end_char": 1158
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "cunninghams": {
+      "canonical": "Cunninghams",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Cunninghams"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1264,
+          "end_char": 1275
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "ewells": {
+      "canonical": "Ewells",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Ewells"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1301,
+          "end_char": 1307
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "protestant": {
+      "canonical": "Protestant",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Protestant"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2009,
+          "end_char": 2019
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "john hale finch": {
+      "canonical": "John Hale Finch",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "John Hale Finch"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2046,
+          "end_char": 2061
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "boston": {
+      "canonical": "Boston",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Boston"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2071,
+          "end_char": 2077
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mobile": {
+      "canonical": "Mobile",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Mobile"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3150,
+          "end_char": 3156
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "disciplinarian": {
+      "canonical": "disciplinarian",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "disciplinarian"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5432,
+          "end_char": 5446
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bible": {
+      "canonical": "Bible",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Bible"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5596,
+          "end_char": 5601
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "southerners": {
+      "canonical": "Southerners",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Southerners"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5961,
+          "end_char": 5972
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "first purchase african m.e. church": {
+      "canonical": "First Purchase African M.E. Church",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "First Purchase African M.E. Church"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7510,
+          "end_char": 7544
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "english": {
+      "canonical": "English",
+      "type": "unknown",
+      "spacy_label": "LANGUAGE",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "English"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 7647,
+          "end_char": 7654
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the alabama state legislature": {
+      "canonical": "the Alabama State Legislature",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "the Alabama State Legislature"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8460,
+          "end_char": 8489
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "taylor": {
+      "canonical": "Taylor",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Taylor"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11218,
+          "end_char": 11224
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mayella": {
+      "canonical": "Mayella",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Mayella"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11733,
+          "end_char": 11740
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "twelve": {
+      "canonical": "twelve",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "twelve"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 12426,
+          "end_char": 12432
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "old sarum": {
+      "canonical": "Old Sarum",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Old Sarum"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13721,
+          "end_char": 13730
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "walter cunningham sr.": {
+      "canonical": "Walter Cunningham Sr.",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Walter Cunningham Sr."
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 13739,
+          "end_char": 13760
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "walter cunningham": {
+      "canonical": "Walter Cunningham",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Walter Cunningham"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14346,
+          "end_char": 14363
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "seven": {
+      "canonical": "seven",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "seven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 16640,
+          "end_char": 16645
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "at least one": {
+      "canonical": "at least one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "at least one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 17809,
+          "end_char": 17821
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the enfield prison farm": {
+      "canonical": "the Enfield Prison Farm",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "the Enfield Prison Farm"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 18888,
+          "end_char": 18911
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "seventeen": {
+      "canonical": "seventeen",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "seventeen"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 19005,
+          "end_char": 19014
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "helen": {
+      "canonical": "Helen",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Helen"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 19097,
+          "end_char": 19102
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tom": {
+      "canonical": "Tom",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Tom"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 19407,
+          "end_char": 19410
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bob ewell's": {
+      "canonical": "Bob Ewell's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Bob Ewell's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 20565,
+          "end_char": 20576
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "mrs dubose's": {
+      "canonical": "Mrs Dubose's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Mrs Dubose's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 22806,
+          "end_char": 22818
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jean louise finch": {
+      "canonical": "Jean Louise Finch",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Jean Louise Finch"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 24154,
+          "end_char": 24171
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the maycomb tribune": {
+      "canonical": "the Maycomb Tribune",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Maycomb Tribune"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 24905,
+          "end_char": 24924
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jeremy atticus finch": {
+      "canonical": "Jeremy Atticus Finch",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Jeremy Atticus Finch"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 26593,
+          "end_char": 26613
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "arthur \"boo\" radley": {
+      "canonical": "Arthur \"Boo\" Radley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Arthur \"Boo\" Radley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 29065,
+          "end_char": 29084
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "nathan": {
+      "canonical": "Nathan",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-013"
+      ],
+      "aliases": [
+        "Nathan"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 30027,
+          "end_char": 30033
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "maudie atkinson": {
+      "canonical": "Maudie Atkinson",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Maudie Atkinson"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 32266,
+          "end_char": 32281
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "stephanie crawford": {
+      "canonical": "Stephanie Crawford",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Stephanie Crawford"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 32544,
+          "end_char": 32562
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the missionary society": {
+      "canonical": "The Missionary Society",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "The Missionary Society"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 34357,
+          "end_char": 34379
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "maycomb's": {
+      "canonical": "Maycomb's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Maycomb's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 34401,
+          "end_char": 34410
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "african": {
+      "canonical": "African",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "African"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 34455,
+          "end_char": 34462
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the white school": {
+      "canonical": "the white school",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "the white school"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 36946,
+          "end_char": 36962
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "heck tate": {
+      "canonical": "Heck Tate",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Heck Tate"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 37459,
+          "end_char": 37468
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "scout's": {
+      "canonical": "Scout's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-017"
+      ],
+      "aliases": [
+        "Scout's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-017",
+          "start_char": 39624,
+          "end_char": 39631
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "tragic": {
+      "canonical": "Tragic",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Tragic"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 43174,
+          "end_char": 43180
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "twenty-six": {
+      "canonical": "twenty-six",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "twenty-six"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 44375,
+          "end_char": 44385
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "new york": {
+      "canonical": "New York",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "New York"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 44400,
+          "end_char": 44408
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the black plague": {
+      "canonical": "The Black Plague",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "The Black Plague"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 44562,
+          "end_char": 44578
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "south": {
+      "canonical": "South",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "South"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 45203,
+          "end_char": 45208
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jack finch": {
+      "canonical": "Jack Finch",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Jack Finch"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 45743,
+          "end_char": 45753
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "jim crow": {
+      "canonical": "Jim Crow",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "Jim Crow"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 47318,
+          "end_char": 47326
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "birmingham": {
+      "canonical": "Birmingham",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "Birmingham"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 48361,
+          "end_char": 48371
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "washington": {
+      "canonical": "Washington",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "Washington"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 48395,
+          "end_char": 48405
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the voting rights act": {
+      "canonical": "the Voting Rights Act",
+      "type": "unknown",
+      "spacy_label": "LAW",
+      "mentions": 1,
+      "passages": [
+        "p-020"
+      ],
+      "aliases": [
+        "the Voting Rights Act"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-020",
+          "start_char": 48407,
+          "end_char": 48428
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "1960",
+      "passage_id": "p-001",
+      "start_char": 200,
+      "end_char": 204,
+      "label": "DATE"
+    },
+    {
+      "text": "2015",
+      "passage_id": "p-001",
+      "start_char": 231,
+      "end_char": 235,
+      "label": "DATE"
+    },
+    {
+      "text": "1890",
+      "passage_id": "p-002",
+      "start_char": 1073,
+      "end_char": 1077,
+      "label": "DATE"
+    },
+    {
+      "text": "six",
+      "passage_id": "p-003",
+      "start_char": 3025,
+      "end_char": 3028,
+      "label": "DATE"
+    },
+    {
+      "text": "late thirties",
+      "passage_id": "p-003",
+      "start_char": 3339,
+      "end_char": 3352,
+      "label": "DATE"
+    },
+    {
+      "text": "1930s",
+      "passage_id": "p-003",
+      "start_char": 3410,
+      "end_char": 3415,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-004",
+      "start_char": 5520,
+      "end_char": 5525,
+      "label": "DATE"
+    },
+    {
+      "text": "night",
+      "passage_id": "p-004",
+      "start_char": 6716,
+      "end_char": 6721,
+      "label": "TIME"
+    },
+    {
+      "text": "1930s",
+      "passage_id": "p-004",
+      "start_char": 6821,
+      "end_char": 6826,
+      "label": "DATE"
+    },
+    {
+      "text": "more than two decades",
+      "passage_id": "p-005",
+      "start_char": 8196,
+      "end_char": 8217,
+      "label": "DATE"
+    },
+    {
+      "text": "fifty years",
+      "passage_id": "p-006",
+      "start_char": 12408,
+      "end_char": 12419,
+      "label": "DATE"
+    },
+    {
+      "text": "a hot summer day",
+      "passage_id": "p-008",
+      "start_char": 16065,
+      "end_char": 16081,
+      "label": "DATE"
+    },
+    {
+      "text": "several hours",
+      "passage_id": "p-008",
+      "start_char": 17698,
+      "end_char": 17711,
+      "label": "TIME"
+    },
+    {
+      "text": "1930s Alabama",
+      "passage_id": "p-010",
+      "start_char": 21444,
+      "end_char": 21457,
+      "label": "DATE"
+    },
+    {
+      "text": "every afternoon",
+      "passage_id": "p-010",
+      "start_char": 22918,
+      "end_char": 22933,
+      "label": "TIME"
+    },
+    {
+      "text": "six years old",
+      "passage_id": "p-011",
+      "start_char": 24284,
+      "end_char": 24297,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-011",
+      "start_char": 25014,
+      "end_char": 25019,
+      "label": "DATE"
+    },
+    {
+      "text": "years later",
+      "passage_id": "p-011",
+      "start_char": 26086,
+      "end_char": 26097,
+      "label": "DATE"
+    },
+    {
+      "text": "four years",
+      "passage_id": "p-012",
+      "start_char": 26626,
+      "end_char": 26636,
+      "label": "DATE"
+    },
+    {
+      "text": "tonight",
+      "passage_id": "p-012",
+      "start_char": 27293,
+      "end_char": 27300,
+      "label": "TIME"
+    },
+    {
+      "text": "twelve-year-old",
+      "passage_id": "p-012",
+      "start_char": 27871,
+      "end_char": 27886,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-012",
+      "start_char": 28367,
+      "end_char": 28374,
+      "label": "DATE"
+    },
+    {
+      "text": "twelve-year-old",
+      "passage_id": "p-012",
+      "start_char": 28464,
+      "end_char": 28479,
+      "label": "DATE"
+    },
+    {
+      "text": "decades",
+      "passage_id": "p-013",
+      "start_char": 29181,
+      "end_char": 29188,
+      "label": "DATE"
+    },
+    {
+      "text": "the night",
+      "passage_id": "p-013",
+      "start_char": 30267,
+      "end_char": 30276,
+      "label": "TIME"
+    },
+    {
+      "text": "some quarters",
+      "passage_id": "p-015",
+      "start_char": 35637,
+      "end_char": 35650,
+      "label": "DATE"
+    },
+    {
+      "text": "the night",
+      "passage_id": "p-017",
+      "start_char": 39586,
+      "end_char": 39595,
+      "label": "TIME"
+    },
+    {
+      "text": "Halloween",
+      "passage_id": "p-017",
+      "start_char": 39603,
+      "end_char": 39612,
+      "label": "DATE"
+    },
+    {
+      "text": "all night",
+      "passage_id": "p-018",
+      "start_char": 43847,
+      "end_char": 43856,
+      "label": "TIME"
+    },
+    {
+      "text": "the next day",
+      "passage_id": "p-018",
+      "start_char": 43946,
+      "end_char": 43958,
+      "label": "DATE"
+    },
+    {
+      "text": "2015",
+      "passage_id": "p-019",
+      "start_char": 44159,
+      "end_char": 44163,
+      "label": "DATE"
+    },
+    {
+      "text": "the 1960s",
+      "passage_id": "p-020",
+      "start_char": 48345,
+      "end_char": 48354,
+      "label": "DATE"
+    },
+    {
+      "text": "March",
+      "passage_id": "p-020",
+      "start_char": 48386,
+      "end_char": 48391,
+      "label": "DATE"
+    },
+    {
+      "text": "every day",
+      "passage_id": "p-020",
+      "start_char": 49208,
+      "end_char": 49217,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "atticus": {
+      "text": "Atticus",
+      "mentions": 71,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 60,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 49,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "she": {
+      "text": "she",
+      "mentions": 45,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "scout": {
+      "text": "Scout",
+      "mentions": 40,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 29,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "jem": {
+      "text": "Jem",
+      "mentions": 29,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "they": {
+      "text": "they",
+      "mentions": 26,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "the children": {
+      "text": "the children",
+      "mentions": 19,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-010",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 17,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "maycomb": {
+      "text": "Maycomb",
+      "mentions": 16,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-015",
+        "p-016",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "a man": {
+      "text": "a man",
+      "mentions": 16,
+      "passages": [
+        "p-002",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 15,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-012",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "you": {
+      "text": "you",
+      "mentions": 15,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-010",
+        "p-014",
+        "p-016",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "this": {
+      "text": "this",
+      "mentions": 15,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-013",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "his children": {
+      "text": "his children",
+      "mentions": 15,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "calpurnia": {
+      "text": "Calpurnia",
+      "mentions": 13,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-014",
+        "p-020"
+      ]
+    },
+    "tom robinson": {
+      "text": "Tom Robinson",
+      "mentions": 13,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-014",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "what": {
+      "text": "What",
+      "mentions": 12,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 12,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "the system": {
+      "text": "the system",
+      "mentions": 10,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-009",
+        "p-011",
+        "p-014",
+        "p-015",
+        "p-020"
+      ]
+    },
+    "ewell": {
+      "text": "Ewell",
+      "mentions": 10,
+      "passages": [
+        "p-006",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "the principle": {
+      "text": "the principle",
+      "mentions": 9,
+      "passages": [
+        "p-005",
+        "p-009",
+        "p-013",
+        "p-018"
+      ]
+    },
+    "boo": {
+      "text": "Boo",
+      "mentions": 9,
+      "passages": [
+        "p-013",
+        "p-017"
+      ]
+    },
+    "the trial": {
+      "text": "the trial",
+      "mentions": 8,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-015"
+      ]
+    },
+    "the novel": {
+      "text": "the novel",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-008",
+        "p-012",
+        "p-013",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "alexandra": {
+      "text": "Alexandra",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-014"
+      ]
+    },
+    "someone": {
+      "text": "someone",
+      "mentions": 7,
+      "passages": [
+        "p-003",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the robinson case": {
+      "text": "the Robinson case",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015"
+      ]
+    },
+    "bob ewell": {
+      "text": "Bob Ewell",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "his father": {
+      "text": "His father",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-012",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "the law": {
+      "text": "the law",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "robinson": {
+      "text": "Robinson",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-009"
+      ]
+    },
+    "the jury": {
+      "text": "the jury",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-008",
+        "p-012"
+      ]
+    },
+    "himself": {
+      "text": "himself",
+      "mentions": 6,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-015",
+        "p-018"
+      ]
+    },
+    "her father": {
+      "text": "her father",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-016"
+      ]
+    },
+    "itself": {
+      "text": "itself",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-011",
+        "p-013",
+        "p-017"
+      ]
+    },
+    "the person": {
+      "text": "the person",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-010",
+        "p-011",
+        "p-019"
+      ]
+    },
+    "the black community": {
+      "text": "the Black community",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-008",
+        "p-015"
+      ]
+    },
+    "people": {
+      "text": "people",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-008",
+        "p-011",
+        "p-015"
+      ]
+    },
+    "mrs dubose": {
+      "text": "Mrs Dubose",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-010",
+        "p-019"
+      ]
+    },
+    "the man": {
+      "text": "the man",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-009",
+        "p-013",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the world": {
+      "text": "the world",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-011",
+        "p-012",
+        "p-018"
+      ]
+    },
+    "the mob": {
+      "text": "The mob",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-011",
+        "p-020"
+      ]
+    },
+    "evidence": {
+      "text": "evidence",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-014"
+      ]
+    },
+    "the courtroom": {
+      "text": "The courtroom",
+      "mentions": 5,
+      "passages": [
+        "p-008",
+        "p-015",
+        "p-020"
+      ]
+    },
+    "maycomb county": {
+      "text": "Maycomb County",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-016"
+      ]
+    },
+    "a child": {
+      "text": "a child",
+      "mentions": 4,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-011",
+        "p-017"
+      ]
+    },
+    "the text": {
+      "text": "the text",
+      "mentions": 4,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-008",
+        "p-012"
+      ]
+    },
+    "his life": {
+      "text": "his life",
+      "mentions": 4,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-014"
+      ]
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Atticus",
+      "nlp_type": "place",
+      "mentions": 113,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jem",
+      "nlp_type": "person",
+      "mentions": 35,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Scout",
+      "nlp_type": "place",
+      "mentions": 31,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Robinson",
+      "nlp_type": "person",
+      "mentions": 20,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tom Robinson",
+      "nlp_type": "person",
+      "mentions": 13,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Calpurnia",
+      "nlp_type": "place",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ewell",
+      "nlp_type": "organisation",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Boo",
+      "nlp_type": "person",
+      "mentions": 11,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maycomb",
+      "nlp_type": "place",
+      "mentions": 10,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Finch",
+      "nlp_type": "organisation",
+      "mentions": 9,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alexandra",
+      "nlp_type": "person",
+      "mentions": 9,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bob Ewell",
+      "nlp_type": "person",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Black",
+      "nlp_type": "organisation",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tate",
+      "nlp_type": "person",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maycomb County",
+      "nlp_type": "place",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alabama",
+      "nlp_type": "place",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mrs Dubose",
+      "nlp_type": "person",
+      "mentions": 5,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Boo Radley",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maudie",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Negroes",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Atticus Finch",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Southern",
+      "nlp_type": "group",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Radleys",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mayella Ewell",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tom Robinson's",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dill",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cunningham",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sykes",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "First Purchase Church",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jean Louise",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Radley",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Atticus Finch's",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Citizens' Council",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jean Louise's",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Harper Lee's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Simon Finch",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Methodist",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "England",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Alabama River",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Simon",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Civil War",
+      "nlp_type": "activity",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cunninghams",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ewells",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Protestant",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "John Hale Finch",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Boston",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mobile",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "disciplinarian",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bible",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Southerners",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "First Purchase African M.E. Church",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "English",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Alabama State Legislature",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Taylor",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mayella",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twelve",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Old Sarum",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Walter Cunningham Sr.",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Walter Cunningham",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "seven",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "at least one",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Enfield Prison Farm",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "seventeen",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Helen",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tom",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bob Ewell's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mrs Dubose's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jean Louise Finch",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Maycomb Tribune",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jeremy Atticus Finch",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Arthur \"Boo\" Radley",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nathan",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maudie Atkinson",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Stephanie Crawford",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Missionary Society",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maycomb's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "African",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the white school",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Heck Tate",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Scout's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tragic",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twenty-six",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "New York",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Black Plague",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "South",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jack Finch",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Jim Crow",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Birmingham",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Washington",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Voting Rights Act",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}

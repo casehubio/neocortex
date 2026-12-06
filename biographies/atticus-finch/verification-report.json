@@ -1,0 +1,354 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-06T03:35:23.360882+00:00",
+  "summary": {
+    "total_findings": 21,
+    "critical": 4,
+    "fixable": 1,
+    "warning": 15,
+    "info": 1,
+    "gate": "FAIL"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'England'",
+      "count": 1,
+      "details": {
+        "reference": "England",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'School pageant (activity, 1 mentions, tier: gap-sweep)'",
+      "count": 1,
+      "details": {
+        "reference": "School pageant (activity, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Maintain moral consistency and authenticity (goal, thematic, morality-and-virtue)'",
+      "count": 1,
+      "details": {
+        "reference": "Maintain moral consistency and authenticity (goal, thematic, morality-and-virtue)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "missing_required",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Required field 'tier' missing on goal nodes",
+      "count": 1,
+      "details": {
+        "field": "tier",
+        "entity_type": "goal",
+        "missing_nodes": [
+          "racial integration"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "82 goal nodes (warn threshold: 60)",
+      "count": 82,
+      "details": {
+        "entity_type": "goal",
+        "count": 82,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "subject_alignment",
+      "severity": "FIXABLE",
+      "source_stage": "extraction",
+      "fix_level": "post_processing",
+      "fix_description": "Memory subject 'Atticus' \u2192 'Atticus Finch'",
+      "count": 73,
+      "details": {
+        "alias": "Atticus",
+        "canonical": "Atticus Finch",
+        "affected_memories": 73
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Scout' not found in nodes",
+      "count": 31,
+      "details": {
+        "subject": "Scout",
+        "affected_memories": 31
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Jean Louise Finch' not found in nodes",
+      "count": 14,
+      "details": {
+        "subject": "Jean Louise Finch",
+        "affected_memories": 14
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Maycomb' not found in nodes",
+      "count": 8,
+      "details": {
+        "subject": "Maycomb",
+        "affected_memories": 8
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Maycomb County' not found in nodes",
+      "count": 7,
+      "details": {
+        "subject": "Maycomb County",
+        "affected_memories": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contributed-to'",
+      "count": 4,
+      "details": {
+        "edge_type": "contributed-to",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'kinship'",
+      "count": 1,
+      "details": {
+        "edge_type": "kinship",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F013",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'causes'",
+      "count": 1,
+      "details": {
+        "edge_type": "causes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F014",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'defended'",
+      "count": 1,
+      "details": {
+        "edge_type": "defended",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F015",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'revealed-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "revealed-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F016",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'participates'",
+      "count": 2,
+      "details": {
+        "edge_type": "participates",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F017",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'depicts-in'",
+      "count": 2,
+      "details": {
+        "edge_type": "depicts-in",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F018",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'affect_observation'",
+      "count": 1,
+      "details": {
+        "type": "affect_observation",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'causal_inference'",
+      "count": 1,
+      "details": {
+        "type": "causal_inference",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'self_reflection'",
+      "count": 1,
+      "details": {
+        "type": "self_reflection",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'coping-mechanism'",
+      "count": 1,
+      "details": {
+        "type": "coping-mechanism",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "vocabulary_content_domain",
+    "vocabulary_content_subdomain",
+    "vocabulary_motivation_origin"
+  ]
+}

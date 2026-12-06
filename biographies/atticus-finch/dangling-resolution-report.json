@@ -1,0 +1,583 @@
+{
+  "total_dangling": 58,
+  "passages_checked": 17,
+  "matched": 36,
+  "created": 23,
+  "dropped": 9,
+  "dropped_edges": 10,
+  "match_failed": 2,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Maycomb",
+        "Simon Finch",
+        "Finch",
+        "John Hale Finch",
+        "Simon's Landing",
+        "elder Mr Finch",
+        "England",
+        "the Alabama River",
+        "law school",
+        "Boston",
+        "family name as social determinant"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "match_failed",
+          "reason": "target \"Maycomb\" not in node set"
+        },
+        {
+          "name": "Simon Finch",
+          "action": "created",
+          "created_as": "Simon Finch",
+          "type": "person"
+        },
+        {
+          "name": "Finch",
+          "action": "matched",
+          "match_to": "Finch household"
+        },
+        {
+          "name": "John Hale Finch",
+          "action": "created",
+          "created_as": "John Hale Finch",
+          "type": "person"
+        },
+        {
+          "name": "Simon's Landing",
+          "action": "created",
+          "created_as": "Simon's Landing",
+          "type": "place"
+        },
+        {
+          "name": "elder Mr Finch",
+          "action": "created",
+          "created_as": "Elder Mr Finch",
+          "type": "person"
+        },
+        {
+          "name": "England",
+          "action": "match_failed",
+          "reason": "target \"England\" not in node set"
+        },
+        {
+          "name": "the Alabama River",
+          "action": "created",
+          "created_as": "Alabama River",
+          "type": "place"
+        },
+        {
+          "name": "law school",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Generic institutional reference without specific identity. The concept is captured by the goal node 'Pursue legal education and professional mastery'; no distinct entity needs to be created."
+        },
+        {
+          "name": "Boston",
+          "action": "created",
+          "created_as": "Boston",
+          "type": "place"
+        },
+        {
+          "name": "family name as social determinant",
+          "action": "matched",
+          "match_to": "Establish social respectability and maintain family standing"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Maycomb",
+        "Maintain emotional self-control and restraint"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb White Neighborhood"
+        },
+        {
+          "name": "Maintain emotional self-control and restraint",
+          "action": "matched",
+          "match_to": "Maintain emotional composure and restraint in face of personal humiliation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "Maycomb",
+        "Finch",
+        "First Purchase African M.E. Church",
+        "Treat Calpurnia with genuine respect and dignity",
+        "segregation",
+        "Defend Black man's right to justice in legal system",
+        "Develop awareness of social code-switching and identity complexity",
+        "Robinson trial",
+        "code-switching",
+        "Bible"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb's Racial Order"
+        },
+        {
+          "name": "Finch",
+          "action": "matched",
+          "match_to": "Finch household"
+        },
+        {
+          "name": "First Purchase African M.E. Church",
+          "action": "matched",
+          "match_to": "First Purchase Church"
+        },
+        {
+          "name": "Treat Calpurnia with genuine respect and dignity",
+          "action": "matched",
+          "match_to": "Atticus: Treat Calpurnia with genuine respect and dignity"
+        },
+        {
+          "name": "segregation",
+          "action": "created",
+          "created_as": "segregation",
+          "type": "concept"
+        },
+        {
+          "name": "Defend Black man's right to justice in legal system",
+          "action": "matched",
+          "match_to": "Atticus: Defend Black man's right to justice in legal system"
+        },
+        {
+          "name": "Develop awareness of social code-switching and identity complexity",
+          "action": "matched",
+          "match_to": "Scout: Develop awareness of social code-switching and identity complexity"
+        },
+        {
+          "name": "Robinson trial",
+          "action": "matched",
+          "match_to": "The trial"
+        },
+        {
+          "name": "code-switching",
+          "action": "created",
+          "created_as": "code-switching",
+          "type": "concept"
+        },
+        {
+          "name": "Bible",
+          "action": "created",
+          "created_as": "Bible",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Maycomb",
+        "Practice law with thorough honesty and integrity"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "created",
+          "created_as": "Maycomb",
+          "type": "place"
+        },
+        {
+          "name": "Practice law with thorough honesty and integrity",
+          "action": "matched",
+          "match_to": "Defend Tom Robinson and demonstrate moral integrity in legal practice"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Defend Tom Robinson and prove his innocence",
+        "Mayella Ewell",
+        "Reconcile faith in legal system with racial reality",
+        "Judge Taylor",
+        "cotton gin accident",
+        "Ewell property",
+        "legal system",
+        "racial hierarchy"
+      ],
+      "resolutions": [
+        {
+          "name": "Defend Tom Robinson and prove his innocence",
+          "action": "matched",
+          "match_to": "Defend Tom Robinson and demonstrate moral integrity in legal practice"
+        },
+        {
+          "name": "Mayella Ewell",
+          "action": "created",
+          "created_as": "Mayella Ewell",
+          "type": "person"
+        },
+        {
+          "name": "Reconcile faith in legal system with racial reality",
+          "action": "matched",
+          "match_to": "Process and rationalize systemic failure through intellectual framing"
+        },
+        {
+          "name": "Judge Taylor",
+          "action": "created",
+          "created_as": "Judge Taylor",
+          "type": "person"
+        },
+        {
+          "name": "cotton gin accident",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient historical event that explains Tom Robinson's physical condition; it is not a persistent entity in the graph. The relevant node is the resulting condition itself, which is implicit in Tom Robinson's characterization."
+        },
+        {
+          "name": "Ewell property",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a location reference used as evidence in the case investigation, but it is subsumed under the case preparation activities already captured in existing nodes. It is not a distinct entity with independent significance."
+        },
+        {
+          "name": "legal system",
+          "action": "matched",
+          "match_to": "the legal system"
+        },
+        {
+          "name": "racial hierarchy",
+          "action": "matched",
+          "match_to": "Maycomb's Racial Order"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Walter Cunningham Sr.",
+        "Dill",
+        "Maycomb jail",
+        "the mob",
+        "theory of violence"
+      ],
+      "resolutions": [
+        {
+          "name": "Walter Cunningham Sr.",
+          "action": "created",
+          "created_as": "Walter Cunningham Sr.",
+          "type": "person"
+        },
+        {
+          "name": "Dill",
+          "action": "created",
+          "created_as": "Dill",
+          "type": "person"
+        },
+        {
+          "name": "Maycomb jail",
+          "action": "created",
+          "created_as": "Maycomb jail",
+          "type": "place"
+        },
+        {
+          "name": "the mob",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a transient collective action/event, not a persistent entity. The specific participants (Walter Cunningham Sr. and men from Old Sarum) can be represented as individuals or groups, but 'the mob' as an abstraction is not a graph node. The concept of collective malice is already captured in existing nodes like 'Appeal to individual decency over collective malice.'"
+        },
+        {
+          "name": "theory of violence",
+          "action": "matched",
+          "match_to": "power and restraint"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Dill",
+        "Maycomb County courthouse",
+        "colored balcony",
+        "Sykes",
+        "Jean Louise",
+        "racial prejudice",
+        "closing argument",
+        "trial verdict"
+      ],
+      "resolutions": [
+        {
+          "name": "Dill",
+          "action": "matched",
+          "match_to": "Dill"
+        },
+        {
+          "name": "Maycomb County courthouse",
+          "action": "created",
+          "created_as": "Maycomb County courthouse",
+          "type": "place"
+        },
+        {
+          "name": "colored balcony",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient physical space and seating arrangement within the courthouse, not a persistent entity. It represents a manifestation of segregation rather than a node-worthy location. The concept of segregation and racial separation is already captured in existing nodes like 'Maycomb's Racial Order' and 'segregation'."
+        },
+        {
+          "name": "Sykes",
+          "action": "created",
+          "created_as": "Reverend Sykes",
+          "type": "person"
+        },
+        {
+          "name": "Jean Louise",
+          "action": "matched",
+          "match_to": "Jean Louise Finch (Scout)"
+        },
+        {
+          "name": "racial prejudice",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract concept and systemic condition already represented in existing nodes such as 'Maycomb's Racial Order', 'Challenge and subvert Maycomb's racial hierarchy and social values', and 'segregation'. The specific prejudicial assumption mentioned (that all Negroes lie) is a manifestation of these existing conceptual nodes, not a distinct entity."
+        },
+        {
+          "name": "closing argument",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient rhetorical event within the trial, not a persistent entity. The concept of Atticus's moral and legal arguments is already captured in existing nodes like 'Defend Tom Robinson and demonstrate moral integrity in legal practice', 'Appeal to individual decency over collective malice', and 'Serve the courts as an equalizer for all people'."
+        },
+        {
+          "name": "trial verdict",
+          "action": "created",
+          "created_as": "Tom Robinson trial verdict",
+          "type": "event"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Maycomb"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Maycomb",
+        "Maycomb jail"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        },
+        {
+          "name": "Maycomb jail",
+          "action": "matched",
+          "match_to": "Maycomb jail"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "Tate",
+        "Nathan",
+        "School pageant (activity, 1 mentions, tier: gap-sweep)"
+      ],
+      "resolutions": [
+        {
+          "name": "Tate",
+          "action": "matched",
+          "match_to": "Heck Tate"
+        },
+        {
+          "name": "Nathan",
+          "action": "created",
+          "created_as": "Nathan Radley",
+          "type": "person"
+        },
+        {
+          "name": "School pageant",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "This is a transient event/location where the attack occurs, not a persistent entity worthy of graph representation. The significant node is already captured in the broader 'Rescue and protect the Finch children from danger' objective and the Bob Ewell attack itself, which are the actual structural elements of the narrative."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Maycomb",
+        "Maudie",
+        "Maintain moral consistency and authenticity (goal, thematic, morality-and-virtue)",
+        "Stephanie Crawford",
+        "The Missionary Society"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        },
+        {
+          "name": "Maudie",
+          "action": "matched",
+          "match_to": "Miss Maudie"
+        },
+        {
+          "name": "Maintain moral consistency and authenticity",
+          "action": "created",
+          "created_as": "Maintain moral consistency and authenticity",
+          "type": "concept"
+        },
+        {
+          "name": "Stephanie Crawford",
+          "action": "created",
+          "created_as": "Stephanie Crawford",
+          "type": "person"
+        },
+        {
+          "name": "The Missionary Society",
+          "action": "created",
+          "created_as": "The Missionary Society",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Maycomb"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Maycomb"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "Halloween pageant",
+        "Scout's school",
+        "Maintain emotional control and rational composure"
+      ],
+      "resolutions": [
+        {
+          "name": "Halloween pageant",
+          "action": "created",
+          "created_as": "Halloween pageant",
+          "type": "activity"
+        },
+        {
+          "name": "Scout's school",
+          "action": "matched",
+          "match_to": "Maycomb White School"
+        },
+        {
+          "name": "Maintain emotional control and rational composure",
+          "action": "matched",
+          "match_to": "Maintain emotional composure and restraint in face of personal humiliation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Maycomb"
+      ],
+      "resolutions": [
+        {
+          "name": "Maycomb",
+          "action": "matched",
+          "match_to": "Maycomb"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "Defend clients through legal advocacy"
+      ],
+      "resolutions": [
+        {
+          "name": "Defend clients through legal advocacy",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a generic description of legal professional activity, not a specific entity or goal from the narrative. It's a transient professional function rather than a meaningful graph node. The passage discusses Atticus's specific moral choices (defending Tom Robinson, operating within the system, believing in individual conscience) which are already captured in existing nodes like 'Defend Tom Robinson and demonstrate moral integrity in legal practice' and 'Serve the courts as an equalizer for all people'. This dangling name is too abstract and would be redundant."
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "finch family",
+        "reverend sykes",
+        "finch",
+        "alexandra",
+        "mayella ewell",
+        "Reverend Sykes"
+      ],
+      "resolutions": [
+        {
+          "name": "finch family",
+          "action": "matched",
+          "match_to": "Finch household"
+        },
+        {
+          "name": "reverend sykes",
+          "action": "matched",
+          "match_to": "Reverend Sykes"
+        },
+        {
+          "name": "finch",
+          "action": "matched",
+          "match_to": "Atticus Finch"
+        },
+        {
+          "name": "alexandra",
+          "action": "matched",
+          "match_to": "Aunt Alexandra"
+        },
+        {
+          "name": "mayella ewell",
+          "action": "matched",
+          "match_to": "Mayella Ewell"
+        },
+        {
+          "name": "Reverend Sykes",
+          "action": "matched",
+          "match_to": "Reverend Sykes"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 2
+}

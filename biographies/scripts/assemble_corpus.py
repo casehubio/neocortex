@@ -1372,10 +1372,11 @@ def assemble(enriched: dict, llm_client=None, alias_file: str = None) -> dict:
                 node[dst] = ent[src]
         for event in ent.get('lifecycle', []):
             lc_key = f"lifecycle.{event['event']}"
-            lc_value = event['date']
+            lc_value = event.get('date') or ''
             if event.get('context'):
-                lc_value += f" ({event['context']})"
-            node['properties'][lc_key] = lc_value
+                lc_value += f" ({event['context']})" if lc_value else event['context']
+            if lc_value:
+                node['properties'][lc_key] = lc_value
         if ent.get('is_formative'):
             node['is_formative'] = True
             node['developmental_period'] = ent.get('developmental_period')

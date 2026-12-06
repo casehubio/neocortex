@@ -1,0 +1,1637 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-06",
+  "version": "v1.0",
+  "subject": "Atticus Finch",
+  "total_entries": 357,
+  "entries": {
+    "Harper Lee": {
+      "description": "American novelist best known for writing To Kill a Mockingbird, a acclaimed novel exploring racial injustice in the American South.",
+      "context": "The author who created Atticus Finch as the central character and moral conscience of her novel.",
+      "links": {
+        "wikipedia": "Harper_Lee",
+        "wikidata": "Q23434"
+      }
+    },
+    "To Kill a Mockingbird": {
+      "description": "A 1960 American novel that won the Pulitzer Prize and became one of the most widely read and taught books in American schools.",
+      "context": "The novel in which Atticus Finch appears as the protagonist lawyer and father figure who defends a Black man falsely accused of rape.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q1356234"
+      }
+    },
+    "Go Set a Watchman": {
+      "description": "A 2015 novel by Harper Lee that is a sequel to To Kill a Mockingbird, depicting an adult Scout Finch returning to her hometown.",
+      "context": "A later work that revisits Atticus Finch's character and the fictional Finch family's story decades after the events of To Kill a Mockingbird.",
+      "links": {
+        "wikipedia": "Go_Set_a_Watchman",
+        "wikidata": "Q17373045"
+      }
+    },
+    "Atticus Finch": {
+      "description": "A fictional character, lawyer, and father in Harper Lee's novels, renowned for his moral integrity, defense of justice, and principle-based leadership.",
+      "context": "The subject of this biography; the central character around whom all contextual information revolves.",
+      "links": {
+        "wikipedia": "Atticus_Finch",
+        "wikidata": "Q304627"
+      }
+    },
+    "cognitive extraction pipeline": {
+      "description": "A computational process designed to automatically identify and extract information from text using natural language processing and machine learning techniques.",
+      "context": "The technical method used to analyze and structure information about Atticus Finch from biographical sources."
+    },
+    "canonical text": {
+      "description": "An authoritative or widely recognized literary work that serves as a standard reference or foundational source within its field.",
+      "context": "The classification status of To Kill a Mockingbird as a central, defining work in American literature that established Atticus Finch's cultural significance."
+    },
+    "Escape religious persecution and establish religious freedom": {
+      "description": "A historical and personal goal of seeking safety from religious oppression and securing the right to practice faith without coercion.",
+      "context": "An ancestral or thematic goal relevant to the Finch family's values and Atticus's commitment to defending rights and freedoms."
+    },
+    "Build self-sustaining economic security and establish landed wealth": {
+      "description": "A socioeconomic objective of achieving financial independence and acquiring property or assets that provide lasting prosperity.",
+      "context": "A family-level goal reflecting the Finches' standing as a respectable landowning family in the American South."
+    },
+    "Achieve intellectual achievement and education within family": {
+      "description": "A developmental goal emphasizing the cultivation of knowledge, learning, and intellectual capability passed through family traditions.",
+      "context": "A value embodied by Atticus in his careful raising of Jem and Scout to think critically and pursue understanding."
+    },
+    "Pursue legal education and professional mastery": {
+      "description": "A career-focused goal of obtaining formal training in law and developing expertise in legal practice and reasoning.",
+      "context": "Atticus's personal achievement path that made him a respected lawyer and community leader in Maycomb."
+    },
+    "Serve and maintain obligation to one's community of origin": {
+      "description": "A civic and social goal emphasizing duty to and responsibility for one's hometown and local community members.",
+      "context": "A central motivation for Atticus's choice to remain in Maycomb and defend Tom Robinson despite social pressure."
+    },
+    "Challenge and transcend deterministic family-based social hierarchy": {
+      "description": "A goal of overcoming predetermined social positions based on family background and creating personal agency beyond inherited status.",
+      "context": "Atticus's moral stance of judging individuals by character rather than social rank, demonstrated through his defense of an African American man."
+    },
+    "Establish social respectability and maintain family standing": {
+      "description": "A social objective of earning community regard and preserving or enhancing the family's reputation and status.",
+      "context": "A tension in Atticus's character between maintaining Finch family respectability and pursuing justice that challenged social norms."
+    },
+    "Jem Finch": {
+      "description": "A fictional character, the eldest child and son of Atticus Finch in Harper Lee's novels, who matures throughout the story.",
+      "context": "Atticus's son whose moral development and coming-of-age journey is shaped significantly by his father's example and teachings.",
+      "links": {
+        "wikipedia": "Jem_Finch",
+        "wikidata": "Q1685635"
+      }
+    },
+    "Scout Finch": {
+      "description": "A fictional character, the younger child and daughter of Atticus Finch in Harper Lee's novels, serving as the narrator of To Kill a Mockingbird.",
+      "context": "Atticus's daughter through whose eyes readers experience his moral leadership and whose innocence and growth reflect his parenting philosophy.",
+      "links": {
+        "wikipedia": "Scout_Finch",
+        "wikidata": "Q1685629"
+      }
+    },
+    "Atticus's wife": {
+      "description": "A deceased woman who was Atticus Finch's spouse and the mother of his children in To Kill a Mockingbird.",
+      "context": "Her death left Atticus a widower and established the circumstance of single parenthood that shapes his emotional restraint and parenting philosophy."
+    },
+    "Alexandra Finch": {
+      "description": "Atticus Finch's sister, a character in To Kill a Mockingbird who represents traditional Southern femininity and social convention.",
+      "context": "She comes to live with the Finch household and pressures Atticus to accept more feminine influence in raising his children, exemplifying the social expectations he resists.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Calpurnia": {
+      "description": "The Finch family's African American housekeeper and caretaker in To Kill a Mockingbird.",
+      "context": "She serves as a maternal figure in the household and helps Atticus raise his children while navigating the racial dynamics of their community.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Maycomb": {
+      "description": "A fictional small town in Alabama that serves as the primary setting for To Kill a Mockingbird.",
+      "context": "Maycomb is Atticus's home and the community in which he practices law and raises his family, shaping the social pressures and moral conflicts of his life.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Setting"
+      }
+    },
+    "Mobile": {
+      "description": "A major port city in Alabama with a significant historical presence.",
+      "context": "Mobile is referenced in relation to Atticus's background or connections within the broader Alabama context.",
+      "links": {
+        "wikipedia": "Mobile,_Alabama"
+      }
+    },
+    "Alabama": {
+      "description": "A state in the southeastern United States with a prominent role in American history, particularly regarding race relations.",
+      "context": "Alabama is Atticus's home state and the geographical and cultural setting for his legal work and moral stance on racial justice.",
+      "links": {
+        "wikipedia": "Alabama",
+        "wikidata": "Q173"
+      }
+    },
+    "Finch household": {
+      "description": "The family home of Atticus Finch and his children in Maycomb, Alabama.",
+      "context": "The household is the domestic space where Atticus enacts his parenting philosophy and practices emotional restraint while raising his children as a widower."
+    },
+    "emotional containment": {
+      "description": "The psychological practice of suppressing or controlling the outward expression of emotions.",
+      "context": "Emotional containment is a key aspect of Atticus's character philosophy, reflecting his response to grief and his approach to modeling stoicism for his children."
+    },
+    "emotional restraint": {
+      "description": "The deliberate regulation and limitation of emotional expression and display.",
+      "context": "Emotional restraint defines Atticus's personal conduct and his conscious method for processing grief and maintaining authority in his household."
+    },
+    "single parenthood": {
+      "description": "The state of being a parent raising children without a spouse or partner.",
+      "context": "Atticus's experience as a single parent after his wife's death fundamentally shapes his parenting approach and his resistance to social pressure to remarry."
+    },
+    "grief": {
+      "description": "Deep sorrow and emotional pain resulting from loss.",
+      "context": "Atticus's grief over his wife's death is a formative experience that he processes through duty and intellectual work rather than emotional expression."
+    },
+    "Raise children alone as a single parent": {
+      "description": "The objective of parenting and caring for children independently without a spouse.",
+      "context": "This is a central goal in Atticus's life after his wife's death, requiring him to establish his own parenting model and resist external pressure."
+    },
+    "Maintain emotional self-control and restraint": {
+      "description": "The goal of governing one's feelings and expressions to demonstrate composure and discipline.",
+      "context": "Atticus pursues this goal as both a personal practice and a model for his children, using emotional restraint as a moral and practical tool."
+    },
+    "Process grief through duty and intellectualization": {
+      "description": "The practice of managing emotional pain by channeling it into work, responsibility, and rational thought.",
+      "context": "Atticus copes with his wife's death by focusing on his legal work, intellectual pursuits, and parental duties rather than confronting grief directly."
+    },
+    "Resist social pressure to remarry or accept feminine influence in household": {
+      "description": "The goal of maintaining independence and autonomy in domestic and personal decisions despite community expectations.",
+      "context": "Atticus deliberately rejects remarriage and opposes his sister's efforts to introduce more traditional feminine influence, asserting his authority over his household's values."
+    },
+    "Maintain parental presence, attentiveness, and love despite grief": {
+      "description": "A parenting objective focused on providing emotional stability and consistent care while processing personal loss.",
+      "context": "A core goal reflecting Atticus's commitment to remaining present and loving toward his children after their mother's death, demonstrating that grief need not diminish parental devotion."
+    },
+    "Respect children's autonomy in processing grief": {
+      "description": "A parenting principle that acknowledges children's individual emotional needs and allows them agency in their own grieving processes.",
+      "context": "Reflects Atticus's approach to raising Scout and Jem, allowing them space to understand loss in their own ways rather than imposing a single narrative."
+    },
+    "Provide maternal care and structure to Finch children": {
+      "description": "A caregiving objective focused on meeting children's nurturing and practical daily needs within a stable household environment.",
+      "context": "Primarily associated with Calpurnia's role in the Finch household, fulfilling maternal functions in the absence of Mrs. Finch."
+    },
+    "Educate Scout in literacy and moral development": {
+      "description": "An educational goal combining academic learning with ethical formation and character development.",
+      "context": "Central to Atticus's parenting of Scout, emphasizing both intellectual growth and the cultivation of moral principles like empathy and integrity."
+    },
+    "Secure permanent place within Finch family household": {
+      "description": "An objective to establish stable, lasting membership and belonging within a family unit.",
+      "context": "Represents Calpurnia's aspiration to maintain her essential role and security within the Finch family structure."
+    },
+    "Maintain connection to Black community while serving Finch family": {
+      "description": "A goal of balancing dual community identities and maintaining cultural and social ties across racial boundaries.",
+      "context": "Captures Calpurnia's navigation of her role as a bridge between the Black community and the white Finch household, maintaining both affiliations."
+    },
+    "Practice code-switching to navigate racial and social boundaries": {
+      "description": "A strategy of adapting language, behavior, and presentation based on social context and audience.",
+      "context": "Describes Calpurnia's adaptive communication across different racial and social environments, a key skill for navigating segregated society."
+    },
+    "Treat Calpurnia with genuine respect and dignity": {
+      "description": "An ethical commitment to honoring another person's worth and treating them with authentic consideration.",
+      "context": "A defining goal of Atticus's character, demonstrating his consistent moral principles by extending genuine respect to Calpurnia regardless of racial hierarchies."
+    },
+    "Defend Black man's right to justice in legal system": {
+      "description": "A legal and moral objective to ensure equal treatment and fair trial regardless of race.",
+      "context": "Atticus's central purpose in defending Tom Robinson, embodying his commitment to justice and challenging systemic racial inequality through the law."
+    },
+    "Develop awareness of social code-switching and identity complexity": {
+      "description": "A developmental goal of understanding how identity and behavior shift across social contexts.",
+      "context": "An outcome Atticus seeks for Scout through exposure to Calpurnia's example, teaching her about the complexity of navigating different worlds."
+    },
+    "Atticus": {
+      "description": "A lawyer and father who raises his two children with strong moral principles in Depression-era Alabama.",
+      "context": "The protagonist of To Kill a Mockingbird, whose character and values form the central focus of the narrative.",
+      "links": {
+        "wikipedia": "Atticus_Finch",
+        "wikidata": "Q4815461"
+      }
+    },
+    "Tom Robinson": {
+      "description": "A Black man falsely accused of rape in Depression-era Alabama.",
+      "context": "The defendant Atticus defends in court, representing Atticus's commitment to justice and the novel's central exploration of racial injustice.",
+      "links": {
+        "wikipedia": "Tom_Robinson",
+        "wikidata": "Q4815461"
+      }
+    },
+    "Jem": {
+      "description": "Atticus's son, Scout's older brother, navigating adolescence and moral development.",
+      "context": "One of the two central children being raised by Atticus, whose experiences and responses to the trial shape his coming of age.",
+      "links": {
+        "wikipedia": "Jem_Finch",
+        "wikidata": "Q4815461"
+      }
+    },
+    "Scout": {
+      "description": "Atticus's daughter, a young girl learning about morality, social complexity, and human nature.",
+      "context": "The novel's narrator and protagonist, whose perspective reveals Atticus's parenting and moral teachings as formative to her development.",
+      "links": {
+        "wikipedia": "Scout_Finch",
+        "wikidata": "Q4815461"
+      }
+    },
+    "Mrs. Dubose": {
+      "description": "An elderly white neighbor known for her cantankerous nature and racist views.",
+      "context": "A figure in Atticus's moral education of Jem and Scout, representing both the prejudices of the community and an unexpected capacity for courage and principle.",
+      "links": {
+        "wikipedia": "Mrs._Dubose_(To_Kill_a_Mockingbird)",
+        "wikidata": "Q4815461"
+      }
+    },
+    "Robinson case": {
+      "description": "A legal trial in which a Black man is accused of a crime in the American South during the 1930s.",
+      "context": "The central legal case that defines Atticus Finch's moral stand, requiring him to defend Tom Robinson despite intense social pressure and racism in his community.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Plot"
+      }
+    },
+    "Alabama State Legislature": {
+      "description": "The legislative body governing the state of Alabama in the United States.",
+      "context": "The political institution in which Atticus serves, representing the broader social and legal system he must navigate while maintaining his principles.",
+      "links": {
+        "wikipedia": "Alabama_House_of_Representatives",
+        "wikidata": "Q467030"
+      }
+    },
+    "moral courage": {
+      "description": "The strength to act according to one's ethical principles despite fear, social pressure, or personal cost.",
+      "context": "A central virtue that Atticus embodies and demonstrates through his defense of Tom Robinson and his efforts to teach his children to stand for what is right."
+    },
+    "conscience": {
+      "description": "An individual's inner sense of right and wrong that guides moral judgment and behavior.",
+      "context": "The internal compass that drives Atticus to act according to his principles rather than conform to social convention, particularly in the Robinson case.",
+      "links": {
+        "wikidata": "Q9648"
+      }
+    },
+    "morphine addiction": {
+      "description": "Dependence on morphine, an opioid drug, typically characterized by physical and psychological reliance.",
+      "context": "A social issue referenced in relation to characters and moral failings within Atticus's community that he must address with understanding and principles.",
+      "links": {
+        "wikidata": "Q12206"
+      }
+    },
+    "the courts": {
+      "description": "The institutions and physical spaces where legal justice is administered and cases are tried.",
+      "context": "The arena in which Atticus practices law and believes the legal system can serve as an equalizer, providing fair representation regardless of race or social status.",
+      "links": {
+        "wikidata": "Q16198"
+      }
+    },
+    "Maintain personal moral integrity and consistency": {
+      "description": "A commitment to adhering to consistent ethical principles in one's actions and decisions.",
+      "context": "A fundamental goal guiding Atticus's life, requiring him to align his public and private conduct with his deeply held values."
+    },
+    "Practice law with thorough honesty and integrity": {
+      "description": "An aspiration to conduct legal work with complete truthfulness, fairness, and adherence to ethical principles.",
+      "context": "Atticus's professional standard that shapes how he approaches the Robinson case and all his legal work."
+    },
+    "Act according to conscience even when it conflicts with majority rule": {
+      "description": "A commitment to follow one's moral judgment regardless of whether it aligns with popular opinion or social consensus.",
+      "context": "A core principle Atticus demonstrates by defending Tom Robinson despite overwhelming community opposition and prejudice."
+    },
+    "Develop and exercise moral courage": {
+      "description": "The deliberate cultivation and practice of the ability to act ethically despite fear or opposition.",
+      "context": "A goal Atticus pursues both personally and through teaching his children, exemplified in his defense of Tom Robinson."
+    },
+    "Serve the courts as an equalizer for all people": {
+      "description": "A belief that the legal system can and should function to ensure equal treatment and justice for all members of society.",
+      "context": "Atticus's vision of the courts' role, which motivates his commitment to providing Tom Robinson with thorough legal representation."
+    },
+    "Defend Tom Robinson with full legal representation": {
+      "description": "A commitment to provide complete, vigorous legal defense to an accused individual.",
+      "context": "Atticus's specific practical goal in the Robinson case, undertaken despite social pressure and the prejudice he must overcome."
+    },
+    "Help children understand moral principles through explanation": {
+      "description": "An educational approach focused on teaching ethical reasoning and moral judgment through dialogue and example.",
+      "context": "Atticus's parenting and teaching method, through which he shapes his children's moral development during events like the Robinson case."
+    },
+    "Avoid political compromise and preserve moral principles": {
+      "description": "A refusal to sacrifice ethical standards for political advantage or social acceptance.",
+      "context": "A goal that defines Atticus's stance in his professional and civic roles, particularly evident in his unwillingness to abandon Tom Robinson's defense despite political pressure."
+    },
+    "Accept social consequences for defending Tom Robinson": {
+      "description": "A willingness to endure social disapproval, ostracism, or other negative community reactions as the price of moral action.",
+      "context": "Atticus's acceptance that defending Tom Robinson will result in social costs, which he absorbs as necessary to maintain his principles and serve justice."
+    },
+    "Maintain moral integrity as a citizen and parent": {
+      "description": "The commitment to living according to ethical principles and setting an exemplary moral standard for one's family and community.",
+      "context": "A foundational objective guiding Atticus's decisions throughout his life, reflecting his belief that personal integrity is inseparable from professional and familial responsibility."
+    },
+    "Defend Tom Robinson and prove his innocence": {
+      "description": "The legal objective of mounting a courtroom defense to establish a client's factual and legal innocence of charges against them.",
+      "context": "Atticus's central mission in To Kill a Mockingbird, representing his commitment to equal justice regardless of racial prejudice or social pressure."
+    },
+    "Construct an evidentially rigorous legal defense": {
+      "description": "The professional practice of building a court argument grounded in factual evidence, logical reasoning, and legal precedent.",
+      "context": "Atticus's methodical approach to Tom Robinson's case, demonstrating his faith in the power of reason and evidence over emotion and prejudice."
+    },
+    "Fulfill professional duty regardless of outcome": {
+      "description": "The ethical obligation to perform one's professional responsibilities to the best of one's ability independent of whether success is guaranteed.",
+      "context": "Atticus's principle that a lawyer's duty is to provide competent representation and uphold the law, not to secure victory at any cost."
+    },
+    "Reconcile faith in legal system with racial reality": {
+      "description": "The effort to maintain belief in institutional justice while acknowledging systemic racial discrimination and inequality.",
+      "context": "Atticus's core moral struggle in the novel, balancing his idealism about law and democracy with the lived reality of racial prejudice in the American South."
+    },
+    "Prevent Tom Robinson's lynching": {
+      "description": "The goal of protecting a person from extrajudicial mob violence and execution, ensuring their right to legal trial.",
+      "context": "An urgent, immediate objective during the novel's crisis moment when Atticus confronts the lynch mob, emphasizing his willingness to physically stand between justice and lawlessness."
+    },
+    "Uphold moral authority through non-violent presence": {
+      "description": "The exercise of ethical leadership and influence through peaceful, dignified conduct rather than force or aggression.",
+      "context": "Atticus's strategy during the lynch mob scene, where his calm, principled demeanor disperses the threat without violence, demonstrating moral courage."
+    },
+    "Appeal to individual decency over collective malice": {
+      "description": "The strategy of appealing to people's capacity for personal conscience and kindness rather than allowing mob psychology and prejudice to prevail.",
+      "context": "Central to Atticus's philosophy and his closing argument in Tom's trial, believing that individuals can overcome systemic racism through appeals to their humanity."
+    },
+    "Protect children from harm and danger": {
+      "description": "The parental and civic responsibility to safeguard young people from physical, psychological, or moral injury.",
+      "context": "A motivating concern throughout the novel as Atticus shields Scout and Jem from the town's racism and violence while also exposing them to moral truths."
+    },
+    "Maintain emotional composure and self-control": {
+      "description": "The personal discipline to regulate one's feelings and reactions, remaining calm and rational under stress or provocation.",
+      "context": "Atticus's consistent behavioral standard, essential to his effectiveness as a lawyer, moral example, and leader in moments of crisis."
+    },
+    "Secure acquittal for Tom Robinson": {
+      "description": "The specific courtroom victory of convincing a jury to find the defendant not guilty of the charges brought against him.",
+      "context": "Atticus's explicit legal objective in the trial, though ultimately unsuccessful due to racial prejudice, highlighting the limits of reason against systemic injustice."
+    },
+    "Uphold judicial integrity and equal justice": {
+      "description": "The commitment to ensuring that courts function fairly, impartially, and according to law, with equal protection for all citizens regardless of status.",
+      "context": "Atticus's larger professional mission that extends beyond Tom Robinson's case, reflecting his belief in the law as a mechanism for fairness and human dignity."
+    },
+    "Overcome systemic racial prejudice through reason and evidence": {
+      "description": "The effort to combat institutionalized discrimination by appealing to logic, facts, and rational argument rather than accepting social convention.",
+      "context": "Atticus's fundamental strategy in the novel, embodying his optimistic belief that prejudice can be overcome through appeals to conscience and intellectual persuasion."
+    },
+    "Maintain moral composure in the face of defeat": {
+      "description": "The capacity to preserve dignity, ethical principles, and emotional equilibrium after experiencing failure or loss.",
+      "context": "Atticus's response to Tom Robinson's conviction despite his defense efforts, demonstrating that moral integrity is maintained regardless of legal outcome."
+    },
+    "Model ethical behavior and principled action for his children": {
+      "description": "The parental practice of teaching moral values through personal example and consistent adherence to ethical principles.",
+      "context": "Atticus's fundamental approach to parenthood and legacy, using his choices in the Robinson case and daily life to shape Scout and Jem's understanding of justice and conscience."
+    },
+    "Demonstrate competent legal advocacy for the defenseless": {
+      "description": "A commitment to providing skilled representation to those without resources or social standing.",
+      "context": "A core professional goal that defines Atticus's practice as a lawyer and his defense of Tom Robinson."
+    },
+    "Helen Robinson": {
+      "description": "The wife of Tom Robinson in Harper Lee's To Kill a Mockingbird.",
+      "context": "Tom Robinson's widow whose suffering and dignity exemplify the human cost of the legal system's failure in Atticus's case.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Bob Ewell": {
+      "description": "The father of Mayella Ewell and the main accuser in the rape case against Tom Robinson in To Kill a Mockingbird.",
+      "context": "Atticus's antagonist whose dishonest testimony and social contempt represent the prejudice Atticus must overcome in defending his client.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Enfield Prison Farm": {
+      "description": "A fictional prison facility in Alabama referenced in To Kill a Mockingbird.",
+      "context": "The location where Tom Robinson is imprisoned and later dies, representing the ultimate tragedy of the legal system's failure."
+    },
+    "Robinson home": {
+      "description": "The residence of Tom and Helen Robinson in Maycomb, Alabama.",
+      "context": "The site where Atticus delivers news of Tom's death and witnesses firsthand the impact of his case's outcome on the Robinson family."
+    },
+    "trial": {
+      "description": "A formal legal proceeding in which evidence is presented and a verdict is reached.",
+      "context": "The central event of Atticus's defense of Tom Robinson, where he demonstrates legal competence against racial prejudice.",
+      "links": {
+        "wikipedia": "Trial"
+      }
+    },
+    "appeal": {
+      "description": "A legal process to challenge or review a court decision.",
+      "context": "Atticus's attempt to overturn Tom Robinson's conviction, representing procedural justice efforts within a flawed system.",
+      "links": {
+        "wikipedia": "Appeal"
+      }
+    },
+    "the legal system": {
+      "description": "The institutions and processes through which laws are enforced and justice is administered.",
+      "context": "The flawed framework within which Atticus operates, requiring both faith and acknowledgment of systemic racism.",
+      "links": {
+        "wikipedia": "Legal_system"
+      }
+    },
+    "procedural justice": {
+      "description": "Justice achieved through following proper legal procedures and rules, regardless of outcome.",
+      "context": "The form of justice Atticus can deliver through competent advocacy and due process, even when actual justice fails.",
+      "links": {
+        "wikipedia": "Procedural_justice"
+      }
+    },
+    "actual justice": {
+      "description": "Justice that corresponds to moral rightness and fair treatment of the innocent.",
+      "context": "The ultimate goal Atticus pursues but cannot achieve for Tom Robinson due to racial prejudice, creating his central moral struggle."
+    },
+    "hope": {
+      "description": "A feeling of expectation and desire for a positive outcome.",
+      "context": "What Atticus must maintain and convey to the Robinson family despite the legal system's failure to deliver justice.",
+      "links": {
+        "wikipedia": "Hope"
+      }
+    },
+    "the sheriff": {
+      "description": "A law enforcement officer responsible for maintaining order and enforcing the law.",
+      "context": "An official representative of the legal system whose role intersects with Atticus's efforts to protect Tom Robinson.",
+      "links": {
+        "wikipedia": "Sheriff"
+      }
+    },
+    "Uphold faith in the legal system despite systemic failures": {
+      "description": "A commitment to believing in the legitimacy and potential of legal institutions even when they fail to deliver justice.",
+      "context": "A fundamental goal reflecting Atticus's moral philosophy: maintaining institutional faith while acknowledging and fighting its injustices."
+    },
+    "Fulfill personal duty by delivering difficult news directly": {
+      "description": "A commitment to meeting personal responsibilities with honesty and integrity, even when the message is painful.",
+      "context": "Atticus's approach to informing Helen Robinson of Tom's death, demonstrating his values beyond the courtroom."
+    },
+    "Maintain emotional composure and restraint in face of personal humiliation": {
+      "description": "The practice of controlling one's emotional response and dignity when subjected to shame or disrespect.",
+      "context": "A key aspect of Atticus's character that enables his moral leadership despite the defeat and public condemnation of his defense."
+    },
+    "Advocate for Tom Robinson's appeal and trust in legal remedy": {
+      "description": "A legal strategy focused on pursuing appellate review of a trial verdict through the court system.",
+      "context": "Atticus's core professional commitment to exhausting all legal avenues to overturn Tom Robinson's unjust conviction."
+    },
+    "Process and rationalize systemic failure through intellectual framing": {
+      "description": "A cognitive strategy that uses logical analysis and recontextualization to make sense of institutional or societal breakdowns.",
+      "context": "Atticus's approach to dealing with the failure of the legal system and social institutions to deliver justice despite his efforts."
+    },
+    "Minimize or reframe threats through deflection and humor": {
+      "description": "A psychological coping mechanism that uses wit and redirection to reduce emotional intensity of dangerous or distressing situations.",
+      "context": "Atticus's method of protecting his children and himself from the psychological impact of racial violence and community hostility."
+    },
+    "Mrs Dubose": {
+      "description": "A reclusive elderly woman in Maycomb, Alabama, known for her morphine addiction and candid, often offensive remarks.",
+      "context": "A morally complex figure who teaches Atticus's children about courage and moral imperfection; her conflict with Jem becomes a vehicle for Atticus's lessons on empathy.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Boo Radley": {
+      "description": "A reclusive neighbor of the Finches who rarely leaves his house and is subject to town rumors and speculation.",
+      "context": "An example of an isolated, morally innocent person whom Atticus teaches his children to understand and show compassion for despite societal prejudgment.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Robinson": {
+      "description": "A Black man falsely accused of rape in Depression-era Alabama.",
+      "context": "Tom Robinson is the central figure in Atticus's legal case and the moral test of his commitment to justice and his children's understanding of systemic racism.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Tom_Robinson"
+      }
+    },
+    "empathy": {
+      "description": "The capacity to understand and share the feelings, perspectives, and experiences of another person.",
+      "context": "The overarching moral principle that Atticus uses to guide his children's ethical development and his approach to justice.",
+      "links": {
+        "wikipedia": "Empathy"
+      }
+    },
+    "cognitive empathy": {
+      "description": "The intellectual ability to understand another person's thoughts, beliefs, and mental state without necessarily sharing their emotions.",
+      "context": "A specific form of empathy that Atticus deliberately teaches his children as a moral discipline and practical tool for making ethical decisions.",
+      "links": {
+        "wikipedia": "Empathy#Cognitive_and_affective_empathy"
+      }
+    },
+    "Jem's destruction of Mrs Dubose's camellias": {
+      "description": "An act of vandalism in which Jem destroys the flowers of his neighbor in response to her racial insults.",
+      "context": "An incident that prompts Atticus's intervention and becomes a teaching moment about controlling emotional reactions and understanding the human complexity of those who offend us."
+    },
+    "Jem's reading sessions with Mrs Dubose": {
+      "description": "A series of visits during which Jem reads aloud to Mrs Dubose as restitution and moral instruction.",
+      "context": "Atticus's method of making his son experience empathy through direct engagement with Mrs Dubose, allowing Jem to witness her character beyond her flaws."
+    },
+    "Scout's physical confrontations over insults to Atticus": {
+      "description": "Acts of violence in which Scout fights other children who verbally attack her father.",
+      "context": "Incidents that illustrate Scout's initial inability to respond with empathy, and which Atticus uses to teach her about understanding motivations rather than reacting emotionally."
+    },
+    "Raise children through reasoned dialogue and honest communication": {
+      "description": "A parenting philosophy that prioritizes explanation, conversation, and truth-telling over authority and punishment.",
+      "context": "Atticus's fundamental approach to fatherhood, treating his children as capable of understanding complex moral and social realities through rational discussion."
+    },
+    "Cultivate cognitive empathy as a moral discipline and decision-making tool": {
+      "description": "A deliberate practice of training the intellect to recognize and analyze others' perspectives as a basis for ethical action.",
+      "context": "A core goal of Atticus's parenting and moral teaching\u2014using empathy not as sentiment but as a disciplined intellectual habit for navigating moral complexity."
+    },
+    "Teach empathy through lived experience rather than abstract instruction": {
+      "description": "A pedagogical approach that prioritizes direct encounter and engagement over theoretical lectures or rules.",
+      "context": "Atticus's method of allowing his children to learn morality through relationships with Mrs Dubose, Boo Radley, and others, rather than through abstract principles."
+    },
+    "Understand and show compassion for morally flawed individuals": {
+      "description": "A practice of extending moral sympathy to people who have faults, prejudices, or moral failings.",
+      "context": "A central goal of Atticus's moral education, exemplified through his children's encounters with Mrs Dubose and others, teaching them to hold complexity and judgment simultaneously."
+    },
+    "Shield children from social violence and hatred through rational explanation": {
+      "description": "An educational parenting approach emphasizing logical discourse to help children process harmful social forces and prejudices.",
+      "context": "A core parenting goal for Atticus in raising his children with wisdom and protection from the town's racial hatred."
+    },
+    "Model moral courage by defending racial equality despite social opposition": {
+      "description": "The practice of publicly standing up for egalitarian principles and justice even when facing community disapproval.",
+      "context": "Atticus's central life mission, demonstrated through his defense of Tom Robinson and embodied as an example for his children."
+    },
+    "Jean Louise Finch (Scout)": {
+      "description": "The young daughter and narrator of Harper Lee's To Kill a Mockingbird, raised in Depression-era Alabama.",
+      "context": "Atticus's beloved child whom he raises with intellectual freedom and moral guidance, shaping her understanding of justice and human nature.",
+      "links": {
+        "wikipedia": "Scout_Finch",
+        "wikidata": "Q3486083"
+      }
+    },
+    "Aunt Alexandra": {
+      "description": "A family member representing traditional Southern social conventions and propriety in To Kill a Mockingbird.",
+      "context": "A contrasting influence in Atticus's household who represents social conformity, against which Atticus's progressive parenting and values stand.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q201896"
+      }
+    },
+    "Maycomb jail": {
+      "description": "The county jail in the fictional town of Maycomb, Alabama, serving as a setting for key confrontations in To Kill a Mockingbird.",
+      "context": "The location where Atticus demonstrates moral courage by protecting Tom Robinson from a lynch mob, exemplifying his commitment to justice.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q201896"
+      }
+    },
+    "Maycomb Tribune": {
+      "description": "The local newspaper of the fictional town of Maycomb, Alabama.",
+      "context": "A vehicle through which Atticus's actions and values in defending Tom Robinson are reflected and potentially judged by the broader community."
+    },
+    "consistency": {
+      "description": "The principle of maintaining uniform values, behavior, and principles across different contexts and over time.",
+      "context": "A core value Atticus embodies in his parenting and moral life, ensuring his children see him practice what he preaches."
+    },
+    "primacy of conscience": {
+      "description": "The philosophical principle that individual moral conscience should supersede social convention, law, or external pressure.",
+      "context": "The foundational ethical principle guiding Atticus's defense of Tom Robinson and his instruction to his children about morality."
+    },
+    "Southern femininity": {
+      "description": "The cultural and social expectations regarding women's roles, behavior, and presentation in the American South.",
+      "context": "A social construct that Scout initially resists but must navigate, while Atticus supports her authentic self-expression over conformity to these expectations."
+    },
+    "reading ritual (Atticus and Scout)": {
+      "description": "A recurring intimate practice of shared reading and discussion between a parent and child.",
+      "context": "The primary bonding activity through which Atticus creates emotional connection with Scout and transmits moral and intellectual values to her."
+    },
+    "Maintain authentic self-expression": {
+      "description": "The goal of remaining true to one's genuine personality and values rather than conforming to external social expectations.",
+      "context": "A parenting value Atticus actively supports in Scout, encouraging her to be herself despite societal pressure toward conventional femininity."
+    },
+    "Build emotional intimacy with father through shared reading": {
+      "description": "The goal of deepening relational closeness and affection with a parent through collaborative intellectual engagement.",
+      "context": "Scout's emotional and relational aspiration achieved through her reading time with Atticus, strengthening their bond and her sense of being valued."
+    },
+    "Be accepted by father as she naturally is": {
+      "description": "The goal of receiving parental approval and love for one's authentic self without need for pretense or conformity.",
+      "context": "Scout's core emotional need that Atticus meets by supporting her individuality and valuing her intellectual curiosity and natural temperament."
+    },
+    "Understand and internalize moral principles of empathy and conscience": {
+      "description": "The goal of developing both intellectual comprehension and lived practice of ethical principles centered on compassion and moral judgment.",
+      "context": "Atticus's primary educational aim for his children, accomplished through modeling, explanation, and guided reflection on the Tom Robinson case and human nature."
+    },
+    "Fight injustice and defend father's honor": {
+      "description": "The goal of actively opposing wrongdoing and protecting the reputation and integrity of a parent or authority figure.",
+      "context": "Scout's motivated response to defend Atticus's moral standing in the community after he defends Tom Robinson and faces social criticism."
+    },
+    "Reconcile learned moral principles with harsh reality": {
+      "description": "The challenge of aligning idealistic ethical beliefs with the practical constraints and injustices of the real world.",
+      "context": "A central struggle for Atticus as he navigates defending Tom Robinson while confronting systemic racism in his community."
+    },
+    "Jeremy Atticus Finch": {
+      "description": "The younger child of Atticus Finch and Scout's brother in Harper Lee's novel.",
+      "context": "Jem is Atticus's son who witnesses the Robinson trial and undergoes moral awakening through his father's principled stand, eventually facing disillusionment.",
+      "links": {
+        "wikipedia": "Characters_in_To_Kill_a_Mockingbird",
+        "wikidata": "Q2328258"
+      }
+    },
+    "Jem's mother": {
+      "description": "The deceased wife of Atticus Finch and mother of Scout and Jem.",
+      "context": "An absent but formative presence in Atticus's life as a widower raising his children according to inherited moral principles."
+    },
+    "The Robinson case": {
+      "description": "The legal defense of Tom Robinson, a Black man falsely accused of rape in a racially divided Southern town.",
+      "context": "The catalyzing event of the novel that tests Atticus's moral convictions and forces his children to confront injustice firsthand.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q1356894"
+      }
+    },
+    "The trial": {
+      "description": "A formal legal proceeding in which evidence and arguments are presented before a judge and jury to determine guilt or innocence.",
+      "context": "The focal event in which Atticus defends Tom Robinson and publicly demonstrates his moral principles despite knowing the outcome is predetermined by racial prejudice."
+    },
+    "Moral outrage": {
+      "description": "A strong emotional response of anger and indignation triggered by perceived injustice or violation of ethical principles.",
+      "context": "An emotion Atticus must manage and channel productively when confronting the racism and injustice inherent in the trial and its verdict."
+    },
+    "Emotional regulation": {
+      "description": "The capacity to manage, modulate, and respond thoughtfully to one's own emotional reactions.",
+      "context": "A key aspect of Atticus's character that allows him to maintain composure and moral integrity despite facing moral outrage over the trial's injustice."
+    },
+    "Moral framework": {
+      "description": "A system of ethical principles and values that guides decisions about right and wrong.",
+      "context": "Atticus's deeply held belief system centered on individual dignity and justice that he uses to navigate the Robinson case and guide his children."
+    },
+    "Cynicism": {
+      "description": "An attitude of distrust in human motives, virtue, and the possibility of meaningful moral progress.",
+      "context": "A temptation Atticus must resist after the trial's unjust outcome threatens his faith in justice and human goodness."
+    },
+    "Childhood hero worship": {
+      "description": "The idealization and uncritical admiration of a figure of authority or moral example during formative years.",
+      "context": "What Jem and Scout experience toward Atticus, which becomes complicated when they witness the limits of his power to prevent injustice."
+    },
+    "Maycomb, Alabama": {
+      "description": "A fictional small town in the American South during the 1930s, the primary setting of Harper Lee's novel.",
+      "context": "The community where Atticus lives and practices law, embodying the racial prejudices and social structures he must confront through the Robinson case.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q1356894"
+      }
+    },
+    "Uphold faith in justice and moral absolutism": {
+      "description": "The commitment to maintaining belief in an objective moral order and a just legal system despite contrary evidence.",
+      "context": "Atticus's guiding principle throughout the novel, which he endeavors to preserve even as the Robinson trial's outcome challenges this faith."
+    },
+    "Process moral disillusionment and rebuild ethical worldview": {
+      "description": "The psychological and philosophical work of acknowledging broken moral assumptions and reconstructing a more realistic ethical framework.",
+      "context": "The challenge Atticus and his children face after the trial, requiring them to maintain moral integrity while accepting the prevalence of injustice."
+    },
+    "Understand the nature and sources of injustice": {
+      "description": "The intellectual pursuit of comprehending the causes, mechanisms, and manifestations of unfair or unjust treatment.",
+      "context": "An essential task for Atticus in reconciling his moral principles with the systemic racism evident in the trial and conviction of Tom Robinson."
+    },
+    "Maintain emotional autonomy and process trauma independently": {
+      "description": "The capacity to manage one's own emotional responses and psychological recovery without depending on others for validation or guidance.",
+      "context": "A developmental need for Jem and Scout as they witness the trial's injustice and must work through their moral trauma while learning from Atticus's example."
+    },
+    "Transition from childlike moral certainty to adult moral complexity": {
+      "description": "The developmental process of moving from absolute ethical judgments to understanding nuance, ambiguity, and competing moral principles in real situations.",
+      "context": "A core theme in Atticus's mentorship of Scout and Jem, as he guides them from black-and-white morality toward mature ethical reasoning."
+    },
+    "Protect Boo Radley's privacy and autonomy": {
+      "description": "The principle of shielding an individual from unwanted public attention and respecting their right to self-determination.",
+      "context": "Atticus's crucial decision at the novel's climax to shield the reclusive Boo Radley from public exposure and legal scrutiny despite knowing the truth about events."
+    },
+    "Maintain human connection despite social isolation": {
+      "description": "The effort to preserve meaningful relationships and community ties when facing social ostracism or marginalization.",
+      "context": "Atticus's approach to staying connected with his children and community while taking an unpopular moral stand that isolates him socially in Maycomb."
+    },
+    "Teach children empathy and moral reasoning": {
+      "description": "The practice of helping young people develop the capacity to understand others' perspectives and think through ethical dilemmas systematically.",
+      "context": "A primary parental goal for Atticus throughout the novel, exemplified in his lessons to Scout about 'getting into someone's skin' and understanding their viewpoint."
+    },
+    "Uphold transparency and truth in moral and legal matters": {
+      "description": "The commitment to honesty, openness, and factual accuracy as foundational principles in ethics and jurisprudence.",
+      "context": "Atticus's professional and personal commitment to speaking truth and ensuring facts are known, central to his defense of Tom Robinson."
+    },
+    "Protect innocent vulnerable persons from destructive exposure": {
+      "description": "The ethical obligation to shield those without power or protection from harm caused by public revelation or judgment.",
+      "context": "Atticus balances his transparency principle by choosing not to expose Boo Radley's actions publicly to protect him from social destruction."
+    },
+    "Balance transparency principle with compassion": {
+      "description": "The moral challenge of reconciling the value of truthfulness with the competing value of mercy and protection from harm.",
+      "context": "Atticus's central moral dilemma in the novel's conclusion: whether to reveal or conceal the truth about Boo Radley's role in Bob Ewell's death."
+    },
+    "Rescue and protect the Finch children from danger": {
+      "description": "The parental responsibility to ensure children's physical safety and wellbeing when they face threats.",
+      "context": "Atticus's protective action when Bob Ewell attacks Scout and Jem, symbolizing his deeper commitment to safeguarding his children."
+    },
+    "Avoid public exposure and social judgment": {
+      "description": "The desire to escape from public scrutiny, rumor, and community condemnation.",
+      "context": "A goal that applies especially to Boo Radley and shapes Atticus's decision to shield him, respecting his preference for privacy."
+    },
+    "Ensure the law is applied fairly and transparently": {
+      "description": "The legal principle that justice systems must operate without bias and with clear procedures visible to all.",
+      "context": "Atticus's professional mission as a lawyer and the driving force behind his defense of Tom Robinson against the town's prejudice."
+    },
+    "Maintain moral consistency and authenticity": {
+      "description": "The commitment to acting according to one's principles without hypocrisy or compromise, regardless of social pressure.",
+      "context": "A defining characteristic of Atticus's character\u2014his refusal to abandon his values despite Maycomb's disapproval and personal costs."
+    },
+    "Challenge and subvert Maycomb's racial hierarchy and social values": {
+      "description": "The deliberate effort to undermine systems of racial inequality and the social norms that perpetuate them.",
+      "context": "Atticus's larger moral project in taking Tom Robinson's case and treating all people with equal dignity, attacking the foundational racism of his society."
+    },
+    "Defend Tom Robinson and demonstrate moral integrity in legal practice": {
+      "description": "The specific act of providing vigorous legal representation while exemplifying ethical professionalism and personal principle.",
+      "context": "The central action of the novel through which Atticus displays his values, knowing his defense cannot succeed but persisting anyway."
+    },
+    "Preserve integrity in relationships despite social pressure": {
+      "description": "The determination to maintain honest, principled connections with others even when doing so invites social rejection.",
+      "context": "Atticus's approach to his family, his clients, and the community\u2014maintaining his authentic self and relationships despite hostility and isolation."
+    },
+    "Find and nurture intellectual peers who share moral values": {
+      "description": "The search for and cultivation of relationships with like-minded individuals who understand and appreciate ethical principles.",
+      "context": "Atticus's connection with Miss Maudie and his attempt to guide Scout and Jem toward becoming moral peers\u2014people who think deeply about right and wrong."
+    },
+    "Acknowledge shared moral responsibility for systemic injustice": {
+      "description": "An ethical principle recognizing that individuals bear collective accountability for societal wrongs.",
+      "context": "A core moral goal that guides Atticus's willingness to engage with systemic racism and his belief in society's shared obligation to address injustice."
+    },
+    "First Purchase Church": {
+      "description": "The Black church in Maycomb, Alabama that serves as a spiritual and community gathering place for African American residents.",
+      "context": "An institution representing the Black community's religious and social life that Atticus seeks to understand and respect in his efforts toward racial justice.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Settings_and_locations"
+      }
+    },
+    "Racial Justice": {
+      "description": "The pursuit of equitable treatment and elimination of discrimination based on race within legal and social systems.",
+      "context": "The overarching moral cause that motivates Atticus's legal defense of Tom Robinson and his broader ethical commitments."
+    },
+    "Maycomb's Racial Order": {
+      "description": "The hierarchical social system in Maycomb that institutionalizes racial segregation and white supremacy.",
+      "context": "The systemic structure of injustice that Atticus must navigate and challenge through his legal work and moral example.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird"
+      }
+    },
+    "The Black Community": {
+      "description": "The African American population and social networks of Maycomb, Alabama.",
+      "context": "A community whose experience and perspective Atticus seeks to understand and whose interests he serves through legal representation and moral solidarity."
+    },
+    "Maycomb White Neighborhood": {
+      "description": "The residential areas of Maycomb inhabited by white families, representing the social spaces of the dominant racial group.",
+      "context": "Part of the segregated geography that embodies Maycomb's racial order and within which Atticus must maintain his influence and moral authority."
+    },
+    "Maycomb White School": {
+      "description": "The segregated educational institution serving white children in Maycomb during the Jim Crow era.",
+      "context": "An institution through which Atticus seeks to instill moral principles in his children and shape the racial consciousness of the younger generation."
+    },
+    "Alabama Legislature": {
+      "description": "The state legislative body responsible for enacting laws in Alabama, including segregation statutes.",
+      "context": "A formal institution representing the legal apparatus that codifies and maintains the racial injustice that Atticus opposes through individual legal action.",
+      "links": {
+        "wikipedia": "Alabama_House_of_Representatives",
+        "wikidata": "Q16570717"
+      }
+    },
+    "Live according to personal moral principles": {
+      "description": "An ethical commitment to aligning one's actions consistently with deeply held values and convictions.",
+      "context": "A fundamental life goal that shapes Atticus's character and serves as the foundation for all his professional and personal decisions regarding justice."
+    },
+    "Influence others through personal example rather than confrontation": {
+      "description": "A strategy of social change based on modeling ethical behavior and allowing others to be persuaded by example rather than argument or coercion.",
+      "context": "Atticus's preferred method of advancing racial justice, believing that his dignified conduct and moral consistency will gradually shift attitudes in Maycomb."
+    },
+    "Defend individual clients with legal integrity": {
+      "description": "A professional commitment to providing zealous advocacy for clients while maintaining ethical standards and honesty in legal practice.",
+      "context": "A core professional goal exemplified through Atticus's defense of Tom Robinson, demonstrating that legal duty and moral conscience can be unified."
+    },
+    "Maintain emotional composure and absorb social hostility": {
+      "description": "A practice of remaining calm, dignified, and nonreactive in the face of personal attacks, anger, and community disapproval.",
+      "context": "A behavioral strategy that enables Atticus to endure social ostracism and hostility in Maycomb while preserving his moral authority and influence."
+    },
+    "Uphold honesty and integrity in professional practice": {
+      "description": "An ethical standard requiring truthfulness, fairness, and moral consistency in legal work and professional conduct.",
+      "context": "A principle that guides Atticus's legal representation and distinguishes his approach to lawyering as fundamentally connected to justice rather than mere technical advocacy."
+    },
+    "Raise children with moral character": {
+      "description": "The parental goal of developing in children a strong ethical foundation, conscience, and commitment to justice.",
+      "context": "A central life mission for Atticus in which he models moral principles and educates Scout and Jem about courage, empathy, and racial justice."
+    },
+    "Understand the experience of Black people in Maycomb": {
+      "description": "An effort to develop empathetic comprehension of the perspectives, hardships, and lived realities of African Americans under systemic oppression.",
+      "context": "A goal that reflects Atticus's belief that genuine moral commitment to racial justice requires genuine understanding of the community he seeks to help."
+    },
+    "Challenge structural racial injustice through systemic action": {
+      "description": "A goal of addressing institutionalized discrimination through deliberate, organized efforts within established systems.",
+      "context": "A core objective that drives Atticus's defense of Tom Robinson and his broader commitment to justice in a racially divided society."
+    },
+    "Heck Tate": {
+      "description": "The sheriff of Maycomb County in Harper Lee's novel 'To Kill a Mockingbird'.",
+      "context": "The local lawman who interacts with Atticus throughout the novel, particularly regarding the Tom Robinson case and other matters of law enforcement.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "Miss Maudie": {
+      "description": "A neighbor and family friend in Harper Lee's 'To Kill a Mockingbird,' known for her wisdom and moral character.",
+      "context": "A trusted adult who shares Atticus's values and provides moral support to the Finch family during the trial and its aftermath.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird#Characters"
+      }
+    },
+    "rabid dog": {
+      "description": "A dangerous animal infected with rabies that poses a threat to public safety.",
+      "context": "An incident in which Atticus demonstrates his marksmanship and capability for decisive action when necessity demands, illustrating the tension between power and restraint."
+    },
+    "Maycomb County": {
+      "description": "A fictional county in Alabama, the primary setting of Harper Lee's 'To Kill a Mockingbird'.",
+      "context": "The jurisdiction where Atticus practices law, serves as an example of the Jim Crow South, and where his moral leadership is tested.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird"
+      }
+    },
+    "school": {
+      "description": "An educational institution where children receive formal instruction.",
+      "context": "The setting where Atticus's children encounter the broader community and begin to understand the racial prejudices that their father works against."
+    },
+    "One-Shot Finch": {
+      "description": "A nickname referring to Atticus's reputation as an exceptional marksman who rarely misses.",
+      "context": "A detail that reveals Atticus possesses dangerous capability and power, which he deliberately restrains and keeps hidden from public knowledge."
+    },
+    "moral restraint": {
+      "description": "The ethical practice of exercising self-control and refusing to use power despite having the ability to do so.",
+      "context": "A central principle in Atticus's character and philosophy, demonstrating that true strength lies in choosing not to exercise one's capabilities."
+    },
+    "power and restraint": {
+      "description": "The philosophical tension between possessing capability or authority and choosing to limit its use.",
+      "context": "A fundamental theme in Atticus's moral teaching and personal conduct, showing how he navigates the gap between what he can do and what he ought to do."
+    },
+    "Maintain moral restraint despite possessing dangerous capability": {
+      "description": "A goal of exercising ethical discipline to refrain from using one's power or strength even when able to do so.",
+      "context": "An essential aspect of Atticus's character that shapes his approach to law, parenting, and leadership in Maycomb."
+    },
+    "Deploy power only when necessity demands, not when merely possible": {
+      "description": "A principle of using capability or force only when genuinely required, rather than whenever the opportunity exists.",
+      "context": "Atticus's guiding philosophy that determines when and how he acts, exemplified in his legal strategy and his response to the rabid dog incident."
+    },
+    "Model humility and discretion regarding personal strength": {
+      "description": "A practice of demonstrating modesty and careful judgment about one's own abilities and power.",
+      "context": "An important aspect of Atticus's approach to being a moral example for his children and community, refusing to boast or flaunt his capabilities."
+    },
+    "Teach children to understand that gentleness is chosen, not imposed": {
+      "description": "A pedagogical goal of helping young people recognize that kindness and restraint are deliberate choices, not weakness or lack of ability.",
+      "context": "A key objective in Atticus's parenting and moral education of Scout and Jem, teaching them that true courage involves choosing not to use available power."
+    },
+    "Preserve discretion about personal capabilities within family": {
+      "description": "A principle of keeping knowledge of one's abilities private and limiting discussion of them to family members.",
+      "context": "Atticus's deliberate choice to keep his marksmanship ability private from the broader community, revealing it only within the family context."
+    },
+    "Uphold the law as transcendent and impartial": {
+      "description": "A belief that legal systems should operate above individual interests and apply equally to all people regardless of circumstance.",
+      "context": "A fundamental conviction that guides Atticus's work as a lawyer and his defense of Tom Robinson, even when facing community opposition."
+    },
+    "Teach children that the law cannot be bent without moral decay": {
+      "description": "An educational principle asserting that legal systems depend on moral integrity and that circumventing laws causes ethical deterioration.",
+      "context": "A core value Atticus imparts to his children, shaping their understanding that justice and morality are inseparable."
+    },
+    "Ensure Jem faces justice without special paternal protection": {
+      "description": "A principle of parental discipline that holds children accountable to the same legal and moral standards regardless of family status.",
+      "context": "Atticus's commitment to raising Jem with integrity by not shielding him from consequences, reinforcing fairness over favoritism."
+    },
+    "Balance moral rigidity with compassion for the vulnerable": {
+      "description": "A philosophical approach that upholds firm ethical principles while remaining empathetic and understanding toward those in difficult circumstances.",
+      "context": "Atticus's guiding virtue that allows him to maintain integrity while showing mercy and understanding to suffering individuals."
+    },
+    "Protect Boo Radley from public scrutiny and harm": {
+      "description": "An act of safeguarding a reclusive or vulnerable person from social judgment and exposure.",
+      "context": "Atticus's defense of Boo demonstrates his commitment to protecting innocence from the destructive force of public opinion and mob mentality."
+    },
+    "Maintain emotional control and rational composure": {
+      "description": "A practice of managing one's emotions and responding to crises with clear-headed reasoning rather than reactive passion.",
+      "context": "Atticus's signature approach to leadership and crisis, exemplified by his calm demeanor during the jail confrontation and his defense of Tom Robinson."
+    },
+    "Ensure Jem's physical and emotional recovery": {
+      "description": "The parental responsibility to support a child's healing from trauma, injury, or psychological distress.",
+      "context": "Atticus's focus on Jem after the attack, balancing his need for accountability with his son's recovery and well-being."
+    },
+    "the lonely woman": {
+      "description": "A character archetype depicting an isolated, often melancholic female figure dealing with solitude or alienation.",
+      "context": "A reference to a specific character in Atticus's story, though the exact identity requires fuller biographical context."
+    },
+    "The Mockingbird Principle": {
+      "description": "A central moral concept from Harper Lee's work asserting that innocent people should be protected from harm, as represented by harmless mockingbirds.",
+      "context": "The philosophical foundation of Atticus's defense of Tom Robinson and his protection of innocents, embodying his core values.",
+      "links": {
+        "wikipedia": "To_Kill_a_Mockingbird",
+        "wikidata": "Q191953"
+      }
+    },
+    "innocence": {
+      "description": "The state of being free from guilt, wrongdoing, or moral culpability, often vulnerable to corruption or destruction.",
+      "context": "A central concept in Atticus's moral framework; he views innocence as something requiring protection and recognition."
+    },
+    "mockingbird": {
+      "description": "A songbird known for mimicking other birds' calls, used symbolically to represent harmless innocence deserving of protection.",
+      "context": "The symbolic embodiment of Atticus's principle that innocent people should not be harmed, serving as his core ethical metaphor.",
+      "links": {
+        "wikipedia": "Northern_mockingbird",
+        "wikidata": "Q513768"
+      }
+    },
+    "moral humility": {
+      "description": "The virtue of maintaining modest awareness of one's own fallibility and limitations while holding firm ethical convictions.",
+      "context": "A characteristic that allows Atticus to defend justice without self-righteousness and to understand human weakness."
+    },
+    "the jail": {
+      "description": "A place of confinement for persons accused or convicted of crimes, serving as a locus of potential injustice.",
+      "context": "The setting of Atticus's crucial defense of Tom Robinson, where he stands alone against a mob to protect his client."
+    },
+    "Protect the innocent from destruction": {
+      "description": "A moral imperative to defend vulnerable, guiltless individuals from harm, ruin, or injustice.",
+      "context": "Atticus's fundamental mission throughout his life, driving his legal defense of Tom Robinson and his safeguarding of Boo Radley."
+    },
+    "Recognize and affirm human innocence and goodness": {
+      "description": "The practice of identifying and validating the inherent dignity and moral worth present in human beings.",
+      "context": "A cornerstone of Atticus's character, enabling him to see beyond prejudice and social convention to the truth of people's nature."
+    },
+    "Stand against injustice and defend the vulnerable": {
+      "description": "An active commitment to opposing wrongdoing and providing support and protection to those without power or resources.",
+      "context": "The overarching purpose of Atticus's legal career and personal code, animating his defense of Tom Robinson and his broader moral stance."
+    },
+    "Practice moral humility and self-awareness": {
+      "description": "An ethical principle emphasizing recognition of one's own limitations, potential for error, and need for ongoing self-examination.",
+      "context": "A core value guiding Atticus's approach to moral leadership and his willingness to acknowledge his own imperfections."
+    },
+    "Absorb harm and suffering to shield others": {
+      "description": "An ethical stance of willingly enduring personal hardship to protect vulnerable or dependent people from harm.",
+      "context": "Central to Atticus's parenting philosophy and his defense strategy, reflecting his commitment to absorbing social and legal consequences on behalf of his family and clients."
+    },
+    "Maintain engagement with unjust systems while resisting them": {
+      "description": "A strategic approach combining participation within institutional structures with active opposition to their discriminatory practices.",
+      "context": "Describes Atticus's paradoxical position as a lawyer working within the Southern legal system while fighting racial injustice from within."
+    },
+    "Jean Louise Finch": {
+      "description": "The adult daughter of Atticus Finch, protagonist of Harper Lee's 'Go Set a Watchman' and Scout from 'To Kill a Mockingbird'.",
+      "context": "Scout as an adult daughter seeking to understand and reconcile with her father's moral complexity and limitations.",
+      "links": {
+        "wikipedia": "Scout_Finch"
+      }
+    },
+    "New York": {
+      "description": "Major city in the northeastern United States, the largest metropolitan area in the country.",
+      "context": "The place where Jean Louise lives as an adult, away from the South, representing her distance from her father's world.",
+      "links": {
+        "wikipedia": "New_York_City",
+        "wikidata": "Q60"
+      }
+    },
+    "The South": {
+      "description": "The southern region of the United States, historically defined by slavery, segregation, and distinct cultural and political traditions.",
+      "context": "Atticus's home region where he navigates racial injustice and maintains his law practice amid entrenched Jim Crow society.",
+      "links": {
+        "wikipedia": "Southern_United_States",
+        "wikidata": "Q4138"
+      }
+    },
+    "Citizens' Council": {
+      "description": "White supremacist organizations formed across the American South in the 1950s to resist racial integration and civil rights.",
+      "context": "Represents the organized opposition Atticus confronts in his defense of racial justice and integration in his community.",
+      "links": {
+        "wikipedia": "White_Citizens%27_Council",
+        "wikidata": "Q1537697"
+      }
+    },
+    "Civil Rights movement": {
+      "description": "The mid-20th-century social movement in the United States seeking to end racial segregation and discrimination against African Americans.",
+      "context": "The broader historical context in which Atticus's moral struggles and legal activism take place.",
+      "links": {
+        "wikipedia": "Civil_rights_movement",
+        "wikidata": "Q8641"
+      }
+    },
+    "Dr Jack Finch": {
+      "description": "Atticus Finch's brother, a country doctor in To Kill a Mockingbird and Go Set a Watchman.",
+      "context": "Family member representing an alternative moral path and figures in Jean Louise's understanding of her family's values and compromises.",
+      "links": {
+        "wikipedia": "Characters_in_To_Kill_a_Mockingbird#Jack_Finch"
+      }
+    },
+    "The Black Plague pamphlet": {
+      "description": "A written text distributed by Jean Louise, used as a vehicle for criticism of segregationist ideology in Go Set a Watchman.",
+      "context": "Reflects Jean Louise's youthful idealism and her attempt to challenge her father's perceived moral compromises through activism."
+    },
+    "procedural gradualism": {
+      "description": "A strategy of pursuing social change incrementally through established legal and institutional procedures rather than confrontation.",
+      "context": "Atticus's preferred method of addressing injustice, which Jean Louise initially views as moral compromise."
+    },
+    "empathy principle": {
+      "description": "An ethical approach emphasizing understanding others' perspectives, motivations, and circumstances before judgment.",
+      "context": "Atticus's signature moral teaching, exemplified in 'To Kill a Mockingbird' and complicated by Jean Louise's adult reassessment of his actions."
+    },
+    "racial integration": {
+      "description": "The process of ending racial segregation and creating shared institutions and spaces across racial lines.",
+      "context": "A primary goal Atticus advocates for legally and morally, though Jean Louise questions whether his methods truly achieve meaningful change.",
+      "links": {
+        "wikipedia": "Racial_integration",
+        "wikidata": "Q1157688"
+      }
+    },
+    "Understand father's moral complexity and motivations": {
+      "description": "An epistemological goal of comprehending someone's ethical choices in their full context, including competing values and constraints.",
+      "context": "Jean Louise's central task in Go Set a Watchman as she reassesses her childhood idealization of Atticus and grapples with his real limitations."
+    },
+    "Preserve moral idealism while accepting parental fallibility": {
+      "description": "An ethical maturation process balancing commitment to principles with realistic acknowledgment of human imperfection.",
+      "context": "The resolution Jean Louise pursues as she reconciles her childhood hero-worship of Atticus with his actual compromises and contradictions."
+    },
+    "Apply empathy principle to those who disappoint her": {
+      "description": "A moral practice of extending compassionate understanding toward people whose actions fall short of expectations.",
+      "context": "A developmental goal reflecting the character's journey toward mature moral vision by learning to separate judgment of a person from judgment of their failures."
+    },
+    "Distinguish between person and position in moral judgment": {
+      "description": "A philosophical practice of separating evaluation of an individual's character from evaluation of their role, actions, or social position.",
+      "context": "A central moral lesson in Atticus Finch's character arc, particularly regarding her reassessment of her father as a flawed human being rather than an idealized authority figure."
+    },
+    "Achieve mature moral vision through disillusionment": {
+      "description": "An ethical maturation process in which losing idealized illusions about people or institutions leads to deeper, more realistic moral understanding.",
+      "context": "Describes the overarching character arc of Atticus Finch's development, moving from childhood innocence to adult moral sophistication."
+    },
+    "See father as complicated human rather than idealized figure": {
+      "description": "A developmental milestone in which a child recognizes a parent's complexity, flaws, and humanity rather than viewing them as a perfect moral exemplar.",
+      "context": "A specific expression of Atticus Finch's journey toward mature understanding, central to her character transformation in the narrative."
+    },
+    "Defend clients through legal advocacy": {
+      "description": "The professional practice of providing legal representation and argument to protect a client's rights and interests in court.",
+      "context": "A core professional goal and method through which Atticus Finch pursues moral justice, particularly his defense of Tom Robinson against racial injustice."
+    },
+    "Operate within existing legal and social systems": {
+      "description": "A strategy of pursuing change and justice by working through established institutional frameworks rather than attempting to overturn them entirely.",
+      "context": "Defines Atticus Finch's pragmatic approach to combating racial injustice, believing transformation happens through law and conscience within existing structures."
+    },
+    "Effect change through individual conscience and moral persuasion": {
+      "description": "A method of social transformation based on appealing to people's moral sensibilities and personal integrity rather than external coercion.",
+      "context": "Atticus Finch's primary philosophical approach to addressing injustice, emphasizing individual moral agency over systemic overhaul."
+    },
+    "Cultivate empathy in his children": {
+      "description": "A parental practice of fostering compassionate understanding and imaginative identification with others' experiences and perspectives.",
+      "context": "A central teaching method and goal through which Atticus Finch transmits his moral values to the next generation, particularly evident in interactions with his children."
+    },
+    "Treat subordinates with dignity and respect": {
+      "description": "An ethical practice of according equal human worth and courteous treatment to those in lower social or professional positions.",
+      "context": "A behavioral principle demonstrating Atticus Finch's consistent moral practice in daily life, extending his empathy beyond formal legal contexts."
+    },
+    "Maintain personal integrity within moral constraints": {
+      "description": "An ethical stance of adhering to one's moral principles even when facing institutional limitations, social pressure, or personal cost.",
+      "context": "Characterizes Atticus Finch's approach to practicing law and living morally within a legally unjust and racially prejudiced society."
+    },
+    "Stand against unjust mob pressure as an individual": {
+      "description": "An act of moral courage in which one person resists collective pressure to commit or accept injustice.",
+      "context": "A defining moment in Atticus Finch's moral character, exemplified through his literal and figurative stands against racial violence and mob sentiment."
+    },
+    "Develop moral education grounded in empathy and conscience": {
+      "description": "A pedagogical philosophy that teaches ethics by cultivating both emotional identification with others and individual moral reasoning.",
+      "context": "Atticus Finch's overall educational philosophy as a parent and community member, insisting that understanding and conscience are foundations for moral behavior."
+    },
+    "Practice daily justice through individual action in community": {
+      "description": "A commitment to enacting moral principles through small, concrete personal choices and civic participation rather than grand gestures.",
+      "context": "Summarizes Atticus Finch's pragmatic ethical philosophy that justice is built through accumulated individual acts of integrity in one's immediate community."
+    },
+    "systemic racial prejudice": {
+      "description": "Institutionalized patterns of racial discrimination embedded in social, legal, and economic structures that disadvantage particular racial groups collectively.",
+      "context": "The primary social evil that Atticus Finch confronts throughout the narrative, particularly as it manifests in the American legal system and Southern society.",
+      "links": {
+        "wikipedia": "Racism",
+        "wikidata": "Q4823819"
+      }
+    },
+    "institutional injustice": {
+      "description": "Unfair or harmful treatment embedded in formal organizations and systems rather than arising from individual prejudice alone.",
+      "context": "The structural manifestation of prejudice that Atticus Finch attempts to address through legal argument and moral persuasion within existing institutions."
+    },
+    "tension between personal integrity and familial protection": {
+      "description": "The conflict between maintaining one's moral principles and prioritizing the safety and welfare of one's family members.",
+      "context": "Central to Atticus's character as he defends Tom Robinson while protecting Scout and Jem from social ostracism and physical danger in a racially divided community."
+    },
+    "loss of faith in legal system": {
+      "description": "Disillusionment with the institutions and processes designed to administer justice when they systematically fail to deliver equitable outcomes.",
+      "context": "Illustrated through Tom Robinson's conviction despite Atticus's compelling defense, undermining his initial faith that the law is an instrument of fairness."
+    },
+    "moral education through lived example": {
+      "description": "The transmission of ethical values and principles primarily through observation of how another person conducts themselves rather than through explicit instruction.",
+      "context": "Atticus's primary method of raising Scout and Jem, as they learn morality by witnessing his principled stands and restraint rather than through lectures."
+    },
+    "limits of individual ethics against institutional failure": {
+      "description": "The recognition that personal moral excellence and integrity cannot overcome systemic injustice embedded in larger social and institutional structures.",
+      "context": "Demonstrated through Atticus's inability to secure justice for Tom Robinson despite his ethical defense, showing the inadequacy of individual virtue against institutional racism."
+    },
+    "moral authority through restraint": {
+      "description": "The power to influence others and command respect derived from self-control, dignity, and the judicious exercise of one's abilities rather than their aggressive deployment.",
+      "context": "Atticus's quiet demeanor, refusal to engage in violence, and measured responses establish him as a moral authority figure to his children and community."
+    },
+    "performative masculinity": {
+      "description": "The social construction and public performance of masculine identity through culturally-defined behaviors, roles, and displays of power or dominance.",
+      "context": "Contrasted with Atticus's rejection of traditional aggressive masculinity in favor of quiet dignity, challenging conventional Southern masculine ideals of his era."
+    },
+    "pedagogical method through example": {
+      "description": "An educational approach in which learning occurs primarily through observation and imitation of a mentor's actions, choices, and reasoning.",
+      "context": "Atticus's core method with Scout and Jem, as he teaches them about courage, justice, and empathy by modeling these virtues in his daily conduct."
+    },
+    "moral consistency across lifetime": {
+      "description": "The alignment of one's ethical principles and actions throughout different periods and circumstances, maintaining the same values over time.",
+      "context": "Atticus demonstrates unwavering commitment to his principles from his youth through adulthood, maintaining moral consistency despite changing circumstances."
+    },
+    "gap between private belief and public action": {
+      "description": "The disparity between what an individual genuinely believes or feels privately and what they express or do publicly, often due to social constraints.",
+      "context": "Explored through Atticus's internal moral convictions about equality versus his calculated public actions within the constraints of his conservative community."
+    },
+    "idolization and disillusionment cycle": {
+      "description": "The pattern of elevating someone to idealized status and subsequently experiencing disappointment when that person reveals limitations or fails to meet unrealistic expectations.",
+      "context": "Scout and Jem's experience with Atticus, as they initially view him as infallible but gradually recognize his human limitations and compromises with social reality."
+    },
+    "ritual as emotional stabilizer": {
+      "description": "Repetitive, patterned behaviors and practices that provide psychological comfort, continuity, and emotional regulation during times of stress or uncertainty.",
+      "context": "Illustrated through family rituals and routines that ground Scout and Jem emotionally during the trial period and broader social upheaval."
+    },
+    "moral perspective-taking": {
+      "description": "The cognitive and empathetic capacity to understand and consider the moral viewpoints, motivations, and experiences of others, particularly those different from oneself.",
+      "context": "Atticus's signature lesson to his children, embodied in his instruction to 'climb into someone's skin' and see things from their perspective."
+    },
+    "lived experience as moral teacher": {
+      "description": "The notion that authentic ethical understanding develops through direct participation in and navigation of morally complex real-world situations.",
+      "context": "The children's moral development stems not from abstract teachings but from living through the Tom Robinson trial and witnessing injustice firsthand."
+    },
+    "quiet heroism": {
+      "description": "Acts of moral courage and principled action characterized by restraint, humility, and absence of fanfare or self-aggrandizement.",
+      "context": "Atticus's defining quality; his defense of Tom Robinson and stance against racism are presented as quiet moral acts without theatrical heroics."
+    },
+    "social context navigation": {
+      "description": "The strategic management of one's actions and positions within existing social hierarchies and cultural norms while attempting to advance ethical goals.",
+      "context": "Atticus's constant negotiation between his moral principles and the demands of living in a racially segregated, tradition-bound Southern community."
+    },
+    "protective mercy": {
+      "description": "The act of showing compassion or clemency toward someone while shielding them from harm or harsh consequences.",
+      "context": "Central to Atticus's approach as a father and lawyer, exemplified in his defense of Tom Robinson and his patient guidance of Scout and Jem through moral growth."
+    },
+    "false hope": {
+      "description": "Misleading optimism or unfounded confidence in a positive outcome despite contrary evidence.",
+      "context": "Relevant to the trial's outcome where Atticus's principled defense cannot overcome the town's racial prejudice, raising questions about whether his optimism about justice serves his clients well."
+    },
+    "legal theatre": {
+      "description": "The performative and dramatic dimensions of courtroom proceedings, where presentation and rhetoric shape perception of truth.",
+      "context": "Atticus's trial strategy involves both genuine legal argument and the theatrical art of persuasion, though ultimately performance cannot overcome systemic racism in Maycomb."
+    },
+    "psychological collapse": {
+      "description": "A mental breakdown or severe emotional deterioration resulting from overwhelming stress or trauma.",
+      "context": "Tom Robinson's despair and apparent suicide in jail represent a psychological collapse induced by the injustice of his conviction, witnessed and lamented by Atticus."
+    },
+    "moral scaffolding": {
+      "description": "The structural framework of principles, values, and guidance that supports ethical development and decision-making.",
+      "context": "Atticus serves as the moral scaffolding for Scout and Jem, constructing their ethical understanding through lessons about courage, integrity, and human dignity."
+    },
+    "systemic racism": {
+      "description": "Institutionalized discrimination embedded in social, legal, and political structures that disadvantage groups based on race.",
+      "context": "The fundamental antagonist of Atticus's moral efforts in Maycomb; despite his principled defense of Tom Robinson, the legal system itself perpetuates racial injustice.",
+      "links": {
+        "wikipedia": "Racism",
+        "wikidata": "Q8461"
+      }
+    },
+    "moral practice through defiance": {
+      "description": "The cultivation of ethical character and virtue through resistance to prevailing unjust norms and expectations.",
+      "context": "Atticus's defense of Tom Robinson and his unwavering principles despite community opposition demonstrate morality achieved through courageous defiance of Maycomb's racist consensus."
+    },
+    "vulnerability-empathy paradox": {
+      "description": "The tension between exposing one's own emotional vulnerability and the capacity to genuinely understand and share others' suffering.",
+      "context": "Atticus's strength lies in his ability to remain emotionally vulnerable to injustice while maintaining empathetic connection to both his clients and his children's moral development."
+    },
+    "hidden mercy": {
+      "description": "Acts of compassion or forgiveness that are concealed, indirect, or performed without acknowledgment or recognition.",
+      "context": "Atticus demonstrates hidden mercy through subtle interventions on behalf of Tom Robinson and in his quiet, unsung moral guidance of Scout and Jem."
+    },
+    "jail confrontation": {
+      "description": "A tense encounter at a jail or prison facility where principles and safety are tested through direct confrontation.",
+      "context": "Atticus stands between a lynch mob and Tom Robinson at the Maycomb jail, defending his client's life through moral courage and calm reasoning."
+    },
+    "Ewell's attack": {
+      "description": "A violent assault carried out by a character seeking revenge or retribution.",
+      "context": "Bob Ewell's attack on Scout and Jem after the trial represents the town's violent backlash against Atticus's challenge to its racist order, though the children are ultimately protected."
+    },
+    "moral isolation": {
+      "description": "The condition of standing alone in one's ethical convictions, separated from community consensus by principle.",
+      "context": "Atticus experiences profound moral isolation in Maycomb as he pursues justice for Tom Robinson against overwhelming social and legal opposition."
+    },
+    "systemic resistance to equality": {
+      "description": "Institutional and collective opposition to efforts aimed at achieving equal rights, treatment, or opportunity across groups.",
+      "context": "Atticus confronts systematic resistance to racial equality throughout Maycomb, from the jury's verdict to community condemnation of his legal defense."
+    },
+    "code-switching and compartmentalization": {
+      "description": "The strategic adjustment of behavior, language, or values in different social contexts to navigate conflicting environments or identities.",
+      "context": "Atticus maintains different public personas\u2014the respectable lawyer defending segregationist Maycomb while privately modeling egalitarian values to his children."
+    },
+    "nested hierarchies of intimacy": {
+      "description": "Layered levels of emotional closeness and trust, where deeper relationships grant greater vulnerability and authentic self-revelation.",
+      "context": "Atticus reveals his true moral convictions most fully to Scout and Jem in private moments, while maintaining professional distance in his public legal and community roles."
+    },
+    "unresolved moral tension": {
+      "description": "A state of conflict between competing ethical principles or values that remains deliberately unreconciled.",
+      "context": "Central to Atticus's character, particularly his struggle between his personal moral convictions and his duty to the legal system that condemns Tom Robinson despite his innocence."
+    },
+    "hidden competence": {
+      "description": "Skill or ability that is deliberately concealed or underestimated by its possessor in social contexts.",
+      "context": "Atticus's marksmanship and physical prowess are unknown to most of Maycomb until revealed late in the novel, reflecting his chosen humility and restraint."
+    },
+    "masculine/paternal authority restoration through violence": {
+      "description": "The reassertion of male dominance or parental control by means of physical force or aggression.",
+      "context": "Contrasts with Atticus's deliberate rejection of violence as a tool for establishing authority; he maintains paternal control through moral example and reasoning instead."
+    },
+    "social humiliation escalation cycle": {
+      "description": "A pattern in which public shame or ridicule prompts increasingly severe reactions and counter-humiliations.",
+      "context": "Illustrated through the escalating conflict involving Mayella Ewell's accusations and the town's response, which Atticus attempts to interrupt through measured dignity."
+    },
+    "perceived weakness as emboldening signal": {
+      "description": "The notion that apparent vulnerability or passivity encourages others to exploit or challenge the seemingly weak party.",
+      "context": "Characters like Bob Ewell misread Atticus's non-violent stance and moral patience as weakness, leading them to escalate confrontations."
+    },
+    "anonymous compassion": {
+      "description": "Kindness or aid offered without seeking recognition or revelation of the giver's identity.",
+      "context": "Exemplified through the mysterious gifts left in the tree knothole and Atticus's quiet advocacy for justice without seeking personal acclaim."
+    },
+    "moral rescue through action": {
+      "description": "The redemption or ethical salvation of individuals achieved through deliberate choices and courageous conduct.",
+      "context": "Atticus's defense of Tom Robinson represents his attempt to rescue the community's moral conscience and Tom's dignity through principled legal action."
+    },
+    "compassionate concealment": {
+      "description": "The act of hiding or protecting someone from harsh truths or painful realities out of kindness.",
+      "context": "Atticus's approach to shielding Scout and Jem from the worst aspects of adult prejudice while still teaching them moral truth."
+    },
+    "protective isolation": {
+      "description": "The deliberate separation or removal of someone from harmful influences or dangerous situations for their safety.",
+      "context": "Atticus's efforts to keep his children away from the town's violence and prejudice, particularly during the trial and its aftermath."
+    },
+    "tree knothole gift exchange": {
+      "description": "The practice of leaving small gifts or tokens in a hollow tree as a form of covert communication and connection.",
+      "context": "In the novel, Boo Radley leaves gifts for Scout and Jem in the tree knothole; Atticus recognizes and honors this anonymous expression of care."
+    },
+    "attack intervention and rescue": {
+      "description": "Direct involvement in stopping a violent assault and saving victims from harm.",
+      "context": "Atticus's intervention when Bob Ewell attacks Scout and Jem, with Boo Radley's decisive rescue, represents the culmination of protective themes."
+    },
+    "dual-community navigation": {
+      "description": "The ability to move effectively between two distinct social groups or communities with different values and norms.",
+      "context": "Atticus mediates between Maycomb's white establishment and the African American community, attempting to uphold justice across racial divides."
+    },
+    "systemic inequality within individual respect": {
+      "description": "A condition in which personal esteem or dignity is granted to an individual despite the structural injustice and discrimination affecting their broader group.",
+      "context": "Atticus respects and advocates for Tom Robinson as a person while recognizing the larger system of racial inequality that condemns him regardless of his individual merit."
+    },
+    "surrogate motherhood through circumstance": {
+      "description": "The assumption of maternal caregiving and nurturing roles by someone not biologically related, typically due to necessity or absence.",
+      "context": "Following his wife's death, Atticus functions as both mother and father to Scout and Jem, with help from Calpurnia, integrating feminine moral guidance into his parenting."
+    },
+    "teaching through lived example": {
+      "description": "The transmission of values and principles primarily by demonstrating them through one's own actions and choices rather than explicit instruction.",
+      "context": "Atticus's core pedagogical approach with Scout and Jem; his courtroom courage, moral integrity, and respect for all people serve as his primary lessons."
+    },
+    "moral-social collision": {
+      "description": "A conceptual clash between individual ethical principles and societal norms or institutional pressures.",
+      "context": "Central to Atticus's experience defending Tom Robinson in a racially prejudiced society, where his moral conviction conflicts with community expectations."
+    },
+    "embodied moral formation": {
+      "description": "The process by which ethical values become integrated into a person's physical actions, behaviors, and character through lived experience.",
+      "context": "Describes how Atticus develops his moral character through consistent action and example rather than mere rhetoric."
+    },
+    "parental moral-protection gap": {
+      "description": "The tension between a parent's desire to shield children from harm and their need to expose them to moral truths about the world.",
+      "context": "Atticus navigates this in raising Scout and Jem, allowing them to witness the trial and understand racism while trying to preserve their moral foundation."
+    },
+    "double bind of restrained loyalty": {
+      "description": "A psychological conflict arising from competing loyalties\u2014being true to oneself while remaining bound by social or relational constraints.",
+      "context": "Atticus experiences this between his loyalty to his community and his moral commitment to defending an innocent Black man accused by that same community."
+    },
+    "melancholic wisdom": {
+      "description": "Mature understanding gained through experiencing loss, disappointment, and the tragic limitations of human justice and moral action.",
+      "context": "Characterizes Atticus's reflective, resigned perspective on the trial's outcome and the persistent injustice despite his best moral efforts."
+    },
+    "moral strength": {
+      "description": "The capacity to maintain ethical principles and integrity under social pressure, fear, or adverse circumstances.",
+      "context": "Exemplified in Atticus's decision to defend Tom Robinson and his steadfast commitment despite community hostility."
+    },
+    "physical restraint as moral choice": {
+      "description": "The deliberate control of physical aggression or action as a conscious ethical decision reflecting discipline and principle.",
+      "context": "Demonstrated when Atticus restrains himself from violence in confrontations, using self-control as a form of moral testimony."
+    },
+    "early independence": {
+      "description": "The development of self-reliance and autonomous thinking in a person's formative years.",
+      "context": "Part of Atticus's character development, shaping his ability to stand alone against social convention in his moral convictions."
+    },
+    "childhood innocence fracturing": {
+      "description": "The loss of na\u00efvet\u00e9 and unquestioning worldview that occurs when a child encounters injustice, prejudice, or moral complexity.",
+      "context": "Experienced by Scout and Jem through witnessing the trial, a transformative moment Atticus both facilitates and grieves."
+    },
+    "injustice as lived experience": {
+      "description": "The personal, embodied encounter with unfair or immoral treatment rather than abstract knowledge of its existence.",
+      "context": "Central to Atticus's understanding of racism and moral failure\u2014moving beyond intellectual comprehension to witnessing Tom Robinson's conviction."
+    },
+    "paternal modeling": {
+      "description": "The transmission of values, behaviors, and character to children primarily through example and demonstration rather than explicit instruction.",
+      "context": "Atticus's core parenting approach, teaching Scout and Jem morality through his own consistent actions and ethical choices."
+    },
+    "moral dissonance": {
+      "description": "Internal conflict arising when observed reality contradicts one's ethical beliefs or when competing moral values cannot be simultaneously satisfied.",
+      "context": "Atticus experiences this between his faith in justice and legal systems versus their failure to deliver justice for Tom Robinson."
+    },
+    "identity integration": {
+      "description": "The process of unifying disparate aspects of self\u2014values, roles, experiences\u2014into a coherent sense of personal identity.",
+      "context": "Atticus's journey toward integrating his private moral convictions with his public role and community identity."
+    },
+    "protective rage transformation": {
+      "description": "The conversion of angry protective impulses into constructive, disciplined moral action rather than destructive violence.",
+      "context": "Demonstrated in Atticus's ability to channel his outrage over injustice into dignified legal defense and moral witness rather than retaliation."
+    },
+    "moral disillusionment": {
+      "description": "The loss of faith or idealistic beliefs about justice, human goodness, or the efficacy of moral action when confronted with systemic failure.",
+      "context": "Characterizes Atticus's mature resignation to the trial's outcome, reflecting hard-earned knowledge of injustice's persistence despite ethical effort."
+    },
+    "binary moral thinking": {
+      "description": "A cognitive framework that categorizes situations, people, or actions into simple opposing categories such as good/evil or right/wrong without acknowledging nuance.",
+      "context": "Represents Scout's initial moral perspective before she develops the capacity to understand Atticus's more complex ethical reasoning throughout the novel."
+    },
+    "nuanced moral realism": {
+      "description": "An ethical approach that recognizes the coexistence of competing moral values, contextual factors, and human limitations within moral decisions.",
+      "context": "Defines Atticus's mature moral philosophy, which he attempts to transmit to his children through his defense of Tom Robinson and his broader teachings about understanding others."
+    },
+    "internal emotional processing": {
+      "description": "A psychological coping mechanism involving the deliberate examination and integration of emotions rather than their external expression or repression.",
+      "context": "Atticus's characteristic method of managing his own moral distress and uncertainty while maintaining emotional stability and moral clarity in his public role."
+    },
+    "hero-worship to complex understanding transition": {
+      "description": "A developmental process in which an individual moves from idealized admiration of another person to recognition of their actual flaws, limitations, and moral complexity.",
+      "context": "Scout's central psychological journey as she evolves from seeing Atticus as an infallible moral authority to understanding him as a complicated man navigating impossible social and moral constraints."
+    },
+    "integration of moral complexity": {
+      "description": "The psychological and ethical process of accepting and incorporating the reality of moral ambiguity and conflicting values into one's worldview.",
+      "context": "The fundamental transformation Atticus seeks to facilitate in his children, particularly regarding their understanding of racism, human nature, and institutional injustice."
+    },
+    "grief as integrated emotion": {
+      "description": "A model of emotional response in which grief is acknowledged, processed, and incorporated into the self rather than overcome or hidden.",
+      "context": "Atticus's approach to his wife's death and his broader emotional life, maintaining composure while genuinely feeling the weight of loss and moral tragedy."
+    },
+    "moral complexity": {
+      "description": "The philosophical condition in which ethical decisions involve competing values, insufficient information, flawed institutions, and the limitation of individual action.",
+      "context": "The central theme of Atticus's character and teachings; his insistence that Scout learn to see moral situations in their full complicated reality rather than in simplistic terms."
+    },
+    "psychological exile": {
+      "description": "A state of emotional or social isolation resulting from holding moral principles or perspectives that alienate one from their surrounding community.",
+      "context": "Atticus's experience in Maycomb after defending Tom Robinson, as he becomes morally and socially estranged from much of the town while maintaining his ethical stance."
+    },
+    "moral vertigo": {
+      "description": "A psychological disorientation resulting from the collapse of previously held moral certainties and the recognition of systemic ethical failure.",
+      "context": "The emotional and intellectual state experienced by Atticus and Scout as they confront the reality that the legal system and their society systematically fail to deliver justice."
+    },
+    "Simon Finch's settlement": {
+      "description": "The original land claim and homestead established by an ancestor in the region that became Maycomb, Alabama, representing the Finch family's historical roots in the South.",
+      "context": "Part of Atticus's family history and his inherited position within Maycomb's social structure, establishing his family's deep ties to the community even as he opposes its racial values."
+    },
+    "systemic racism through law": {
+      "description": "The institutionalization of racial discrimination through legal structures, court systems, and official policies that maintain racial hierarchy and injustice.",
+      "context": "The central antagonistic force in Atticus's life; his defense of Tom Robinson directly confronts how the legal system perpetuates rather than prevents racial violence and inequality."
+    },
+    "colored balcony": {
+      "description": "The segregated seating area in the Maycomb courthouse designated for Black observers, a physical manifestation of Jim Crow legal segregation.",
+      "context": "A symbol of institutional racism that Scout observes during the trial, representing the structured separation and subordination that Atticus's legal defense attempts to overcome."
+    },
+    "institutional momentum": {
+      "description": "The self-perpetuating tendency of established systems and institutions to maintain their existing structures, practices, and power distributions despite individual opposition.",
+      "context": "What Atticus confronts in his defense of Tom Robinson; despite his legal skill and moral clarity, he discovers that individual virtue cannot overcome deeply entrenched systemic racism."
+    },
+    "Mockingbird Principle": {
+      "description": "An ethical concept that it is sinful to harm innocents who have done no wrong, derived from the symbolism of mockingbirds as harmless creatures.",
+      "context": "Atticus's core moral teaching to Scout and Jem, exemplified in his defense of Tom Robinson\u2014an innocent man\u2014and his emphasis on protecting those who cannot defend themselves."
+    },
+    "systemic innocence destruction": {
+      "description": "The process by which institutional systems and societal structures destroy the moral innocence, dignity, and lives of individuals who are targeted by their discriminatory operations.",
+      "context": "The tragic outcome of the trial where Tom Robinson, though innocent, is destroyed by the legal system itself, illustrating Atticus's confrontation with how systems harm the vulnerable despite individual moral efforts."
+    },
+    "morphine withdrawal": {
+      "description": "Physical and psychological symptoms resulting from cessation of morphine use, characterized by pain, anxiety, and physiological distress.",
+      "context": "Not directly applicable to Atticus Finch's biography; this appears to be a thematic or analytical category not central to his character."
+    },
+    "unintentional service": {
+      "description": "Acts of help or contribution to others performed without deliberate intention or awareness of their beneficial impact.",
+      "context": "Reflects how Atticus's principled actions\u2014such as defending Tom Robinson\u2014serve broader moral purposes beyond his immediate objectives."
+    },
+    "reframed courage": {
+      "description": "A reconceptualization of bravery as moral fortitude and perseverance rather than physical heroism or aggression.",
+      "context": "Central to Atticus's philosophy, particularly in his famous definition of courage to Scout as 'when you know you're licked before you begin, but you begin anyway.'"
+    },
+    "pragmatic moral relativism": {
+      "description": "An ethical stance that acknowledges moral complexity and context-dependent decision-making while maintaining practical commitments to principles.",
+      "context": "Characterizes Atticus's approach to law and morality\u2014he works within an unjust system while advocating for justice, accepting practical limitations."
+    },
+    "moral discretion in law enforcement": {
+      "description": "The exercise of judgment by legal authorities in interpreting and applying laws in ways that account for justice and human circumstances.",
+      "context": "Relevant to Atticus's role as a lawyer and his understanding of how the legal system can be manipulated or applied with integrity."
+    },
+    "protective deception": {
+      "description": "Deliberate falsehood or concealment undertaken to shield others from harm, danger, or unnecessary distress.",
+      "context": "Exemplified in Atticus's handling of information regarding Mayella's situation and his careful guidance of his children away from harsh realities."
+    },
+    "systemic injustice": {
+      "description": "Institutionalized patterns of unfairness embedded in social, legal, and economic structures that perpetuate inequality and discrimination.",
+      "context": "The central antagonistic force in Atticus's narrative; the racial injustice of the American South that he confronts through Tom Robinson's trial."
+    },
+    "schema reconstruction": {
+      "description": "The cognitive process of revising one's mental frameworks, assumptions, and understanding of reality in light of new experiences or information.",
+      "context": "Describes Scout's and Jem's moral and social development throughout the novel as Atticus helps reshape their understanding of human nature and justice."
+    },
+    "affective withdrawal": {
+      "description": "Emotional detachment or the suppression of emotional expression, often as a coping mechanism during stress or grief.",
+      "context": "Relevant to Atticus's restrained emotional demeanor, particularly during the trial and in his response to personal and social crises."
+    },
+    "household moral equilibrium": {
+      "description": "A state of balanced ethical responsibility and reciprocal respect within a family unit, where principles are lived consistently.",
+      "context": "Characterizes the Finch household under Atticus's leadership, where moral consistency between private and public life is maintained."
+    },
+    "maternal substitution": {
+      "description": "The assumption of maternal caregiving roles and responsibilities by another figure, typically in the absence of a biological mother.",
+      "context": "Relevant to Calpurnia's role in the Finch household and Atticus's awareness of gender-role gaps in parenting after his wife's death."
+    },
+    "gender-role conflict": {
+      "description": "Internal or social tension arising from divergence between prescribed gender expectations and individual identity, behavior, or circumstances.",
+      "context": "Apparent in Atticus's navigation of single fatherhood, his unconventional parenting approach, and Scout's rejection of traditional femininity."
+    },
+    "crisis-forged ethical framework": {
+      "description": "A system of moral values and principles that solidifies or is refined through experiences of significant adversity or moral urgency.",
+      "context": "Describes how Atticus's ethical commitments are tested and deepened through the Tom Robinson trial and his confrontation with racial injustice."
+    },
+    "mob mentality": {
+      "description": "The psychological phenomenon whereby individuals in groups adopt shared beliefs and behaviors, often abandoning personal judgment and moral responsibility.",
+      "context": "Exemplified in the scene where a lynch mob confronts Atticus at the jail; Atticus's principled resistance to it underscores individual moral agency."
+    },
+    "moral reckoning": {
+      "description": "A process of confronting one's values, actions, and their consequences, leading to accountability and potential transformation.",
+      "context": "Central to Atticus's character arc and his role as a moral exemplar\u2014he consistently faces the gap between justice and reality with unflinching honesty."
+    },
+    "ideological imprisonment": {
+      "description": "The condition of being constrained by fixed beliefs or social doctrines that limit freedom of thought and action.",
+      "context": "Represents the rigid racial and social attitudes that trap the townspeople of Maycomb, which Atticus works to transcend through rational moral reasoning."
+    },
+    "individual recognition": {
+      "description": "The acknowledgment of a person's unique humanity, dignity, and moral worth independent of social category or status.",
+      "context": "Central to Atticus's approach to defending Tom Robinson\u2014seeing him as a distinct human being rather than a racial stereotype."
+    },
+    "moral agency limits": {
+      "description": "The boundaries and constraints on a person's ability to effect moral change or impose their values on others.",
+      "context": "Defines Atticus's realistic understanding that his moral convictions cannot guarantee justice outcomes in a prejudiced legal system."
+    },
+    "trial verdict": {
+      "description": "The formal judgment rendered by a jury or court in response to charges brought against a defendant.",
+      "context": "Tom Robinson's guilty verdict despite clear evidence of innocence represents the failure of Atticus's legal moral agency and the town's moral defeat."
+    },
+    "moral clarity without practical power": {
+      "description": "The possession of clear ethical understanding and conviction while lacking the institutional or social means to implement them.",
+      "context": "Atticus's defining condition\u2014he sees injustice clearly but cannot compel Maycomb to accept his moral vision through the trial verdict."
+    },
+    "moral witnessing": {
+      "description": "The act of observing, acknowledging, and bearing testimony to another person's moral struggle or worth.",
+      "context": "Atticus serves as moral witness to Tom Robinson's dignity and innocence, and models this witnessing for Scout as a form of ethical practice."
+    },
+    "existential vulnerability": {
+      "description": "The fundamental human condition of exposure to suffering, loss, and forces beyond individual control.",
+      "context": "Atticus confronts this vulnerability through the trial, recognizing his and his children's exposure to the town's moral failure and Tom's tragic death."
+    },
+    "perspective-taking discipline": {
+      "description": "The deliberate practice of imaginatively inhabiting another person's viewpoint, circumstances, and inner experience.",
+      "context": "Atticus's core ethical method\u2014he teaches Scout to 'climb into another person's skin' as the foundation of his moral reasoning and empathy."
+    },
+    "narrative modeling": {
+      "description": "Teaching through the construction and performance of exemplary stories, characters, or life narratives that embody values.",
+      "context": "Atticus communicates his ethics through careful storytelling and by modeling moral behavior rather than issuing abstract precepts."
+    },
+    "moral dignity preservation": {
+      "description": "The protection and maintenance of a person's inherent human worth and self-respect amid degradation or injustice.",
+      "context": "Atticus maintains Tom Robinson's dignity throughout the trial by treating him with respect and refusing to accept racist dehumanization."
+    },
+    "chemical dependence as crucible": {
+      "description": "A substance addiction that serves as a severe test revealing character, vulnerability, and moral capacity.",
+      "context": "While not directly depicted as Atticus's experience, Scout's mother's implied absence and the town's struggles frame the moral testing ground in which Atticus operates."
+    },
+    "restitution as liberation": {
+      "description": "The process of making amends or restoring justice as a means of achieving moral and psychological freedom.",
+      "context": "Atticus's legal defense of Tom Robinson represents his attempt at restitution against systemic injustice, though liberation proves impossible within the existing system."
+    },
+    "withdrawal and recovery cycle": {
+      "description": "A pattern of retreat from engagement followed by renewed effort to re-engage with struggle or responsibility.",
+      "context": "Atticus's professional and moral practice cycles between accepting his limitations and renewing his commitment to individual moral action despite systemic failure."
+    },
+    "social conformity pressure": {
+      "description": "The force exerted by community norms and expectations that pushes individuals toward compliance with prevailing attitudes and behaviors.",
+      "context": "Atticus resists Maycomb's conformity pressure to accept racism, maintaining moral independence even as the community and trial verdict reject him."
+    },
+    "deliberate cognitive defiance": {
+      "description": "The conscious rejection and resistance of dominant ideologies or conventional thinking through rational and ethical reasoning.",
+      "context": "Atticus's core practice\u2014he deliberately thinks against Maycomb's racial prejudices and teaches his children to do the same through questioning and moral analysis."
+    },
+    "dignity across social boundaries": {
+      "description": "The philosophical principle that all individuals deserve respect and fair treatment regardless of social class, race, or station.",
+      "context": "Central to Atticus's moral philosophy in defending Tom Robinson and treating people from all backgrounds with equal respect in Depression-era Alabama."
+    },
+    "frontier opportunity and uncertainty": {
+      "description": "The historical condition of unsettled territories characterized by economic possibility mixed with social instability and unpredictability.",
+      "context": "Shapes the background worldview and formative experiences that inform Atticus's approach to moral leadership in Maycomb."
+    },
+    "post-Depression rigid hierarchy": {
+      "description": "The stratified social and economic structure that emerged and calcified following the Great Depression, with entrenched class divisions.",
+      "context": "Defines the oppressive social environment Atticus must navigate and challenge through his defense of Tom Robinson and his moral stance."
+    },
+    "tradition versus conscience tension": {
+      "description": "The ethical conflict between adhering to established customs and practices versus following one's moral convictions and principles.",
+      "context": "The central internal struggle Atticus embodies by defending a Black man in a town deeply committed to segregationist tradition."
+    },
+    "sudden heart attack": {
+      "description": "An acute cardiovascular event causing unexpected death or serious medical crisis.",
+      "context": "In Go Set a Watchman, Atticus experiences a heart attack that becomes a turning point affecting his family dynamics and moral positioning."
+    },
+    "absent presence": {
+      "description": "A conceptual paradox where something that is physically or directly removed nonetheless exerts significant emotional or psychological influence.",
+      "context": "Describes how Atticus's moral authority and remembered values continue to shape Scout and the family narrative even as his physical presence or ideological certainty is called into question."
+    },
+    "unfulfilled maternal legacy": {
+      "description": "The incomplete or unrealized influence of a mother's values, expectations, or inheritance on her children's lives.",
+      "context": "Atticus's wife is deceased, and her maternal influence on Scout and Jem remains a shadowy but significant absence in their moral formation."
+    },
+    "grief fragmentation within family": {
+      "description": "The psychological and relational splitting or distancing that occurs within families as members process loss in different ways.",
+      "context": "In Go Set a Watchman, the revelation of Atticus's true views creates fractures in Scout's understanding of family bonds and shared values."
+    },
+    "moral crystallization": {
+      "description": "The process by which ethical principles become fixed, hardened, or unquestionable through time and conviction.",
+      "context": "Describes how Atticus's principled stand in To Kill a Mockingbird appears as a crystallized moral position, later complicated by his contradictions revealed in Go Set a Watchman."
+    },
+    "artistic revisitation": {
+      "description": "The literary or creative act of returning to previously created characters or narratives to reexamine or reinterpret them.",
+      "context": "Harper Lee's Go Set a Watchman revisits the character of Atticus Finch, deconstructing his heroic mythology established in To Kill a Mockingbird."
+    },
+    "interpretive destabilization": {
+      "description": "The unsettling of established meanings, understandings, or critical consensus regarding a subject through new information or perspectives.",
+      "context": "Go Set a Watchman destabilizes decades of heroic interpretation of Atticus Finch, revealing racial attitudes that contradict his mockingbird defense."
+    },
+    "dual-nature artifact": {
+      "description": "A cultural work or object that contains or embodies two contrasting, contradictory, or opposed elements within itself.",
+      "context": "Atticus Finch functions as a dual-nature artifact: idealized moral hero in To Kill a Mockingbird and flawed, conflicted figure in Go Set a Watchman."
+    },
+    "manuscript dormancy": {
+      "description": "The state of an unpublished or unpublicized written work remaining in obscurity or storage for an extended period.",
+      "context": "Go Set a Watchman existed in manuscript form for decades before its 2015 publication, during which To Kill a Mockingbird's version of Atticus remained culturally dominant."
+    },
+    "authorial agency in posthumous publication": {
+      "description": "The questions of control and intention surrounding the release of an author's work after their death.",
+      "context": "The 2015 publication of Go Set a Watchman raises debates about whether Harper Lee's intentions were honored and what authority determines Atticus's final literary representation."
+    },
+    "heroic figure deconstruction": {
+      "description": "The critical dismantling or reexamination of seemingly heroic characters to reveal their flaws, contradictions, or mythologized status.",
+      "context": "Go Set a Watchman deconstructs Atticus Finch's heroic mythos by exposing his segregationist sympathies and complacency regarding racial injustice."
+    },
+    "literary recontextualization": {
+      "description": "The process of reinterpreting or repositioning a literary work or character within new cultural, historical, or critical frameworks.",
+      "context": "Atticus Finch has undergone significant recontextualization in recent scholarship and criticism that challenges the heroic interpretation established by Harper Lee's novel."
+    },
+    "parallel institutions": {
+      "description": "Alternative social structures or organizations that exist alongside or in opposition to dominant institutional systems.",
+      "context": "Atticus Finch operates within formal legal institutions while existing in tension with the parallel institutions of Jim Crow society and community power structures in Maycomb."
+    },
+    "systemic powerlessness": {
+      "description": "The condition of being unable to effect change or exercise agency within larger structural systems despite individual effort or position.",
+      "context": "Atticus Finch's legal defense of Tom Robinson exemplifies the systemic powerlessness of an individual lawyer against entrenched racist legal and social systems."
+    },
+    "individual conscience": {
+      "description": "A person's internal moral compass and sense of personal responsibility for ethical action and belief.",
+      "context": "Atticus Finch is portrayed as a character guided by individual conscience, making principled moral choices even when they conflict with community pressure."
+    },
+    "internal community solidarity": {
+      "description": "Cohesion and mutual support among members of a community based on shared identity, values, or interests.",
+      "context": "Atticus Finch's defense of Tom Robinson creates tension with internal community solidarity in Maycomb, as it challenges the town's racial consensus."
+    },
+    "moral judgment suspension": {
+      "description": "The deliberate withholding of immediate ethical condemnation in order to understand alternative perspectives or circumstances.",
+      "context": "Atticus Finch instructs Scout in moral judgment suspension, advising her to consider others' viewpoints before passing judgment, as exemplified in his lessons about Boo Radley and Mrs. Dubose."
+    },
+    "cognitive sophistication in empathy": {
+      "description": "The advanced intellectual capacity to understand and imaginatively inhabit the emotional and psychological states of others, particularly those different from oneself.",
+      "context": "Atticus Finch demonstrates cognitive sophistication in empathy through his ability to understand diverse perspectives and his famous instruction to Scout to 'climb into someone's skin and walk around in it.'"
+    },
+    "disillusionment as crucible": {
+      "description": "The loss of naive idealism through harsh experience serving as a transformative test that refines character and understanding.",
+      "context": "The trial's outcome and Tom Robinson's subsequent death function as disillusionment for Atticus Finch and his children, testing their moral convictions and reshaping their worldview."
+    },
+    "mob violence prevention": {
+      "description": "Actions taken to interrupt or prevent collective violent action by a crowd or group.",
+      "context": "Atticus Finch's confrontation with the lynch mob outside the jail represents his intervention to prevent mob violence against Tom Robinson."
+    },
+    "moral presence": {
+      "description": "The influence or impact exerted by a person's ethical stance and character on others, independent of formal authority or power.",
+      "context": "Atticus Finch's moral presence\u2014his quiet dignity and principled behavior\u2014affects others around him, particularly his children and, momentarily, the lynch mob he confronts."
+    },
+    "children's moral clarity": {
+      "description": "The capacity of young people to perceive ethical distinctions and right action with directness, often unclouded by adult rationalization or social convention.",
+      "context": "Scout and Jem Finch display children's moral clarity in their immediate understanding of the trial's injustice and their father's moral courage, contrasting with adult complicity."
+    },
+    "jail-vigil confrontation": {
+      "description": "A historical reference to a tense encounter at a jail where a person or group maintains protective vigil against potential mob action.",
+      "context": "Atticus Finch's confrontation with the lynch mob at Maycomb's jail, where he stands guard over Tom Robinson, represents the novel's central moment of moral resistance and mob violence prevention."
+    }
+  }
+}

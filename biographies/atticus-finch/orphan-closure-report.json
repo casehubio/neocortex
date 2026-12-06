@@ -1,0 +1,97 @@
+{
+  "total_orphans": 4,
+  "passages_checked": 9,
+  "gap_entities_found": 24,
+  "edges_added": 34,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 7,
+      "gap_entities": [
+        "Achieve intellectual achievement and education within family",
+        "Establish social respectability and maintain family standing"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-004",
+      "total_entities": 7,
+      "gap_entities": [
+        "Provide maternal care and structure to Finch children",
+        "Secure permanent place within Finch family household",
+        "Maintain connection to Black community while serving Finch family",
+        "Atticus: Treat Calpurnia with genuine respect and dignity",
+        "Atticus: Defend Black man's right to justice in legal system"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 8,
+      "gap_entities": [
+        "Teach empathy through lived experience rather than abstract instruction",
+        "Maintain human connection despite social isolation",
+        "Rescue and protect the Finch children from danger",
+        "Avoid public exposure and social judgment",
+        "Ensure the law is applied fairly and transparently",
+        "Protect Boo Radley from public scrutiny and harm"
+      ],
+      "edges_added": 7
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 5,
+      "gap_entities": [
+        "Challenge and subvert Maycomb's racial hierarchy and social values",
+        "Preserve integrity in relationships despite social pressure",
+        "Find and nurture intellectual peers who share moral values",
+        "Acknowledge shared moral responsibility for systemic injustice"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 18,
+      "gap_entities": [
+        "Maycomb White School"
+      ],
+      "edges_added": 1
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 14,
+      "gap_entities": [
+        "Preserve discretion about personal capabilities within family"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain emotional composure and restraint in face of personal humiliation",
+        "Ensure Jem's physical and emotional recovery"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-018",
+      "total_entities": 16,
+      "gap_entities": [
+        "Maintain engagement with unjust systems while resisting them"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-019",
+      "total_entities": 21,
+      "gap_entities": [
+        "The South",
+        "Preserve moral idealism while accepting parental fallibility"
+      ],
+      "edges_added": 5
+    }
+  ]
+}
