@@ -1,34 +1,67 @@
 # HANDOFF — casehub-neocortex
 
-## Completed: #1282 — Methodology audit
+## Completed: #1291 — LLM goal dedup + methodology + pipeline hardening
 
-**Status:** All work complete. Branch `issue-1282-audit-methodology-doc` ready to land.
+**Status:** All code complete. Branch `issue-577-napoleon-corpus-import`. 327 tests passing.
 
-### Delivered
+### What was delivered
 
-| Deliverable | What |
-|---|---|
-| Design spec | `docs/specs/issue-1282-audit-methodology-doc/2026-12-04-methodology-audit-design.md` (962 lines) |
-| Implementation plan | `docs/plans/2026-12-04-methodology-audit.md` (438 lines) |
-| Methodology update | `biographies/docs/cognitive-extraction-methodology.md` — 1738→2507 lines (+789, -20) |
-| Mirror sync | `docs/extraction/docs/cognitive-extraction-methodology.md` synced |
-| Dead schema issues | #1283–#1288 (6 XS/Low handler wiring issues) |
-| Implementation epic | #1289 — extraction scripts for all prescribed dimensions |
-| Blog | `docs/blog/2026-12-04-mdp02-methodology-is-the-specification.md` |
+| Area | Deliverable |
+|------|-------------|
+| **Goal dedup** | Cluster-based LLM dedup + semantic sweep in `assemble_corpus.py`. Frida 104→67, Napoleon 120→96, Darwin 126→85 goals. |
+| **Methodology split** | `biography-authoring.md` (new) — three-agent pipeline: Author → Adversary → Judge with 9 scored inclusion dimensions. `cognitive-extraction-methodology.md` — added §3.3 goal dedup, §8.1-8.4 assembly/post-assembly docs, calibrated quality gates. |
+| **Pipeline hardening** | `llm_utils.py` (new) — shared retry with exponential backoff, robust JSON parsing, ExtractionReport. Applied to all 10 LLM-calling scripts. |
+| **New corpora** | Atticus Finch (192 nodes, 82 goals, 376 memories) and Marcus Aurelius (167 nodes, 89 goals, 284 memories). Both ran first-time through pipeline. |
+| **Biography rewrites** | All 3 existing biographies expanded to §0 standards. v1 baselines preserved as `biography-v1.md` + `engram-v1.json`. |
+| **Adversarial reviews** | Biography gap review (5 bios, 3-7 SHOULD ADD items each). Methodology audit (25 findings, all addressed). Pipeline code audit (10 findings, all addressed). |
+| **Docs** | `quickstart.md` — end-to-end guide. `field-registry.yaml` — updated with entity_identity N29. |
+| **Blog** | `2026-12-06-mdp01-the-author-doesnt-know-what-they-left-out.md` |
 
-### What was added to the methodology
+### Done items waiting to land
 
-- 19 new §4 sections (§4.17–§4.35): personality profile (13 frameworks), situational personality (5 modes), cognitive schemas, entity identity, behavioural attractors, cultural context, relationship BDI, belief extraction, moral foundations (Haidt), defense mechanisms (Vaillant), theory of mind, decision-making profile, affinity profiles, belief entrenchment, per-relationship cognitive state, expectation-violation episodes, motivation taxonomy, CAPS training labels
-- Updated 5 existing sections: §4.0b (type-discriminated table), §4.0c (Phase 3), §4.2 (OCC 22→23), §4.3 (SEC +self/other agency), §4.7 (goal taxonomy)
-- Updated §5 (pipeline architecture), §6 (quality gates), §7 (worked example), Appendix A (prompt templates A.5-A.6)
+These items are marked done on their branches, awaiting `work end`:
 
-### Next in queue
+- #1282 — Methodology audit
+- #1158 — Re-extract biographical profiles
+- #1289 — Epic: extraction scripts
+- #529 — Full pipeline re-run
+- #1291 — LLM goal dedup (this session)
 
-- #1158 — Re-extract biographical profiles with situational personality data (S/Low)
-- #1289 — Epic: Implement extraction scripts for all methodology-prescribed dimensions (L/Med) — gates #529
+### What the next session needs to do
+
+**Option A — Full end-to-end audit then re-author (recommended):**
+
+1. Run `work end` to land all done items first
+2. Do a full end-to-end audit of the authoring and extraction methodology in a clean context — read both docs cover to cover, verify consistency, check that every pipeline step is documented
+3. Then start #1294 — re-author all 5 biographies through the proper Author → Adversary → Judge pipeline
+
+**Option B — Re-author immediately:**
+
+1. Start #1294 directly — the methodology is documented and the pipeline is hardened
+2. For each of the 5 subjects: Author writes + omissions.yaml, Adversary reviews (blind scan → manifest challenge), Judge scores, Author incorporates, second pass
+3. Re-run extraction pipeline on each improved biography
 
 ### What the next session needs to know
 
-1. The methodology is now comprehensive but many prescribed dimensions lack extraction scripts. #1289 tracks this.
-2. #1282's branch has not landed yet — work-end was running but got interrupted by base divergence. The branch is clean, squash-reviewed, and ready to land. Next session should run `work end` to complete landing.
-3. The slot clone's main was synced with canonical via rebase. The base record was updated.
+1. **The three-agent authoring pipeline has never been executed.** All 5 biographies were written by single authors. The pipeline exists in `biography-authoring.md` §0.7 but has not been tested end-to-end. The first execution is the test.
+
+2. **Habituation is thin across all 5 biographies.** The adversarial review found this as a cross-corpus blind spot. The corpus coverage matrix in the Judge's input should boost habituation-related content.
+
+3. **The pipeline hardening works.** Both new corpora (Atticus, Marcus) ran through the extraction pipeline first-time with no manual iteration. Retry logic + robust JSON parsing + failure reporting are in all 10 scripts.
+
+4. **Goal dedup has three stages now:** mechanical (JW+Jaccard), cluster-based LLM (connected components → per-cluster judgment), semantic sweep (all goals → LLM for conceptual duplicates). All three run automatically via `--llm-dedup`.
+
+5. **Sub-thought type and edge type normalization** was added to `assemble_corpus.py` — underscores→hyphens for sub-thoughts, non-standard edge types mapped to canonical types.
+
+6. **The assembly script had a None lifecycle date crash** on fictional characters (events without dates). Fixed — `event.get('date') or ''`.
+
+### Queue state
+
+```
+- [x] #1291 — LLM goal dedup (S/Med) ← just completed
+- [ ] #1292 — arousal compression fix (S/Low) ← next
+- [ ] #1293 — trait assignment (S/Low)
+- [ ] #578 — Reimport Frida corpus (S/Low)
+- [ ] #577 — Convert and import Napoleon corpus (M/Med)
+- [ ] #1294 — Re-author all 5 biographies through Author-Adversary-Judge pipeline (L/Med) — NEW
+```
