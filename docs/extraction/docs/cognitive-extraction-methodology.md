@@ -1464,7 +1464,7 @@ Orchestrator
   │
   ├── Corpus Assembly
   │   ├── assemble_corpus.py: combine nodes, edges, enriched memories
-  │   ├── Entity Mention Indexing (mandatory, see Foundational Principles):
+  │   ├── Entity Mention Indexing (this IS the "import time" detection from Foundational Principles):
   │   │   ├── Scan every memory text + attributes for entity name mentions
   │   │   ├── Word-boundary matching via containsWord() — no substring
   │   │   ├── First-name matching for multi-word names (≥5 chars, unique)
@@ -1607,102 +1607,17 @@ Each subagent receives:
 
 ```json
 {
-  "passage": {
-    "id": "frida-biography:037",
-    "text": "<original passage text — NOT the stored summary>",
-    "sourceUri": "/corpus/frida-kahlo-biography.txt",
-    "charStart": 14280,
-    "charEnd": 15102
-  },
-  "artifacts": [
-    {
-      "type": "memory",
-      "id": "mem-001",
-      "domain": "experience",
-      "text": "<stored summary>",
-      "currentAttributes": { "event-type": "observation", ... }
-    },
-    {
-      "type": "node",
-      "id": "node-042",
-      "name": "Diego Rivera",
-      "subgraphType": "person",
-      "currentPad": { "p": 0.3, "a": 0.4, "d": 0.8 }
-    }
-  ],
-  "graphContext": {
-    "neighboringNodes": [ ... ],
-    "existingEdges": [ ... ],
-    "relatedGoals": [ ... ]
-  },
-  "checklist": "experience-memory",
-  "tier": "central",
-  "phase": "2a",
+  "passage": { "id": "...", "text": "<original passage — NOT stored summary>", "sourceUri": "...", "charStart": N, "charEnd": N },
+  "artifacts": [ { "type": "memory|node", "id": "...", "domain": "...", "text": "...", "currentAttributes": {...} } ],
+  "graphContext": { "neighboringNodes": [...], "existingEdges": [...], "relatedGoals": [...] },
+  "checklist": "<type-discriminated checklist name from §4.0b>",
+  "tier": "central|supporting",
+  "phase": "2a|2b",
   "enrichmentVersion": "v1.0"
 }
 ```
 
-Each subagent outputs:
-
-```json
-{
-  "passageId": "frida-biography:037",
-  "enrichments": [
-    {
-      "artifactId": "mem-001",
-      "artifactType": "memory",
-      "pad": { "p": -0.7, "a": 0.6, "d": -0.4 },
-      "padJustification": "Betrayal causes deep pain (P-), high activation (A+), loss of control (D-)",
-      "primaryEmotion": { "type": "ANGER", "intensity": 0.8, "source": "INTRINSIC" },
-      "secondaryEmotions": [
-        { "type": "DISTRESS", "intensity": 0.7, "source": "INTRINSIC" },
-        { "type": "REPROACH", "intensity": 0.6, "source": "INTRINSIC" }
-      ],
-      "sec": {
-        "relevance": 1.0, "novelty": 0.9, "urgency": 0.6,
-        "conduciveness": -0.8, "controllability": 0.2, "adjustability": 0.3,
-        "internalStandards": 0.3, "externalStandards": 0.4
-      },
-      "actionTendency": { "dominant": "ANTAGONISM", "intensity": 0.7, "secondary": ["AVOIDANCE"] },
-      "driveDeltas": {
-        "curiosity": 0.0, "competence": -0.2, "affiliation": -0.8, "autonomy": 0.5
-      },
-      "capsInputs": { "trust_betrayed": 0.9, "relationship_loss": 0.7, "social_threat": 0.5 },
-      "goalImpacts": [
-        { "goal": "Motherhood", "relationship": "blocks", "urgencyDelta": 0.0 },
-        { "goal": "Financial Independence", "relationship": "enables", "urgencyDelta": 0.3 }
-      ],
-      "relationship": { "otherAgent": "diego-rivera", "qualitySignal": "NEGATIVE", "trustTrajectory": "decreasing" },
-      "confidence": { "origin": "STATED", "value": 0.85 },
-      "subThoughts": [
-        { "text": "Diego and Cristina's betrayal cut deeper than any physical pain", "type": "affect-observation", "entity": "diego-rivera" },
-        { "text": "I cut my hair", "type": "intention", "entity": "frida-kahlo" },
-        { "text": "stopped wearing the Tehuana dresses he loved", "type": "intention", "entity": "frida-kahlo" }
-      ],
-      "habituation": { "novelty": "novel", "score": 0.95 },
-      "temporalPeriod": "1934",
-      "newAttributes": {
-        "extraction-method": "llm-enrich",
-        "extraction-pass": "phase-2a-passage",
-        "enrichment-version": "v1.0"
-      }
-    }
-  ],
-  "newRelationshipMemory": {
-    "text": "Diego's affair with Cristina destroyed Frida's trust",
-    "otherAgent": "diego-rivera",
-    "qualitySignal": "NEGATIVE"
-  },
-  "reflectionCandidate": null,
-  "moodSnapshot": { "p": -0.7, "a": 0.6, "d": -0.4 },
-  "checklistCompletion": {
-    "affect": true, "occ": true, "sec": true, "tendencies": true,
-    "drives": true, "caps": true, "goals": true, "relationship": true,
-    "confidence": true, "subThoughts": true, "habituation": true,
-    "traits": false, "temporal": true, "reflection": true, "mood": true, "gut": true
-  }
-}
-```
+Each subagent outputs enrichments per artifact (PAD, OCC, SEC, action tendencies, drives, CAPS, goals, relationship, confidence, sub-thoughts, habituation, temporal, plus optional relationship memory, reflection candidate, mood snapshot) with a `checklistCompletion` map. See §7 for a fully worked example with concrete values.
 
 ### 5.3 Orchestrator Responsibilities
 
