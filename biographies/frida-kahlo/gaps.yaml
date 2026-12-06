@@ -153,7 +153,7 @@ gaps:
 
   - topic: "Defense mechanisms as recurring patterns across life phases"
     category: thin_dimension
-    found_in: blind_scan
+    found_in: shared
     description: >
       Individual defense mechanisms appear in isolated episodes (sublimation in §8,
       suppression of the Cristina reconciliation) but are never mapped as recurring
@@ -167,7 +167,7 @@ gaps:
 
   - topic: "Relationship with Cristina post-reconciliation (1936–1954)"
     category: missing_life_period
-    found_in: blind_scan
+    found_in: shared
     description: >
       §8 covers the betrayal and reconciliation in a single paragraph, then Cristina
       vanishes for 18 years. Daily contact continued, Cristina's children became surrogate
@@ -180,7 +180,7 @@ gaps:
 
   - topic: "Mother Matilde relationship depth"
     category: missing_relationship
-    found_in: blind_scan
+    found_in: shared
     description: >
       Matilde is described as 'emotionally distant' with 'conditional approval' in §1,
       and her death in §7 gets one paragraph. The ongoing mother-daughter dynamic
@@ -192,7 +192,7 @@ gaps:
 
   - topic: "Chronic pain habituation vs sensitization trajectory"
     category: thin_dimension
-    found_in: blind_scan
+    found_in: shared
     description: >
       The biography documents escalating pain but doesn't consistently show whether
       her subjective response habituated or sensitized. §16 mentions the medication cycle

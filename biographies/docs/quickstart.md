@@ -126,7 +126,7 @@ When re-running the pipeline after authoring changes, the pipeline automatically
 2. Scores the new engram
 3. Compares current vs baseline — flags any dimension that decreased (RICH→ADEQUATE, ADEQUATE→THIN)
 
-The regression report is written to `regression-report.json`. Exit code 1 on regression.
+The regression report is written to `regression-report.json`. The `--compare` flag exits with code 1 on regression (useful for CI). Within `run_pipeline.sh`, regressions are advisory — the pipeline continues and prints the report, but does not halt.
 
 Manual comparison:
 ```bash
