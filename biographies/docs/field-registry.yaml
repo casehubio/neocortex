@@ -605,6 +605,38 @@ categories:
       - central
       - supporting
       status: partial
+    - id: E25
+      name: defense_mechanisms
+      ref: §4.26
+      stages:
+      - enrichment
+      - corpus
+      status: done
+      note: Per-passage defense instances (type/strength/trigger/protected_from)
+    - id: E26
+      name: moral_reasoning
+      ref: §4.25
+      stages:
+      - enrichment
+      - corpus
+      status: done
+      note: Per-passage moral foundation instances (foundation/direction/strength/reasoning)
+    - id: E27
+      name: theory_of_mind
+      ref: §4.27
+      stages:
+      - enrichment
+      - corpus
+      status: done
+      note: Per-passage ToM attributions (target/attribution/accuracy/confidence)
+    - id: E28
+      name: cultural_context
+      ref: §4.22
+      stages:
+      - enrichment
+      - corpus
+      status: done
+      note: Per-passage cultural norms (norm_type/description/subject_stance)
   entity_level_fields:
     threshold: 40
     fields:
@@ -696,6 +728,42 @@ categories:
       tiers:
       - central
       status: done
+    - id: B10
+      name: moral_foundations
+      ref: §4.25
+      stages:
+      - phase3
+      - corpus
+      primary_subject_only: true
+      status: done
+      note: Haidt 6-foundation scores (care/fairness/loyalty/authority/sanctity/liberty)
+    - id: B11
+      name: defense_profile
+      ref: §4.26
+      stages:
+      - phase3
+      - corpus
+      primary_subject_only: true
+      status: done
+      note: Subject-level primary/secondary/maturity (Vaillant hierarchy)
+    - id: B12
+      name: decision_making
+      ref: §4.28
+      stages:
+      - phase3
+      - corpus
+      primary_subject_only: true
+      status: done
+      note: Risk attitude (Kahneman-Tversky) + temporal discounting (Ainslie-Mazur)
+    - id: B13
+      name: affinity_profile
+      ref: §4.29
+      stages:
+      - phase3
+      - corpus
+      primary_subject_only: true
+      status: done
+      note: Domain affinities + reward profile (sensitivity/dependence/persistence)
   importer_derivations:
     threshold: 30
     fields:
