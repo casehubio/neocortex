@@ -1452,9 +1452,10 @@ Orchestrator
   │
   ├── Phase 3: Personality and identity extraction (LLM, one-time)
   │   ├── Primary subject only — requires full corpus context
-  │   ├── Items: 13 personality frameworks, archetypes, situational modes,
-  │   │   moral foundations, defense mechanisms, decision-making, affinity
-  │   └── Disposition profile extraction (existing, moved from Phase 2b)
+  │   ├── Step 5d: extract_personality.py — 13 personality frameworks,
+  │   │   archetypes, situational modes, disposition profile
+  │   └── Step 5e: extract_subject_profile.py — moral foundations (§4.25),
+  │       defense mechanisms (§4.26), decision-making (§4.28), affinity (§4.29)
   │
   ├── Step 5b: Reference overlay generation (LLM)
   │   ├── generate_overlay.py: one-line description + biography context per entity
@@ -1546,7 +1547,7 @@ Pass 2+ (convergence):
   → check: new_memories == 0 → converged
 
 Post-convergence:
-  extract_personality → generate_overlay → synthesize_trajectories
+  extract_personality → extract_subject_profile → generate_overlay → synthesize_trajectories
   → assemble_corpus → dangling_resolution → orphan_closure
   → verify_corpus → dimensional_richness
 ```

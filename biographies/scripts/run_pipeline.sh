@@ -306,6 +306,11 @@ $VENV "$SCRIPT_DIR/extract_personality.py" "$CORPUS/enriched.json" "$CORPUS/stru
     --subject "$SUBJECT"
 echo ""
 
+echo "--- Step 5e: Subject Profile Extraction ---"
+$VENV "$SCRIPT_DIR/extract_subject_profile.py" "$CORPUS/enriched.json" \
+    -o "$CORPUS/enriched.json"
+echo ""
+
 echo "--- Step 6: Reference Overlay ---"
 $VENV "$SCRIPT_DIR/generate_overlay.py" "$CORPUS/structure.json" "$CORPUS/passages.json" -o "$CORPUS/reference-overlay.json" --subject "$SUBJECT"
 echo ""

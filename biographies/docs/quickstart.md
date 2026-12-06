@@ -78,6 +78,7 @@ are generated (or max passes reached). Then post-convergence steps finalize.
 
 **Post-convergence:**
 - Step 5d: Personality profile extraction (13 frameworks + archetypes)
+- Step 5e: Subject profile extraction (moral foundations, defense mechanisms, decision-making, affinity)
 - Step 6: Reference overlay — passage↔entity linkage for provenance
 - Step 6.5: Trajectory synthesis — connect per-memory point estimates into longitudinal trajectories
 - Step 7: Assembly — entity dedup, goal dedup (cluster + semantic sweep), edge normalization, coverage gate
