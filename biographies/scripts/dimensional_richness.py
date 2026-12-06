@@ -12,9 +12,7 @@ Usage:
 import argparse
 import json
 import os
-import sys
 from dataclasses import dataclass, field, asdict
-from typing import Any
 
 
 DIMENSIONS = [

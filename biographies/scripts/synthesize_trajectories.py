@@ -12,9 +12,7 @@ import argparse
 import json
 import os
 import re
-import sys
 from collections import defaultdict
-from dataclasses import dataclass, field, asdict
 
 
 def _parse_year(period: str) -> int | None:
