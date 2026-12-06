@@ -26,6 +26,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response
 from pipeline_state import atomic_write
 
 
@@ -468,17 +469,10 @@ def check_consistency(result: dict, schema: dict) -> list[dict]:
 
 def call_llm(client, system_prompt: str, user_prompt: str, label: str) -> dict:
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=8192,
-            system=system_prompt,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            return json.loads(text[start:end])
+        text = call_llm_with_retry(client, model_id(), system_prompt,
+                                   user_prompt, max_tokens=8192)
+        result = parse_json_response(text)
+        return result if result else {}
     except Exception as e:
         print(f"  Warning: {label} LLM call failed: {e}", file=sys.stderr)
     return {}

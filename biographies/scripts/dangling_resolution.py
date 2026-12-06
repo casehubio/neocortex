@@ -20,6 +20,7 @@ import os
 import sys
 from collections import defaultdict
 
+from llm_utils import call_llm_with_retry, parse_json_response
 from pipeline_state import atomic_write
 
 
@@ -72,33 +73,10 @@ def build_dangling_context(passage_id: str, dangling_names: list[str],
 
 def parse_resolution_response(text: str) -> list[dict]:
     """Parse LLM response into resolution actions."""
-    content = text.strip()
-    if '```' in content:
-        lines = content.split('\n')
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.strip().startswith('```'):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        content = '\n'.join(json_lines)
-
-    if not content:
-        content = text
-
-    start = content.find('{')
-    end = content.rfind('}') + 1
-    if start < 0 or end <= start:
-        return []
-
-    try:
-        result = json.loads(content[start:end])
-    except json.JSONDecodeError:
-        return []
-
-    return result.get('resolutions', [])
+    result = parse_json_response(text)
+    if result:
+        return result.get('resolutions', [])
+    return []
 
 
 def apply_resolutions(resolutions: list[dict], nodes: list[dict],
@@ -235,13 +213,9 @@ def resolve_passage_dangles(context: dict,
     system, user = resolution_prompt(context)
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=4096,
-            system=system,
-            messages=[{'role': 'user', 'content': user}],
-        )
-        return parse_resolution_response(response.content[0].text)
+        text = call_llm_with_retry(client, model_id(), system, user,
+                                   max_tokens=4096)
+        return parse_resolution_response(text)
     except Exception as e:
         print(f"  LLM call failed for passage {context['passage_id']}: {e}",
               file=sys.stderr)

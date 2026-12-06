@@ -18,6 +18,7 @@ import time
 from datetime import datetime
 
 from llm_client import create_client, model_id
+from llm_utils import call_llm_with_retry, parse_json_response
 from normalize import clean_entity_name
 
 SYSTEM_PROMPT = """You are a reference knowledge provider. For each entity, provide:
@@ -55,17 +56,10 @@ Entities to describe:
 For each entity, provide a general knowledge description and their role in {subject}'s life."""
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=4096,
-            system=SYSTEM_PROMPT,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            result = json.loads(text[start:end])
+        text = call_llm_with_retry(client, model_id(), SYSTEM_PROMPT,
+                                   user_prompt, max_tokens=4096)
+        result = parse_json_response(text)
+        if result:
             return result.get('entries', [])
     except Exception as e:
         print(f"  Warning: batch failed: {e}", file=sys.stderr)

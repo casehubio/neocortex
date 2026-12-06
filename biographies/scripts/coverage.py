@@ -12,6 +12,8 @@ from typing import Any
 
 import yaml
 
+from llm_utils import call_llm_with_retry, parse_json_response
+
 
 @dataclass
 class CoverageReport:
@@ -295,17 +297,10 @@ Required fields for {artifact_type}: {', '.join(applicable_fields)}
 Verify each field. Return JSON."""
 
     try:
-        response = client.messages.create(
-            model=mid,
-            max_tokens=1024,
-            system=VERIFICATION_PROMPT,
-            messages=[{'role': 'user', 'content': user_prompt}],
-        )
-        text = response.content[0].text
-        start = text.find('{')
-        end = text.rfind('}') + 1
-        if start >= 0 and end > start:
-            result = json.loads(text[start:end])
+        text = call_llm_with_retry(client, mid, VERIFICATION_PROMPT,
+                                   user_prompt, max_tokens=1024)
+        result = parse_json_response(text)
+        if result:
             checks = result.get('checks', [])
             retries = [c['field'] for c in checks if c.get('status') == 'unjustified_absent']
             return VerificationResult(

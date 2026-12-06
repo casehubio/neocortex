@@ -21,6 +21,7 @@ import os
 import sys
 from collections import defaultdict
 
+from llm_utils import call_llm_with_retry, parse_json_response
 from pipeline_state import atomic_write
 
 
@@ -146,32 +147,9 @@ def build_orphan_context(orphan: dict, passages: list[dict],
 
 def parse_closure_response(text: str) -> tuple[list[dict], str | None]:
     """Parse LLM response into edges and optional standalone reason."""
-    content = text.strip()
-    if '```' in content:
-        lines = content.split('\n')
-        inside = False
-        json_lines = []
-        for line in lines:
-            if line.strip().startswith('```'):
-                inside = not inside
-                continue
-            if inside:
-                json_lines.append(line)
-        content = '\n'.join(json_lines)
-
-    if not content:
-        content = text
-
-    start = content.find('{')
-    end = content.rfind('}') + 1
-    if start < 0 or end <= start:
+    result = parse_json_response(text)
+    if not result:
         return [], None
-
-    try:
-        result = json.loads(content[start:end])
-    except json.JSONDecodeError:
-        return [], None
-
     edges = result.get('edges', [])
     reason = result.get('standalone_reason')
     return edges, reason
@@ -256,27 +234,13 @@ def close_passage_gaps(context: dict, valid_types: list[str],
     system, user = gap_closure_prompt(context, valid_types)
 
     try:
-        response = client.messages.create(
-            model=model_id(),
-            max_tokens=2048,
-            system=system,
-            messages=[{'role': 'user', 'content': user}],
-        )
-        text = response.content[0].text
-        edges, _ = parse_closure_response(text)
-
-        # Parse standalone entities from response
-        standalone = []
-        content = text.strip()
-        start = content.find('{')
-        end = content.rfind('}') + 1
-        if start >= 0 and end > start:
-            try:
-                result = json.loads(content[start:end])
-                standalone = result.get('standalone_entities', [])
-            except json.JSONDecodeError:
-                pass
-
+        text = call_llm_with_retry(client, model_id(), system, user,
+                                   max_tokens=2048)
+        result = parse_json_response(text)
+        if not result:
+            return [], []
+        edges = result.get('edges', [])
+        standalone = result.get('standalone_entities', [])
         return edges, standalone
     except Exception as e:
         print(f"  LLM call failed for passage {context['passage_id']}: {e}",

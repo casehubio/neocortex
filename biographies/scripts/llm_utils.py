@@ -71,6 +71,9 @@ def parse_json_response(text):
         'action_tendencies', 'sub_thoughts', 'cognitive_distortions',
         'drive_impact', 'confidence', 'habituation', 'caps_inputs',
         'gaps',
+        'resolutions', 'entries', 'frameworks', 'archetypes',
+        'situational_profiles', 'standalone_entities', 'checks',
+        'verified', 'closures',
     }
 
     start = text.find('{')
