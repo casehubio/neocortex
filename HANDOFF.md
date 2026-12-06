@@ -55,6 +55,8 @@ These items are marked done on their branches, awaiting `work end`:
 
 6. **The assembly script had a None lifecycle date crash** on fictional characters (events without dates). Fixed — `event.get('date') or ''`.
 
+7. **No automated dimensional richness assessment exists.** The coverage gate checks field population (is PAD present?) but not dimensional depth (is the PAD value meaningful and well-grounded?). The blog entry asks "does the engram have thick material across all 15 dimensions?" but nothing in the pipeline answers that question automatically. The adversarial review did it manually. A post-extraction richness scorer — scoring each §0.2 dimension as RICH/ADEQUATE/THIN per engram — should be built as part of the end-to-end audit or the #1294 re-authoring work.
+
 ### Queue state
 
 ```
