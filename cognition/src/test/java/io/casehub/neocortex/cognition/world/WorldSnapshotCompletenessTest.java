@@ -86,6 +86,9 @@ class WorldSnapshotCompletenessTest {
     /** Collections and settable fields that are configuration or collaborators, set when the world is built. */
     static final Map<String, String> CONFIGURATION = Map.ofEntries(
             Map.entry("BehavioralSynthesisPhase.pid5FacetSet", "the facet names the phase reads, from configuration"),
+            Map.entry("BehavioralSynthesisPhase.cautionFloor", "CBR outcome feedback floor, from BehavioralSynthesisConfig"),
+            Map.entry("BehavioralSynthesisPhase.outcomeEmaRetention", "CBR outcome EMA retention rate, from BehavioralSynthesisConfig"),
+            Map.entry("BehavioralSynthesisPhase.outcomeFeedbackEnabled", "CBR outcome feedback toggle, from BehavioralSynthesisConfig"),
             Map.entry("ConsolidationScheduler.phases", "the phases it runs"),
             Map.entry("EffectiveCognitiveDefaults.derivationObserverFactory", "an observability hook"),
             Map.entry("MemoryHygieneOrchestratorImpl.caseTypes", "the case types it maintains, from configuration"));
