@@ -1,38 +1,36 @@
 {
-  "total_dangling": 45,
-  "passages_checked": 7,
-  "matched": 34,
-  "created": 19,
-  "dropped": 0,
-  "dropped_edges": 0,
-  "match_failed": 0,
+  "total_dangling": 73,
+  "passages_checked": 16,
+  "matched": 63,
+  "created": 26,
+  "dropped": 7,
+  "dropped_edges": 10,
+  "match_failed": 1,
   "details": [
     {
       "passage_id": "p-002",
       "dangling_names": [
-        "Charles",
-        "The Mount",
+        "Charles Robert Darwin",
+        "Robert Waring Darwin",
         "Susannah Wedgwood Darwin",
-        "Caroline",
-        "Shrewsbury",
-        "Josiah Wedgwood",
+        "Mount",
         "Erasmus",
         "Marianne",
         "Susan",
         "Emily Catherine",
-        "the River Severn"
+        "Shropshire",
+        "Josiah Wedgwood"
       ],
       "resolutions": [
         {
-          "name": "Charles",
+          "name": "Charles Robert Darwin",
           "action": "matched",
-          "match_to": "Charles Robert Darwin"
+          "match_to": "Charles Darwin"
         },
         {
-          "name": "The Mount",
-          "action": "created",
-          "created_as": "The Mount",
-          "type": "place"
+          "name": "Robert Waring Darwin",
+          "action": "matched",
+          "match_to": "Robert Darwin"
         },
         {
           "name": "Susannah Wedgwood Darwin",
@@ -41,20 +39,9 @@
           "type": "person"
         },
         {
-          "name": "Caroline",
-          "action": "created",
-          "created_as": "Caroline Darwin",
-          "type": "person"
-        },
-        {
-          "name": "Shrewsbury",
+          "name": "Mount",
           "action": "matched",
-          "match_to": "Shropshire"
-        },
-        {
-          "name": "Josiah Wedgwood",
-          "action": "matched",
-          "match_to": "Josiah Wedgwood II"
+          "match_to": "The Mount"
         },
         {
           "name": "Erasmus",
@@ -81,10 +68,16 @@
           "type": "person"
         },
         {
-          "name": "the River Severn",
+          "name": "Shropshire",
           "action": "created",
-          "created_as": "River Severn",
+          "created_as": "Shropshire",
           "type": "place"
+        },
+        {
+          "name": "Josiah Wedgwood",
+          "action": "created",
+          "created_as": "Josiah Wedgwood",
+          "type": "person"
         }
       ]
     },
@@ -92,10 +85,14 @@
       "passage_id": "p-005",
       "dangling_names": [
         "Darwin",
-        "South America",
-        "Beagle",
+        "Process geological evidence of earth's mutability and age",
         "Lyell",
+        "FitzRoy",
+        "Beagle",
         "John Gould",
+        "South America",
+        "Patagonia",
+        "Chile",
         "The Gal\u00e1pagos Islands"
       ],
       "resolutions": [
@@ -105,15 +102,9 @@
           "match_to": "Charles Darwin"
         },
         {
-          "name": "South America",
-          "action": "created",
-          "created_as": "South America",
-          "type": "place"
-        },
-        {
-          "name": "Beagle",
+          "name": "Process geological evidence of earth's mutability and age",
           "action": "matched",
-          "match_to": "HMS Beagle voyage"
+          "match_to": "Advance geological and evolutionary understanding through careful observation"
         },
         {
           "name": "Lyell",
@@ -121,10 +112,38 @@
           "match_to": "Charles Lyell"
         },
         {
+          "name": "FitzRoy",
+          "action": "matched",
+          "match_to": "Robert FitzRoy"
+        },
+        {
+          "name": "Beagle",
+          "action": "matched",
+          "match_to": "HMS Beagle"
+        },
+        {
           "name": "John Gould",
           "action": "created",
           "created_as": "John Gould",
           "type": "person"
+        },
+        {
+          "name": "South America",
+          "action": "created",
+          "created_as": "South America",
+          "type": "place"
+        },
+        {
+          "name": "Patagonia",
+          "action": "created",
+          "created_as": "Patagonia",
+          "type": "place"
+        },
+        {
+          "name": "Chile",
+          "action": "created",
+          "created_as": "Chile",
+          "type": "place"
         },
         {
           "name": "The Gal\u00e1pagos Islands",
@@ -135,14 +154,11 @@
       ]
     },
     {
-      "passage_id": "p-007",
+      "passage_id": "p-006",
       "dangling_names": [
         "Darwin",
-        "Emma",
-        "Emma Wedgwood",
-        "Kent",
-        "Gal\u00e1pagos",
-        "religious faith"
+        "London",
+        "Henslow"
       ],
       "resolutions": [
         {
@@ -151,30 +167,15 @@
           "match_to": "Charles Darwin"
         },
         {
-          "name": "Emma",
-          "action": "matched",
-          "match_to": "Emma Darwin"
-        },
-        {
-          "name": "Emma Wedgwood",
-          "action": "matched",
-          "match_to": "Emma Wedgwood Darwin"
-        },
-        {
-          "name": "Kent",
+          "name": "London",
           "action": "created",
-          "created_as": "Kent",
+          "created_as": "London",
           "type": "place"
         },
         {
-          "name": "Gal\u00e1pagos",
+          "name": "Henslow",
           "action": "matched",
-          "match_to": "Gal\u00e1pagos Islands"
-        },
-        {
-          "name": "religious faith",
-          "action": "matched",
-          "match_to": "Darwin's religious faith"
+          "match_to": "Seek mentorship and intellectual guidance from respected naturalists"
         }
       ]
     },
@@ -182,12 +183,10 @@
       "passage_id": "p-008",
       "dangling_names": [
         "Darwin",
-        "Hooker",
-        "Emma",
-        "Develop and validate theory of natural selection",
-        "Lyell",
-        "Huxley",
-        "Robert Chambers"
+        "Maintain intellectual partnership and scholarly rigor in marriage",
+        "Downe",
+        "at",
+        "Kent"
       ],
       "resolutions": [
         {
@@ -196,24 +195,66 @@
           "match_to": "Charles Darwin"
         },
         {
-          "name": "Hooker",
-          "action": "matched",
-          "match_to": "Joseph Dalton Hooker"
+          "name": "Maintain intellectual partnership and scholarly rigor in marriage",
+          "action": "created",
+          "created_as": "Maintain intellectual partnership and scholarly rigor in marriage",
+          "type": "goal"
         },
         {
-          "name": "Emma",
+          "name": "Downe",
           "action": "matched",
-          "match_to": "Emma Darwin"
+          "match_to": "Down House"
+        },
+        {
+          "name": "at",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Preposition, not an entity. Structural word with no independent meaning in the graph."
+        },
+        {
+          "name": "Kent",
+          "action": "created",
+          "created_as": "Kent",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Darwin",
+        "Publish theory of natural selection",
+        "Develop and validate theory of natural selection",
+        "Lyell",
+        "Hooker",
+        "Huxley",
+        "Overcome childhood wound of paternal rejection"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Publish theory of natural selection",
+          "action": "matched",
+          "match_to": "Develop and publish revolutionary ideas about species and evolution privately until evidence is overwhelming"
         },
         {
           "name": "Develop and validate theory of natural selection",
           "action": "matched",
-          "match_to": "Develop and validate a comprehensive theory of species transmutation"
+          "match_to": "Develop and validate a comprehensive theory of species change"
         },
         {
           "name": "Lyell",
           "action": "matched",
           "match_to": "Charles Lyell"
+        },
+        {
+          "name": "Hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
         },
         {
           "name": "Huxley",
@@ -221,23 +262,105 @@
           "match_to": "Thomas Henry Huxley"
         },
         {
-          "name": "Robert Chambers",
-          "action": "created",
-          "created_as": "Robert Chambers",
-          "type": "person"
+          "name": "Overcome childhood wound of paternal rejection",
+          "action": "matched",
+          "match_to": "Overcome internal paternal judgment voice and prove parental criticism unfounded"
         }
       ]
     },
     {
-      "passage_id": "p-009",
+      "passage_id": "p-010",
       "dangling_names": [
-        "Develop and advance theory of natural selection"
+        "Darwin",
+        "Lyell",
+        "Hooker",
+        "Huxley",
+        "FitzRoy",
+        "Avoid public confrontation over evolutionary theory",
+        "Wallace",
+        "Expression of the Emotions",
+        "avoidance",
+        "Uncle Wedgwood",
+        "intellectualization",
+        "the Royal Society's"
       ],
       "resolutions": [
         {
-          "name": "Develop and advance theory of natural selection",
+          "name": "Darwin",
           "action": "matched",
-          "match_to": "Develop a comprehensive theory of natural selection"
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "Hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
+        },
+        {
+          "name": "Huxley",
+          "action": "matched",
+          "match_to": "Thomas Henry Huxley"
+        },
+        {
+          "name": "FitzRoy",
+          "action": "matched",
+          "match_to": "Robert FitzRoy"
+        },
+        {
+          "name": "Avoid public confrontation over evolutionary theory",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "This is a transient behavioral state/consequence, not a distinct entity. The underlying pattern is captured by existing nodes like 'Avoid direct confrontation with father; secure parental approval indirectly', 'Manage dissemination and control distortions of evolutionary theory', and 'Secure intermediaries to fight unavoidable public battles'."
+        },
+        {
+          "name": "Wallace",
+          "action": "matched",
+          "match_to": "Alfred Russel Wallace"
+        },
+        {
+          "name": "Expression of the Emotions",
+          "action": "matched",
+          "match_to": "The Expression of the Emotions in Man and Animals"
+        },
+        {
+          "name": "avoidance",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a psychological mechanism/coping strategy, not a discrete entity. It is the organizing principle underlying multiple existing nodes like 'Avoid direct confrontation with father; secure parental approval indirectly', 'Avoid ridicule and professional ruin through strategic disclosure', and 'Secure intermediaries to fight unavoidable public battles'."
+        },
+        {
+          "name": "Uncle Wedgwood",
+          "action": "matched",
+          "match_to": "Josiah Wedgwood"
+        },
+        {
+          "name": "intellectualization",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a psychological defense mechanism/process, not a discrete entity. The concept is captured by existing nodes like 'Maintain psychological distance through intellectualization and humor' and 'Convert emotional experience into scientific data and measurement'."
+        },
+        {
+          "name": "the Royal Society's",
+          "action": "created",
+          "created_as": "Royal Society",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Develop and refine the theory of natural selection"
+      ],
+      "resolutions": [
+        {
+          "name": "Develop and refine the theory of natural selection",
+          "action": "matched",
+          "match_to": "Develop and validate a comprehensive theory of species change"
         }
       ]
     },
@@ -245,12 +368,245 @@
       "passage_id": "p-014",
       "dangling_names": [
         "Darwin",
-        "Hooker",
+        "Generosity of spirit",
+        "Security of attachment"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Generosity of spirit",
+          "action": "matched",
+          "match_to": "Achieve personal security of attachment enabling non-competitive relationships"
+        },
+        {
+          "name": "Security of attachment",
+          "action": "matched",
+          "match_to": "Achieve personal security of attachment enabling non-competitive relationships"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Develop and publish theory of natural selection"
+      ],
+      "resolutions": [
+        {
+          "name": "Develop and publish theory of natural selection",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a conflation of two separate existing nodes: 'Develop and validate a comprehensive theory of species change' and 'Publish comprehensive evidence for evolutionary theory'. The passage describes Darwin's internal conflict between developing the theory (which he did in secret for twenty years) and publishing it (which he delayed). These are distinct goals captured by existing nodes, and combining them into a single dangling name misrepresents the temporal and psychological separation between these two pursuits that is central to Darwin's biography."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-016",
+      "dangling_names": [
+        "Darwin",
+        "Publish theory of natural selection",
+        "Asa Gray",
         "Lyell",
+        "Hooker",
+        "Huxley",
+        "Adam Sedgwick",
+        "Wallace",
+        "Cambridge",
+        "Avoid public conflict and scrutiny",
+        "America"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Publish theory of natural selection",
+          "action": "matched",
+          "match_to": "Develop and publish revolutionary ideas about species and evolution privately until evidence is overwhelming"
+        },
+        {
+          "name": "Asa Gray",
+          "action": "created",
+          "created_as": "Asa Gray",
+          "type": "person"
+        },
+        {
+          "name": "Lyell",
+          "action": "matched",
+          "match_to": "Charles Lyell"
+        },
+        {
+          "name": "Hooker",
+          "action": "matched",
+          "match_to": "Joseph Dalton Hooker"
+        },
+        {
+          "name": "Huxley",
+          "action": "matched",
+          "match_to": "Thomas Henry Huxley"
+        },
+        {
+          "name": "Adam Sedgwick",
+          "action": "created",
+          "created_as": "Adam Sedgwick",
+          "type": "person"
+        },
+        {
+          "name": "Wallace",
+          "action": "matched",
+          "match_to": "Alfred Russel Wallace"
+        },
+        {
+          "name": "Cambridge",
+          "action": "created",
+          "created_as": "Cambridge",
+          "type": "place"
+        },
+        {
+          "name": "Avoid public conflict and scrutiny",
+          "action": "matched",
+          "match_to": "Avoid direct confrontation with father; secure parental approval indirectly"
+        },
+        {
+          "name": "America",
+          "action": "matched",
+          "match_to": "South America"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "Establish scientific legitimacy for evolutionary theory",
+        "Avoid public confrontation and direct conflict"
+      ],
+      "resolutions": [
+        {
+          "name": "Establish scientific legitimacy for evolutionary theory",
+          "action": "matched",
+          "match_to": "Achieve scientific legitimacy and acceptance"
+        },
+        {
+          "name": "Avoid public confrontation and direct conflict",
+          "action": "matched",
+          "match_to": "Manage interpersonal conflict through compliance rather than confrontation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Darwin",
+        "Asa Gray",
+        "FitzRoy",
+        "On the Various Contrivances by Which Orchids Are Fertilised"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Asa Gray",
+          "action": "matched",
+          "match_to": "Asa Gray"
+        },
+        {
+          "name": "FitzRoy",
+          "action": "matched",
+          "match_to": "Robert FitzRoy"
+        },
+        {
+          "name": "On the Various Contrivances by Which Orchids Are Fertilised",
+          "action": "created",
+          "created_as": "On the Various Contrivances by Which Orchids Are Fertilised",
+          "type": "project"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Establish natural selection theory on scientific merit",
+        "Maintain professional trustworthiness and honesty"
+      ],
+      "resolutions": [
+        {
+          "name": "Establish natural selection theory on scientific merit",
+          "action": "matched",
+          "match_to": "Build rigorous scientific case for evolution over decades"
+        },
+        {
+          "name": "Maintain professional trustworthiness and honesty",
+          "action": "matched",
+          "match_to": "Maintain intellectual integrity and recognize merit in others"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-025",
+      "dangling_names": [
+        "Darwin",
+        "Francis",
+        "Avoid public confrontation and social exposure",
+        "Henrietta Darwin",
+        "plant movement",
+        "earthworm book"
+      ],
+      "resolutions": [
+        {
+          "name": "Darwin",
+          "action": "matched",
+          "match_to": "Charles Darwin"
+        },
+        {
+          "name": "Francis",
+          "action": "match_failed",
+          "reason": "target \"Francis Darwin\" not in node set"
+        },
+        {
+          "name": "Avoid public confrontation and social exposure",
+          "action": "matched",
+          "match_to": "Avoid direct confrontation with father; secure parental approval indirectly"
+        },
+        {
+          "name": "Henrietta Darwin",
+          "action": "created",
+          "created_as": "Henrietta Darwin",
+          "type": "person"
+        },
+        {
+          "name": "plant movement",
+          "action": "matched",
+          "match_to": "On the Various Contrivances by Which Orchids Are Fertilised"
+        },
+        {
+          "name": "earthworm book",
+          "action": "matched",
+          "match_to": "The Formation of Vegetable Mould through the Action of Worms"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-026",
+      "dangling_names": [
+        "Darwin",
+        "Hooker",
         "Huxley",
         "Wallace",
-        "Asa Gray",
-        "Adam Sedgwick"
+        "Theory of Evolution",
+        "Westminster Abbey",
+        "Method of patient observation and courageous inference",
+        "Darwin's children",
+        "Isaac Newton",
+        "Downe churchyard",
+        "Darwin's greenhouse"
       ],
       "resolutions": [
         {
@@ -262,11 +618,6 @@
           "name": "Hooker",
           "action": "matched",
           "match_to": "Joseph Dalton Hooker"
-        },
-        {
-          "name": "Lyell",
-          "action": "matched",
-          "match_to": "Charles Lyell"
         },
         {
           "name": "Huxley",
@@ -279,68 +630,76 @@
           "match_to": "Alfred Russel Wallace"
         },
         {
-          "name": "Asa Gray",
+          "name": "Theory of Evolution",
+          "action": "matched",
+          "match_to": "theory of natural selection"
+        },
+        {
+          "name": "Westminster Abbey",
           "action": "created",
-          "created_as": "Asa Gray",
+          "created_as": "Westminster Abbey",
+          "type": "place"
+        },
+        {
+          "name": "Method of patient observation and courageous inference",
+          "action": "matched",
+          "match_to": "Build evidential authority through meticulous observation"
+        },
+        {
+          "name": "Darwin's children",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Collective reference to multiple children already represented as individual nodes (Anne Elizabeth Darwin, Annie Darwin, Charles Waring Darwin, Emily Catherine Darwin, Henrietta Darwin, etc.). This is a transient plural state rather than a distinct graph entity."
+        },
+        {
+          "name": "Isaac Newton",
+          "action": "created",
+          "created_as": "Isaac Newton",
           "type": "person"
         },
         {
-          "name": "Adam Sedgwick",
+          "name": "Downe churchyard",
           "action": "created",
-          "created_as": "Adam Sedgwick",
-          "type": "person"
+          "created_as": "Downe churchyard",
+          "type": "place"
+        },
+        {
+          "name": "Darwin's greenhouse",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific location/facility at Down House used for experimental work. This is a subsidiary feature of an existing location (Down House) rather than a distinct entity warranting separate graph representation."
         }
       ]
     },
     {
       "passage_id": "unknown",
       "dangling_names": [
+        "John Lubbock",
+        "John Stevens Henslow",
         "darwin",
-        "robert waring darwin",
-        "emma wedgwood",
-        "lyell",
-        "huxley",
-        "origin",
         "adam sedgwick",
-        "shrewsbury",
-        "Patagonia",
-        "Andes",
-        "Chile",
-        "the mount",
-        "hooker",
-        "hms beagle",
-        "Gal\u00e1pagos Islands"
+        "john gould",
+        "darwin's father",
+        "john stevens henslow",
+        "Joseph Hooker",
+        "Alfred Wallace"
       ],
       "resolutions": [
+        {
+          "name": "John Lubbock",
+          "action": "created",
+          "created_as": "John Lubbock",
+          "type": "person"
+        },
+        {
+          "name": "John Stevens Henslow",
+          "action": "matched",
+          "match_to": "John Gould"
+        },
         {
           "name": "darwin",
           "action": "matched",
           "match_to": "Charles Darwin"
-        },
-        {
-          "name": "robert waring darwin",
-          "action": "matched",
-          "match_to": "Robert Darwin"
-        },
-        {
-          "name": "emma wedgwood",
-          "action": "matched",
-          "match_to": "Emma Wedgwood Darwin"
-        },
-        {
-          "name": "lyell",
-          "action": "matched",
-          "match_to": "Charles Lyell"
-        },
-        {
-          "name": "huxley",
-          "action": "matched",
-          "match_to": "Thomas Huxley"
-        },
-        {
-          "name": "origin",
-          "action": "matched",
-          "match_to": "On the Origin of Species"
         },
         {
           "name": "adam sedgwick",
@@ -348,48 +707,30 @@
           "match_to": "Adam Sedgwick"
         },
         {
-          "name": "shrewsbury",
-          "action": "created",
-          "created_as": "Shrewsbury",
-          "type": "place"
-        },
-        {
-          "name": "Patagonia",
-          "action": "created",
-          "created_as": "Patagonia",
-          "type": "place"
-        },
-        {
-          "name": "Andes",
-          "action": "created",
-          "created_as": "Andes",
-          "type": "place"
-        },
-        {
-          "name": "Chile",
-          "action": "created",
-          "created_as": "Chile",
-          "type": "place"
-        },
-        {
-          "name": "the mount",
+          "name": "john gould",
           "action": "matched",
-          "match_to": "The Mount"
+          "match_to": "John Gould"
         },
         {
-          "name": "hooker",
+          "name": "darwin's father",
+          "action": "matched",
+          "match_to": "Robert Darwin"
+        },
+        {
+          "name": "john stevens henslow",
+          "action": "created",
+          "created_as": "John Stevens Henslow",
+          "type": "person"
+        },
+        {
+          "name": "Joseph Hooker",
           "action": "matched",
           "match_to": "Joseph Dalton Hooker"
         },
         {
-          "name": "hms beagle",
+          "name": "Alfred Wallace",
           "action": "matched",
-          "match_to": "HMS Beagle voyage"
-        },
-        {
-          "name": "Gal\u00e1pagos Islands",
-          "action": "matched",
-          "match_to": "Gal\u00e1pagos Islands"
+          "match_to": "Alfred Russel Wallace"
         }
       ]
     }

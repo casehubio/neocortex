@@ -1,10 +1,10 @@
 {
-  "total_dangling": 45,
+  "total_dangling": 50,
   "passages_checked": 15,
-  "matched": 36,
-  "created": 18,
-  "dropped": 5,
-  "dropped_edges": 9,
+  "matched": 33,
+  "created": 17,
+  "dropped": 10,
+  "dropped_edges": 13,
   "match_failed": 0,
   "details": [
     {
@@ -88,8 +88,9 @@
         },
         {
           "name": "Italy",
-          "action": "matched",
-          "match_to": "Rome"
+          "action": "created",
+          "created_as": "Italy",
+          "type": "place"
         },
         {
           "name": "Chaeronea",
@@ -109,7 +110,7 @@
           "name": "Reform or abolish gladiatorial games",
           "action": "dropped",
           "edges_removed": 2,
-          "reason": "This is a hypothetical action Marcus did not take. The passage explicitly states he 'lacked the political power to abolish it and, perhaps, the moral courage to condemn it publicly while Antoninus lived.' It represents an unrealized intention or moral conflict, not a concrete entity, project, or outcome that belongs in the knowledge graph. The actual nodes that capture this dynamic are his attendance at 'gladiatorial games' (an activity he performed) and his internal conflict between private revulsion and public compliance (captured by existing nodes about maintaining philosophical integrity while fulfilling imperial duties)."
+          "reason": "This is a hypothetical action Marcus did not take, not an actual entity or project. The passage explicitly states he 'lacked the political power to abolish it and, perhaps, the moral courage to condemn it publicly while Antoninus lived.' This represents a tension or internal conflict rather than a concrete entity, project, or outcome that belongs in the knowledge graph. The actual nodes that capture this dynamic already exist: 'gladiatorial games' (the activity itself), 'Gap between philosophical ideals and governing pragmatism' (the conceptual tension), and related nodes about Marcus's internal conflict between philosophy and imperial duty."
         }
       ]
     },
@@ -165,7 +166,7 @@
           "name": "Roman",
           "action": "dropped",
           "edges_removed": 2,
-          "reason": "Generic adjective referring to entities already in graph (Roman Empire, Roman Senate, etc.). Not a distinct entity."
+          "reason": "Adjective descriptor, not an entity node. References are to Roman institutions, people, and territories already represented in the graph (e.g., Roman Empire, Roman Senate, Roman historiography)."
         },
         {
           "name": "Antioch",
@@ -286,16 +287,9 @@
     {
       "passage_id": "p-011",
       "dangling_names": [
-        "Commodus",
         "gladiatorial combat"
       ],
       "resolutions": [
-        {
-          "name": "Commodus",
-          "action": "created",
-          "created_as": "Commodus",
-          "type": "person"
-        },
         {
           "name": "gladiatorial combat",
           "action": "matched",
@@ -319,26 +313,19 @@
     {
       "passage_id": "p-014",
       "dangling_names": [
-        "Marcus",
-        "Commodus"
+        "Marcus"
       ],
       "resolutions": [
         {
           "name": "Marcus",
           "action": "matched",
           "match_to": "Marcus Aurelius"
-        },
-        {
-          "name": "Commodus",
-          "action": "matched",
-          "match_to": "Commodus"
         }
       ]
     },
     {
       "passage_id": "p-015",
       "dangling_names": [
-        "Commodus",
         "Stoic",
         "Vindobona",
         "Danubian campaign",
@@ -346,11 +333,6 @@
         "second Marcomannic War"
       ],
       "resolutions": [
-        {
-          "name": "Commodus",
-          "action": "matched",
-          "match_to": "Commodus"
-        },
         {
           "name": "Stoic",
           "action": "matched",
@@ -365,19 +347,18 @@
         {
           "name": "Danubian campaign",
           "action": "matched",
-          "match_to": "Complete the Danubian campaign and conquer the provinces"
+          "match_to": "Marcomannic Wars"
         },
         {
           "name": "Vienna",
           "action": "dropped",
           "edges_removed": 1,
-          "reason": "Vienna is a modern geographic reference to the same location as Vindobona. Since Vindobona is the historically relevant entity in the graph context, Vienna is a transient modern designation, not a distinct graph entity."
+          "reason": "Vienna is the modern name for Vindobona. It's a geographical reference rather than a distinct graph entity, and the historical entity should be represented by Vindobona."
         },
         {
           "name": "second Marcomannic War",
-          "action": "created",
-          "created_as": "second Marcomannic War",
-          "type": "activity"
+          "action": "matched",
+          "match_to": "Marcomannic Wars"
         }
       ]
     },
@@ -397,28 +378,15 @@
     {
       "passage_id": "p-017",
       "dangling_names": [
-        "Commodus",
         "Achieve equanimity and self-discipline",
-        "Accept and document the impermanence of achievements",
         "Plato"
       ],
       "resolutions": [
         {
-          "name": "Commodus",
-          "action": "matched",
-          "match_to": "Commodus"
-        },
-        {
           "name": "Achieve equanimity and self-discipline",
           "action": "dropped",
           "edges_removed": 3,
-          "reason": "This is an abstract state/outcome rather than a discrete entity. The passage discusses equanimity and self-discipline as personal qualities Marcus possessed, but these are philosophical concepts/practices, not actionable entities in the graph. Related nodes like 'Achieve emotional equanimity through cosmological perspective' and 'Develop virtuous character through disciplined self-work' already capture these ideas more specifically."
-        },
-        {
-          "name": "Accept and document the impermanence of achievements",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This describes an abstract philosophical stance and mental practice rather than a concrete entity or project. The passage discusses Marcus's acceptance of impermanence as a philosophical principle, but this is a cognitive/emotional state, not a graph entity. Related nodes like 'Recognize and internalize impermanence' and 'Meditations' capture the relevant aspects."
+          "reason": "This is a transient state or outcome, not a distinct entity. The passage describes equanimity and self-discipline as qualities or practices that Marcus possessed, but these are already captured by existing nodes like 'Equanimity', 'Maintain emotional control and rational judgment under pressure', 'Develop virtuous character through disciplined self-work', and 'Master Stoic philosophical principles through daily practice'. Creating a separate node for 'achieving' these would be redundant and would conflate process with outcome."
         },
         {
           "name": "Plato",
@@ -432,14 +400,21 @@
       "passage_id": "unknown",
       "dangling_names": [
         "marcus",
-        "danube frontier",
-        "germanic tribes",
-        "roman",
-        "commodus",
         "armenia",
+        "roman",
+        "germanic tribes",
         "parthia",
         "junius rusticus",
-        "stoic"
+        "stoic",
+        "Perpetual observation",
+        "Parthian campaign",
+        "Contemplate-Military Paradox",
+        "agency",
+        "genuine attention",
+        "mortality",
+        "meaning",
+        "contemplative clarity",
+        "Parthia"
       ],
       "resolutions": [
         {
@@ -448,14 +423,9 @@
           "match_to": "Marcus Aurelius"
         },
         {
-          "name": "danube frontier",
+          "name": "armenia",
           "action": "matched",
-          "match_to": "Danube"
-        },
-        {
-          "name": "germanic tribes",
-          "action": "matched",
-          "match_to": "Create permanent Roman provinces in Germanic tribal territories"
+          "match_to": "Armenia"
         },
         {
           "name": "roman",
@@ -463,14 +433,9 @@
           "match_to": "Roman Empire"
         },
         {
-          "name": "commodus",
+          "name": "germanic tribes",
           "action": "matched",
-          "match_to": "Commodus"
-        },
-        {
-          "name": "armenia",
-          "action": "matched",
-          "match_to": "Armenia"
+          "match_to": "Marcomannic Wars"
         },
         {
           "name": "parthia",
@@ -486,6 +451,52 @@
           "name": "stoic",
           "action": "matched",
           "match_to": "Stoicism"
+        },
+        {
+          "name": "Perpetual observation",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract cognitive state/practice, not a distinct entity. Subsumes into existing nodes like 'Pay daily attention to what matters' and 'evening review'."
+        },
+        {
+          "name": "Parthian campaign",
+          "action": "matched",
+          "match_to": "Parthian Wars and Plague period"
+        },
+        {
+          "name": "Contemplate-Military Paradox",
+          "action": "matched",
+          "match_to": "Contemplative-Military Paradox"
+        },
+        {
+          "name": "agency",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract philosophical concept and transient interpretive frame, not a distinct entity. Relates to existing nodes like 'Narrative rewriting of agency' and 'Internal sovereignty'."
+        },
+        {
+          "name": "genuine attention",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Transient cognitive state/practice. Subsumes into 'Pay daily attention to what matters' and existing attention-related nodes."
+        },
+        {
+          "name": "mortality",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract existential concept and transient human condition, not a distinct entity. Relates to existing nodes like 'Accept and internalize the impermanence of all things' and 'Practice Stoic acceptance of death and grief'."
+        },
+        {
+          "name": "meaning",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Abstract philosophical concept and subjective interpretive frame, not a distinct entity. Relates to nodes like 'Convert personal suffering into universal teaching' and 'Intellectual clarity through impermanence'."
+        },
+        {
+          "name": "contemplative clarity",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Transient cognitive/emotional state arising from practice. Subsumes into existing nodes like 'Intellectual clarity through impermanence' and 'Contemplative-Military Paradox'."
         }
       ]
     }

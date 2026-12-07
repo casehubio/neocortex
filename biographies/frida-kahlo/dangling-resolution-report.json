@@ -1,11 +1,11 @@
 {
-  "total_dangling": 71,
-  "passages_checked": 11,
-  "matched": 24,
-  "created": 44,
-  "dropped": 8,
-  "dropped_edges": 11,
-  "match_failed": 0,
+  "total_dangling": 89,
+  "passages_checked": 18,
+  "matched": 42,
+  "created": 42,
+  "dropped": 7,
+  "dropped_edges": 6,
+  "match_failed": 4,
   "details": [
     {
       "passage_id": "p-002",
@@ -13,21 +13,26 @@
         "Guillermo Kahlo",
         "Matilde Calder\u00f3n",
         "Coyoac\u00e1n",
-        "Cristina",
-        "epilepsy",
-        "polio",
-        "The Mexican Revolution"
+        "The Mexican Revolution",
+        "Adriana",
+        "Photography",
+        "Epilepsy",
+        "Polio",
+        "Conditional love / Transactional love",
+        "the United States"
       ],
       "resolutions": [
         {
           "name": "Guillermo Kahlo",
-          "action": "matched",
-          "match_to": "Frida's father"
+          "action": "created",
+          "created_as": "Guillermo Kahlo",
+          "type": "person"
         },
         {
           "name": "Matilde Calder\u00f3n",
-          "action": "matched",
-          "match_to": "Frida's mother"
+          "action": "created",
+          "created_as": "Matilde Calder\u00f3n y Gonz\u00e1lez",
+          "type": "person"
         },
         {
           "name": "Coyoac\u00e1n",
@@ -36,68 +41,78 @@
           "type": "place"
         },
         {
-          "name": "Cristina",
+          "name": "The Mexican Revolution",
           "action": "created",
-          "created_as": "Cristina",
+          "created_as": "Mexican Revolution",
+          "type": "historical_event"
+        },
+        {
+          "name": "Adriana",
+          "action": "created",
+          "created_as": "Adriana",
           "type": "person"
         },
         {
-          "name": "epilepsy",
-          "action": "dropped",
-          "edges_removed": 2,
-          "reason": "Medical condition affecting Frida's father, not an entity itself. Already captured through contextual understanding of Frida's father and her protective caregiving bond."
+          "name": "Photography",
+          "action": "matched",
+          "match_to": "Master photography and scientific observation"
         },
         {
-          "name": "polio",
+          "name": "Epilepsy",
           "action": "dropped",
           "edges_removed": 1,
-          "reason": "Disease/medical condition that caused disability, not a persistent graph entity. The effects are captured through nodes like 'Develop physical resilience and bodily mastery despite disability' and 'Overcome social shame and stigma from physical disability'."
+          "reason": "Medical condition affecting Guillermo Kahlo, not a graph entity representing Frida's experience or agency. The relevant node is Guillermo's condition as context; the meaningful graph content is captured through 'Cultivate protective caregiving capacity' and interactions with Guillermo."
         },
         {
-          "name": "The Mexican Revolution",
+          "name": "Polio",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Medical condition/disease state experienced by Frida, not a graph entity. The meaningful nodes capture Frida's response: 'Survive catastrophic physical trauma and medical recovery', 'Develop physical resilience and boldness to counteract bodily limitation', and 'Explore and represent themes of female sexuality, fertility, and loss' better represent her lived experience."
+        },
+        {
+          "name": "Conditional love / Transactional love",
           "action": "matched",
-          "match_to": "Assert political commitment and engagement with Mexican revolutionary ideals"
+          "match_to": "Earn mother's conditional approval through domestic performance"
+        },
+        {
+          "name": "the United States",
+          "action": "created",
+          "created_as": "the United States",
+          "type": "place"
         }
       ]
     },
     {
       "passage_id": "p-003",
       "dangling_names": [
-        "Alejandro G\u00f3mez Arias",
-        "Creation",
-        "Bol\u00edvar Amphitheatre",
-        "the Escuela Nacional Preparatoria",
-        "the Young Communist League"
+        "Alejandro G\u00f3mez Arias"
       ],
       "resolutions": [
         {
           "name": "Alejandro G\u00f3mez Arias",
           "action": "matched",
           "match_to": "Alejandro"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "Tina Modotti",
+        "Tina Modotti's salon"
+      ],
+      "resolutions": [
+        {
+          "name": "Tina Modotti",
+          "action": "created",
+          "created_as": "Tina Modotti",
+          "type": "person"
         },
         {
-          "name": "Creation",
+          "name": "Tina Modotti's salon",
           "action": "created",
-          "created_as": "Creation",
-          "type": "artwork"
-        },
-        {
-          "name": "Bol\u00edvar Amphitheatre",
-          "action": "created",
-          "created_as": "Bol\u00edvar Amphitheatre",
-          "type": "place"
-        },
-        {
-          "name": "the Escuela Nacional Preparatoria",
-          "action": "created",
-          "created_as": "Escuela Nacional Preparatoria",
-          "type": "place"
-        },
-        {
-          "name": "the Young Communist League",
-          "action": "created",
-          "created_as": "Young Communist League",
-          "type": "organisation"
+          "created_as": "Tina Modotti's salon",
+          "type": "place/gathering space"
         }
       ]
     },
@@ -105,12 +120,13 @@
       "passage_id": "p-006",
       "dangling_names": [
         "Coyoac\u00e1n",
-        "Lupe Mar\u00edn",
+        "Achieve artistic independence and originality",
         "Edward Weston",
         "Jean Charlot",
         "Julien Levy",
-        "retablo tradition",
-        "European traditions"
+        "Mexican folk art",
+        "Frida's father",
+        "Frida's mother"
       ],
       "resolutions": [
         {
@@ -119,10 +135,9 @@
           "match_to": "Coyoac\u00e1n"
         },
         {
-          "name": "Lupe Mar\u00edn",
-          "action": "created",
-          "created_as": "Lupe Mar\u00edn",
-          "type": "person"
+          "name": "Achieve artistic independence and originality",
+          "action": "matched",
+          "match_to": "Escape the shadow of Diego Rivera and establish separate artistic identity"
         },
         {
           "name": "Edward Weston",
@@ -138,19 +153,23 @@
         },
         {
           "name": "Julien Levy",
-          "action": "created",
-          "created_as": "Julien Levy",
-          "type": "person"
+          "action": "matched",
+          "match_to": "Julien Levy Gallery"
         },
         {
-          "name": "retablo tradition",
+          "name": "Mexican folk art",
           "action": "matched",
-          "match_to": "Mexican folk art"
+          "match_to": "Draw from and elevate Mexican folk art aesthetic"
         },
         {
-          "name": "European traditions",
+          "name": "Frida's father",
           "action": "matched",
-          "match_to": "European oil painting"
+          "match_to": "Guillermo Kahlo"
+        },
+        {
+          "name": "Frida's mother",
+          "action": "matched",
+          "match_to": "Matilde Calder\u00f3n y Gonz\u00e1lez"
         }
       ]
     },
@@ -159,50 +178,21 @@
       "dangling_names": [
         "Leo Eloesser",
         "Portrait of Dr Leo Eloesser",
-        "Detroit",
-        "the Henry Ford Hospital",
-        "miscarriage",
-        "motherhood",
         "the San Francisco Stock Exchange",
-        "the California School of Fine Arts",
-        "the Detroit Institute of Arts",
-        "damaged spine",
-        "therapeutic abortion",
-        "Gringolandia"
+        "the California School of Fine Arts"
       ],
       "resolutions": [
         {
           "name": "Leo Eloesser",
-          "action": "matched",
-          "match_to": "Dr Eloesser"
+          "action": "created",
+          "created_as": "Leo Eloesser",
+          "type": "person"
         },
         {
           "name": "Portrait of Dr Leo Eloesser",
           "action": "created",
           "created_as": "Portrait of Dr Leo Eloesser",
-          "type": "artwork"
-        },
-        {
-          "name": "Detroit",
-          "action": "created",
-          "created_as": "Detroit",
-          "type": "place"
-        },
-        {
-          "name": "the Henry Ford Hospital",
-          "action": "matched",
-          "match_to": "Henry Ford Hospital"
-        },
-        {
-          "name": "miscarriage",
-          "action": "dropped",
-          "edges_removed": 2,
-          "reason": "This is a medical event/transient condition, not a persistent graph entity. The passage discusses it as an event that occurred, but 'miscarriage' as a concept is better captured through edge relationships to nodes like 'Frida's dead children', 'Process emotional trauma and betrayal through artistic expression', and the artwork 'Henry Ford Hospital'."
-        },
-        {
-          "name": "motherhood",
-          "action": "matched",
-          "match_to": "Secure parental approval and special recognition"
+          "type": "project"
         },
         {
           "name": "the San Francisco Stock Exchange",
@@ -215,62 +205,91 @@
           "action": "created",
           "created_as": "California School of Fine Arts",
           "type": "place"
-        },
-        {
-          "name": "the Detroit Institute of Arts",
-          "action": "created",
-          "created_as": "Detroit Institute of Arts",
-          "type": "place"
-        },
-        {
-          "name": "damaged spine",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is a medical condition/bodily state resulting from the accident. It is better represented through edges to existing nodes like 'Stabilize spine through surgical intervention', 'Develop physical resilience and bodily mastery despite disability', and 'Manage chronic physical pain through medical care' rather than as a standalone entity."
-        },
-        {
-          "name": "therapeutic abortion",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is a medical event/transient condition that occurred in 1930. It is a specific historical occurrence, not a persistent graph entity. The concept is better captured through edges relating to medical events and reproductive trauma."
-        },
-        {
-          "name": "Gringolandia",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is a pejorative colloquial term Frida used to refer to the United States. It is not a distinct entity but rather a characterization/perspective. The underlying place reference should map to 'United States' or specific cities like 'San Francisco'. The term itself represents her attitude rather than a separate entity."
         }
       ]
     },
     {
       "passage_id": "p-008",
       "dangling_names": [
-        "San \u00c1ngel",
-        "Cristina",
+        "Matilde",
+        "Henry Ford Hospital (painting)",
+        "Self-Portrait on the Borderline Between Mexico and the United States",
+        "My Birth (painting)",
+        "Detroit",
+        "the Detroit Institute of Arts",
+        "miscarriage",
+        "accident",
+        "doctors"
+      ],
+      "resolutions": [
+        {
+          "name": "Matilde",
+          "action": "matched",
+          "match_to": "Matilde Calder\u00f3n y Gonz\u00e1lez"
+        },
+        {
+          "name": "Henry Ford Hospital (painting)",
+          "action": "created",
+          "created_as": "Henry Ford Hospital",
+          "type": "project"
+        },
+        {
+          "name": "Self-Portrait on the Borderline Between Mexico and the United States",
+          "action": "match_failed",
+          "reason": "target \"Self-Portrait on the Borderline Between Mexico and the United States\" not in node set"
+        },
+        {
+          "name": "My Birth (painting)",
+          "action": "match_failed",
+          "reason": "target \"My Birth\" not in node set"
+        },
+        {
+          "name": "Detroit",
+          "action": "created",
+          "created_as": "Detroit",
+          "type": "place"
+        },
+        {
+          "name": "the Detroit Institute of Arts",
+          "action": "created",
+          "created_as": "Detroit Institute of Arts",
+          "type": "organisation"
+        },
+        {
+          "name": "miscarriage",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Miscarriage is a transient medical event and bodily state, not a persistent entity or goal. The existential meaning\u2014'Achieve motherhood and carry a child to term' and the failure thereof\u2014is already captured in existing nodes. The specific medical fact is documented through the painting nodes and existing concept nodes about maternal displacement."
+        },
+        {
+          "name": "accident",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Reference to the 1925 bus-streetcar collision. This historical event is already represented in the graph as 'Bus-streetcar collision'. Using the generic term 'accident' is redundant and less precise than the existing node."
+        },
+        {
+          "name": "doctors",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Generic reference to medical professionals without specific identity. The passage mentions doctors collectively as actors in Frida's medical experience, but they are not individual entities warranting node creation. Specific doctors like Leo Eloesser already exist as nodes where relevant."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
         "A Few Small Nips",
         "Isamu Noguchi",
         "Chavela Vargas",
         "Georgia O'Keeffe",
-        "Juan O'Gorman",
-        "infidelity"
+        "Juan O'Gorman"
       ],
       "resolutions": [
-        {
-          "name": "San \u00c1ngel",
-          "action": "created",
-          "created_as": "San \u00c1ngel",
-          "type": "place"
-        },
-        {
-          "name": "Cristina",
-          "action": "matched",
-          "match_to": "Cristina"
-        },
         {
           "name": "A Few Small Nips",
           "action": "created",
           "created_as": "A Few Small Nips",
-          "type": "artwork"
+          "type": "project"
         },
         {
           "name": "Isamu Noguchi",
@@ -295,70 +314,42 @@
           "action": "created",
           "created_as": "Juan O'Gorman",
           "type": "person"
-        },
-        {
-          "name": "infidelity",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "Abstract concept describing a transient relational state rather than a discrete graph entity. The specific instances of infidelity are better captured through direct relationships between persons (Diego Rivera's affairs with specific individuals) rather than as a standalone node."
         }
       ]
     },
     {
-      "passage_id": "p-009",
+      "passage_id": "p-010",
       "dangling_names": [
-        "Breton",
-        "Nickolas Muray",
-        "the Julien Levy Gallery",
-        "Surrealism",
-        "Stalin",
-        "My Grandparents, My Parents, and I",
-        "Fulang-Chang and I",
-        "Natalia Sedova",
-        "New York",
-        "Soviet Union"
+        "diary"
       ],
       "resolutions": [
         {
-          "name": "Breton",
-          "action": "created",
-          "created_as": "Andr\u00e9 Breton",
-          "type": "person"
-        },
-        {
-          "name": "Nickolas Muray",
-          "action": "created",
-          "created_as": "Nickolas Muray",
-          "type": "person"
-        },
-        {
-          "name": "the Julien Levy Gallery",
+          "name": "diary",
           "action": "matched",
-          "match_to": "Julien Levy"
-        },
+          "match_to": "Frida's diary"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Trotsky",
+        "Natalia Sedova",
+        "Stalin",
+        "Self-portrait (For Leon Trotsky, with all love)",
+        "Leon Trotsky",
+        "Soviet Union",
+        "Dialectical rigour",
+        "November 7, 1937",
+        "the Russian Revolution",
+        "Asylum"
+      ],
+      "resolutions": [
         {
-          "name": "Surrealism",
+          "name": "Trotsky",
           "action": "created",
-          "created_as": "Surrealism",
-          "type": "concept"
-        },
-        {
-          "name": "Stalin",
-          "action": "created",
-          "created_as": "Stalin",
+          "created_as": "Leon Trotsky",
           "type": "person"
-        },
-        {
-          "name": "My Grandparents, My Parents, and I",
-          "action": "created",
-          "created_as": "My Grandparents, My Parents, and I",
-          "type": "artwork"
-        },
-        {
-          "name": "Fulang-Chang and I",
-          "action": "created",
-          "created_as": "Fulang-Chang and I",
-          "type": "artwork"
         },
         {
           "name": "Natalia Sedova",
@@ -367,28 +358,72 @@
           "type": "person"
         },
         {
-          "name": "New York",
+          "name": "Stalin",
           "action": "created",
-          "created_as": "New York",
-          "type": "place"
+          "created_as": "Stalin",
+          "type": "person"
+        },
+        {
+          "name": "Self-portrait (For Leon Trotsky, with all love)",
+          "action": "created",
+          "created_as": "Self-portrait for Leon Trotsky",
+          "type": "artwork"
+        },
+        {
+          "name": "Leon Trotsky",
+          "action": "matched",
+          "match_to": "Leon Trotsky"
         },
         {
           "name": "Soviet Union",
           "action": "created",
           "created_as": "Soviet Union",
           "type": "place"
+        },
+        {
+          "name": "Dialectical rigour",
+          "action": "matched",
+          "match_to": "Intellectually engage with and test dialectical political theory"
+        },
+        {
+          "name": "November 7, 1937",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Specific date is a temporal marker, not an entity. The symbolic significance is captured in the artwork node."
+        },
+        {
+          "name": "the Russian Revolution",
+          "action": "match_failed",
+          "reason": "target \"the Russian Revolution\" not in node set"
+        },
+        {
+          "name": "Asylum",
+          "action": "matched",
+          "match_to": "Maintain political commitment to revolutionary socialism and asylum provision"
         }
       ]
     },
     {
-      "passage_id": "p-010",
+      "passage_id": "p-012",
+      "dangling_names": [
+        "Achieve financial independence as foundation for autonomy"
+      ],
+      "resolutions": [
+        {
+          "name": "Achieve financial independence as foundation for autonomy",
+          "action": "matched",
+          "match_to": "autonomy through economic self-sufficiency"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
       "dangling_names": [
         "Breton",
-        "Nickolas Muray",
-        "Paris",
         "The Frame",
-        "Louvre",
-        "Marcel Duchamp"
+        "Marcel Duchamp",
+        "Paris",
+        "the Louvre"
       ],
       "resolutions": [
         {
@@ -397,9 +432,16 @@
           "match_to": "Andr\u00e9 Breton"
         },
         {
-          "name": "Nickolas Muray",
-          "action": "matched",
-          "match_to": "Nickolas Muray"
+          "name": "The Frame",
+          "action": "created",
+          "created_as": "The Frame",
+          "type": "project"
+        },
+        {
+          "name": "Marcel Duchamp",
+          "action": "created",
+          "created_as": "Marcel Duchamp",
+          "type": "person"
         },
         {
           "name": "Paris",
@@ -408,65 +450,120 @@
           "type": "place"
         },
         {
-          "name": "The Frame",
+          "name": "the Louvre",
           "action": "created",
-          "created_as": "The Frame",
-          "type": "artwork"
-        },
-        {
-          "name": "Louvre",
-          "action": "created",
-          "created_as": "Louvre",
+          "created_as": "the Louvre",
           "type": "organisation"
-        },
-        {
-          "name": "Marcel Duchamp",
-          "action": "created",
-          "created_as": "Marcel Duchamp",
-          "type": "person"
-        }
-      ]
-    },
-    {
-      "passage_id": "p-012",
-      "dangling_names": [
-        "Stalin",
-        "Marxism Will Give Health to the Sick",
-        "School of Painting and Sculpture",
-        "the Mexican Communist Party"
-      ],
-      "resolutions": [
-        {
-          "name": "Stalin",
-          "action": "matched",
-          "match_to": "Stalin"
-        },
-        {
-          "name": "Marxism Will Give Health to the Sick",
-          "action": "created",
-          "created_as": "Marxism Will Give Health to the Sick",
-          "type": "activity"
-        },
-        {
-          "name": "School of Painting and Sculpture",
-          "action": "matched",
-          "match_to": "Ministry of Education"
-        },
-        {
-          "name": "the Mexican Communist Party",
-          "action": "matched",
-          "match_to": "Communist Party"
         }
       ]
     },
     {
       "passage_id": "p-014",
       "dangling_names": [
+        "Trotsky",
+        "Self-Portrait with Cropped Hair",
+        "Juan Farill",
+        "Dr Eloesser",
+        "San Francisco"
+      ],
+      "resolutions": [
+        {
+          "name": "Trotsky",
+          "action": "matched",
+          "match_to": "Leon Trotsky"
+        },
+        {
+          "name": "Self-Portrait with Cropped Hair",
+          "action": "created",
+          "created_as": "Self-Portrait with Cropped Hair",
+          "type": "project"
+        },
+        {
+          "name": "Juan Farill",
+          "action": "created",
+          "created_as": "Juan Farill",
+          "type": "person"
+        },
+        {
+          "name": "Dr Eloesser",
+          "action": "matched",
+          "match_to": "Leo Eloesser"
+        },
+        {
+          "name": "San Francisco",
+          "action": "match_failed",
+          "reason": "target \"San Francisco\" not in node set"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-017",
+      "dangling_names": [
+        "Trotsky",
+        "Stalin",
+        "Transform medical suffering into artistic expression",
+        "The Broken Column",
+        "La Esmeralda",
+        "Mexican Communist Party"
+      ],
+      "resolutions": [
+        {
+          "name": "Trotsky",
+          "action": "matched",
+          "match_to": "Leon Trotsky"
+        },
+        {
+          "name": "Stalin",
+          "action": "matched",
+          "match_to": "Stalin"
+        },
+        {
+          "name": "Transform medical suffering into artistic expression",
+          "action": "matched",
+          "match_to": "Convert emotional and physical suffering into creative expression"
+        },
+        {
+          "name": "The Broken Column",
+          "action": "created",
+          "created_as": "The Broken Column",
+          "type": "project"
+        },
+        {
+          "name": "La Esmeralda",
+          "action": "created",
+          "created_as": "La Esmeralda",
+          "type": "organisation"
+        },
+        {
+          "name": "Mexican Communist Party",
+          "action": "created",
+          "created_as": "Mexican Communist Party",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-019",
+      "dangling_names": [
+        "Demerol",
+        "Juan Farill",
         "Philip Wilson",
         "Self-Portrait with the Portrait of Dr Farill",
+        "drug dependency",
+        "chronic pain",
         "the Hospital for Special Surgery"
       ],
       "resolutions": [
+        {
+          "name": "Demerol",
+          "action": "matched",
+          "match_to": "medication"
+        },
+        {
+          "name": "Juan Farill",
+          "action": "matched",
+          "match_to": "Juan Farill"
+        },
         {
           "name": "Philip Wilson",
           "action": "created",
@@ -477,7 +574,17 @@
           "name": "Self-Portrait with the Portrait of Dr Farill",
           "action": "created",
           "created_as": "Self-Portrait with the Portrait of Dr Farill",
-          "type": "artwork"
+          "type": "project"
+        },
+        {
+          "name": "drug dependency",
+          "action": "matched",
+          "match_to": "Escape medication dependency cycle"
+        },
+        {
+          "name": "chronic pain",
+          "action": "matched",
+          "match_to": "Document and endure chronic pain with artistic honesty"
         },
         {
           "name": "the Hospital for Special Surgery",
@@ -488,107 +595,160 @@
       ]
     },
     {
-      "passage_id": "p-015",
+      "passage_id": "p-021",
       "dangling_names": [
-        "the Galer\u00eda Arte Contempor\u00e1neo",
-        "still lifes of fruit",
-        "Lola \u00c1lvarez Bravo",
-        "amputation",
-        "bus accident",
-        "VIVA LA VIDA",
-        "Dr Farill"
+        "Transform bodily pain into artistic expression and meaning"
       ],
       "resolutions": [
         {
-          "name": "the Galer\u00eda Arte Contempor\u00e1neo",
-          "action": "created",
-          "created_as": "Galer\u00eda Arte Contempor\u00e1neo",
-          "type": "place"
-        },
-        {
-          "name": "still lifes of fruit",
-          "action": "dropped",
-          "edges_removed": 2,
-          "reason": "This is a category or genre of paintings, not a specific artwork or entity. The specific paintings referenced (like 'Marxism Will Give Health to the Sick') are already in the graph or can be represented through the activity of painting. The still lifes are transient artistic outputs rather than discrete graph entities."
-        },
-        {
-          "name": "Lola \u00c1lvarez Bravo",
-          "action": "created",
-          "created_as": "Lola \u00c1lvarez Bravo",
-          "type": "person"
-        },
-        {
-          "name": "amputation",
+          "name": "Transform bodily pain into artistic expression and meaning",
           "action": "matched",
-          "match_to": "Recover mobility after amputation through prosthetics and retraining"
-        },
+          "match_to": "Convert emotional and physical suffering into creative expression"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-022",
+      "dangling_names": [
+        "Guatemala coup"
+      ],
+      "resolutions": [
         {
-          "name": "bus accident",
-          "action": "matched",
-          "match_to": "Bus-streetcar collision"
-        },
-        {
-          "name": "VIVA LA VIDA",
+          "name": "Guatemala coup",
           "action": "created",
-          "created_as": "VIVA LA VIDA",
-          "type": "concept"
+          "created_as": "Guatemala coup",
+          "type": "event"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-023",
+      "dangling_names": [
+        "Breton",
+        "Maintain artistic and intellectual autonomy"
+      ],
+      "resolutions": [
+        {
+          "name": "Breton",
+          "action": "matched",
+          "match_to": "Andr\u00e9 Breton"
         },
         {
-          "name": "Dr Farill",
+          "name": "Maintain artistic and intellectual autonomy",
           "action": "matched",
-          "match_to": "Juan Farill"
+          "match_to": "Resist external reframing and categorical appropriation of work"
         }
       ]
     },
     {
       "passage_id": "unknown",
       "dangling_names": [
-        "Andr\u00e9 Breton",
-        "Escuela Nacional Preparatoria",
-        "Hospital Ingl\u00e9s",
-        "Leon Trotsky",
-        "Emiliano Zapata",
-        "Mexican Revolution",
-        "Young Communist League"
+        "frida kahlo calder\u00f3n",
+        "matilde calder\u00f3n y gonz\u00e1lez",
+        "guillermo kahlo",
+        "leon trotsky",
+        "natalia sedova",
+        "paris",
+        "adriana",
+        "louvre",
+        "european",
+        "Henry Ford Hospital",
+        "escuela nacional preparatoria",
+        "the united states",
+        "breton",
+        "marcel duchamp",
+        "pain management",
+        "los fridos",
+        "emiliano zapata"
       ],
       "resolutions": [
         {
-          "name": "Andr\u00e9 Breton",
+          "name": "frida kahlo calder\u00f3n",
+          "action": "matched",
+          "match_to": "Frida Kahlo"
+        },
+        {
+          "name": "matilde calder\u00f3n y gonz\u00e1lez",
+          "action": "matched",
+          "match_to": "Matilde Calder\u00f3n y Gonz\u00e1lez"
+        },
+        {
+          "name": "guillermo kahlo",
+          "action": "matched",
+          "match_to": "Guillermo Kahlo"
+        },
+        {
+          "name": "leon trotsky",
+          "action": "matched",
+          "match_to": "Leon Trotsky"
+        },
+        {
+          "name": "natalia sedova",
+          "action": "matched",
+          "match_to": "Natalia Sedova"
+        },
+        {
+          "name": "paris",
+          "action": "matched",
+          "match_to": "Paris"
+        },
+        {
+          "name": "adriana",
+          "action": "matched",
+          "match_to": "Adriana"
+        },
+        {
+          "name": "louvre",
+          "action": "matched",
+          "match_to": "the Louvre"
+        },
+        {
+          "name": "european",
+          "action": "matched",
+          "match_to": "European aesthetic colonisation"
+        },
+        {
+          "name": "Henry Ford Hospital",
+          "action": "matched",
+          "match_to": "Henry Ford Hospital"
+        },
+        {
+          "name": "escuela nacional preparatoria",
+          "action": "created",
+          "created_as": "Escuela Nacional Preparatoria",
+          "type": "organisation"
+        },
+        {
+          "name": "the united states",
+          "action": "matched",
+          "match_to": "the United States"
+        },
+        {
+          "name": "breton",
           "action": "matched",
           "match_to": "Andr\u00e9 Breton"
         },
         {
-          "name": "Escuela Nacional Preparatoria",
+          "name": "marcel duchamp",
           "action": "matched",
-          "match_to": "Escuela Nacional Preparatoria"
+          "match_to": "Marcel Duchamp"
         },
         {
-          "name": "Hospital Ingl\u00e9s",
-          "action": "created",
-          "created_as": "Hospital Ingl\u00e9s",
-          "type": "place"
+          "name": "pain management",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Pain management is a transient medical intervention/state rather than a stable entity or activity that forms part of Frida's life narrative as a knowledge graph node"
         },
         {
-          "name": "Leon Trotsky",
+          "name": "los fridos",
           "action": "matched",
-          "match_to": "Trotsky"
+          "match_to": "Los Cachuchas"
         },
         {
-          "name": "Emiliano Zapata",
+          "name": "emiliano zapata",
           "action": "created",
           "created_as": "Emiliano Zapata",
           "type": "person"
-        },
-        {
-          "name": "Mexican Revolution",
-          "action": "created",
-          "created_as": "Mexican Revolution",
-          "type": "activity"
-        },
-        {
-          "name": "Young Communist League",
-          "action": "matched",
-          "match_to": "Young Communist League"
         }
       ]
     }

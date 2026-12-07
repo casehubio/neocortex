@@ -1,7 +1,7 @@
 {
-  "total_orphans": 4,
+  "total_orphans": 3,
   "passages_checked": 9,
-  "gap_entities_found": 24,
+  "gap_entities_found": 27,
   "edges_added": 34,
   "standalone": 0,
   "failed_passages": 0,
@@ -17,39 +17,51 @@
     },
     {
       "passage_id": "p-004",
-      "total_entities": 7,
+      "total_entities": 8,
       "gap_entities": [
         "Provide maternal care and structure to Finch children",
         "Secure permanent place within Finch family household",
         "Maintain connection to Black community while serving Finch family",
+        "Practice code-switching to navigate racial and social boundaries",
         "Atticus: Treat Calpurnia with genuine respect and dignity",
         "Atticus: Defend Black man's right to justice in legal system"
       ],
       "edges_added": 5
     },
     {
+      "passage_id": "p-006",
+      "total_entities": 5,
+      "gap_entities": [
+        "Fulfill personal duty by delivering difficult news directly",
+        "Transition from childlike moral certainty to adult moral complexity"
+      ],
+      "edges_added": 2
+    },
+    {
       "passage_id": "p-013",
       "total_entities": 8,
       "gap_entities": [
-        "Teach empathy through lived experience rather than abstract instruction",
+        "Raise children through reasoned dialogue and honest communication",
         "Maintain human connection despite social isolation",
         "Rescue and protect the Finch children from danger",
         "Avoid public exposure and social judgment",
         "Ensure the law is applied fairly and transparently",
         "Protect Boo Radley from public scrutiny and harm"
       ],
-      "edges_added": 7
+      "edges_added": 8
     },
     {
       "passage_id": "p-014",
-      "total_entities": 5,
+      "total_entities": 6,
       "gap_entities": [
+        "Maintain personal moral integrity and consistency",
         "Challenge and subvert Maycomb's racial hierarchy and social values",
+        "Defend Tom Robinson and demonstrate moral integrity in legal practice",
         "Preserve integrity in relationships despite social pressure",
         "Find and nurture intellectual peers who share moral values",
         "Acknowledge shared moral responsibility for systemic injustice"
       ],
-      "edges_added": 4
+      "edges_added": 6
     },
     {
       "passage_id": "p-015",
@@ -77,21 +89,12 @@
       "edges_added": 3
     },
     {
-      "passage_id": "p-018",
-      "total_entities": 16,
-      "gap_entities": [
-        "Maintain engagement with unjust systems while resisting them"
-      ],
-      "edges_added": 3
-    },
-    {
       "passage_id": "p-019",
       "total_entities": 21,
       "gap_entities": [
-        "The South",
         "Preserve moral idealism while accepting parental fallibility"
       ],
-      "edges_added": 5
+      "edges_added": 3
     }
   ]
 }

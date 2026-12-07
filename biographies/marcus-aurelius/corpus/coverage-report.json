@@ -1,16 +1,32 @@
 {
-  "overall_coverage_pct": 42.9,
-  "covered": 20,
-  "fuzzy_matched": 16,
+  "overall_coverage_pct": 44.7,
+  "covered": 21,
+  "fuzzy_matched": 17,
   "noise_dismissed": 39,
-  "real_gaps": 48,
-  "total_nlp_entities": 123,
+  "real_gaps": 47,
+  "total_nlp_entities": 124,
   "classification": {
     "covered": [
       {
+        "entity": "Commodus",
+        "nlp_type": "person",
+        "mentions": 35,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Danube",
+        "nlp_type": "person",
+        "mentions": 21,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
         "entity": "Meditations",
         "nlp_type": "organisation",
-        "mentions": 16,
+        "mentions": 20,
         "tier": "central",
         "status": "covered",
         "noise_confidence": 0.0
@@ -26,15 +42,23 @@
       {
         "entity": "Hadrian",
         "nlp_type": "group",
-        "mentions": 13,
+        "mentions": 14,
         "tier": "central",
         "status": "covered",
         "noise_confidence": 0.0
       },
       {
-        "entity": "Danube",
-        "nlp_type": "person",
-        "mentions": 10,
+        "entity": "Fronto",
+        "nlp_type": "organisation",
+        "mentions": 12,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Lucius Verus",
+        "nlp_type": "organisation",
+        "mentions": 8,
         "tier": "central",
         "status": "covered",
         "noise_confidence": 0.0
@@ -48,25 +72,9 @@
         "noise_confidence": 0.0
       },
       {
-        "entity": "Fronto",
-        "nlp_type": "organisation",
-        "mentions": 6,
-        "tier": "central",
-        "status": "covered",
-        "noise_confidence": 0.0
-      },
-      {
         "entity": "Marcus Aurelius",
         "nlp_type": "organisation",
         "mentions": 6,
-        "tier": "central",
-        "status": "covered",
-        "noise_confidence": 0.0
-      },
-      {
-        "entity": "Lucius Verus",
-        "nlp_type": "organisation",
-        "mentions": 5,
         "tier": "central",
         "status": "covered",
         "noise_confidence": 0.0
@@ -172,16 +180,16 @@
       {
         "entity": "Marcus",
         "nlp_type": "place",
-        "mentions": 114,
+        "mentions": 128,
         "tier": "central",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "marcus aurelius"
+        "matched_to": "marcus annius verus"
       },
       {
         "entity": "Faustina",
         "nlp_type": "place",
-        "mentions": 9,
+        "mentions": 15,
         "tier": "central",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
@@ -204,6 +212,15 @@
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
         "matched_to": "cassius dio"
+      },
+      {
+        "entity": "Germanic",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "germanic invasion crisis"
       },
       {
         "entity": "the Marcomannic Wars",
@@ -293,7 +310,7 @@
         "tier": "peripheral",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "lucius ceionius commodus"
+        "matched_to": "lucius verus"
       },
       {
         "entity": "Antonine",
@@ -311,7 +328,7 @@
         "tier": "peripheral",
         "status": "fuzzy-matched",
         "noise_confidence": 0.8,
-        "matched_to": "marcus aurelius"
+        "matched_to": "marcus annius verus"
       }
     ],
     "noise_dismissed": [
@@ -325,27 +342,27 @@
         "dismiss_reason": "nationality/group (NORP)"
       },
       {
-        "entity": "first",
-        "nlp_type": "unknown",
-        "mentions": 11,
-        "tier": "central",
-        "status": "dismissed-noise",
-        "noise_confidence": 0.95,
-        "dismiss_reason": "common word"
-      },
-      {
         "entity": "Stoic",
         "nlp_type": "group",
-        "mentions": 11,
+        "mentions": 14,
         "tier": "central",
         "status": "dismissed-noise",
         "noise_confidence": 0.85,
         "dismiss_reason": "nationality/group (NORP)"
       },
       {
+        "entity": "first",
+        "nlp_type": "unknown",
+        "mentions": 12,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
         "entity": "two",
         "nlp_type": "unknown",
-        "mentions": 10,
+        "mentions": 11,
         "tier": "central",
         "status": "dismissed-noise",
         "noise_confidence": 0.95,
@@ -379,6 +396,15 @@
         "dismiss_reason": "nationality/group (NORP)"
       },
       {
+        "entity": "second",
+        "nlp_type": "unknown",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
         "entity": "at least fourteen",
         "nlp_type": "unknown",
         "mentions": 3,
@@ -406,15 +432,6 @@
         "dismiss_reason": "common word"
       },
       {
-        "entity": "second",
-        "nlp_type": "unknown",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "dismissed-noise",
-        "noise_confidence": 0.95,
-        "dismiss_reason": "common word"
-      },
-      {
         "entity": "Latin",
         "nlp_type": "group",
         "mentions": 2,
@@ -422,6 +439,24 @@
         "status": "dismissed-noise",
         "noise_confidence": 0.85,
         "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "149",
+        "nlp_type": "unknown",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "169",
+        "nlp_type": "unknown",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
       },
       {
         "entity": "177",
@@ -476,24 +511,6 @@
         "status": "dismissed-noise",
         "noise_confidence": 0.7,
         "dismiss_reason": "unclassified NLP entity"
-      },
-      {
-        "entity": "149",
-        "nlp_type": "unknown",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "dismissed-noise",
-        "noise_confidence": 0.95,
-        "dismiss_reason": "short unknown token"
-      },
-      {
-        "entity": "169",
-        "nlp_type": "unknown",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "dismissed-noise",
-        "noise_confidence": 0.95,
-        "dismiss_reason": "short unknown token"
       },
       {
         "entity": "Parthian",
@@ -669,26 +686,26 @@
     ],
     "real_gaps": [
       {
-        "entity": "Commodus",
-        "nlp_type": "person",
-        "mentions": 16,
-        "tier": "central",
-        "status": "real-gap",
-        "noise_confidence": 0.1
-      },
-      {
         "entity": "Verus",
         "nlp_type": "person",
-        "mentions": 13,
+        "mentions": 18,
         "tier": "central",
         "status": "real-gap",
         "noise_confidence": 0.1
       },
       {
-        "entity": "Germanic",
-        "nlp_type": "organisation",
+        "entity": "Sarmatia",
+        "nlp_type": "place",
+        "mentions": 6,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Pius",
+        "nlp_type": "person",
         "mentions": 4,
-        "tier": "central",
+        "tier": "supporting",
         "status": "real-gap",
         "noise_confidence": 0.1
       },
@@ -701,12 +718,20 @@
         "noise_confidence": 0.1
       },
       {
-        "entity": "Pius",
-        "nlp_type": "person",
-        "mentions": 2,
+        "entity": "Caesar",
+        "nlp_type": "organisation",
+        "mentions": 3,
         "tier": "supporting",
         "status": "real-gap",
-        "noise_confidence": 0.3
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Avidius Cassius",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
       },
       {
         "entity": "Rusticus",
@@ -717,15 +742,15 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "Augustus",
-        "nlp_type": "organisation",
+        "entity": "the Antonine Plague",
+        "nlp_type": "place",
         "mentions": 2,
         "tier": "supporting",
         "status": "real-gap",
         "noise_confidence": 0.3
       },
       {
-        "entity": "Caesar",
+        "entity": "Augustus",
         "nlp_type": "organisation",
         "mentions": 2,
         "tier": "supporting",
@@ -749,24 +774,8 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "Avidius Cassius",
-        "nlp_type": "person",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
         "entity": "Aquileia",
         "nlp_type": "person",
-        "mentions": 2,
-        "tier": "supporting",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
-        "entity": "Sarmatia",
-        "nlp_type": "place",
         "mentions": 2,
         "tier": "supporting",
         "status": "real-gap",
@@ -784,7 +793,7 @@
         "entity": "treasury",
         "nlp_type": "organisation",
         "mentions": 1,
-        "tier": "supporting",
+        "tier": "peripheral",
         "status": "real-gap",
         "noise_confidence": 0.3
       },
@@ -792,7 +801,7 @@
         "entity": "the Discourses of Epictetus",
         "nlp_type": "organisation",
         "mentions": 1,
-        "tier": "supporting",
+        "tier": "peripheral",
         "status": "real-gap",
         "noise_confidence": 0.3
       },
@@ -800,7 +809,7 @@
         "entity": "Sextus",
         "nlp_type": "organisation",
         "mentions": 1,
-        "tier": "supporting",
+        "tier": "peripheral",
         "status": "real-gap",
         "noise_confidence": 0.3
       },
@@ -893,14 +902,6 @@
         "noise_confidence": 0.3
       },
       {
-        "entity": "the Antonine Plague",
-        "nlp_type": "place",
-        "mentions": 1,
-        "tier": "peripheral",
-        "status": "real-gap",
-        "noise_confidence": 0.3
-      },
-      {
         "entity": "Syria",
         "nlp_type": "place",
         "mentions": 1,
@@ -935,6 +936,14 @@
       {
         "entity": "Faustinopolis",
         "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Faustina's",
+        "nlp_type": "organisation",
         "mentions": 1,
         "tier": "peripheral",
         "status": "real-gap",

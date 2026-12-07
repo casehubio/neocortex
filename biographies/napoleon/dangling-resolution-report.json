@@ -1,0 +1,850 @@
+{
+  "total_dangling": 92,
+  "passages_checked": 19,
+  "matched": 30,
+  "created": 61,
+  "dropped": 14,
+  "dropped_edges": 16,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "dangling_names": [
+        "Carlo",
+        "Seize and exercise power decisively",
+        "Pasquale Paoli",
+        "Ajaccio",
+        "Obtain military education and advancement",
+        "Genoa",
+        "French military academies"
+      ],
+      "resolutions": [
+        {
+          "name": "Carlo",
+          "action": "created",
+          "created_as": "Carlo Buonaparte",
+          "type": "person"
+        },
+        {
+          "name": "Seize and exercise power decisively",
+          "action": "matched",
+          "match_to": "Seize political power before others could"
+        },
+        {
+          "name": "Pasquale Paoli",
+          "action": "created",
+          "created_as": "Pasquale Paoli",
+          "type": "person"
+        },
+        {
+          "name": "Ajaccio",
+          "action": "created",
+          "created_as": "Ajaccio",
+          "type": "place"
+        },
+        {
+          "name": "Obtain military education and advancement",
+          "action": "created",
+          "created_as": "Obtain military education and advancement",
+          "type": "activity"
+        },
+        {
+          "name": "Genoa",
+          "action": "created",
+          "created_as": "Genoa",
+          "type": "place"
+        },
+        {
+          "name": "French military academies",
+          "action": "created",
+          "created_as": "French military academies",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "Carlo",
+        "Joseph",
+        "the Coll\u00e8ge d'Autun",
+        "Achieve military excellence through obsessive study",
+        "Bourrienne",
+        "the Royal Military School",
+        "Brienne"
+      ],
+      "resolutions": [
+        {
+          "name": "Carlo",
+          "action": "created",
+          "created_as": "Carlo Buonaparte",
+          "type": "person"
+        },
+        {
+          "name": "Joseph",
+          "action": "created",
+          "created_as": "Joseph Bonaparte",
+          "type": "person"
+        },
+        {
+          "name": "the Coll\u00e8ge d'Autun",
+          "action": "created",
+          "created_as": "Coll\u00e8ge d'Autun",
+          "type": "place"
+        },
+        {
+          "name": "Achieve military excellence through obsessive study",
+          "action": "matched",
+          "match_to": "Develop intellectual mastery through voracious reading and political philosophy"
+        },
+        {
+          "name": "Bourrienne",
+          "action": "created",
+          "created_as": "Louis Antoine Fauvelet de Bourrienne",
+          "type": "person"
+        },
+        {
+          "name": "the Royal Military School",
+          "action": "matched",
+          "match_to": "French military academies"
+        },
+        {
+          "name": "Brienne",
+          "action": "created",
+          "created_as": "Royal Military School at Brienne",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "dangling_names": [
+        "the \u00c9cole Militaire",
+        "garrison towns",
+        "Rousseau",
+        "Voltaire",
+        "Montesquieu",
+        "Raynal",
+        "meritocracy",
+        "Enlightenment rationalism",
+        "The Revolution",
+        "The Terror",
+        "aristocratic order"
+      ],
+      "resolutions": [
+        {
+          "name": "the \u00c9cole Militaire",
+          "action": "created",
+          "created_as": "\u00c9cole Militaire in Paris",
+          "type": "place"
+        },
+        {
+          "name": "garrison towns",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Generic descriptor of multiple transient locations where Napoleon served, not a specific entity. The passage does not name particular garrison towns, making this a category of places rather than a concrete node."
+        },
+        {
+          "name": "Rousseau",
+          "action": "created",
+          "created_as": "Jean-Jacques Rousseau",
+          "type": "person"
+        },
+        {
+          "name": "Voltaire",
+          "action": "created",
+          "created_as": "Voltaire",
+          "type": "person"
+        },
+        {
+          "name": "Montesquieu",
+          "action": "created",
+          "created_as": "Montesquieu",
+          "type": "person"
+        },
+        {
+          "name": "Raynal",
+          "action": "created",
+          "created_as": "Raynal",
+          "type": "person"
+        },
+        {
+          "name": "meritocracy",
+          "action": "matched",
+          "match_to": "Establish rational, orderly legal system based on meritocracy"
+        },
+        {
+          "name": "Enlightenment rationalism",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract intellectual movement/philosophy rather than a discrete entity. The passage indicates this informed Napoleon's thinking but it is a conceptual framework, not a node-worthy entity. The specific goal of combining it with authoritarian control is already captured in existing nodes about his political philosophy development."
+        },
+        {
+          "name": "The Revolution",
+          "action": "created",
+          "created_as": "French Revolution of 1789",
+          "type": "event"
+        },
+        {
+          "name": "The Terror",
+          "action": "created",
+          "created_as": "The Reign of Terror",
+          "type": "event"
+        },
+        {
+          "name": "aristocratic order",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract institutional and social system rather than a concrete entity. The passage references it as something that humiliated Napoleon at Brienne and was destroyed by the Revolution, but it is a structural condition, not a node-worthy entity. His reaction to its destruction is already captured in existing nodes about his beliefs and ambitions."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Avoid emotional vulnerability and dependency",
+        "vulnerability"
+      ],
+      "resolutions": [
+        {
+          "name": "Avoid emotional vulnerability and dependency",
+          "action": "matched",
+          "match_to": "Avoid acknowledgment of personal loneliness and vulnerability"
+        },
+        {
+          "name": "vulnerability",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract psychological state/condition, not a distinct entity or goal node. The passage discusses vulnerability as a transient emotional condition that Napoleon experienced and later armored against, not as a persistent entity or objective in the knowledge graph."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "Achieve military dominance and tactical superiority"
+      ],
+      "resolutions": [
+        {
+          "name": "Achieve military dominance and tactical superiority",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract state or outcome rather than a discrete entity. The passage describes tactical actions and their results, but 'military dominance and tactical superiority' is a transient condition/state achieved through specific battles and campaigns. The concrete entities underlying this abstraction already exist in the graph (e.g., 'Italian campaign', 'Execute perfect military strategy and tactical deception', 'Win decisive military victories to validate self-mythology and destiny'). Creating a node for this vague outcome would be redundant and inconsistent with treating transient states as non-entities."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Hippolyte Charles",
+        "Pauline Four\u00e8s",
+        "Alexander",
+        "Institut d'\u00c9gypte"
+      ],
+      "resolutions": [
+        {
+          "name": "Hippolyte Charles",
+          "action": "created",
+          "created_as": "Hippolyte Charles",
+          "type": "person"
+        },
+        {
+          "name": "Pauline Four\u00e8s",
+          "action": "created",
+          "created_as": "Pauline Four\u00e8s",
+          "type": "person"
+        },
+        {
+          "name": "Alexander",
+          "action": "matched",
+          "match_to": "Emulate Alexander the Great as a conqueror"
+        },
+        {
+          "name": "Institut d'\u00c9gypte",
+          "action": "created",
+          "created_as": "Institut d'\u00c9gypte",
+          "type": "organization"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Leclerc",
+        "Haitian revolution",
+        "Toussaint Louverture",
+        "the Catholic Church"
+      ],
+      "resolutions": [
+        {
+          "name": "Leclerc",
+          "action": "created",
+          "created_as": "Leclerc",
+          "type": "person"
+        },
+        {
+          "name": "Haitian revolution",
+          "action": "matched",
+          "match_to": "Suppress Haitian independence movement"
+        },
+        {
+          "name": "Toussaint Louverture",
+          "action": "created",
+          "created_as": "Toussaint Louverture",
+          "type": "person"
+        },
+        {
+          "name": "the Catholic Church",
+          "action": "created",
+          "created_as": "Catholic Church",
+          "type": "organisation"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Constant",
+        "M\u00e9neval",
+        "Secretaries",
+        "Administrative style of the empire (concept, 1 mentions, tier: gap-sweep)"
+      ],
+      "resolutions": [
+        {
+          "name": "Constant",
+          "action": "created",
+          "created_as": "Constant",
+          "type": "person"
+        },
+        {
+          "name": "M\u00e9neval",
+          "action": "created",
+          "created_as": "M\u00e9neval",
+          "type": "person"
+        },
+        {
+          "name": "Secretaries",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Generic role description rather than specific entities. The passage references Napoleon's secretaries as a collective group performing administrative functions. Specific named secretaries (M\u00e9neval) are handled separately; the generic reference to 'secretaries' is a transient organizational role, not a distinct graph entity."
+        },
+        {
+          "name": "Administrative style of the empire",
+          "action": "matched",
+          "match_to": "Establish clear, unambiguous administrative systems"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "Ney",
+        "Bernadotte",
+        "Sweden",
+        "Jean Lannes",
+        "Coalition against Napoleon",
+        "Louis XVIII",
+        "D\u00e9sir\u00e9e Clary",
+        "Hundred Days",
+        "Bourbons",
+        "the Battle of Aspern-Essling"
+      ],
+      "resolutions": [
+        {
+          "name": "Ney",
+          "action": "created",
+          "created_as": "Michel Ney",
+          "type": "person"
+        },
+        {
+          "name": "Bernadotte",
+          "action": "matched",
+          "match_to": "Jean-Baptiste Bernadotte"
+        },
+        {
+          "name": "Sweden",
+          "action": "created",
+          "created_as": "Sweden",
+          "type": "place"
+        },
+        {
+          "name": "Jean Lannes",
+          "action": "created",
+          "created_as": "Jean Lannes",
+          "type": "person"
+        },
+        {
+          "name": "Coalition against Napoleon",
+          "action": "matched",
+          "match_to": "coalition powers"
+        },
+        {
+          "name": "Louis XVIII",
+          "action": "created",
+          "created_as": "Louis XVIII",
+          "type": "person"
+        },
+        {
+          "name": "D\u00e9sir\u00e9e Clary",
+          "action": "created",
+          "created_as": "D\u00e9sir\u00e9e Clary",
+          "type": "person"
+        },
+        {
+          "name": "Hundred Days",
+          "action": "created",
+          "created_as": "Hundred Days",
+          "type": "activity"
+        },
+        {
+          "name": "Bourbons",
+          "action": "created",
+          "created_as": "Bourbons",
+          "type": "organisation"
+        },
+        {
+          "name": "the Battle of Aspern-Essling",
+          "action": "created",
+          "created_as": "Battle of Aspern-Essling",
+          "type": "activity"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Ney",
+        "Joseph",
+        "Bernadotte",
+        "Louis",
+        "J\u00e9r\u00f4me",
+        "Talleyrand",
+        "Armand de Caulaincourt",
+        "Caulaincourt"
+      ],
+      "resolutions": [
+        {
+          "name": "Ney",
+          "action": "matched",
+          "match_to": "Michel Ney"
+        },
+        {
+          "name": "Joseph",
+          "action": "matched",
+          "match_to": "Joseph Bonaparte"
+        },
+        {
+          "name": "Bernadotte",
+          "action": "matched",
+          "match_to": "Jean-Baptiste Bernadotte"
+        },
+        {
+          "name": "Louis",
+          "action": "matched",
+          "match_to": "Louis XVIII"
+        },
+        {
+          "name": "J\u00e9r\u00f4me",
+          "action": "created",
+          "created_as": "J\u00e9r\u00f4me Bonaparte",
+          "type": "person"
+        },
+        {
+          "name": "Talleyrand",
+          "action": "created",
+          "created_as": "Talleyrand",
+          "type": "person"
+        },
+        {
+          "name": "Armand de Caulaincourt",
+          "action": "created",
+          "created_as": "Armand de Caulaincourt",
+          "type": "person"
+        },
+        {
+          "name": "Caulaincourt",
+          "action": "matched",
+          "match_to": "Armand de Caulaincourt"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "Joseph",
+        "Britain",
+        "Louis",
+        "J\u00e9r\u00f4me",
+        "Talleyrand",
+        "Spain",
+        "Europe",
+        "the Continental System",
+        "trade blockade",
+        "the Holy Roman Empire",
+        "the Confederation of the Rhine",
+        "Holland",
+        "Westphalia",
+        "guerrilla war in Spain",
+        "military enforcement"
+      ],
+      "resolutions": [
+        {
+          "name": "Joseph",
+          "action": "matched",
+          "match_to": "Joseph Bonaparte"
+        },
+        {
+          "name": "Britain",
+          "action": "matched",
+          "match_to": "British Empire"
+        },
+        {
+          "name": "Louis",
+          "action": "created",
+          "created_as": "Louis Bonaparte",
+          "type": "person"
+        },
+        {
+          "name": "J\u00e9r\u00f4me",
+          "action": "matched",
+          "match_to": "J\u00e9r\u00f4me Bonaparte"
+        },
+        {
+          "name": "Talleyrand",
+          "action": "matched",
+          "match_to": "Talleyrand"
+        },
+        {
+          "name": "Spain",
+          "action": "created",
+          "created_as": "Spain",
+          "type": "place"
+        },
+        {
+          "name": "Europe",
+          "action": "dropped",
+          "edges_removed": 3,
+          "reason": "Europe is a geographical continent, not a discrete entity or agent in the narrative. References to European dominance are captured by existing goals like 'Achieve total European dominance' and 'Reshape European political geography according to personal vision'"
+        },
+        {
+          "name": "the Continental System",
+          "action": "matched",
+          "match_to": "Continental System"
+        },
+        {
+          "name": "trade blockade",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a descriptor of the Continental System policy, not a separate entity. The policy itself is already captured as 'Continental System' and 'Enforce economic isolation of Britain through the Continental System'"
+        },
+        {
+          "name": "the Holy Roman Empire",
+          "action": "created",
+          "created_as": "Holy Roman Empire",
+          "type": "organisation"
+        },
+        {
+          "name": "the Confederation of the Rhine",
+          "action": "created",
+          "created_as": "Confederation of the Rhine",
+          "type": "organisation"
+        },
+        {
+          "name": "Holland",
+          "action": "created",
+          "created_as": "Holland",
+          "type": "place"
+        },
+        {
+          "name": "Westphalia",
+          "action": "created",
+          "created_as": "Westphalia",
+          "type": "place"
+        },
+        {
+          "name": "guerrilla war in Spain",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a transient historical event/conflict condition, not a persistent graph entity. The strategic consequences are captured by existing nodes about Spain and military overreach"
+        },
+        {
+          "name": "military enforcement",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract mechanism/method for implementing the Continental System policy, not a discrete entity. The enforcement burden is captured through references to the Continental System and resource strain"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "Cognitive error"
+      ],
+      "resolutions": [
+        {
+          "name": "Cognitive error",
+          "action": "matched",
+          "match_to": "Anchoring bias"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-020",
+      "dangling_names": [
+        "Britain",
+        "Sweden",
+        "Prussia",
+        "Fate",
+        "the Battle of Leipzig"
+      ],
+      "resolutions": [
+        {
+          "name": "Britain",
+          "action": "matched",
+          "match_to": "British Empire"
+        },
+        {
+          "name": "Sweden",
+          "action": "matched",
+          "match_to": "Sweden"
+        },
+        {
+          "name": "Prussia",
+          "action": "created",
+          "created_as": "Prussia",
+          "type": "place"
+        },
+        {
+          "name": "Fate",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "Fate is an abstract philosophical concept and transient mental state rather than a graph entity. Napoleon's oscillation between belief in his control over fate and fatalistic resignation represents internal psychological conflict, not a discrete entity that can be relationally mapped. This is captured better through existing nodes like 'Sustain belief in providential destiny and chosen status', 'Develop fatalistic acceptance of circumstances', and 'Believe that personal willpower can overcome all obstacles and constraints'."
+        },
+        {
+          "name": "the Battle of Leipzig",
+          "action": "matched",
+          "match_to": "Leipzig"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-021",
+      "dangling_names": [
+        "Elba",
+        "Mediterranean"
+      ],
+      "resolutions": [
+        {
+          "name": "Elba",
+          "action": "created",
+          "created_as": "Elba",
+          "type": "place"
+        },
+        {
+          "name": "Mediterranean",
+          "action": "created",
+          "created_as": "Mediterranean",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-022",
+      "dangling_names": [
+        "Europe",
+        "Louis XVIII",
+        "Golfe-Juan"
+      ],
+      "resolutions": [
+        {
+          "name": "Europe",
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Europe is a geographical region used here as a collective reference to European powers and their political stance, not a discrete entity with agency in the graph. The specific relationships are captured through nodes like 'coalition powers', 'Achieve peace with European powers', and individual nations (Austria, Prussia, Britain, etc.). Using 'Europe' as a node would create an overly abstract container that duplicates more specific relationships already modeled."
+        },
+        {
+          "name": "Louis XVIII",
+          "action": "created",
+          "created_as": "Louis XVIII",
+          "type": "person"
+        },
+        {
+          "name": "Golfe-Juan",
+          "action": "created",
+          "created_as": "Golfe-Juan",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-023",
+      "dangling_names": [
+        "Ney",
+        "Grouchy",
+        "Maintain absolute control and dominance over military subordinates"
+      ],
+      "resolutions": [
+        {
+          "name": "Ney",
+          "action": "created",
+          "created_as": "Michel Ney",
+          "type": "person"
+        },
+        {
+          "name": "Grouchy",
+          "action": "created",
+          "created_as": "Emmanuel de Grouchy",
+          "type": "person"
+        },
+        {
+          "name": "Maintain absolute control and dominance over military subordinates",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a goal/motivation concept, not a dangling entity name. It describes Napoleon's psychological pattern rather than referencing an undefined entity. The passage illustrates the failure of this goal through subordinates' errors (Ney, Grouchy, D'Erlon), but the goal itself is an abstract motivation already captured in existing nodes like 'Maintain absolute control and obedience from family members in positions of power' and 'Exercise absolute personal authority over national governance'."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-024",
+      "dangling_names": [
+        "Gourgaud",
+        "Bertrand",
+        "Hudson Lowe",
+        "Las Cases",
+        "Montholon",
+        "Russian campaign",
+        "Spanish war",
+        "the South Atlantic"
+      ],
+      "resolutions": [
+        {
+          "name": "Gourgaud",
+          "action": "created",
+          "created_as": "Gaspard Gourgaud",
+          "type": "person"
+        },
+        {
+          "name": "Bertrand",
+          "action": "created",
+          "created_as": "Henri Gratien Bertrand",
+          "type": "person"
+        },
+        {
+          "name": "Hudson Lowe",
+          "action": "created",
+          "created_as": "Hudson Lowe",
+          "type": "person"
+        },
+        {
+          "name": "Las Cases",
+          "action": "created",
+          "created_as": "Emmanuel de Las Cases",
+          "type": "person"
+        },
+        {
+          "name": "Montholon",
+          "action": "created",
+          "created_as": "Charles Tristan de Montholon",
+          "type": "person"
+        },
+        {
+          "name": "Russian campaign",
+          "action": "matched",
+          "match_to": "Execute successful invasion of Russia"
+        },
+        {
+          "name": "Spanish war",
+          "action": "created",
+          "created_as": "Peninsular War",
+          "type": "activity"
+        },
+        {
+          "name": "the South Atlantic",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Geographic region/descriptor rather than a discrete entity node. The specific location 'St Helena' is already in the graph and is the relevant entity."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-025",
+      "dangling_names": [
+        "Vienna",
+        "Napoleon's son",
+        "the Sch\u00f6nbrunn Palace"
+      ],
+      "resolutions": [
+        {
+          "name": "Vienna",
+          "action": "created",
+          "created_as": "Vienna",
+          "type": "place"
+        },
+        {
+          "name": "Napoleon's son",
+          "action": "matched",
+          "match_to": "Napoleon II"
+        },
+        {
+          "name": "the Sch\u00f6nbrunn Palace",
+          "action": "created",
+          "created_as": "Sch\u00f6nbrunn Palace",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "Marmont",
+        "the civil code",
+        "Michel Ney",
+        "The Imperial Guard",
+        "Sir Hudson Lowe",
+        "Corsican",
+        "Battle of Lodi"
+      ],
+      "resolutions": [
+        {
+          "name": "Marmont",
+          "action": "created",
+          "created_as": "Auguste Fr\u00e9d\u00e9ric Louis Viesse de Marmont",
+          "type": "person"
+        },
+        {
+          "name": "the civil code",
+          "action": "created",
+          "created_as": "Napoleonic Code",
+          "type": "project"
+        },
+        {
+          "name": "Michel Ney",
+          "action": "matched",
+          "match_to": "Michel Ney"
+        },
+        {
+          "name": "The Imperial Guard",
+          "action": "created",
+          "created_as": "Imperial Guard",
+          "type": "organisation"
+        },
+        {
+          "name": "Sir Hudson Lowe",
+          "action": "matched",
+          "match_to": "Hudson Lowe"
+        },
+        {
+          "name": "Corsican",
+          "action": "matched",
+          "match_to": "Corsican identity"
+        },
+        {
+          "name": "Battle of Lodi",
+          "action": "matched",
+          "match_to": "Lodi"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 1
+}

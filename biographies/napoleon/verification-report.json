@@ -1,0 +1,572 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-07T10:26:40.725795+00:00",
+  "summary": {
+    "total_findings": 37,
+    "critical": 2,
+    "fixable": 1,
+    "warning": 33,
+    "info": 1,
+    "gate": "FAIL"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Administrative style of the empire (concept, 1 mentions, tier: gap-sweep)'",
+      "count": 1,
+      "details": {
+        "reference": "Administrative style of the empire (concept, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "missing_required",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Required field 'tier' missing on goal nodes",
+      "count": 3,
+      "details": {
+        "field": "tier",
+        "entity_type": "goal",
+        "missing_nodes": [
+          "First Consul of France",
+          "Emperor of the French",
+          "French Empire succession"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "132 goal nodes (warn threshold: 60)",
+      "count": 132,
+      "details": {
+        "entity_type": "goal",
+        "count": 132,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "subject_alignment",
+      "severity": "FIXABLE",
+      "source_stage": "extraction",
+      "fix_level": "post_processing",
+      "fix_description": "Memory subject 'Napoleon' \u2192 'Napoleon Bonaparte'",
+      "count": 177,
+      "details": {
+        "alias": "Napoleon",
+        "canonical": "Napoleon Bonaparte",
+        "affected_memories": 177
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Reinterpret past military campaigns as justified' not found in nodes",
+      "count": 6,
+      "details": {
+        "subject": "Reinterpret past military campaigns as justified",
+        "affected_memories": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Avoid learning from repeated patterns of betrayal' not found in nodes",
+      "count": 6,
+      "details": {
+        "subject": "Avoid learning from repeated patterns of betrayal",
+        "affected_memories": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Achieve military victory at Waterloo through superior tactical execution' not found in nodes",
+      "count": 6,
+      "details": {
+        "subject": "Achieve military victory at Waterloo through superior tactical execution",
+        "affected_memories": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'parent-of'",
+      "count": 4,
+      "details": {
+        "edge_type": "parent-of",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'married-to'",
+      "count": 4,
+      "details": {
+        "edge_type": "married-to",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'preceded-by'",
+      "count": 2,
+      "details": {
+        "edge_type": "preceded-by",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'inspired-by'",
+      "count": 2,
+      "details": {
+        "edge_type": "inspired-by",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'attended'",
+      "count": 1,
+      "details": {
+        "edge_type": "attended",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F013",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'enabled'",
+      "count": 5,
+      "details": {
+        "edge_type": "enabled",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F014",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'sibling-of'",
+      "count": 7,
+      "details": {
+        "edge_type": "sibling-of",
+        "occurrences": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F015",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'child-of'",
+      "count": 5,
+      "details": {
+        "edge_type": "child-of",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F016",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'motivated-by'",
+      "count": 9,
+      "details": {
+        "edge_type": "motivated-by",
+        "occurrences": 9
+      },
+      "fixed": false
+    },
+    {
+      "id": "F017",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'influenced-by'",
+      "count": 11,
+      "details": {
+        "edge_type": "influenced-by",
+        "occurrences": 11
+      },
+      "fixed": false
+    },
+    {
+      "id": "F018",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embodies'",
+      "count": 6,
+      "details": {
+        "edge_type": "embodies",
+        "occurrences": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exemplifies'",
+      "count": 13,
+      "details": {
+        "edge_type": "exemplifies",
+        "occurrences": 13
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'identified-and-exploited'",
+      "count": 1,
+      "details": {
+        "edge_type": "identified-and-exploited",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'occupied'",
+      "count": 1,
+      "details": {
+        "edge_type": "occupied",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F022",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'besieged'",
+      "count": 1,
+      "details": {
+        "edge_type": "besieged",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F023",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'caused-failure-of'",
+      "count": 3,
+      "details": {
+        "edge_type": "caused-failure-of",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F024",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'concurrent-with'",
+      "count": 9,
+      "details": {
+        "edge_type": "concurrent-with",
+        "occurrences": 9
+      },
+      "fixed": false
+    },
+    {
+      "id": "F025",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contradicts'",
+      "count": 8,
+      "details": {
+        "edge_type": "contradicts",
+        "occurrences": 8
+      },
+      "fixed": false
+    },
+    {
+      "id": "F026",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'affair-with'",
+      "count": 4,
+      "details": {
+        "edge_type": "affair-with",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F027",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'caused-by'",
+      "count": 3,
+      "details": {
+        "edge_type": "caused-by",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F028",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'championed'",
+      "count": 4,
+      "details": {
+        "edge_type": "championed",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F029",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'resulted-in'",
+      "count": 8,
+      "details": {
+        "edge_type": "resulted-in",
+        "occurrences": 8
+      },
+      "fixed": false
+    },
+    {
+      "id": "F030",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'causes'",
+      "count": 3,
+      "details": {
+        "edge_type": "causes",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F031",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'divorced-from'",
+      "count": 1,
+      "details": {
+        "edge_type": "divorced-from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F032",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'affected'",
+      "count": 1,
+      "details": {
+        "edge_type": "affected",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F033",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'occasion'",
+      "count": 1,
+      "details": {
+        "edge_type": "occasion",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F034",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contributed-to'",
+      "count": 4,
+      "details": {
+        "edge_type": "contributed-to",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F035",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'causal_inference'",
+      "count": 2,
+      "details": {
+        "type": "causal_inference",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F036",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'self_reflection'",
+      "count": 2,
+      "details": {
+        "type": "self_reflection",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    },
+    {
+      "id": "F037",
+      "category": "sub_thought_type",
+      "severity": "WARNING",
+      "source_stage": "enrichment",
+      "fix_level": "enrichment",
+      "fix_description": "Invalid sub-thought type: 'affect_observation'",
+      "count": 2,
+      "details": {
+        "type": "affect_observation",
+        "valid_types": [
+          "affect-observation",
+          "association",
+          "causal-inference",
+          "concern",
+          "evaluative",
+          "intention",
+          "self-reflection"
+        ]
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "vocabulary_content_domain",
+    "vocabulary_content_subdomain",
+    "vocabulary_motivation_origin"
+  ]
+}

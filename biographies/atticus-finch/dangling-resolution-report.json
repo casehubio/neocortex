@@ -1,11 +1,11 @@
 {
-  "total_dangling": 58,
+  "total_dangling": 64,
   "passages_checked": 17,
-  "matched": 36,
-  "created": 23,
-  "dropped": 9,
-  "dropped_edges": 10,
-  "match_failed": 2,
+  "matched": 41,
+  "created": 19,
+  "dropped": 15,
+  "dropped_edges": 11,
+  "match_failed": 1,
   "details": [
     {
       "passage_id": "p-002",
@@ -25,8 +25,8 @@
       "resolutions": [
         {
           "name": "Maycomb",
-          "action": "match_failed",
-          "reason": "target \"Maycomb\" not in node set"
+          "action": "matched",
+          "match_to": "Maycomb White Neighborhood"
         },
         {
           "name": "Simon Finch",
@@ -59,8 +59,9 @@
         },
         {
           "name": "England",
-          "action": "match_failed",
-          "reason": "target \"England\" not in node set"
+          "action": "created",
+          "created_as": "England",
+          "type": "place"
         },
         {
           "name": "the Alabama River",
@@ -72,7 +73,7 @@
           "name": "law school",
           "action": "dropped",
           "edges_removed": 1,
-          "reason": "Generic institutional reference without specific identity. The concept is captured by the goal node 'Pursue legal education and professional mastery'; no distinct entity needs to be created."
+          "reason": "Transient institutional context. The passage references Atticus's attendance but does not name a specific school. The concept is adequately captured by the existing node 'Pursue legal education and professional mastery' which describes Atticus's achievement rather than the institution itself."
         },
         {
           "name": "Boston",
@@ -82,8 +83,9 @@
         },
         {
           "name": "family name as social determinant",
-          "action": "matched",
-          "match_to": "Establish social respectability and maintain family standing"
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Abstract concept and cognitive framework rather than a discrete entity. This idea is better represented by existing nodes: 'Challenge and transcend deterministic family-based social hierarchy', 'Establish social respectability and maintain family standing', and 'Maycomb's Racial Order' which capture how family lineage determines social position in Maycomb."
         }
       ]
     },
@@ -113,8 +115,8 @@
         "Finch",
         "First Purchase African M.E. Church",
         "Treat Calpurnia with genuine respect and dignity",
-        "segregation",
         "Defend Black man's right to justice in legal system",
+        "segregation",
         "Develop awareness of social code-switching and identity complexity",
         "Robinson trial",
         "code-switching",
@@ -142,15 +144,14 @@
           "match_to": "Atticus: Treat Calpurnia with genuine respect and dignity"
         },
         {
-          "name": "segregation",
-          "action": "created",
-          "created_as": "segregation",
-          "type": "concept"
-        },
-        {
           "name": "Defend Black man's right to justice in legal system",
           "action": "matched",
           "match_to": "Atticus: Defend Black man's right to justice in legal system"
+        },
+        {
+          "name": "segregation",
+          "action": "matched",
+          "match_to": "systemic racial prejudice"
         },
         {
           "name": "Develop awareness of social code-switching and identity complexity",
@@ -160,19 +161,18 @@
         {
           "name": "Robinson trial",
           "action": "matched",
-          "match_to": "The trial"
+          "match_to": "The Robinson case"
         },
         {
           "name": "code-switching",
-          "action": "created",
-          "created_as": "code-switching",
-          "type": "concept"
+          "action": "matched",
+          "match_to": "Practice code-switching to navigate racial and social boundaries"
         },
         {
           "name": "Bible",
-          "action": "created",
-          "created_as": "Bible",
-          "type": "object"
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "The Bible is a religious text used as a pedagogical tool but is not an entity with agency or goals in the narrative. It is a transient object used in a specific activity (Scout learning to write) rather than a node representing an entity, concept, or relationship with independent significance to the graph."
         }
       ]
     },
@@ -185,14 +185,14 @@
       "resolutions": [
         {
           "name": "Maycomb",
-          "action": "created",
-          "created_as": "Maycomb",
-          "type": "place"
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Maycomb is a geographic location that appears frequently in the existing node set as a descriptor (e.g., 'Maycomb White Neighborhood', 'Maycomb White School', 'Maycomb Tribune'). The passage uses 'Maycomb' as a shorthand for the town itself, but there is no standalone 'Maycomb' node in the graph. The references in the passage are to social/institutional aspects of Maycomb (the town's reaction, community norms) which are already captured by existing nodes like 'Maycomb's Racial Order' and contextual references. Creating a bare 'Maycomb' node would be redundant with its existing use as a location descriptor throughout the graph."
         },
         {
           "name": "Practice law with thorough honesty and integrity",
           "action": "matched",
-          "match_to": "Defend Tom Robinson and demonstrate moral integrity in legal practice"
+          "match_to": "Defend individual clients with legal integrity"
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "name": "Reconcile faith in legal system with racial reality",
           "action": "matched",
-          "match_to": "Process and rationalize systemic failure through intellectual framing"
+          "match_to": "Maintain engagement with unjust systems while resisting them"
         },
         {
           "name": "Judge Taylor",
@@ -235,13 +235,13 @@
           "name": "cotton gin accident",
           "action": "dropped",
           "edges_removed": 1,
-          "reason": "This is a transient historical event that explains Tom Robinson's physical condition; it is not a persistent entity in the graph. The relevant node is the resulting condition itself, which is implicit in Tom Robinson's characterization."
+          "reason": "This is a transient historical event describing how Tom Robinson lost use of his left arm. It is a biographical fact supporting character background rather than an actionable entity or goal in the knowledge graph."
         },
         {
           "name": "Ewell property",
           "action": "dropped",
           "edges_removed": 1,
-          "reason": "This is a location reference used as evidence in the case investigation, but it is subsumed under the case preparation activities already captured in existing nodes. It is not a distinct entity with independent significance."
+          "reason": "This is a physical location investigated as part of case preparation. It is a transient investigative site rather than a persistent entity with its own agency or moral significance in the graph."
         },
         {
           "name": "legal system",
@@ -258,13 +258,18 @@
     {
       "passage_id": "p-007",
       "dangling_names": [
+        "Maycomb jail",
         "Walter Cunningham Sr.",
         "Dill",
-        "Maycomb jail",
         "the mob",
         "theory of violence"
       ],
       "resolutions": [
+        {
+          "name": "Maycomb jail",
+          "action": "matched",
+          "match_to": "the jail"
+        },
         {
           "name": "Walter Cunningham Sr.",
           "action": "created",
@@ -278,21 +283,15 @@
           "type": "person"
         },
         {
-          "name": "Maycomb jail",
-          "action": "created",
-          "created_as": "Maycomb jail",
-          "type": "place"
-        },
-        {
           "name": "the mob",
-          "action": "dropped",
-          "edges_removed": 2,
-          "reason": "This is a transient collective action/event, not a persistent entity. The specific participants (Walter Cunningham Sr. and men from Old Sarum) can be represented as individuals or groups, but 'the mob' as an abstraction is not a graph node. The concept of collective malice is already captured in existing nodes like 'Appeal to individual decency over collective malice.'"
+          "action": "matched",
+          "match_to": "mob mentality"
         },
         {
           "name": "theory of violence",
-          "action": "matched",
-          "match_to": "power and restraint"
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract philosophical framework Atticus holds, not a discrete entity or activity. The substantive concept ('Appeal to individual decency over collective malice' and 'Uphold moral authority through non-violent presence') already exist as nodes. The 'theory' itself is a transient intellectual position, not a graph entity worthy of its own node."
         }
       ]
     },
@@ -300,13 +299,11 @@
       "passage_id": "p-008",
       "dangling_names": [
         "Dill",
-        "Maycomb County courthouse",
-        "colored balcony",
-        "Sykes",
         "Jean Louise",
+        "Maycomb County courthouse",
+        "Sykes",
         "racial prejudice",
-        "closing argument",
-        "trial verdict"
+        "closing argument"
       ],
       "resolutions": [
         {
@@ -315,45 +312,31 @@
           "match_to": "Dill"
         },
         {
+          "name": "Jean Louise",
+          "action": "matched",
+          "match_to": "Jean Louise Finch (Scout)"
+        },
+        {
           "name": "Maycomb County courthouse",
           "action": "created",
           "created_as": "Maycomb County courthouse",
           "type": "place"
         },
         {
-          "name": "colored balcony",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is a transient physical space and seating arrangement within the courthouse, not a persistent entity. It represents a manifestation of segregation rather than a node-worthy location. The concept of segregation and racial separation is already captured in existing nodes like 'Maycomb's Racial Order' and 'segregation'."
-        },
-        {
           "name": "Sykes",
-          "action": "created",
-          "created_as": "Reverend Sykes",
-          "type": "person"
-        },
-        {
-          "name": "Jean Louise",
-          "action": "matched",
-          "match_to": "Jean Louise Finch (Scout)"
+          "action": "match_failed",
+          "reason": "target \"Reverend Sykes\" not in node set"
         },
         {
           "name": "racial prejudice",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is an abstract concept and systemic condition already represented in existing nodes such as 'Maycomb's Racial Order', 'Challenge and subvert Maycomb's racial hierarchy and social values', and 'segregation'. The specific prejudicial assumption mentioned (that all Negroes lie) is a manifestation of these existing conceptual nodes, not a distinct entity."
+          "action": "matched",
+          "match_to": "systemic racial prejudice"
         },
         {
           "name": "closing argument",
-          "action": "dropped",
-          "edges_removed": 1,
-          "reason": "This is a transient rhetorical event within the trial, not a persistent entity. The concept of Atticus's moral and legal arguments is already captured in existing nodes like 'Defend Tom Robinson and demonstrate moral integrity in legal practice', 'Appeal to individual decency over collective malice', and 'Serve the courts as an equalizer for all people'."
-        },
-        {
-          "name": "trial verdict",
           "action": "created",
-          "created_as": "Tom Robinson trial verdict",
-          "type": "event"
+          "created_as": "Atticus's closing argument at Robinson trial",
+          "type": "activity"
         }
       ]
     },
@@ -366,7 +349,20 @@
         {
           "name": "Maycomb",
           "action": "matched",
-          "match_to": "Maycomb"
+          "match_to": "Maycomb White Neighborhood"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Understand and show compassion for morally flawed individuals"
+      ],
+      "resolutions": [
+        {
+          "name": "Understand and show compassion for morally flawed individuals",
+          "action": "matched",
+          "match_to": "Distinguish between person and position in moral judgment"
         }
       ]
     },
@@ -379,13 +375,14 @@
       "resolutions": [
         {
           "name": "Maycomb",
-          "action": "matched",
-          "match_to": "Maycomb"
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Maycomb is a town/location that serves as geographical and social context for the narrative, but the passage uses it as a descriptor (e.g., 'Maycomb Tribune') rather than as a distinct entity node. The specific location nodes already exist in the graph (Maycomb County courthouse, Maycomb White Neighborhood, Maycomb White School, Maycomb's Racial Order, First Purchase Church, etc.). Maycomb as a standalone node would be a redundant container concept; edges should reference the specific Maycomb locations already in the graph."
         },
         {
           "name": "Maycomb jail",
           "action": "matched",
-          "match_to": "Maycomb jail"
+          "match_to": "the jail"
         }
       ]
     },
@@ -412,7 +409,7 @@
           "name": "School pageant",
           "action": "dropped",
           "edges_removed": 0,
-          "reason": "This is a transient event/location where the attack occurs, not a persistent entity worthy of graph representation. The significant node is already captured in the broader 'Rescue and protect the Finch children from danger' objective and the Bob Ewell attack itself, which are the actual structural elements of the narrative."
+          "reason": "This is a transient event/location reference, not a durable entity. The significant conceptual node is 'Ewell's attack' which captures the moral consequence of this event. The pageant itself is merely the temporal/spatial context for the attack."
         }
       ]
     },
@@ -421,7 +418,6 @@
       "dangling_names": [
         "Maycomb",
         "Maudie",
-        "Maintain moral consistency and authenticity (goal, thematic, morality-and-virtue)",
         "Stephanie Crawford",
         "The Missionary Society"
       ],
@@ -429,18 +425,12 @@
         {
           "name": "Maycomb",
           "action": "matched",
-          "match_to": "Maycomb"
+          "match_to": "Maycomb County courthouse"
         },
         {
           "name": "Maudie",
           "action": "matched",
           "match_to": "Miss Maudie"
-        },
-        {
-          "name": "Maintain moral consistency and authenticity",
-          "action": "created",
-          "created_as": "Maintain moral consistency and authenticity",
-          "type": "concept"
         },
         {
           "name": "Stephanie Crawford",
@@ -464,8 +454,9 @@
       "resolutions": [
         {
           "name": "Maycomb",
-          "action": "matched",
-          "match_to": "Maycomb"
+          "action": "dropped",
+          "edges_removed": 0,
+          "reason": "Maycomb is used as a general reference to the town/setting throughout the passage, but all specific graph entities already reference location-specific nodes like 'Maycomb White Neighborhood', 'Maycomb White School', 'Maycomb County courthouse', 'Maycomb's Racial Order', and 'The South'. The passage does not introduce Maycomb as a distinct entity requiring its own node \u2014 it functions as a descriptive container for the already-graphed social structures and places. Using the general toponym would create redundant abstraction over the concrete social and spatial nodes already present."
         }
       ]
     },
@@ -478,7 +469,7 @@
         {
           "name": "Maycomb",
           "action": "matched",
-          "match_to": "Maycomb"
+          "match_to": "Maycomb County courthouse"
         }
       ]
     },
@@ -517,21 +508,7 @@
         {
           "name": "Maycomb",
           "action": "matched",
-          "match_to": "Maycomb"
-        }
-      ]
-    },
-    {
-      "passage_id": "p-020",
-      "dangling_names": [
-        "Defend clients through legal advocacy"
-      ],
-      "resolutions": [
-        {
-          "name": "Defend clients through legal advocacy",
-          "action": "dropped",
-          "edges_removed": 2,
-          "reason": "This is a generic description of legal professional activity, not a specific entity or goal from the narrative. It's a transient professional function rather than a meaningful graph node. The passage discusses Atticus's specific moral choices (defending Tom Robinson, operating within the system, believing in individual conscience) which are already captured in existing nodes like 'Defend Tom Robinson and demonstrate moral integrity in legal practice' and 'Serve the courts as an equalizer for all people'. This dangling name is too abstract and would be redundant."
+          "match_to": "Maycomb County courthouse"
         }
       ]
     },
@@ -543,7 +520,16 @@
         "finch",
         "alexandra",
         "mayella ewell",
-        "Reverend Sykes"
+        "Reverend Sykes",
+        "Process grief through duty and intellectualization|goal, tactical, self-actualisation",
+        "moral clarity",
+        "emotional maturity as modeled behavior",
+        "systemic forces",
+        "childhood innocence",
+        "intergenerational-value-transmission",
+        "religious freedom",
+        "persecution",
+        "loss"
       ],
       "resolutions": [
         {
@@ -553,13 +539,14 @@
         },
         {
           "name": "reverend sykes",
-          "action": "matched",
-          "match_to": "Reverend Sykes"
+          "action": "created",
+          "created_as": "Reverend Sykes",
+          "type": "person"
         },
         {
           "name": "finch",
           "action": "matched",
-          "match_to": "Atticus Finch"
+          "match_to": "Finch household"
         },
         {
           "name": "alexandra",
@@ -573,11 +560,62 @@
         },
         {
           "name": "Reverend Sykes",
+          "action": "created",
+          "created_as": "Reverend Sykes",
+          "type": "person"
+        },
+        {
+          "name": "Process grief through duty and intellectualization|goal, tactical, self-actualisation",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a compound meta-description mixing goal/tactic syntax rather than a discrete entity; the concept is already represented by nodes like 'Process and rationalize systemic failure through intellectual framing' and 'grief'"
+        },
+        {
+          "name": "moral clarity",
           "action": "matched",
-          "match_to": "Reverend Sykes"
+          "match_to": "moral clarity without practical power"
+        },
+        {
+          "name": "emotional maturity as modeled behavior",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is an abstract pedagogical process, not a graph entity; concepts like 'Emotional regulation', 'paternal modeling', and 'teaching through lived example' already capture this"
+        },
+        {
+          "name": "systemic forces",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is too abstract and vague; more specific nodes like 'systemic injustice', 'systemic racism through law', and 'institutional injustice' better represent concrete systemic issues in the narrative"
+        },
+        {
+          "name": "childhood innocence",
+          "action": "matched",
+          "match_to": "childhood innocence fracturing"
+        },
+        {
+          "name": "intergenerational-value-transmission",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "This is a process description rather than a discrete entity; existing nodes like 'paternal modeling', 'narrative modeling', and 'teaching through lived example' capture this dynamic"
+        },
+        {
+          "name": "religious freedom",
+          "action": "matched",
+          "match_to": "Escape religious persecution and establish religious freedom"
+        },
+        {
+          "name": "persecution",
+          "action": "dropped",
+          "edges_removed": 1,
+          "reason": "Too abstract as standalone concept; captured by specific historical/contextual nodes like 'Escape religious persecution and establish religious freedom' and 'systemic racial prejudice'"
+        },
+        {
+          "name": "loss",
+          "action": "matched",
+          "match_to": "grief"
         }
       ]
     }
   ],
-  "orphan_backfills_removed": 2
+  "orphan_backfills_removed": 0
 }

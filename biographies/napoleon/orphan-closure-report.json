@@ -1,0 +1,153 @@
+{
+  "total_orphans": 2,
+  "passages_checked": 15,
+  "gap_entities_found": 32,
+  "edges_added": 47,
+  "standalone": 1,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-002",
+      "total_entities": 4,
+      "gap_entities": [
+        "Liberate and rule Corsica",
+        "Achieve mastery through strength and competence",
+        "Establish authoritarian order and impose will-driven governance",
+        "Exercise absolute personal authority over national governance"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-003",
+      "total_entities": 8,
+      "gap_entities": [
+        "Learn how great men acquire and hold power",
+        "Refuse assimilation and preserve Corsican identity",
+        "Become head of family and command rather than accommodate",
+        "Maintain strategic superiority by defeating Wellington before Prussian reinforcements arrive"
+      ],
+      "edges_added": 4,
+      "standalone": [
+        {
+          "name": "Maintain strategic superiority by defeating Wellington before Prussian reinforcements arrive",
+          "reason": "This entity refers to a future military campaign (Waterloo) that is not mentioned or contextually relevant to this passage about Napoleon's youth and formation at military school in 1779-1785. It is anachronistic to this passage and has no connection to other entities discussed here."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-004",
+      "total_entities": 7,
+      "gap_entities": [
+        "Secure influence in Corsican affairs and politics",
+        "Establish literary reputation through writing",
+        "Advance within military hierarchy and establish military authority"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 5,
+      "gap_entities": [
+        "Achieve mastery and control in personal relationships"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 8,
+      "gap_entities": [
+        "Establish French influence in the eastern Mediterranean",
+        "Conquer and intellectually possess Egypt through scholarship",
+        "Conceal military stalemate through scientific and cultural achievement"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maximize personal productivity and administrative efficiency",
+        "Transcend physical limitations and bodily needs"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 7,
+      "gap_entities": [
+        "Suppress dissent and maintain intellectual authority by silencing contrary views",
+        "Escape personal accountability for the invasion's catastrophic outcome"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 9,
+      "gap_entities": [
+        "Armor against romantic vulnerability after betrayal",
+        "Control diplomatic and intelligence operations through trusted agents"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-015",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain absolute control and obedience from family members in positions of power",
+        "Suppress dissent and maintain intellectual authority by silencing contrary views"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 19,
+      "gap_entities": [
+        "Achieve mutual emotional matching and intellectual companionship in relationship"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-020",
+      "total_entities": 7,
+      "gap_entities": [
+        "Preserve France's territorial integrity at natural borders",
+        "Reorganize and sustain military forces despite losses"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-021",
+      "total_entities": 8,
+      "gap_entities": [
+        "Maintain dignity and theatrical presence in humiliation"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-023",
+      "total_entities": 5,
+      "gap_entities": [
+        "Secure unwavering loyalty without independent ambition"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-024",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain absolute control and obedience from family members in positions of power",
+        "Resist and antagonise Hudson Lowe's authority"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-025",
+      "total_entities": 7,
+      "gap_entities": [
+        "Sustain belief in providential destiny and chosen status",
+        "Reflect on and justify life's moral and political choices"
+      ],
+      "edges_added": 3
+    }
+  ]
+}

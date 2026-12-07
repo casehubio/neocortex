@@ -1,0 +1,3628 @@
+{
+  "habituation": [
+    {
+      "stimulus": "marcus aurelius",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "post-175 CE historiography",
+          "novelty": "familiar",
+          "score": 0.2,
+          "text_preview": "Ancient sources, particularly the Historia Augusta, made formulaic accusations o"
+        },
+        {
+          "period": "177-180",
+          "novelty": "familiar",
+          "score": 0.25,
+          "text_preview": "Commodus proved athletic, impulsive, fascinated by gladiatorial combat, and tran"
+        },
+        {
+          "period": "177",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Commodus was elevated to Augustus at age fifteen in 177, becoming co-emperor wit"
+        },
+        {
+          "period": "161-175 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "161",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Marcus Aurelius was born in 161 as the only surviving male child of Marcus Aurel"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "post-175 CE historiography \u2192 161"
+    },
+    {
+      "stimulus": "antoninus pius",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "161 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Antoninus Pius died on 7 March 161, his last word 'equanimity' \u2014 a model that cr"
+        },
+        {
+          "period": "140s-150s",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "During Antoninus Pius's reign, Marcus performed administrative duties as quaesto"
+        },
+        {
+          "period": "c. 138-161 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus observed Antoninus Pius governing with calm competence, restraint in warf"
+        },
+        {
+          "period": "140s-160s",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Marcus was morally repulsed by the gladiatorial games as entertainment spectacle"
+        }
+      ],
+      "direction": "habituating",
+      "span": "161 CE \u2192 140s-160s"
+    },
+    {
+      "stimulus": "avidius cassius",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "April 175",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Avidius Cassius, Marcus's trusted general and governor of Syria, declared himsel"
+        },
+        {
+          "period": "July 175",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus's officers assassinated Avidius Cassius in July 175, three months after t"
+        },
+        {
+          "period": "165 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "The Parthian campaign succeeded under generals Statius Priscus and Avidius Cassi"
+        },
+        {
+          "period": "April 175",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Upon learning of Cassius's rebellion while on the Danube frontier, Marcus respon"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "April 175 \u2192 April 175"
+    },
+    {
+      "stimulus": "rome",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "130-135 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "161-175 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "165-180 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "In winter 165\u2013166, the returning armies from Parthia brought smallpox back to Ro"
+        },
+        {
+          "period": "169",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "121 CE",
+          "novelty": "familiar",
+          "score": 0.0,
+          "text_preview": "Marcus Annius Verus was born on 26 April 121 in Rome into the Annii Veri, a weal"
+        },
+        {
+          "period": "168-180",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Marcus left Rome in 168 and spent most of the remaining twelve years of his life"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "130-135 CE \u2192 168-180"
+    },
+    {
+      "stimulus": "faustina",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "Winter 175\u2013176",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Faustina died in winter 175\u2013176 during Marcus's journey east to Cappadocia, in t"
+        },
+        {
+          "period": "Winter 175\u2013176 onwards",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus honoured Faustina's memory despite persistent rumours of infidelity, enco"
+        }
+      ],
+      "direction": "habituating",
+      "span": "Winter 175\u2013176 \u2192 Winter 175\u2013176 onwards"
+    },
+    {
+      "stimulus": "domitia lucilla",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "124-135 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "period": "121-135 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus was a serious child who slept on the ground by choice, wore rough cloaks,"
+        }
+      ],
+      "direction": "habituating",
+      "span": "124-135 CE \u2192 121-135 CE"
+    },
+    {
+      "stimulus": "roman",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "166",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        },
+        {
+          "period": "165-180 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "In winter 165\u2013166, the returning armies from Parthia brought smallpox back to Ro"
+        },
+        {
+          "period": "161-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        },
+        {
+          "period": "165-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus responded to the plague by selling imperial furniture and artworks to fun"
+        },
+        {
+          "period": "177-180",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        },
+        {
+          "period": "177",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        }
+      ],
+      "direction": "habituating",
+      "span": "166 \u2192 177"
+    },
+    {
+      "stimulus": "lucius verus",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "136-138 CE",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Hadrian's succession plan\u2014initially vesting hope in the dissolute and incompeten"
+        },
+        {
+          "period": "169",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "161 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Marcus became emperor at age thirty-nine and immediately elevated Lucius Verus t"
+        },
+        {
+          "period": "136-138 CE",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "161-162 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Marcus sent Lucius Verus east to command the counter-campaign against the Parthi"
+        },
+        {
+          "period": "165 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "The Parthian campaign succeeded under generals Statius Priscus and Avidius Cassi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "136-138 CE \u2192 165 CE"
+    },
+    {
+      "stimulus": "commodus",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "177-180",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "177-180",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Marcus Aurelius faced a profound philosophical crisis: whether to override natur"
+        },
+        {
+          "period": "180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "180",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "177-180",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        }
+      ],
+      "direction": "habituating",
+      "span": "180 CE \u2192 177-180"
+    },
+    {
+      "stimulus": "faustina the younger",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "144-175 CE",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "175 CE onward",
+          "novelty": 0.1,
+          "score": 0.95,
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "after 175 CE",
+          "novelty": "novel",
+          "score": 0.6,
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "145-170s",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        }
+      ],
+      "direction": "habituating",
+      "span": "144-175 CE \u2192 145-170s"
+    },
+    {
+      "stimulus": "second marcomannic war",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "168-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius commanded soldiers for twelve years, sharing their camps, food, "
+        },
+        {
+          "period": "180 CE",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "168-180 CE \u2192 180 CE"
+    },
+    {
+      "stimulus": "roman empire",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "180 CE",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Marcus Aurelius died in a military camp on the Danube, far from his preferred li"
+        },
+        {
+          "period": "161-180 CE",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Marcus Aurelius governed the Roman Empire while managing chronic pain through da"
+        },
+        {
+          "period": "161-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius served as final court of appeal in the Roman judicial system, pe"
+        }
+      ],
+      "direction": "habituating",
+      "span": "180 CE \u2192 161-180 CE"
+    },
+    {
+      "stimulus": "meditations",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "180 CE",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Marcus Aurelius died in a military camp on the Danube, far from his preferred li"
+        },
+        {
+          "period": "161-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus Aurelius documented his failures and intentions honestly in the Meditatio"
+        },
+        {
+          "period": "175 CE onward",
+          "novelty": 0.1,
+          "score": 0.95,
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "165-180 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus endured deaths among household members and friends during the plague with"
+        },
+        {
+          "period": "124 CE",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Marcus's father died when he was three years old, leaving only a vague impressio"
+        },
+        {
+          "period": "180 CE onwards",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        }
+      ],
+      "direction": "habituating",
+      "span": "180 CE \u2192 180 CE onwards"
+    },
+    {
+      "stimulus": "stoicism",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "161-180 CE",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Marcus Aurelius maintained equanimity in the face of military setbacks, politica"
+        },
+        {
+          "period": "161-180 CE",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Marcus Aurelius practiced relentless evening self-examination testing his daily "
+        }
+      ],
+      "direction": "habituating",
+      "span": "161-180 CE \u2192 161-180 CE"
+    },
+    {
+      "stimulus": "marcus cornelius fronto",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "c. 155-160 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Marcus experienced a painful internal conflict when his intellectual development"
+        },
+        {
+          "period": "c. 140-155 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Marcus received formal education from the finest teachers available, including M"
+        }
+      ],
+      "direction": "habituating",
+      "span": "c. 155-160 CE \u2192 c. 140-155 CE"
+    },
+    {
+      "stimulus": "parthia",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "161-162 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Marcus sent Lucius Verus east to command the counter-campaign against the Parthi"
+        },
+        {
+          "period": "165 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "The Parthian campaign succeeded under generals Statius Priscus and Avidius Cassi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "161-162 CE \u2192 165 CE"
+    },
+    {
+      "stimulus": "armenia",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "161-162 CE",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Marcus sent Lucius Verus east to command the counter-campaign against the Parthi"
+        },
+        {
+          "period": "165 CE",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "The Parthian campaign succeeded under generals Statius Priscus and Avidius Cassi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "161-162 CE \u2192 165 CE"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 29,
+      "triggers": [
+        "failure to teach Commodus virtue",
+        "repeated failure to master emotions despite years of practice",
+        "tedium and lack of intrinsic interest in administrative work",
+        "Reluctance to remarry",
+        "His act of self-termination (refusing food/drink)",
+        "The deaths and their inevitability",
+        "inability to prevent deaths despite imperial resources",
+        "repeated failure to instill duty and perseverance in Commodus",
+        "The collision between philosophical non-responsibility and imperial duty to prevent civil war",
+        "decision to persist in strenuous campaign despite health decline",
+        "acute grief and the temptation to rage against natural law",
+        "necessity of accepting opiate use despite ideological commitment to clarity",
+        "failure of philosophy to control grief",
+        "Need to justify either choice as philosophically sound",
+        "moral conflict between principles and political duty",
+        "Imperial duty to produce heirs clashing with high child mortality",
+        "Internal conflict between moral conviction and political constraint",
+        "Commodus's unwillingness to remain on the frontier despite explicit assignment to military duties",
+        "Failure to form Commodus and loss of his reforms",
+        "conflict between intellectual authenticity and relational loyalty",
+        "plague weakened the legions",
+        "exposure to formulaic accusations of adultery",
+        "conflict between valuing truthfulness and needing to lie",
+        "need to continue as emperor despite personal suffering",
+        "conflict with Commodus over leaving the frontier",
+        "loss of loved ones and failure of others",
+        "visceral reaction to severed head, emotional impact of near-fatal rebellion",
+        "Learning of Cassius's rebellion and the implicit threat to Marcus's authority and judgment",
+        "tension between radical philosophical equality and limited institutional reform"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.7,
+      "span": "post-175 CE historiography \u2192 April 175",
+      "instances": [
+        {
+          "period": "post-175 CE historiography",
+          "strength": 0.7,
+          "trigger": "exposure to formulaic accusations of adultery",
+          "protected_from": "accepting the accusations at face value; belief in historical reliability",
+          "text_preview": "Ancient sources, particularly the Historia Augusta, made formulaic accusations o"
+        },
+        {
+          "period": "140s-150s",
+          "strength": 0.8,
+          "trigger": "tedium and lack of intrinsic interest in administrative work",
+          "protected_from": "awareness that he is being compelled to perform work that bores him, potential resentment at constraint on autonomy",
+          "text_preview": "During Antoninus Pius's reign, Marcus performed administrative duties as quaesto"
+        },
+        {
+          "period": "166",
+          "strength": 0.5,
+          "trigger": "plague weakened the legions",
+          "protected_from": "admission that barbarian strength was always present; Rome simply had superior resources, not superior will",
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.85,
+          "trigger": "conflict between valuing truthfulness and needing to lie",
+          "protected_from": "guilt or shame at violating his core principle; reframes the lie as a 'philosophical discipline' and 'duty'",
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "144-175 CE",
+          "strength": 0.7,
+          "trigger": "inability to prevent deaths despite imperial resources",
+          "protected_from": "rage at impotence by attributing deaths to cosmic forces rather than personal failure",
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.75,
+          "trigger": "failure to teach Commodus virtue",
+          "protected_from": "admission that virtue teaching is fundamentally limited or that his core philosophical belief is false",
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.75,
+          "trigger": "His act of self-termination (refusing food/drink)",
+          "protected_from": "Violation of his stated acceptance of natural death by framing it as rational Stoic choice",
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.65,
+          "trigger": "need to continue as emperor despite personal suffering",
+          "protected_from": "guilt about not fully grieving or abandoning duty",
+          "text_preview": "Marcus Aurelius experienced the loss of his children and used philosophical disc"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.6,
+          "trigger": "Need to justify either choice as philosophically sound",
+          "protected_from": "Guilt no matter which option is selected",
+          "text_preview": "Marcus Aurelius faced a profound philosophical crisis: whether to override natur"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.8,
+          "trigger": "Failure to form Commodus and loss of his reforms",
+          "protected_from": "Guilt and self-blame for inadequate parenting; shame at the undoing of his life's work",
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "necessity of accepting opiate use despite ideological commitment to clarity",
+          "protected_from": "guilt about compromising Stoic principles",
+          "text_preview": "Marcus Aurelius governed the Roman Empire while managing chronic pain through da"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "repeated failure to master emotions despite years of practice",
+          "protected_from": "despair at futility, recognition that technique is defensive rather than transformative",
+          "text_preview": "Marcus Aurelius practiced relentless evening self-examination testing his daily "
+        },
+        {
+          "period": "after 175 CE",
+          "strength": 0.6,
+          "trigger": "Reluctance to remarry",
+          "protected_from": "Awareness that the refusal is emotionally driven rather than purely principled",
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "180",
+          "strength": 0.75,
+          "trigger": "The collision between philosophical non-responsibility and imperial duty to prevent civil war",
+          "protected_from": "Awareness that his choice to act as a father rather than philosopher may condemn the empire",
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "loss of loved ones and failure of others",
+          "protected_from": "despair about injustice and meaninglessness",
+          "text_preview": "Marcus Aurelius wrote the Meditations as a private philosophical journal during "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.6,
+          "trigger": "tension between radical philosophical equality and limited institutional reform",
+          "protected_from": "guilt or shame over incremental rather than transformative change",
+          "text_preview": "Marcus acted on a cosmopolitan moral vision derived from the logos, treating pri"
+        },
+        {
+          "period": "145-170s",
+          "strength": 0.75,
+          "trigger": "Imperial duty to produce heirs clashing with high child mortality",
+          "protected_from": "Sense of failure in duty; reframes biological inevitability as philosophical lesson",
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.7,
+          "trigger": "repeated failure to instill duty and perseverance in Commodus",
+          "protected_from": "recognition that his fundamental approach to parenting/mentoring may be ineffective; awareness that he may have fundamentally misunderstood or underestimated his son's character",
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "c. 155-160 CE",
+          "strength": 0.65,
+          "trigger": "conflict between intellectual authenticity and relational loyalty",
+          "protected_from": "guilt over appearing to reject Fronto",
+          "text_preview": "Marcus experienced a painful internal conflict when his intellectual development"
+        },
+        {
+          "period": "149",
+          "strength": 0.8,
+          "trigger": "The deaths and their inevitability",
+          "protected_from": "Rage at nature's indifference; reframing the unacceptable as logically necessary",
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.75,
+          "trigger": "failure of philosophy to control grief",
+          "protected_from": "shame at inability to live by one's own principles",
+          "text_preview": "Marcus experienced the death of a child and struggled to reconcile his philosoph"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.6,
+          "trigger": "moral conflict between principles and political duty",
+          "protected_from": "recognition of personal cowardice or moral failure",
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "169",
+          "strength": 0.85,
+          "trigger": "acute grief and the temptation to rage against natural law",
+          "protected_from": "the awareness that his child's death is meaningless and unjust by human moral standards, while remaining just by nature's indifferent standards",
+          "text_preview": "Marcus lost his son Marcus Annius Verus Caesar at age seven in 169 during the Ma"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.75,
+          "trigger": "conflict with Commodus over leaving the frontier",
+          "protected_from": "guilt about subjecting a teenager to years of military hardship, or awareness that his values may not translate to his son",
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.6,
+          "trigger": "Internal conflict between moral conviction and political constraint",
+          "protected_from": "Full awareness of complicity in an institution he finds morally abhorrent",
+          "text_preview": "Marcus was morally repulsed by the gladiatorial games as entertainment spectacle"
+        },
+        {
+          "period": "July 175",
+          "strength": 0.6,
+          "trigger": "visceral reaction to severed head, emotional impact of near-fatal rebellion",
+          "protected_from": "guilt over participating in assassination, awareness of violence required to maintain power",
+          "text_preview": "Marcus's officers assassinated Avidius Cassius in July 175, three months after t"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.8,
+          "trigger": "decision to persist in strenuous campaign despite health decline",
+          "protected_from": "guilt about potentially negligent self-care; reframes as duty-driven virtue",
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        },
+        {
+          "period": "177",
+          "strength": 0.7,
+          "trigger": "Commodus's unwillingness to remain on the frontier despite explicit assignment to military duties",
+          "protected_from": "Acknowledgment that his son may be fundamentally incapable of or resistant to the values he has built his life around",
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        },
+        {
+          "period": "April 175",
+          "strength": 0.6,
+          "trigger": "Learning of Cassius's rebellion and the implicit threat to Marcus's authority and judgment",
+          "protected_from": "Full acknowledgment of personal failure in judgment; the sting of betrayal by someone he trusted",
+          "text_preview": "Upon learning of Cassius's rebellion while on the Danube frontier, Marcus respon"
+        }
+      ]
+    },
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 50,
+      "triggers": [
+        "emotional disturbance from recognizing daily failures (anger, fear, vanity)",
+        "Personal loss and unmanageable grief",
+        "visceral revulsion at death spectacle",
+        "The need to frame settlement as politically acceptable",
+        "emotional pain of bereavement",
+        "chronic pain and cognitive dulling from opiate use",
+        "acute mortality threat",
+        "Personal failure (his son) and political limitation (impermanence of empire)",
+        "impending death and failure of legacy",
+        "Personal grief and loss of control over her death",
+        "proximity of death",
+        "Emotional loss and personal desire for remarriage",
+        "Unbearable conflict between duty and principle",
+        "Confrontation with the futility of his efforts to form Commodus",
+        "Witnessing Hadrian's moral collapse and cruelty",
+        "emotional pain from loss, prolonged engagement in military conflict, grief over child's death",
+        "early loss and adult reflection on childhood grief",
+        "acute grief at child's death",
+        "physical pain and health decline",
+        "Confrontation with one's own elevation through arbitrary power politics",
+        "recognition that personal virtue cannot be transmitted institutionally",
+        "acute emotional pain of bereavement",
+        "Confrontation with his son's incompetence and his own impending death",
+        "Infant deaths; need to maintain public composure and dynastic function",
+        "emotional weight of judicial decisions with real human consequences",
+        "Disagreement with Commodus over duty vs. comfort",
+        "imperial notice and the threat of selection",
+        "Faustina's death and the unknowability of her inner emotional life",
+        "emotional pain of mentorship failure",
+        "emotional conflict and mortality",
+        "war, illness, imperial obligations, loss of children, generals' incompetence",
+        "Confrontation with the limits of philosophical governance and the impermanence of achievement",
+        "The anguish of sustained disappointment in Commodus",
+        "need to interpret unreliable sources",
+        "Grief from child deaths",
+        "Plague deaths, including of household members",
+        "emotional shock of Cassius's betrayal",
+        "eight years of intense military engagement and exhaustion",
+        "Moral repulsion at the games",
+        "Emotional pain of Cassius's rebellion",
+        "death of a known, personality-bearing child",
+        "catastrophic invasion breaches core assumption of frontier permanence",
+        "Verus's death and the overwhelming isolation that follows",
+        "Confrontation with uncontrollable outcomes in succession",
+        "distress at forced adoption and loss of autonomous philosophical life",
+        "emotional pain of the confession",
+        "The emotional weight of losing his predecessor and gaining absolute power",
+        "need to master an entirely unfamiliar domain (warfare) while in poor health",
+        "repeated child deaths and powerlessness",
+        "loss of father and emotional deprivation in austere household"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.73,
+      "span": "post-175 CE historiography \u2192 April 175",
+      "instances": [
+        {
+          "period": "post-175 CE historiography",
+          "strength": 0.6,
+          "trigger": "need to interpret unreliable sources",
+          "protected_from": "emotional distress at the smearing of Faustina's reputation through scholarly contextual analysis",
+          "text_preview": "Ancient sources, particularly the Historia Augusta, made formulaic accusations o"
+        },
+        {
+          "period": "161 CE",
+          "strength": 0.65,
+          "trigger": "The emotional weight of losing his predecessor and gaining absolute power",
+          "protected_from": "Raw grief and overwhelming responsibility; vulnerability to the magnitude of the transition",
+          "text_preview": "Antoninus Pius died on 7 March 161, his last word 'equanimity' \u2014 a model that cr"
+        },
+        {
+          "period": "April 175",
+          "strength": 0.4,
+          "trigger": "emotional shock of Cassius's betrayal",
+          "protected_from": "overwhelming sense of personal violation and loss of trust",
+          "text_preview": "Avidius Cassius, Marcus's trusted general and governor of Syria, declared himsel"
+        },
+        {
+          "period": "168-180",
+          "strength": 0.75,
+          "trigger": "need to master an entirely unfamiliar domain (warfare) while in poor health",
+          "protected_from": "emotional overwhelm; converting the problem of military command into an abstract, analytical puzzle to be solved methodically",
+          "text_preview": "Despite lacking instinctive tactical genius, Marcus proved competent as a milita"
+        },
+        {
+          "period": "130-135 CE",
+          "strength": 0.75,
+          "trigger": "imperial notice and the threat of selection",
+          "protected_from": "overwhelming fear of powerlessness; the helplessness of being measured by absolute authority",
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "Winter 175\u2013176",
+          "strength": 0.75,
+          "trigger": "Personal grief and loss of control over her death",
+          "protected_from": "Raw emotional pain by filtering it through Stoic philosophical frameworks about fate, acceptance, and the limits of human agency",
+          "text_preview": "Faustina died in winter 175\u2013176 during Marcus's journey east to Cappadocia, in t"
+        },
+        {
+          "period": "124-135 CE",
+          "strength": 0.7,
+          "trigger": "loss of father and emotional deprivation in austere household",
+          "protected_from": "overwhelming grief and sense of abandonment",
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "period": "166",
+          "strength": 0.4,
+          "trigger": "catastrophic invasion breaches core assumption of frontier permanence",
+          "protected_from": "recognition that Rome's dominance is fragile and contingent",
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        },
+        {
+          "period": "136-138 CE",
+          "strength": 0.85,
+          "trigger": "Confrontation with one's own elevation through arbitrary power politics",
+          "protected_from": "Acknowledgment of powerlessness and contingency; existential anxiety about one's own role in a corrupt system",
+          "text_preview": "Hadrian's succession plan\u2014initially vesting hope in the dissolute and incompeten"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.8,
+          "trigger": "emotional conflict and mortality",
+          "protected_from": "raw grief and helplessness; frames the moment in Stoic philosophical terms ('philosophical discipline,' 'duty the emperor owed')",
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "169",
+          "strength": 0.7,
+          "trigger": "Verus's death and the overwhelming isolation that follows",
+          "protected_from": "Raw grief and despair about the absolute solitude of power",
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "144-175 CE",
+          "strength": 0.75,
+          "trigger": "repeated child deaths and powerlessness",
+          "protected_from": "overwhelming grief and parental failure guilt by converting loss into philosophical abstraction (impermanence, fate, mortality)",
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "recognition that personal virtue cannot be transmitted institutionally",
+          "protected_from": "emotional devastation at the failure to secure his legacy through his son",
+          "text_preview": "Marcus Aurelius attempted to realize Plato's ideal of philosopher-kings through "
+        },
+        {
+          "period": "177-180",
+          "strength": 0.7,
+          "trigger": "emotional pain of mentorship failure",
+          "protected_from": "rage and despair at being unable to shape his son's character",
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.7,
+          "trigger": "proximity of death",
+          "protected_from": "raw terror; reframed as philosophical problem to be solved rationally",
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.85,
+          "trigger": "impending death and failure of legacy",
+          "protected_from": "despair, rage, grief at mortality and the undoing of his work by his successor",
+          "text_preview": "Marcus Aurelius died in a military camp on the Danube, far from his preferred li"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "Personal failure (his son) and political limitation (impermanence of empire)",
+          "protected_from": "Direct emotional confrontation with failure; the pain of unfulfilled hopes for his son",
+          "text_preview": "Marcus Aurelius documented his failures and intentions honestly in the Meditatio"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.8,
+          "trigger": "Confrontation with his son's incompetence and his own impending death",
+          "protected_from": "Overwhelming grief and sense of failure",
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "emotional pain of bereavement",
+          "protected_from": "raw affect and emotional disintegration",
+          "text_preview": "Marcus Aurelius experienced the loss of his children and used philosophical disc"
+        },
+        {
+          "period": "175 CE onward",
+          "strength": 0.6,
+          "trigger": "Faustina's death and the unknowability of her inner emotional life",
+          "protected_from": "Full confrontation with the limits of philosophy to explain or manage intimate grief; awareness that his Stoic framework may be inadequate to her experience",
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.75,
+          "trigger": "Unbearable conflict between duty and principle",
+          "protected_from": "Paralysis and despair over the impossibility of the choice",
+          "text_preview": "Marcus Aurelius faced a profound philosophical crisis: whether to override natur"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.85,
+          "trigger": "Confrontation with uncontrollable outcomes in succession",
+          "protected_from": "Overwhelming despair and helplessness; emotional pain of legacy loss",
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "Confrontation with the limits of philosophical governance and the impermanence of achievement",
+          "protected_from": "Grief and disappointment at non-transmission of virtue; emotional response to ephemeral nature of power",
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "chronic pain and cognitive dulling from opiate use",
+          "protected_from": "recognition that philosophy cannot solve the body's limitations",
+          "text_preview": "Marcus Aurelius governed the Roman Empire while managing chronic pain through da"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.75,
+          "trigger": "acute mortality threat",
+          "protected_from": "emotional overwhelm, vulnerability, loss of control",
+          "text_preview": "Marcus Aurelius instructed his grieving friends to focus on universal mortality "
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "Personal loss and unmanageable grief",
+          "protected_from": "Full confrontation with the inadequacy of philosophical frameworks and human powerlessness against mortality",
+          "text_preview": "Marcus Aurelius maintained equanimity in the face of military setbacks, politica"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "emotional disturbance from recognizing daily failures (anger, fear, vanity)",
+          "protected_from": "overwhelming shame, confrontation with inability to achieve mastery, awareness that philosophical technique may be elaborate self-deception",
+          "text_preview": "Marcus Aurelius practiced relentless evening self-examination testing his daily "
+        },
+        {
+          "period": "after 175 CE",
+          "strength": 0.7,
+          "trigger": "Emotional loss and personal desire for remarriage",
+          "protected_from": "Raw grief by framing refusal as duty and principle",
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "emotional weight of judicial decisions with real human consequences",
+          "protected_from": "guilt, uncertainty, the burden of judgment over others' fates",
+          "text_preview": "Marcus Aurelius served as final court of appeal in the Roman judicial system, pe"
+        },
+        {
+          "period": "180",
+          "strength": 0.8,
+          "trigger": "The anguish of sustained disappointment in Commodus",
+          "protected_from": "Deeper grief at the failure to reach his son; conversion of emotional pain into philosophical questions about capacity versus desire",
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.85,
+          "trigger": "war, illness, imperial obligations, loss of children, generals' incompetence",
+          "protected_from": "overwhelming grief, rage, despair, sense of powerlessness",
+          "text_preview": "Marcus Aurelius wrote the Meditations as a private philosophical journal during "
+        },
+        {
+          "period": "145-170s",
+          "strength": 0.8,
+          "trigger": "Grief from child deaths",
+          "protected_from": "Raw emotional pain; the mechanism of converting personal loss into universal philosophical principle",
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.8,
+          "trigger": "emotional pain from loss, prolonged engagement in military conflict, grief over child's death",
+          "protected_from": "overwhelming affect; the full recognition of personal vulnerability and the limits of reason",
+          "text_preview": "Marcus developed and repeatedly practiced 'the view from above,' an imaginative "
+        },
+        {
+          "period": "165-180 CE",
+          "strength": 0.85,
+          "trigger": "acute emotional pain of bereavement",
+          "protected_from": "overwhelming affect; allows Marcus to process loss through philosophical framework rather than feeling",
+          "text_preview": "Marcus endured deaths among household members and friends during the plague with"
+        },
+        {
+          "period": "c. 155-160 CE",
+          "strength": 0.7,
+          "trigger": "emotional pain of the confession",
+          "protected_from": "raw distress about Fronto's potential rejection",
+          "text_preview": "Marcus experienced a painful internal conflict when his intellectual development"
+        },
+        {
+          "period": "149",
+          "strength": 0.9,
+          "trigger": "Infant deaths; need to maintain public composure and dynastic function",
+          "protected_from": "Raw emotional devastation; conversion of grief into abstract principles about nature, change, and virtue",
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.85,
+          "trigger": "acute grief at child's death",
+          "protected_from": "overwhelming emotional pain and the admission of helplessness",
+          "text_preview": "Marcus experienced the death of a child and struggled to reconcile his philosoph"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.5,
+          "trigger": "visceral revulsion at death spectacle",
+          "protected_from": "overwhelming emotional pain and helplessness",
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "136-138 CE",
+          "strength": 0.75,
+          "trigger": "distress at forced adoption and loss of autonomous philosophical life",
+          "protected_from": "overwhelming anxiety about personal autonomy being overridden; existential dread about identity loss",
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "169",
+          "strength": 0.9,
+          "trigger": "death of a known, personality-bearing child",
+          "protected_from": "the unmediated, overwhelming reality of irreversible personal loss and the limits of philosophical mastery",
+          "text_preview": "Marcus lost his son Marcus Annius Verus Caesar at age seven in 169 during the Ma"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.75,
+          "trigger": "eight years of intense military engagement and exhaustion",
+          "protected_from": "despair, meaninglessness, the possibility that duty is not redemptive",
+          "text_preview": "Marcus managed an eight-year Danubian frontier war while maintaining that this m"
+        },
+        {
+          "period": "138 CE",
+          "strength": 0.75,
+          "trigger": "Witnessing Hadrian's moral collapse and cruelty",
+          "protected_from": "Overwhelming fear that all humans are capable of corruption; existential dread about his own future",
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        },
+        {
+          "period": "165-180 CE",
+          "strength": 0.7,
+          "trigger": "Plague deaths, including of household members",
+          "protected_from": "Raw grief; emotional destabilization; vulnerability to despair",
+          "text_preview": "Marcus responded to the plague by selling imperial furniture and artworks to fun"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.6,
+          "trigger": "The need to frame settlement as politically acceptable",
+          "protected_from": "Internal conflict over departing from Roman military tradition",
+          "text_preview": "Marcus settled Germanic tribes within the empire's borders, granting them land i"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.7,
+          "trigger": "Moral repulsion at the games",
+          "protected_from": "Acute emotional anguish; displacing feeling-state into abstract philosophical analysis of the problem",
+          "text_preview": "Marcus was morally repulsed by the gladiatorial games as entertainment spectacle"
+        },
+        {
+          "period": "124 CE",
+          "strength": 0.6,
+          "trigger": "early loss and adult reflection on childhood grief",
+          "protected_from": "raw affect by transforming personal pain into abstract principles about mortality and virtue",
+          "text_preview": "Marcus's father died when he was three years old, leaving only a vague impressio"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.75,
+          "trigger": "physical pain and health decline",
+          "protected_from": "emotional distress from bodily suffering; reframes suffering as philosophical practice",
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        },
+        {
+          "period": "177",
+          "strength": 0.65,
+          "trigger": "Disagreement with Commodus over duty vs. comfort",
+          "protected_from": "Emotional pain of paternal failure and succession concerns",
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        },
+        {
+          "period": "180 CE onwards",
+          "strength": 0.8,
+          "trigger": "Confrontation with the futility of his efforts to form Commodus",
+          "protected_from": "Emotional pain of paternal failure and wasted hope",
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        },
+        {
+          "period": "April 175",
+          "strength": 0.7,
+          "trigger": "Emotional pain of Cassius's rebellion",
+          "protected_from": "Raw grief and sense of personal failure; the vulnerability of being deceived",
+          "text_preview": "Upon learning of Cassius's rebellion while on the Danube frontier, Marcus respon"
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 9,
+      "triggers": [
+        "exposure to Sextus's model of gentle wisdom",
+        "need to maintain relational identity",
+        "Exposure to philosophical ideals and virtuous exemplars",
+        "Observing the emperor's loss of control",
+        "Antoninus Pius's exemplary death; Marcus's new responsibility as emperor",
+        "Hadrian's nickname 'Verissimus' and the implicit expectation of duty",
+        "placement under grandfather's authority",
+        "need to influence friends' grieving",
+        "observation of Antoninus as exemplar of virtue"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.66,
+      "span": "161 CE \u2192 c. 150-165 CE",
+      "instances": [
+        {
+          "period": "161 CE",
+          "strength": 0.75,
+          "trigger": "Antoninus Pius's exemplary death; Marcus's new responsibility as emperor",
+          "protected_from": "Anxiety about his own adequacy; fear that he will not be equal to the role; existential dread about his own mortality",
+          "text_preview": "Antoninus Pius died on 7 March 161, his last word 'equanimity' \u2014 a model that cr"
+        },
+        {
+          "period": "130-135 CE",
+          "strength": 0.65,
+          "trigger": "Hadrian's nickname 'Verissimus' and the implicit expectation of duty",
+          "protected_from": "resistance to the role; identification with the grave, dutiful identity Hadrian recognizes shields against the terror of refusal",
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "161-175 CE",
+          "strength": 0.5,
+          "trigger": "need to maintain relational identity",
+          "protected_from": "loss of self in a marriage where her emotional experience may be minimized or reframed",
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "124-135 CE",
+          "strength": 0.75,
+          "trigger": "placement under grandfather's authority",
+          "protected_from": "sense of powerlessness and loss of paternal identity",
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.7,
+          "trigger": "need to influence friends' grieving",
+          "protected_from": "powerlessness in the face of their suffering",
+          "text_preview": "Marcus Aurelius instructed his grieving friends to focus on universal mortality "
+        },
+        {
+          "period": "138 CE",
+          "strength": 0.6,
+          "trigger": "Observing the emperor's loss of control",
+          "protected_from": "Helplessness; Marcus begins to identify with Hadrian's experience of suffering to gain cognitive mastery over it",
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        },
+        {
+          "period": "c. 138-161 CE",
+          "strength": 0.8,
+          "trigger": "observation of Antoninus as exemplar of virtue",
+          "protected_from": "anxiety about becoming a worthy emperor; uncertainty about character",
+          "text_preview": "Marcus observed Antoninus Pius governing with calm competence, restraint in warf"
+        },
+        {
+          "period": "121-135 CE",
+          "strength": 0.6,
+          "trigger": "Exposure to philosophical ideals and virtuous exemplars",
+          "protected_from": "Confusion about identity and values in a hedonistic aristocratic environment",
+          "text_preview": "Marcus was a serious child who slept on the ground by choice, wore rough cloaks,"
+        },
+        {
+          "period": "c. 150-165 CE",
+          "strength": 0.6,
+          "trigger": "exposure to Sextus's model of gentle wisdom",
+          "protected_from": "fear that austerity and rigor are incompatible with compassion; anxiety about becoming a harsh or disconnected philosopher",
+          "text_preview": "Sextus of Chaeronea, Plutarch's grandson, taught Marcus gentleness and tolerance"
+        }
+      ]
+    },
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 47,
+      "triggers": [
+        "Helplessness in face of plague's mortality; personal attachment to imperial luxuries",
+        "The painful knowledge that his successor will undo his work and that all achievement is impermanent",
+        "Rage and wounded pride at betrayal",
+        "physical hardship, military duress, mortality awareness",
+        "limitations on direct power to reshape society",
+        "anger at Cassius's betrayal, grief at loss of loyal soldiers in the rebellion",
+        "terminal illness and loss of physical control",
+        "unresolved grief and self-doubt",
+        "inability to control external circumstances, including death and his son's future choices",
+        "Awareness of the impermanence of all achievements and the impossibility of ensuring successor virtue",
+        "Grief over Faustina's death and uncertainty about her character",
+        "Inability to control Commodus's choices or preserve reforms through him",
+        "Inevitability of personal and institutional impermanence; failure to reform successor",
+        "physical suffering and psychological pressure",
+        "Unbearable grief and loss",
+        "Helplessness in changing Commodus's nature",
+        "The intractable nature of the Danubian frontier conflict",
+        "Personal fear and despair",
+        "grief from deaths of household members and friends during plague",
+        "accumulated, unspeakable grief",
+        "grief from loss of children",
+        "Loss of companion and deepening isolation",
+        "the pressure and responsibility of governance",
+        "Death of twin sons and the lived grief of watching infants die",
+        "Repeated child mortality and existential helplessness",
+        "unresolved grief and longing for the absent father",
+        "emotional pain and frustration at gap between principle and practice",
+        "emotional constraint and limited affective expression in household",
+        "physical deterioration and awareness of mortality",
+        "profound grief and rage at mortality",
+        "emotional distress and unresolved grief",
+        "impending death and friends' grief",
+        "awareness of the impermanence of political achievements and the successor's failure",
+        "disappointment in Commodus and unresolved conflict with his son",
+        "boredom and lack of agency in administrative duties",
+        "military burden and cosmic insignificance anxiety",
+        "disappointment and helplessness",
+        "frustration at interrupted studies and enforced imperial obligation",
+        "Grief and loss of Faustina",
+        "tension between her embodied grief and Marcus's philosophical management of loss",
+        "Any impulse toward indulgence, comfort-seeking, or identification with peer pleasure-seeking",
+        "Frustration with inability to control external circumstances",
+        "fear and uncertainty about Commodus and the empire's future",
+        "tension between imperial duty and personal philosophical aspiration",
+        "Grief over Faustina's death and longing for companionship",
+        "physical decline (age 56, declining health) and interpersonal conflict with Commodus",
+        "physical illness, chronic pain, reluctance about military command"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.69,
+      "span": "c. 150-165 CE \u2192 April 175",
+      "instances": [
+        {
+          "period": "c. 150-165 CE",
+          "strength": 0.5,
+          "trigger": "tension between imperial duty and personal philosophical aspiration",
+          "protected_from": "anxiety about adequacy for imperial role; channeled into pursuit of Stoic discipline as preparation",
+          "text_preview": "Apollonius of Chalcedon taught Marcus Stoic ethics and the discipline of equanim"
+        },
+        {
+          "period": "168-180",
+          "strength": 0.7,
+          "trigger": "physical illness, chronic pain, reluctance about military command",
+          "protected_from": "despair about his health and his unfitness for the role; channeling discomfort into disciplined intellectual and strategic engagement with warfare",
+          "text_preview": "Despite lacking instinctive tactical genius, Marcus proved competent as a milita"
+        },
+        {
+          "period": "140s-150s",
+          "strength": 0.6,
+          "trigger": "boredom and lack of agency in administrative duties",
+          "protected_from": "impulse to avoid or rebel against prescribed role; channels frustration into discipline and preparation narrative",
+          "text_preview": "During Antoninus Pius's reign, Marcus performed administrative duties as quaesto"
+        },
+        {
+          "period": "Winter 175\u2013176",
+          "strength": 0.8,
+          "trigger": "Grief over Faustina's death and uncertainty about her character",
+          "protected_from": "Overwhelming despair, rage at loss, and need to either condemn or lie about her; channeled into deification, temple-building, charitable work (Puellae Faustinianae), and renaming of village",
+          "text_preview": "Faustina died in winter 175\u2013176 during Marcus's journey east to Cappadocia, in t"
+        },
+        {
+          "period": "161-175 CE",
+          "strength": 0.6,
+          "trigger": "tension between her embodied grief and Marcus's philosophical management of loss",
+          "protected_from": "rage at being philosophically alone in her grief, awareness that Marcus may not fully understand or validate her emotional experience",
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "124-135 CE",
+          "strength": 0.6,
+          "trigger": "emotional constraint and limited affective expression in household",
+          "protected_from": "recognition of unmet emotional needs; redirects into duty and formal learning",
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "period": "136-138 CE",
+          "strength": 0.7,
+          "trigger": "Frustration with inability to control external circumstances",
+          "protected_from": "Helplessness and resentment toward Hadrian's manipulation",
+          "text_preview": "Hadrian's succession plan\u2014initially vesting hope in the dissolute and incompeten"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.7,
+          "trigger": "fear and uncertainty about Commodus and the empire's future",
+          "protected_from": "despair and helplessness; converts the act of deception into a teaching moment and final discipline",
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "169",
+          "strength": 0.6,
+          "trigger": "Loss of companion and deepening isolation",
+          "protected_from": "Despair and sense of abandonment; channels grief into duty and continued governance",
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "144-175 CE",
+          "strength": 0.7,
+          "trigger": "profound grief and rage at mortality",
+          "protected_from": "despair by channeling pain into Stoic philosophy, reflection, and wisdom-seeking (eventual Meditations)",
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "awareness of the impermanence of political achievements and the successor's failure",
+          "protected_from": "despair about the futility of governance; anxiety about legacy",
+          "text_preview": "Marcus Aurelius attempted to realize Plato's ideal of philosopher-kings through "
+        },
+        {
+          "period": "177-180",
+          "strength": 0.65,
+          "trigger": "disappointment and helplessness",
+          "protected_from": "despair about the succession and Rome's future",
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "168-180 CE",
+          "strength": 0.7,
+          "trigger": "physical hardship, military duress, mortality awareness",
+          "protected_from": "despair at endless suffering; potential resentment at duty's burden; fear of irrelevance or failure as commander",
+          "text_preview": "Marcus Aurelius commanded soldiers for twelve years, sharing their camps, food, "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.6,
+          "trigger": "terminal illness and loss of physical control",
+          "protected_from": "despair and bodily humiliation; channeled into final Stoic dignity and possible self-determination",
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.75,
+          "trigger": "inability to control external circumstances, including death and his son's future choices",
+          "protected_from": "powerlessness and existential meaninglessness; redirected into the act of writing and philosophizing",
+          "text_preview": "Marcus Aurelius died in a military camp on the Danube, far from his preferred li"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.8,
+          "trigger": "The painful knowledge that his successor will undo his work and that all achievement is impermanent",
+          "protected_from": "Despair about the futility of his efforts; rage at his son's rejection of his values; grief over the limits of his influence",
+          "text_preview": "Marcus Aurelius documented his failures and intentions honestly in the Meditatio"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.7,
+          "trigger": "Personal fear and despair",
+          "protected_from": "Awareness of powerlessness by converting personal dying into philosophical teaching",
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "grief from loss of children",
+          "protected_from": "overwhelming despair and loss of control",
+          "text_preview": "Marcus Aurelius experienced the loss of his children and used philosophical disc"
+        },
+        {
+          "period": "175 CE onward",
+          "strength": 0.5,
+          "trigger": "Grief and loss of Faustina",
+          "protected_from": "Raw, unstructured sorrow; channeled into public acts of protection for children and memorialization through writing",
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.7,
+          "trigger": "Inability to control Commodus's choices or preserve reforms through him",
+          "protected_from": "Powerlessness and frustration; channeled into intensified philosophical writing (the Meditations) as an alternative legacy",
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.85,
+          "trigger": "Inevitability of personal and institutional impermanence; failure to reform successor",
+          "protected_from": "Despair and meaninglessness arising from transience; confronting the futility of legacy",
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.85,
+          "trigger": "impending death and friends' grief",
+          "protected_from": "despair, the particular terror of personal annihilation, fear of meaninglessness",
+          "text_preview": "Marcus Aurelius instructed his grieving friends to focus on universal mortality "
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.6,
+          "trigger": "Unbearable grief and loss",
+          "protected_from": "Direct emotional experience; channeled into continued philosophical writing and military duty",
+          "text_preview": "Marcus Aurelius maintained equanimity in the face of military setbacks, politica"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.6,
+          "trigger": "emotional pain and frustration at gap between principle and practice",
+          "protected_from": "rage at the human condition, grief at inability to control outcomes",
+          "text_preview": "Marcus Aurelius practiced relentless evening self-examination testing his daily "
+        },
+        {
+          "period": "after 175 CE",
+          "strength": 0.6,
+          "trigger": "Grief over Faustina's death and longing for companionship",
+          "protected_from": "Acknowledgment of his own pain and isolation",
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "the pressure and responsibility of governance",
+          "protected_from": "anxiety about adequacy and limits, awareness of fallibility",
+          "text_preview": "Marcus Aurelius served as final court of appeal in the Roman judicial system, pe"
+        },
+        {
+          "period": "180",
+          "strength": 0.7,
+          "trigger": "Helplessness in changing Commodus's nature",
+          "protected_from": "Despair at the limits of paternal influence; channeled into the Meditations and philosophical reflection on duty",
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "physical suffering and psychological pressure",
+          "protected_from": "direct experience of pain and distress",
+          "text_preview": "Marcus Aurelius wrote the Meditations as a private philosophical journal during "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.7,
+          "trigger": "limitations on direct power to reshape society",
+          "protected_from": "frustration with the gap between ideal and achievable",
+          "text_preview": "Marcus acted on a cosmopolitan moral vision derived from the logos, treating pri"
+        },
+        {
+          "period": "145-170s",
+          "strength": 0.85,
+          "trigger": "Repeated child mortality and existential helplessness",
+          "protected_from": "Rage at the indifference of the cosmos; helplessness before biological fate",
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.65,
+          "trigger": "disappointment in Commodus and unresolved conflict with his son",
+          "protected_from": "despair over succession; focus instead channels into the military campaign itself, which becomes an outlet for his need for control and accomplishment",
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.6,
+          "trigger": "emotional distress and unresolved grief",
+          "protected_from": "despair; the collapse of meaning during suffering",
+          "text_preview": "Marcus developed and repeatedly practiced 'the view from above,' an imaginative "
+        },
+        {
+          "period": "165-180 CE",
+          "strength": 0.75,
+          "trigger": "grief from deaths of household members and friends during plague",
+          "protected_from": "rage, despair, and sense of powerlessness before mortality",
+          "text_preview": "Marcus endured deaths among household members and friends during the plague with"
+        },
+        {
+          "period": "149",
+          "strength": 0.85,
+          "trigger": "Death of twin sons and the lived grief of watching infants die",
+          "protected_from": "Overwhelming despair and loss of meaning; conversion of unbearable personal suffering into philosophical insight about impermanence",
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.7,
+          "trigger": "unresolved grief and self-doubt",
+          "protected_from": "despair about the adequacy of Stoicism; channeled into repeated philosophical writing and reflection in Meditations",
+          "text_preview": "Marcus experienced the death of a child and struggled to reconcile his philosoph"
+        },
+        {
+          "period": "136-138 CE",
+          "strength": 0.6,
+          "trigger": "frustration at interrupted studies and enforced imperial obligation",
+          "protected_from": "rage at Hadrian and the system; helplessness in the face of imposition",
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "169",
+          "strength": 0.7,
+          "trigger": "accumulated, unspeakable grief",
+          "protected_from": "despair and the dissolution of meaning; channels grief into the Meditations and the expansion of Stoic philosophical expression",
+          "text_preview": "Marcus lost his son Marcus Annius Verus Caesar at age seven in 169 during the Ma"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.6,
+          "trigger": "military burden and cosmic insignificance anxiety",
+          "protected_from": "rage at constraint, grief over wasted time, bitterness toward duty",
+          "text_preview": "Marcus managed an eight-year Danubian frontier war while maintaining that this m"
+        },
+        {
+          "period": "165-180 CE",
+          "strength": 0.65,
+          "trigger": "Helplessness in face of plague's mortality; personal attachment to imperial luxuries",
+          "protected_from": "Despair at the limits of imperial power; grief over loss of household members; resentment at forced sacrifice",
+          "text_preview": "Marcus responded to the plague by selling imperial furniture and artworks to fun"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.7,
+          "trigger": "The intractable nature of the Danubian frontier conflict",
+          "protected_from": "Despair about endless warfare, feelings of helplessness in military stalemate",
+          "text_preview": "Marcus settled Germanic tribes within the empire's borders, granting them land i"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.7,
+          "trigger": "physical decline (age 56, declining health) and interpersonal conflict with Commodus",
+          "protected_from": "awareness of mortality and failed parental influence",
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        },
+        {
+          "period": "121-135 CE",
+          "strength": 0.7,
+          "trigger": "Any impulse toward indulgence, comfort-seeking, or identification with peer pleasure-seeking",
+          "protected_from": "Shame, inadequacy, loss of control, or anxiety about moral worth",
+          "text_preview": "Marcus was a serious child who slept on the ground by choice, wore rough cloaks,"
+        },
+        {
+          "period": "124 CE",
+          "strength": 0.7,
+          "trigger": "unresolved grief and longing for the absent father",
+          "protected_from": "overwhelming despair by channeling loss into philosophical reflection and moral philosophy (later Meditations)",
+          "text_preview": "Marcus's father died when he was three years old, leaving only a vague impressio"
+        },
+        {
+          "period": "July 175",
+          "strength": 0.7,
+          "trigger": "anger at Cassius's betrayal, grief at loss of loyal soldiers in the rebellion",
+          "protected_from": "rage and desire for sadistic revenge, into commitment to philosophical virtue and ceremonial honour",
+          "text_preview": "Marcus's officers assassinated Avidius Cassius in July 175, three months after t"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.85,
+          "trigger": "physical deterioration and awareness of mortality",
+          "protected_from": "despair about aging, fear of irrelevance, confrontation with bodily limitation",
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        },
+        {
+          "period": "180 CE onwards",
+          "strength": 0.85,
+          "trigger": "Awareness of the impermanence of all achievements and the impossibility of ensuring successor virtue",
+          "protected_from": "Despair at the futility of effort; grief over inevitable loss of one's work",
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        },
+        {
+          "period": "April 175",
+          "strength": 0.65,
+          "trigger": "Rage and wounded pride at betrayal",
+          "protected_from": "Destructive impulse to respond with punitive fury; emotional dysregulation",
+          "text_preview": "Upon learning of Cassius's rebellion while on the Danube frontier, Marcus respon"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 13,
+      "triggers": [
+        "conflict between imperial duty (which requires continued work) and declining physical capacity",
+        "the demands of judicial role conflicting with philosophical ideals",
+        "conflict between his empathetic understanding of Commodus's desire for comfort and his determination to enforce duty",
+        "conflict between inner grief and outer duty",
+        "tension between engaged military commander and detached philosopher",
+        "the need to respond with gravity while feeling fear",
+        "need to perform dual role of philosopher and heir",
+        "conflict between duty (continue as emperor) and bodily reality (recovery impossible)",
+        "Conflict between his role as emperor and his identity as philosopher",
+        "The contradiction between his role as emperor (responsible for lasting change) and his philosophy (all is impermanent)",
+        "Need to attend games while maintaining moral integrity",
+        "need to continue as emperor and father while grieving",
+        "Conflict between duty as emperor/philosopher and authentic grief"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.68,
+      "span": "130-135 CE \u2192 140s-160s",
+      "instances": [
+        {
+          "period": "130-135 CE",
+          "strength": 0.7,
+          "trigger": "the need to respond with gravity while feeling fear",
+          "protected_from": "the awareness that his inner disturbance contradicts his public persona; emotional authenticity becomes compartmentalized",
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "144-175 CE",
+          "strength": 0.65,
+          "trigger": "need to continue as emperor and father while grieving",
+          "protected_from": "total psychological collapse by separating public duties from private sorrow",
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.5,
+          "trigger": "conflict between duty (continue as emperor) and bodily reality (recovery impossible)",
+          "protected_from": "irresolvable moral paralysis; separates the role from the body",
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.6,
+          "trigger": "The contradiction between his role as emperor (responsible for lasting change) and his philosophy (all is impermanent)",
+          "protected_from": "Paralysis and moral ambivalence; the tension between duty and detachment",
+          "text_preview": "Marcus Aurelius documented his failures and intentions honestly in the Meditatio"
+        },
+        {
+          "period": "180 CE",
+          "strength": 0.85,
+          "trigger": "Conflict between his role as emperor and his identity as philosopher",
+          "protected_from": "Cognitive dissonance between acceptance of death and refusal to accept failure",
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "conflict between imperial duty (which requires continued work) and declining physical capacity",
+          "protected_from": "despair about aging and mortality",
+          "text_preview": "Marcus Aurelius governed the Roman Empire while managing chronic pain through da"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.75,
+          "trigger": "Conflict between duty as emperor/philosopher and authentic grief",
+          "protected_from": "Public acknowledgment of emotional vulnerability that might undermine imperial authority or Stoic credibility",
+          "text_preview": "Marcus Aurelius maintained equanimity in the face of military setbacks, politica"
+        },
+        {
+          "period": "161-180 CE",
+          "strength": 0.7,
+          "trigger": "the demands of judicial role conflicting with philosophical ideals",
+          "protected_from": "recognition that philosophy cannot fully insulate him from the human cost of his decisions",
+          "text_preview": "Marcus Aurelius served as final court of appeal in the Roman judicial system, pe"
+        },
+        {
+          "period": "177-180",
+          "strength": 0.6,
+          "trigger": "conflict between his empathetic understanding of Commodus's desire for comfort and his determination to enforce duty",
+          "protected_from": "guilt over denying his son the comforts of Rome; ambivalence about whether his insistence on completing the campaign is wise or merely stubborn",
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "165-180 CE",
+          "strength": 0.8,
+          "trigger": "conflict between inner grief and outer duty",
+          "protected_from": "contradiction between role as emotionally distant philosopher-king and human vulnerability",
+          "text_preview": "Marcus endured deaths among household members and friends during the plague with"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.7,
+          "trigger": "need to perform dual role of philosopher and heir",
+          "protected_from": "integration of contradictory identities and values",
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "strength": 0.7,
+          "trigger": "tension between engaged military commander and detached philosopher",
+          "protected_from": "recognition that the two identities may be irreconcilable",
+          "text_preview": "Marcus managed an eight-year Danubian frontier war while maintaining that this m"
+        },
+        {
+          "period": "140s-160s",
+          "strength": 0.65,
+          "trigger": "Need to attend games while maintaining moral integrity",
+          "protected_from": "Full confrontation with his own complicity; separating public behavior (attendance) from private conviction (disgust)",
+          "text_preview": "Marcus was morally repulsed by the gladiatorial games as entertainment spectacle"
+        }
+      ]
+    },
+    {
+      "defense_type": "repression",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 2,
+      "triggers": [
+        "trauma of loss at age three",
+        "internal cost of emotional suppression"
+      ],
+      "strength_trend": "decreasing",
+      "avg_strength": 0.6,
+      "span": "165-180 CE \u2192 124 CE",
+      "instances": [
+        {
+          "period": "165-180 CE",
+          "strength": 0.7,
+          "trigger": "internal cost of emotional suppression",
+          "protected_from": "public acknowledgment of suffering; maintains image of philosophical mastery",
+          "text_preview": "Marcus endured deaths among household members and friends during the plague with"
+        },
+        {
+          "period": "124 CE",
+          "strength": 0.5,
+          "trigger": "trauma of loss at age three",
+          "protected_from": "detailed memory of the father, leaving only 'vague impressions' of kindness and gravity",
+          "text_preview": "Marcus's father died when he was three years old, leaving only a vague impressio"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "duty and form are more important than emotional expression",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "124-135 CE",
+          "confidence": 0.85,
+          "cognitive_kind": "value",
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "event": "reinforced",
+          "period": "124-135 CE",
+          "resistance": 0.9,
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        }
+      ],
+      "span": "124-135 CE \u2192 124-135 CE"
+    },
+    {
+      "belief": "rome's frontiers are fixed and permanent",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "166",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        },
+        {
+          "event": "challenged",
+          "period": "166",
+          "resistance": 0.95,
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        }
+      ],
+      "span": "166 \u2192 166"
+    },
+    {
+      "belief": "virtue can be taught through discipline, mentorship, and philosophical instruction",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "event": "challenged",
+          "period": "177-180",
+          "resistance": 0.9,
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        }
+      ],
+      "span": "177-180 \u2192 177-180"
+    },
+    {
+      "belief": "an emperor is responsible only for his own virtue, not for outcomes beyond his control",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus Aurelius faced a profound philosophical crisis: whether to override natur"
+        },
+        {
+          "event": "challenged",
+          "period": "177-180",
+          "resistance": 0.8,
+          "text_preview": "Marcus Aurelius faced a profound philosophical crisis: whether to override natur"
+        }
+      ],
+      "span": "177-180 \u2192 177-180"
+    },
+    {
+      "belief": "virtue can be taught through philosophical discipline and reason",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "180",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "event": "challenged",
+          "period": "180",
+          "resistance": 0.9,
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        }
+      ],
+      "span": "180 \u2192 180"
+    },
+    {
+      "belief": "all rational beings share in the logos, the universal reason that governs the cosmos",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "c. 161-180 CE",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus acted on a cosmopolitan moral vision derived from the logos, treating pri"
+        },
+        {
+          "event": "extraction",
+          "period": "c. 161-180 CE",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus managed an eight-year Danubian frontier war while maintaining that this m"
+        }
+      ],
+      "span": "c. 161-180 CE \u2192 c. 161-180 CE"
+    },
+    {
+      "belief": "the distinction between roman and barbarian, slave and emperor, is convention, not truth",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "c. 161-180 CE",
+          "confidence": 0.9,
+          "cognitive_kind": "inference",
+          "text_preview": "Marcus acted on a cosmopolitan moral vision derived from the logos, treating pri"
+        },
+        {
+          "event": "extraction",
+          "period": "c. 161-180 CE",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "Marcus managed an eight-year Danubian frontier war while maintaining that this m"
+        }
+      ],
+      "span": "c. 161-180 CE \u2192 c. 161-180 CE"
+    },
+    {
+      "belief": "values cannot be taught to someone who does not want them",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "event": "reinforced",
+          "period": "177-180",
+          "resistance": 0.9,
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.8,
+          "cognitive_kind": "inference",
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        }
+      ],
+      "span": "177-180 \u2192 177-180"
+    },
+    {
+      "belief": "loss is nothing else but change, and change is nature's delight",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "149",
+          "confidence": 0.8,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        },
+        {
+          "event": "extraction",
+          "period": "169",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus lost his son Marcus Annius Verus Caesar at age seven in 169 during the Ma"
+        }
+      ],
+      "span": "149 \u2192 169"
+    },
+    {
+      "belief": "imperial power is fundamentally opposed to philosophical contemplation",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "136-138 CE",
+          "confidence": 0.75,
+          "cognitive_kind": "assumption",
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "event": "challenged",
+          "period": "136-138 CE",
+          "resistance": 0.5,
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        }
+      ],
+      "span": "136-138 CE \u2192 136-138 CE"
+    },
+    {
+      "belief": "self-mastery is the only reliable protection against moral corruption",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "138 CE",
+          "confidence": 0.95,
+          "cognitive_kind": "value",
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        },
+        {
+          "event": "reinforced",
+          "period": "138 CE",
+          "resistance": 0.9,
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        }
+      ],
+      "span": "138 CE \u2192 138 CE"
+    },
+    {
+      "belief": "material possessions are indifferents; their virtue lies in rational deployment for the common good",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "165-180 CE",
+          "confidence": 0.8,
+          "cognitive_kind": "value",
+          "text_preview": "Marcus responded to the plague by selling imperial furniture and artworks to fun"
+        },
+        {
+          "event": "reinforced",
+          "period": "165-180 CE",
+          "resistance": 0.8,
+          "text_preview": "Marcus responded to the plague by selling imperial furniture and artworks to fun"
+        }
+      ],
+      "span": "165-180 CE \u2192 165-180 CE"
+    },
+    {
+      "belief": "you must finish what you started",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        },
+        {
+          "event": "reinforced",
+          "period": "177-180",
+          "resistance": 0.9,
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        }
+      ],
+      "span": "177-180 \u2192 177-180"
+    },
+    {
+      "belief": "duty to the state and empire supersedes personal physical comfort or health preservation",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177-180",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        },
+        {
+          "event": "reinforced",
+          "period": "177-180",
+          "resistance": 0.9,
+          "text_preview": "Marcus, in declining health at fifty-six, persisted in executing an ambitious th"
+        }
+      ],
+      "span": "177-180 \u2192 177-180"
+    },
+    {
+      "belief": "you finish what you start \u2014 abandoning incomplete work is a betrayal of those who have fought and died for it",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "177",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        },
+        {
+          "event": "reinforced",
+          "period": "177",
+          "resistance": 0.9,
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        }
+      ],
+      "span": "177 \u2192 177"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "grandfather",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "124-135 CE \u2192 early childhood (approximate: age 3-6)",
+      "points": [
+        {
+          "period": "124-135 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Following his father's death, Marcus was raised in his grandfather's household, "
+        },
+        {
+          "period": "124-135 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus's grandfather taught him that a man's worth is measured not by what he fe"
+        },
+        {
+          "period": "early childhood (approximate: age 3-6)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "psychology-and-identity",
+          "text_preview": "The loss of his father in early childhood created a foundational paradox: emotio"
+        }
+      ]
+    },
+    {
+      "other_agent": "Hadrian",
+      "trajectory_type": "relationship",
+      "interactions": 15,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "stable",
+      "span": "130-135 CE \u2192 138\u2013161 CE",
+      "points": [
+        {
+          "period": "130-135 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "136-138 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "138 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        },
+        {
+          "period": "138 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Marcus resolved privately that he would master his own responses to external cir"
+        },
+        {
+          "period": "136-138 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hadrian's succession plan\u2014initially vesting hope in the dissolute and incompeten"
+        },
+        {
+          "period": "2nd century CE (Hadrian's reign, ca. 117-138 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "psychology-and-identity",
+          "text_preview": "Hadrian's nickname 'Verissimus' (the most truthful) locked Marcus into a perform"
+        },
+        {
+          "period": "2nd century CE (Hadrian's reign 117\u2013138 CE, Marcus Aurelius's succession 161 CE)",
+          "quality": "AMBIVALENT",
+          "trust_trajectory": "stable",
+          "domain": "governance and philosophy",
+          "text_preview": "The paradox of Hadrian's succession: by selecting an adopted heir based on virtu"
+        },
+        {
+          "period": "138 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "pedagogy and philosophy",
+          "text_preview": "At Hadrian's death in 138 CE on the Palatine Hill, the dying emperor experienced"
+        },
+        {
+          "period": "121-138 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "biographical-context",
+          "text_preview": "During Hadrian's reign (121-138), Rome radiates as stable intellectual capital a"
+        },
+        {
+          "period": "~161 CE (marked by loss of twin sons; broader context spans Antoninus's reign ~138-161 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "psychology and family relations",
+          "text_preview": "A defining psychological tension characterized Titus Aurelius Antoninus's experi"
+        },
+        {
+          "period": "2nd century CE (during Hadrian's reign, 117-138 CE)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "political-history",
+          "text_preview": "During his service to Hadrian in Senate and administrative roles, Marcus's grand"
+        },
+        {
+          "period": "c. 136 CE (Hadrian's designation of Commodus as successor)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "psychology-of-power",
+          "text_preview": "Lucius Ceionius Commodus experienced designation as Hadrian's successor as a par"
+        },
+        {
+          "period": "120-136 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "emotional-psychology",
+          "text_preview": "During 120-136 CE under Hadrian's favor, Lucius Ceionius Commodus experienced el"
+        },
+        {
+          "period": "120-180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "psychological_development",
+          "text_preview": "During adolescence (120-140), philosophy began amid uncertainty and inherited du"
+        },
+        {
+          "period": "138\u2013161 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "institutional sentiment",
+          "text_preview": "During 138-161, the Senate invested institutional hope in Hadrian's succession p"
+        }
+      ]
+    },
+    {
+      "other_agent": "Marcus Annius Verus (grandfather)",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "124-135 CE \u2192 Marcus Aurelius's childhood (c. 121-130 CE)",
+      "points": [
+        {
+          "period": "124-135 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Marcus's grandfather served as his primary emotional anchor after his father's d"
+        },
+        {
+          "period": "childhood/adolescence (before Marcus Aurelius ascended to throne in 161 CE)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "philosophical-formation",
+          "text_preview": "Marcus's grandfather modeled the principle that personal worth derives from cons"
+        },
+        {
+          "period": "childhood, following paternal death (likely early 2nd century CE, Roman Imperial period)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "psychological-formation",
+          "text_preview": "The ordered household and stoic discipline provided by Marcus's grandfather afte"
+        },
+        {
+          "period": "Marcus Aurelius's childhood (c. 121-130 CE)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relational-philosophy",
+          "text_preview": "Marcus's grandfather served simultaneously as emotional stabilizer and philosoph"
+        }
+      ]
+    },
+    {
+      "other_agent": "Epictetus",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "136-138 CE \u2192 Later reign of Marcus Aurelius (c. 170-180 CE)",
+      "points": [
+        {
+          "period": "136-138 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus's philosophical studies, particularly his engagement with Epictetus, led "
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius discovered in Epictetus's slave philosophy\u2014forged from absolute "
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius conceptualized the Meditations as a lifelong concentration pract"
+        },
+        {
+          "period": "Later reign of Marcus Aurelius (c. 170-180 CE)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "philosophy and self-knowledge",
+          "text_preview": "Marcus's turn to Epictetus and Stoicism reveals an intuitive recognition of his "
+        }
+      ]
+    },
+    {
+      "other_agent": "Antoninus Pius",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "c. 138-161 CE \u2192 138-161 CE (Antoninus Pius); implicit future (Marcus Aurelius)",
+      "points": [
+        {
+          "period": "c. 138-161 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Marcus observed Antoninus Pius governing with calm competence, restraint in warf"
+        },
+        {
+          "period": "140s-150s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "During Antoninus Pius's reign, Marcus performed administrative duties as quaesto"
+        },
+        {
+          "period": "140s-160s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "161 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Antoninus Pius died on 7 March 161, his last word 'equanimity' \u2014 a model that cr"
+        },
+        {
+          "period": "138-161 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "biographical-context",
+          "text_preview": "The reign of Pius (138-161) establishes Rome as orderly seat of succession. Marc"
+        },
+        {
+          "period": "161 CE (year of Antoninus Pius's death)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "paternal influence and moral transmission",
+          "text_preview": "Antoninus Pius's deathbed utterance of 'equanimity' functioned as crystallized m"
+        },
+        {
+          "period": "138-161 CE (Antoninus Pius); implicit future (Marcus Aurelius)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "generational succession and imperial conditions",
+          "text_preview": "A generational philosophical shift emerges: Antoninus Pius perfected governance "
+        }
+      ]
+    },
+    {
+      "other_agent": "Marcus Cornelius Fronto",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "c. 145-170 CE \u2192 c. 140-155 CE",
+      "points": [
+        {
+          "period": "c. 145-170 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Marcus Cornelius Fronto became Marcus's tutor in rhetoric and his first signific"
+        },
+        {
+          "period": "c. 140-155 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Marcus received formal education from the finest teachers available, including M"
+        }
+      ]
+    },
+    {
+      "other_agent": "Junius Rusticus",
+      "trajectory_type": "relationship",
+      "interactions": 3,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "c. 150-155 CE \u2192 c. 150-170 CE",
+      "points": [
+        {
+          "period": "c. 150-155 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Junius Rusticus gave Marcus a copy of the Discourses of Epictetus, exposing him "
+        },
+        {
+          "period": "c. 150-170 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Marcus encountered Junius Rusticus, a blunt, austere Stoic philosopher unimpress"
+        },
+        {
+          "period": "c. 150-170 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Junius Rusticus taught Marcus that virtue was not a natural state but an ongoing"
+        }
+      ]
+    },
+    {
+      "other_agent": "Marcus",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "c. 155-160 CE \u2192 2nd century CE (Antonine period)",
+      "points": [
+        {
+          "period": "c. 155-160 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Marcus's shift from rhetoric toward philosophy created emotional pain in his rel"
+        },
+        {
+          "period": "2nd century CE (Marcus Aurelius reign)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "philosophical_methodology",
+          "text_preview": "Marcus's refusal to shield himself from impermanence\u2014processing mortality, grief"
+        },
+        {
+          "period": "130-138 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "psychological and historical",
+          "text_preview": "During 130-138 CE, Hadrian's later years were marked by physical decline and suc"
+        },
+        {
+          "period": "2nd century CE (Antonine period)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "power_and_agency",
+          "text_preview": "Faustina's primary form of agency was presence itself\u2014showing up physically and "
+        }
+      ]
+    },
+    {
+      "other_agent": "Faustina the Younger",
+      "trajectory_type": "relationship",
+      "interactions": 7,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "145 \u2192 144-175 CE",
+      "points": [
+        {
+          "period": "145",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Marcus married Faustina the Younger in 145 in a politically arranged marriage fo"
+        },
+        {
+          "period": "149",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        },
+        {
+          "period": "after 175 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable (unchanging because she is deceased, but the bond is idealized and permanent)",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "175 CE onward",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "144-175 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "144-175 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Marcus Aurelius and Faustina the Younger transitioned together from the quiet co"
+        },
+        {
+          "period": "144-175 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius valued Faustina the Younger's presence in his life\u2014whether motiv"
+        }
+      ]
+    },
+    {
+      "other_agent": "Faustina",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "145-170s \u2192 post-162 CE (after Faustina's death)",
+      "points": [
+        {
+          "period": "145-170s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        },
+        {
+          "period": "Winter 175\u2013176",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Faustina died in winter 175\u2013176 during Marcus's journey east to Cappadocia, in t"
+        },
+        {
+          "period": "Post-175",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Marcus recorded in the Meditations his gratitude for 'a wife who was obedient, a"
+        },
+        {
+          "period": "175\u2013176",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Marcus's marriage to Faustina experienced persistent public rumour regarding her"
+        },
+        {
+          "period": "post-162 CE (after Faustina's death)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationships_and_family",
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina's death, suggesting continued "
+        }
+      ]
+    },
+    {
+      "other_agent": "Lucius Verus",
+      "trajectory_type": "relationship",
+      "interactions": 8,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "declining",
+      "span": "140s-160s \u2192 165-169 CE",
+      "points": [
+        {
+          "period": "140s-160s",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Marcus maintained a cordial but distant relationship with his adoptive brother a"
+        },
+        {
+          "period": "161 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Marcus became emperor at age thirty-nine and immediately elevated Lucius Verus t"
+        },
+        {
+          "period": "161 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus demonstrated a reluctance to claim more power than he believed he was ent"
+        },
+        {
+          "period": "161-162 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Marcus sent Lucius Verus east to command the counter-campaign against the Parthi"
+        },
+        {
+          "period": "165 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Marcus demonstrated that he did not keep score of credit and would not humiliate"
+        },
+        {
+          "period": "169",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable (now terminated by death)",
+          "domain": "experience",
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "169",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing (before death); terminated at death",
+          "domain": "relationship",
+          "text_preview": "Marcus grieved quietly at Verus's death, recognizing that while he had not loved"
+        },
+        {
+          "period": "165-169 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "crisis-management",
+          "text_preview": "The Antonine Plague (165-169 CE) exposes Rome's mortality and vulnerability to c"
+        }
+      ]
+    },
+    {
+      "other_agent": "philosophy (Stoicism)",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "stable",
+      "span": "161-180 CE \u2192 161-180 CE",
+      "points": [
+        {
+          "period": "161-180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "The repetitive structure of the Meditations suggests Marcus Aurelius struggled t"
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius grappled with whether his philosophical discipline represented g"
+        }
+      ]
+    },
+    {
+      "other_agent": "Avidius Cassius",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "April 175 \u2192 July 175",
+      "points": [
+        {
+          "period": "April 175",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Avidius Cassius, Marcus's trusted general and governor of Syria, declared himsel"
+        },
+        {
+          "period": "July 175",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus's officers assassinated Avidius Cassius in July 175, three months after t"
+        }
+      ]
+    },
+    {
+      "other_agent": "Cassius",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "April 175 \u2192 170-176 CE (mid-campaign period)",
+      "points": [
+        {
+          "period": "April 175",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Upon learning of Cassius's rebellion while on the Danube frontier, Marcus respon"
+        },
+        {
+          "period": "170-176 CE (mid-campaign period)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "leadership_under_crisis",
+          "text_preview": "During the mid-campaign period (170-176 CE), Marcus learned of Cassius's rebelli"
+        }
+      ]
+    },
+    {
+      "other_agent": "Marcus Aurelius",
+      "trajectory_type": "relationship",
+      "interactions": 14,
+      "overall_quality": "MIXED",
+      "trust_direction": "stable",
+      "span": "161-175 CE \u2192 contemporary (analysis of historical text)",
+      "points": [
+        {
+          "period": "161-175 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "post-175 CE historiography",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Ancient sources, particularly the Historia Augusta, made formulaic accusations o"
+        },
+        {
+          "period": "161",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius was born in 161 as the only surviving male child of Marcus Aurel"
+        },
+        {
+          "period": "177",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Commodus was elevated to Augustus at age fifteen in 177, becoming co-emperor wit"
+        },
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Upon Marcus Aurelius's death, Commodus immediately abandoned the Danubian campai"
+        },
+        {
+          "period": "2nd century CE (Hadrian's reign 117-138 CE; Marcus Aurelius succeeded indirectly ~161 CE)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "legacy and historical impact",
+          "text_preview": "Hadrian's greatest legacy transcended his architectural monuments (Pantheon, Had"
+        },
+        {
+          "period": "2nd century CE (Antonine period)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "psychology, political theory",
+          "text_preview": "Lucius Verus's historical significance derives paradoxically from limitation rat"
+        },
+        {
+          "period": "Second century CE (Parthian War campaign, circa 162-166 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "military history, psychology",
+          "text_preview": "The Parthian campaign represented Lucius Verus's attempt to escape the shadow of"
+        },
+        {
+          "period": "Antonine period (161-180 CE, reign of Marcus Aurelius and Lucius Verus as co-emperors)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "political psychology, imperial dynamics",
+          "text_preview": "Marcus Aurelius's forbearance toward Lucius Verus\u2014his refusal to humiliate or fo"
+        },
+        {
+          "period": "169 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "biography, historical psychology",
+          "text_preview": "Lucius Verus's death in 169 CE while in transit alongside Marcus Aurelius repres"
+        },
+        {
+          "period": "145-180 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "personal_development",
+          "text_preview": "The transition from Antoninus Pius's quiet reign (145-161) to Marcus Aurelius's "
+        },
+        {
+          "period": "169-180 CE",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "imperial-administration",
+          "text_preview": "During 169-180 CE, Rome becomes a distant administrative center managed without "
+        },
+        {
+          "period": "childhood and adolescence (pre-accession)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "family dynamics, psychology, governance",
+          "text_preview": "Commodus was shaped by intense pressure to meet inherited expectations and gain "
+        },
+        {
+          "period": "contemporary (analysis of historical text)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "philosophical_practice",
+          "text_preview": "The goal of emotional equanimity through cosmological perspective functions as a"
+        }
+      ]
+    },
+    {
+      "other_agent": "Commodus",
+      "trajectory_type": "relationship",
+      "interactions": 19,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "180 \u2192 Later years of Marcus Aurelius's reign (approxim. 170\u2013180 CE)",
+      "points": [
+        {
+          "period": "180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "161-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Marcus Aurelius could not bring himself to disinherit his biological son Commodu"
+        },
+        {
+          "period": "177",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Marcus and Commodus clashed fundamentally over values: Marcus believed in finish"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Marcus reflected that despite twelve of the last fourteen years on the frontier\u2014"
+        },
+        {
+          "period": "177-180",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Marcus learned through his experience with Commodus that personal values could n"
+        },
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius attempted to realize Plato's ideal of philosopher-kings through "
+        },
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "161-180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius grappled with the impermanence of his political achievements and"
+        },
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Commodus succeeded Marcus Aurelius but dismantled his father's reforms through d"
+        },
+        {
+          "period": "180 CE onwards",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        },
+        {
+          "period": "2nd century CE (reign of Marcus Aurelius, 161-180 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "political philosophy and self-understanding",
+          "text_preview": "Marcus Aurelius inhabited a profound and unresolvable contradiction: he possesse"
+        },
+        {
+          "period": "Later years of Marcus Aurelius's reign (approxim. 170\u2013180 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "governance, family dynamics, psychology",
+          "text_preview": "During his reign as emperor-philosopher, Marcus Aurelius experienced sustained c"
+        }
+      ]
+    },
+    {
+      "other_agent": "Rome",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "180 CE \u2192 Classical Roman Imperial period (inferred)",
+      "points": [
+        {
+          "period": "180 CE",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        },
+        {
+          "period": "Classical Roman Imperial period (inferred)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "political-philosophy",
+          "text_preview": "Rome functions as both crucible and stage for virtue\u2014a place where leaders are s"
+        }
+      ]
+    },
+    {
+      "other_agent": "soldiers",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "168-180 CE \u2192 168-180 CE",
+      "points": [
+        {
+          "period": "168-180 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Marcus Aurelius commanded soldiers for twelve years, sharing their camps, food, "
+        },
+        {
+          "period": "168-180 CE",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Marcus Aurelius was not a great general, but a commander whose soldiers trusted "
+        }
+      ]
+    },
+    {
+      "other_agent": "Senate",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "growing",
+      "span": "2nd century CE (Hadrian's reign, c. 117-138 CE) \u2192 2nd century CE (Marcus Aurelius reign, 161-180 CE)",
+      "points": [
+        {
+          "period": "2nd century CE (Hadrian's reign, c. 117-138 CE)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "imperial_politics",
+          "text_preview": "The Imperial Succession Plan functioned as a contested object of authority\u2014initi"
+        },
+        {
+          "period": "2nd century CE (Marcus Aurelius reign, 161-180 CE)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "imperial-Senate relations",
+          "text_preview": "Marcus Aurelius's collaborative relationship with the Senate appears rooted in h"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "Marcus Aurelius",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "post-175 CE historiography \u2192 180 CE onwards",
+      "points": [
+        {
+          "period": "post-175 CE historiography",
+          "attribution": "The passage does not directly attribute thoughts to Marcus about these accusations; his response is unknown",
+          "accuracy": "unknown",
+          "confidence": 0.3,
+          "text_preview": "Ancient sources, particularly the Historia Augusta, made formulaic accusations o"
+        },
+        {
+          "period": "161-175 CE",
+          "attribution": "Faustina likely believed that Marcus valued her presence and would want her with him, even if he could not articulate why.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "161-175 CE",
+          "attribution": "Marcus may have believed that Faustina's grief about their children's deaths was excessive or irrational, a failure of Stoic discipline.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Faustina the Younger accompanied Marcus Aurelius on military campaigns not from "
+        },
+        {
+          "period": "c. 140-155 CE",
+          "attribution": "Marcus believes Fronto sees him as a whole person \u2014 not merely Caesar-in-training, but a unique individual worthy of personal connection",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus received formal education from the finest teachers available, including M"
+        },
+        {
+          "period": "180 CE onwards",
+          "attribution": "Marcus was philosophically prepared for and accepted the impermanence of his achievements; he did not expect his successor to inherit his virtue",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        }
+      ]
+    },
+    {
+      "target": "Antoninus Pius",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "161 CE \u2192 c. 138-161 CE",
+      "points": [
+        {
+          "period": "161 CE",
+          "attribution": "He achieved perfect integration of principle and action; he faced death not with fear but with the fulfillment of having lived well; his final composure reflected no struggle but natural completion.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Antoninus Pius died on 7 March 161, his last word 'equanimity' \u2014 a model that cr"
+        },
+        {
+          "period": "140s-150s",
+          "attribution": "Antoninus expects his heir to perform administrative duties with competence and without public display of boredom.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "During Antoninus Pius's reign, Marcus performed administrative duties as quaesto"
+        },
+        {
+          "period": "161 CE",
+          "attribution": "Antoninus Pius's dying word 'equanimity' crystallizes the belief that composure and duty define a good life",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Marcus became emperor at age thirty-nine and immediately elevated Lucius Verus t"
+        },
+        {
+          "period": "140s-160s",
+          "attribution": "Antoninus expects the heir to attend entertainments, finds them acceptable, and would view public condemnation as disrespect or betrayal",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "c. 138-161 CE",
+          "attribution": "Antoninus possesses genuine inner freedom from vanity and pride; his modesty reflects authentic virtue, not performance",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus observed Antoninus Pius governing with calm competence, restraint in warf"
+        }
+      ]
+    },
+    {
+      "target": "Avidius Cassius",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "April 175 \u2192 July 175",
+      "points": [
+        {
+          "period": "April 175",
+          "attribution": "Cassius believed or feigned belief that Marcus was dead, and saw an opportunity to seize power that the empire required; he may have believed his claim was legitimate given the emergency delegation.",
+          "accuracy": "partially accurate (the false report and delegation are documented; true motivation is opaque)",
+          "confidence": 0.6,
+          "text_preview": "Avidius Cassius, Marcus's trusted general and governor of Syria, declared himsel"
+        },
+        {
+          "period": "July 175",
+          "attribution": "Cassius was driven by ambition and believed he could wrest control of the empire from Marcus; he may have underestimated Marcus's support among key factions",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Marcus's officers assassinated Avidius Cassius in July 175, three months after t"
+        }
+      ]
+    },
+    {
+      "target": "Faustina",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "April 175 \u2192 145-170s",
+      "points": [
+        {
+          "period": "April 175",
+          "attribution": "Some sources attribute to Faustina the belief that Marcus was dying and that she encouraged Cassius to protect her children and secure a protector.",
+          "accuracy": "unknown (passage states evidence is inconclusive)",
+          "confidence": 0.4,
+          "text_preview": "Avidius Cassius, Marcus's trusted general and governor of Syria, declared himsel"
+        },
+        {
+          "period": "Winter 175\u2013176",
+          "attribution": "She was obedient, affectionate, and artless; possibly she encouraged Cassius out of fear for Marcus's life, not malice",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Faustina died in winter 175\u2013176 during Marcus's journey east to Cappadocia, in t"
+        },
+        {
+          "period": "145-170s",
+          "attribution": "She too grieves the loss of eight children; she understands the inevitability of high child mortality in this era",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Marcus bore six surviving children out of at least fourteen births with Faustina"
+        }
+      ]
+    },
+    {
+      "target": "Hadrian",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "stable",
+      "span": "130-135 CE \u2192 138 CE",
+      "points": [
+        {
+          "period": "130-135 CE",
+          "attribution": "The emperor is deliberately measuring me for a future role; this is not affection but instrumental selection; he sees my gravity and truthfulness as assets to empire.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Emperor Hadrian noticed Marcus's gravity and nicknamed him 'Verissimus' (the mos"
+        },
+        {
+          "period": "136-138 CE",
+          "attribution": "Hadrian is acting out of desperation, not rational principle; he abandoned Lucius when his unfitness became undeniable, and now grasps at Marcus as a more palatable choice.",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Hadrian's succession plan\u2014initially vesting hope in the dissolute and incompeten"
+        },
+        {
+          "period": "136-138 CE",
+          "attribution": "Hadrian is acting from desperation and reasonable political calculation\u2014he sees Marcus as capable and philosophically trained, thus suitable for the empire, and is trying to ensure a good succession despite his terminal illness",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "136-138 CE",
+          "attribution": "Hadrian's cruelty in his final days stems from the corrosive effects of prolonged suffering that strip away self-control, not from his true character",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Marcus learned of his adoption as Hadrian's intended successor at age sixteen, t"
+        },
+        {
+          "period": "138 CE",
+          "attribution": "Hadrian believed that his pain justified cruelty and that escape through death was preferable to suffering; he lost sight of virtue as a source of meaning beyond pleasure and pain",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Marcus moved into Hadrian's palace on the Palatine Hill and witnessed the dying "
+        }
+      ]
+    },
+    {
+      "target": "Germanic tribes",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "166 \u2192 c. 161-180 CE",
+      "points": [
+        {
+          "period": "166",
+          "attribution": "They make independent strategic decisions; they have agency and will; they have 'changed their minds' about accepting Roman dominance",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Germanic tribes crossed the Danube in force in 166, penetrating deep into Roman "
+        },
+        {
+          "period": "c. 161-180 CE",
+          "attribution": "They are capable of integration into Roman structures through mutual obligation, recognizing their rationality and potential loyalty",
+          "accuracy": "partially accurate",
+          "confidence": 0.6,
+          "text_preview": "Marcus acted on a cosmopolitan moral vision derived from the logos, treating pri"
+        },
+        {
+          "period": "c. 161-180 CE",
+          "attribution": "They are rational beings capable of understanding a mutually beneficial arrangement; they can be integrated as subjects rather than permanently enslaved or expelled",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus settled Germanic tribes within the empire's borders, granting them land i"
+        }
+      ]
+    },
+    {
+      "target": "Commodus",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 16,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "180 CE \u2192 180 CE onwards",
+      "points": [
+        {
+          "period": "180 CE",
+          "attribution": "He is unready for the empire, unformed, and I cannot shape him further",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "In his final days, Marcus Aurelius summoned advisors and commended Commodus to t"
+        },
+        {
+          "period": "161-180 CE",
+          "attribution": "Lacked philosophical commitment and possessed no interest in Marcus's governing principles; not ideologically opposed but simply indifferent",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus Aurelius attempted to realize Plato's ideal of philosopher-kings through "
+        },
+        {
+          "period": "177-180",
+          "attribution": "Commodus is resistant to virtue, lacks genuine discipline, and may be incapable of or unwilling to internalize philosophical principles",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        },
+        {
+          "period": "180 CE",
+          "attribution": "My successor will interpret my death as either a failure to protect him or a final lesson in Stoic composure",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Marcus Aurelius died at age 58 in Vindobona during the third year of the second "
+        },
+        {
+          "period": "161-180 CE",
+          "attribution": "Commodus lacks the philosophical training and personal discipline to inherit or reproduce Marcus's values; he is disinterested rather than ideologically opposed",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus Aurelius documented his failures and intentions honestly in the Meditatio"
+        },
+        {
+          "period": "180 CE",
+          "attribution": "He will abandon the Danubian campaign, make peace on bad terms, and rule with incompetence and cruelty",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Marcus Aurelius experienced deep fear in his final days\u2014not of death itself, but"
+        },
+        {
+          "period": "180 CE",
+          "attribution": "He lacks the intellectual temperament or interest in philosophy to understand or value his father's reforms; he may be indifferent or hostile to abstract virtue",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus Aurelius failed to form his son Commodus to inherit his philosophical val"
+        },
+        {
+          "period": "161-180 CE",
+          "attribution": "Lacks philosophical training, discipline, and commitment; possesses disinterest rather than principled opposition",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        },
+        {
+          "period": "180",
+          "attribution": "Commodus understands what Marcus is offering (the examined life, philosophical discipline, duty) and deliberately chooses not to want it, rather than lacking the capacity to understand",
+          "accuracy": "unknown",
+          "confidence": 0.65,
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "180",
+          "attribution": "Commodus is 'shrewd enough to manage palace politics' and therefore has the intelligence to grasp philosophical reasoning, but lacks the motivation or character to embrace it",
+          "accuracy": "partially-accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus Aurelius ultimately chose to designate Commodus as his heir despite suspe"
+        },
+        {
+          "period": "177-180",
+          "attribution": "He wants to return to Rome because he is drawn to the comforts of the capital and does not understand or value the duty to complete the military campaign",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "177-180",
+          "attribution": "He resents being kept from Rome and performs his assigned duties with minimal enthusiasm as a form of passive resistance",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "177-180",
+          "attribution": "He does not want to learn the values that Marcus is trying to teach him \u2014 specifically, the value of finishing what one starts",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus continued attempting to train his son Commodus in the responsibilities of"
+        },
+        {
+          "period": "177-180",
+          "attribution": "He wants to return to Rome for pleasure and comfort rather than serve his duty as co-emperor and military leader; he lacks the character discipline required for imperial responsibility",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus spent three years methodically building military infrastructure\u2014road netw"
+        },
+        {
+          "period": "177",
+          "attribution": "He wants to return to Rome where pleasures await; he resents military duties; he would rather delegate work he dislikes than complete it; he lacks understanding of duty-bound commitment",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        },
+        {
+          "period": "180 CE onwards",
+          "attribution": "Commodus lacked philosophical training and commitment; he dismantled Marcus's work through disinterest rather than principled opposition\u2014he never possessed the qualities Marcus valued",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "The survival of Marcus Aurelius's Meditations transformed his historical legacy "
+        }
+      ]
+    },
+    {
+      "target": "Lucius Verus",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "169 \u2192 161-162 CE",
+      "points": [
+        {
+          "period": "169",
+          "attribution": "Verus understood the specific loneliness of the imperial position in a way no other person could; he served as a steady, non-judgmental companion to Marcus",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "161 CE",
+          "attribution": "Verus will accept and perform adequately in a co-emperor role, even though he is reluctant and may lack full military competence",
+          "accuracy": "partially accurate",
+          "confidence": 0.6,
+          "text_preview": "Marcus became emperor at age thirty-nine and immediately elevated Lucius Verus t"
+        },
+        {
+          "period": "140s-160s",
+          "attribution": "He genuinely enjoys these entertainments and cannot understand or sympathize with my moral objections",
+          "accuracy": "likely",
+          "confidence": 0.7,
+          "text_preview": "Marcus found the court entertainments\u2014gladiatorial games, chariot races, elabora"
+        },
+        {
+          "period": "161-162 CE",
+          "attribution": "Verus will accept the command reluctantly because he is aware that his co-emperor status lacks a military justification, and that he is being given this opportunity partly to legitimize his position",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus sent Lucius Verus east to command the counter-campaign against the Parthi"
+        }
+      ]
+    },
+    {
+      "target": "Marcus Aurelius (self-attribution)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "169 \u2192 177-180",
+      "points": [
+        {
+          "period": "169",
+          "attribution": "Marcus believes he now has no one to whom he can speak without being aware that the other person is also a subject and therefore cannot be a true equal",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Lucius Verus died in January 169, apparently of a stroke while travelling with M"
+        },
+        {
+          "period": "177-180",
+          "attribution": "I have failed as a mentor and my philosophical teachings are insufficient to transform character",
+          "accuracy": "inaccurate",
+          "confidence": 0.7,
+          "text_preview": "Marcus Aurelius attempted to teach Commodus virtue, discipline, and philosophica"
+        }
+      ]
+    },
+    {
+      "target": "Faustina the Younger",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 5,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "144-175 CE \u2192 149",
+      "points": [
+        {
+          "period": "144-175 CE",
+          "attribution": "She shares in my grief and understands the weight of repeated loss; we are bound by this sorrow",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Marcus Aurelius and Faustina the Younger endured the loss of at least fourteen c"
+        },
+        {
+          "period": "175 CE onward",
+          "attribution": "She chose to accompany him on campaign from some combination of love, political calculation, or inability to separate herself from the center of power; her motivation is ultimately unknowable",
+          "accuracy": "unknown",
+          "confidence": 0.4,
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "175 CE onward",
+          "attribution": "She grieved without philosophical framework, fully and directly, unable to reframe loss as Marcus did through Stoicism",
+          "accuracy": "inaccurate or unknown",
+          "confidence": 0.5,
+          "text_preview": "Marcus Aurelius expressed gratitude, tenderness, and protectiveness toward Faust"
+        },
+        {
+          "period": "after 175 CE",
+          "attribution": "She was deeply loved and irreplaceable; Marcus Aurelius believes she would not wish him to remarry",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Marcus Aurelius refused remarriage after Faustina the Younger's death, stating h"
+        },
+        {
+          "period": "149",
+          "attribution": "She too experienced grief at the deaths of her children and bore the biological burden of repeated pregnancies and losses",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Marcus experienced the death of twin sons Titus Aurelius Antoninus and Tiberius "
+        }
+      ]
+    },
+    {
+      "target": "Plato",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "161-180 CE \u2192 161-180 CE",
+      "points": [
+        {
+          "period": "161-180 CE",
+          "attribution": "Believed that the ideal state required rulers trained in philosophy to perceive and enact the Good",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Marcus Aurelius attempted to realize Plato's ideal of philosopher-kings through "
+        },
+        {
+          "period": "161-180 CE",
+          "attribution": "Believed that philosophical training equipped rulers to perceive the Good and govern accordingly",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Marcus Aurelius governed as a philosopher-king, bringing philosophical training "
+        }
+      ]
+    },
+    {
+      "target": "grieving friends",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "decreasing",
+      "span": "180 CE \u2192 180 CE",
+      "points": [
+        {
+          "period": "180 CE",
+          "attribution": "They are caught in particular grief and do not yet grasp the universal perspective that would free them from suffering",
+          "accuracy": "likely accurate",
+          "confidence": 0.75,
+          "text_preview": "Marcus Aurelius instructed his grieving friends to focus on universal mortality "
+        },
+        {
+          "period": "180 CE",
+          "attribution": "They are capable of understanding and benefiting from philosophical instruction, even in their sorrow",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Marcus Aurelius instructed his grieving friends to focus on universal mortality "
+        }
+      ]
+    },
+    {
+      "target": "Fronto",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "c. 155-160 CE \u2192 c. 155-160 CE",
+      "points": [
+        {
+          "period": "c. 155-160 CE",
+          "attribution": "He believes my shift to philosophy is a rejection of him and his life's work in rhetoric",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Marcus experienced a painful internal conflict when his intellectual development"
+        },
+        {
+          "period": "c. 155-160 CE",
+          "attribution": "He cannot see that my love for him remains unchanged even as my intellectual path diverges",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Marcus experienced a painful internal conflict when his intellectual development"
+        }
+      ]
+    },
+    {
+      "target": "Marcus (self-reflection)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "c. 161-180 CE \u2192 177",
+      "points": [
+        {
+          "period": "c. 161-180 CE",
+          "attribution": "I am a Stoic who should be able to control my grief through reason, yet I cannot; this reveals a gap between my philosophical conviction and my actual psychological capacity",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Marcus experienced the death of a child and struggled to reconcile his philosoph"
+        },
+        {
+          "period": "177",
+          "attribution": "Marcus believes he understands Commodus's desire for comfort better than Commodus suspects, having spent twelve of fourteen years on the frontier himself",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Marcus, now fifty-six and in declining health, returned to the Danube frontier i"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 17,
+    "defense_patterns": 6,
+    "belief_evolutions": 15,
+    "relationship_trajectories": 19,
+    "tom_developments": 14,
+    "total": 71
+  }
+}

@@ -1,105 +1,168 @@
 {
-  "total_orphans": 0,
-  "passages_checked": 8,
-  "gap_entities_found": 33,
-  "edges_added": 42,
-  "standalone": 1,
+  "total_orphans": 2,
+  "passages_checked": 16,
+  "gap_entities_found": 46,
+  "edges_added": 67,
+  "standalone": 0,
   "failed_passages": 0,
   "details": [
     {
       "passage_id": "p-002",
-      "total_entities": 7,
-      "gap_entities": [
-        "Maintain protective emotional bond with father through caregiving"
-      ],
-      "edges_added": 3
-    },
-    {
-      "passage_id": "p-003",
-      "total_entities": 8,
-      "gap_entities": [
-        "Study medicine",
-        "Intellectual rebellion and critical thinking",
-        "Achieve romantic intensity and intellectual partnership",
-        "Maintain independence within marriage through spatial separation"
-      ],
-      "edges_added": 4,
-      "standalone": [
-        {
-          "name": "Maintain independence within marriage through spatial separation",
-          "reason": "This concept is not mentioned or referenced anywhere in the passage. The passage discusses Frida's relationship with Alejandro and her admiration of Diego Rivera, but contains no information about marriage, spatial separation, or independence within marriage. This entity appears to be from a different part of the biography and is genuinely disconnected from this passage."
-        }
-      ]
-    },
-    {
-      "passage_id": "p-006",
-      "total_entities": 6,
-      "gap_entities": [
-        "Achieve artistic independence and originality",
-        "Establish sexual and personal autonomy within marriage",
-        "Establish herself as artist rather than merely Diego's wife",
-        "Participate as intellectual equal in political and artistic circles"
-      ],
-      "edges_added": 6
-    },
-    {
-      "passage_id": "p-008",
-      "total_entities": 8,
-      "gap_entities": [
-        "Maintain artistic independence and creative voice",
-        "Secure emotional tenderness and genuine intimacy",
-        "Protect psychological integrity through emotional distance",
-        "Explore and affirm authentic sexual and romantic identity",
-        "Preserve family relationships despite betrayal",
-        "Maintain independence within marriage through spatial separation",
-        "Consider divorce and relationship dissolution",
-        "Process emotional trauma and betrayal through artistic expression"
-      ],
-      "edges_added": 8
-    },
-    {
-      "passage_id": "p-009",
       "total_entities": 9,
       "gap_entities": [
-        "Create work that integrates personal and political identity",
-        "Preserve authentic representation of Mexican identity against European appropriation",
-        "Secure validation as an intellectually serious artist",
-        "Seek intellectual partnership and recognition",
-        "Seek emotional stability and unconditional affection",
-        "Explain personal suffering through authentic artistic expression",
-        "Explore complex identity through familial and biological imagery"
+        "Develop physical resilience and boldness to counteract bodily limitation",
+        "Develop intellectual independence and curiosity",
+        "Cultivate protective caregiving capacity",
+        "Achieve maternal intimacy through sustained effort and self-improvement",
+        "Memorialise and privately commune with deceased parents",
+        "Identify as a child of revolutionary Mexico and political commitment",
+        "Master photography and scientific observation"
       ],
       "edges_added": 7
     },
     {
-      "passage_id": "p-010",
-      "total_entities": 6,
+      "passage_id": "p-003",
+      "total_entities": 5,
       "gap_entities": [
-        "Prioritize action and engagement over intellectual detachment",
-        "Return to Mexico and re-establish rootedness"
+        "Study medicine and understand human anatomy",
+        "Achieve intellectual equality and deep connection with a peer",
+        "Maintain fierce independence within intimate relationships"
       ],
       "edges_added": 4
     },
     {
-      "passage_id": "p-012",
+      "passage_id": "p-005",
+      "total_entities": 6,
+      "gap_entities": [
+        "Develop artistic identity and mastery through self-portraiture",
+        "Secure artistic recognition and validation from established artists",
+        "Maintain personal integrity and honesty in artistic representation",
+        "Re-establish social and artistic community engagement"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-006",
       "total_entities": 8,
       "gap_entities": [
-        "Create a comprehensive Mexican cultural sanctuary",
-        "Establish artistic independence from Diego's influence",
-        "Achieve recognition and competence as an educator",
-        "Advance communist political revolution as solution to suffering",
-        "Maintain spousal partnership despite political disagreement",
-        "Transcend bodily suffering through artistic expression"
+        "Develop intellectual credibility as artist and thinker",
+        "Assert authentic artistic identity distinct from surrealist categorization",
+        "Escape emotional and romantic dependency on Diego"
       ],
-      "edges_added": 7
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-007",
+      "total_entities": 6,
+      "gap_entities": [
+        "Obtain honest, direct medical assessment and care",
+        "Explore and appreciate artistic sophistication beyond Mexico"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain connection to Mexican roots and cultural identity despite displacement",
+        "Explore and represent themes of female sexuality, fertility, and loss",
+        "Explore and express the experience of physical pain and bodily limitation through art"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain fierce independence within intimate relationships",
+        "Explore and represent themes of female sexuality, fertility, and loss",
+        "Evaluate continuation of marriage through separation and divorce consideration"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 6,
+      "gap_entities": [
+        "Achieve reciprocal infidelity to balance Diego's serial unfaithfulness",
+        "Intellectually engage with and test dialectical political theory",
+        "Maintain political commitment to revolutionary socialism and asylum provision",
+        "Prioritize emotional gratification over potential harm to others"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-013",
+      "total_entities": 8,
+      "gap_entities": [
+        "Establish artistic legitimacy through solo exhibition and commercial success",
+        "Assert Mexican identity and resist European appropriation of her work"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 8,
+      "gap_entities": [
+        "Preserve access to the art world and cultural significance",
+        "Document and endure chronic pain with artistic honesty"
+      ],
+      "edges_added": 3
     },
     {
       "passage_id": "p-015",
-      "total_entities": 7,
+      "total_entities": 21,
       "gap_entities": [
-        "Transcend bodily suffering through artistic expression"
+        "Establish a marriage based on intellectual and domestic partnership without sexual or financial dependency"
       ],
       "edges_added": 3
+    },
+    {
+      "passage_id": "p-016",
+      "total_entities": 10,
+      "gap_entities": [
+        "Express and preserve Mexican cultural identity",
+        "Develop and maintain detailed colour-emotion symbolology",
+        "Nurture community and social relationships through hospitality",
+        "Maintain La Casa Azul as integrated home-museum-political-space"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-017",
+      "total_entities": 6,
+      "gap_entities": [
+        "Process betrayal and emotional pain through artistic expression",
+        "Document and endure chronic pain with artistic honesty"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-019",
+      "total_entities": 10,
+      "gap_entities": [
+        "Decide whether continued living is worthwhile",
+        "Maintain independence and autonomy in medical decision-making"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-021",
+      "total_entities": 8,
+      "gap_entities": [
+        "Process betrayal and emotional pain through artistic expression",
+        "Assert affirmation of life despite suffering and deterioration"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-023",
+      "total_entities": 5,
+      "gap_entities": [
+        "Maintain fierce independence within intimate relationships",
+        "Resist external reframing and categorical appropriation of work"
+      ],
+      "edges_added": 4
     }
   ]
 }

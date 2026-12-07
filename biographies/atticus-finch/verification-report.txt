@@ -1,0 +1,471 @@
+Import Readiness: FAIL
+  Findings: 233 (critical=3, fixable=1, warning=228, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Sykes' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'School pageant (activity, 1 mentions, tier: gap-sweep)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] missing_required: Required field 'tier' missing on goal nodes (x1)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 88 goal nodes (warn threshold: 60) (x88)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Atticus' → 'Atticus Finch' (x73)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Scout' not found in nodes (x31)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Jean Louise Finch' not found in nodes (x27)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Maycomb' not found in nodes (x22)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Scout Finch, Jem Finch' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Finch household, Robinson case' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Maycomb County' not found in nodes (x21)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Mockingbird Principle' not found in nodes (x13)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Maycomb jail' not found in nodes (x17)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Jem Finch, Scout Finch' not found in nodes (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'kinship' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'defended' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'revealed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'participates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-in' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronts-and-is-defeated-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learns-hard-limits-of-action-against' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experienced-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'undergoes' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'catalyzes' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'practices' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'internalizes-and-transcends' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronts-and-integrates' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'precipitates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'moral-education-through-example' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'determines-outcome-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'underestimated-consequences-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'employs' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'conceals' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experiences' (x14)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exposes' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'pursues-with-difficulty' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'develops' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'comes-to-recognize' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'protects' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enacts' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'manifests-as' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'catalyzes-moral-awakening-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'models' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'teaches-identity-complexity-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'victimized-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'entrapped-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subject-of' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronts' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'masks' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'internalizes' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'gains-awareness-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'engages-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occasions' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'recognizes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'protected-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'participates-in' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'models-moral-composure-for' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'operates-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'generates' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contains' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'unintentionally-enables' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'triggers-escalation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'attacks' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'seeks-revenge-against' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'can-be-misinterpreted-as' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'respects-discretion-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'supports' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'constrained-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learns-about' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'operationalizes-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'fails-to-anticipate' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'emerges-during' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'ensnared-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enforces' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'attains' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affected-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled-development-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes-maturation-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronted-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learns-moral-framework-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'earlier-to-grasp-moral-lesson' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'shapes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'triggers' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributes-to-moral-development' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies-in-childhood' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'develops-toward' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'developmental-progression-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'employs-as-coping-mechanism' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'related-to' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'validates-as-developmental-work' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'stabilizes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'models-restraint-and-complexity' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enables-autonomous-identity-formation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'achieves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'evolved-into' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'physical-manifestation-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'symbolizes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'reasserts-after' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'challenged-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'overwhelmed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronted-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'paradoxically-replaced-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'grounded-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'applies-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'struggles-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'endures-during-reformation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'unintentionally-serves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'models-cognitive-empathy-toward' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learns-empathy-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'moral_tension_with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contrasts-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'involves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'maintains' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'introduces' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'consolidates' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'anchors' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depends-on' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'tests' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'vigil-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'intervenes-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'disrupted-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'calls-by-name' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'imprisoned-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'encounters-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'transforms-moral-identity-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'reveals-racial-hierarchies-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'generates-moral-clarity-without-practical-power-for' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'threatens' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'characterized-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'instantiates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'transmitted-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'bridges-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplary-subject-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learns-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'teaches-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'distinct-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'recipient-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'encountered' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'died-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies-active-processing' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies-absorbed-processing' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'shaped-parenting-through-absence' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exists-through-kept-photograph' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exists-through-developmental-patterns' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'superseded-by-recontextualization' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'becomes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experienced' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subject-of-ambiguity' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sustains-and-depends-on' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enables-autonomous-culture' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'cultivates' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'forms-selective-alliance-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'moral-outsider-advocate-for' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experiences-reinforcement-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'insufficient-to-overcome' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'emotionally-activated-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'reinforces-commitment-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'operationalized-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'transforms' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'features' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'appeals-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'lived-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experienced-through' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x4)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x4)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x4)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'morality-and-virtue' (x49)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'family' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'self-actualisation' (x17)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'mastery-and-competence' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-development' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'pedagogy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-agency' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'identity' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological-and-emotional' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'social-relating' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-psychology' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-interaction' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-motivation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'contextual-history' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'narrative-function' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'family-and-household' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'identity-and-social-positioning' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-development' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'identity-formation' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology-coping' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'parenting-wisdom' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'emotional-baseline' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'trauma-response' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'emotional-development' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'life-stage-and-identity' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-crisis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'thematic' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'institutional-analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'spatial-embodiment' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'institutional-resilience' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'temporal-analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-revelation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'narrative-dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-pedagogy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psycho-emotional-state' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-arc' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'domestic-dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'crisis-and-conflict' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'relational-dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'narrative-event' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'thematic-insight' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'emotional-states' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'social-analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-cognition' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'intergenerational-transmission' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'developmental-psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'moral-exemplification' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'thematic-analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'character-analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'historical-context' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'family_psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'parental_responsibility' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'grief_processing' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biographical_context' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'literary practice and creative evolution' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'literary criticism and canon formation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'epistemology and literary function' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'cultural and institutional influence' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'literary-criticism' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biographical-narrative' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'ethics-and-authorship' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'literary-production' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'social-organization' (x1)
+    Source: extraction -> Fix: extraction
+
+  Checks passed: enrichment_coverage, field_alignment_goal, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

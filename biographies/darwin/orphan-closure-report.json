@@ -1,93 +1,137 @@
 {
-  "total_orphans": 6,
-  "passages_checked": 9,
-  "gap_entities_found": 20,
-  "edges_added": 29,
+  "total_orphans": 1,
+  "passages_checked": 13,
+  "gap_entities_found": 36,
+  "edges_added": 53,
   "standalone": 0,
   "failed_passages": 0,
   "details": [
     {
       "passage_id": "p-002",
-      "total_entities": 6,
+      "total_entities": 9,
       "gap_entities": [
-        "Escape oppressive domestic expectations through solitude in nature"
-      ],
-      "edges_added": 2
-    },
-    {
-      "passage_id": "p-005",
-      "total_entities": 6,
-      "gap_entities": [
-        "Understand the mechanisms of geological and biological change",
-        "Manage the personal and social risk of publishing a radical theory"
-      ],
-      "edges_added": 3
-    },
-    {
-      "passage_id": "p-007",
-      "total_entities": 8,
-      "gap_entities": [
-        "Secure companionship and domestic stability through marriage",
-        "Establish a family and have children",
-        "Create an optimal intellectual environment for scientific work",
-        "Escape London and secure health through environmental relocation",
-        "Manage and control the publication of dangerous scientific ideas",
-        "Develop a comprehensive theory of natural selection"
+        "Escape emotional constraint and respectability through solitary natural world engagement",
+        "Overcome internal paternal judgment voice and prove parental criticism unfounded",
+        "Avoid direct confrontation with father; secure parental approval indirectly"
       ],
       "edges_added": 6
     },
     {
-      "passage_id": "p-008",
-      "total_entities": 6,
+      "passage_id": "p-005",
+      "total_entities": 5,
       "gap_entities": [
-        "Establish uncontroversial scientific credibility before publishing evolutionary theory",
-        "Secure legacy and intellectual preservation through trusted confidants",
-        "Maintain professional relationships and intellectual trust",
-        "Develop a comprehensive theory of natural selection"
+        "Achieve intellectual understanding of biological life through rigorous analytical method"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 8,
+      "gap_entities": [
+        "Recover the physical freedom and intellectual stimulation of field exploration"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 7,
+      "gap_entities": [
+        "Secure companionship and domestic comfort through marriage",
+        "Achieve intellectual understanding of biological life through rigorous analytical method",
+        "Build and sustain an intimate marriage founded on kindness and honesty"
       ],
       "edges_added": 4
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 6,
+      "gap_entities": [
+        "Avoid ridicule and professional ruin through strategic disclosure",
+        "Protect scientific reputation built since the Beagle",
+        "Secure legacy by ensuring theory survives after death"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 10,
+      "gap_entities": [
+        "Manage anxiety and psychosomatic illness through coping mechanisms",
+        "Secure intermediaries to fight unavoidable public battles",
+        "Examine own psychological architecture through comparative study",
+        "Sustain daily disciplined work despite loss of intrinsic engagement"
+      ],
+      "edges_added": 6
     },
     {
       "passage_id": "p-014",
       "total_entities": 6,
       "gap_entities": [
-        "Avoid public conflict and manage personal anxiety about reception",
-        "Achieve rapid publication and market success"
-      ],
-      "edges_added": 3
-    },
-    {
-      "passage_id": "p-015",
-      "total_entities": 19,
-      "gap_entities": [
-        "Maintain personal intellectual integrity against public attack"
+        "Maintain mentoring relationship with Henslow despite geographical distance"
       ],
       "edges_added": 3
     },
     {
       "passage_id": "p-016",
-      "total_entities": 18,
+      "total_entities": 4,
       "gap_entities": [
-        "Advance natural history and biogeography knowledge"
+        "Manage anxiety and emotional distress through intellectual reframing",
+        "Escape from the existential terror and scandal associated with evolutionary theory"
       ],
       "edges_added": 3
     },
     {
       "passage_id": "p-017",
-      "total_entities": 17,
+      "total_entities": 21,
       "gap_entities": [
-        "Maintain meaningful mentoring relationships across time and distance",
-        "Expand science beyond academic circles into community engagement"
+        "palaeontology",
+        "embryology",
+        "genetics"
+      ],
+      "edges_added": 6
+    },
+    {
+      "passage_id": "p-018",
+      "total_entities": 8,
+      "gap_entities": [
+        "Sharpen and refine arguments about evolution through rigorous debate",
+        "Maintain intellectual respect and friendship with serious Christian scientists",
+        "Reconcile wife's religious faith with scientific understanding",
+        "Escape from the existential terror and scandal associated with evolutionary theory"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-022",
+      "total_entities": 15,
+      "gap_entities": [
+        "abolition"
       ],
       "edges_added": 3
     },
     {
-      "passage_id": "p-020",
-      "total_entities": 21,
+      "passage_id": "p-025",
+      "total_entities": 7,
       "gap_entities": [
-        "earthworms"
+        "Escape from the existential terror and scandal associated with evolutionary theory",
+        "Transmit scientific method to the next generation",
+        "Understand and accept diverse child temperaments",
+        "Manage chronic illness without full public acknowledgment",
+        "Build and sustain an intimate marriage founded on kindness and honesty"
       ],
-      "edges_added": 2
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-026",
+      "total_entities": 7,
+      "gap_entities": [
+        "Overcome chronic illness to maintain scholarly productivity",
+        "Build and sustain an intimate marriage founded on kindness and honesty",
+        "Develop and demonstrate intellectual courage in scientific inference",
+        "Manage impressions and control narrative through careful documentation",
+        "Express gratitude and affirm familial bonds at life's end"
+      ],
+      "edges_added": 5
     }
   ]
 }

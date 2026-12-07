@@ -1,42 +1,42 @@
 {
   "format": "import-readiness-report/v1",
   "corpus": "cognitive-workbench-corpus/v2",
-  "timestamp": "2026-12-06T02:31:53.092919+00:00",
+  "timestamp": "2026-12-07T14:40:59.402144+00:00",
   "summary": {
-    "total_findings": 21,
-    "critical": 0,
+    "total_findings": 213,
+    "critical": 1,
     "fixable": 0,
-    "warning": 20,
+    "warning": 211,
     "info": 1,
-    "gate": "WARN"
+    "gate": "FAIL"
   },
   "findings": [
     {
       "id": "F001",
-      "category": "volume_anomaly",
-      "severity": "INFO",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "89 goal nodes (warn threshold: 60)",
-      "count": 89,
+      "fix_description": "Edge references unknown entity: 'Parthia'",
+      "count": 1,
       "details": {
-        "entity_type": "goal",
-        "count": 89,
-        "threshold": 60
+        "reference": "Parthia",
+        "affected_edges": 1
       },
       "fixed": false
     },
     {
       "id": "F002",
-      "category": "subject_alignment",
-      "severity": "WARNING",
+      "category": "volume_anomaly",
+      "severity": "INFO",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Memory subject 'Marcus Annius Verus' not found in nodes",
-      "count": 24,
+      "fix_description": "88 goal nodes (warn threshold: 60)",
+      "count": 88,
       "details": {
-        "subject": "Marcus Annius Verus",
-        "affected_memories": 24
+        "entity_type": "goal",
+        "count": 88,
+        "threshold": 60
       },
       "fixed": false
     },
@@ -46,11 +46,11 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes",
-      "count": 4,
+      "fix_description": "Memory subject 'Marcus Annius Verus' not found in nodes",
+      "count": 41,
       "details": {
-        "subject": "Understand Marcus Aurelius through primary sources",
-        "affected_memories": 4
+        "subject": "Marcus Annius Verus",
+        "affected_memories": 41
       },
       "fixed": false
     },
@@ -60,11 +60,11 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Memory subject 'Govern according to philosophical principles' not found in nodes",
-      "count": 4,
+      "fix_description": "Memory subject 'impermanence' not found in nodes",
+      "count": 12,
       "details": {
-        "subject": "Govern according to philosophical principles",
-        "affected_memories": 4
+        "subject": "impermanence",
+        "affected_memories": 12
       },
       "fixed": false
     },
@@ -74,11 +74,11 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Memory subject 'Synthesize historical scholarship on Marcus Aurelius' not found in nodes",
-      "count": 3,
+      "fix_description": "Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes",
+      "count": 13,
       "details": {
-        "subject": "Synthesize historical scholarship on Marcus Aurelius",
-        "affected_memories": 3
+        "subject": "Understand Marcus Aurelius through primary sources",
+        "affected_memories": 13
       },
       "fixed": false
     },
@@ -88,16 +88,86 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Memory subject 'Accept and internalize the impermanence of all things' not found in nodes",
-      "count": 4,
+      "fix_description": "Memory subject 'Governance according to philosophical principles' not found in nodes",
+      "count": 1,
       "details": {
-        "subject": "Accept and internalize the impermanence of all things",
-        "affected_memories": 4
+        "subject": "Governance according to philosophical principles",
+        "affected_memories": 1
       },
       "fixed": false
     },
     {
       "id": "F007",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Marcus Aurelius scholarship' not found in nodes",
+      "count": 1,
+      "details": {
+        "subject": "Marcus Aurelius scholarship",
+        "affected_memories": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Understand and apply Stoic philosophy to governance' not found in nodes",
+      "count": 11,
+      "details": {
+        "subject": "Understand and apply Stoic philosophy to governance",
+        "affected_memories": 11
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Marcus Annius Verus (father)' not found in nodes",
+      "count": 11,
+      "details": {
+        "subject": "Marcus Annius Verus (father)",
+        "affected_memories": 11
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Danube' not found in nodes",
+      "count": 7,
+      "details": {
+        "subject": "Danube",
+        "affected_memories": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Pursue philosophical mastery and self-understanding' not found in nodes",
+      "count": 14,
+      "details": {
+        "subject": "Pursue philosophical mastery and self-understanding",
+        "affected_memories": 14
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
       "category": "edge_type_unknown",
       "severity": "WARNING",
       "source_stage": "extraction",
@@ -111,21 +181,21 @@
       "fixed": false
     },
     {
-      "id": "F008",
+      "id": "F013",
       "category": "edge_type_unknown",
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
       "fix_description": "Unknown edge type: 'subjected-to'",
-      "count": 1,
+      "count": 8,
       "details": {
         "edge_type": "subjected-to",
-        "occurrences": 1
+        "occurrences": 8
       },
       "fixed": false
     },
     {
-      "id": "F009",
+      "id": "F014",
       "category": "edge_type_unknown",
       "severity": "WARNING",
       "source_stage": "extraction",
@@ -139,85 +209,15 @@
       "fixed": false
     },
     {
-      "id": "F010",
-      "category": "edge_type_unknown",
-      "severity": "WARNING",
-      "source_stage": "extraction",
-      "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'depicts-concept'",
-      "count": 1,
-      "details": {
-        "edge_type": "depicts-concept",
-        "occurrences": 1
-      },
-      "fixed": false
-    },
-    {
-      "id": "F011",
-      "category": "edge_type_unknown",
-      "severity": "WARNING",
-      "source_stage": "extraction",
-      "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'causes-to'",
-      "count": 2,
-      "details": {
-        "edge_type": "causes-to",
-        "occurrences": 2
-      },
-      "fixed": false
-    },
-    {
-      "id": "F012",
-      "category": "edge_type_unknown",
-      "severity": "WARNING",
-      "source_stage": "extraction",
-      "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'pursued'",
-      "count": 1,
-      "details": {
-        "edge_type": "pursued",
-        "occurrences": 1
-      },
-      "fixed": false
-    },
-    {
-      "id": "F013",
-      "category": "edge_type_unknown",
-      "severity": "WARNING",
-      "source_stage": "extraction",
-      "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'depicts'",
-      "count": 2,
-      "details": {
-        "edge_type": "depicts",
-        "occurrences": 2
-      },
-      "fixed": false
-    },
-    {
-      "id": "F014",
-      "category": "edge_type_unknown",
-      "severity": "WARNING",
-      "source_stage": "extraction",
-      "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'conflicts-with'",
-      "count": 1,
-      "details": {
-        "edge_type": "conflicts-with",
-        "occurrences": 1
-      },
-      "fixed": false
-    },
-    {
       "id": "F015",
       "category": "edge_type_unknown",
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'enabled-by'",
+      "fix_description": "Unknown edge type: 'employs-as-coping-strategy'",
       "count": 1,
       "details": {
-        "edge_type": "enabled-by",
+        "edge_type": "employs-as-coping-strategy",
         "occurrences": 1
       },
       "fixed": false
@@ -228,10 +228,10 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'exemplified-by'",
+      "fix_description": "Unknown edge type: 'engaged-in'",
       "count": 1,
       "details": {
-        "edge_type": "exemplified-by",
+        "edge_type": "engaged-in",
         "occurrences": 1
       },
       "fixed": false
@@ -242,16 +242,1304 @@
       "severity": "WARNING",
       "source_stage": "extraction",
       "fix_level": "extraction",
-      "fix_description": "Unknown edge type: 'practiced'",
+      "fix_description": "Unknown edge type: 'valued-by'",
       "count": 1,
       "details": {
-        "edge_type": "practiced",
+        "edge_type": "valued-by",
         "occurrences": 1
       },
       "fixed": false
     },
     {
       "id": "F018",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'evidenced-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "evidenced-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'pursues-but-constrained-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "pursues-but-constrained-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'employs-coping-strategy'",
+      "count": 1,
+      "details": {
+        "edge_type": "employs-coping-strategy",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'experiences'",
+      "count": 4,
+      "details": {
+        "edge_type": "experiences",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F022",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'triggers'",
+      "count": 1,
+      "details": {
+        "edge_type": "triggers",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F023",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'created-nickname'",
+      "count": 1,
+      "details": {
+        "edge_type": "created-nickname",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F024",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'performs-identity'",
+      "count": 1,
+      "details": {
+        "edge_type": "performs-identity",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F025",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'forces-development-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "forces-development-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F026",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'generates'",
+      "count": 6,
+      "details": {
+        "edge_type": "generates",
+        "occurrences": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F027",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'documents'",
+      "count": 2,
+      "details": {
+        "edge_type": "documents",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F028",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'practices'",
+      "count": 5,
+      "details": {
+        "edge_type": "practices",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F029",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'confronts'",
+      "count": 2,
+      "details": {
+        "edge_type": "confronts",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F030",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'processes'",
+      "count": 1,
+      "details": {
+        "edge_type": "processes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F031",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'founded-on'",
+      "count": 1,
+      "details": {
+        "edge_type": "founded-on",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F032",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'operationalized-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "operationalized-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F033",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'protects'",
+      "count": 1,
+      "details": {
+        "edge_type": "protects",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F034",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'addresses'",
+      "count": 1,
+      "details": {
+        "edge_type": "addresses",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F035",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'emerges-from'",
+      "count": 2,
+      "details": {
+        "edge_type": "emerges-from",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F036",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'informed-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "informed-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F037",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'applies'",
+      "count": 1,
+      "details": {
+        "edge_type": "applies",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F038",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'maintains'",
+      "count": 1,
+      "details": {
+        "edge_type": "maintains",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F039",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contends-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "contends-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F040",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'mentored-through-example'",
+      "count": 1,
+      "details": {
+        "edge_type": "mentored-through-example",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F041",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'reinforces'",
+      "count": 1,
+      "details": {
+        "edge_type": "reinforces",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F042",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'creates-tension-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "creates-tension-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F043",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'eclipsed-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "eclipsed-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F044",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'cordial-but-distant-co-rule-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "cordial-but-distant-co-rule-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F045",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'constrained-by'",
+      "count": 5,
+      "details": {
+        "edge_type": "constrained-by",
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F046",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'provided-existential-test-for'",
+      "count": 1,
+      "details": {
+        "edge_type": "provided-existential-test-for",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F047",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'spouse-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "spouse-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F048",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'rejects'",
+      "count": 1,
+      "details": {
+        "edge_type": "rejects",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F049",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'misrepresented-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "misrepresented-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F050",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'experienced-during'",
+      "count": 1,
+      "details": {
+        "edge_type": "experienced-during",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F051",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'refused-remarriage-after'",
+      "count": 1,
+      "details": {
+        "edge_type": "refused-remarriage-after",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F052",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'contrasts-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "contrasts-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F053",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exposed-vulnerability-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "exposed-vulnerability-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F054",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'caused-death-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "caused-death-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F055",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'wrote-from-frontier-exile'",
+      "count": 1,
+      "details": {
+        "edge_type": "wrote-from-frontier-exile",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F056",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'causes-during-reign'",
+      "count": 1,
+      "details": {
+        "edge_type": "causes-during-reign",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F057",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'shapes'",
+      "count": 1,
+      "details": {
+        "edge_type": "shapes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F058",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'characterizes'",
+      "count": 1,
+      "details": {
+        "edge_type": "characterizes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F059",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'subjected-to-succession-plan'",
+      "count": 1,
+      "details": {
+        "edge_type": "subjected-to-succession-plan",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F060",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'obligated-to-adopt'",
+      "count": 1,
+      "details": {
+        "edge_type": "obligated-to-adopt",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F061",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'failed-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "failed-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F062",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'learned-from'",
+      "count": 1,
+      "details": {
+        "edge_type": "learned-from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F063",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'internalized'",
+      "count": 1,
+      "details": {
+        "edge_type": "internalized",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F064",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'served-under'",
+      "count": 1,
+      "details": {
+        "edge_type": "served-under",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F065",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'inherited-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "inherited-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F066",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'moral-inheritance-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "moral-inheritance-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F067",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'governance-template-provider'",
+      "count": 1,
+      "details": {
+        "edge_type": "governance-template-provider",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F068",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'required-approval-from'",
+      "count": 1,
+      "details": {
+        "edge_type": "required-approval-from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F069",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'resisted'",
+      "count": 1,
+      "details": {
+        "edge_type": "resisted",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F070",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'subject-of'",
+      "count": 2,
+      "details": {
+        "edge_type": "subject-of",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F071",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'outcome-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "outcome-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F072",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'stationed-at'",
+      "count": 1,
+      "details": {
+        "edge_type": "stationed-at",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F073",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'responded-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "responded-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F074",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'site-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "site-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F075",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'faced-betrayal-from'",
+      "count": 1,
+      "details": {
+        "edge_type": "faced-betrayal-from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F076",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'setting-for-composition'",
+      "count": 1,
+      "details": {
+        "edge_type": "setting-for-composition",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F077",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'exemplifies-through-frontier-service'",
+      "count": 1,
+      "details": {
+        "edge_type": "exemplifies-through-frontier-service",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F078",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'employs'",
+      "count": 3,
+      "details": {
+        "edge_type": "employs",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F079",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embedded-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "embedded-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F080",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'involves'",
+      "count": 1,
+      "details": {
+        "edge_type": "involves",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F081",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'instantiates'",
+      "count": 3,
+      "details": {
+        "edge_type": "instantiates",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F082",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'operationalizes'",
+      "count": 4,
+      "details": {
+        "edge_type": "operationalizes",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F083",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'supports'",
+      "count": 1,
+      "details": {
+        "edge_type": "supports",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F084",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'includes'",
+      "count": 1,
+      "details": {
+        "edge_type": "includes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F085",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'liberates-from'",
+      "count": 1,
+      "details": {
+        "edge_type": "liberates-from",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F086",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'philosophically-engaged-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "philosophically-engaged-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F087",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'conditions-valuation-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "conditions-valuation-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F088",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'foundational-principle-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "foundational-principle-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F089",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'embodied'",
+      "count": 1,
+      "details": {
+        "edge_type": "embodied",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F090",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'managed'",
+      "count": 1,
+      "details": {
+        "edge_type": "managed",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F091",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'structured-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "structured-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F092",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'cultural-shift-toward'",
+      "count": 1,
+      "details": {
+        "edge_type": "cultural-shift-toward",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F093",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'condition-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "condition-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F094",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'threatens-sustainability'",
+      "count": 1,
+      "details": {
+        "edge_type": "threatens-sustainability",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F095",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'depends-on'",
+      "count": 1,
+      "details": {
+        "edge_type": "depends-on",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F096",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'relates-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "relates-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F097",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'trains'",
+      "count": 1,
+      "details": {
+        "edge_type": "trains",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F098",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'philosophy-grounded-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "philosophy-grounded-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F099",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'values-as-durable-possession'",
+      "count": 1,
+      "details": {
+        "edge_type": "values-as-durable-possession",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F100",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'cultivates'",
+      "count": 2,
+      "details": {
+        "edge_type": "cultivates",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F101",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'emphasizes-aspect-of'",
+      "count": 3,
+      "details": {
+        "edge_type": "emphasizes-aspect-of",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F102",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'characterized-as'",
+      "count": 1,
+      "details": {
+        "edge_type": "characterized-as",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F103",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'requires-understanding-of'",
+      "count": 1,
+      "details": {
+        "edge_type": "requires-understanding-of",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F104",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'clarifies'",
+      "count": 1,
+      "details": {
+        "edge_type": "clarifies",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F105",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'supported-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "supported-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F106",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'emphasizes'",
+      "count": 1,
+      "details": {
+        "edge_type": "emphasizes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F107",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'achieves'",
+      "count": 1,
+      "details": {
+        "edge_type": "achieves",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F108",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'tested'",
+      "count": 1,
+      "details": {
+        "edge_type": "tested",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F109",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'addressed-in'",
+      "count": 1,
+      "details": {
+        "edge_type": "addressed-in",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F110",
       "category": "sub_thought_type",
       "severity": "WARNING",
       "source_stage": "enrichment",
@@ -273,7 +1561,7 @@
       "fixed": false
     },
     {
-      "id": "F019",
+      "id": "F111",
       "category": "sub_thought_type",
       "severity": "WARNING",
       "source_stage": "enrichment",
@@ -295,7 +1583,7 @@
       "fixed": false
     },
     {
-      "id": "F020",
+      "id": "F112",
       "category": "sub_thought_type",
       "severity": "WARNING",
       "source_stage": "enrichment",
@@ -317,33 +1605,2029 @@
       "fixed": false
     },
     {
-      "id": "F021",
-      "category": "sub_thought_type",
+      "id": "F113",
+      "category": "memory_domain_invalid",
       "severity": "WARNING",
-      "source_stage": "enrichment",
-      "fix_level": "enrichment",
-      "fix_description": "Invalid sub-thought type: 'realization'",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology and philosophy'",
       "count": 1,
       "details": {
-        "type": "realization",
-        "valid_types": [
-          "affect-observation",
-          "association",
-          "causal-inference",
-          "concern",
-          "evaluative",
-          "intention",
-          "self-reflection"
-        ]
+        "domain": "psychology and philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F114",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political philosophy and self-understanding'",
+      "count": 1,
+      "details": {
+        "domain": "political philosophy and self-understanding",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F115",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'relationships and emotion'",
+      "count": 1,
+      "details": {
+        "domain": "relationships and emotion",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F116",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy and self-knowledge'",
+      "count": 1,
+      "details": {
+        "domain": "philosophy and self-knowledge",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F117",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'life circumstances and psychology'",
+      "count": 1,
+      "details": {
+        "domain": "life circumstances and psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F118",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography and psychology'",
+      "count": 1,
+      "details": {
+        "domain": "biography and psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F119",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology-and-identity'",
+      "count": 5,
+      "details": {
+        "domain": "psychology-and-identity",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F120",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'composition_methodology'",
+      "count": 1,
+      "details": {
+        "domain": "composition_methodology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F121",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'textual_power'",
+      "count": 1,
+      "details": {
+        "domain": "textual_power",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F122",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'legacy_and_memory'",
+      "count": 1,
+      "details": {
+        "domain": "legacy_and_memory",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F123",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_method'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical_method",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F124",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'composition_chronology'",
+      "count": 1,
+      "details": {
+        "domain": "composition_chronology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F125",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_methodology'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical_methodology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F126",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoicism, practice, psychology'",
+      "count": 1,
+      "details": {
+        "domain": "stoicism, practice, psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F127",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoicism, philosophy, governance'",
+      "count": 1,
+      "details": {
+        "domain": "stoicism, philosophy, governance",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F128",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoicism, psychology, practice'",
+      "count": 1,
+      "details": {
+        "domain": "stoicism, psychology, practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F129",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoicism, philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "stoicism, philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F130",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography, psychology, philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "biography, psychology, philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F131",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography, psychology, stoicism'",
+      "count": 1,
+      "details": {
+        "domain": "biography, psychology, stoicism",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F132",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography, stoicism, crisis'",
+      "count": 1,
+      "details": {
+        "domain": "biography, stoicism, crisis",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F133",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'legacy and historical impact'",
+      "count": 1,
+      "details": {
+        "domain": "legacy and historical impact",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F134",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'governance and philosophy'",
+      "count": 2,
+      "details": {
+        "domain": "governance and philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F135",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychological and historical'",
+      "count": 2,
+      "details": {
+        "domain": "psychological and historical",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F136",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'pedagogy and philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "pedagogy and philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F137",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology, political theory'",
+      "count": 1,
+      "details": {
+        "domain": "psychology, political theory",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F138",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'military history, psychology'",
+      "count": 1,
+      "details": {
+        "domain": "military history, psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F139",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political psychology, imperial dynamics'",
+      "count": 1,
+      "details": {
+        "domain": "political psychology, imperial dynamics",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F140",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography, historical psychology'",
+      "count": 1,
+      "details": {
+        "domain": "biography, historical psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F141",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy_and_virtue'",
+      "count": 1,
+      "details": {
+        "domain": "philosophy_and_virtue",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F142",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'power_and_agency'",
+      "count": 1,
+      "details": {
+        "domain": "power_and_agency",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F143",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'historical_representation'",
+      "count": 1,
+      "details": {
+        "domain": "historical_representation",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F144",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'personal_development'",
+      "count": 1,
+      "details": {
+        "domain": "personal_development",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F145",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'relationships_and_family'",
+      "count": 1,
+      "details": {
+        "domain": "relationships_and_family",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F146",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political-philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "political-philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F147",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'governance-risk'",
+      "count": 1,
+      "details": {
+        "domain": "governance-risk",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F148",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical-composition'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical-composition",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F149",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial-administration'",
+      "count": 1,
+      "details": {
+        "domain": "imperial-administration",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F150",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'crisis-management'",
+      "count": 1,
+      "details": {
+        "domain": "crisis-management",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F151",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biographical-context'",
+      "count": 2,
+      "details": {
+        "domain": "biographical-context",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F152",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'governance-transition'",
+      "count": 1,
+      "details": {
+        "domain": "governance-transition",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F153",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial-ideology'",
+      "count": 1,
+      "details": {
+        "domain": "imperial-ideology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F154",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial politics and succession'",
+      "count": 1,
+      "details": {
+        "domain": "imperial politics and succession",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F155",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology and family relations'",
+      "count": 1,
+      "details": {
+        "domain": "psychology and family relations",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F156",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial succession and governance philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "imperial succession and governance philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F157",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biography and philosophy'",
+      "count": 2,
+      "details": {
+        "domain": "biography and philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F158",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy and legacy'",
+      "count": 1,
+      "details": {
+        "domain": "philosophy and legacy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F159",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy and methodology'",
+      "count": 1,
+      "details": {
+        "domain": "philosophy and methodology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F160",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical-formation'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical-formation",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F161",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychological-formation'",
+      "count": 1,
+      "details": {
+        "domain": "psychological-formation",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F162",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'relational-philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "relational-philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F163",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political-history'",
+      "count": 1,
+      "details": {
+        "domain": "political-history",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F164",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'family-dynamics'",
+      "count": 1,
+      "details": {
+        "domain": "family-dynamics",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F165",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'paternal influence and moral transmission'",
+      "count": 1,
+      "details": {
+        "domain": "paternal influence and moral transmission",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F166",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'generational succession and imperial conditions'",
+      "count": 1,
+      "details": {
+        "domain": "generational succession and imperial conditions",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F167",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'reign characterization and mood analysis'",
+      "count": 1,
+      "details": {
+        "domain": "reign characterization and mood analysis",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F168",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial_politics'",
+      "count": 1,
+      "details": {
+        "domain": "imperial_politics",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F169",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial_governance'",
+      "count": 1,
+      "details": {
+        "domain": "imperial_governance",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F170",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial_psychology'",
+      "count": 2,
+      "details": {
+        "domain": "imperial_psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F171",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'life_experience'",
+      "count": 1,
+      "details": {
+        "domain": "life_experience",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F172",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_contradiction'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical_contradiction",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F173",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'leadership_under_crisis'",
+      "count": 1,
+      "details": {
+        "domain": "leadership_under_crisis",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F174",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_praxis'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical_praxis",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F175",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'mortality_and_acceptance'",
+      "count": 1,
+      "details": {
+        "domain": "mortality_and_acceptance",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F176",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychological_state'",
+      "count": 1,
+      "details": {
+        "domain": "psychological_state",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F177",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political structure and family strategy'",
+      "count": 1,
+      "details": {
+        "domain": "political structure and family strategy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F178",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'social reproduction and institutional power'",
+      "count": 1,
+      "details": {
+        "domain": "social reproduction and institutional power",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F179",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology-of-power'",
+      "count": 1,
+      "details": {
+        "domain": "psychology-of-power",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F180",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'emotional-psychology'",
+      "count": 2,
+      "details": {
+        "domain": "emotional-psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F181",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_practice'",
+      "count": 3,
+      "details": {
+        "domain": "philosophical_practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F182",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychological_development'",
+      "count": 1,
+      "details": {
+        "domain": "psychological_development",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F183",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political_philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "political_philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F184",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoic_practice'",
+      "count": 5,
+      "details": {
+        "domain": "stoic_practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F185",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophical_understanding'",
+      "count": 1,
+      "details": {
+        "domain": "philosophical_understanding",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F186",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'cognitive_practice'",
+      "count": 1,
+      "details": {
+        "domain": "cognitive_practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F187",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychological_effects'",
+      "count": 1,
+      "details": {
+        "domain": "psychological_effects",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F188",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'imperial-Senate relations'",
+      "count": 2,
+      "details": {
+        "domain": "imperial-Senate relations",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F189",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'institutional sentiment'",
+      "count": 3,
+      "details": {
+        "domain": "institutional sentiment",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F190",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy'",
+      "count": 5,
+      "details": {
+        "domain": "philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F191",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'historiography and philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "historiography and philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F192",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'biographical reconstruction'",
+      "count": 1,
+      "details": {
+        "domain": "biographical reconstruction",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F193",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'historiography'",
+      "count": 2,
+      "details": {
+        "domain": "historiography",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F194",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'institutional-philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "institutional-philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F195",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'cultural-ethos'",
+      "count": 1,
+      "details": {
+        "domain": "cultural-ethos",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F196",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'military-strategy'",
+      "count": 1,
+      "details": {
+        "domain": "military-strategy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F197",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'historical-mood'",
+      "count": 1,
+      "details": {
+        "domain": "historical-mood",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F198",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'governance philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "governance philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F199",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'political philosophy'",
+      "count": 1,
+      "details": {
+        "domain": "political philosophy",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F200",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology of governance'",
+      "count": 1,
+      "details": {
+        "domain": "psychology of governance",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F201",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'practice-and-method'",
+      "count": 1,
+      "details": {
+        "domain": "practice-and-method",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F202",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'meditation-practice'",
+      "count": 1,
+      "details": {
+        "domain": "meditation-practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F203",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'methodology'",
+      "count": 1,
+      "details": {
+        "domain": "methodology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F204",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'meta-scholarship'",
+      "count": 1,
+      "details": {
+        "domain": "meta-scholarship",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F205",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'Stoic practice and epistemology'",
+      "count": 1,
+      "details": {
+        "domain": "Stoic practice and epistemology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F206",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'Stoic ethics and psychology'",
+      "count": 1,
+      "details": {
+        "domain": "Stoic ethics and psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F207",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'existential philosophy and meaning-making'",
+      "count": 1,
+      "details": {
+        "domain": "existential philosophy and meaning-making",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F208",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'psychology of philosophical practice'",
+      "count": 1,
+      "details": {
+        "domain": "psychology of philosophical practice",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F209",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'philosophy, family dynamics'",
+      "count": 1,
+      "details": {
+        "domain": "philosophy, family dynamics",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F210",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'governance, family dynamics, psychology'",
+      "count": 1,
+      "details": {
+        "domain": "governance, family dynamics, psychology",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F211",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'family dynamics, psychology, governance'",
+      "count": 1,
+      "details": {
+        "domain": "family dynamics, psychology, governance",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F212",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'emotional_regulation'",
+      "count": 1,
+      "details": {
+        "domain": "emotional_regulation",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F213",
+      "category": "memory_domain_invalid",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Invalid memory domain: 'stoic_achievement'",
+      "count": 1,
+      "details": {
+        "domain": "stoic_achievement",
+        "valid_domains": [
+          "experience",
+          "mood",
+          "reflection",
+          "relationship"
+        ],
+        "occurrences": 1
       },
       "fixed": false
     }
   ],
   "checks_passed": [
-    "dangling_edges",
     "enrichment_coverage",
     "field_alignment_goal",
-    "memory_domain_validity",
     "vocabulary_content_domain",
     "vocabulary_content_subdomain",
     "vocabulary_motivation_origin"

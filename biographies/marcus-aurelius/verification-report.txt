@@ -1,39 +1,223 @@
-Import Readiness: WARN
-  Findings: 21 (critical=0, fixable=0, warning=20, info=1)
+Import Readiness: FAIL
+  Findings: 213 (critical=1, fixable=0, warning=211, info=1)
 
-  [INFO] volume_anomaly: 89 goal nodes (warn threshold: 60) (x89)
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Parthia' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] subject_alignment: Memory subject 'Marcus Annius Verus' not found in nodes (x24)
+  [INFO] volume_anomaly: 88 goal nodes (warn threshold: 60) (x88)
     Source: extraction -> Fix: extraction
-  [WARNING] subject_alignment: Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes (x4)
+  [WARNING] subject_alignment: Memory subject 'Marcus Annius Verus' not found in nodes (x41)
     Source: extraction -> Fix: extraction
-  [WARNING] subject_alignment: Memory subject 'Govern according to philosophical principles' not found in nodes (x4)
+  [WARNING] subject_alignment: Memory subject 'impermanence' not found in nodes (x12)
     Source: extraction -> Fix: extraction
-  [WARNING] subject_alignment: Memory subject 'Synthesize historical scholarship on Marcus Aurelius' not found in nodes (x3)
+  [WARNING] subject_alignment: Memory subject 'Understand Marcus Aurelius through primary sources' not found in nodes (x13)
     Source: extraction -> Fix: extraction
-  [WARNING] subject_alignment: Memory subject 'Accept and internalize the impermanence of all things' not found in nodes (x4)
+  [WARNING] subject_alignment: Memory subject 'Governance according to philosophical principles' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Marcus Aurelius scholarship' not found in nodes (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Understand and apply Stoic philosophy to governance' not found in nodes (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Marcus Annius Verus (father)' not found in nodes (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Danube' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Pursue philosophical mastery and self-understanding' not found in nodes (x14)
     Source: extraction -> Fix: extraction
   [WARNING] edge_type_unknown: Unknown edge type: 'member-of' (x2)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'subjected-to' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'subjected-to' (x8)
     Source: extraction -> Fix: extraction
   [WARNING] edge_type_unknown: Unknown edge type: 'motivates' (x2)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-concept' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'employs-as-coping-strategy' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'causes-to' (x2)
+  [WARNING] edge_type_unknown: Unknown edge type: 'engaged-in' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'pursued' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'valued-by' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'depicts' (x2)
+  [WARNING] edge_type_unknown: Unknown edge type: 'evidenced-in' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'conflicts-with' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'pursues-but-constrained-by' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'enabled-by' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'employs-coping-strategy' (x1)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'exemplified-by' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'experiences' (x4)
     Source: extraction -> Fix: extraction
-  [WARNING] edge_type_unknown: Unknown edge type: 'practiced' (x1)
+  [WARNING] edge_type_unknown: Unknown edge type: 'triggers' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'created-nickname' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'performs-identity' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'forces-development-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'generates' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'documents' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'practices' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'confronts' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'processes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'founded-on' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'operationalized-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'protects' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'addresses' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'emerges-from' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'informed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'applies' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'maintains' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contends-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'mentored-through-example' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'reinforces' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'creates-tension-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'eclipsed-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'cordial-but-distant-co-rule-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'constrained-by' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'provided-existential-test-for' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'spouse-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'rejects' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'misrepresented-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'experienced-during' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'refused-remarriage-after' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contrasts-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exposed-vulnerability-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-death-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'wrote-from-frontier-exile' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes-during-reign' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'shapes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'characterizes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subjected-to-succession-plan' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'obligated-to-adopt' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'failed-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'learned-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'internalized' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'served-under' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inherited-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'moral-inheritance-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'governance-template-provider' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'required-approval-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resisted' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subject-of' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'outcome-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'stationed-at' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'responded-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'site-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'faced-betrayal-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'setting-for-composition' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies-through-frontier-service' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'employs' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embedded-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'involves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'instantiates' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'operationalizes' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'supports' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'includes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'liberates-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'philosophically-engaged-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'conditions-valuation-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'foundational-principle-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodied' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'managed' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'structured-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'cultural-shift-toward' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'condition-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'threatens-sustainability' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depends-on' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'relates-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'trains' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'philosophy-grounded-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'values-as-durable-possession' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'cultivates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'emphasizes-aspect-of' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'characterized-as' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'requires-understanding-of' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'clarifies' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'supported-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'emphasizes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'achieves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'tested' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'addressed-in' (x1)
     Source: extraction -> Fix: extraction
   [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x3)
     Source: enrichment -> Fix: enrichment
@@ -41,7 +225,207 @@ Import Readiness: WARN
     Source: enrichment -> Fix: enrichment
   [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x3)
     Source: enrichment -> Fix: enrichment
-  [WARNING] sub_thought_type: Invalid sub-thought type: 'realization' (x1)
-    Source: enrichment -> Fix: enrichment
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology and philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political philosophy and self-understanding' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'relationships and emotion' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy and self-knowledge' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'life circumstances and psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography and psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology-and-identity' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'composition_methodology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'textual_power' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'legacy_and_memory' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_method' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'composition_chronology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_methodology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoicism, practice, psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoicism, philosophy, governance' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoicism, psychology, practice' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoicism, philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography, psychology, philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography, psychology, stoicism' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography, stoicism, crisis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'legacy and historical impact' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'governance and philosophy' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological and historical' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'pedagogy and philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology, political theory' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'military history, psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political psychology, imperial dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography, historical psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy_and_virtue' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'power_and_agency' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'historical_representation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'personal_development' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'relationships_and_family' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political-philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'governance-risk' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical-composition' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial-administration' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'crisis-management' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biographical-context' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'governance-transition' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial-ideology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial politics and succession' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology and family relations' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial succession and governance philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biography and philosophy' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy and legacy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy and methodology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical-formation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological-formation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'relational-philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political-history' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'family-dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'paternal influence and moral transmission' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'generational succession and imperial conditions' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'reign characterization and mood analysis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial_politics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial_governance' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial_psychology' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'life_experience' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_contradiction' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'leadership_under_crisis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_praxis' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'mortality_and_acceptance' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological_state' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political structure and family strategy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'social reproduction and institutional power' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology-of-power' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'emotional-psychology' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_practice' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological_development' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political_philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoic_practice' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophical_understanding' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'cognitive_practice' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychological_effects' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'imperial-Senate relations' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'institutional sentiment' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'historiography and philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'biographical reconstruction' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'historiography' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'institutional-philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'cultural-ethos' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'military-strategy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'historical-mood' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'governance philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'political philosophy' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology of governance' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'practice-and-method' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'meditation-practice' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'methodology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'meta-scholarship' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'Stoic practice and epistemology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'Stoic ethics and psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'existential philosophy and meaning-making' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'psychology of philosophical practice' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'philosophy, family dynamics' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'governance, family dynamics, psychology' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'family dynamics, psychology, governance' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'emotional_regulation' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] memory_domain_invalid: Invalid memory domain: 'stoic_achievement' (x1)
+    Source: extraction -> Fix: extraction
 
-  Checks passed: dangling_edges, enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin
+  Checks passed: enrichment_coverage, field_alignment_goal, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

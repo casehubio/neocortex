@@ -1,22 +1,23 @@
 {
-  "total_orphans": 0,
+  "total_orphans": 2,
   "passages_checked": 7,
-  "gap_entities_found": 15,
+  "gap_entities_found": 16,
   "edges_added": 22,
-  "standalone": 1,
+  "standalone": 0,
   "failed_passages": 0,
   "details": [
     {
       "passage_id": "p-004",
-      "total_entities": 6,
+      "total_entities": 7,
       "gap_entities": [
+        "Attain radical inner freedom through mastery of judgment",
         "Seek genuine intellectual companionship and mentorship"
       ],
-      "edges_added": 2
+      "edges_added": 4
     },
     {
       "passage_id": "p-006",
-      "total_entities": 9,
+      "total_entities": 8,
       "gap_entities": [
         "Manage empire with composure and equanimity",
         "Fund plague relief without burdening taxpayers",
@@ -27,17 +28,11 @@
     },
     {
       "passage_id": "p-007",
-      "total_entities": 4,
+      "total_entities": 6,
       "gap_entities": [
         "Share the burden of imperial rule with an equal"
       ],
-      "edges_added": 1,
-      "standalone": [
-        {
-          "name": "Share the burden of imperial rule with an equal",
-          "reason": "This entity represents Marcus's relationship with Verus and the loss of that companionship after Verus's death in 169. While it is thematically connected to the other entities (which represent Marcus's leadership qualities and challenges), it is explicitly addressed in the passage's final section where Marcus is left 'entirely alone at the summit of power.' The added edge shows the temporal and causal relationship: Verus's death ended the possibility of sharing imperial burden, leaving Marcus to lead through his individual moral character and to manage his health challenges while securing frontiers\u2014all without an equal partner."
-        }
-      ]
+      "edges_added": 1
     },
     {
       "passage_id": "p-009",
@@ -53,15 +48,15 @@
     },
     {
       "passage_id": "p-010",
-      "total_entities": 21,
+      "total_entities": 22,
       "gap_entities": [
         "imperial succession"
       ],
-      "edges_added": 4
+      "edges_added": 3
     },
     {
       "passage_id": "p-014",
-      "total_entities": 6,
+      "total_entities": 5,
       "gap_entities": [
         "Maintain personal discipline and endurance on the frontier"
       ],
@@ -74,7 +69,7 @@
         "Maintain emotional control and rational judgment under pressure",
         "Pay daily attention to what matters"
       ],
-      "edges_added": 4
+      "edges_added": 3
     }
   ]
 }
