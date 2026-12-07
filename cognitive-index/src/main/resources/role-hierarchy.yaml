@@ -1,0 +1,125 @@
+roles:
+  stranger:
+    parent: person
+
+  # --- Affiliative roles ---
+  affiliate:
+    parent: person
+    tags: [in-group]
+
+  ally:
+    parent: affiliate
+    tags: [in-group]
+    conditions:
+      trust: { min: 0.5 }
+
+  family:
+    parent: affiliate
+    tags: [in-group, protectable, intimate]
+    conditions:
+      trust: { min: 0.3 }
+      intimacy: { min: 0.5 }
+
+  beloved:
+    parent: affiliate
+    tags: [in-group, protectable, care-target, intimate]
+    conditions:
+      trust: { min: 0.5 }
+      intimacy: { min: 0.7 }
+
+  romantic-interest:
+    parent: affiliate
+    tags: [in-group, care-target, intimate]
+    conditions:
+      trust: { min: 0.3 }
+      intimacy: { min: 0.4 }
+
+  # --- Authority roles ---
+  authority-figure:
+    parent: person
+    tags: [authoritative]
+
+  mentor:
+    parent: authority-figure
+    tags: [in-group, authoritative]
+    conditions:
+      trust: { min: 0.3 }
+      utility: { min: 0.3 }
+      powerAsymmetry: { min: 0.3 }
+
+  guardian:
+    parent: authority-figure
+    tags: [in-group, authoritative]
+    conditions:
+      trust: { min: 0.5 }
+      powerAsymmetry: { min: 0.3 }
+
+  # --- Dependent roles ---
+  dependent:
+    parent: person
+    tags: [protectable]
+
+  ward:
+    parent: dependent
+    tags: [protectable, care-target]
+    conditions:
+      trust: { min: 0.3 }
+      powerAsymmetry: { max: -0.3 }
+
+  protectee:
+    parent: dependent
+    tags: [protectable]
+    conditions:
+      trust: { min: 0.0 }
+      powerAsymmetry: { max: -0.2 }
+
+  # --- Adversarial roles ---
+  adversary:
+    parent: person
+    tags: [adversarial]
+
+  threat:
+    parent: adversary
+    tags: [adversarial]
+    conditions:
+      trust: { max: -0.3 }
+
+  obstacle:
+    parent: adversary
+    tags: [adversarial, competitive]
+    conditions:
+      trust: { max: 0.0 }
+
+  rival:
+    parent: adversary
+    tags: [adversarial, competitive, power-target]
+    conditions:
+      trust: { max: 0.2 }
+      utility: { min: 0.3 }
+
+  suspected-rival:
+    parent: adversary
+    tags: [adversarial, competitive]
+    conditions:
+      trust: { max: 0.3 }
+      utility: { min: 0.2 }
+
+  # --- Instrumental roles ---
+  instrument:
+    parent: person
+
+  tool:
+    parent: instrument
+    tags: [power-target]
+    conditions:
+      trust: { min: 0.0 }
+      utility: { min: 0.3 }
+    hysteresis: 0.15
+
+  prey:
+    parent: instrument
+    tags: [adversarial, power-target]
+    conditions:
+      trust: { max: 0.0 }
+      powerAsymmetry: { max: -0.3 }
+    hysteresis: 0.15
