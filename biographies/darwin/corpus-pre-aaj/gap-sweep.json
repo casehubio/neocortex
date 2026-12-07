@@ -1,0 +1,897 @@
+{
+  "stats": {
+    "passages_scanned": 21,
+    "new_entities_found": 127
+  },
+  "new_entities": [
+    {
+      "name": "The Mount",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "The Mount, a large Georgian house overlooking the River Severn in Shrewsbury, Shropshire",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Wedgwood pottery industry",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "Josiah Wedgwood, the pottery industrialist",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "natural world observation and collection",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "What saved his childhood from respectability and dullness was the natural world. He collected beetles, minerals, shells, and birds' eggs with an intensity that baffled his family.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "classification and comparison of natural specimens",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "He was not merely gathering objects; he was classifying them, comparing them, noticing variations.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "shooting, dogs, and rat-catching",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "You care for nothing but shooting, dogs, and rat-catching, and you will be a disgrace to yourself and all your family.",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "natural history",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "would provide security and leisure for natural history",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Professor of Botany",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "John Stevens Henslow, the Professor of Botany",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "gentleman naturalist",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "recommended Darwin for the position of gentleman naturalist aboard HMS Beagle",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "ordination",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "it would delay Charles's ordination",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "country parsonage",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "A comfortable country parsonage, Robert Darwin reasoned, would provide security and leisure",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "mentorship",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The mentorship was not one-directional",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "operations without anaesthesia",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "the operations \u2014 conducted without anaesthesia \u2014 horrifying",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "natural world",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the natural world was not merely pleasant but profoundly important",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "fixity of species",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his insistence on the literal truth of Genesis would eventually collide with Darwin's emerging doubts about the fixity of species",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "tropical forests",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "The tropical forests were an assault of colour, sound, and complexity",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Brazilian forest",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "describing the Brazilian forest as 'a chaos of delight'",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "slavery in Brazil",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "But he also encountered slavery in Brazil",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "vivisection",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "shape his opposition to vivisection",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Darwin's father",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "The fear that he was wasting his life, implanted by his father's disapproval",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "megatherium",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "fossil bones of giant extinct mammals \u2014 megatherium, mylodon, toxodon",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "mylodon",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "fossil bones of giant extinct mammals \u2014 megatherium, mylodon, toxodon",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "toxodon",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "fossil bones of giant extinct mammals \u2014 megatherium, mylodon, toxodon",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Vice-Governor",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "a fact the Vice-Governor pointed out to him",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "gradualism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "it confirmed Lyell's gradualism",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "evolution",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "They changed. They evolved.",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "species divergence",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "If species could diverge from a common ancestor under different conditions",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Henslow",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Henslow had been reading Darwin's geological letters to the Cambridge Philosophical Society",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Notebook B",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "privately filling Notebook B with speculations about the transmutation of species",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "transmutation of species",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "speculations about the transmutation of species that he dared not share",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "HMS Beagle voyage",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "He missed the physical freedom of the voyage, the daily encounter with new landscapes and creatures",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Darwin's family",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "The boy who had been told he would be a disgrace to his family",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Emma's letter",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Emma wrote him a letter shortly after their marriage, gently expressing her fear that his doubts would separate them in eternity. Darwin kept the letter for the rest of his life",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "religious faith",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Emma believed in salvation and an afterlife; Darwin was losing his faith",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "natural selection",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "he wrote a thirty-five-page sketch of his theory of natural selection \u2014 the first coherent statement of the idea that had been forming since the Gal\u00e1pagos",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "salvation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Emma believed in salvation and an afterlife",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "afterlife",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Emma believed in salvation and an afterlife; Darwin was losing his faith",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "greenhouse",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "He converted it into a scientific headquarters \u2014 a greenhouse, a dissecting room, a study lined with books and specimens",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "dissecting room",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "He converted it into a scientific headquarters \u2014 a greenhouse, a dissecting room, a study",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Emma Darwin",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "He again told Emma to publish it if he died",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "a fuller statement of natural selection, with examples drawn from domestic breeding, geographical distribution, and the fossil record",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "evolutionary development",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "arguing for a form of evolutionary development",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "species immutability",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that species are not (it is like confessing a murder) immutable",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "barnacle study",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "The barnacles \u2014 an eight-year taxonomic study of cirripedes",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "cirripedes",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "an eight-year taxonomic study of cirripedes",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "domestic breeding",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "with examples drawn from domestic breeding, geographical distribution, and the fossil record",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "barnacles",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "For eight years, Darwin dissected, classified, and described barnacles \u2014 every known species, living and fossil. The project, which began as a short study of a single curious specimen, expanded into a comprehensive monograph that filled four volumes",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The barnacles taught him about variation within species \u2014 the raw material of natural selection",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "theory of natural selection",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "while the theory that mattered most to him gathered dust \u2014 was a source of quiet anguish",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Malvern",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "He tried water cures at Malvern, cold douches, and various dietary regimes",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Darwin's illness",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "His health deteriorated steadily. The symptoms \u2014 nausea, vomiting, heart palpitations, flatulence, boils, trembling, and episodes of uncontrollable weeping \u2014 defied diagnosis then and remain unexplained now",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Darwin's children",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Darwin's children grew up watching their father hunch over microscopes, surrounded by jars of preserved specimens",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Malvern",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "died at Malvern, where she had been taken for the water cure",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "water cure",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "taken for the water cure in a desperate attempt to treat her persistent ill health",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "God",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Annie's death destroyed whatever remained of Darwin's religious faith. He could not reconcile a benevolent God with the suffering",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Darwin's religious faith",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Annie's death destroyed whatever remained of Darwin's religious faith",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "heaven",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "she who believed they would be reunited in heaven",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the parish",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "continued to support the parish financially and walked with the family to the church door",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the church",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "walked with the family to the church door before turning back alone",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Annie's memorial",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "He wrote a memorial of her a week after her death",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Himalayas",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "Joseph Dalton Hooker had departed for the Himalayas in 1847",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Himalayan Expedition",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "embarking on a three-year botanical expedition",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Indian subcontinent",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "plant geography across the Indian subcontinent",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "rhododendron species",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "hundreds of new rhododendron species",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "orchids",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "previously unknown orchids",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Theory of Evolution",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "his most dangerous idea",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Sikkim",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "When Hooker was briefly imprisoned by the Rajah of Sikkim in 1849",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "friendship",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "had nothing to do with botany and everything to do with friendship",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Royal Medal",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "When Hooker received the Royal Medal in 1854",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Kew",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Director of Kew Gardens",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "scientific partnership",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "one of the great scientific partnerships of the Victorian era",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "competitiveness and generosity coexistence",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "his competitiveness coexisted with a generosity of spirit",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "disinterested happiness",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "This capacity for disinterested happiness at a friend's good fortune",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "security of attachment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "it was rooted in a security of attachment",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "On the Tendency of Varieties to Depart Indefinitely from the Original Type",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Enclosed was a short essay \u2014 \"On the Tendency of Varieties to Depart Indefinitely from the Original Type\"",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "that described, in clear and forceful prose, essentially the same theory of natural selection",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "MS sketch written out in 1842",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "if Wallace had my MS sketch written out in 1842, he could not have made a better short abstract",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "scarlet fever",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his infant son Charles Waring had just died of scarlet fever",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "joint presentation at the Linnean Society",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Lyell and Hooker arranged a joint presentation of Darwin's and Wallace's papers at the Linnean Society on 1 July 1858",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "On the Origin of Species by Means of Natural Selection",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "transmutation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Huxley, who had been sceptical of transmutation before reading the Origin",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "inductive science",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "accused Darwin of abandoning the methods of inductive science",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Asa Gray",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Asa Gray championed it in America",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "multi-volume work",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "He abandoned the enormous multi-volume work he had been planning",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Origin",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "Bishop Samuel Wilberforce rose to attack the Origin",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "the Oxford debate",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The Oxford debate did not settle the scientific question",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "evolution",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "it was possible to defend evolution in public without being laughed out of the room",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "palaeontology",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that took decades of evidence from palaeontology, embryology, and genetics",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "embryology",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that took decades of evidence from palaeontology, embryology, and genetics",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "genetics",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "that took decades of evidence from palaeontology, embryology, and genetics",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "water cure",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "he was taking a water cure at Sudbrook Park",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "The Malay Archipelago",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "producing The Malay Archipelago in 1869 \u2014 a work of natural history writing",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "biogeography",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "his landmark study of biogeography, The Geographical Distribution of Animals",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "natural history writing",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a work of natural history writing that Darwin praised enthusiastically",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "government pension",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "quietly lobbied for a government pension for Wallace",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "petition to Prime Minister Gladstone",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "he organised a petition to Prime Minister Gladstone, gathering signatures from prominent scientists",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "1858",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "There was no residual bitterness about 1858",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "joint Linnean Society presentation",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "After the joint Linnean Society presentation, Darwin and Wallace maintained a warm and generous correspondence",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "Henslow was not advancing Darwin's theory or contributing to Darwin's project; he was doing something entirely his own \u2014 building a model of community engagement with science that had no precedent and no connection to natural selection.",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "community engagement with science",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "building a model of community engagement with science that had no precedent and no connection to natural selection",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "village schools",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "establishing village schools, organising agricultural shows, and teaching his parishioners natural history",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "agricultural shows",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "establishing village schools, organising agricultural shows, and teaching his parishioners natural history",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "botanical research",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "He continued his own botanical research, studying the flora of Suffolk with the precision Darwin had learned from him",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "parish work",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "Darwin watched Henslow's work in Hitcham with a warmth that combined affection for his old mentor with genuine pleasure at Henslow's independent achievements... He wrote to others about Henslow's parish work with an enthusiasm",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The theory of natural selection widened the cracks further",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "agnosticism",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He described himself as an agnostic \u2014 a word his friend Huxley had coined",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "parasitic wasps",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Darwin's doubt extended beyond personal theology to the problem of suffering in nature. If God had designed the natural world, he had designed parasitic wasps that laid their eggs inside living caterpillars.",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "caterpillars",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "parasitic wasps that laid their eggs inside living caterpillars",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Emma's letter about the afterlife",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Emma's letter about the afterlife \u2014 written shortly after their marriage and kept by Darwin with his note about kissing and crying over it",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "monastic rule",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "structured his life at Down House with the rigidity of a monastic rule",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Sandwalk",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "took a walk on the Sandwalk (a gravel path he had built through a small wood on the property)",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "London scientific society",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "he gradually withdrew from London scientific society",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "greenhouse and garden",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "conducted experiments in his greenhouse and garden",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "domestic cocoon",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "retreat into the domestic cocoon that Emma maintained with quiet competence",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Darwin's children",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "His children remembered a father who was present but preoccupied",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "natural selection",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "extended natural selection to human evolution",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "human evolution",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "extended natural selection to human evolution",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "apes",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "humans and apes shared a common ancestor",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "emotional expression",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "pioneering study of emotional expression across species",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "orchid pollination",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "studies of orchid pollination",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "insectivorous plants",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "studies of insectivorous plants",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "climbing plants",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "studies of climbing plants",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "formation of vegetable mould by earthworms",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "the formation of vegetable mould by earthworms",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "earthworms",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The earthworm book, published in 1881... The earthworms demonstrated the same principle",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Darwin's children",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "Tell all my children to remember how good they have been to me.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Theory of evolution / Theory of natural selection",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "the theory that explained the diversity of life on earth",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Method of patient observation",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the method of patient observation and courageous inference that produced it",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Downe churchyard",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "He had expected to be buried at Downe, in the churchyard of the parish",
+      "source_passage": "p-021"
+    }
+  ]
+}
