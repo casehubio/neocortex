@@ -586,80 +586,59 @@ entries:
     frequency: 4
     confidence: 0.85
     input_activations:
-      social:
-        modeling_observed: 0.8
-        submission: 0.75
-      autonomy:
-        controlled: 0.7
-      relationship:
-        secure_attachment: 0.6
+      modeling_observed: 0.8
+      submission: 0.75
+      controlled: 0.7
+      secure_attachment: 0.6
   - pattern: relational_rupture_triggers_acute_threat → betrayal_cognitive_processing
       → RAPID_REAFFILIATION_REPAIR
     frequency: 3
     confidence: 0.88
     input_activations:
-      relationship:
-        betrayal: 0.9
-        abandonment: 0.5
-      threat:
-        psychological_threat: 0.85
-      social:
-        rejection: 0.7
-        acceptance: 0.6
+      betrayal: 0.9
+      abandonment: 0.5
+      psychological_threat: 0.85
+      rejection: 0.7
+      acceptance: 0.6
   - pattern: diego_romantic_attention → boundary_violation_unprocessed → AFFAIR_PARTICIPATION
     frequency: 2
     confidence: 0.72
     input_activations:
-      relationship:
-        betrayal: 0.6
-        inconsistent_care: 0.65
-      autonomy:
-        powerlessness: 0.8
-        choice_available: 0.3
-      social:
-        submission: 0.75
-        dominance: 0.2
+      betrayal: 0.6
+      inconsistent_care: 0.65
+      powerlessness: 0.8
+      choice_available: 0.3
+      submission: 0.75
+      dominance: 0.2
   - pattern: frida_emotional_volatility_postaffair → caretaking_role_assumption →
       NURTURING_AGENCY_EXPRESSION
     frequency: 4
     confidence: 0.8
     input_activations:
-      relationship:
-        secure_attachment: 0.75
-        acceptance: 0.7
-      social:
-        acceptance: 0.75
-      achievement:
-        competence_recognition: 0.5
-      autonomy:
-        agency_granted: 0.6
+      secure_attachment: 0.75
+      acceptance: 0.75
+      competence_recognition: 0.5
+      agency_granted: 0.6
   - pattern: medical_crisis_with_frida → competing_care_protocols → CONFLICT_OVER_TREATMENT_AUTHORITY
     frequency: 2
     confidence: 0.68
     input_activations:
-      threat:
-        unpredictable_danger: 0.75
-      autonomy:
-        controlled: 0.65
-        choice_available: 0.4
-      social:
-        dominance: 0.55
-        submission: 0.5
-      achievement:
-        mastery: 0.4
+      unpredictable_danger: 0.75
+      controlled: 0.65
+      choice_available: 0.4
+      dominance: 0.55
+      submission: 0.5
+      mastery: 0.4
   - pattern: deliberate_forgiveness_cognitive_work → suppressed_affect_about_affair
       → FUNCTIONAL_COEXISTENCE
     frequency: 3
     confidence: 0.79
     input_activations:
-      relationship:
-        betrayal: 0.4
-        secure_attachment: 0.7
-      autonomy:
-        controlled: 0.5
-      consequence:
-        aversive_removal: 0.65
-        reward: 0.5
+      betrayal: 0.4
+      secure_attachment: 0.7
+      controlled: 0.5
+      aversive_removal: 0.65
+      reward: 0.5
   behavioural_attractors:
   - name: wound-through-art
     description: Following each relational or physical trauma (the affair, miscarriages),
@@ -1835,11 +1814,6 @@ entries:
     response: Public confrontation, humiliation tactics, assertion of prior claim
       or status (e.g., 'I was his wife first')
     strength: 0.8
-  - name: ''
-    description: null
-    trigger: null
-    response: null
-    strength: null
   - name: transformation-through-empathy
     description: Once defensive barriers lower and genuine connection becomes possible,
       Lupe shifts from rivalry to collaboration and mutual support.

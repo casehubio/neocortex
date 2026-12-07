@@ -14,6 +14,11 @@ import sys
 import yaml
 
 
+class NoAliasDumper(yaml.SafeDumper):
+    def ignore_aliases(self, data):
+        return True
+
+
 def slugify(name, max_len=60):
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     return slug[:max_len]
@@ -65,6 +70,41 @@ def _score_to_category(axis, score):
         if score >= threshold:
             result = label
     return result
+
+
+def _normalize_typed_list(val):
+    """Normalize LLM output to List[{type, intensity}].
+
+    Handles: list (passthrough), dict with dominant/secondary keys,
+    and filters out non-dict entries and text-only fields.
+    """
+    if isinstance(val, list):
+        return [item for item in val if isinstance(item, dict)]
+    if isinstance(val, dict):
+        result = []
+        for key, v in val.items():
+            if key.endswith("_justification") or key.endswith("_note"):
+                continue
+            if isinstance(v, dict) and "type" in v:
+                result.append(v)
+            elif isinstance(v, list):
+                result.extend(item for item in v if isinstance(item, dict))
+        return result if result else []
+    return []
+
+
+def _flatten_activations(activations):
+    if not activations or not isinstance(activations, dict):
+        return activations
+    flat = {}
+    for key, val in activations.items():
+        if isinstance(val, dict):
+            for k, v in val.items():
+                if isinstance(v, (int, float)):
+                    flat[k] = v
+        elif isinstance(val, (int, float)):
+            flat[key] = val
+    return flat if flat else None
 
 
 def convert(corpus, schema, output_dir):
@@ -162,7 +202,7 @@ def convert(corpus, schema, output_dir):
         path = os.path.join(output_dir, filename)
         data = {"type": yaml_type, "entries": entries}
         with open(path, "w") as f:
-            yaml.dump(data, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+            yaml.dump(data, f, Dumper=NoAliasDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
     report_path = os.path.join(output_dir, "conversion-report.json")
     with open(report_path, "w") as f:
@@ -309,12 +349,20 @@ def _map_memory_to_life_event(mem, seen_ids, index):
         entry["pad"] = {k: v for k, v in pad.items()
                         if k in ("pleasure", "arousal", "dominance") and v is not None}
 
-    for field in ["occ_emotions", "sec_appraisal", "action_tendencies",
-                  "cognitive_distortions", "drive_impact", "caps_inputs",
+    for field in ["occ_emotions", "sec_appraisal",
+                  "cognitive_distortions", "drive_impact",
                   "goal_impacts", "habituation", "gut_feeling"]:
         val = mem.get(field)
         if val is not None and val != [] and val != {}:
             entry[field] = val
+
+    at = mem.get("action_tendencies")
+    if at is not None:
+        entry["action_tendencies"] = _normalize_typed_list(at)
+
+    caps = mem.get("caps_inputs")
+    if caps is not None and caps != {}:
+        entry["caps_inputs"] = _flatten_activations(caps)
 
     if mem.get("sub_thoughts"):
         entry["sub_thoughts"] = [{"type": st["type"], "text": st["text"]}
@@ -359,7 +407,7 @@ def _map_entity_enrichment(entity_name, data, seen_ids):
                 "pattern": p.get("pattern", ""),
                 "frequency": p.get("frequency"),
                 "confidence": p.get("confidence"),
-                "input_activations": p.get("input_activations"),
+                "input_activations": _flatten_activations(p.get("input_activations")),
             }
             for p in data["caps_patterns"]
         ]
@@ -373,6 +421,7 @@ def _map_entity_enrichment(entity_name, data, seen_ids):
                 "strength": a.get("strength"),
             }
             for a in data["behavioural_attractors"]
+            if a.get("name") and a["name"].strip()
         ]
     if data.get("relationship_stages"):
         entry["relationship_stages"] = data["relationship_stages"]
