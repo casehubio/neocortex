@@ -1,0 +1,72 @@
+# inclusions-pass2.yaml — Judge decisions, second pass
+# Biography: Charles Darwin (revised — after first-pass incorporation)
+#
+# Quality gate: PASS — no finding scores >= 0.55 adjusted composite.
+# Highest: Hooker ToM at 0.49. The revised biography is ready for extraction.
+#
+# 0 INCLUDE, 7 DISCRETION, 1 OMIT
+
+decisions:
+  - topic: "ToM about Hooker"
+    source: gaps-pass2.yaml
+    composite: 0.39
+    corpus_boost: 0.10
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "Closest friend's inner life never examined — corpus boost from theory_of_mind + relationships but low source reliability for speculative internal models"
+
+  - topic: "Emma's experience of household burden"
+    source: gaps-pass2.yaml
+    composite: 0.36
+    corpus_boost: 0.10
+    adjusted_composite: 0.46
+    verdict: DISCRETION
+    reason: "Worth a sentence in §21 showing Darwin's awareness of her experience, but speculative and low extraction value"
+
+  - topic: "Sedgwick as teacher-turned-critic"
+    source: gaps-pass2.yaml
+    composite: 0.40
+    corpus_boost: 0.05
+    adjusted_composite: 0.45
+    verdict: DISCRETION
+    reason: "One sentence establishing the prior mentorship would transform the §13 criticism — worth adding but not mandatory"
+
+  - topic: "Somatization not named in §8 defense taxonomy"
+    source: gaps-pass2.yaml
+    composite: 0.32
+    corpus_boost: 0.10
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "Adversary correctly identifies inconsistency — §8 names three mechanisms but omits the fourth. Fix is one sentence in §8, not new content"
+
+  - topic: "Courageous coward paradox"
+    source: gaps-pass2.yaml
+    composite: 0.36
+    corpus_boost: 0.05
+    adjusted_composite: 0.41
+    verdict: DISCRETION
+    reason: "The paradox is real and distinctive but implicit via §8 avoidance + §14 Huxley courage + §19 self-awareness"
+
+  - topic: "Huxley's ToM about Darwin"
+    source: gaps-pass2.yaml
+    composite: 0.31
+    corpus_boost: 0.10
+    adjusted_composite: 0.41
+    verdict: DISCRETION
+    reason: "Reverse reading of the bulldog dynamic — speculative and narrow"
+
+  - topic: "Naturalist who cannot bear nature"
+    source: gaps-pass2.yaml
+    composite: 0.40
+    corpus_boost: 0.00
+    adjusted_composite: 0.40
+    verdict: DISCRETION
+    reason: "High contradiction depth (0.8) but no corpus boost and zero network density — both poles present in §17/§18"
+
+  - topic: "Self-awareness-without-change metacognitive loop"
+    source: gaps-pass2.yaml
+    composite: 0.34
+    corpus_boost: 0.00
+    adjusted_composite: 0.34
+    verdict: OMIT
+    reason: "Below threshold — instances in §8, §12, §19, §21 provide implicit material; naming the loop adds a clinical label without new extractable content"

@@ -1,0 +1,340 @@
+# inclusions.yaml — Judge decisions for Charles Darwin biography
+# Generated during first AAJ pass (#1294)
+#
+# Corpus coverage boost: +0.05 per weak dimension served
+#   Weak dimensions: defense_mechanisms, theory_of_mind, habituation, relationships
+#   Max boost: +0.15
+#
+# Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+
+decisions:
+
+  # === INCLUDE (10 items) ===
+
+  - topic: "Relationship with father Robert post-Beagle and death (1836–1848)"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.33   # 5/15: relationships, theory_of_mind, habituation, defense_mechanisms, affect
+      uniqueness: 0.9          # relationship after Beagle entirely absent, death absent
+      pattern_contribution: 0.7 # resolves the childhood wound arc — foundational attachment thread
+      contradiction_depth: 0.5  # wound healing vs remaining
+      source_reliability: 0.5   # some documentary evidence, internal states partial
+      relationship_richness: 0.7 # father↔son, mediated by success/approval
+      temporal_coverage: 0.8    # 12-year gap from 1836–1848
+      emotional_diversity: 0.6  # vindication, guilt, grief — partially new
+      network_density: 0.3      # Robert↔Darwin↔siblings
+    composite: 0.59
+    corpus_boost: 0.15         # relationships + theory_of_mind + defense_mechanisms (capped)
+    adjusted_composite: 0.74
+    verdict: INCLUDE
+    reason: "Highest adjusted composite — the childhood wound ('disgrace to your family') is the foundational attachment pattern. Its resolution (or non-resolution) through Darwin's success and Robert's death in 1848 is the most significant unresolved arc"
+
+  - topic: "Intermediary pattern — needing others to fight his battles"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: relationships, action_tendencies, defense_mechanisms, theory_of_mind
+      uniqueness: 0.6          # episodes exist (Wedgwood, Hooker/Lyell, Huxley), pattern unnamed
+      pattern_contribution: 0.7 # sub-pattern of conflict avoidance but distinct enough
+      contradiction_depth: 0.3  # dependency on others for confrontation
+      source_reliability: 0.8   # documented in existing text
+      relationship_richness: 0.6 # Wedgwood, Hooker, Lyell, Huxley as intermediaries
+      temporal_coverage: 0.6    # across adult life
+      emotional_diversity: 0.3  # dependency, relief — present elsewhere
+      network_density: 0.5      # multiple intermediaries in different contexts
+    composite: 0.52
+    corpus_boost: 0.15         # defense_mechanisms + theory_of_mind + relationships (capped)
+    adjusted_composite: 0.67
+    verdict: INCLUDE
+    reason: "Maximum corpus boost from 3 weak dimensions — the intermediary pattern is a form of social intelligence that serves theory_of_mind (reading who can be recruited) and relationships (the trust required to delegate confrontation)"
+
+  - topic: "Relationship with children beyond Annie"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, theory_of_mind, defense_mechanisms
+      uniqueness: 0.8          # 10 children, only Annie individually characterised
+      pattern_contribution: 0.5 # family dynamics, not a recurring psychological pattern
+      contradiction_depth: 0.3  # anxiety about passing illness, present but mild
+      source_reliability: 0.6   # documented through Francis's reminiscences and letters
+      relationship_richness: 0.7 # Francis as assistant, Henrietta as editor, William as eldest
+      temporal_coverage: 0.5    # 40 years of parenthood
+      emotional_diversity: 0.4  # pride, worry, collaborative joy — partially new
+      network_density: 0.5      # child↔Darwin, child↔Emma, child↔science
+    composite: 0.50
+    corpus_boost: 0.15         # relationships + theory_of_mind + defense_mechanisms (capped)
+    adjusted_composite: 0.65
+    verdict: INCLUDE
+    reason: "Maximum corpus boost — 10 children and only one characterised is a conspicuous gap; Francis as research assistant and Henrietta as editor are documented relationships with extractable dynamics"
+
+  - topic: "1860–1871: the productive decade"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: goal_system, drive_impact, habituation, relationships
+      uniqueness: 0.8          # 11 years mostly absent
+      pattern_contribution: 0.5 # productive maturity, not a cross-biography pattern
+      contradiction_depth: 0.3  # growing confidence vs persistent anxiety
+      source_reliability: 0.9   # well-documented through publications and correspondence
+      relationship_richness: 0.4 # shifting social circle
+      temporal_coverage: 0.9    # 11-year chronological gap
+      emotional_diversity: 0.4  # confidence, satisfaction — partially present
+      network_density: 0.3      # younger allies, changing guard
+    composite: 0.53
+    corpus_boost: 0.10         # habituation + relationships
+    adjusted_composite: 0.63
+    verdict: INCLUDE
+    reason: "11-year gap with high temporal coverage (0.9) — the most productive period of Darwin's career is entirely absent from the biography"
+
+  - topic: "Asa Gray — the American front and the design debate"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: relationships, theory_of_mind, moral_reasoning, goal_system
+      uniqueness: 0.7          # mentioned once in §13, relationship absent
+      pattern_contribution: 0.5 # productive disagreement — distinct from Owen antagonism
+      contradiction_depth: 0.4  # design vs mechanism debate, theological bridge
+      source_reliability: 0.8   # extensive documented correspondence
+      relationship_richness: 0.7 # intellectual partnership with theological tension
+      temporal_coverage: 0.5    # decades of correspondence
+      emotional_diversity: 0.4  # intellectual respect, theological comfort — partially new
+      network_density: 0.4      # Gray↔Darwin↔Emma bridge, American scientific community
+    composite: 0.52
+    corpus_boost: 0.10         # theory_of_mind + relationships
+    adjusted_composite: 0.62
+    verdict: INCLUDE
+    reason: "Theory_of_mind and relationships boost — Gray is the rare relationship where theological disagreement produced intellectual refinement rather than distance; the design debate forced Darwin to sharpen his arguments"
+
+  - topic: "1854–1858: the gap between barnacles and the Wallace crisis"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: goal_system, affect, sec_appraisal, action_tendencies
+      uniqueness: 1.0          # 4 years entirely absent
+      pattern_contribution: 0.6 # daily tension between progress and paralysis
+      contradiction_depth: 0.5  # growing confidence vs persistent dread
+      source_reliability: 0.9   # well-documented through correspondence and notebooks
+      relationship_richness: 0.4 # correspondence with Hooker, Lyell, pigeon breeders
+      temporal_coverage: 0.9    # complete 4-year chronological gap
+      emotional_diversity: 0.5  # growing confidence, persistent dread — partially present
+      network_density: 0.3      # scientific correspondents
+    composite: 0.60
+    corpus_boost: 0.0          # no weak dimensions served directly
+    adjusted_composite: 0.60
+    verdict: INCLUDE
+    reason: "High uniqueness (1.0) and temporal coverage (0.9) — 4 years entirely absent from the chronological spine; this is the period when Darwin was actively writing the 'big species book'"
+
+  - topic: "Defense mechanisms as longitudinal patterns across life phases"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: defense_mechanisms, habituation, caps_inputs
+      uniqueness: 0.8          # individual instances exist, pattern not connected
+      pattern_contribution: 0.9 # THE missing pattern — connects avoidance, intellectualization, sublimation
+      contradiction_depth: 0.3  # not primarily contradictory
+      source_reliability: 0.9   # derivable from existing text
+      relationship_richness: 0.3 # mostly internal
+      temporal_coverage: 0.7    # spans entire life
+      emotional_diversity: 0.3  # already present
+      network_density: 0.1      # internal process
+    composite: 0.50
+    corpus_boost: 0.10         # defense_mechanisms + habituation
+    adjusted_composite: 0.60
+    verdict: INCLUDE
+    reason: "Highest pattern_contribution (0.9) — avoidance appears 5+ times, intellectualization 4+ times, all unconnected; this is the same finding that was highest-impact for Frida. Can be incorporated jointly with the conflict avoidance and intermediary items"
+
+  - topic: "Theory of mind about Emma's intellectual engagement"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: theory_of_mind, relationships
+      uniqueness: 0.6          # some ToM in §6, deeper engagement absent
+      pattern_contribution: 0.5 # evolving model of wife over 40 years
+      contradiction_depth: 0.4  # editorial partner vs religious gulf
+      source_reliability: 0.7   # documented editorial relationship, Adversary's challenge is fair
+      relationship_richness: 0.8 # core relationship
+      temporal_coverage: 0.5    # 40 years
+      emotional_diversity: 0.4  # intellectual respect, spiritual distance — partially present
+      network_density: 0.2      # mostly dyadic
+    composite: 0.47
+    corpus_boost: 0.10         # theory_of_mind + relationships
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Corpus boost from two weak dimensions pushes above threshold — the editorial relationship is documented and the Adversary correctly challenges the include_if_inferrable recommendation"
+
+  - topic: "Conflict avoidance as the organizing psychological pattern"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: defense_mechanisms, action_tendencies, caps_inputs, cognitive_distortions
+      uniqueness: 0.5          # episodes exist in §1, §3, §7, §8, §14, §16 — connection is what's missing
+      pattern_contribution: 0.95 # THE central through-line — Adversary's strongest finding
+      contradiction_depth: 0.4  # connects to courageous coward paradox
+      source_reliability: 0.9   # from existing text — no new sources needed
+      relationship_richness: 0.3 # mostly internal
+      temporal_coverage: 0.7    # childhood through death
+      emotional_diversity: 0.3  # anxiety variants — already present
+      network_density: 0.2      # internal pattern
+    composite: 0.50
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.55
+    verdict: INCLUDE
+    reason: "Borderline at 0.55 but pattern_contribution (0.95) is the highest of any finding — this is the single most important missing through-line in Darwin's biography. Can be incorporated as connecting text rather than new passages."
+
+  - topic: "Humor as a coping mechanism"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: defense_mechanisms, habituation
+      uniqueness: 0.8          # almost entirely absent from the biography
+      pattern_contribution: 0.6 # recurring coping mechanism across situations
+      contradiction_depth: 0.3  # humor masking anxiety
+      source_reliability: 0.8   # well-documented in letters
+      relationship_richness: 0.4 # deployed in social contexts, letters to Hooker
+      temporal_coverage: 0.4    # across career
+      emotional_diversity: 0.5  # self-deprecating wit — genuinely new emotional texture
+      network_density: 0.3      # social deployment
+    composite: 0.47
+    corpus_boost: 0.10         # defense_mechanisms + habituation
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Corpus boost from defense_mechanisms + habituation — Darwin's dry wit is documented throughout the correspondence but entirely absent from the biography; a defense mechanism that humanises the anxious portrait"
+
+  # === DISCRETION (7 items) ===
+
+  - topic: "Courageous coward paradox as central contradiction"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: cognitive_distortions, sub_thoughts, defense_mechanisms, moral_reasoning
+      uniqueness: 0.7          # both qualities noted, contradiction unnamed
+      pattern_contribution: 0.6 # specific contradiction, not recurring
+      contradiction_depth: 0.9  # central paradox of Darwin's character
+      source_reliability: 0.7   # inferrable from autobiography
+      relationship_richness: 0.2 # mostly internal
+      temporal_coverage: 0.5    # spans career
+      emotional_diversity: 0.5  # pride, shame, frustration — partially new
+      network_density: 0.1      # internal
+    composite: 0.50
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.55
+    verdict: DISCRETION
+    reason: "Borderline at 0.55 — high contradiction depth (0.9) but low network density and relationship richness. The paradox is real but can be served by the conflict avoidance through-line without a standalone addition. Worth a sentence in the conflict avoidance passage."
+
+  - topic: "Erasmus in adulthood and death (1881)"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, habituation, affect
+      uniqueness: 0.7          # mentioned once in §1, adult relationship absent
+      pattern_contribution: 0.4 # specific relationship, alternative life path
+      contradiction_depth: 0.2  # mild contrast
+      source_reliability: 0.5   # documented but limited depth
+      relationship_richness: 0.5 # Erasmus↔Darwin, London social bridge
+      temporal_coverage: 0.5    # 50-year gap in relationship narrative
+      emotional_diversity: 0.5  # grief, nostalgia — partially new
+      network_density: 0.3      # Erasmus↔London intellectuals
+    composite: 0.42
+    corpus_boost: 0.10         # habituation + relationships
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "Corpus boost raises it but not quite to INCLUDE — worth a paragraph showing the adult dynamic and the 'great blank' of his death if it fits naturally"
+
+  - topic: "Somatization as recurring mechanism"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: defense_mechanisms, affect, caps_inputs, habituation
+      uniqueness: 0.5          # illness–anxiety correlation noted in §21, mechanism not connected
+      pattern_contribution: 0.8 # connects isolated illness episodes into one mechanism
+      contradiction_depth: 0.3  # not primarily contradictory
+      source_reliability: 0.6   # inferrable
+      relationship_richness: 0.2 # mostly internal/somatic
+      temporal_coverage: 0.6    # 40 years
+      emotional_diversity: 0.4  # physical manifestation of emotional states
+      network_density: 0.1      # internal
+    composite: 0.42
+    corpus_boost: 0.10         # defense_mechanisms + habituation
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "High pattern contribution (0.8) but low network density and relationship richness — the somatization pattern can be partially served by the defense mechanisms through-line; existing text in §5, §7, §13, §21 provides implicit material"
+
+  - topic: "Malthus reading — September 1838 crystallisation"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: drive_impact, sub_thoughts, sec_appraisal, goal_system
+      uniqueness: 1.0          # entirely absent — structural gap
+      pattern_contribution: 0.5 # specific event, not recurring
+      contradiction_depth: 0.3  # casual reading producing revolution
+      source_reliability: 1.0   # documented in Darwin's notebooks
+      relationship_richness: 0.1 # solitary reading
+      temporal_coverage: 0.4    # period 1836–1838 is covered, specific event fills gap within it
+      emotional_diversity: 0.6  # eureka, terror, excitement — new texture
+      network_density: 0.1      # solitary event
+    composite: 0.47
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.47
+    verdict: DISCRETION
+    reason: "STRUCTURAL GAP NOTE: The catalyst for natural selection is entirely absent. The score is dragged down by inherently low relationship_richness and network_density for a solitary intellectual event. The Author should treat this as mandatory despite the moderate composite — a few sentences in §5 naming Malthus as the catalyst would resolve this without a new passage."
+
+  - topic: "Generous competitor contradiction — priority vs generosity"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: cognitive_distortions, sub_thoughts, moral_reasoning, relationships
+      uniqueness: 0.6          # both qualities present, contradiction unnamed
+      pattern_contribution: 0.5 # specific contradiction
+      contradiction_depth: 0.7  # genuine persistent tension
+      source_reliability: 0.6   # inferrable from existing text
+      relationship_richness: 0.4 # relates to Wallace, Owen, peers
+      temporal_coverage: 0.4    # across career
+      emotional_diversity: 0.4  # pride, guilt — partially present
+      network_density: 0.3      # scientific community
+    composite: 0.46
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.51
+    verdict: DISCRETION
+    reason: "Below threshold — the competitive streak finding overlaps; the contradiction is real but can be served by one sentence noting the tension between §11's generosity and §12's priority panic"
+
+  - topic: "Competitive streak and priority anxiety as persistent pattern"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, drive_impact, goal_system
+      uniqueness: 0.5          # mentioned in §11, developed in §12, but not traced as persistent pattern
+      pattern_contribution: 0.5 # priority monitoring
+      contradiction_depth: 0.4  # generosity vs competitiveness
+      source_reliability: 0.7   # documented in correspondence
+      relationship_richness: 0.3 # relates to Wallace, Owen, peers
+      temporal_coverage: 0.4    # across career
+      emotional_diversity: 0.3  # priority anxiety — already present
+      network_density: 0.3      # scientific community
+    composite: 0.40
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.40
+    verdict: DISCRETION
+    reason: "No corpus boost — the competitive monitoring is real but partially covered by existing material in §11 and §12; better served by one sentence connecting these passages than a standalone addition"
+
+  - topic: "Medical treatment habituation — water cure trajectory"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: habituation, affect, action_tendencies, caps_inputs
+      uniqueness: 0.5          # water cures mentioned in §10, trajectory absent
+      pattern_contribution: 0.6 # textbook habituation curve
+      contradiction_depth: 0.3  # continuing treatments despite knowing diminishing returns
+      source_reliability: 0.6   # documented in correspondence
+      relationship_richness: 0.2 # mostly internal/somatic
+      temporal_coverage: 0.4    # across decades
+      emotional_diversity: 0.3  # hope, disappointment — partially present
+      network_density: 0.1      # internal
+    composite: 0.36
+    corpus_boost: 0.05         # habituation
+    adjusted_composite: 0.41
+    verdict: DISCRETION
+    reason: "Habituation boost not enough — the water cure trajectory is a good habituation example but low relationship richness and network density limit extraction value"
+
+  # === OMIT (1 item) ===
+
+  - topic: "Victorian scientific culture norms and class assumptions"
+    source: gaps.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: cultural_context, moral_reasoning
+      uniqueness: 0.6          # operates within culture but never makes norms explicit
+      pattern_contribution: 0.3 # contextual framing, not a pattern
+      contradiction_depth: 0.2  # no major contradiction
+      source_reliability: 0.8   # well-documented
+      relationship_richness: 0.2 # structural rather than interpersonal
+      temporal_coverage: 0.3    # background throughout
+      emotional_diversity: 0.2  # class comfort — already present
+      network_density: 0.3      # scientific community
+    composite: 0.33
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.33
+    verdict: OMIT
+    reason: "Below threshold — the cultural context is implicit throughout the biography; making it explicit would be contextual framing rather than cognitively extractable material"

@@ -1,0 +1,177 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Charles Darwin (revised — after first-pass AAJ incorporation)
+#
+# Total findings: 8
+#   - Blind scan: 5 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 1 (both identified independently)
+#   - Manifest challenge: 2 (Author's own omissions, with challenged recommendations)
+# Author omissions challenged: 2 (courageous coward, somatization)
+#
+# Note: This is the second pass. The first pass caught major structural gaps
+# (1854-1858 and 1860-1871 chronological holes, Malthus, father Robert, defense
+# mechanism patterns, conflict avoidance, intermediary pattern, children, Asa Gray,
+# Emma ToM, humor). All 10 INCLUDE items + Malthus have been incorporated. The
+# revised biography is substantially stronger — findings here are refinements.
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Self-awareness-without-change as recurring metacognitive loop"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      Darwin repeatedly recognises his own psychological patterns without the
+      recognition producing change. §19 is the clearest instance: 'He knew his
+      fears were disproportionate. He knew his anxiety exaggerated threats. He
+      knew this, and he could not stop it.' The same loop appears in §8 (knowing
+      the barnacles are avoidance, continuing anyway), §12 (recognising his
+      catastrophising as 'characteristic'), and §21 (recognising the illness
+      serves psychological functions 'dimly'). The pattern — accurate self-diagnosis
+      producing frustration rather than correction — is never named as a
+      recurring metacognitive phenomenon. It is distinct from the defense mechanisms
+      (which operate below awareness) and from the cognitive distortions (which
+      distort perception). This is a third category: undistorted perception that
+      changes nothing.
+    dimensions_affected: [cognitive_distortions, sub_thoughts, sec_appraisal]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "ToM about Hooker — the closest friend Darwin never models"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Hooker is Darwin's most important relationship outside his marriage — the
+      primary confidant for 40 years, the recipient of the 'confessing a murder'
+      letter, the co-manager of the Wallace crisis. §11 describes the friendship
+      with warmth and detail. But Darwin's model of Hooker's internal states is
+      entirely absent. What did Darwin think Hooker felt about being the keeper
+      of Darwin's secret for 14 years before the Origin? Did Darwin worry that
+      the burden of confidence weighed on Hooker? Did he model Hooker's experience
+      of the Owen attacks? The closest friend in the biography is also the one
+      whose inner life Darwin apparently never examined — which may itself be
+      diagnostic: the security of the attachment was such that Darwin never needed
+      to monitor Hooker's moods the way he monitored FitzRoy's or Owen's.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Naturalist who cannot bear nature — the suffering paradox"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      §17 describes Darwin's visceral repulsion at the Ichneumonidae — parasitic
+      wasps as evidence against benevolent design. §18 describes his moral
+      conviction against slavery and vivisection, rooted in visceral responses
+      to witnessed suffering. Neither passage connects the paradox: the man who
+      documented cruelty as the engine of all life was personally unable to
+      tolerate deliberate cruelty. His theory required suffering to be the
+      mechanism of progress; his moral sensibility required suffering to be
+      minimised. He never resolved this — it is the unexamined centre of his
+      intellectual life, the place where the scientist and the moralist cannot
+      look at each other.
+    dimensions_affected: [cognitive_distortions, moral_reasoning, sub_thoughts, contradiction_depth]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Sedgwick as teacher-turned-critic — the approval arc"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §13 quotes Sedgwick's criticism of the Origin ('more pain than pleasure')
+      and notes Darwin vomited after reading it. But Sedgwick was Darwin's geology
+      professor at Cambridge — a formative mentor alongside Henslow. The betrayal
+      of a teacher's approval is a specific emotional structure distinct from the
+      Owen antagonism or the Wilberforce rhetoric. Darwin had sought Sedgwick's
+      validation, received it for his geological work, and then lost it when the
+      Origin threatened Sedgwick's worldview. The arc — approval sought, approval
+      won, approval withdrawn — echoes the father pattern but in a professional
+      context. One sentence establishing the prior relationship would transform
+      the Sedgwick criticism from an impersonal attack into a personal wound.
+    dimensions_affected: [relationships, theory_of_mind, affect]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Emma's experience of the household burden — a one-sided portrait"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §21 describes Emma managing the household with 'quiet competence' and §6 now
+      shows her editorial work. But Darwin's model of Emma's experience of her role
+      is absent. Did he believe she was fulfilled? Did he worry she was burdened?
+      Did he notice when she was tired or resentful? The portrait of Emma as
+      competent-and-devoted is told from the outside; Darwin's theory of mind about
+      her day-to-day experience of living with a chronically ill, emotionally
+      demanding genius is never shown. For a biography where theory_of_mind is a
+      THIN corpus dimension, this is a missed opportunity at the core relationship.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    adversary_recommendation: consider
+
+  # === SHARED FINDING ===
+
+  - topic: "Somatization not named as defense mechanism despite being the most consistent one"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author's omission correctly notes somatization is 'implicitly present'
+      across passages. The defense mechanisms taxonomy in §8 names avoidance,
+      intellectualization, and humor — but not somatization, despite it being
+      the most persistent defense mechanism in Darwin's life. §5 (stomach in
+      London), §5a (too ill for funeral), §7 (body processing threat), §13
+      (vomiting after Sedgwick), §21 (full correlation catalogue) — the body
+      converting unprocessable emotional material into physical symptoms appears
+      more frequently than any other mechanism. Its omission from the §8 defense
+      taxonomy is conspicuous.
+    dimensions_affected: [defense_mechanisms, affect, caps_inputs, habituation]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit, saying somatization is 'implicitly present without
+      being named as a clinical concept.' But the defense mechanisms passage (§8)
+      explicitly names and connects three other mechanisms — avoidance,
+      intellectualization, humor — using exactly the clinical framing the Author
+      says is unnecessary for somatization. The inconsistency is the issue: either
+      name all four or name none. As written, §8 implies Darwin had three defense
+      mechanisms when he had four, and the fourth was his most constant. Upgrade
+      to consider.
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Courageous coward paradox — explicit naming"
+    category: missing_contradiction
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT, saying the paradox is 'implicit via conflict
+      avoidance through-line.' §8 names avoidance. §14 describes Huxley's
+      complementary courage. §19 shows Darwin recognising his fears as
+      disproportionate. But the COEXISTENCE of intellectual courage and social
+      cowardice in the same person is never examined as a paradox. The avoidance
+      through-line explains the cowardice; it does not explain how the cowardice
+      coexisted with the courage of thinking the most dangerous idea of the century.
+      One sentence in §8 or §19 acknowledging the paradox would serve
+      cognitive_distortions and sub_thoughts without requiring new content.
+    dimensions_affected: [cognitive_distortions, sub_thoughts, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit, saying 'naming the contradiction explicitly would
+      add a sentence, not a passage.' Agreed — it IS a sentence, not a passage.
+      But the sentence is worth adding because the paradox is the most distinctive
+      feature of Darwin's character and is currently implicit where it should be
+      stated. The avoidance through-line is the mechanism; the paradox is the
+      phenomenon the mechanism produces. Both matter. Upgrade to consider.
+
+  - topic: "Huxley's theory of mind about Darwin — the reverse reading"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      §14 describes Darwin's gratitude to Huxley and the asymmetric complementarity
+      of their relationship. But Darwin's model of what Huxley thought of HIM is
+      absent. Did Darwin believe Huxley admired him? Did he worry Huxley pitied
+      him? The 'bulldog' metaphor implies a master-servant dynamic that Darwin
+      may not have been comfortable with. For theory_of_mind — Darwin's weakest
+      dimension — the most combative ally's internal model is worth examining.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    adversary_recommendation: consider

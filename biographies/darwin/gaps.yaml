@@ -1,0 +1,345 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Charles Darwin
+# Generated during first AAJ pass (#1294)
+#
+# Total findings: 20
+#   - Blind scan: 10 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 4 (both identified independently)
+#   - Manifest challenge: 6 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 4 (Emma ToM, Erasmus, medical habituation, Malthus/reading)
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "1854–1858: the gap between barnacles and the Wallace crisis"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      The biography jumps from the end of the barnacle years (§8, 1854) to the
+      Wallace letter (§12, June 1858). Four years are entirely absent. This is the
+      period when Darwin was actively writing his 'big species book' (Natural
+      Selection), corresponding intensely with Hooker and Lyell, and conducting
+      breeding experiments on pigeons. His intellectual state during this period —
+      the growing confidence in the theory, the persistent dread of publication,
+      the daily tension between progress and paralysis — is undocumented.
+    dimensions_affected: [goal_system, affect, sec_appraisal, action_tendencies]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "1860–1871: the productive decade between Oxford and the Descent"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      Eleven years between the Oxford debate (§14) and The Descent of Man (§19)
+      are compressed into the Wallace pension passage (§16) and the religious doubt
+      passage (§17). During this period Darwin published On the Various Contrivances
+      by Which British and Foreign Orchids Are Fertilised (1862), The Variation of
+      Animals and Plants Under Domestication (1868), and continued major experimental
+      work. His health fluctuated, his confidence in the theory grew with accumulating
+      evidence, and his social circle shifted as the old guard died and younger
+      allies rose. None of this appears.
+    dimensions_affected: [goal_system, drive_impact, habituation, relationships]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Conflict avoidance as the organizing psychological pattern"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The biography identifies conflict avoidance in multiple episodes — compliance
+      with his father (§1), managing FitzRoy's moods (§3), delaying publication for
+      20 years (§7), using Huxley as proxy (§14), diplomatic disagreement with
+      Wallace (§16) — but never names it as the central, defining pattern of
+      Darwin's psychological life. It is treated as a series of unconnected tactical
+      decisions rather than a personality-level trait traceable from childhood
+      through death. This is the single most important missing through-line.
+    dimensions_affected: [defense_mechanisms, action_tendencies, caps_inputs, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "The 'intermediary' pattern — needing others to fight his battles"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      A specific sub-pattern of conflict avoidance: Darwin consistently needed
+      intermediaries to do what he could not. Uncle Josiah Wedgwood persuaded
+      Robert to allow the Beagle voyage (§2). Hooker and Lyell managed the Wallace
+      crisis (§12). Huxley fought the Oxford debate (§14). Darwin lobbied for
+      Wallace's pension through institutional channels rather than personally (§16).
+      The pattern reveals a man who could not directly confront authority or adversity
+      but was skilled at recruiting others to do so — a form of social intelligence
+      that is never examined.
+    dimensions_affected: [relationships, action_tendencies, defense_mechanisms, theory_of_mind]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Somatization as a recurring mechanism — body expressing what mind cannot"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      §21 describes the illness–anxiety correlation and raises the possibility that
+      the illness served psychological functions. But the biography never connects
+      specific episodes of somatization to specific psychological triggers across
+      the life. §5 notes stomach trouble began in London during the period of secret
+      theorizing. §7 notes physical symptoms during the terror of publication.
+      §13 notes vomiting after Sedgwick's review. These are stated as isolated facts
+      rather than instances of a single mechanism: the body converting
+      unprocessable emotional material into physical symptoms.
+    dimensions_affected: [defense_mechanisms, affect, caps_inputs, habituation]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "The 'courageous coward' paradox as central contradiction"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      Darwin's intellectual courage — thinking the most dangerous idea in the
+      history of science, holding it for 20 years, publishing despite terror —
+      coexisted with physical and social cowardice: unable to attend dinner
+      parties, unable to confront critics, unable to attend the Oxford debate,
+      unable to attend his own father's funeral. The biography notes both qualities
+      but never examines the coexistence as a contradiction. How did Darwin
+      understand this about himself? Did he see it as a contradiction, or did
+      he believe the courage and the cowardice served the same purpose?
+    dimensions_affected: [cognitive_distortions, sub_thoughts, defense_mechanisms, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Malthus and the 'dangerous reading' moment (September 1838)"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      The single most important intellectual event in Darwin's life — reading
+      Malthus's Essay on the Principle of Population in September 1838, which
+      provided the mechanism of natural selection — is completely absent from the
+      biography. The biography describes the theory forming gradually but never
+      names the specific catalyst. Darwin recorded the moment in his notebooks
+      with unusual precision: 'I happened to read for amusement Malthus on
+      population.' The 'for amusement' is diagnostic — the most consequential
+      insight of his career arrived through a casual reading, not a deliberate
+      research program. This absence is a structural gap.
+    dimensions_affected: [drive_impact, sub_thoughts, sec_appraisal, goal_system]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Darwin's relationship with Asa Gray — the American front"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §13 mentions Gray as championing the Origin in America but provides no
+      relationship detail. Gray was Darwin's most important American correspondent,
+      a devout Christian who accepted natural selection but argued it was compatible
+      with design. Their decades-long debate about design and teleology was the most
+      intellectually productive disagreement of Darwin's career — unlike the Owen
+      antagonism, the Gray correspondence pushed Darwin to refine his arguments.
+      Gray's theism also provided a bridge to Emma's worldview that Darwin may
+      have found privately comforting.
+    dimensions_affected: [relationships, theory_of_mind, moral_reasoning, goal_system]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Victorian scientific culture — norms, class, and gentleman-naturalist expectations"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The biography operates within Victorian scientific culture but never makes
+      its norms explicit. What did it mean to be a 'gentleman naturalist'? What
+      were the class assumptions? Why could Darwin afford to work from home for
+      40 years without an institutional position? The cultural context dimension
+      requires this framing — without it, Darwin's choices look personal when
+      many were structurally enabled or constrained by his class position.
+    dimensions_affected: [cultural_context, moral_reasoning]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "The generous competitor — priority vs generosity as persistent contradiction"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      The biography shows Darwin being generous to Wallace (§12, §16) and
+      competitive about Owen (§15). But the persistent tension between his genuine
+      delight in others' success (§11) and his obsessive tracking of priority
+      (§13 — the reviewer tally, the 'for/against' lists) is never examined as
+      a contradiction. He was simultaneously one of the most generous and one of
+      the most competitive scientists of his era. How did he hold both?
+    dimensions_affected: [cognitive_distortions, sub_thoughts, moral_reasoning, relationships]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Defense mechanisms as longitudinal patterns across life phases"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      The biography identifies individual defense mechanisms — avoidance (§3, §7, §8),
+      intellectualization (§13, §19), sublimation (§10), somatization (§21) — but
+      never maps them as recurring personality-level patterns. The avoidance pattern
+      appears at least five times (FitzRoy, publication delay, barnacles, proxy via
+      Huxley, diplomatic disagreement with Wallace) but is never connected. The
+      intellectualization pattern — converting emotional experience into data
+      (review tracking, studying emotion scientifically, clinical observation of
+      Annie's dying) — appears at least four times but is never named as a defense.
+    dimensions_affected: [defense_mechanisms, habituation, caps_inputs]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Relationship with children beyond Annie"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this. Ten children, only Annie individually
+      characterised. Francis Darwin became his father's research assistant and
+      co-authored papers. Henrietta edited the Descent of Man. William was the
+      eldest and most conventionally successful. Each relationship had a distinct
+      character. The absence leaves the 'relationships' dimension thin — only
+      three named relationships with depth (Emma, Hooker, Henslow) plus the
+      antagonistic Owen.
+    dimensions_affected: [relationships, theory_of_mind, defense_mechanisms]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Relationship with brother Erasmus in adulthood"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this as thin. Erasmus lived in London as a
+      bachelor intellectual, part of the circle Darwin avoided. Their relationship
+      represented an alternative life Darwin might have lived — urban, social,
+      unencumbered by the demands of a great project. When Erasmus died in 1881,
+      Darwin was deeply affected, writing that his brother's death left 'a great
+      blank.' The 50-year gap in the relationship narrative is conspicuous.
+    dimensions_affected: [relationships, habituation, affect]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Relationship with father Robert post-Beagle and his death (1848)"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author identified both the post-Beagle relationship gap and the death
+      as separate items. They are one arc. The childhood wound ('disgrace to your
+      family') is established in §1. The Beagle permission via intermediary is in §2.
+      Then Robert vanishes. His death in November 1848 — during the barnacle years,
+      while Darwin was too ill to attend the funeral — is absent. Whether the
+      childhood wound was ever acknowledged or healed is the most significant
+      unresolved attachment question in the biography.
+    dimensions_affected: [relationships, theory_of_mind, habituation, defense_mechanisms, affect]
+    source_available: partial
+    adversary_recommendation: include
+
+  # === MANIFEST CHALLENGES (Author omissions with challenged recommendations) ===
+
+  - topic: "Theory of mind about Emma's intellectual engagement"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable with source_available: partial.
+      §6 already states Darwin 'may have underestimated her intellectual
+      engagement.' The autobiography and correspondence contain material about
+      Emma's editorial work on the Origin (she suggested he strengthen the
+      argument about the eye), her reading of proofs, and her substantive
+      comments on later works. Source should be upgraded to full for the editorial
+      relationship. Recommendation should be include.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. The letters between Emma and
+      Darwin about the Origin drafts are documented — she read every chapter,
+      offered corrections, and Darwin sometimes adopted her suggestions. This is
+      not inference; it is documented behaviour. The ToM question — what Darwin
+      believed Emma thought of his science — is richer than §6 suggests. Upgrade
+      source_available to full and recommendation to include.
+
+  - topic: "Medical treatment habituation — response to water cures over decades"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. §10 describes the cold-water treatments and
+      acknowledges Darwin 'believed they helped.' But the habituation trajectory —
+      initial enthusiasm at Malvern in 1849, diminishing returns through the 1850s,
+      eventual abandonment, seeking alternative treatments — is a textbook
+      habituation curve and the strongest habituation example in Darwin's life
+      after the anxiety habituation described in §22. For a corpus where
+      habituation is ADEQUATE in 2/5 biographies, this is valuable material.
+    dimensions_affected: [habituation, affect, action_tendencies, caps_inputs]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The water cure trajectory is well-documented in
+      correspondence — initial relief and enthusiasm (1849), continued visits
+      with decreasing benefit (1850s), eventual shift to other remedies. This is
+      one of the clearest habituation examples in the Darwin record. Darwin's
+      capacity to describe the diminishing returns of his treatments while
+      continuing them anyway also serves cognitive_distortions. Upgrade to
+      consider.
+
+  - topic: "Darwin's intellectual influences and reading — Malthus specifically"
+    category: missing_life_period
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT for 'reading beyond science.' The general point
+      about literary reading is fair to omit. But the specific omission of
+      Malthus is a structural gap — the September 1838 reading of Malthus is
+      the documented catalyst for natural selection. It is the most important
+      single intellectual event in Darwin's life and it is entirely absent from
+      the biography. This is not about 'reading habits'; it is about the moment
+      the theory crystallised.
+    dimensions_affected: [drive_impact, sub_thoughts, sec_appraisal, goal_system]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended omit for the general topic. The general recommendation
+      is defensible. But the specific absence of Malthus is not — it is
+      equivalent to writing a biography of Newton without mentioning the apple
+      (whether or not the apple story is apocryphal, the Malthus reading is
+      documented). The biography describes the theory forming but never shows
+      the moment of crystallisation. This must be corrected. Narrow the topic
+      to 'Malthus reading — September 1838' and upgrade to include.
+
+  - topic: "Humor as a coping mechanism"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include. No challenge — agree with the recommendation.
+      Darwin's dry wit in letters is documented throughout the correspondence.
+      Self-deprecation about his illness, sardonic observations about critics,
+      playful exchanges with Hooker. The biography presents an anxious, earnest
+      man — the humor is entirely absent.
+    dimensions_affected: [defense_mechanisms, habituation]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Darwin's competitive streak and priority anxiety"
+    category: missing_pattern
+    found_in: manifest_challenge
+    description: >
+      Author recommended include. No challenge — agree. The priority anxiety
+      is visible in the Wallace episode (§12) but the persistent, low-grade
+      monitoring of competitors throughout his career is thin. Darwin tracked
+      publications, worried about being scooped on specific observations, and
+      maintained elaborate priority records in his correspondence. This is the
+      less flattering side of the generosity shown in §11 and §16.
+    dimensions_affected: [cognitive_distortions, drive_impact, goal_system]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Relationship with brother Erasmus — upgrade recommendation"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. The death in 1881 and Darwin's
+      response ('a great blank') are documented. The adult relationship —
+      occasional visits, letters, Erasmus as London social bridge — has enough
+      documented material for a paragraph rather than inference. Upgrade to
+      include.
+    dimensions_affected: [relationships, habituation, affect]
+    source_available: partial
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. Darwin's letters about Erasmus's
+      death and the 'great blank' it left are primary sources. The adult
+      relationship is documented through correspondence and family memoirs.
+      Upgrade recommendation to include.

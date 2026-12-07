@@ -1,0 +1,58 @@
+# omissions.yaml — Author's manifest of deliberate exclusions and thin areas
+# Biography: Charles Darwin (revised — after first-pass AAJ incorporation)
+# 10 INCLUDE items + Malthus structural gap incorporated; remaining omissions reflect revised scope
+
+omissions:
+  - topic: "Courageous coward paradox as named contradiction"
+    reason: "Both qualities present throughout the biography — intellectual courage (§7, §13, §19) and social/physical avoidance (§3, §8, §21). The conflict avoidance through-line (§8) now connects these implicitly. Naming the contradiction explicitly would add a sentence, not a passage."
+    dimensions_affected: [cognitive_distortions, sub_thoughts, defense_mechanisms]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Erasmus in adulthood and death (1881)"
+    reason: "Worth a paragraph but not incorporated as a priority INCLUDE. The 'great blank' quote and the alternative-life-path contrast are real but sources are limited for the adult dynamic."
+    dimensions_affected: [relationships, habituation, affect]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Somatization as explicitly named mechanism"
+    reason: "The defense mechanisms passage (§8) names intellectualization and avoidance. §21 covers the illness–anxiety correlation. §5a covers the funeral absence as somatization. The mechanism is now implicitly present across passages without being named as a clinical concept."
+    dimensions_affected: [defense_mechanisms, affect, caps_inputs]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Generous competitor contradiction"
+    reason: "The generosity in §11, §16 and the priority anxiety in §8a and §12 establish both poles. The contradiction is implicit across passages and can be derived by extraction without being stated."
+    dimensions_affected: [cognitive_distortions, sub_thoughts, moral_reasoning]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Competitive streak as persistent pattern"
+    reason: "§8a now covers priority monitoring and the intelligence-gathering correspondence. §12 covers the Wallace crisis. The persistent pattern is now present across passages."
+    dimensions_affected: [cognitive_distortions, drive_impact, goal_system]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Medical treatment habituation — water cure trajectory"
+    reason: "§10 describes the cold-water treatments and their psychological function. The diminishing-returns trajectory is implicit. Adding the full curve would require expanding §10 or creating a new passage for a narrow habituation example."
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Victorian scientific culture norms"
+    reason: "Implicit throughout — class assumptions, gentleman-naturalist status, independent means. Making norms explicit would be contextual framing rather than cognitively extractable material."
+    dimensions_affected: [cultural_context, moral_reasoning]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Darwin's reading beyond science — literary influences"
+    reason: "Limited extraction value. Scientific influences (Lyell, Malthus) are now covered. Literary reading habits poorly documented for internal states."
+    dimensions_affected: [drive_impact, sub_thoughts]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Relationship with domestic staff at Down House"
+    reason: "40 years with servants but sources document the household structure, not individual relationships. No named individuals with enough material for extractable interpersonal dynamics."
+    dimensions_affected: [relationships, cultural_context]
+    source_available: minimal
+    author_recommendation: omit
