@@ -518,22 +518,18 @@ public class CognitionObservationBuilder {
     }
 
     private double computeDriveRoleSalience(String driveType, io.casehub.neocortex.cognitive.index.RelationalSchema schema) {
+        var hierarchy = io.casehub.neocortex.cognitive.index.RoleHierarchy.instance();
         String role     = schema.role();
         double salience = Math.abs(schema.trust()) + schema.utility();
 
         return switch (driveType) {
-            case "gloating", "dominance" -> "prey".equals(role) || "rival".equals(role) ? salience + 1.0 : 0.0;
-            case "scheming" -> "obstacle".equals(role) || "threat".equals(role) || "rival".equals(role) || "prey".equals(role)
-                               ? salience + 1.0 : 0.0;
-            case "gallantry" -> "beloved".equals(role) || "romantic-interest".equals(role) || "ward".equals(role)
-                                ? salience + 1.0 : 0.0;
-            case "protection" -> "ward".equals(role) || "beloved".equals(role) || "family".equals(role)
-                                 ? salience + 1.0 : 0.0;
-            case "loyalty" -> "ally".equals(role) || "family".equals(role) || "guardian".equals(role)
-                              ? salience + 1.0 : 0.0;
+            case "gloating", "dominance" -> hierarchy.hasTag(role, "power-target") ? salience + 1.0 : 0.0;
+            case "scheming" -> hierarchy.hasTag(role, "adversarial") ? salience + 1.0 : 0.0;
+            case "gallantry" -> hierarchy.hasTag(role, "care-target") ? salience + 1.0 : 0.0;
+            case "protection" -> hierarchy.hasTag(role, "protectable") ? salience + 1.0 : 0.0;
+            case "loyalty" -> hierarchy.hasTag(role, "in-group") ? salience + 1.0 : 0.0;
             case "recognition",
-                 "proving-worth" -> "rival".equals(role) || "obstacle".equals(role) || "suspected-rival".equals(role)
-                                    ? salience + 1.0 : 0.0;
+                 "proving-worth" -> hierarchy.hasTag(role, "competitive") ? salience + 1.0 : 0.0;
             default -> 0.0;
         };
     }

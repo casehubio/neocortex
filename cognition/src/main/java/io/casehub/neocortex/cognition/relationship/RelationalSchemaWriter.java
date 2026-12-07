@@ -3,6 +3,8 @@ package io.casehub.neocortex.cognition.relationship;
 import io.casehub.neocortex.cognition.usermodel.RelationalTrust;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
 import io.casehub.neocortex.cognitive.index.RelationalSchema;
+import io.casehub.neocortex.cognitive.index.RoleClassifier;
+import io.casehub.neocortex.cognitive.index.RoleHierarchy;
 import io.casehub.neocortex.mindmap.MindMapNode;
 import io.casehub.neocortex.mindmap.MindMapStore;
 import io.casehub.neocortex.mindmap.NodeInput;
@@ -67,7 +69,10 @@ public final class RelationalSchemaWriter {
         double signed = trust.signed();
         String role = existing != null ? existing.role() : "stranger";
         double utility = existing != null ? existing.utility() : 0.0;
-        String newRole = RelationalSchemaEvolutionPhase.resolveRole(role, signed, facets, utility);
+        var roleClassifier = new RoleClassifier(RoleHierarchy.instance());
+        String newRole = roleClassifier.classify(role, signed,
+            existing != null ? existing.intimacy() : 0.0, utility,
+            existing != null ? existing.powerAsymmetry() : 0.0);
         if (existing != null && trustFromUserModel(overlay.properties())
             && existing.trust() == signed && existing.role().equals(newRole)) {
             return;

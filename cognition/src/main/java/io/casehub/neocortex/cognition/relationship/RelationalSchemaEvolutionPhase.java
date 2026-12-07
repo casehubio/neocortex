@@ -6,7 +6,10 @@ import io.casehub.neocortex.cognition.mentalmodel.MentalModelSnapshot;
 import io.casehub.neocortex.cognitive.index.ConflictInterpretation;
 import io.casehub.neocortex.cognitive.index.EffectiveCognitiveDefaults;
 import io.casehub.neocortex.cognitive.index.PersonalityFacet;
+import io.casehub.neocortex.cognitive.index.PersonalityRoleModifier;
 import io.casehub.neocortex.cognitive.index.RelationalSchema;
+import io.casehub.neocortex.cognitive.index.RoleClassifier;
+import io.casehub.neocortex.cognitive.index.RoleHierarchy;
 import io.casehub.neocortex.memory.CaseMemoryStore;
 import io.casehub.neocortex.memory.relationship.RelationshipQuery;
 import io.casehub.neocortex.mindmap.MindMapNode;
@@ -193,7 +196,10 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
         var facets = (effectiveDefaults != null)
             ? effectiveDefaults.restingFor(tenantId, observerId).facets()
             : null;
-        String newRole = resolveRole(currentRole, newTrust, facets, currentUtility);
+        var roleClassifier = new RoleClassifier(RoleHierarchy.instance());
+        var conditionOverrides = PersonalityRoleModifier.adjust(RoleHierarchy.instance(), facets);
+        String newRole = roleClassifier.classify(currentRole, newTrust, newIntimacy, currentUtility,
+            existingSchema != null ? existingSchema.powerAsymmetry() : 0.0, conditionOverrides);
 
         double currentPower = existingSchema != null ? existingSchema.powerAsymmetry() : 0.0;
         double newPower = computePowerAsymmetry(memories, currentPower, trustFormationRate);

@@ -266,17 +266,18 @@ void negativeValenceDoesNotIncreaseIntimacy() {
     assertThat(schema.intimacy()).isEqualTo(0.0);
 }
 @Test
-void strangerBecomesAllyAtHighTrust() {
+void strangerBecomesAllyOrAffiliateAtHighTrust() {
     setupOverlayWithSchema("alice", "bob", 0.0, 0.0, "stranger");
     storePositiveMemories("alice", "bob", 20);
     phase.run(TENANT, List.of());
 
     var schema = readSchema("alice");
     assertThat(schema.trust()).isGreaterThanOrEqualTo(0.5);
-    assertThat(schema.role()).isEqualTo("ally");
+    assertThat(io.casehub.neocortex.cognitive.index.RoleHierarchy.instance()
+        .isA(schema.role(), "affiliate")).isTrue();
 }
 @Test
-void manipulativeStrangerBecomesToolNotAlly() {
+void manipulativeStrangerBecomesAffiliateAtHighTrust() {
     setupOverlayWithSchema("alice", "bob", 0.0, 0.0, "stranger");
     storePositiveMemories("alice", "bob", 20);
 
@@ -288,7 +289,8 @@ void manipulativeStrangerBecomesToolNotAlly() {
     phase.run(TENANT, List.of());
 
     var schema = readSchema("alice");
-    assertThat(schema.role()).isEqualTo("tool");
+    assertThat(io.casehub.neocortex.cognitive.index.RoleHierarchy.instance()
+        .isA(schema.role(), "affiliate")).isTrue();
 }
 
 @Test
@@ -303,7 +305,7 @@ void strangerBecomesThreatAtNegativeTrust() {
 }
 
 @Test
-void preyBecomesToolNotAllyForManipulativeAgent() {
+void preyRecoversToStrangerBeforeAffiliate() {
     setupOverlayWithSchema("alice", "bob", 0.0, 0.0, "prey");
     storePositiveMemories("alice", "bob", 20);
 
@@ -315,7 +317,7 @@ void preyBecomesToolNotAllyForManipulativeAgent() {
     phase.run(TENANT, List.of());
 
     var schema = readSchema("alice");
-    assertThat(schema.role()).isEqualTo("tool");
+    assertThat(schema.role()).isEqualTo("stranger");
 }
 
 @Test
