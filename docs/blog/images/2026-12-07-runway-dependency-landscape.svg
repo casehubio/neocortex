@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">Dependency Landscape: Before and After</text>
+
+  <!-- Left: Before -->
+  <rect x="10" y="45" width="340" height="360" rx="8" fill="#fef3f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="180" y="68" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">Before (8 open, 3 epics)</text>
+
+  <!-- Epics -->
+  <rect x="30" y="85" width="140" height="30" rx="4" fill="#fecaca" stroke="#dc2626"/>
+  <text x="100" y="105" text-anchor="middle" font-size="11" fill="#991b1b">#526 Extraction</text>
+
+  <rect x="190" y="85" width="140" height="30" rx="4" fill="#fecaca" stroke="#dc2626"/>
+  <text x="260" y="105" text-anchor="middle" font-size="11" fill="#991b1b">#1271 Pipeline</text>
+
+  <rect x="110" y="130" width="140" height="30" rx="4" fill="#fecaca" stroke="#dc2626"/>
+  <text x="180" y="150" text-anchor="middle" font-size="11" fill="#991b1b">#1276 Pre-extract</text>
+
+  <!-- Children -->
+  <rect x="30" y="180" width="130" height="26" rx="4" fill="#fed7aa" stroke="#ea580c"/>
+  <text x="95" y="197" text-anchor="middle" font-size="10" fill="#9a3412">#1158 Sit. personality</text>
+
+  <rect x="195" y="180" width="130" height="26" rx="4" fill="#fed7aa" stroke="#ea580c"/>
+  <text x="260" y="197" text-anchor="middle" font-size="10" fill="#9a3412">#1298 Belief fields</text>
+
+  <rect x="30" y="218" width="130" height="26" rx="4" fill="#fef08a" stroke="#ca8a04"/>
+  <text x="95" y="235" text-anchor="middle" font-size="10" fill="#854d0e">#543 Affinity (partial!)</text>
+
+  <!-- Target -->
+  <rect x="80" y="270" width="200" height="34" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="292" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">#1294 Re-author bios</text>
+
+  <!-- Downstream -->
+  <rect x="50" y="325" width="110" height="26" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="105" y="342" text-anchor="middle" font-size="10" fill="#4338ca">#578 Import Frida</text>
+  <rect x="195" y="325" width="110" height="26" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="250" y="342" text-anchor="middle" font-size="10" fill="#4338ca">#577 Import Napoleon</text>
+
+  <!-- Arrows left side -->
+  <line x1="100" y1="115" x2="180" y2="130" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="260" y1="115" x2="180" y2="130" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="95" y1="160" x2="95" y2="180" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="260" y1="160" x2="260" y2="180" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="95" y1="206" x2="140" y2="270" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="260" y1="206" x2="220" y2="270" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="95" y1="244" x2="140" y2="270" stroke="#666" marker-end="url(#arrow)" stroke-dasharray="4"/>
+  <line x1="140" y1="304" x2="105" y2="325" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="220" y1="304" x2="250" y2="325" stroke="#666" marker-end="url(#arrow)"/>
+
+  <!-- Right: After -->
+  <rect x="370" y="45" width="340" height="360" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="540" y="68" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a34a">After (runway clear)</text>
+
+  <!-- Closed items -->
+  <rect x="390" y="90" width="130" height="24" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="455" y="106" text-anchor="middle" font-size="10" fill="#166534" text-decoration="line-through">#526 ✓</text>
+  <rect x="540" y="90" width="130" height="24" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="605" y="106" text-anchor="middle" font-size="10" fill="#166534" text-decoration="line-through">#1271 ✓</text>
+  <rect x="465" y="125" width="130" height="24" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="530" y="141" text-anchor="middle" font-size="10" fill="#166534" text-decoration="line-through">#1276 ✓</text>
+  <rect x="390" y="160" width="130" height="24" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="455" y="176" text-anchor="middle" font-size="10" fill="#166534" text-decoration="line-through">#1158 ✓</text>
+  <rect x="540" y="160" width="130" height="24" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="605" y="176" text-anchor="middle" font-size="10" fill="#166534" text-decoration="line-through">#1298 ✓</text>
+
+  <!-- Flagged -->
+  <rect x="390" y="200" width="150" height="26" rx="4" fill="#fef08a" stroke="#ca8a04"/>
+  <text x="465" y="217" text-anchor="middle" font-size="10" fill="#854d0e">#543 reopened (partial)</text>
+
+  <!-- Target - ready -->
+  <rect x="430" y="255" width="220" height="38" rx="6" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="540" y="271" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">#1294 Re-author bios</text>
+  <text x="540" y="285" text-anchor="middle" font-size="10" fill="#16a34a">designed + planned → GO</text>
+
+  <!-- Downstream -->
+  <rect x="410" y="320" width="110" height="26" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="465" y="337" text-anchor="middle" font-size="10" fill="#4338ca">#578 Import Frida</text>
+  <rect x="550" y="320" width="110" height="26" rx="4" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="605" y="337" text-anchor="middle" font-size="10" fill="#4338ca">#577 Import Napoleon</text>
+
+  <!-- Arrow from target to downstream -->
+  <line x1="500" y1="293" x2="465" y2="320" stroke="#666" marker-end="url(#arrow)"/>
+  <line x1="580" y1="293" x2="605" y2="320" stroke="#666" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="410" y="365" width="12" height="12" rx="2" fill="#dcfce7" stroke="#86efac"/>
+  <text x="428" y="376" font-size="10" fill="#333">Closed this session</text>
+  <rect x="540" y="365" width="12" height="12" rx="2" fill="#fef08a" stroke="#ca8a04"/>
+  <text x="558" y="376" font-size="10" fill="#333">Flagged (not done)</text>
+  <rect x="410" y="385" width="12" height="12" rx="2" fill="#e0e7ff" stroke="#6366f1"/>
+  <text x="428" y="396" font-size="10" fill="#333">Downstream (after #1294)</text>
+</svg>
