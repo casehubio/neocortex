@@ -38,6 +38,8 @@ roles:
   authority-figure:
     parent: person
     tags: [authoritative]
+    conditions:
+      powerAsymmetry: { min: 0.2 }
 
   mentor:
     parent: authority-figure
