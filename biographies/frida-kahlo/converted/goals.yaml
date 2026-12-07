@@ -1,0 +1,1763 @@
+type: goal
+entries:
+- id: goal-earn-mother-s-conditional-approval-through-domestic-performa
+  name: Earn mother's conditional approval through domestic performance
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She tried performing domestic competence — cooking, cleaning, attending
+    Mass — to earn the approval that Guillermo gave freely. It never worked.
+- id: goal-develop-physical-resilience-and-boldness-to-counteract-bodil
+  name: Develop physical resilience and boldness to counteract bodily limitation
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Her father responded by encouraging her to swim, ride a bicycle,
+    wrestle, and play football — activities considered inappropriate for girls...
+    Frida absorbed the lesson that disability was something you attacked with action,
+    not something you surrendered to.
+  associations:
+  - entity_ref: Seek validation from emotionally inconsistent or withholding partners
+    edge_type: influenced-by
+    confidence: null
+- id: goal-develop-intellectual-independence-and-curiosity
+  name: Develop intellectual independence and curiosity
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: He taught her photography, took her on walks to collect insects
+    and plants in the parks of Coyoacán, and showed her how to use a microscope...
+    he made Frida feel that her mind was interesting, her questions worth answering,
+    her boldness admirable.
+  dependencies:
+  - ref: Master photography and scientific observation
+    edge_type: decomposes-into
+- id: goal-cultivate-protective-caregiving-capacity
+  name: Cultivate protective caregiving capacity
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: When she accompanied him on his photographic expeditions and he
+    suffered an epileptic seizure, she learned to guard his camera equipment and guide
+    him through the episode — a formative experience that taught her composure in
+    the face of physical crisis and bound her to him with a fierce, protective tenderness.
+  associations:
+  - entity_ref: Develop physical resilience and boldness to counteract bodily limitation
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-seek-validation-from-emotionally-inconsistent-or-withholding
+  name: Seek validation from emotionally inconsistent or withholding partners
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: She would replay this dynamic with Diego — seeking validation from
+    someone whose approval was inconsistent, working harder when it was withheld,
+    never questioning whether the structure itself was the problem.
+  dependencies:
+  - ref: Earn mother's conditional approval through domestic performance
+    edge_type: decomposes-into
+- id: goal-achieve-maternal-intimacy-through-sustained-effort-and-self-
+  name: Achieve maternal intimacy through sustained effort and self-improvement
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: She sought her mother's warmth with the same intensity she brought
+    to everything, and was baffled when it was withheld... The guilt was compounded
+    by the knowledge that she had not tried hard enough when Matilde was well — had
+    not found the formula that would have made her mother soften.
+  dependencies:
+  - ref: Seek validation from emotionally inconsistent or withholding partners
+    edge_type: decomposes-into
+- id: goal-memorialise-and-privately-commune-with-deceased-parents
+  name: Memorialise and privately commune with deceased parents
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She kept a photograph of Matilde on her studio wall for the rest
+    of her life, alongside Guillermo's portraits, and occasionally spoke to both photographs
+    while painting — a habit she mentioned to no one but her diary.
+  associations:
+  - entity_ref: Achieve maternal intimacy through sustained effort and self-improvement
+    edge_type: influenced-by
+    confidence: null
+- id: goal-identify-as-a-child-of-revolutionary-mexico-and-political-co
+  name: Identify as a child of revolutionary Mexico and political commitment
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She later claimed to have been born in 1910 rather than 1907, tying
+    her birth to the Revolution and declaring herself a child of the new Mexico.
+  associations:
+  - entity_ref: Develop physical resilience and boldness to counteract bodily limitation
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-master-photography-and-scientific-observation
+  name: Master photography and scientific observation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: He taught her photography, took her on walks to collect insects
+    and plants in the parks of Coyoacán, and showed her how to use a microscope.
+  associations:
+  - entity_ref: Develop intellectual independence and curiosity
+    edge_type: exemplifies
+    confidence: null
+- id: goal-study-medicine-and-understand-human-anatomy
+  name: Study medicine and understand human anatomy
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She was drawn by the precision of anatomy and the challenge of understanding
+    the body from the inside.
+  associations:
+  - entity_ref: Become an artist committed to depicting Mexico's history for ordinary
+      people
+    edge_type: influenced-by
+    confidence: null
+- id: goal-achieve-intellectual-equality-and-deep-connection-with-a-pee
+  name: Achieve intellectual equality and deep connection with a peer
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Alejandro gave her intellectual companionship and the first experience
+    of being chosen by someone she considered an equal. She oscillated between desperate
+    dependency and fierce assertions of independence.
+  associations:
+  - entity_ref: Engage in intellectual rebellion and political activism
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-become-an-artist-committed-to-depicting-mexico-s-history-for
+  name: Become an artist committed to depicting Mexico's history for ordinary people
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: She recognised her own ambition in someone else's work [Diego Rivera's],
+    though she could not yet name what her own ambition would become. She admired
+    his intellectual seriousness and his political commitment to painting Mexico's
+    history for ordinary people.
+  dependencies:
+  - ref: Become an artist committed to depicting Mexico's history for ordinary people
+    edge_type: decomposes-into
+- id: goal-maintain-fierce-independence-within-intimate-relationships
+  name: Maintain fierce independence within intimate relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She oscillated between desperate dependency and fierce assertions
+    of independence, a pattern that revealed itself long before Diego Rivera entered
+    her life.
+  dependencies:
+  - ref: Establish independent source of self-worth separate from Diego
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Achieve intellectual equality and deep connection with a peer
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Seek emotional reciprocity and tenderness in intimate relationships
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-engage-in-intellectual-rebellion-and-political-activism
+  name: Engage in intellectual rebellion and political activism
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She joined Los Cachuchas, a group of intellectually rebellious students.
+    They read Hegel, Marx, and Spengler. They staged pranks on professors. She joined
+    the Young Communist League and absorbed the conviction that art and politics were
+    inseparable.
+  dependencies:
+  - ref: Become an artist committed to depicting Mexico's history for ordinary people
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Maintain fierce independence within intimate relationships
+    edge_type: exemplifies
+    confidence: null
+- id: goal-survive-catastrophic-physical-trauma-and-medical-recovery
+  name: Survive catastrophic physical trauma and medical recovery
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The bus accident caused catastrophic injuries; doctors were uncertain
+    she would survive; she underwent a series of operations—the first of more than
+    thirty over her lifetime; she spent a month in hospital then months confined to
+    bed in plaster casts.
+- id: goal-develop-artistic-identity-and-mastery-through-self-portraitu
+  name: Develop artistic identity and mastery through self-portraiture
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: In bed, staring at her own reflection, Frida Kahlo began to paint;
+    the face in the mirror was the only subject available; painting the handrail through
+    her abdomen, the corset of plaster, the atrophied leg became facts that could
+    be painted.
+  dependencies:
+  - ref: Maintain personal integrity and honesty in artistic representation
+    edge_type: contributes-to
+  - ref: Secure artistic recognition and validation from established artists
+    edge_type: enables
+- id: goal-overcome-isolation-and-immobilization-through-creative-engag
+  name: Overcome isolation and immobilization through creative engagement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She was immobilised, dependent, and alone with her body's ruin;
+    the isolation was devastating; she did not set out to become an artist but began
+    painting because there was nothing else to do; the act of painting transformed
+    her relationship to her broken body.
+- id: goal-secure-artistic-recognition-and-validation-from-established-
+  name: Secure artistic recognition and validation from established artists
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She brought three paintings to Diego Rivera's scaffold and asked
+    for his honest opinion; he encouraged her to continue painting and visited her
+    at La Casa Azul; she painted his portrait as a reverential study.
+- id: goal-maintain-personal-integrity-and-honesty-in-artistic-represen
+  name: Maintain personal integrity and honesty in artistic representation
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Self-portraits from this period already marked by unflinching directness;
+    she did not romanticise her appearance; Diego Rivera noted her work showed disturbing
+    truthfulness.
+  dependencies:
+  - ref: Secure artistic recognition and validation from established artists
+    edge_type: contributes-to
+- id: goal-re-establish-social-and-artistic-community-engagement
+  name: Re-establish social and artistic community engagement
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: By 1927, Frida was mobile enough to re-enter social life; reconnected
+    with old friends from Los Cachuchas, joined political meetings, began circulating
+    in the artistic community around the Mexican muralism movement.
+  dependencies:
+  - ref: Secure artistic recognition and validation from established artists
+    edge_type: enables
+- id: goal-establish-emotional-equality-and-sexual-autonomy-within-marr
+  name: Establish emotional equality and sexual autonomy within marriage
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Frida 'gradually adopted a strategy of reciprocal independence —
+    she took lovers of her own, both men and women, treating sexual autonomy as a
+    form of political equality.' She consciously chose this response to Diego's infidelities.
+  dependencies:
+  - ref: Maintain personal dignity amid marital infidelity
+    edge_type: contributes-to
+- id: goal-secure-diego-s-artistic-validation-and-approval
+  name: Secure Diego's artistic validation and approval
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: Diego 'was the first person since her father who made her feel that
+    her mind was worth listening to and her art was worth taking seriously. His approval
+    functioned as an emotional anchor, and his withdrawal produced disproportionate
+    distress.' She developed 'the fear that without Diego's validation, her work might
+    not be real art at all.'
+  associations:
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: contradicts
+    confidence: null
+- id: goal-build-authentic-female-solidarity-and-understanding
+  name: Build authentic female solidarity and understanding
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: With Lupe Marín, Frida 'sought Lupe out for practical advice' and
+    'by the late 1930s, they had developed a friendship built on the shared experience
+    of having loved and been damaged by the same man — a bond that was part solidarity,
+    part mutual reconnaissance.'
+  dependencies:
+  - ref: Maintain personal dignity amid marital infidelity
+    edge_type: enables
+  - ref: Escape emotional and romantic dependency on Diego
+    edge_type: enables
+- id: goal-develop-intellectual-credibility-as-artist-and-thinker
+  name: Develop intellectual credibility as artist and thinker
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Frida became 'hostess, intellectual participant, and increasingly,
+    artist in her own right' in their salon, though she 'was always introduced as
+    Diego's wife first and painter second, a diminishment she both resented and, at
+    times, enabled.'
+  dependencies:
+  - ref: Assert authentic artistic identity distinct from surrealist categorization
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Secure Diego's artistic validation and approval
+    edge_type: influenced-by
+    confidence: null
+- id: goal-maintain-personal-dignity-amid-marital-infidelity
+  name: Maintain personal dignity amid marital infidelity
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'sought Lupe out for practical advice — how to manage Diego's
+    absences, how to handle the other women, how to maintain dignity when married
+    to a man who treated fidelity as a bourgeois convention.'
+- id: goal-achieve-artistic-recognition-from-american-institutions
+  name: Achieve artistic recognition from American institutions
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She 'craved the recognition that American institutions could provide'
+    despite despising American capitalism and cultural shallowness, revealing a sustained
+    tension between her political convictions and her desire for validation from American
+    art world.
+  dependencies:
+  - ref: Escape the shadow of Diego Rivera and establish separate artistic identity
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: contradicts
+    confidence: null
+- id: goal-obtain-honest-direct-medical-assessment-and-care
+  name: Obtain honest, direct medical assessment and care
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Dr. Leo Eloesser 'examined her damaged spine, gave her his honest
+    prognosis' and 'treated her with a directness she found liberating after years
+    of doctors who softened their diagnoses.' She was 'grateful for his honesty and
+    rewarded it with a portrait.'
+  associations:
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-critique-and-resist-american-capitalist-materialism
+  name: Critique and resist American capitalist materialism
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was 'repelled by what she saw as the country's materialism'
+    and 'despised American capitalism and its cultural shallowness.' She called the
+    United States 'Gringolandia' and complained that 'Americans were obsessed with
+    money and had no culture worth the name.'
+  associations:
+  - entity_ref: Achieve artistic recognition from American institutions
+    edge_type: contradicts
+    confidence: null
+- id: goal-explore-and-appreciate-artistic-sophistication-beyond-mexico
+  name: Explore and appreciate artistic sophistication beyond Mexico
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: She 'was fascinated by the energy of American cities' and 'the sophistication
+    of the museums,' indicating intellectual curiosity and appreciation for cultural
+    experiences despite her overall criticism of American society.
+  dependencies:
+  - ref: Achieve artistic recognition from American institutions
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Critique and resist American capitalist materialism
+    edge_type: contradicts
+    confidence: null
+- id: goal-navigate-complex-relationship-with-self-exoticisation
+  name: Navigate complex relationship with self-exoticisation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'She was ''aware of this contradiction and it bothered her, but
+    she could not find a way out of it: to dress like an American would have been
+    a surrender she refused; to dress like a Mexican was to accept being consumed
+    as spectacle.'' She ''resented being treated as an exotic specimen'' yet ''deliberately
+    performed her Mexicanness'' in ways that invited that treatment.'
+  associations:
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-achieve-motherhood-and-carry-a-child-to-term
+  name: Achieve motherhood and carry a child to term
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: She wanted to carry the child to term despite medical risks. She
+    had wanted motherhood 'with a ferocity that startled even Diego.' The goal remained
+    'active, painful, and unfulfilled for the rest of her life.'
+  dependencies:
+  - ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: causes
+    confidence: null
+- id: goal-document-and-externalize-internal-experience-through-visual-
+  name: Document and externalize internal experience through visual art
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The 'Henry Ford Hospital' painting was 'not catharsis. It was documentation.'
+    She created 'Self-Portrait on the Borderline Between Mexico and the United States'
+    as 'a theory of mind exercise directed at herself' to understand her divided loyalties
+    'by externalising them into a diagram.'
+- id: goal-understand-and-resolve-identity-conflict-between-mexican-and
+  name: Understand and resolve identity conflict between Mexican and American worlds
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She created 'Self-Portrait on the Borderline Between Mexico and
+    the United States' depicting herself caught between two worlds. The passage notes
+    'she was trying to understand her own divided loyalties' but 'her life would prove
+    the binary false. She would live with the division, not resolve it.'
+  dependencies:
+  - ref: Document and externalize internal experience through visual art
+    edge_type: requires
+  - ref: Achieve artistic recognition from American institutions
+    edge_type: contributes-to
+- id: goal-maintain-connection-to-mexican-roots-and-cultural-identity-d
+  name: Maintain connection to Mexican roots and cultural identity despite displacement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: In the 'Self-Portrait on the Borderline Between Mexico and the United
+    States,' she holds a small Mexican flag while standing in Detroit. Her homesickness
+    'intensified into something closer to existential displacement,' indicating struggle
+    to maintain Mexican identity abroad.
+  dependencies:
+  - ref: Achieve artistic recognition from American institutions
+    edge_type: contributes-to
+  - ref: Understand and resolve identity conflict between Mexican and American worlds
+    edge_type: contributes-to
+- id: goal-explore-and-represent-themes-of-female-sexuality-fertility-a
+  name: Explore and represent themes of female sexuality, fertility, and loss
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: In 'Henry Ford Hospital,' she depicts 'an orchid (female sexuality)'
+    among the floating objects connected to her body. 'My Birth' shows a woman giving
+    birth with her face covered by a sheet, exploring themes of provenance, mortality,
+    and female embodiment.
+  associations:
+  - entity_ref: Document and externalize internal experience through visual art
+    edge_type: exemplifies
+    confidence: null
+- id: goal-process-betrayal-and-emotional-pain-through-artistic-express
+  name: Process betrayal and emotional pain through artistic expression
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'She painted ''A Few Small Nips'' depicting a murdered woman after
+    discovering Diego''s affair with Cristina. The passage states: ''she could not
+    confront Diego directly with the full force of her fury, so she painted it instead.
+    This was not sublimation — it was prosecution by other means.'''
+  dependencies:
+  - ref: Establish independent source of self-worth separate from Diego
+    edge_type: contributes-to
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: contributes-to
+  - ref: Escape the shadow of Diego Rivera and establish separate artistic identity
+    edge_type: enables
+  associations:
+  - entity_ref: habituation to betrayal
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Express political convictions and social consciousness
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-family-relationships-despite-betrayal
+  name: Maintain family relationships despite betrayal
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Despite writing that she 'hated Cristina and would never forgive
+    her,' she 'reconciled with Cristina, resumed daily contact, and never spoke of
+    the affair again.' This represents a completed reconciliation, though characterized
+    as 'unresolved underneath.'
+- id: goal-protect-self-from-future-disappointment-through-emotional-de
+  name: Protect self from future disappointment through emotional detachment
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She adopted 'an all-or-nothing cognitive frame that protected her
+    from further disappointment by eliminating the possibility of hope,' writing to
+    friends that nothing Diego could do would surprise her again.
+  dependencies:
+  - ref: Achieve financial autonomy and personal independence through art sales
+    edge_type: requires
+  associations:
+  - entity_ref: Maintain family relationships despite betrayal
+    edge_type: contradicts
+    confidence: null
+- id: goal-evaluate-continuation-of-marriage-through-separation-and-div
+  name: Evaluate continuation of marriage through separation and divorce consideration
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: After moving out temporarily to an apartment in central Mexico City,
+    'She considered divorce.' This goal was not pursued to completion, suggesting
+    it was blocked or abandoned in favor of reconciliation.
+  associations:
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-preserve-the-relationship-with-cristina-despite-betrayal
+  name: Preserve the relationship with Cristina despite betrayal
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She chose, with deliberate effort, not to speak of the affair —
+    a strategy that was part suppression, part discipline. The silence was not forgiveness.
+    It was a decision that the relationship was more valuable than the reckoning.
+- id: goal-channel-maternal-love-toward-cristina-s-children-as-substitu
+  name: Channel maternal love toward Cristina's children as substitute for biological
+    children
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: After three miscarriages and the permanent end of her fertility,
+    Frida channelled the love she had intended for her own children into these two.
+    She spoiled them extravagantly — toys, sweets, outings, attention — and they adored
+    her.
+  dependencies:
+  - ref: Create shared purpose with Cristina through joint investment in children
+    edge_type: contributes-to
+- id: goal-create-uncomplicated-emotional-refuge-through-relationships-
+  name: Create uncomplicated emotional refuge through relationships with Isolda and
+    Antonio
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'With Isolda and Antonio, she could be tired, silly, frightened,
+    and affectionate without consequence. The children provided something no other
+    relationship could: uncomplicated love that did not require her to perform strength,
+    brilliance, or Mexican identity.'
+- id: goal-understand-cristina-s-true-emotional-motivations-and-depth-o
+  name: Understand Cristina's true emotional motivations and depth of remorse
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'Frida watched Cristina for signs of guilt and found them intermittently...
+    Frida could not decide which, and the ambiguity tormented her... Frida''s theory
+    of mind about Cristina was sophisticated but unstable: she could model Cristina''s
+    guilt, her love, and her possible secret pride simultaneously, and the complexity
+    of the model prevented her from ever settling on a single interpretation.'
+- id: goal-create-shared-purpose-with-cristina-through-joint-investment
+  name: Create shared purpose with Cristina through joint investment in children
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The children created a shared project that gave the sisters something
+    to build together rather than something to avoid discussing.
+  dependencies:
+  - ref: Preserve the relationship with Cristina despite betrayal
+    edge_type: enables
+- id: goal-accept-infertility-and-find-meaning-in-maternal-displacement
+  name: Accept infertility and find meaning in maternal displacement
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The acknowledgment was precise and unflinching — she did not pretend
+    the substitution was equivalent to the thing it replaced, but she accepted it
+    as the best available outcome. She wrote in her diary that she loved the children
+    'as if they were mine, because mine never came.'
+- id: goal-restore-functional-ease-and-companionship-with-cristina
+  name: Restore functional ease and companionship with Cristina
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: By the mid-1940s, Frida could sit with Cristina in the kitchen of
+    La Casa Azul, cooking together, laughing at the same jokes, sharing the same complaints
+    about Diego, and experience something close to the pre-betrayal ease.
+- id: goal-secure-personal-validation-and-desirability-independent-of-s
+  name: Secure personal validation and desirability independent of spousal validation
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She 'had gotten what she needed, which was the proof that she could
+    be desired for herself' and the affair was 'precisely about obtaining' male validation
+    despite her later dismissal of it.
+- id: goal-achieve-reciprocal-infidelity-to-balance-diego-s-serial-unfa
+  name: Achieve reciprocal infidelity to balance Diego's serial unfaithfulness
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She 'felt she had earned the right to reciprocity' in response to
+    Diego's repeated infidelities, suggesting she pursued the affair as an assertion
+    of equilibrium within the marriage.
+  dependencies:
+  - ref: Secure personal validation and desirability independent of spousal validation
+    edge_type: contributes-to
+- id: goal-intellectually-engage-with-and-test-dialectical-political-th
+  name: Intellectually engage with and test dialectical political theory
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Frida was 'drawn to Trotsky intellectually' and 'admired his dialectical
+    rigour, his willingness to hold positions against the entire weight of institutional
+    communism.'
+  associations:
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-political-commitment-to-revolutionary-socialism-and
+  name: Maintain political commitment to revolutionary socialism and asylum provision
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Hosting Trotsky was 'an act of political commitment that placed
+    the Riveras under surveillance' and accepting the risks and discomfort associated
+    with harboring a hunted political exile.
+  associations:
+  - entity_ref: Prioritize emotional gratification over potential harm to others
+    edge_type: contradicts
+    confidence: null
+- id: goal-prioritize-emotional-gratification-over-potential-harm-to-ot
+  name: Prioritize emotional gratification over potential harm to others
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She pursued the affair 'knowing' it could compromise Trotsky's asylum
+    and endanger his life, making 'a calculation that prioritised her emotional needs
+    over another person's safety.' The passage notes she later described this with
+    'uncomfortable honesty of someone who understood her own selfishness without being
+    willing to change it.'
+  associations:
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: motivated-by
+    confidence: null
+- id: goal-autonomy-through-economic-self-sufficiency
+  name: autonomy through economic self-sufficiency
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: 1930~
+  dependencies:
+  - ref: Assert authentic artistic identity distinct from surrealist categorization
+    edge_type: enables
+- id: goal-establish-artistic-legitimacy-through-solo-exhibition-and-co
+  name: Establish artistic legitimacy through solo exhibition and commercial success
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The exhibition was a commercial success — half the paintings sold.
+    Frida was elated.
+  dependencies:
+  - ref: autonomy through economic self-sufficiency
+    edge_type: contributes-to
+  - ref: Achieve artistic recognition from American institutions
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Assert Mexican identity and resist European appropriation of her work
+    edge_type: contradicts
+    confidence: null
+- id: goal-assert-authentic-artistic-identity-distinct-from-surrealist-
+  name: Assert authentic artistic identity distinct from surrealist categorization
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She vehemently rejected the surrealist classification. 'They thought
+    I was a surrealist, but I wasn't. I never painted dreams. I painted my own reality.'
+    Her paintings were not irrational — they were the most rational possible response
+    to irrational circumstances.
+  dependencies:
+  - ref: Secure personal validation and desirability independent of spousal validation
+    edge_type: contributes-to
+- id: goal-assert-mexican-identity-and-resist-european-appropriation-of
+  name: Assert Mexican identity and resist European appropriation of her work
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She positioned her identity as the product of both European and
+    indigenous Mexican heritage through 'My Grandparents, My Parents, and I.' Breton's
+    appropriation felt like a colonisation of her experience, reframing her pain as
+    European aesthetic novelty. She felt disgust at the ease with which the European
+    art establishment could consume her Mexican reality and rebrand it as Parisian
+    surrealism.
+  dependencies:
+  - ref: European aesthetic colonisation
+    edge_type: blocks
+  - ref: Maintain connection to Mexican roots and cultural identity despite displacement
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Critique and distance from European intellectual superficiality
+    edge_type: exemplifies
+    confidence: null
+- id: goal-explore-and-express-the-experience-of-physical-pain-and-bodi
+  name: Explore and express the experience of physical pain and bodily limitation
+    through art
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: When she painted herself with a broken spinal column, she was not
+    dreaming — she was describing. Her paintings were the most rational possible response
+    to irrational circumstances.
+  associations:
+  - entity_ref: Document and externalize internal experience through visual art
+    edge_type: exemplifies
+    confidence: null
+- id: goal-seek-emotional-reciprocity-and-tenderness-in-intimate-relati
+  name: Seek emotional reciprocity and tenderness in intimate relationships
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: The relationship with Nickolas Muray was one of Frida's most emotionally
+    balanced partnerships. He gave her what Diego could not — tenderness without conditions,
+    admiration without competition, affection that did not require her to perform
+    suffering or genius.
+  associations:
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-connection-to-diego-despite-relationship-instabilit
+  name: Maintain connection to Diego despite relationship instability
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: When she returned to Mexico and eventually reconciled with Diego,
+    she ended the relationship with Muray. She loved Muray, but not with the totality
+    she reserved for Diego.
+- id: goal-critique-and-distance-from-european-intellectual-superficial
+  name: Critique and distance from European intellectual superficiality
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She found Parisian intellectual culture pretentious, self-regarding,
+    and disconnected from material reality. The surrealists she met were more interested
+    in theorising about revolution than in actually doing anything. She felt pity
+    for the European surrealists, who seemed to her trapped in intellectual games
+    while the world burned around them.
+- id: goal-prioritise-action-and-material-reality-over-abstract-theoris
+  name: Prioritise action and material reality over abstract theorising
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: A judgment that revealed her own cognitive bias toward action over
+    contemplation. She felt pity for the European surrealists, who seemed to her trapped
+    in intellectual games while the world burned around them.
+  associations:
+  - entity_ref: Critique and distance from European intellectual superficiality
+    edge_type: influenced-by
+    confidence: null
+- id: goal-create-art-rooted-in-pre-columbian-and-mexican-cultural-symb
+  name: Create art rooted in pre-Columbian and Mexican cultural symbolism
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The pre-Columbian imagery in her paintings was not decoration but
+    declaration, and that the European art world's interest in her was extractive,
+    not genuine.
+  dependencies:
+  - ref: Understand and resolve identity conflict between Mexican and American worlds
+    edge_type: contributes-to
+- id: goal-escape-emotional-and-romantic-dependency-on-diego
+  name: Escape emotional and romantic dependency on Diego
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Frida stated 'it was because she could no longer tolerate his cruelty.'
+    The passage notes she 'worried that without Diego she would lose access to the
+    art world's attention,' revealing internalised dependency. The remarriage terms
+    deliberately eliminated intimate life to prevent recurrence of the 'emotional
+    turbulence.'
+  dependencies:
+  - ref: Establish independent source of self-worth separate from Diego
+    edge_type: contributes-to
+  - ref: Secure personal validation and desirability independent of spousal validation
+    edge_type: contributes-to
+  - ref: Establish emotional equality and sexual autonomy within marriage
+    edge_type: contributes-to
+- id: goal-preserve-access-to-the-art-world-and-cultural-significance
+  name: Preserve access to the art world and cultural significance
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'Passage states: ''She worried that without Diego she would lose
+    access to the art world''s attention — a fear that revealed how deeply she had
+    internalised the belief that her significance depended on his.'' The remarriage
+    is strategically positioned as a means to maintain that access.'
+  dependencies:
+  - ref: Escape emotional and romantic dependency on Diego
+    edge_type: contributes-to
+- id: goal-restructure-relationship-with-diego-on-her-terms
+  name: Restructure relationship with Diego on her terms
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''The terms of the remarriage were Frida''s: they would maintain
+    separate finances, share no intimate life, and function as intellectual and domestic
+    partners rather than lovers. Diego accepted.'' This represents a completed tactical
+    goal of negotiating partnership conditions.'
+  dependencies:
+  - ref: Escape emotional and romantic dependency on Diego
+    edge_type: contributes-to
+- id: goal-challenge-and-dismantle-belief-in-conditional-love
+  name: Challenge and dismantle belief in conditional love
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: In 'Self-Portrait with Cropped Hair,' Frida 'destroys the very thing
+    that made her desirable to him, as if to prove that his love was conditional and
+    therefore worthless.' The passage notes the logical structure is 'self-defeating'
+    but the emotional intent is to expose the worthlessness of contingent love.
+  dependencies:
+  - ref: Document and externalize internal experience through visual art
+    edge_type: contributes-to
+- id: goal-separate-finances
+  name: separate finances
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 1940~
+- id: goal-establish-a-marriage-based-on-intellectual-and-domestic-part
+  name: Establish a marriage based on intellectual and domestic partnership without
+    sexual or financial dependency
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'The remarriage terms sounded clean on paper: separate finances,
+    no intimate life, intellectual and domestic partnership.'
+- id: goal-achieve-financial-autonomy-and-personal-independence-through
+  name: Achieve financial autonomy and personal independence through art sales
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The separate finances meant Frida sold her own paintings and kept
+    the money, which gave her a sense of autonomy that was both real and limited —
+    she earned enough to cover personal expenses but not enough to live independently
+    of the household Diego maintained.
+  dependencies:
+  - ref: Develop artistic identity and mastery through self-portraiture
+    edge_type: requires
+- id: goal-transcend-the-role-of-the-wounded-jealous-wife-through-emoti
+  name: Transcend the role of the wounded, jealous wife through emotional discipline
+    and composure
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She had decided that the remarriage would work only if she stopped
+    performing the role of the wounded wife, and the discipline required to maintain
+    that decision was immense.
+- id: goal-examine-and-express-her-own-embodied-experience-through-arti
+  name: Examine and express her own embodied experience through artistic self-portraiture
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: For a woman whose entire artistic project was the examination of
+    her own body, the elimination of that body from her primary relationship created
+    a psychic gap she could not fully articulate.
+- id: goal-maintain-public-defiance-and-political-commitment-as-express
+  name: Maintain public defiance and political commitment as expressions of inner
+    strength
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He saw her defiance — the Tehuana dresses, the political commitments,
+    the unflinching self-portraits — and read it as evidence of an inner fortitude
+    that could absorb his carelessness.
+- id: goal-achieve-emotional-connection-and-presence-within-the-marriag
+  name: Achieve emotional connection and presence within the marriage despite physical
+    distance
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: she often felt lonely in a house full of people, married to a man
+    who was present every evening and absent in every way that mattered.
+- id: goal-create-and-maintain-artistic-output-despite-physical-constra
+  name: Create and maintain artistic output despite physical constraints
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.45
+    arousal: 0.35
+    dominance: 0.0
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She structured her daily routine around painting sessions of 3-4
+    hours when health permitted. She deployed specialized equipment (specially constructed
+    chair, mirror on bed canopy) to continue painting despite severe physical limitation.
+    She painted lying down when unable to sit, demonstrating non-negotiable commitment
+    to artistic production.
+  dependencies:
+  - ref: Convert emotional and physical suffering into creative expression
+    edge_type: decomposes-into
+  - ref: Create lasting legacy through artistic and political commemoration
+    edge_type: contributes-to
+- id: goal-convert-emotional-and-physical-suffering-into-creative-expre
+  name: Convert emotional and physical suffering into creative expression
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.22
+    arousal: 0.43
+    dominance: 0.54
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Pattern documented across 20 years: after Cristina affair (1934)
+    produced confrontational work; after each miscarriage painted with anatomical
+    precision; after 1939 divorce created ''The Two Fridas'' within months; during
+    daily pain at La Casa Azul converted suffering into painting with diagnostic regularity.
+    Described as involuntary compulsion: ''she could not not paint after a crisis.'''
+  dependencies:
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: contributes-to
+  - ref: Escape the shadow of Diego Rivera and establish separate artistic identity
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: exemplifies
+    confidence: null
+- id: goal-express-and-preserve-mexican-cultural-identity
+  name: Express and preserve Mexican cultural identity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: La Casa Azul designed as 'carefully constructed expression of Mexican
+    identity' filled with folk art, pre-Columbian sculptures, and cultural objects.
+    Wore Tehuana costumes as 'simultaneously cultural statement' and practical necessity.
+    Cooked elaborate Mexican meals treating 'the kitchen as another arena for the
+    expression of cultural identity.' Maintained detailed colour journal with associations
+    to Aztec symbolism (magenta for prickly pear blood).
+  associations:
+  - entity_ref: Maintain La Casa Azul as integrated home-museum-political-space
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Nurture community and social relationships through hospitality
+    edge_type: exemplifies
+    confidence: null
+- id: goal-maintain-physical-independence-and-functional-autonomy
+  name: Maintain physical independence and functional autonomy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.2
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Refused to let servants take over cooking 'even when she could barely
+    stand,' treating it as 'one of the few physical activities that her body still
+    permitted without pain' and guarding it 'fiercely.' Attended 1953 exhibition from
+    bed against medical prohibition; joined 1954 Guatemala protest in wheelchair despite
+    medical orders to remain home. Pattern of overriding doctors' recommendations
+    with 'stubbornness she brought to everything.'
+  dependencies:
+  - ref: Maintain dignity and agency in the face of terminal illness
+    edge_type: contributes-to
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: enables
+- id: goal-preserve-identity-and-sense-of-self-against-physical-deterio
+  name: Preserve identity and sense of self against physical deterioration
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.07
+    arousal: 0.51
+    dominance: -0.01
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Elaborate morning dressing ritual with Tehuana costumes that concealed
+    physical deformity ('long skirts concealed her withered leg, elaborate headpieces
+    drew the eye upward and away from her body'). Performances of strength at moments
+    of maximum weakness described as maintaining 'an identity she was terrified of
+    losing.' Gap between performed self and experienced self widened as health declined,
+    with performance consuming increasing energy.
+- id: goal-create-psychological-architecture-through-routine-and-struct
+  name: Create psychological architecture through routine and structure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.43
+    dominance: 0.61
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Daily routine repeated ''with minor variations for years.'' ''The
+    habituation was both its function and its cost: the regularity of the schedule
+    kept the chaos of her health contained.'' She treated ''the schedule as a form
+    of psychological architecture: if the walls held, the person inside them might
+    hold too.'' She coped with disruptions by ''returning to the routine as quickly
+    as possible.'''
+  dependencies:
+  - ref: Preserve identity and sense of self against physical deterioration
+    edge_type: enables
+  - ref: Maintain physical independence and functional autonomy
+    edge_type: enables
+- id: goal-develop-and-maintain-detailed-colour-emotion-symbolology
+  name: Develop and maintain detailed colour-emotion symbolology
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Kept ''detailed colour journal where she recorded the specific
+    pigments she used for each painting and her emotional associations with each colour:
+    yellow for madness, fear, and sickness; cobalt blue for electricity, purity, and
+    love; magenta for the Aztec blood of prickly pear fruit.'' This functioned as
+    ''private symbology that functioned as a cognitive map linking perception to feeling.'''
+  dependencies:
+  - ref: Convert emotional and physical suffering into creative expression
+    edge_type: enables
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: created-by
+    confidence: null
+- id: goal-nurture-community-and-social-relationships-through-hospitali
+  name: Nurture community and social relationships through hospitality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'Afternoons at La Casa Azul were structured for social engagement:
+    ''Friends visited, students came for informal instruction, political meetings
+    convened in the garden.'' She was ''a skilled cook who took pleasure in feeding
+    people,'' treating cooking as expression of cultural identity and one of few physical
+    activities she could perform without pain.'
+- id: goal-minimize-acknowledged-medical-severity-and-maintain-denial
+  name: Minimize acknowledged medical severity and maintain denial
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.25
+    arousal: 0.45
+    dominance: 0.62
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Pattern of 'denial of medical reality.' She 'systematically minimized
+    medical severity until crisis forced acknowledgment, then reset her minimization
+    baseline to the new, lower level of function.' This operated as a consistent defense
+    mechanism across two decades, alongside sublimation and reaction formation.
+  associations:
+  - entity_ref: Preserve identity and sense of self against physical deterioration
+    edge_type: contradicts
+    confidence: null
+- id: goal-maintain-la-casa-azul-as-integrated-home-museum-political-sp
+  name: Maintain La Casa Azul as integrated home-museum-political-space
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She filled La Casa Azul with folk art, pre-Columbian sculptures,
+    Judas figures, and dogs, creating 'simultaneously a home, a museum, a political
+    meeting place, and a carefully constructed expression of Mexican identity.' Described
+    as 'Frida was the house and the house was Frida' — indicating goal of making the
+    space an extension of self and identity.
+  dependencies:
+  - ref: Nurture community and social relationships through hospitality
+    edge_type: enables
+  associations:
+  - entity_ref: Express and preserve Mexican cultural identity
+    edge_type: embodies
+    confidence: null
+- id: goal-create-honest-observational-art-grounded-in-mexican-life
+  name: Create honest, observational art grounded in Mexican life
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She taught students to 'paint from observation, to draw what they
+    saw rather than what they imagined, and to find subjects in ordinary Mexican life
+    rather than European art history.'
+- id: goal-establish-independent-source-of-self-worth-separate-from-die
+  name: Establish independent source of self-worth separate from Diego
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Teaching 'gave her a sense of competence that was independent of
+    Diego's approval — a source of self-worth rooted in her own knowledge and the
+    visible progress of her students.'
+  associations:
+  - entity_ref: Express political convictions and social consciousness
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Establish independent source of self-worth separate from Diego
+    edge_type: motivated-by
+    confidence: null
+- id: goal-build-inclusive-teaching-practice-accessible-to-students
+  name: Build inclusive teaching practice accessible to students
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She was 'informal, generous, and willing to hold classes at La Casa
+    Azul when her health prevented her from travelling to the school.' Her students
+    called themselves 'Los Fridos,' indicating strong attachment.
+  dependencies:
+  - ref: Establish independent source of self-worth separate from Diego
+    edge_type: contributes-to
+  - ref: Create honest, observational art grounded in Mexican life
+    edge_type: contributes-to
+- id: goal-document-and-endure-chronic-pain-with-artistic-honesty
+  name: Document and endure chronic pain with artistic honesty
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: '''The Broken Column'' painting shows pain ''not metaphorical, not
+    symbolic, but descriptive.'' The nails are ''in the exact locations of her chronic
+    pain,'' and ''the tears on her face are the tears she shed while painting it.'''
+  dependencies:
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: enables
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: blocks
+  - ref: Document and externalize internal experience through visual art
+    edge_type: contributes-to
+  - ref: Establish independent source of self-worth separate from Diego
+    edge_type: contributes-to
+  - ref: Decide whether continued living is worthwhile
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Create honest, observational art grounded in Mexican life
+    edge_type: exemplifies
+    confidence: null
+- id: goal-integrate-body-emotion-and-politics-into-unified-artistic-ex
+  name: Integrate body, emotion, and politics into unified artistic expression
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Her subjects were 'her body, her relationships, her pain, her desires,
+    and her political convictions. She did not separate these categories.'
+  dependencies:
+  - ref: Paint the entire autobiography—relationships, trauma, loss—as unified visual
+      text
+    edge_type: decomposes-into
+  - ref: Merge medical knowledge with emotional and spiritual expression
+    edge_type: decomposes-into
+- id: goal-collapse-distance-between-observer-and-subject-painter-and-s
+  name: Collapse distance between observer and subject, painter and sufferer
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: In 'My Birth' she 'painted herself being born from her own mother's
+    body — a conflation of observer and subject that collapsed the distance between
+    the person who paints and the person who suffers.'
+  dependencies:
+  - ref: Merge medical knowledge with emotional and spiritual expression
+    edge_type: contributes-to
+- id: goal-achieve-artistic-mastery-through-deliberate-technical-method
+  name: Achieve artistic mastery through deliberate technical method
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Her artistic method was consistent: pencil drawings, composition
+    transfer, thin oil layers, slow working over months, obsessive revision. She worked
+    deliberately with specific color palettes from Mexican folk art and avoided tonal
+    gradations intentionally.'
+  dependencies:
+  - ref: Create proximity and intimacy through visual flatness, rejecting European
+      depth illusion
+    edge_type: enables
+- id: goal-create-proximity-and-intimacy-through-visual-flatness-reject
+  name: Create proximity and intimacy through visual flatness, rejecting European
+    depth illusion
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'The flatness was intentional — ''she was not interested in creating
+    the illusion of depth because depth implied distance, and her paintings were about
+    proximity: the closeness of pain, the intimacy of the body.'''
+- id: goal-merge-medical-knowledge-with-emotional-and-spiritual-express
+  name: Merge medical knowledge with emotional and spiritual expression
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She was interested in anatomy from wanting to be a doctor. Medical
+    precision in imagery like bleeding arteries, exposed vertebrae, detailed foetuses
+    'were painted from medical textbooks and from her own experience of surgery. She
+    saw no distinction between medical illustration and emotional expression.'
+  dependencies:
+  - ref: Merge medical knowledge with emotional and spiritual expression
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Become a medical doctor
+    edge_type: influenced-by
+    confidence: null
+- id: goal-become-a-medical-doctor
+  name: Become a medical doctor
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She had wanted to be a doctor, as evidenced by her interest in anatomy
+    and the medical precision of her imagery drawn from medical textbooks and her
+    own surgical experience.
+- id: goal-paint-the-entire-autobiography-relationships-trauma-loss-as-
+  name: Paint the entire autobiography—relationships, trauma, loss—as unified visual
+    text
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: In 'What the Water Gave Me,' she painted her feet in a bathtub 'surrounded
+    by floating images from her life — the accident, Diego, her dead children, her
+    parents, a volcano — as if her entire biography were dissolving in warm water.'
+  dependencies:
+  - ref: Collapse distance between observer and subject, painter and sufferer
+    edge_type: decomposes-into
+  - ref: Create proximity and intimacy through visual flatness, rejecting European
+      depth illusion
+    edge_type: requires
+  - ref: Paint the entire autobiography—relationships, trauma, loss—as unified visual
+      text
+    edge_type: contributes-to
+  - ref: Maintain observational scientific stance toward bodily experience
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Resist external reframing and categorical appropriation of work
+    edge_type: opposes
+    confidence: null
+- id: goal-draw-from-and-elevate-mexican-folk-art-aesthetic
+  name: Draw from and elevate Mexican folk art aesthetic
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Her color palette was deliberately drawn from Mexican folk art:
+    cadmium yellow, vermilion, cobalt blue, and chrome green, applied without European
+    tonal gradations.'
+  dependencies:
+  - ref: Create proximity and intimacy through visual flatness, rejecting European
+      depth illusion
+    edge_type: contributes-to
+- id: goal-escape-medication-dependency-cycle
+  name: Escape medication dependency cycle
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.12
+    arousal: 0.4
+    dominance: 0.06
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She could 'describe the trap with clinical precision' but 'awareness
+    did not translate into control'; 'The gap between understanding and agency was
+    itself a source of anguish'
+  dependencies:
+  - ref: Maintain creative quality and artistic standards
+    edge_type: enables
+  - ref: Achieve emotional regulation and stability
+    edge_type: requires
+  - ref: Escape medication dependency cycle
+    edge_type: blocks
+  - ref: Decide whether continued living is worthwhile
+    edge_type: contributes-to
+- id: goal-maintain-creative-quality-and-artistic-standards
+  name: Maintain creative quality and artistic standards
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Under medication influence, paintings showed 'loosening of her normally
+    precise brushwork — the lines wobble, the proportions drift'; 'She was aware of
+    the deterioration and it frightened her'
+- id: goal-preserve-teaching-influence-and-mentorship-role
+  name: Preserve teaching influence and mentorship role
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She 'hated' being perceived with concern by her students 'Los Fridos',
+    wanting to remain 'a person people learned from' rather than 'a person people
+    worried about'; sessions became 'erratic'
+  dependencies:
+  - ref: Preserve dignity and self-image as creative authority
+    edge_type: requires
+- id: goal-survive-spinal-surgery-with-capacity-to-paint-preserved
+  name: Survive spinal surgery with capacity to paint preserved
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.32
+    arousal: 0.54
+    dominance: 0.44
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.88'
+  evidence_basis: She 'painted his portrait before the operation, as if to fix his
+    image in case she could not paint afterward'; 'the fear that the hands that might
+    save her are also the hands that might end her capacity to paint'
+  dependencies:
+  - ref: Create and maintain artistic output despite physical constraints
+    edge_type: enables
+- id: goal-achieve-emotional-regulation-and-stability
+  name: Achieve emotional regulation and stability
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Medication caused 'emotional dampening'; her 'emotional regulation
+    weakened'; she experienced 'disproportionate' rage and 'could not arrest' changes
+    in relationships
+- id: goal-decide-whether-continued-living-is-worthwhile
+  name: Decide whether continued living is worthwhile
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'She wrote: ''I hope the exit is joyful and I hope never to return'';
+    ''She was contemplating death not as a philosophical abstraction but as a practical
+    possibility''; ''she was increasingly unsure that the cost of living — the constant,
+    escalating, unmanageable pain — was worth paying'''
+  associations:
+  - entity_ref: Create and maintain artistic output despite physical constraints
+    edge_type: motivated-by
+    confidence: null
+- id: goal-maintain-independence-and-autonomy-in-medical-decision-makin
+  name: Maintain independence and autonomy in medical decision-making
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The dependency on medication and medical interventions limited her
+    agency; she 'could see the trap and could not escape it'; Cristina's control measures
+    ('counted pills, hid bottles') provoked 'fury'
+  dependencies:
+  - ref: Escape medication dependency cycle
+    edge_type: enables
+  - ref: Preserve dignity and self-image as creative authority
+    edge_type: enables
+- id: goal-preserve-dignity-and-self-image-as-creative-authority
+  name: Preserve dignity and self-image as creative authority
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She rejected the role of 'a person people worried about'; her emotional
+    instability caused her shame and self-awareness; the dependency represented a
+    loss of the self-mastery she had cultivated since age eighteen
+- id: goal-maintain-observational-scientific-stance-toward-bodily-exper
+  name: Maintain observational scientific stance toward bodily experience
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: 0.6
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'she listed her symptoms with the same precision she brought to
+    her colour journal, noting which medications produced which side effects, which
+    positions aggravated which vertebrae, which times of day the pain peaked. The
+    clinical detail is striking: even at her most distressed, she maintained the observational
+    stance she had learned during her first recovery, treating her body as a subject
+    to be documented rather than merely endured.'
+  dependencies:
+  - ref: Convert emotional and physical suffering into creative expression
+    edge_type: enables
+  - ref: Resist external reframing and categorical appropriation of work
+    edge_type: contributes-to
+  associations:
+  - entity_ref: recovery
+    edge_type: contributed-to
+    confidence: null
+- id: goal-allow-coexistence-of-contradictory-emotional-and-psychologic
+  name: Allow coexistence of contradictory emotional and psychological states
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.4
+    dominance: 0.3
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: entries that oscillate between self-love and self-hatred within
+    a single page, declarations of strength followed by confessions of terror. 'I
+    am disintegration,' she wrote on one page, and on the next drew a self-portrait
+    wreathed in flowers with the caption 'I am life.' The contradiction was not carelessness
+    — it was accuracy. She experienced both states, sometimes simultaneously, and
+    the diary was the only medium where she allowed both to coexist without resolution.
+- id: goal-understand-and-model-the-internal-states-of-others
+  name: Understand and model the internal states of others
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.6
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The most revealing entries are the ones that show her theory of
+    mind in operation — her attempts to model other people''s internal states. She
+    wrote about Diego with the analytical precision of a diagnostician: ''Diego is
+    not anybody''s husband and never will be, but he is a great companion.'' She wrote
+    about Cristina with a forgiveness that was deliberate and hard-won: ''My sister
+    and I suffered the same, but differently.'''
+- id: goal-achieve-deep-forgiveness-through-deliberate-psychological-wo
+  name: Achieve deep forgiveness through deliberate psychological work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.5
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'She wrote about Cristina with a forgiveness that was deliberate
+    and hard-won: ''My sister and I suffered the same, but differently.'''
+- id: goal-explore-artistic-abstraction-and-cognitive-fragmentation
+  name: Explore artistic abstraction and cognitive fragmentation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: The diary also contains drawings of increasing abstraction — faces
+    dissolving into geometries, bodies merging with landscapes — that suggest either
+    artistic experimentation or cognitive fragmentation, or both. She did not distinguish
+    between the two, and the diary does not resolve the ambiguity.
+- id: goal-track-and-document-medication-effects-on-body-and-mind
+  name: Track and document medication effects on body and mind
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: she listed her symptoms with the same precision she brought to her
+    colour journal, noting which medications produced which side effects, which positions
+    aggravated which vertebrae, which times of day the pain peaked.
+- id: goal-communicate-love-and-intimacy-through-writing
+  name: Communicate love and intimacy through writing
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Some entries are love letters to Diego that he never read.
+- id: goal-express-political-convictions-and-social-consciousness
+  name: Express political convictions and social consciousness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Some entries are political declarations.
+  dependencies:
+  - ref: Defy physical limitations through public political presence
+    edge_type: decomposes-into
+  - ref: Create lasting legacy through artistic and political commemoration
+    edge_type: contributes-to
+- id: goal-escape-the-shadow-of-diego-rivera-and-establish-separate-art
+  name: Escape the shadow of Diego Rivera and establish separate artistic identity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: not as Diego's wife, not as a surrealist curiosity, but as Frida
+    Kahlo, painter — emphasizing the importance of independent recognition separate
+    from her spouse
+  dependencies:
+  - ref: Secure personal validation and desirability independent of spousal validation
+    edge_type: requires
+- id: goal-witness-and-celebrate-one-s-own-solo-exhibition-opening
+  name: Witness and celebrate one's own solo exhibition opening
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Her doctors forbade her to go. She went anyway. She arranged for
+    her four-poster bed to be transported from La Casa Azul to the gallery.
+  dependencies:
+  - ref: Achieve artistic recognition from American institutions
+    edge_type: contributes-to
+- id: goal-maintain-dignity-and-agency-in-the-face-of-terminal-illness
+  name: Maintain dignity and agency in the face of terminal illness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: dressed in full Tehuana regalia, wearing her heaviest jewellery...
+    She drank tequila, sang corridos, told jokes, and held court for hours. The event
+    was simultaneously a triumph, a performance, and a farewell.
+  dependencies:
+  - ref: Create lasting legacy through artistic and political commemoration
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Witness and celebrate one's own solo exhibition opening
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-assert-affirmation-of-life-despite-suffering-and-deteriorati
+  name: Assert affirmation of life despite suffering and deterioration
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She inscribed several of them with the words 'VIVA LA VIDA' — long
+    live life — an affirmation that reads as either the most heroic or the most heartbreaking
+    sentence in the history of art.
+  associations:
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Create and maintain artistic output despite physical constraints
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Maintain dignity and agency in the face of terminal illness
+    edge_type: embodies
+    confidence: null
+- id: goal-maintain-intimate-partnership-with-diego-rivera
+  name: Maintain intimate partnership with Diego Rivera
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: One marriage, one divorce, one remarriage to Diego; on her deathbed
+    gave him a ring for their twenty-fifth wedding anniversary; Diego described her
+    death as 'the worst moment of his life' and acknowledged 'the most wonderful part
+    of my life had been my love for Frida'
+  dependencies:
+  - ref: Create lasting legacy through artistic and political commemoration
+    edge_type: contributes-to
+- id: goal-defy-physical-limitations-through-public-political-presence
+  name: Defy physical limitations through public political presence
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Attended political demonstration on 2 July 1954 'against her doctors'
+    orders'; was 'in a wheelchair, wrapped in blankets, holding a sign demanding peace';
+    described as 'gaunt and defiant'
+  associations:
+  - entity_ref: Guatemala coup
+    edge_type: pursues
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: at
+    confidence: null
+- id: goal-create-lasting-legacy-through-artistic-and-political-commemo
+  name: Create lasting legacy through artistic and political commemoration
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.31
+    arousal: 0.56
+    dominance: 0.57
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Body displayed at Palace of Fine Arts in Mexico City; coffin draped
+    with Communist flag 'would have delighted Frida'; cremated at Panteón Civil de
+    Dolores; ashes placed in pre-Columbian urn at La Casa Azul
+  associations:
+  - entity_ref: La Casa Azul
+    edge_type: at
+    confidence: null
+- id: goal-resist-external-reframing-and-categorical-appropriation-of-w
+  name: Resist external reframing and categorical appropriation of work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.7
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'She would have had complicated feelings about all of these appropriations:
+    certain that none of them understood what the paintings actually meant. Each appropriation
+    is true and incomplete, and the incompleteness is not accidental — it is the mechanism
+    by which an individual life is converted into a usable symbol.'
+  associations:
+  - entity_ref: Maintain fierce independence within intimate relationships
+    edge_type: concurrent-with
+    confidence: null

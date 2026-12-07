@@ -1,0 +1,240 @@
+type: project
+entries:
+- id: project-my-grandparents-my-parents-and-i
+  name: My Grandparents, My Parents, and I
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '1936'
+  description: family tree rendered as biological diagram with roots, branches, and
+    gametes; claims about Mexican racial identity and European-indigenous heritage
+  properties:
+    medium: painting
+    artist: Frida Kahlo
+    date: '1936'
+    lifecycle.completed: 1936 (Mexico)
+  associations:
+  - entity_ref: Mexican heritage
+    edge_type: embodies
+    confidence: null
+- id: project-fulang-chang-and-i
+  name: Fulang-Chang and I
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  valid_from: '1937'
+  description: self-portrait with pet monkey serving as surrogate for unborn child;
+    comment on women's reproductive fate
+  properties:
+    medium: painting
+    artist: Frida Kahlo
+    date: '1937'
+    lifecycle.completed: 1937 (Mexico)
+  associations:
+  - entity_ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: contributes-to
+    confidence: null
+- id: project-murals
+  name: murals
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1920~
+  properties:
+    creator: Diego
+    status: ongoing
+    significance: news of murals brought to Frida each evening
+    lifecycle.nonstandard.discussed-nightly: 1940-1943 (Diego brought news of his
+      murals to Frida each evening during remarriage)
+- id: project-tehuana-dresses
+  name: Tehuana dresses
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1930~
+  properties:
+    creator: Frida
+    type: clothing, artistic expression
+    significance: public defiance, performed identity
+    lifecycle.nonstandard.worn: 1930-1954 (as expression of defiance and public identity,
+      misread by Diego as evidence of invulnerability)
+- id: project-self-portraits
+  name: self-portraits
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: 1925~
+  properties:
+    creator: Frida
+    type: painting
+    subject: examination of her own body and suffering
+    significance: central to her artistic project; evidence of vulnerability misread
+      as defiance
+    lifecycle.nonstandard.created-ongoing: 1925-1954 (unflinching self-portraits that
+      examined her body and suffering)
+    lifecycle.nonstandard.misinterpreted: 1940-1943 (Diego read them as evidence of
+      invulnerability rather than vulnerability)
+  associations:
+  - entity_ref: Maintain personal integrity and honesty in artistic representation
+    edge_type: embodies
+    confidence: null
+- id: project-frida-s-diary
+  name: Frida's diary
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: 1944~
+  valid_until: 1954~
+  properties:
+    medium: text and image, mixed media
+    pages: '170'
+    languages: Spanish, English, inventive wordplay
+    genres: love letters, political declarations, medical documentation, stream of
+      consciousness
+    status: completed and preserved
+    lifecycle.conceived: 1944~ (last decade of Frida's life)
+    lifecycle.completed: 1954~ (170 pages total)
+  associations:
+  - entity_ref: La Casa Azul
+    edge_type: located-in
+    confidence: null
+  - entity_ref: psychic splitting
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Spanish
+    edge_type: embodies
+    confidence: null
+  - entity_ref: English
+    edge_type: embodies
+    confidence: null
+  - entity_ref: cognitive fragmentation
+    edge_type: embodies
+    confidence: null
+- id: project-the-two-fridas
+  name: The Two Fridas
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 1944~
+  properties:
+    medium: painting
+    artist: Frida
+    type: self-portrait
+    theme: psychic splitting, identity, duality
+    lifecycle.completed: 1944~ (one of Frida's major works)
+- id: project-colour-journal
+  name: colour journal
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 1944~
+  properties:
+    medium: journal, color documentation
+    purpose: tracking symptoms, effects, clinical observation
+    artist: Frida
+    lifecycle.conceived: 1944~ (as part of Frida's systematic self-documentation)
+- id: project-portrait-of-dr-leo-eloesser
+  name: Portrait of Dr Leo Eloesser
+  properties:
+    year: '1931'
+    medium: painting
+    subject: Leo Eloesser
+    significance: one of Frida's most affectionate paintings, created as gratitude
+      for his medical honesty
+  associations:
+  - entity_ref: Leo Eloesser
+    edge_type: created-by
+    confidence: null
+- id: project-henry-ford-hospital
+  name: Henry Ford Hospital
+  description: Painting depicting Frida's miscarriage experience, showing her naked
+    and bleeding on a hospital bed connected by umbilical cord ribbons to six floating
+    objects representing the lost foetus, medical machinery, and bodily trauma
+  properties:
+    category: painting
+    year: '1932'
+  associations:
+  - entity_ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: depicted-in
+    confidence: null
+- id: project-a-few-small-nips
+  name: A Few Small Nips
+  description: Depicts a man standing over a murdered woman on a bed with blood splattered
+    across frame and wooden border
+  properties:
+    year: '1935'
+    medium: painting
+    significance: Public accusation of Diego's infidelity with Cristina, artistic
+      prosecution rather than sublimation
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: contributes-to
+    confidence: null
+- id: project-the-frame
+  name: The Frame
+  properties:
+    year: '1938'
+    medium: self-portrait on glass
+    significance: first work by a twentieth-century Mexican artist to enter the Louvre's
+      collection
+    artist: Frida Kahlo
+  associations:
+  - entity_ref: the Louvre
+    edge_type: at
+    confidence: null
+- id: project-self-portrait-with-cropped-hair
+  name: Self-Portrait with Cropped Hair
+  description: Self-portrait depicting Frida in a man's suit surrounded by shorn black
+    hair, with Mexican song lyrics written across the top
+  properties:
+    year: '1940'
+    medium: painting
+- id: project-the-broken-column
+  name: The Broken Column
+  description: Depicts torso split open revealing crumbling Ionic column in place
+    of spine, held together by white surgical corset straps, skin pierced by nails
+    at exact locations of chronic pain
+  properties:
+    year: '1944'
+    medium: painting
+    significance: Most direct expression of relationship to pain—descriptive rather
+      than metaphorical or symbolic
+  associations:
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: created-by
+    confidence: null
+- id: project-self-portrait-with-the-portrait-of-dr-farill
+  name: Self-Portrait with the Portrait of Dr Farill
+  description: Frida depicted in wheelchair holding a palette shaped like a heart,
+    with portrait of surgeon Dr Juan Farill on an easel beside her
+  properties:
+    year: '1951'
+    medium: painting
+    artist: Frida Kahlo
+    themes: '[''dependency'', ''gratitude'', ''fear of loss of creative capacity'']'
+  associations:
+  - entity_ref: Survive spinal surgery with capacity to paint preserved
+    edge_type: exemplifies
+    confidence: null

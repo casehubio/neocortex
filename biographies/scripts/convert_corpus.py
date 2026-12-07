@@ -174,7 +174,7 @@ def convert(corpus, schema, output_dir):
 def _map_node_to_entry(node, yaml_type, sg_type, seen_ids):
     entry = {"id": make_id(sg_type, node["name"], seen_ids), "name": node["name"]}
 
-    conf = node.get("confidence", {})
+    conf = node.get("confidence") or {}
     if conf.get("origin"):
         entry["confidence_origin"] = conf["origin"]
 
@@ -288,8 +288,9 @@ def _map_memory_to_life_event(mem, seen_ids, index):
         "description": mem["text"],
     }
 
-    if mem.get("confidence", {}).get("origin"):
-        entry["confidence_origin"] = mem["confidence"]["origin"]
+    conf = mem.get("confidence") or {}
+    if conf.get("origin"):
+        entry["confidence_origin"] = conf["origin"]
     if mem.get("period"):
         entry["timestamp"] = str(mem["period"])
 

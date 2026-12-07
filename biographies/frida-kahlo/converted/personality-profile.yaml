@@ -1,0 +1,587 @@
+type: personality-profile
+entries:
+- id: personality-frida-kahlo
+  entity_ref: Frida Kahlo
+  frameworks:
+    ocean:
+      openness: 0.92
+      conscientiousness: 0.78
+      extraversion: 0.72
+      agreeableness: 0.45
+      neuroticism: 0.81
+      evidence: 'Openness (High): Kahlo systematically explored novel artistic techniques,
+        rejected categorical reframing by Breton, and created highly original self-portraiture
+        that synthesized Mexican heritage with experimental visual language [memory
+        26]. She engaged in geographic displacement as identity-crystallizer, generating
+        creative friction between Mexico and Europe [edges]. Conscientiousness (High):
+        Despite severe chronic pain and immobilization, she maintained disciplined
+        self-observation as ''coping strategy and artistic method, using mirrors,
+        medical textbooks, journals'' [memory 28]. She organized first solo exhibition
+        in Mexico City [memory 9] and attended opening by having bed transported to
+        gallery [memory 2], demonstrating goal-directed persistence. Extraversion
+        (High): Pre-injury, she was ''most socially active member of Los Cachuchas
+        — initiating pranks, dominating conversation'' [memory 5]. She maintained
+        extensive social networks, had multiple romantic relationships, and performed
+        Tehuana dress as deliberate self-presentation [edge]. Agreeableness (Low):
+        She experienced ''intense resentment at Breton''s misclassification'' [memory
+        12] and ''vehemently rejected'' surrealist categorization [memory 16]. She
+        created ''bifurcated cognitive structure (suppression and intimacy)'' and
+        employed ''strategic forgetting'' [edges], suggesting competitive skepticism
+        and interpersonal tension. Neuroticism (High): Post-injury immobilization
+        ''devastated Frida'' [memory 5]; after amputation she ''struggled with depression,
+        heavy drinking, and increasing dependence on painkillers'' [memory 10]. She
+        experienced ''oscillation between autonomy and validation'' [edge] and created
+        art explicitly addressing trauma, loss, and bodily limitation—emotional reactivity
+        channeled into work.'
+      confidence: 0.88
+      source: extracted
+    mbti:
+      type: infp
+      evidence: 'Fi (Introverted Feeling) dominant: Kahlo''s artistic practice was
+        rooted in deeply held personal values—Mexican identity, bodily autonomy, authentic
+        self-expression. She ''vehemently rejected'' Breton''s categorization not
+        on logical grounds but on principle: her work was ''rational descriptions
+        of irrational circumstances'' [memory 26], authentic representation of lived
+        experience, not surrealist fantasy. She pursued ''Assert authentic artistic
+        identity distinct from surrealist categorization'' [edge] and ''Assert Mexican
+        identity and resist European appropriation'' [edge]—core values-driven resistance.
+        Ne (Extraverted Intuition) auxiliary: She generated multiple artistic approaches
+        to the same themes—family tree diagram [memory 15], monkey surrogate paintings
+        [memory 25], still lifes with political inscriptions [memory 27]. She ''generates
+        artistic work through creative friction between Mexico and Europe'' [edge],
+        exploring possibilities across geographic and aesthetic domains. The affair
+        with Muray represented exploration of relational possibilities: ''experienced
+        with Nickolas Muray the tenderness, admiration, and affection without conditions''
+        [memory 8], contrasting possibilities against Diego reality. Ti (Introverted
+        Thinking) tertiary: Post-hoc rationalization of her practice: ''rational descriptions
+        of irrational circumstances'' shows Ti framework-building. She used medical
+        textbooks and systematic self-observation [memory 28] to understand her body
+        analytically. Fe (Extraverted Feeling) inferior: Limited evidence of group-harmony
+        seeking; instead she navigated social dynamics through performance (''Tehuana
+        dress'') and strategic relationship management. No compelling evidence of
+        ENFP (which would show Fe aspirations) or INFJ (which would show Ni-Fe integration).'
+      confidence: 0.85
+      source: extracted
+    jungian_stack:
+    - function: fi
+      weight: 0.38
+      evidence: Kahlo's entire artistic practice derives from internally-held values
+        about authentic self-representation, Mexican identity, and bodily truth. She
+        rejected Breton's categorization on principle [memory 12, 16], not utility.
+        She pursued 'Assert authentic artistic identity' and 'Assert Mexican identity
+        and resist European appropriation' [edges]—core Fi motivations. Her self-portraiture
+        was not exploration of possibilities but excavation of personal truth through
+        unflinching observation [memory 28, 29].
+    - function: ne
+      weight: 0.22
+      evidence: She generated multiple artistic responses to trauma—family tree, monkey
+        surrogate, still lifes with political messaging. She explored possibilities
+        across relationships (Diego, Muray, Cristina). She 'generates artistic work
+        through creative friction between Mexico and Europe' [edge], synthesizing
+        external pattern-recognition (European art world, Mexican heritage) into novel
+        artistic combinations. Geographic displacement functioned as 'identity-crystallizer'
+        [edge], suggesting possibility-exploration through external contexts.
+    - function: ti
+      weight: 0.18
+      evidence: 'She used ''medical textbooks, journals'' as systematic analytical
+        tools [memory 28]. She developed frameworks for understanding her body: documented
+        miscarriages, spinal fracture, amputation with clinical precision in paintings.
+        She rationalized her practice retrospectively: ''rational descriptions of
+        irrational circumstances'' [memory 26]. However, this serves Fi truth-seeking
+        rather than independent Ti system-building.'
+    - function: fe
+      weight: 0.09
+      evidence: Limited evidence. She performed Tehuana dress for external reception,
+        managed relationships strategically (ended Muray to reconcile with Diego [memory
+        17]), and experienced Diego's creation of 'asymmetrical emotional dependence'
+        [edge]. However, these appear to be accommodations to external relationship
+        dynamics rather than authentic Fe priority. No evidence of group-harmony seeking
+        or collective emotional attunement.
+    - function: si
+      weight: 0.07
+      evidence: She used mirror reflection and bodily sensation as artistic triggers
+        [memory 23] and grounded identity in Mexican heritage and 'La Casa Azul' as
+        'physical anchorage' [edges]. However, Si appears subordinate to Fi-driven
+        present-moment bodily truthfulness rather than past-pattern recognition.
+    - function: se
+      weight: 0.03
+      evidence: Limited evidence. No indication of spontaneous action-orientation
+        or sensation-seeking. Physical trauma forced sensory awareness, but this was
+        integrated into analytical self-observation rather than present-moment engagement.
+    - function: ni
+      weight: 0.02
+      evidence: Minimal evidence. She did not synthesize experiences into singular
+        visionary insights; instead she documented and represented them. No strategic
+        long-term vision evident; instead, response to immediate circumstances.
+    - function: te
+      weight: 0.01
+      evidence: Minimal evidence. She was not motivated by external efficiency or
+        systematic organization. Her solo exhibition required considerable logistical
+        effort [memory 2, 7, 9], but this appears driven by Fi autonomy-need rather
+        than Te competence.
+    enneagram:
+      type: type-4
+      wing: '5'
+      evidence: 'Type-4 (Individualist) core: Kahlo exemplifies the 4''s motivation
+        ''to be unique and authentic.'' Her entire practice centers on ''authentic
+        artistic identity distinct from surrealist categorization'' [edge] and resistance
+        to European appropriation. She used ''unflinching self-observation as coping
+        strategy'' [memory 28], quintessentially 4''s inward focus on inner emotional
+        landscape. She ''transforms suffering into understanding and artistic meaning''
+        [edge]—the 4''s signature alchemy of pain into creative expression. She painted
+        ''very little after amputation'' [memory 20], showing 4''s capacity to withdraw
+        when authenticity feels compromised. Wing-5 integration: Her systematic use
+        of ''medical textbooks, journals'' [memory 28] and ''rational descriptions
+        of irrational circumstances'' [memory 26] show 4w5''s analytical turn. She
+        engaged in research-oriented self-knowledge accumulation. The 4w5 avoids excess
+        emotionalism through intellectual rigor—Kahlo''s paintings are clinically
+        precise despite emotional content. The w5 also suggests the reclusive tendency:
+        post-amputation isolation, return to La Casa Azul as ''psychological anchor''
+        [edge]. No evidence of 4w3 (which would show social performance and achievement-seeking);
+        her Tehuana dress was identity-assertion, not status-performance.'
+      confidence: 0.86
+      source: extracted
+    disc:
+      primary: influence
+      secondary: conscientiousness-disc
+      evidence: 'Influence (Primary): Pre-injury Kahlo was ''most socially active
+        member of Los Cachuchas — initiating pranks, dominating conversation'' [memory
+        5]. She maintained extensive social network, navigated relationships strategically,
+        and performed deliberate self-presentation via ''Tehuana dress'' [edge]. She
+        attended solo exhibition opening ''by having her bed transported to the gallery
+        and holding court from it'' [memory 2]—theatrical, relationship-focused engagement.
+        She generated enthusiasm for her work and attracted patronage (Muray affair,
+        Breton''s championing). Conscientiousness-DISC (Secondary): Despite Influence
+        sociability, she was deeply committed to precision and standards. She used
+        ''systematic self-observation'' and ''medical textbooks'' [memory 28] to ensure
+        accuracy in representation. She rejected Breton''s categorization not on social
+        harmony grounds but on quality/authenticity grounds [memory 12, 16]. She pursued
+        ''Establish artistic legitimacy through solo exhibition and commercial success''
+        [edge]—quality-oriented goal-setting. Post-amputation, artistic output declined
+        due to perfectionism (''her later works show deteriorating technique'' [memory
+        20]) rather than social withdrawal alone. No evidence of Dominance (results-driven
+        over relationships) or Steadiness (stability-seeking)—instead, Influence''s
+        collaborative enthusiasm partnered with Conscientiousness''s quality focus.'
+      confidence: 0.79
+      source: extracted
+    belbin:
+      primary: plant
+      secondary: monitor-evaluator
+      evidence: 'Plant (Primary): Kahlo exemplifies the Plant''s ''creative, unorthodox
+        problem-solver.'' Her artistic innovation emerged from trauma and immobilization—she
+        generated novel solutions to bodily representation. She ''generates artistic
+        work through creative friction between Mexico and Europe'' [edge], synthesizing
+        disparate traditions unorthodoxly. She rejected Breton''s categorical framework
+        and asserted her own: ''rational descriptions of irrational circumstances''
+        [memory 26]. She employed ''unflinching self-observation as coping strategy
+        and artistic method'' [memory 28]—original problem-solving. The monkey surrogate
+        [memory 25], family tree diagram [memory 15], and later VIVA LA VIDA still
+        lifes [memory 27] all show independent, creative ideation. Monitor-Evaluator
+        (Secondary): Despite creative output, Kahlo demonstrated ''sober, strategic,
+        discerning'' evaluation. She ''experienced appropriation of her work by André
+        Breton and the surrealists, who reframed her paintings'' [memory 21] and ''maintained
+        commitment to artistic and intellectual autonomy by resisting simplification
+        and categorical reframing'' [memory 22]—classic Monitor-Evaluator discernment.
+        She evaluated relationships critically: recognized Diego''s ''asymmetrical
+        emotional dependence'' [edge] but maintained connection anyway. She assessed
+        her own trajectory (''oscillation between autonomy and validation'' [edge]).
+        No evidence of Shaper (lacks driving competitiveness), Coordinator (lacks
+        delegation), or Specialist (lacks single-minded focus).'
+      confidence: 0.8
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: Kahlo's conflict mode was fundamentally competitive—high assertiveness,
+        low cooperativeness. She 'vehemently rejected' Breton's surrealist classification
+        [memory 16], asserting her own framing against external authority. She pursued
+        'Assert authentic artistic identity distinct from surrealist categorization'
+        [edge] and 'Assert Mexican identity and resist European appropriation' [edge]—both
+        zero-sum assertions. She experienced Diego's 'asymmetrical emotional dependence'
+        [edge] and 'invalidated relational needs' [edge] but 'maintained connection
+        to Diego despite relationship instability' [edge]—competing through persistence
+        rather than accommodating or compromising. The affair with Muray represented
+        competitive assertion of her own needs against Diego's control. She 'achieved
+        financial independence as foundation for autonomy' [edge]—competing for economic
+        control. Post-amputation, she withdrew into competitive isolation rather than
+        seeking collaborative support. No evidence of avoiding (she engaged openly
+        with conflict), accommodating (she rejected Breton's framing), compromising
+        (she maintained her position fully), or collaborating (she did not seek joint
+        problem-solving with authority figures).
+      confidence: 0.84
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Red (Assertive-Directing) dominates Kahlo''s motivation structure.
+        She pursued ''autonomy through economic self-sufficiency'' [edge], ''Achieve
+        financial independence as foundation for autonomy'' [edge], and ''Achieve
+        artistic autonomy and independence from Diego''s shadow'' [edge]—all assertive-directing
+        action-outcomes. She ''experienced elation at selling her work independently
+        and achieving autonomy and economic self-sufficiency'' [memory 6]—results-oriented
+        achievement. She asserted ''Mexican identity and resist European appropriation''
+        [edge] and developed ''artistic identity and mastery through self-portraiture''
+        [edge]—both goal-directed outcomes. She ''attended her solo exhibition opening
+        by having her bed transported to the gallery'' [memory 2]—willful action despite
+        physical constraint. Post-amputation, she ''struggled with depression, heavy
+        drinking, and increasing dependence on painkillers'' [memory 10]—loss of action
+        capacity devastated her. No evidence of Blue (Altruistic-Nurturing: she did
+        not prioritize helping others; relationships were self-directed). Limited
+        Green (Analytic-Autonomizing: while she used analytical tools, autonomy was
+        the goal, not order-establishment). No evidence of Hub (Flexible-Cohering:
+        she did not seek group compromise or adaptability).'
+      confidence: 0.82
+      source: extracted
+    ampd:
+      callousness: 32
+      manipulativeness: 48
+      grandiosity: 55
+      deceitfulness: 38
+      attention_seeking: 72
+      hostility: 68
+      suspiciousness: 61
+      intimacy_avoidance: 42
+      emotional_lability: 76
+      anxiousness: 71
+      risk_taking: 58
+      impulsivity: 64
+      withdrawal: 48
+      evidence: 'Callousness (Low, 32): No evidence of lack of concern for others''
+        suffering. She responded to physical pain and isolation through creative meaning-making,
+        not callous detachment. She sought ''emotional reciprocity and tenderness
+        in intimate relationships'' [edge], indicating capacity for empathy. Manipulativeness
+        (Moderate, 48): Strategic relationship management (ended Muray to reconcile
+        with Diego [memory 17]) suggests some instrumental use of relationships, but
+        no systematic deception pattern evident. Grandiosity (Moderate-High, 55):
+        She asserted her artistic identity against Breton''s framing and demanded
+        recognition (''1938 Solo Exhibition'' [edge]), suggesting moderate grandiose
+        assertion rather than narcissistic inflation. No evidence of superiority conviction;
+        instead, earned confidence in her artistic vision. Deceitfulness (Low-Moderate,
+        38): ''Unflinching self-observation'' [memory 28] and ''rational descriptions''
+        [memory 26] suggest commitment to truth over deception. The ''bifurcated cognitive
+        structure (suppression and intimacy)'' [edge] indicates compartmentalization
+        rather than active deception. Attention-Seeking (High, 72): ''Performed Tehuana
+        dress and self-presentation'' [edge]; attended exhibition from transported
+        bed [memory 2]; extensive self-portraiture; maintained public profile despite
+        pain. This aligns with legitimate need for recognition, not pathological attention-seeking.
+        Hostility (High, 68): ''Vehemently rejected'' Breton''s categorization [memory
+        16]; ''experienced intense resentment'' [memory 12]; aggressive artistic assertion
+        against appropriation. Post-amputation ''heavy drinking'' [memory 10] and
+        isolation suggest hostile withdrawal. Suspiciousness (Moderate-High, 61):
+        She experienced Diego''s ''asymmetrical emotional dependence'' and ''invalidated
+        relational needs'' [edges], warranting vigilance. She anticipated ''European
+        aesthetic colonisation'' [edge]. However, she also trusted Muray and her parents,
+        suggesting contextual suspicion rather than pervasive mistrust. Intimacy-Avoidance
+        (Moderate, 42): She sought ''emotional reciprocity and tenderness'' [edge]
+        and maintained long-term connection to Diego despite pain. Post-amputation
+        withdrawal was situational (physical devastation) not characterological. Emotional-Lability
+        (High, 76): ''Struggled with depression, heavy drinking, and increasing dependence
+        on painkillers'' [memory 10]; ''oscillation between autonomy and validation''
+        [edge]; explicit documentation of emotional turbulence in paintings. Chronic
+        pain created legitimate emotional dysregulation. Anxiousness (High, 71): Pursuit
+        of autonomy suggests underlying anxiety about dependence [edges]; isolation
+        ''devastated'' her [memory 5]; miscarriages and amputation created existential
+        anxiety. Post-amputation depression indicates anxiety response to loss of
+        agency. Risk-Taking (Moderate-High, 58): The affair with Muray during marriage
+        [memory 8, 13] shows relationship risk-taking. She pursued ''financial independence''
+        [edge] despite economic precarity. However, artistic work was methodical not
+        reckless. Impulsivity (Moderate-High, 64): Heavy drinking post-amputation
+        [memory 10] suggests impulsive coping. The Muray affair may reflect impulsive
+        emotional response rather than calculated strategy. However, artistic output
+        was disciplined. Withdrawal (Moderate, 48): Post-amputation she withdrew,
+        but this was situational response to physical devastation and loss of autonomy
+        [memory 10], not characteristic withdrawal. She maintained creative output
+        and social contact throughout most of illness.'
+      confidence: 0.75
+      source: extracted
+    attachment:
+      style: anxious-preoccupied
+      anxiety: 0.76
+      avoidance: 0.38
+      evidence: 'Anxious-Preoccupied (Primary): Kahlo shows high attachment anxiety
+        with moderate-low avoidance. She pursued ''Seek emotional reciprocity and
+        tenderness in intimate relationships'' [edge], indicating hyperactivating
+        strategy (preoccupied seeking). She ''experienced with Nickolas Muray the
+        tenderness, admiration, and affection without conditions that Diego could
+        not provide'' [memory 8]—desperate hunger for consistent emotional attunement.
+        She ''ended her relationship with Nickolas Muray to reconcile with Diego,
+        a decision that caused her lasting regret'' [memory 17]—classic anxious pattern
+        of leaving secure base for insecure attachment figure. She ''created asymmetrical
+        emotional dependence'' dynamic with Diego [edge], suggesting anxious reliance
+        on unavailable partner. She ''maintained connection to Diego despite relationship
+        instability'' [edge]—anxious persistence. She ''experiences ambivalence toward
+        Cristina'' [edge], indicating relational distress. She used ''bifurcated cognitive
+        structure (suppression and intimacy)'' [edge]—splitting between private pain
+        and relational accommodation. Anxiety (0.76, High): Oscillation between autonomy
+        and validation needs; devastation at immobilization isolation [memory 5];
+        post-amputation depression; seeking emotional reciprocity; fear of abandonment
+        (stayed with Diego). Avoidance (0.38, Moderate-Low): She did not use deactivating
+        strategies (withdrawal, emotional distance). She remained engaged in relationships
+        despite pain. Post-amputation withdrawal was situational (physical devastation)
+        not characterological avoidance. She pursued intimacy actively rather than
+        avoiding it. Secure elements (limited): Her parents'' support and her creative
+        autonomy provided some secure base, but primary attachment pattern to Diego
+        was anxious.'
+      confidence: 0.8
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        art: internal
+        health: external
+        relationships: mixed
+        economic_autonomy: internal
+        identity: internal
+      evidence: 'General (Mixed): Kahlo''s locus shifts across life domains—high internal
+        in creative and economic spheres, high external in health and relationality.
+        Art (Internal): ''Develop artistic identity and mastery through self-portraiture''
+        [edge]; ''Maintain artistic and intellectual autonomy'' [edge]; ''Assert authentic
+        artistic identity distinct from surrealist categorization'' [edge]. She believed
+        her artistic vision was self-determined and resistant to external categorization.
+        ''Experienced elation at selling her work independently'' [memory 6]—internal
+        locus over career outcomes. Health (External): The catastrophic bus collision
+        [memory 0] and subsequent amputations left her with high external locus regarding
+        bodily control. ''Survived catastrophic physical trauma'' [edge] required
+        medical intervention she could not control. Post-amputation ''struggled with
+        depression, heavy drinking, and increasing dependence on painkillers'' [memory
+        10]—external locus over pain management. Relationships (Mixed): She pursued
+        ''emotional reciprocity and tenderness'' [edge]—internally motivated seeking,
+        but dependent on Diego''s reciprocation (external outcome). She ''created
+        asymmetrical emotional dependence'' with Diego [edge] but ''maintained connection
+        despite instability'' [edge]—internal persistence in impossible external circumstance.
+        Affair with Muray provided ''relief'' [edge]—internal agency in choosing different
+        relationship, but ultimately ended it to reconcile with Diego (external locus
+        to Diego''s needs). Economic Autonomy (Internal): ''Achieve financial independence
+        as foundation for autonomy'' [edge] and ''achieved'' it [memory 6]—strong
+        internal locus over economic control. Identity (Internal): ''Assert Mexican
+        identity and resist European appropriation'' [edge]; ''performed Tehuana dress
+        and self-presentation'' [edge]—identity construction as internal project despite
+        external cultural pressures.'
+      confidence: 0.81
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: creator
+    sub_archetype: artist
+    adjectives:
+    - expressive
+    - sensitive
+    - authentic
+    - emotional
+    - original
+    - intense
+    evidence: Frida's entire artistic practice emerged from unflinching self-observation
+      and emotional truth. She painted her physical traumas—broken spine, miscarried
+      children, amputated leg—as deliberate artistic statements. Her work was born
+      from confinement and suffering, transforming personal pain into visual metaphor.
+      She distinguished her paintings from surrealism, asserting they were 'rational
+      descriptions of irrational circumstances.' Her self-portraits using mirrors
+      as a tool exemplify the artist archetype's commitment to inner emotional truth
+      over external validation.
+    confidence: 0.95
+  - rank: 2
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    - bold
+    evidence: Frida pursued autonomy and independence as foundational to her identity,
+      resisting European aesthetic colonization of her work. She vehemently rejected
+      André Breton's surrealist categorization as appropriation and misunderstanding.
+      She asserted Mexican identity through paintings like 'My Grandparents, My Parents,
+      and I' and resisted geographic and intellectual displacement. Her 1938 solo
+      exhibition represented liberation from Diego's shadow and achievement of financial
+      independence. Her inscription 'VIVA LA VIDA' on later works expresses heroic
+      defiance in the face of systemic suffering. She fought for artistic legitimacy
+      and authentic representation against external reframing.
+    confidence: 0.92
+  - rank: 3
+    family: magician
+    sub_archetype: alchemist
+    adjectives:
+    - transformative
+    - mysterious
+    - process-oriented
+    - deep
+    - patient
+    - catalytic
+    evidence: Frida's core pursuit was transforming suffering into understanding and
+      artistic meaning—converting pain and suffering into meaningful artistic expression.
+      She systematically employed self-observation as both coping strategy and artistic
+      method, turning confinement into creative fuel. The mirror given by her mother
+      became her primary tool for alchemical transformation of lived experience into
+      canvas. Her work transformed her relationship to her broken body—from a prison
+      of pain to a subject of study and representation. She generated artistic work
+      through creative friction between Mexico and Europe, transmuting homesickness
+      into artistic fuel. This deep, patient process of turning base material (trauma,
+      isolation, loss) into gold (iconic art) defines the alchemist.
+    confidence: 0.9
+  - rank: 4
+    family: innocent
+    sub_archetype: idealist
+    adjectives:
+    - principled
+    - optimistic
+    - reform-minded
+    - earnest
+    - aspirational
+    - steadfast
+    evidence: 'Despite catastrophic suffering—bus collision, spinal fracture, reproductive
+      trauma, amputation—Frida maintained unwavering commitment to artistic and intellectual
+      autonomy. She held the standard of authentic artistic expression that others
+      abandoned when seeking validation. Her inscriptions and final works (''VIVA
+      LA VIDA'', ''Marxism Will Give Health to the Sick'') express aspirational reform
+      and steadfast principle. She pursued goals with earnest determination: economic
+      self-sufficiency, artistic legitimacy, and assertion of authentic identity.
+      Her defiance in attending her solo exhibition from a transported bed, despite
+      medical orders, exemplifies principled idealism about honoring her life and
+      work.'
+    confidence: 0.85
+  - rank: 5
+    family: lover
+    sub_archetype: romantic
+    adjectives:
+    - passionate
+    - idealizing
+    - intense
+    - devoted
+    - expressive
+    - yearning
+    evidence: Frida's relationship with Diego Rivera defined her as a romantic archetype—she
+      reserved complete devotion for him despite his creation of asymmetrical emotional
+      dependence and invalidation of her relational needs. Her affair with Nickolas
+      Muray provided tenderness and affection without conditions, yet she ended it
+      to reconcile with Diego, experiencing lasting regret but demonstrating the romantic's
+      transcendent commitment to love over practical happiness. She sought emotional
+      reciprocity and tenderness in intimate relationships. Her paintings express
+      yearning, passionate intensity, and the transformative power of connection.
+      Her devotion was expressed through 'strategic forgetting' and domestic routine
+      as survival strategy—the romantic's willingness to endure for love.
+    confidence: 0.82
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: flexible
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INFP (Common typing in biographical and typology communities based on Kahlo's
+      artistic authenticity, values-driven work, and imaginative self-portraiture.
+      This assessment aligns with published typings.)
+    - type-4w5 (Widely cited in Enneagram communities and some psychological biographies;
+      Kahlo's authentic self-expression, analytical self-observation, and reclusive
+      tendencies after illness align with 4w5 profile. This assessment confirms published
+      consensus.)
+    - 'anxious-preoccupied (with Diego), secure (with Muray) (Psychoanalytic biographies
+      (e.g., Herrera''s ''Frida: A Biography'') note Kahlo''s anxious dependence on
+      Diego despite his infidelities and emotional unavailability, contrasted with
+      more secure relational dynamics with Muray. This assessment aligns with published
+      psychological analysis.)'
+    disagreements: []
+  inconsistencies:
+  - High OCEAN extraversion (0.72) conflicts with MBTI infp mapping to socialOrient=independent
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 30
+      withdrawal: 35
+      risk-taking: -20
+    evidence: Following the 1925 bus-streetcar collision, Frida experienced months
+      of immobilization in plaster casts at La Casa Azul. Memory [5] documents that
+      the isolation 'devastated Frida, who had been the most socially active member
+      of Los Cachuchas.' This forced withdrawal from her baseline social engagement
+      represents a +35 shift in withdrawal. Post-amputation in 1953 (Memory [3]),
+      she experienced 'depression, heavy drinking, and increasing dependence on painkillers'
+      (Memory [10]), indicating elevated emotional lability (+30) and anxiousness
+      (+25). The immobilization stripped her of physical autonomy, reducing her baseline
+      willingness to engage in physical risk-taking (-20).
+  - mode: flow
+    facet_deltas:
+      impulsivity: 20
+      attention-seeking: 15
+      grandiosity: 10
+    evidence: 'During creative engagement with painting, Frida demonstrated peak functioning
+      states. Memory [23] documents the moment she began painting while bedridden—this
+      marked the ''birth of Frida Kahlo''s artistic identity.'' Memory [14] shows
+      that ''through painting her own body, Frida transformed her relationship to
+      it—from a prison of pain and immobility to a subject of study and representation,''
+      indicating flow-state mastery and absorption. Memory [2] shows she attended
+      her solo exhibition opening by having her bed transported to the gallery and
+      ''holding court from it,'' suggesting elevated attention-seeking (+15) during
+      public display of her work. The act of bold self-representation in self-portraiture
+      and her defiant assertion of artistic meaning (Memory [26]: ''rational descriptions
+      of irrational circumstances'') indicates modest grandiosity elevation (+10)
+      in creative contexts. Her prolific output during recovery phases suggests impulsivity
+      toward creative expression (+20).'
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -15
+      hostility: -10
+      callousness: -15
+    evidence: With Nickolas Muray, Frida experienced collaborative intimacy that contrasted
+      sharply with Diego's invalidation. Memory [8] documents 'tenderness, admiration,
+      and affection without conditions that Diego could not provide,' indicating decreased
+      intimacy-avoidance (-15) in this balanced partnership context. Memory [19] notes
+      'Frida's love for Nickolas Muray was genuine' and that the relationship was
+      'one of her most emotionally balanced' (Memory [13]), suggesting reduced hostility
+      (-10) and reduced callousness (-15) when experiencing genuine reciprocal care.
+      The contrast with Diego's 'asymmetrical emotional dependence' (edge data) highlights
+      how collaborative equality shifted her baseline defensive postures.
+  - mode: social_hierarchical
+    facet_deltas:
+      hostility: 25
+      manipulativeness: 20
+      deceitfulness: 15
+      suspiciousness: 20
+    evidence: Frida's relationship with Diego Rivera exemplifies hierarchical power
+      dynamics. The edge data indicates Diego 'created asymmetrical emotional dependence'
+      and 'invalidated relational needs,' positioning Frida in subordinate status.
+      Memory [12] documents 'intense resentment at Breton's misclassification of her
+      work as surrealist,' and Memory [22] shows her 'resistance to categorical reframing'
+      by powerful institutional figures—these represent active hostility (+25) toward
+      hierarchical appropriation. Memory [42] references her 'bifurcated cognitive
+      structure (suppression and intimacy)' and 'strategic forgetting,' indicating
+      manipulative coping mechanisms (+20) and deceitfulness (+15) deployed to navigate
+      Diego's dominance while maintaining connection. Memory [27] documents her reconciliation
+      with Diego despite the Muray affair, suggesting suspiciousness (+20) of her
+      own survival within that hierarchy. Her later assertion of artistic autonomy
+      (Memories [6], [7], [9]) represents defiant hostility against hierarchical invalidation.
+  - mode: social_competitive
+    facet_deltas:
+      attention-seeking: 25
+      grandiosity: 20
+      hostility: 15
+      deceitfulness: 10
+    evidence: Frida's competitive positioning against European aesthetic colonization
+      and surrealist appropriation demonstrates shifted facets. Memory [12] and [16]
+      document her 'vehement rejection' of Breton's surrealist categorization, experienced
+      as a 'cost—the European art establishment's misunderstanding.' This represents
+      aggressive attention-seeking (+25) to establish her own categorical legitimacy
+      and grandiosity (+20) in asserting 'rational descriptions of irrational circumstances'
+      (Memory [26]) as superior to surrealist framing. Memory [15] shows her painting
+      'My Grandparents, My Parents, and I' as a 'biological family tree diagram that
+      claimed Mexican identity' against European colonization—a competitive assertion
+      involving hostility (+15) toward European appropriation. Her commercial success
+      in 1938 (Memory [7]) and solo Mexico City exhibition (Memory [9]) represent
+      competitive victories, with deceitfulness (+10) evident in her strategic self-presentation
+      through Tehuana dress (edge) to maximize authenticity claims against European
+      competitors.

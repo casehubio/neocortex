@@ -1,0 +1,1328 @@
+type: relationship
+entries:
+- id: person-frida-kahlo
+  name: Frida Kahlo
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.3
+  valid_from: '1907'
+  traits:
+  - Personable
+  properties:
+    full_name: Frida Kahlo
+    nationality: Mexican
+    lifecycle.born: 1907 (Mexico)
+    lifecycle.completed: 1936 (My Grandparents, My Parents, and I)
+    lifecycle.first-exhibited: 1938-11 (Julien Levy Gallery, New York)
+    lifecycle.nonstandard.accident: 1925-09-17 (corner of Cuauhtemotzin and Cinco
+      de Mayo, Mexico City)
+    lifecycle.nonstandard.hospitalised: 1925-09-17 (Red Cross Hospital, Mexico City)
+    lifecycle.nonstandard.began_painting: 1925-10 (in bed at La Casa Azul during recovery)
+  associations:
+  - entity_ref: Guillermo Kahlo
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Adriana
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Master photography and scientific observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual independence and curiosity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate protective caregiving capacity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop physical resilience and boldness to counteract bodily limitation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop physical resilience and boldness to counteract bodily limitation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Earn mother's conditional approval through domestic performance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve maternal intimacy through sustained effort and self-improvement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek validation from emotionally inconsistent or withholding partners
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mexican Revolution
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Identify as a child of revolutionary Mexico and political commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Memorialise and privately commune with deceased parents
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the United States
+    edge_type: at
+    confidence: null
+  - entity_ref: Study medicine and understand human anatomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual equality and deep connection with a peer
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Become an artist committed to depicting Mexico's history for ordinary
+      people
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Become an artist committed to depicting Mexico's history for ordinary
+      people
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain fierce independence within intimate relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Engage in intellectual rebellion and political activism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alejandro
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Alejandro
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Bus-streetcar collision
+    edge_type: participated
+    confidence: null
+  - entity_ref: Red Cross Hospital
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Los Cachuchas
+    edge_type: participated
+    confidence: null
+  - entity_ref: Painting
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Survive catastrophic physical trauma and medical recovery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome isolation and immobilization through creative engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop artistic identity and mastery through self-portraiture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome isolation and immobilization through creative engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pain transformation concept
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Develop artistic identity and mastery through self-portraiture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve financial autonomy and personal independence through art sales
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect self from future disappointment through emotional detachment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure artistic recognition and validation from established artists
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal integrity and honesty in artistic representation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Re-establish social and artistic community engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Los Cachuchas
+    edge_type: at
+    confidence: null
+  - entity_ref: self-portraits
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Alejandro
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Lupe Marín
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Secure Diego's artistic validation and approval
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the shadow of Diego Rivera and establish separate artistic
+      identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish emotional equality and sexual autonomy within marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal dignity amid marital infidelity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build authentic female solidarity and understanding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual credibility as artist and thinker
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Coyoacán
+    edge_type: at
+    confidence: null
+  - entity_ref: Edward Weston
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jean Charlot
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Julien Levy Gallery
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Guillermo Kahlo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Draw from and elevate Mexican folk art aesthetic
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Achieve artistic recognition from American institutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Obtain honest, direct medical assessment and care
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Critique and resist American capitalist materialism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and appreciate artistic sophistication beyond Mexico
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate complex relationship with self-exoticisation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Leo Eloesser
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Portrait of Dr Leo Eloesser
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Achieve motherhood and carry a child to term
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Document and externalize internal experience through visual art
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and resolve identity conflict between Mexican and American
+      worlds
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and express the experience of physical pain and bodily limitation
+      through art
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Detroit
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Henry Ford Hospital
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Self-Portrait on the Borderline Between Mexico and the United States
+    edge_type: created-by
+    confidence: null
+  - entity_ref: My Birth (painting)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain fierce independence within intimate relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain family relationships despite betrayal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek emotional reciprocity and tenderness in intimate relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect self from future disappointment through emotional detachment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Evaluate continuation of marriage through separation and divorce consideration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: San Ángel
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Isamu Noguchi
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Chavela Vargas
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Georgia O'Keeffe
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: reconciliation
+    edge_type: participated
+    confidence: null
+  - entity_ref: betrayal
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: miscarriages
+    edge_type: participated
+    confidence: null
+  - entity_ref: maternal displacement
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Isolda
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Antonio
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Channel maternal love toward Cristina's children as substitute for
+      biological children
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create uncomplicated emotional refuge through relationships with Isolda
+      and Antonio
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand Cristina's true emotional motivations and depth of remorse
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve the relationship with Cristina despite betrayal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore functional ease and companionship with Cristina
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept infertility and find meaning in maternal displacement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mexican identity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Frida's diary
+    edge_type: created-by
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure personal validation and desirability independent of spousal
+      validation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve reciprocal infidelity to balance Diego's serial unfaithfulness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Intellectually engage with and test dialectical political theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize emotional gratification over potential harm to others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the shadow of Diego Rivera and establish separate artistic
+      identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Intellectually engage with and test dialectical political theory
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain political commitment to revolutionary socialism and asylum
+      provision
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: married-to
+    confidence: null
+  - entity_ref: My Grandparents, My Parents, and I
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Fulang-Chang and I
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Mexican heritage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: broken spinal column
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Surrealism
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: autonomy through economic self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert authentic artistic identity distinct from surrealist categorization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: autonomy through economic self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish artistic legitimacy through solo exhibition and commercial
+      success
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert authentic artistic identity distinct from surrealist categorization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Assert Mexican identity and resist European appropriation of her work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and express the experience of physical pain and bodily limitation
+      through art
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore and represent themes of female sexuality, fertility, and loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek emotional reciprocity and tenderness in intimate relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Diego despite relationship instability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Nickolas Muray
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Julien Levy Gallery
+    edge_type: at
+    confidence: null
+  - entity_ref: New York
+    edge_type: at
+    confidence: null
+  - entity_ref: Achieve artistic recognition from American institutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and resolve identity conflict between Mexican and American
+      worlds
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish artistic legitimacy through solo exhibition and commercial
+      success
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Critique and distance from European intellectual superficiality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Mexican roots and cultural identity despite
+      displacement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritise action and material reality over abstract theorising
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create art rooted in pre-Columbian and Mexican cultural symbolism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: André Breton
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Marcel Duchamp
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Nickolas Muray
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Paris
+    edge_type: at
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Frame
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Mexican identity
+    edge_type: embodied-by
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: divorced-from
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Las dos Fridas
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Autorretrato con pelo cortado
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Document and externalize internal experience through visual art
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape emotional and romantic dependency on Diego
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restructure relationship with Diego on her terms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish independent source of self-worth separate from Diego
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Juan Farill
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Leo Eloesser
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Preserve access to the art world and cultural significance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: San Francisco
+    edge_type: at
+    confidence: null
+  - entity_ref: remarriage
+    edge_type: participated
+    confidence: null
+  - entity_ref: separate finances
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectual and domestic partnership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tehuana dresses
+    edge_type: created-by
+    confidence: null
+  - entity_ref: political commitments
+    edge_type: pursues
+    confidence: null
+  - entity_ref: vulnerability
+    edge_type: embodies
+    confidence: null
+  - entity_ref: psychic gap
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Achieve financial autonomy and personal independence through art sales
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend the role of the wounded, jealous wife through emotional
+      discipline and composure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand Cristina's true emotional motivations and depth of remorse
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional connection and presence within the marriage despite
+      physical distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Examine and express her own embodied experience through artistic self-portraiture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain public defiance and political commitment as expressions of
+      inner strength
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional connection and presence within the marriage despite
+      physical distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create and maintain artistic output despite physical constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express and preserve Mexican cultural identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain physical independence and functional autonomy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve identity and sense of self against physical deterioration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create psychological architecture through routine and structure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and maintain detailed colour-emotion symbolology
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Nurture community and social relationships through hospitality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Minimize acknowledged medical severity and maintain denial
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain La Casa Azul as integrated home-museum-political-space
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Express and preserve Mexican cultural identity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create honest, observational art grounded in Mexican life
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish independent source of self-worth separate from Diego
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build inclusive teaching practice accessible to students
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express political convictions and social consciousness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish independent source of self-worth separate from Diego
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: La Esmeralda
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Stalin
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Mexican Communist Party
+    edge_type: participated
+    confidence: null
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create and maintain artistic output despite physical constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape medication dependency cycle
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain creative quality and artistic standards
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve teaching influence and mentorship role
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive spinal surgery with capacity to paint preserved
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Decide whether continued living is worthwhile
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional regulation and stability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Philip Wilson
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Self-Portrait with the Portrait of Dr Farill
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Escape medication dependency cycle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Frida's diary
+    edge_type: created-by
+    confidence: null
+  - entity_ref: spinal damage
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: colour journal
+    edge_type: created-by
+    confidence: null
+  - entity_ref: recovery
+    edge_type: participated
+    confidence: null
+  - entity_ref: Paint the entire autobiography—relationships, trauma, loss—as unified
+      visual text
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain observational scientific stance toward bodily experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Allow coexistence of contradictory emotional and psychological states
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and model the internal states of others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve deep forgiveness through deliberate psychological work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Explore artistic abstraction and cognitive fragmentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Track and document medication effects on body and mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Communicate love and intimacy through writing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express political convictions and social consciousness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: borderline cognitive patterns
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain observational scientific stance toward bodily experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert emotional and physical suffering into creative expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist external reframing and categorical appropriation of work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Paint the entire autobiography—relationships, trauma, loss—as unified
+      visual text
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist external reframing and categorical appropriation of work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Guillermo Kahlo
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Henry Ford Hospital
+    edge_type: at
+    confidence: null
+  - entity_ref: Isolda
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Antonio
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Natalia Sedova
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Nickolas Muray
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Escuela Nacional Preparatoria
+    edge_type: participated
+    confidence: null
+  - entity_ref: Develop artistic identity and mastery through self-portraiture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Diego Rivera
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the Louvre
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Los Cachuchas
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: medication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: psychic splitting
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Resist external reframing and categorical appropriation of work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish a marriage based on intellectual and domestic partnership
+      without sexual or financial dependency
+    edge_type: pursues
+    confidence: null
+- id: person-alejandro
+  name: Alejandro
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: '1925-09-17'
+  traits:
+  - Personable
+  properties:
+    relationship_to_frida: schoolmate, witness
+    lifecycle.nonstandard.witnessed: 1925-09-17 (bus accident in Mexico City)
+  associations:
+  - entity_ref: Achieve intellectual equality and deep connection with a peer
+    edge_type: enables
+    confidence: null
+  - entity_ref: Bus-streetcar collision
+    edge_type: participated
+    confidence: null
+  - entity_ref: Protect self from future disappointment through emotional detachment
+    edge_type: motivated-by
+    confidence: null
+- id: person-cristina
+  name: Cristina
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: '1935'
+  traits:
+  - Personable
+  properties:
+    role: sister, mother to Isolda and Antonio
+    relationship_to_frida: sister with prior affair history
+    residence: minutes from La Casa Azul
+    lifecycle.born: 1908~ (sister of Frida)
+    lifecycle.nonstandard.reconciliation_began: 1935 (resumed daily contact with Frida
+      after rupture)
+  associations:
+  - entity_ref: reconciliation
+    edge_type: participated
+    confidence: null
+  - entity_ref: the affair
+    edge_type: participated
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: at
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: child-of
+    confidence: null
+- id: person-isolda
+  name: Isolda
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: '1935'
+  traits:
+  - Personable
+  properties:
+    relation: daughter of Cristina, niece of Frida
+    role: confidante, subject of Frida's displaced maternal affect
+    lifecycle.nonstandard.became_frida_confidante: 1940~ (as she grew older, became
+      Frida's confidante for uncensored accounts of pain)
+  associations:
+  - entity_ref: Cristina
+    edge_type: child-of
+    confidence: null
+- id: person-antonio
+  name: Antonio
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.2
+    dominance: -0.3
+  valid_from: '1935'
+  traits:
+  - Personable
+  properties:
+    relation: son of Cristina, nephew of Frida
+    role: subject of Frida's displaced maternal affect
+    lifecycle.nonstandard.became_frida_focus: 1935~ (children became centre of Frida's
+      displaced maternal affect after miscarriages)
+  associations:
+  - entity_ref: Cristina
+    edge_type: child-of
+    confidence: null
+- id: person-diego-rivera
+  name: Diego Rivera
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: '1886'
+  traits:
+  - Personable
+  properties:
+    nationality: Mexican
+    occupation: painter, muralist
+    role: spouse, artist, political activist
+    lifecycle.born: 1886 (Mexico)
+  associations:
+  - entity_ref: Become an artist committed to depicting Mexico's history for ordinary
+      people
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Secure artistic recognition and validation from established artists
+    edge_type: enables
+    confidence: null
+  - entity_ref: Lupe Marín
+    edge_type: divorced-from
+    confidence: null
+  - entity_ref: Escape the shadow of Diego Rivera and establish separate artistic
+      identity
+    edge_type: enables
+    confidence: null
+  - entity_ref: Secure Diego's artistic validation and approval
+    edge_type: enables
+    confidence: null
+  - entity_ref: Edward Weston
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jean Charlot
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Julien Levy Gallery
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Draw from and elevate Mexican folk art aesthetic
+    edge_type: championed
+    confidence: null
+  - entity_ref: San Francisco Stock Exchange
+    edge_type: at
+    confidence: null
+  - entity_ref: California School of Fine Arts
+    edge_type: at
+    confidence: null
+  - entity_ref: Detroit Institute of Arts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: affair-with
+    confidence: null
+  - entity_ref: San Ángel
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Assert authentic artistic identity distinct from surrealist categorization
+    edge_type: blocks
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: remarriage
+    edge_type: participated
+    confidence: null
+  - entity_ref: separate finances
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectual and domestic partnership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: murals
+    edge_type: created-by
+    confidence: null
+  - entity_ref: political commitments
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Understand Cristina's true emotional motivations and depth of remorse
+    edge_type: causes-difficulty-for
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Natalia Sedova
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Establish a marriage based on intellectual and domestic partnership
+      without sexual or financial dependency
+    edge_type: pursues
+    confidence: null
+- id: person-andr-breton
+  name: André Breton
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: '1896'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    occupation: art critic, curator, surrealist theorist
+    role: writer, art world figure
+    lifecycle.born: 1896 (France)
+    lifecycle.occurred: 1938 (visited Mexico to view Frida's work)
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: championed
+    confidence: null
+  - entity_ref: Surrealism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: championed
+    confidence: null
+  - entity_ref: Resist external reframing and categorical appropriation of work
+    edge_type: blocks
+    confidence: null
+  - entity_ref: European aesthetic colonisation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Paris
+    edge_type: located-in
+    confidence: null
+- id: person-nickolas-muray
+  name: Nickolas Muray
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: '1892'
+  traits:
+  - Personable
+  properties:
+    nationality: American
+    occupation: photographer
+    role: romantic partner, admirer
+    lifecycle.born: 1892 (United States)
+    lifecycle.occurred: 1938 (relationship began during New York exhibition period)
+  associations:
+  - entity_ref: Seek emotional reciprocity and tenderness in intimate relationships
+    edge_type: embodies
+    confidence: null
+- id: person-fulang-chang
+  name: Fulang-Chang
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: -0.6
+  valid_from: 1930~
+  traits:
+  - Personable
+  properties:
+    species: monkey
+    role: pet, surrogate, symbolic figure in artwork
+    lifecycle.occurred: 1937 (featured in painting Fulang-Chang and I)
+  associations:
+  - entity_ref: Fulang-Chang and I
+    edge_type: depicted-in
+    confidence: null
+- id: person-lupe-mar-n
+  name: Lupe Marín
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1920~
+  traits:
+  - Personable
+  properties:
+    role: confidante
+    relationship_to_frida: listener, intimate friend
+    lifecycle.nonstandard.received-theory: 1943~ (Frida articulated her understanding
+      of Diego's love to her with characteristic precision)
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: collaborated-with
+    confidence: null
+- id: person-guillermo-kahlo
+  name: Guillermo Kahlo
+  properties:
+    relationship_to_frida: father
+    nationality: German-Hungarian
+    profession: photographer
+    emigration_year: '1891'
+    medical_condition: epilepsy
+    emotional_character: quiet melancholy
+    parenting_style: unconditional love, intellectually generous
+    key_influence: taught Frida photography, scientific observation, physical boldness
+  associations:
+  - entity_ref: Master photography and scientific observation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: La Casa Azul
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+- id: person-matilde-calder-n-y-gonz-lez
+  name: Matilde Calderón y González
+  properties:
+    relationship_to_frida: mother
+    ancestry: mixed indigenous and Spanish descent
+    religion: devout Catholic
+    character: practical, emotionally distant
+    parenting_style: conditional approval, transactional love
+    illness: cancer
+    illness_period: early 1930s
+    emotional_impact_on_frida: formed attachment patterns, shaped Frida's pursuit
+      of validation
+  associations:
+  - entity_ref: Earn mother's conditional approval through domestic performance
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Mexican Revolution
+    edge_type: participated
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Guillermo Kahlo
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: parent-of
+    confidence: null
+- id: person-adriana
+  name: Adriana
+  properties:
+    relationship_to_frida: sister (older)
+    character: obedient
+    mother's_preference: favored by Matilde for obedience
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Cristina
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Matilde Calderón y González
+    edge_type: child-of
+    confidence: null
+- id: person-tina-modotti
+  name: Tina Modotti
+  properties:
+    nationality: Italian-born
+    profession: photographer
+    role: cultural facilitator and political activist
+    significance: introduced Frida to Communist Party circles and facilitated re-encounter
+      with Diego Rivera
+  associations:
+  - entity_ref: Re-establish social and artistic community engagement
+    edge_type: enables
+    confidence: null
+  - entity_ref: Tina Modotti's salon
+    edge_type: created-by
+    confidence: null
+- id: person-edward-weston
+  name: Edward Weston
+  properties:
+    role: photographer
+    relationship_to_frida: friend and intellectual associate in salon circle
+- id: person-jean-charlot
+  name: Jean Charlot
+  properties:
+    role: painter
+    relationship_to_frida: friend and intellectual associate in salon circle
+- id: person-leo-eloesser
+  name: Leo Eloesser
+  properties:
+    profession: thoracic surgeon
+    role: Frida's most trusted medical advisor and close friend
+    significance: provided honest, direct medical assessment without softening diagnoses
+    first_meeting: San Francisco, November 1930
+  associations:
+  - entity_ref: Obtain honest, direct medical assessment and care
+    edge_type: enables
+    confidence: null
+- id: person-isamu-noguchi
+  name: Isamu Noguchi
+  properties:
+    profession: sculptor
+    relationship_to_frida: romantic affair conducted with secrecy
+    significance: provided emotional tenderness that Diego made impossible within
+      marriage
+- id: person-chavela-vargas
+  name: Chavela Vargas
+  properties:
+    profession: singer
+    relationship_to_frida: romantic relationship with women
+    significance: example of Frida's bisexual relationships pursued with directness
+- id: person-georgia-o-keeffe
+  name: Georgia O'Keeffe
+  properties:
+    profession: artist
+    relationship_to_frida: possibly romantic, evidence circumstantial
+    significance: example of Frida's bisexual relationships
+- id: person-juan-o-gorman
+  name: Juan O'Gorman
+  properties:
+    profession: architect
+    work: designed twin houses in San Ángel connected by bridge
+    significance: creator of physical metaphor for Frida and Diego's marriage structure
+  associations:
+  - entity_ref: San Ángel
+    edge_type: created-by
+    confidence: null
+- id: person-leon-trotsky
+  name: Leon Trotsky
+  properties:
+    role: Marxist theorist and political exile
+    arrival_date: January 1937
+    location: La Casa Azul, Mexico
+    relationship_to_frida: intellectual and romantic engagement
+    age_during_affair: '67'
+- id: person-natalia-sedova
+  name: Natalia Sedova
+  properties:
+    role: Leon Trotsky's wife
+    arrival_date: January 1937
+    location: La Casa Azul, Mexico
+    relationship_to_frida: guest betrayed by affair
+  associations:
+  - entity_ref: La Casa Azul
+    edge_type: lives-at
+    confidence: null
+- id: person-stalin
+  name: Stalin
+  properties:
+    role: Soviet dictator pursuing Trotsky's exile
+    relationship_context: agent of persecution
+- id: person-marcel-duchamp
+  name: Marcel Duchamp
+  properties:
+    role: surrealist artist and intellectual
+    relationship_to_frida: visited her in the American Hospital in Paris; described
+      by Frida as the only person in Paris worth talking to
+    context: encountered during Frida's 1939 Paris exhibition trip
+  associations:
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+- id: person-juan-farill
+  name: Juan Farill
+  properties:
+    role: physician
+    relationship_to_frida: second most trusted physician after Dr. Leo Eloesser
+    treatment_period: during Frida's separation from Diego, 1939-1940
+  associations:
+  - entity_ref: Survive spinal surgery with capacity to paint preserved
+    edge_type: enables
+    confidence: null
+- id: person-philip-wilson
+  name: Philip Wilson
+  properties:
+    role: Surgeon
+    specialization: Spinal surgery
+    notable_work: Performed Frida Kahlo's 1946 spinal fusion operation at Hospital
+      for Special Surgery in New York
+  associations:
+  - entity_ref: Hospital for Special Surgery
+    edge_type: at
+    confidence: null
+- id: person-emiliano-zapata
+  name: Emiliano Zapata
+  properties:
+    role: Mexican revolutionary general and political leader
+    significance: Key figure in Mexican Revolution and agrarian reform; influenced
+      Frida's political consciousness and artistic representation of Mexican revolutionary
+      ideals
+  associations:
+  - entity_ref: La Casa Azul
+    edge_type: at
+    confidence: null

@@ -1,0 +1,821 @@
+type: current-state
+entries:
+- id: mood-0307
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 1929-1932: Early marriage phase: Diego experiences
+    high creative output and social validation through collaborative projects (Stock
+    Exchange murals, California School work) while exercising dominance through financial
+    control and emotional unavailability; pleasure tempered by Frida''s growing distress.'
+  timestamp: 1929-1932
+- id: mood-0308
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1932-1939: Separation period: Diego maintains high
+    arousal through political engagement (Trotsky collaboration, affairs with Cristina)
+    and artistic work, but dominance is challenged by Frida''s independence; pleasure
+    unstable as consequences of infidelities surface.'
+  timestamp: 1932-1939
+- id: mood-0309
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1940-1945: Remarriage and settling at La Casa Azul:
+    Diego achieves equilibrium but at cost of authentic intimacy; pleasure diminishes
+    as emotional distance becomes normalized; arousal reduces as pattern stabilizes
+    into working but detached cohabitation.'
+  timestamp: 1940-1945
+- id: mood-0310
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1943+: Mature period: Diego maintains dominance through
+    continued artistic recognition and political involvement while pleasure and arousal
+    plateau at moderate levels; emotional investment in marriage minimal, focus redirected
+    to public legacy.'
+  timestamp: 1943+
+- id: mood-0311
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1907-1913: Childhood in La Casa Azul; secure family
+    presence (father an artist, mother present) set against backdrop of Mexican Revolution''s
+    distant thunder. Early formation of identity within blue walls.'
+  timestamp: 1907-1913
+- id: mood-0312
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1925-1930: Post-accident confinement at La Casa Azul;
+    intense physical suffering, psychological emergence through art-making. High arousal
+    from pain and creative desperation; low dominance from bodily constraint.'
+  timestamp: 1925-1930
+- id: mood-0313
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1931-1939: Turbulent years with Diego in San Ángel
+    and La Casa Azul; infidelities, miscarriages, artistic ambition rising. Volatile
+    emotional landscape; moderate dominance fluctuating with relationship dynamics.'
+  timestamp: 1931-1939
+- id: mood-0314
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1940-1945: Remarriage, political refuge hosting (Trotsky),
+    teaching at La Esmeralda, establishment of La Casa Azul as primary domain. Increased
+    domestic agency; pain managed through structure and purpose.'
+  timestamp: 1940-1945
+- id: mood-0315
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1945-1954: Final decade in La Casa Azul; escalating
+    medical crises, public exhibitions despite physical devastation, increasing reliance
+    on medication and pain. High dominance through artistic legacy-building; pleasure
+    diminished by deterioration.'
+  timestamp: 1945-1954
+- id: mood-0316
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1932: Pre-affair period: Cristina present as obedient
+    sister in Matilde''s household; Frida''s bond with her described as ''most complicated''
+    but functioning without major documented conflict. Pleasure moderate due to family
+    dynamics; arousal elevated by artistic emergence; dominance lower as younger sister
+    in hierarchical family.'
+  timestamp: 1920-1932
+- id: mood-0317
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during 1934-1935: The affair discovery: Frida experiences
+    catastrophic emotional injury. Extreme arousal (crisis state), minimal pleasure,
+    severely reduced dominance as betrayal unmasks powerlessness. This is the nadir
+    of their relationship and a pivotal trauma for Frida.'
+  timestamp: 1934-1935
+- id: mood-0318
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1935-1944: Reconciliation period: Functional restoration
+    of daily contact. Pleasure suppressed but stable; arousal normalized; dominance
+    increased as Frida achieves equilibrium through deliberate suppression of narrative.
+    Relationship maintained through cooking, companionship, and strategic forgetting.'
+  timestamp: 1935-1944
+- id: mood-0319
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1944-1954: Late period: Cristina as caretaker amid
+    Frida''s health crises. Pleasure remains muted; arousal elevated by dependency
+    and medical fragility; dominance reduced as Cristina gains practical authority
+    over medications and nursing. Ambivalence persists—intimacy coupled with loss
+    of control.'
+  timestamp: 1944-1954
+- id: mood-0320
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1907-1920 (childhood through Mexican Revolution): Mexico
+    as formative ground: revolutionary chaos, historical rupture, vulnerability to
+    forces beyond individual control. Frida absorbs Mexico''s turbulence as constitutive
+    of selfhood.'
+  timestamp: 1907-1920 (childhood through Mexican Revolution)
+- id: mood-0321
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1932 (adolescence and early adulthood in Mexico):
+    Mexico as creative home and social space. Frida begins deliberate performance
+    of Mexicanness, integrates into artistic circles, establishes La Casa Azul as
+    refuge. Moderate dominance reflects emerging agency within familiar territory.'
+  timestamp: 1920-1932 (adolescence and early adulthood in Mexico)
+- id: mood-0322
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1932-1934 (Detroit displacement): Geographic separation
+    from Mexico triggers acute homesickness and existential displacement. High arousal
+    reflects psychological distress; low dominance reflects loss of familiar context.
+    Mexico becomes psychologically hypervisible through absence.'
+  timestamp: 1932-1934 (Detroit displacement)
+- id: mood-0323
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1938-1939 (Paris exhibition and disillusionment): Professional
+    validation from European institutions arrives, but emotional alienation from Parisian
+    culture deepens. Physical illness compounds psychological estrangement. Mexico
+    recedes geographically but magnifies psychologically as ''true'' home.'
+  timestamp: 1938-1939 (Paris exhibition and disillusionment)
+- id: mood-0324
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1940+ (return and anchorage): Repatriation to Mexico,
+    to La Casa Azul. Pleasure stabilises through return to familiar ground; arousal
+    decreases; dominance increases as Frida reasserts agency within Mexican space.
+    Mexico transforms from psychological anchor to actual physical home.'
+  timestamp: 1940+ (return and anchorage)
+- id: mood-0325
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1927-1930: Early fascination with Diego''s work and
+    revolutionary vision; submission to his artistic authority; complex mixture of
+    admiration and subordination. High arousal from exposure to intellectual/artistic
+    circles; low dominance due to Diego''s established position.'
+  timestamp: 1927-1930
+- id: mood-0326
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1930-1938: Marriage stabilizes but constraints mount.
+    Frida experiences periods of creative isolation alongside Diego''s infidelities.
+    Medication and physical pain increase; some moments of tenderness (Muray affair)
+    provide temporary relief. Moderate dominance as her work begins gaining recognition.'
+  timestamp: 1930-1938
+- id: mood-0327
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1938-1940: 1938 solo exhibition triumph; economic autonomy
+    achieved; genuine commercial success. Pleasure elevated by independent recognition.
+    Dominance increases through financial independence. However, decision to end Muray
+    relationship and return to Diego moderates these gains.'
+  timestamp: 1938-1940
+- id: mood-0328
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1940-1954: Chronic pain intensifies; multiple surgeries;
+    increasing medication dependence. Pleasure diminished by physical deterioration.
+    Arousal remains moderate (creative output continues but with effort). Dominance
+    low—Diego becomes primary emotional anchor; final reconciliation and ring gift
+    suggest acceptance of subordinate position.'
+  timestamp: 1940-1954
+- id: mood-0329
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1907-1925: Early life in La Casa Azul; secure family
+    environment in Coyoacán; childhood sense of belonging and aesthetic immersion
+    (the blue house as formative space)'
+  timestamp: 1907-1925
+- id: mood-0330
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1925-1933: Post-collision recovery in Mexico City;
+    chronic pain and medical uncertainty; dependence on urban medical infrastructure;
+    loss of maternal presence despite city-dwelling'
+  timestamp: 1925-1933
+- id: mood-0331
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1933-1950: Returns to Mexico City from Detroit/New
+    York; relational instability (marital crisis, temporary apartment); recurring
+    surgical interventions; painting as survival mechanism'
+  timestamp: 1933-1950
+- id: mood-0332
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1950-1954: Mexico City as stage for public recognition
+    (1953 exhibition); political affirmation (Communist funeral); defiant physicality
+    (attending exhibition despite paralysis); final vindication'
+  timestamp: 1950-1954
+- id: mood-0333
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during 1944-1954 (diary years): High emotional intensity and
+    volatility; recurring oscillation between self-affirmation and self-destruction;
+    dominant mood is agitated rumination rather than settled reflection. Physical
+    pain driving psychological urgency.'
+  timestamp: 1944-1954 (diary years)
+- id: mood-0334
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during 1931-1933 (Frida affair period): Experiencing tenderness
+    and admiration in a reciprocal relationship; affection without conditions; New
+    York exhibition period with artistic recognition and emotional validation'
+  timestamp: 1931-1933 (Frida affair period)
+- id: mood-0335
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1933-1934 (reconciliation/separation): Internal conflict
+    between genuine love for Muray and devotional loyalty to Diego; emotional turbulence
+    of choosing separation from tender relationship to reconcile with tumultuous marriage'
+  timestamp: 1933-1934 (reconciliation/separation)
+- id: mood-0336
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1930 (early painting, bedbound recovery): Painting
+    begins as an act of necessity and defiance. Physical pleasure is minimal due to
+    pain, but the arousal of creative engagement and the modest dominance of choosing
+    to paint when passive suffering is the alternative provide structure and modest
+    mood elevation.'
+  timestamp: 1925-1930 (early painting, bedbound recovery)
+- id: mood-0337
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1930-1940 (intensifying artistic output, recurring
+    hospitalizations): Painting becomes increasingly central to identity and survival.
+    Each hospital stay, each relapse, generates renewed creative urgency. Arousal
+    is high (pain, creative intensity), pleasure fluctuates with physical state, but
+    dominance increases as painting becomes the primary means of self-determination.'
+  timestamp: 1930-1940 (intensifying artistic output, recurring hospitalizations)
+- id: mood-0338
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1925 (collision onwards): Witnessed Frida''s traumatic
+    injury; heightened emotional arousal paired with active maintenance of emotional
+    boundaries. Pleasure dampened by guilt and discomfort with intimacy.'
+  timestamp: 1925 (collision onwards)
+- id: mood-0339
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1925-1928 (affair period): Engaged in affair while
+    maintaining psychological distance; assertion of autonomy through eventual departure.
+    Pleasure tempered by underlying avoidance of deeper commitment.'
+  timestamp: 1925-1928 (affair period)
+- id: mood-0340
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during Post-1928 (European period): Geographic separation
+    reduced emotional conflict; letters ceased as emotional dependency was successfully
+    avoided. Higher dominance from successful maintenance of boundaries, lower arousal
+    from reduced intimacy demands.'
+  timestamp: Post-1928 (European period)
+- id: mood-0341
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during 1925-09-17 (collision moment): Acute physical catastrophe;
+    loss of bodily integrity and control; proximity to death; complete environmental
+    disorientation'
+  timestamp: 1925-09-17 (collision moment)
+- id: mood-0342
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.1
+  recent_context: 'Mood during 1925-09-17 to 1925-12 (immediate aftermath/hospitalization):
+    Acute pain, medical interventions, immobilization, confrontation with mortality;
+    helplessness punctuated by moments of dark humor and defiance'
+  timestamp: 1925-09-17 to 1925-12 (immediate aftermath/hospitalization)
+- id: mood-0343
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1926-1928 (early recovery, emerging from bed): Chronic
+    pain becoming normalized; psychological shock transforming into creative possibility;
+    gradual reclamation of agency through artistic expression'
+  timestamp: 1926-1928 (early recovery, emerging from bed)
+- id: mood-0344
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1920s (marriage to Diego): Wife to a rising artist;
+    volatile marriage marked by infidelity and public tensions; oscillating between
+    assertion of status and injury from betrayal.'
+  timestamp: 1920s (marriage to Diego)
+- id: mood-0345
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during late 1920s (wedding reception incident): Public performance
+    of dominance over Frida through humiliation; high arousal driven by anger and
+    territorial assertion; fleeting pleasure of power that masks underlying pain.'
+  timestamp: late 1920s (wedding reception incident)
+- id: mood-0346
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1930s-1940s (post-divorce friendship with Frida): Stability
+    and mutual understanding with Frida; shift from performative aggression to authentic
+    connection; reduced need to dominate, finding dignity in solidarity rather than
+    superiority.'
+  timestamp: 1930s-1940s (post-divorce friendship with Frida)
+- id: mood-0347
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.85
+  recent_context: 'Mood during 1920s-1930s (Surrealist leadership): Intellectually
+    energised, commanding authority within European avant-garde circles, confident
+    in theoretical frameworks as universal truth-making tools'
+  timestamp: 1920s-1930s (Surrealist leadership)
+- id: mood-0348
+  mood:
+    pleasure: 0.75
+    arousal: 0.8
+    dominance: 0.8
+  recent_context: 'Mood during 1938 (Mexico visit & Kahlo encounter): Aesthetic excitement
+    and missionary zeal; experiencing confirmation of Surrealist principles in Kahlo''s
+    work; sense of discovery and intellectual validation'
+  timestamp: 1938 (Mexico visit & Kahlo encounter)
+- id: mood-0349
+  mood:
+    pleasure: 0.2
+    arousal: 0.85
+    dominance: 0.4
+  recent_context: 'Mood during 1938-1940 (Breton encounter): High arousal from confrontation
+    with misclassification; low pleasure from being misunderstood; low dominance reflecting
+    institutional power imbalance—Breton speaks as arbiter, Frida responds from position
+    of resistance rather than authority.'
+  timestamp: 1938-1940 (Breton encounter)
+- id: mood-0350
+  mood:
+    pleasure: 0.6
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during Post-Breton (1940+, conceptual): Sustained arousal
+    from active resistance; rising pleasure from asserting own framework; rising dominance
+    as her refusal becomes documented stance—she claims interpretive power over her
+    own work.'
+  timestamp: Post-Breton (1940+, conceptual)
+- id: mood-0351
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during psychic-splitting-dominant-state: When idealized self-state
+    is activated: inflated self-regard, creative intensity, sense of special mission
+    or unique suffering. High arousal from internal conflict; low dominance due to
+    reactivity to perceived rejection.'
+  timestamp: psychic-splitting-dominant-state
+- id: mood-0352
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during psychic-splitting-denigrated-state: When devalued self-state
+    dominates: self-hatred, sense of being fundamentally unlovable or damaged, fear
+    of contaminating others. High arousal from distress; minimal sense of agency or
+    control.'
+  timestamp: psychic-splitting-denigrated-state
+- id: mood-0353
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during psychic-splitting-transition: During state oscillation:
+    acute anxiety, desperation, identity confusion. Maximum arousal from conflict
+    between incompatible self-representations; minimal pleasure or sense of continuity.'
+  timestamp: psychic-splitting-transition
+- id: mood-0354
+  mood:
+    pleasure: 0.75
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during relationship-with-isolda: Frida with Isolda and Antonio:
+    vulnerability permitted, defensiveness lowered, emotional simplicity accessible.
+    Release from the performative demand of biological motherhood or artistic intensity.'
+  timestamp: relationship-with-isolda
+- id: mood-0355
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during Antonio relationship (estimated 1920s-1950s): Uncomplicated
+    love relationship; vulnerability and acceptance without reproductive pressure;
+    respite from performative intensity of primary marriage'
+  timestamp: Antonio relationship (estimated 1920s-1950s)
+- id: mood-0356
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during San Ángel residency (1930s-1954): Architecturally designed
+    space enabling creative output; domestic stability mixed with interpersonal friction;
+    Frida and Diego cohabiting after remarriage—periods of productive collaboration
+    punctuated by conflict and infidelity tensions.'
+  timestamp: San Ángel residency (1930s-1954)
+- id: mood-0357
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1938-1950 (Breton''s surrealist movement zenith & Kahlo''s
+    rejection): Surrealism as concept experiences high tension: Breton embodies and
+    promotes it with authority, Kahlo vehemently contradicts its applicability to
+    her work, and the movement itself carries the weight of European aesthetic colonisation.
+    The contradiction is irresolvable within the concept''s internal logic.'
+  timestamp: 1938-1950 (Breton's surrealist movement zenith & Kahlo's rejection)
+- id: mood-0358
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during 1924-1938 (Surrealism''s establishment phase): Surrealism
+    consolidates as a dominant European avant-garde movement with high confidence
+    in its theoretical framework and aesthetic authority. Low awareness of its limitations
+    as a universalising category.'
+  timestamp: 1924-1938 (Surrealism's establishment phase)
+- id: mood-0359
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1935 (early deterioration phase): Physical pain
+    emerging but still manageable; identity felt threatened but responsive to artistic
+    channeling; defiant performance provides sense of control despite bodily betrayal'
+  timestamp: 1925-1935 (early deterioration phase)
+- id: mood-0360
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1935-1945 (progressive degeneration): Multiple surgeries,
+    increasing physical dependency; performed strength becomes more urgent and exhausting;
+    gap between public persona and private suffering widens significantly; arousal
+    sustained by defensive vigilance'
+  timestamp: 1935-1945 (progressive degeneration)
+- id: mood-0361
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 1945-1954 (final years): Severe chronic pain, spinal
+    deterioration, amputation threat; performance becomes brittle and effortful; dominance
+    plummets as body exerts control; pleasure collapses into moments of artistic intensity
+    and pharmaceutical escape'
+  timestamp: 1945-1954 (final years)
+- id: mood-0362
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 1938 (November exhibition onwards): First solo exhibition
+    success; international validation of artistic work; commercial viability demonstrated
+    (half paintings sold); simultaneous romantic engagement with Muray; but underlying
+    physical fragility and medical intervention required'
+  timestamp: 1938 (November exhibition onwards)
+- id: mood-0363
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1938-1939 (extended New York stay): Post-exhibition
+    period; romantic entanglement with Muray; spinal surgery and recovery; displacement
+    from Mexico; oscillation between metropolitan excitement and bodily constraint'
+  timestamp: 1938-1939 (extended New York stay)
+- id: mood-0364
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during During medication dependency cycles: Chemical dulling
+    reduces acute pain but also diminishes emotional range; passive compliance with
+    medical regimes undermines sense of agency; reduced arousal interferes with creative
+    intensity'
+  timestamp: During medication dependency cycles
+- id: mood-0365
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during When pursuing escape from dependency: Reclaiming autonomy
+    elevates sense of control; heightened arousal enables engagement with art; confronting
+    pain directly rather than chemically masking it activates defiant agency'
+  timestamp: When pursuing escape from dependency
+- id: mood-0366
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1907-1920 (Pre-accident childhood through early adult):
+    Formation period—discovering artistic identity, political consciousness emerging,
+    body still intact. Mixture of creative excitement and social idealism, tempered
+    by awareness of Mexican turmoil.'
+  timestamp: 1907-1920 (Pre-accident childhood through early adult)
+- id: mood-0367
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1925-1935 (Post-accident recovery, early artistic breakthrough):
+    Chronic pain introduces baseline suffering, but artistic output surges. High arousal
+    from both physical agony and creative intensity. Dominance increases through assertion
+    of artistic vision and political voice despite bodily diminishment.'
+  timestamp: 1925-1935 (Post-accident recovery, early artistic breakthrough)
+- id: mood-0368
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1935-1945 (Relationship turbulence, escalating health
+    crisis): Intimate partnership becomes volatile; political activism intensifies.
+    High arousal sustained by emotional turbulence and ideological commitment. Dominance
+    fluctuates with health deterioration and romantic/political conflicts. Pleasure
+    remains low but purpose remains high.'
+  timestamp: 1935-1945 (Relationship turbulence, escalating health crisis)
+- id: mood-0369
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1945-1954 (Final decade, increasing isolation, legacy
+    consolidation): Physical decline accelerates; artistic production becomes monument-building.
+    Lower pleasure and arousal reflect exhaustion, but dominance increases as legacy-making
+    becomes the central project. La Casa Azul transforms into deliberate archive of
+    self.'
+  timestamp: 1945-1954 (Final decade, increasing isolation, legacy consolidation)
+- id: mood-0370
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during 1934 (pre-painting): Post-affair, post-miscarriage
+    crisis; betrayal by both husband and sister amplifies sense of powerlessness and
+    abandonment'
+  timestamp: 1934 (pre-painting)
+- id: mood-0371
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1934-1935 (during/post-creation): Channeling chaos
+    into monumental visual form; regaining agency through artistic mastery despite
+    bodily/relational devastation'
+  timestamp: 1934-1935 (during/post-creation)
+- id: mood-0372
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during During structured routine establishment: Active engagement
+    in creating order from bodily chaos; sense of agency and control over daily frame,
+    despite physical limitations. The structure itself generates mild satisfaction
+    through mastery.'
+  timestamp: During structured routine establishment
+- id: mood-0373
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Periods of routine maintenance: Sustained but exhausting
+    containment; pleasure derives from identity preservation rather than external
+    joy. High dominance reflects psychological control despite somatic helplessness.'
+  timestamp: Periods of routine maintenance
+- id: mood-0374
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Disruptions to routine: Acute anxiety and disorientation;
+    loss of structural containment exposes vulnerability. Arousal spikes from threat
+    to identity architecture; dominance collapses without the frame.'
+  timestamp: Disruptions to routine
+- id: mood-0375
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1925-1935: Post-accident years: intense physical pain
+    and medical interventions drive obsessive self-examination and emerging artistic
+    practice; high arousal from suffering and creative urgency, low dominance over
+    body, minimal pleasure in external world'
+  timestamp: 1925-1935
+- id: mood-0376
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1935-1945: Mature artistic phase: chronic pain stabilised
+    into routine, miscarriages and emotional crises generate creative fuel; some dominance
+    gained through artistic recognition, but pleasure remains tied to suffering''s
+    productive channelling rather than joy'
+  timestamp: 1935-1945
+- id: mood-0377
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1945-1954: Final years: escalating physical deterioration,
+    repeated surgeries, amputation looming; arousal maximal (desperation, pain intensity),
+    dominance minimal (body failing), pleasure nearly absent except in defiant final
+    paintings'
+  timestamp: 1945-1954
+- id: mood-0378
+  mood:
+    pleasure: 0.8
+    arousal: 0.85
+    dominance: 0.75
+  recent_context: 'Mood during 1922-1925 (Pre-accident Los Cachuchas years): Intellectually
+    stimulated, socially central within elite preparatory group, experiencing peer
+    admiration and belonging among the most progressive youth in Mexico City.'
+  timestamp: 1922-1925 (Pre-accident Los Cachuchas years)
+- id: mood-0379
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1925-1927 (Post-accident immobilization): Isolated
+    from Los Cachuchas social life despite prior centrality; physical confinement
+    stripped away the social identity that had been foundational to self-esteem and
+    mood regulation.'
+  timestamp: 1925-1927 (Post-accident immobilization)
+- id: mood-0380
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1927+ (Reconnection phase): Gradual restoration of
+    social engagement and peer connection; re-entry marked psychological turning point,
+    though no longer as physically vital or dominant within group dynamics.'
+  timestamp: 1927+ (Reconnection phase)
+- id: mood-0381
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1932-1934: Post-miscarriage period: intense physical
+    pain and emotional anguish following failed pregnancies; heightened emotional
+    reactivity; loss of control over body fuels artistic intensity'
+  timestamp: 1932-1934
+- id: mood-0382
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1934-1940: Following Cristina affair and divorce proceedings:
+    emotional turmoil redirected into confrontational self-portraiture; creative output
+    peaks as emotional stakes heighten'
+  timestamp: 1934-1940
+- id: mood-0383
+  mood:
+    pleasure: 0.25
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1940-1950: Chronic pain management phase at La Casa
+    Azul: daily ritualistic conversion of morning suffering into artistic work; increased
+    dominance through creative control despite physical diminishment'
+  timestamp: 1940-1950
+- id: mood-0384
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1925-1932 (early illness onset): Physical pain emerges
+    as chronic condition; artistic engagement increases as coping mechanism; defiant
+    energy in self-portraiture begins'
+  timestamp: 1925-1932 (early illness onset)
+- id: mood-0385
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1932-1944 (escalating surgical interventions): Multiple
+    surgeries; periods of immobility alternate with intense creative bursts; oscillation
+    between despair and determined artistic output; pain levels fluctuate dramatically'
+  timestamp: 1932-1944 (escalating surgical interventions)
+- id: mood-0386
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1944-1954 (late career, cumulative deterioration):
+    Physical capacity severely diminished; painting increasingly done from bed; reliance
+    on medication; art remains primary identity anchor; acceptance mixed with frustration'
+  timestamp: 1944-1954 (late career, cumulative deterioration)
+- id: mood-0387
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Pre-surgery deliberation: High uncertainty and anxiety
+    about surgical outcome; ambivalence about medical intervention; fear of losing
+    artistic capacity drives decision-making despite physical risk.'
+  timestamp: Pre-surgery deliberation
+- id: mood-0388
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Post-surgery recovery (if successful): Relief and vindication
+    that the gamble preserved her practice; gratitude mixed with reassertion of creative
+    agency; painting becomes recovery ritual.'
+  timestamp: Post-surgery recovery (if successful)
+- id: mood-0389
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1937-1938 (Fulang-Chang and I creation period): Post-miscarriage
+    period; creating self-portraits as acts of reclamation and defiant introspection.
+    High creative arousal coupled with melancholic reflection. Dominance through artistic
+    control over representation of her own suffering.'
+  timestamp: 1937-1938 (Fulang-Chang and I creation period)
+- id: mood-0390
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1938-1940 (Exhibition & Commercial Validation Phase):
+    First solo exhibition success in New York. High arousal from achievement and market
+    validation; elevated pleasure from independence gains; moderate dominance as external
+    validation still required despite self-determination efforts.'
+  timestamp: 1938-1940 (Exhibition & Commercial Validation Phase)
+- id: mood-0391
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Post-Exhibition Consolidation (1940-1950s): Financial
+    independence increasingly secured through commercial success; pleasure sustained
+    but tempered by ongoing physical suffering and complex relationship dynamics;
+    dominance increases as economic autonomy solidifies.'
+  timestamp: Post-Exhibition Consolidation (1940-1950s)

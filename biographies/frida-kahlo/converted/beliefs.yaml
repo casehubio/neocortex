@@ -1,0 +1,210 @@
+type: belief
+entries:
+- id: concept-pain-transformation-concept
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.7
+  valid_from: 1925-10
+  description: Pain transformation concept
+- id: concept-maternal-displacement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: '1935'
+  description: maternal displacement
+- id: concept-betrayal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: '1935'
+  description: betrayal
+- id: concept-habituation-to-betrayal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1935'
+  description: habituation to betrayal
+  associations:
+  - entity_ref: scar tissue
+    edge_type: resulted-in
+    confidence: null
+- id: concept-scar-tissue
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: '1940'
+  description: scar tissue
+- id: concept-mexican-identity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1935'
+  description: Mexican identity
+- id: concept-surrealism
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: '1924'
+  description: Surrealism
+- id: concept-broken-spinal-column
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: '1925'
+  description: broken spinal column
+- id: concept-mexican-heritage
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1500~
+  description: Mexican heritage
+- id: concept-european-aesthetic-colonisation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: '1938'
+  description: European aesthetic colonisation
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Surrealism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Frida Kahlo
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: contradicts
+    confidence: null
+- id: concept-intellectual-and-domestic-partnership
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1940~
+  description: intellectual and domestic partnership
+- id: concept-political-commitments
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: 1930~
+  description: political commitments
+- id: concept-vulnerability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 1920~
+  description: vulnerability
+- id: concept-psychic-gap
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: 1940~
+  description: psychic gap
+  associations:
+  - entity_ref: Achieve emotional connection and presence within the marriage despite
+      physical distance
+    edge_type: blocks
+    confidence: null
+- id: concept-psychic-splitting
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1944~
+  description: psychic splitting
+- id: concept-cognitive-fragmentation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: 1952~
+  description: cognitive fragmentation
+- id: concept-spinal-damage
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1925~
+  description: spinal damage
+  associations:
+  - entity_ref: medication
+    edge_type: requires
+    confidence: null
+- id: concept-borderline-cognitive-patterns
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: 1944~
+  description: borderline cognitive patterns
+  associations:
+  - entity_ref: psychic splitting
+    edge_type: embodies
+    confidence: null
+- id: concept-medication
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 1925~
+  description: medication
+  associations:
+  - entity_ref: Document and endure chronic pain with artistic honesty
+    edge_type: enables
+    confidence: null
+  - entity_ref: Escape medication dependency cycle
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Maintain creative quality and artistic standards
+    edge_type: blocks
+    confidence: null
+- id: concept-spanish
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1907~
+  description: Spanish
+- id: concept-english
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1944~
+  description: English

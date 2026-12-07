@@ -1,0 +1,141 @@
+type: place
+entries:
+- id: place-mexico-city
+  name: Mexico City
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1521'
+  properties:
+    country: Mexico
+  associations:
+  - entity_ref: Mexico City
+    edge_type: located-in
+    confidence: null
+  - entity_ref: the United States
+    edge_type: spatial
+    confidence: null
+  - entity_ref: Paris
+    edge_type: spatial
+    confidence: null
+- id: place-la-casa-azul
+  name: La Casa Azul
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1935'
+  properties:
+    location: Mexico City
+    type: residence
+  associations:
+  - entity_ref: Coyoacán
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Express and preserve Mexican cultural identity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Mexico City
+    edge_type: located-in
+    confidence: null
+- id: place-cuauhtemotzin
+  name: Cuauhtemotzin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1925-09-17'
+  properties:
+    type: street
+    location: Mexico City
+    country: Mexico
+- id: place-cinco-de-mayo
+  name: Cinco de Mayo
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: '1925-09-17'
+  properties:
+    type: street
+    location: Mexico City
+    country: Mexico
+- id: place-san-ngel
+  name: San Ángel
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: '1935'
+  properties:
+    country: Mexico
+    city: Mexico City
+    significance: location of Diego's residence
+- id: place-new-york
+  name: New York
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1624'
+  properties:
+    city: New York
+    country: United States
+    role: exhibition venue, site of artistic breakthrough
+- id: place-coyoac-n
+  name: Coyoacán
+  properties:
+    location: Mexico City
+    significance: Frida's birthplace, childhood neighborhood
+    features: parks where Frida collected insects and plants with her father
+  associations:
+  - entity_ref: Mexico City
+    edge_type: located-in
+    confidence: null
+- id: place-the-united-states
+  name: the United States
+  properties:
+    significance: location where Frida was present during her mother's terminal illness
+      in early 1930s, unable to provide care
+    emotional_impact: source of guilt and regret for Frida regarding maternal relationship
+- id: place-san-francisco-stock-exchange
+  name: San Francisco Stock Exchange
+  properties:
+    location: San Francisco
+    significance: site of Diego Rivera's mural commission in November 1930
+- id: place-california-school-of-fine-arts
+  name: California School of Fine Arts
+  properties:
+    location: San Francisco
+    significance: site of Diego Rivera's mural commission in November 1930
+- id: place-detroit
+  name: Detroit
+  properties:
+    country: United States
+    significance: Location where Frida lived in 1932-1933 during Diego's commission
+      at the Detroit Institute of Arts; site of miscarriage at Henry Ford Hospital
+- id: place-soviet-union
+  name: Soviet Union
+  properties:
+    relationship_context: source of Trotsky's exile and persecution
+- id: place-paris
+  name: Paris
+  properties:
+    country: France
+    significance: site of Frida's January 1939 exhibition organised by André Breton
+- id: place-hospital-for-special-surgery
+  name: Hospital for Special Surgery
+  properties:
+    location: New York
+    significance: Venue of Frida Kahlo's 1946 spinal fusion operation performed by
+      Dr Philip Wilson

@@ -1,0 +1,92 @@
+type: organisation
+entries:
+- id: organisation-red-cross-hospital
+  name: Red Cross Hospital
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.1
+  valid_from: '1925-09-17'
+  traits:
+  - Organisational
+  properties:
+    location: Mexico City
+    type: medical facility
+    affiliation: Red Cross
+    lifecycle.nonstandard.admitted_patient: 1925-09-17 (Frida Kahlo admitted after
+      bus accident)
+- id: organisation-los-cachuchas
+  name: Los Cachuchas
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: 1920s
+  traits:
+  - Organisational
+  properties:
+    type: student group
+    location: Mexico City
+    lifecycle.nonstandard.first_mentioned: 1920s (Frida was a prominent member)
+- id: organisation-julien-levy-gallery
+  name: Julien Levy Gallery
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1931'
+  traits:
+  - Organisational
+  properties:
+    industry: art, curation
+    city: New York
+    country: United States
+    role: gallery, exhibition space
+    lifecycle.founded: 1931 (New York)
+    lifecycle.occurred: 1938-11 (hosted Frida's first solo exhibition)
+  associations:
+  - entity_ref: New York
+    edge_type: located-in
+    confidence: null
+- id: organisation-detroit-institute-of-arts
+  name: Detroit Institute of Arts
+  properties:
+    location: Detroit
+    significance: Institution that commissioned Diego Rivera to paint murals in 1932
+- id: organisation-the-louvre
+  name: the Louvre
+  properties:
+    type: museum
+    location: Paris
+    significance: acquired 'The Frame' (1938), making it the first twentieth-century
+      Mexican artwork in the collection; represented European institutional validation
+      on European terms
+  associations:
+  - entity_ref: Mexico City
+    edge_type: contradicts
+    confidence: null
+- id: organisation-la-esmeralda
+  name: La Esmeralda
+  properties:
+    full_name: Ministry of Education's School of Painting and Sculpture
+    role: Teaching institution where Frida taught starting 1943
+    location: Mexico City
+    significance: Site of Frida's teaching practice; students called themselves 'Los
+      Fridos'
+- id: organisation-mexican-communist-party
+  name: Mexican Communist Party
+  properties:
+    country: Mexico
+    frida_association: Formal membership from 1943; informal association since student
+      days
+    political_significance: Central to Frida's political commitment and theoretical
+      engagement
+- id: organisation-escuela-nacional-preparatoria
+  name: Escuela Nacional Preparatoria
+  properties:
+    country: Mexico
+    description: Mexican national preparatory school where Frida Kahlo was educated
+      and formed Los Cachuchas student group

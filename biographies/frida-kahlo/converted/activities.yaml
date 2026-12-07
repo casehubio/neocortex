@@ -1,0 +1,99 @@
+type: activity
+entries:
+- id: activity-bus-streetcar-collision
+  name: Bus-streetcar collision
+  confidence_origin: STATED
+  pad:
+    pleasure: -1.0
+    arousal: 1.0
+    dominance: -1.0
+  valid_from: '1925-09-17'
+  date: '1925-09-17'
+  place_ref: Cinco de Mayo
+  associations:
+  - entity_ref: Survive catastrophic physical trauma and medical recovery
+    edge_type: resulted-in
+    confidence: null
+- id: activity-painting
+  name: Painting
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: 0.9
+  valid_from: 1925-10
+  date: 1925-10
+  place_ref: La Casa Azul
+  associations:
+  - entity_ref: Overcome isolation and immobilization through creative engagement
+    edge_type: enables
+    confidence: null
+  - entity_ref: Process betrayal and emotional pain through artistic expression
+    edge_type: enables
+    confidence: null
+  - entity_ref: Overcome isolation and immobilization through creative engagement
+    edge_type: enables
+    confidence: null
+  - entity_ref: Develop artistic identity and mastery through self-portraiture
+    edge_type: contributes-to
+    confidence: null
+- id: activity-the-affair
+  name: the affair
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: '1935'
+  date: 1935~
+  associations:
+  - entity_ref: betrayal
+    edge_type: resulted-in
+    confidence: null
+- id: activity-miscarriages
+  name: miscarriages
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.5
+  valid_from: '1935'
+  date: 1935~
+  associations:
+  - entity_ref: maternal displacement
+    edge_type: motivated-by
+    confidence: null
+- id: activity-reconciliation
+  name: reconciliation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1935'
+  date: '1935'
+- id: activity-remarriage
+  name: remarriage
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 1940~
+  date: 1940~
+  place_ref: San Ángel
+  associations:
+  - entity_ref: Establish a marriage based on intellectual and domestic partnership
+      without sexual or financial dependency
+    edge_type: embodies
+    confidence: null
+- id: activity-recovery
+  name: recovery
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: 1925~
+  activity_type: medical, psychological recovery
+  date: 1925~
