@@ -1,0 +1,41 @@
+Import Readiness: FAIL
+  Findings: 18 (critical=4, fixable=2, warning=11, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Self-Portrait on the Borderline Between Mexico and the United States' (x2)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'My Birth (painting)' (x2)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'San Francisco' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] missing_required: Required field 'tier' missing on goal nodes (x2)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 118 goal nodes (warn threshold: 60) (x118)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Frida' → 'Frida Kahlo' (x155)
+    Source: extraction -> Fix: post_processing
+  [FIXABLE] subject_alignment: Memory subject 'Diego' → 'Diego Rivera' (x10)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Frida Kahlo Calderón' not found in nodes (x20)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Mexico' not found in nodes (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Convert pain and suffering into meaningful artistic expression' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Maintain artistic practice despite physical deterioration' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Achieve financial independence as foundation for autonomy' not found in nodes (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'depicts-in' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodied-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes-difficulty-for' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'spatial' (x2)
+    Source: extraction -> Fix: extraction
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, sub_thought_types, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

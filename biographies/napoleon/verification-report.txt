@@ -1,0 +1,79 @@
+Import Readiness: FAIL
+  Findings: 37 (critical=2, fixable=1, warning=33, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Administrative style of the empire (concept, 1 mentions, tier: gap-sweep)' (x1)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] missing_required: Required field 'tier' missing on goal nodes (x3)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 132 goal nodes (warn threshold: 60) (x132)
+    Source: extraction -> Fix: extraction
+  [FIXABLE] subject_alignment: Memory subject 'Napoleon' → 'Napoleon Bonaparte' (x177)
+    Source: extraction -> Fix: post_processing
+  [WARNING] subject_alignment: Memory subject 'Reinterpret past military campaigns as justified' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Avoid learning from repeated patterns of betrayal' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Achieve military victory at Waterloo through superior tactical execution' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'parent-of' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'married-to' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'preceded-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'inspired-by' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'attended' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'sibling-of' (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'child-of' (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivated-by' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'influenced-by' (x11)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'embodies' (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'exemplifies' (x13)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'identified-and-exploited' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occupied' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'besieged' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-failure-of' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'concurrent-with' (x9)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contradicts' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affair-with' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'caused-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'championed' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'resulted-in' (x8)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'divorced-from' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affected' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'occasion' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'contributed-to' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'causal_inference' (x2)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'self_reflection' (x2)
+    Source: enrichment -> Fix: enrichment
+  [WARNING] sub_thought_type: Invalid sub-thought type: 'affect_observation' (x2)
+    Source: enrichment -> Fix: enrichment
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin
