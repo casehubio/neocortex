@@ -1,0 +1,264 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Atticus Finch
+# Generated during first AAJ pass (#1294)
+#
+# Total findings: 14
+#   - Blind scan: 7 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 3 (both identified independently)
+#   - Manifest challenge: 4 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 3 (marriage/wife, inner trial experience, Jack relationship)
+#
+# Note: Atticus is a fictional character. Source limitations are canonical — the
+# novels provide finite material. Findings that require invention beyond what the
+# text supports are marked with lower source_available ratings.
+#
+# Atticus is RICH on 14/15 dimensions. The primary extraction opportunity is
+# habituation (ADEQUATE) and any genuinely unconnected patterns.
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Emotional containment as the organizing defense mechanism pattern"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The biography identifies individual defense mechanisms — sublimation (§2: grief
+      into duty), intellectualization (§5: separating act from outcome), minimization
+      (§8: Ewell spitting), reaction formation (§7: passion in closing argument as
+      rare departure) — but never names emotional containment as the master pattern
+      connecting all of them. Atticus's defining psychological trait is the suppression
+      of emotional display while maintaining emotional depth. §2 names it as 'emotional
+      containment' but treats it as one trait among many rather than the organizing
+      principle. The same containment operates at the jail (§6: 'the first visible crack'),
+      during the verdict (§7: 'composure, humility, or effort'), after Robinson's death
+      (§8: 'went back to work the next day'), and during the attack aftermath (§16:
+      'his hands were not steady, his voice was not calm'). These are all instances of
+      the same mechanism under different levels of stress, and the trajectory — from
+      effective containment to cracking under pressure — is a habituation/sensitization
+      pattern that is never traced.
+    dimensions_affected: [defense_mechanisms, habituation, affect, action_tendencies]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Jem's broken arm as the frame narrative — the cost Atticus could not prevent"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      The novel opens with Jem's broken arm — the injury from Ewell's attack is the
+      narrative frame. The biography covers the attack (§16) but never connects it
+      to its deepest psychological meaning for Atticus: despite all his moral courage,
+      his children were physically harmed because of his choices. The mockingbird
+      principle — protect the innocent — failed in the most personal way possible.
+      Atticus protected Tom Robinson and could not protect his own children. This
+      contradiction between his public moral project and his private protective failure
+      is the unexamined emotional centre of the novel and the biography.
+    dimensions_affected: [cognitive_distortions, moral_reasoning, sub_thoughts, affect]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Atticus's reading habits and intellectual life"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §10 describes the nightly reading ritual with Scout — the Maycomb Tribune and
+      whatever book she chose. But Atticus's own reading life is entirely absent. He
+      is a lawyer and a legislator in a small Southern town. What did he read? Legal
+      journals? Newspapers from Birmingham or Atlanta? Philosophy? The absence of any
+      intellectual interior beyond his legal and moral reasoning makes him a character
+      who thinks but never shows what feeds his thinking. This matters for drive_impact
+      (intellectual curiosity) and sub_thoughts.
+    dimensions_affected: [drive_impact, sub_thoughts, cultural_context]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "The mockingbird principle as cognitive distortion — the cost of purity"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      §17 presents the mockingbird principle as Atticus's core moral intuition. The
+      biography treats it sympathetically. But the principle has a blind spot that
+      the biography notes without examining: Atticus applied the principle to others
+      (Tom Robinson, Boo Radley) but not to himself. §17 says he 'did not consider
+      himself innocent.' This asymmetry — protecting others while neglecting self-
+      protection — is a cognitive distortion (self-sacrificial schema) that the biography
+      names but doesn't connect to its consequences. The Ewell attack was partly a
+      consequence of this distortion: a man who does not apply self-protection to
+      himself also does not apply it to his dependents.
+    dimensions_affected: [cognitive_distortions, defense_mechanisms, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Atticus's theory of mind about Mayella Ewell — the trial's hidden empathy"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §7 describes Atticus's cross-examination of Mayella as 'careful, almost gentle —
+      and devastating.' He established her loneliness, her abusive father, her desperation.
+      But the biography never shows Atticus's internal model of Mayella — his understanding
+      that she was both perpetrator and victim, that her lie was produced by a system that
+      punished white women for desiring Black men. This is the most complex ToM exercise
+      in the trial: understanding the person who is destroying your client while recognizing
+      that she is also being destroyed. For theory_of_mind as a corpus-weak dimension,
+      this is high-value material.
+    dimensions_affected: [theory_of_mind, moral_reasoning, relationships]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Calpurnia's theory of mind about Atticus — the reverse reading"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §3 describes Atticus's relationship with Calpurnia from his perspective. But
+      Calpurnia's model of Atticus — what she understood about him, what she thought
+      of his principles, how she assessed his limitations — is entirely absent. When
+      she heard about the Robinson verdict, what did she think of the man she worked
+      for? She spent more time with the children than Atticus did. What did she know
+      about them that he didn't? The relationship is described as one-directional
+      (Atticus values Calpurnia) when it was clearly two-directional.
+    dimensions_affected: [theory_of_mind, relationships, cultural_context]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Atticus's relationship with Judge Taylor — the appointment subtext"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §5 notes that Atticus was 'appointed by Judge Taylor' to defend Robinson. The
+      biography describes this as routine. The canonical text suggests it was deliberate:
+      Taylor chose Atticus specifically because he was the only lawyer in Maycomb who
+      would mount a real defense. This implies a relationship of mutual respect and
+      shared moral understanding between Taylor and Atticus that the biography does
+      not explore. Taylor attended the trial despite having no obligation to preside
+      personally, and his presence was itself a form of judicial solidarity.
+    dimensions_affected: [relationships, theory_of_mind, goal_system]
+    source_available: partial
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Habituation to social hostility over the Robinson case timeline"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identifies this as the primary habituation gap. The biography
+      documents the progression of hostility — name-calling (§4), mob at jail (§6),
+      spitting (§8), attack (§16) — but Atticus's response trajectory is flat. He
+      appears equally composed at every stage. This is either superhuman equanimity or
+      the biography failing to show the habituation curve. The canonical text provides
+      material: his hands trembled at the jail (§6), suggesting the composure was
+      effortful early on. By the spitting incident, his response is so practiced that
+      he jokes about it. The trajectory — from effortful containment to automatic
+      response — is a habituation pattern worth tracing.
+    dimensions_affected: [habituation, affect, action_tendencies, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Theory of mind about Bob Ewell's escalation"
+    category: missing_pattern
+    found_in: shared
+    description: >
+      Author correctly identifies this as a ToM failure. §8 shows Atticus minimizing
+      the spitting. §16 shows the attack. Between them, the biography provides no
+      evidence that Atticus reassessed Ewell's threat level. The canonical text supports
+      this reading: when asked if he was worried about Ewell, Atticus said he was
+      'too old to fight and too good to shoot.' The joke was a minimization defense.
+      The question for extraction is whether this represents a genuine ToM failure
+      (Atticus could not model Ewell's capacity for escalating violence) or a motivated
+      ToM failure (Atticus chose not to model the threat because doing so would have
+      required changing his behavior in ways that conflicted with his principles).
+    dimensions_affected: [theory_of_mind, cognitive_distortions, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Atticus's inner experience during the trial"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identifies this gap. §7 is narrated by Scout from the balcony.
+      Atticus is seen but not felt. The closing argument breaks his composure (vest
+      unbuttoned, sweat-soaked) but the biography interprets this as performance
+      rather than feeling. The inner experience — presenting irrefutable evidence
+      to a jury he knew would ignore it, the moral injury of participating in a
+      ritual of justice that was actually a ritual of injustice — is the most
+      emotionally loaded gap in the biography.
+    dimensions_affected: [affect, sub_thoughts, defense_mechanisms, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "The marriage and the wife's death — upgrade from omit"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT with source_available: minimal. While the canonical
+      text does not name the wife, it provides enough material for inference. §2
+      already infers a great deal: 'devastating' loss, not remarrying, emotional
+      containment pattern originating here. The biography can go further without
+      inventing: how the household reorganised, what the children were told, whether
+      Atticus's equanimity was a pre-existing trait or one developed in response to
+      the loss. These are inferrable from character analysis, not invention.
+    dimensions_affected: [relationships, affect, defense_mechanisms, habituation]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit with source_available: minimal. The source is limited
+      for the wife herself, but Atticus's response to the loss is well-documented through
+      his subsequent behavior. The question is not 'what was the wife like' but 'what
+      did losing her do to Atticus.' The biography already answers this implicitly —
+      emotional containment, sublimation into duty, never remarrying. Making the
+      connection explicit serves defense_mechanisms and habituation. Upgrade source
+      to partial, recommendation to consider.
+
+  - topic: "Atticus's inner experience during the trial — upgrade from include to include"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include. Agree. No challenge to the recommendation —
+      this is the highest-value addition for affect and sub_thoughts.
+    dimensions_affected: [affect, sub_thoughts, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Atticus's relationship with his brother Jack — upgrade from include_if_inferrable"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. Go Set a Watchman provides substantial
+      material for the adult Jack-Atticus dynamic. Dr Jack Finch serves as the voice
+      who explains Atticus to Jean Louise — suggesting an intellectual rapport between
+      the brothers where Jack understands Atticus's reasoning even when Jean Louise
+      cannot. The 'brother who left vs brother who stayed' dynamic also serves cultural_
+      context: Atticus chose Maycomb, Jack chose Boston. What does that choice reveal
+      about Atticus's attachment to place?
+    dimensions_affected: [relationships, theory_of_mind, cultural_context]
+    source_available: partial
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. Go Set a Watchman provides enough
+      material for a paragraph — Jack as interpreter, intellectual sparring partner,
+      and the sibling who chose differently. Upgrade to include.
+
+  - topic: "Atticus's experience of aging and the Watchman evolution — upgrade from include_if_inferrable"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. The evolution from principled TKAM
+      Atticus to compromised GSAW Atticus — if treated as continuous — represents
+      a habituation to systemic injustice that is the most significant habituation
+      pattern available for this character. §18 handles the textual relationship
+      carefully but does not trace the psychological arc. The 20-year gap between the
+      Robinson trial and the Citizens' Council is the longest unexamined period in
+      the biography. For a character whose only ADEQUATE dimension is habituation,
+      this is the highest-value habituation content.
+    dimensions_affected: [habituation, cognitive_distortions, moral_reasoning, defense_mechanisms]
+    source_available: partial
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. The 20-year psychological evolution
+      is the strongest habituation opportunity in this biography. §18 acknowledges the
+      tension but treats it as a textual problem ('contested') rather than a
+      psychological arc. Tracing how a principled man might have habituated to compromise
+      — or how compromise might have been reframed as pragmatism — directly serves the
+      ADEQUATE habituation dimension. Upgrade to include.

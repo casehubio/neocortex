@@ -1,0 +1,43 @@
+# inclusions-pass2.yaml — Judge decisions, second pass
+# Biography: Atticus Finch (revised — after first-pass incorporation)
+#
+# Quality gate: PASS — no finding scores >= 0.55 adjusted composite.
+# Highest: Ewell threat assessment at ~0.50. Biography ready for extraction.
+#
+# 0 INCLUDE, 5 DISCRETION, 0 OMIT
+
+decisions:
+  - topic: "Ewell threat assessment failure"
+    composite: 0.40
+    corpus_boost: 0.10
+    adjusted_composite: 0.50
+    verdict: DISCRETION
+    reason: "ToM + defense_mechanisms boost — highest finding but still below threshold; one connecting sentence in §8 would serve this without a new passage"
+
+  - topic: "Judge Taylor deliberate appointment"
+    composite: 0.35
+    corpus_boost: 0.10
+    adjusted_composite: 0.45
+    verdict: DISCRETION
+    reason: "ToM + relationships boost — worth one sentence establishing the alliance but not mandatory"
+
+  - topic: "Within-novel habituation to hostility"
+    composite: 0.37
+    corpus_boost: 0.05
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "Only habituation boost — the Watchman arc (§18) now addresses the macro habituation; within-novel trajectory is implicit across episodes"
+
+  - topic: "Self-awareness about emotional containment"
+    composite: 0.35
+    corpus_boost: 0.05
+    adjusted_composite: 0.40
+    verdict: DISCRETION
+    reason: "Defense_mechanisms boost — the question is real but canonical sources don't show Atticus's metacognition about his own patterns"
+
+  - topic: "Dill Harris as emotional mirror"
+    composite: 0.33
+    corpus_boost: 0.05
+    adjusted_composite: 0.38
+    verdict: DISCRETION
+    reason: "Relationships boost — Dill's absence is notable but his interactions with Atticus are minimal in canon"

@@ -1,0 +1,43 @@
+# inclusions-pass2.yaml — Judge decisions, second pass
+# Biography: Marcus Aurelius (revised — after first-pass incorporation)
+#
+# Quality gate: PASS — no finding scores >= 0.55 adjusted composite.
+# Highest: solitude of power at 0.50. Biography ready for extraction.
+#
+# 0 INCLUDE, 4 DISCRETION, 1 OMIT
+
+decisions:
+  - topic: "Solitude of power (169-180)"
+    composite: 0.40
+    corpus_boost: 0.10
+    adjusted_composite: 0.50
+    verdict: DISCRETION
+    reason: "Relationships + habituation boost but low source reliability — the emotional quality of governing alone is inferrable but not documented"
+
+  - topic: "Grandfather as primary attachment figure"
+    composite: 0.38
+    corpus_boost: 0.10
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "Relationships + habituation boost — worth resolving the grandfather's death if it fits naturally in §1 or §3"
+
+  - topic: "Frontier life habituation"
+    composite: 0.38
+    corpus_boost: 0.05
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Only habituation boost — the adaptation curve is inferrable but §6 already describes the transition"
+
+  - topic: "Reluctant warrior contradiction"
+    composite: 0.42
+    corpus_boost: 0.00
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "No corpus boost despite high contradiction depth — the tension is implicit across §6/§12/§14; naming it would add one sentence"
+
+  - topic: "Stoicism as cultural currency"
+    composite: 0.34
+    corpus_boost: 0.00
+    adjusted_composite: 0.34
+    verdict: OMIT
+    reason: "Below threshold — the cultural context of Stoicism is background framing, not extractable cognitive material"

@@ -1,0 +1,155 @@
+# inclusions.yaml — Judge decisions for Marcus Aurelius biography
+# Generated during first AAJ pass (#1294)
+#
+# Corpus boost: +0.05 per weak dimension (theory_of_mind, defense_mechanisms, habituation, relationships)
+# Max boost: +0.15. Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+
+decisions:
+
+  # === INCLUDE (6 items) ===
+
+  - topic: "Habituation to child death — trajectory across 14 children"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.8, pattern_contribution: 0.8, contradiction_depth: 0.3, source_reliability: 0.5, relationship_richness: 0.5, temporal_coverage: 0.7, emotional_diversity: 0.6, network_density: 0.3}
+    composite: 0.53
+    corpus_boost: 0.10
+    adjusted_composite: 0.63
+    verdict: INCLUDE
+    reason: "Habituation + defense_mechanisms boost — the most emotionally significant habituation trajectory; did his Stoic reframing become more effective or more desperate with each loss?"
+
+  - topic: "Theory of mind about Faustina's grief"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.8, pattern_contribution: 0.5, contradiction_depth: 0.4, source_reliability: 0.5, relationship_richness: 0.8, temporal_coverage: 0.5, emotional_diversity: 0.6, network_density: 0.2}
+    composite: 0.48
+    corpus_boost: 0.15
+    adjusted_composite: 0.63
+    verdict: INCLUDE
+    reason: "Max corpus boost from 3 weak dimensions (ToM + relationships + defense_mechanisms via grief processing) — the most intimate ToM gap: closest person's inner experience unexamined"
+
+  - topic: "Philosophy as defense mechanism — unnamed mechanisms"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.8, pattern_contribution: 0.9, contradiction_depth: 0.3, source_reliability: 0.7, relationship_richness: 0.3, temporal_coverage: 0.7, emotional_diversity: 0.3, network_density: 0.1}
+    composite: 0.47
+    corpus_boost: 0.10
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Highest pattern contribution (0.9) — intellectualization, suppression, and reaction formation all present but unnamed; same finding as highest-impact for all prior biographies"
+
+  - topic: "Premeditatio malorum as self-fulfilling prophecy"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.7, pattern_contribution: 0.7, contradiction_depth: 0.4, source_reliability: 0.6, relationship_richness: 0.4, temporal_coverage: 0.5, emotional_diversity: 0.3, network_density: 0.2}
+    composite: 0.45
+    corpus_boost: 0.15
+    adjusted_composite: 0.60
+    verdict: INCLUDE
+    reason: "Max corpus boost from defense_mechanisms + relationships + habituation + theory_of_mind — the most distinctive pattern: philosophical defense producing interpersonal distance"
+
+  - topic: "Theory of mind about Commodus"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.5, contradiction_depth: 0.5, source_reliability: 0.5, relationship_richness: 0.7, temporal_coverage: 0.5, emotional_diversity: 0.5, network_density: 0.3}
+    composite: 0.49
+    corpus_boost: 0.10
+    adjusted_composite: 0.59
+    verdict: INCLUDE
+    reason: "Theory_of_mind + relationships boost — did Marcus believe Commodus was incapable, unwilling, or simply different? The succession question requires this internal model"
+
+  # === DISCRETION (9 items) ===
+
+  - topic: "Theriac/opium habituation trajectory"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.6, pattern_contribution: 0.7, contradiction_depth: 0.3, source_reliability: 0.5, relationship_richness: 0.1, temporal_coverage: 0.5, emotional_diversity: 0.4, network_density: 0.1}
+    composite: 0.38
+    corpus_boost: 0.05
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Only habituation boost — low relationship_richness and network_density drag the composite; Adversary's upgrade to include is not supported by the numbers. Worth a paragraph weaving into §6 or §11 if natural."
+
+  - topic: "Relationship with Fronto in maturity"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.5, contradiction_depth: 0.3, source_reliability: 0.6, relationship_richness: 0.7, temporal_coverage: 0.5, emotional_diversity: 0.5, network_density: 0.3}
+    composite: 0.48
+    corpus_boost: 0.15
+    adjusted_composite: 0.63
+    verdict: INCLUDE
+    reason: "Max corpus boost from relationships + theory_of_mind + habituation — the arc (intimacy → intellectual divergence → painful honesty → continued affection → death) is a complete relationship trajectory truncated at divergence"
+
+  - topic: "Habituation to frontier life — 12 years in military camps"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.7, pattern_contribution: 0.6, contradiction_depth: 0.2, source_reliability: 0.5, relationship_richness: 0.2, temporal_coverage: 0.7, emotional_diversity: 0.4, network_density: 0.1}
+    composite: 0.40
+    corpus_boost: 0.05
+    adjusted_composite: 0.45
+    verdict: DISCRETION
+    reason: "Only habituation boost — the longest environmental change but low relationship and network scores; can be served by one paragraph expanding §6"
+
+  - topic: "The reluctant warrior contradiction"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.7, pattern_contribution: 0.6, contradiction_depth: 0.8, source_reliability: 0.6, relationship_richness: 0.2, temporal_coverage: 0.6, emotional_diversity: 0.5, network_density: 0.1}
+    composite: 0.49
+    corpus_boost: 0.05
+    adjusted_composite: 0.54
+    verdict: DISCRETION
+    reason: "High contradiction depth (0.8) but just below threshold — the tension between cosmopolitanism and commanding armies is real but partially served by existing material in §6 and §12. Worth one sentence connecting them."
+
+  - topic: "Marcus's response to rumours about Faustina"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.5, pattern_contribution: 0.4, contradiction_depth: 0.4, source_reliability: 0.4, relationship_richness: 0.6, temporal_coverage: 0.3, emotional_diversity: 0.4, network_density: 0.2}
+    composite: 0.38
+    corpus_boost: 0.10
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "ToM + defense_mechanisms boost but low source reliability — genuinely speculative; §8 and §9 handle this competently"
+
+  - topic: "Gladiatorial games moral reasoning"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.5, pattern_contribution: 0.4, contradiction_depth: 0.6, source_reliability: 0.5, relationship_richness: 0.1, temporal_coverage: 0.3, emotional_diversity: 0.3, network_density: 0.1}
+    composite: 0.33
+    corpus_boost: 0.0
+    adjusted_composite: 0.33
+    verdict: OMIT
+    reason: "No corpus boost — the contradiction is real but §4 already names it; a deeper exploration serves moral_reasoning and cultural_context, neither of which is a weak corpus dimension"
+
+  - topic: "The plague's psychological impact"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.5, pattern_contribution: 0.4, contradiction_depth: 0.3, source_reliability: 0.4, relationship_richness: 0.2, temporal_coverage: 0.4, emotional_diversity: 0.4, network_density: 0.2}
+    composite: 0.33
+    corpus_boost: 0.05
+    adjusted_composite: 0.38
+    verdict: DISCRETION
+    reason: "Habituation boost raises it barely above OMIT — the plague is the strongest test of his philosophy but sources for his personal experience are thin"
+
+  - topic: "Belief-feeling gap as connected through-line"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.4, pattern_contribution: 0.7, contradiction_depth: 0.4, source_reliability: 0.6, relationship_richness: 0.1, temporal_coverage: 0.5, emotional_diversity: 0.3, network_density: 0.0}
+    composite: 0.36
+    corpus_boost: 0.0
+    adjusted_composite: 0.36
+    verdict: DISCRETION
+    reason: "No corpus boost — high pattern contribution (0.7) but serves cognitive_distortions and sub_thoughts rather than weak dimensions; the tension is §15's central insight, distributed across 5+ passages"
+
+  - topic: "The solitude of power (169–180)"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.6, pattern_contribution: 0.4, contradiction_depth: 0.3, source_reliability: 0.4, relationship_richness: 0.3, temporal_coverage: 0.6, emotional_diversity: 0.5, network_density: 0.1}
+    composite: 0.38
+    corpus_boost: 0.10
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "Habituation + relationships boost but speculative — the felt quality of solitude is inferrable but not documented; §6 names it but the 11-year experience is thin"
+
+  - topic: "Claudius Pompeianus — the trusted general"
+    source: gaps.yaml
+    scores: {extraction_value: 0.13, uniqueness: 0.7, pattern_contribution: 0.3, contradiction_depth: 0.1, source_reliability: 0.5, relationship_richness: 0.5, temporal_coverage: 0.4, emotional_diversity: 0.3, network_density: 0.3}
+    composite: 0.36
+    corpus_boost: 0.10
+    adjusted_composite: 0.46
+    verdict: DISCRETION
+    reason: "ToM + relationships boost but low extraction value (2/15) — worth a paragraph if revising the military passages but not mandatory"
+
+  - topic: "Stoicism as elite social practice"
+    source: gaps.yaml
+    scores: {extraction_value: 0.13, uniqueness: 0.5, pattern_contribution: 0.3, contradiction_depth: 0.2, source_reliability: 0.7, relationship_richness: 0.2, temporal_coverage: 0.3, emotional_diversity: 0.2, network_density: 0.3}
+    composite: 0.31
+    corpus_boost: 0.0
+    adjusted_composite: 0.31
+    verdict: OMIT
+    reason: "Below threshold — contextual framing serving cultural_context and moral_reasoning, neither weak; the biography's philosophical passages implicitly convey the social milieu"

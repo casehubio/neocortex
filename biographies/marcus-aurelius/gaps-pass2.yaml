@@ -1,0 +1,88 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Marcus Aurelius (revised — after first-pass incorporation)
+#
+# Total findings: 5
+#   - Blind scan: 5
+#   - Shared: 0
+#   - Manifest challenge: 0
+#
+# Note: Second pass. 6 INCLUDE items incorporated (child death habituation,
+# Faustina grief ToM, Fronto maturity, premeditatio as self-fulfilling prophecy,
+# Commodus ToM, philosophy as defense mechanism). The revised biography is
+# substantially stronger. No manifest challenges — updated omissions are defensible.
+
+gaps:
+
+  - topic: "Reluctant warrior contradiction — cosmopolitan brotherhood vs commanding armies"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      §12 states 'my city and country, as a man, it is the world.' §6 describes
+      commanding armies against the Germanic tribes — people Marcus's philosophy
+      identified as fellow rational beings sharing in the logos. The biography
+      never examines the contradiction: the cosmopolitan who fought wars against
+      those he philosophically recognized as his equals. Did Marcus experience
+      cognitive dissonance on the frontier? The reluctance described in §6 is
+      about lacking military experience, not about the philosophical tension of
+      killing people his philosophy said were part of the same rational order.
+    dimensions_affected: [cognitive_distortions, moral_reasoning, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Solitude of power — 11 years alone at the summit (169–180)"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §6 notes absolute solitude after Verus's death. The revised biography
+      has enriched the Fronto relationship (§3) and the Faustina ToM (§9),
+      but the emotional quality of governing alone for 11 years — no equal,
+      no confidant at the same level, no one who could understand the specific
+      burden — is thin. The Meditations were written in this period, suggesting
+      the journal itself was partly a substitute for companionship.
+    dimensions_affected: [affect, relationships, habituation]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Habituation to frontier life — 12 years in military camps"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §6 describes the brutal transition from court to camp. But how did
+      the camp become normal? By 175, Marcus had been on the frontier for
+      7 years — did the discomfort habituate? Did the morning routine in
+      a tent become as natural as the morning routine in the palace? The
+      biography describes the beginning of the adaptation but not the
+      habituation curve.
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Stoicism as cultural currency vs personal conviction"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §3 describes Marcus's education in Stoicism. §11 and §15 describe
+      his practice. But Stoicism was also a fashion among the Roman elite —
+      a mark of intellectual seriousness that carried social capital. The
+      biography never distinguishes between Marcus's genuine philosophical
+      commitment and the cultural context that made Stoicism the respectable
+      choice for a Roman aristocrat. Was his devotion exceptional, or was
+      he doing what his class did with unusual intensity?
+    dimensions_affected: [cultural_context, cognitive_distortions]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Grandfather as primary attachment figure — emotional legacy"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §1 establishes the grandfather's household and its austere values.
+      The grandfather disappears after §1 — when did he die, what was
+      Marcus's response, how did the attachment shape later relationships?
+      Marcus credits the grandfather in the Meditations (Book I) for
+      'good character and avoidance of bad temper.' The attachment to
+      the grandfather — the man who raised him — is established and then
+      abandoned without resolution.
+    dimensions_affected: [relationships, habituation, affect]
+    source_available: partial
+    adversary_recommendation: consider

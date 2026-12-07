@@ -1,0 +1,70 @@
+# omissions.yaml — Author's manifest (revised — after first-pass incorporation)
+# Biography: Napoleon Bonaparte
+# 9 INCLUDE items + slavery structural gap incorporated
+
+omissions:
+  - topic: "Victory habituation — diminishing-returns trajectory"
+    reason: "Trajectory implicit across §4 (intoxicating), §6 (happy), §11 (settled satisfaction), §16 (empty). One connecting sentence would suffice."
+    dimensions_affected: [habituation, affect, drive_impact]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "1793-1795: Thermidor and political survival"
+    reason: "Real gap but serves caps_inputs rather than weak corpus dimensions."
+    dimensions_affected: [caps_inputs, action_tendencies]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Corsican identity persistence through imperial years"
+    reason: "Letizia passage (§11) now addresses the Corsican dimension. Further treatment would duplicate."
+    dimensions_affected: [cultural_context, cognitive_distortions]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Grandiosity escalation as measurable trajectory"
+    reason: "Quotes across passages provide implicit escalation. One connecting sentence in §12a or §22 would serve extraction."
+    dimensions_affected: [habituation, cognitive_distortions]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Revolutionary who became a monarch"
+    reason: "High contradiction depth but zero network density. Served implicitly by existing §11 coronation gesture."
+    dimensions_affected: [cognitive_distortions, moral_reasoning]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Abdication-resurgence pattern"
+    reason: "Implicit across §19-§20. Defense mechanism pattern passage (§12a) partially covers this."
+    dimensions_affected: [action_tendencies, defense_mechanisms]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Fouché relationship"
+    reason: "Partly served by Talleyrand coverage in §12a. Source reliability lower for Fouché's internal dynamics."
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Family devotion vs exploitation"
+    reason: "Served by siblings passage in §12a."
+    dimensions_affected: [cognitive_distortions, relationships]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Relationship with soldiers — connection needed"
+    reason: "Material exists across §6, §11, §19, §20. Needs connection, not new content."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Medical decline trajectory"
+    reason: "Implicit in §21/§23. Author and Adversary agreed omit."
+    dimensions_affected: [habituation, affect]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Napoleon's reading and intellectual life beyond strategy"
+    reason: "Limited extraction value."
+    dimensions_affected: [drive_impact, sub_thoughts]
+    source_available: partial
+    author_recommendation: omit

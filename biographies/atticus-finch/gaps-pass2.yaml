@@ -1,0 +1,96 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Atticus Finch (revised — after first-pass incorporation)
+#
+# Total findings: 5
+#   - Blind scan: 4
+#   - Manifest challenge: 1
+#
+# Note: This is the second pass. 2 INCLUDE items incorporated (Mayella ToM,
+# Watchman evolution). Atticus is RICH on 14/15 dimensions. The revised
+# biography is the strongest in the corpus. Findings are minor refinements.
+
+gaps:
+
+  # === BLIND SPOTS ===
+
+  - topic: "Within-novel habituation to hostility — the Robinson case timeline"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §18 now addresses the 20-year Watchman habituation arc, but the
+      within-novel trajectory — from the first "nigger-lover" taunt through
+      the mob at the jail through the spitting through the attack — is still
+      described as discrete episodes. Did Atticus's composure cost more
+      at the beginning? Did each hostile encounter require the same effort
+      or did the effort diminish? The hostility events span months but their
+      subjective impact on Atticus is never compared across the timeline.
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Atticus's self-awareness about his emotional containment"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The biography describes Atticus's containment pattern across §2, §6,
+      §7, §8, §16 without ever showing him recognizing it. §11's "only
+      children weep" is the closest he comes to acknowledging that his
+      composure is a loss. Does he know what he does when he minimizes
+      threats (§8)? Does he recognize the sublimation (§2)? The
+      self-awareness question — does the man who teaches empathy practice
+      it on himself? — is never posed.
+    dimensions_affected: [sub_thoughts, cognitive_distortions, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Judge Taylor's deliberate appointment as implied alliance"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §5 notes Atticus was "appointed by Judge Taylor" without examining
+      the subtext: Taylor chose Maycomb's best lawyer for a case most
+      lawyers would have handled perfunctorily. This was a quiet moral
+      act — another person in Maycomb who wanted justice done, working
+      within the system to give Robinson the best possible defense. The
+      implied alliance between Taylor and Atticus is a relationship dynamic
+      absent from the biography.
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Dill Harris as emotional mirror and absent relationship"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Dill is a constant presence in the novel but absent from the
+      biography beyond one mention in §6 and §7. He functions as an
+      emotional counterpoint to the Finch children — crying at the trial,
+      running away from home, expressing feelings Atticus's household has
+      taught its children to contain. Atticus's interactions with Dill
+      are minimal in canon, but the absence of this relationship from
+      the biography misses the contrast between emotional expression
+      (Dill) and emotional containment (Atticus's children).
+    dimensions_affected: [relationships, affect]
+    source_available: partial
+    adversary_recommendation: consider
+
+  # === MANIFEST CHALLENGE ===
+
+  - topic: "Ewell threat assessment failure — still unconnected"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author now recommends omit, saying 'one sentence connecting §8's
+      minimization to §16's consequence would serve this.' Agreed that
+      one sentence would suffice — but the Author's new omit recommendation
+      means that sentence will not be written. The minimization→attack
+      arc is the clearest theory-of-mind failure in the biography and
+      remains unexamined.
+    dimensions_affected: [theory_of_mind, cognitive_distortions, defense_mechanisms]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author downgraded from include to omit in the revised manifest.
+      The gap is small (one sentence) but high-value: connecting §8's
+      minimization to §16's attack would name a motivated ToM failure
+      that is currently implicit. Maintain consider.

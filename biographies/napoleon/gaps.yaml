@@ -1,0 +1,390 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Napoleon Bonaparte
+# Generated during first AAJ pass (#1294)
+#
+# Total findings: 20
+#   - Blind scan: 11 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 4 (both identified independently)
+#   - Manifest challenge: 5 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 3 (siblings, Talleyrand, soldiers)
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Reinstatement of slavery (1802) — the absent moral crisis"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      In 1802, Napoleon reinstated slavery in the French colonies, reversing
+      the Revolutionary abolition of 1794. This is entirely absent from the
+      biography. For a subject whose moral reasoning is otherwise well-covered
+      (§9 Civil Code, §13 Continental System), the most consequential moral
+      decision of his domestic policy — restoring human bondage for economic
+      reasons — is a structural gap. The decision reveals Napoleon's moral
+      reasoning in its rawest form: Enlightenment principles yielded to
+      economic calculation without apparent internal conflict. The absence
+      is conspicuous because §9 describes the Civil Code's guarantees of
+      equality while omitting that this equality did not extend to Black
+      people in the colonies.
+    dimensions_affected: [moral_reasoning, cognitive_distortions, cultural_context, contradiction_depth]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "1793–1795: Thermidor, imprisonment, and political survival"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      Between Toulon (§4, September 1793) and the marriage to Joséphine
+      (§5, 1795), the biography jumps two years. Napoleon was briefly
+      imprisoned as a Jacobin sympathiser after Thermidor (27 July 1794)
+      — an experience that taught him the lethal danger of political
+      association and shaped his lifelong instinct for political flexibility.
+      The 13 Vendémiaire suppression (October 1795) is mentioned in one
+      sentence. His near-ruin and recovery in this period is the first
+      instance of the abdication-resurgence pattern that would define
+      his later career.
+    dimensions_affected: [caps_inputs, action_tendencies, goal_system, sec_appraisal]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Accurate ToM for crowds vs poor ToM for individuals"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      Napoleon was brilliantly accurate at reading mass psychology —
+      knowing what an army needed to hear (§6), what a crowd would do at
+      Laffrey (§20), what France wanted after the chaos of the Directory
+      (§9). He was consistently poor at reading individuals he was close
+      to — Joséphine's motivations (§5, §7), Talleyrand's loyalty (§13),
+      his brothers' limitations (§13), Ney's breaking point (§12). This
+      split is never identified as a pattern. It suggests Napoleon's ToM
+      operated at the level of types rather than individuals — he modeled
+      "the soldier," "the crowd," "the minister" but not Lannes, not
+      Joséphine, not Talleyrand as specific, complex people.
+    dimensions_affected: [theory_of_mind, relationships, cognitive_distortions]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Habituation to betrayal — escalating paranoia or resignation?"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Napoleon was betrayed repeatedly: Joséphine's infidelity (§7),
+      Talleyrand's secret negotiations (§13), Marmont's defection (§19
+      implicitly), Bernadotte joining the coalition (§12), Ney's promise
+      to Louis XVIII (§12), Marie Louise's departure (§15). The biography
+      documents each betrayal but never traces how his response changed
+      across the series. Did each betrayal make the next less devastating
+      (habituation) or more devastating (sensitization)? His increasing
+      isolation and micro-management (§10) suggests sensitization — but
+      this is never stated. The trajectory from open trust through
+      selective distrust to comprehensive paranoia is a core habituation
+      narrative entirely absent.
+    dimensions_affected: [habituation, affect, relationships, caps_inputs]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Grandiosity escalation as a measurable trajectory"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      Napoleon's self-regard escalated measurably through the biography:
+      "I will lead you into the most fertile plains" (§6, 1796) → "These
+      are my children" (§11, 1805) → "I was not raised to such a throne
+      to accept limitations" (§18, 1813) → "I am the French Revolution"
+      (§23, 1821). Each statement is individually present but the
+      ESCALATION — the progressively greater claims about his own
+      significance — is never traced as a cognitive trajectory. The
+      threshold for satisfying his grandiosity kept rising, which is a
+      habituation-adjacent pattern: each level of power and recognition
+      became insufficient faster than the previous one.
+    dimensions_affected: [habituation, cognitive_distortions, drive_impact, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Caulaincourt — the honest adviser ignored then needed"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Armand de Caulaincourt, who had been ambassador to Russia, warned
+      Napoleon explicitly that the invasion would fail. Napoleon dismissed
+      the warning because Caulaincourt's model of Russia contradicted his
+      own. During the retreat, Napoleon relied on Caulaincourt completely —
+      the two rode together in the sleigh from Smorgoni to Paris, and
+      Caulaincourt's memoirs provide the most intimate portrait of Napoleon
+      in crisis. The arc — dismissing a truthful adviser, then depending
+      on them when the truth arrives — is a theory-of-mind pattern absent
+      from the biography. It is distinct from the Talleyrand relationship
+      because Caulaincourt was loyal throughout.
+    dimensions_affected: [theory_of_mind, relationships, sec_appraisal]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "The loyalty paradox — demanding what he never reciprocated"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      Napoleon demanded absolute loyalty from his marshals (§12), his
+      family (§13), and his allies — while systematically overworking them,
+      exposing them to unnecessary danger, discarding them when their
+      usefulness ended, and blaming them for his own failures. §12 shows
+      this with Ney and Bernadotte but presents it as specific relationship
+      dynamics rather than a structural contradiction. Napoleon could not
+      see the pattern: that the betrayals he experienced were partly
+      consequences of the loyalty he extracted without returning. The
+      paradox — genuine shock at disloyalty from people he had treated
+      as instruments — is a core cognitive distortion never examined.
+    dimensions_affected: [cognitive_distortions, relationships, moral_reasoning, theory_of_mind]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Revolutionary who became a monarch — the ideological contradiction"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      §9 notes that Napoleon "preserved the Revolution's legal achievements
+      while extinguishing its democratic aspirations" and §23 quotes "I am
+      the French Revolution." But the psychological experience of this
+      contradiction is never examined. How did the boy who revered Paoli
+      and despised monarchy (§1) reconcile himself to crowning himself
+      Emperor? §11 describes the coronation gesture — placing the crown
+      on his own head — but not the internal process by which a republican
+      became an autocrat. Was there cognitive dissonance? Or was the
+      reconciliation seamless because power was always the real value,
+      not the political form through which it was exercised?
+    dimensions_affected: [cognitive_distortions, moral_reasoning, sub_thoughts, cultural_context]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "The abdication-resurgence pattern as a recurring cycle"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      Napoleon abdicated twice (§19, §21), attempted suicide once (§19),
+      and "surrendered" to despair multiple times in letters and
+      conversation — only to return to action within days or hours. The
+      Elba exile (§19) ends with "within months, he was planning his
+      return." The pattern — collapse followed by compulsive resurgence,
+      despair as a prelude to action rather than a conclusion — is never
+      named as a recurring cycle. It suggests that his collapses were
+      not genuine surrenders but recharging phases in a cycle he could
+      not break.
+    dimensions_affected: [action_tendencies, defense_mechanisms, caps_inputs, habituation]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Fouché — the spymaster Napoleon could never trust or dismiss"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Joseph Fouché was Napoleon's Minister of Police — a man who had
+      survived every regime change since the Revolution, whose intelligence
+      network was essential to Napoleon's domestic power, and whose
+      survival instinct was always one step ahead of Napoleon's control.
+      Napoleon used Fouché while knowing Fouché was simultaneously
+      preparing for every possible successor. The relationship — using
+      someone you distrust because you need them, knowing they are using
+      you in return — is a theory-of-mind dynamic entirely absent from
+      the biography and distinct from the Talleyrand relationship because
+      Fouché operated through information rather than diplomacy.
+    dimensions_affected: [theory_of_mind, relationships, caps_inputs]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Family devotion vs family exploitation — the Corsican bind"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      Napoleon was genuinely devoted to the Bonaparte clan (§13 notes
+      installing brothers on thrones). But §13 also shows him berating
+      them viciously. The contradiction — fierce Corsican family loyalty
+      coexisting with ruthless exploitation of family members as political
+      instruments — is never examined as a tension. He loved them and
+      used them, and could not see that the using undermined the loving.
+      This is distinct from the loyalty paradox with marshals because
+      the family dimension adds a Corsican cultural obligation that
+      made the exploitation feel like service rather than exploitation.
+    dimensions_affected: [cognitive_distortions, relationships, moral_reasoning, cultural_context]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Theory of mind about Joséphine's perspective"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identified this. §5 shows Napoleon's possessiveness
+      and §7 his devastation at her infidelity, but neither shows him
+      modeling her experience. What did he believe motivated her affairs?
+      Loneliness during his absences? Revenge? Genuine attraction? His
+      letters suggest he never asked the question — he experienced her
+      infidelity as a wound to himself, not as evidence of her inner life.
+      This is the clearest theory-of-mind failure in the biography.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Relationship with Letizia in adulthood"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this. Letizia's "Pourvu que ça dure"
+      is documented across multiple sources. She attended the coronation
+      (Ingres painted her into the scene though she wasn't there). She
+      continued to economise obsessively despite her son controlling the
+      wealth of Europe. Napoleon found her scepticism simultaneously
+      irritating and comforting — she was the one person who treated
+      him as a son rather than an Emperor. This dynamic — the person
+      immune to your self-mythologising — is absent from the biography.
+    dimensions_affected: [relationships, theory_of_mind, habituation]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Defense mechanism patterns as longitudinal connections"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identified this. The biography names individual
+      mechanisms in isolated passages — self-mythologising (§8), denial
+      of failure (§16, §17), projection of blame (§12 Ney, §21 Waterloo),
+      cognitive reframing (§22 memoirs), sublimation of emotional pain
+      into action (§7 taking a mistress, §19 reorganising Elba). None
+      are connected as recurring personality-level patterns. The most
+      distinctive defense is the narrative rewriting mechanism described
+      in §8 — not lying but dissolving the original experience — and
+      this appears in §17 (retrospective grief), §21 (blaming subordinates),
+      and §22 (the myth factory), but is never named as the same
+      mechanism recurring.
+    dimensions_affected: [defense_mechanisms, habituation, caps_inputs]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Habituation to victory — the diminishing-returns trajectory"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identified this. The trajectory should explicitly
+      connect: Toulon (§4, "intoxicating"), Italian campaign (§6, "happy"),
+      Austerlitz (§11, "deep, settled satisfaction" — already diminished
+      from elation), Wagram (1809, entirely absent but the last decisive
+      victory, requiring twice the casualties), Borodino (§16, pyrrhic
+      and empty). Each victory produced less subjective reward despite
+      requiring greater investment. This is textbook hedonic adaptation
+      and the strongest habituation example in Napoleon's life.
+    dimensions_affected: [habituation, affect, drive_impact]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Siblings as extensions — upgrade recommendation"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. The sibling dynamics are
+      well-documented: Lucien saving the Brumaire coup (§8) then being
+      exiled for marrying a commoner against Napoleon's wishes; Joseph
+      failing in Spain and resenting being treated as a puppet; Louis
+      in Holland attempting to govern for his Dutch subjects rather than
+      for French interests; Jérôme's profligacy in Westphalia. Napoleon's
+      letters to his brothers are extensive primary sources, not inference.
+    dimensions_affected: [relationships, theory_of_mind, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable with source_available: partial.
+      Napoleon's correspondence with his brothers is extensively published
+      — the letters quoted in §13 ("You are a king, and you forget that
+      you are a French prince") are from documented sources. The family
+      dynamics are primary evidence, not speculation. Upgrade source to
+      full and recommendation to include.
+
+  - topic: "Talleyrand ToM — upgrade recommendation"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. Napoleon's model of
+      Talleyrand is documented in his memoirs, dictated at St Helena,
+      and in contemporary accounts. He called Talleyrand "a silk stocking
+      full of excrement" (§13) but also acknowledged at St Helena that
+      Talleyrand had been right about the Continental System. The
+      relationship reveals Napoleon's specific ToM failure: he could not
+      model someone whose loyalty was to an abstraction (France) rather
+      than to a person (Napoleon). He interpreted Talleyrand's pragmatism
+      as treachery because his mental model had no category for
+      principled opposition.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable with source_available: partial.
+      The St Helena memoirs contain extensive material about Napoleon's
+      retrospective model of Talleyrand. The public humiliation in §13
+      is from documented witnesses. Napoleon's later acknowledgment that
+      Talleyrand was sometimes right is documented. Upgrade source to
+      full and recommendation to include.
+
+  - topic: "Relationship with soldiers — upgrade recommendation"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. The charismatic bond with soldiers is
+      one of Napoleon's most distinctive relationship patterns and his
+      most reliable theory-of-mind success. He accurately modeled what
+      soldiers needed to hear (glory, loot, shared hardship) and
+      delivered it with a precision that was part genuine feeling and
+      part calculated manipulation. The bond serves both weak dimensions
+      (relationships and theory_of_mind) and is distinct from political
+      manipulation because it involved genuine reciprocal affect — the
+      soldiers loved him and he loved their love of him. The Old Guard's
+      farewell at Fontainebleau (§19) and Laffrey (§20) are evidence
+      of a relationship that deserves more than scattered mentions.
+    dimensions_affected: [relationships, theory_of_mind, affect]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit, saying the bond is "spread across passages
+      without being traced as a relationship dynamic." This is exactly
+      the problem — it IS spread across passages (§6, §11, §19, §20)
+      and needs to be traced rather than omitted. The fix is connection,
+      not new content. Upgrade to consider.
+
+  - topic: "Corsican identity persistence — partial challenge"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author correctly identified the gap but framed it as cultural
+      context. The Corsican identity is also a cognitive distortion:
+      Napoleon continued to see himself as an outsider long after he
+      was the ultimate insider. He governed the country that had
+      colonised his homeland, and the insider-outsider tension informed
+      his relationship with French institutions, his distrust of the
+      old aristocracy, and his preference for meritocracy (which served
+      outsiders like himself). The cultural context framing misses the
+      cognitive dimension.
+    dimensions_affected: [cultural_context, cognitive_distortions, sub_thoughts, relationships]
+    source_available: partial
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable and framed it primarily
+      as cultural_context. The Corsican outsider identity is also a
+      cognitive distortion (seeing yourself as marginal when you are
+      the most powerful person in Europe) and a relationship filter
+      (trusting Corsicans and family over French meritocrats). Add
+      cognitive_distortions and relationships to dimensions_affected.
+      Maintain include_if_inferrable — the internal experience of
+      outsider identity in power IS inferrable but not fully documented.
+
+  - topic: "Medical decline trajectory — no challenge"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. No challenge — the stomach condition's
+      progression is documented in §21 and §23. The decline is implicit
+      in the narrative arc from Waterloo to St Helena. A standalone
+      medical passage would add limited extraction value.
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: partial
+    adversary_recommendation: omit

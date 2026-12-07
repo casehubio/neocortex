@@ -1,0 +1,142 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Napoleon Bonaparte (revised — after first-pass incorporation)
+#
+# Total findings: 7
+#   - Blind scan: 5 (genuine blind spots not in Author's manifest)
+#   - Shared: 0
+#   - Manifest challenge: 2 (partial challenges on existing omissions)
+#
+# Note: The revised biography is substantially stronger. The 9 INCLUDE
+# incorporations + slavery structural gap addressed all major gaps.
+# What remains are refinements — none on the scale of the first-pass
+# structural gaps.
+
+gaps:
+
+  # === BLIND SPOTS ===
+
+  - topic: "Talleyrand's model of Napoleon — the reverse theory of mind"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §12a covers Napoleon's model of Talleyrand comprehensively — the
+      inability to model loyalty to an abstraction. But Napoleon's model
+      of what Talleyrand thought of HIM is absent. At St Helena, Napoleon
+      alternated between acknowledging Talleyrand's brilliance ("the most
+      capable minister I ever had") and dismissing him as a corrupt traitor.
+      What did Napoleon believe Talleyrand actually thought of him? The
+      St Helena memoirs contain material — Napoleon suspected Talleyrand
+      considered him a gifted barbarian, brilliant but uncivilized. This
+      reverse ToM is a theory_of_mind opportunity for the THIN dimension.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Marie Louise — the emotional non-event as ToM absence"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §15 handles Marie Louise well but Napoleon's theory of mind about
+      her is absent. He never modeled her inner life — not even when she
+      left with his son. The biography notes "He may not have noticed she
+      was gone" which is an external observation, not Napoleon's self-aware
+      recognition of his own emotional flatness. For theory_of_mind, the
+      absence of modeling is as diagnostic as the failed modeling: Napoleon
+      did not read Marie Louise's inner states because he did not care to.
+      That indifference is itself a ToM pattern — selective deployment.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Napoleon's humor as aggressive defense mechanism"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The defense mechanism taxonomy in §12a names narrative rewriting,
+      and the first-pass incorporated the ToM split, the loyalty paradox,
+      and the betrayal habituation. But Napoleon's humor — cutting,
+      aggressive, used as dominance — is entirely absent. He made fun of
+      his marshals at dinner, delivered withering remarks about allies
+      ("a silk stocking full of excrement" to Talleyrand is humor as much
+      as insult), and used wit to establish superiority in social settings
+      where military rank was insufficient. This is a defense mechanism
+      distinct from the narrative rewriting and from Darwin's self-deprecating
+      wit — Napoleon's humor was offensive rather than self-protective.
+    dimensions_affected: [defense_mechanisms, relationships, action_tendencies]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "The coronation's inner experience — republican becomes emperor"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §11 describes the coronation gesture magnificently (taking the
+      crown, crowning Joséphine) but the inner experience is absent. The
+      boy who revered Paoli and despised monarchy (§1), who thrilled at
+      the Revolution's destruction of the aristocratic order (§3), is now
+      crowning himself Emperor. The revolutionary-to-monarch contradiction
+      is marked as Author's omit, but the coronation's specific inner
+      dimension — what Napoleon felt while placing the crown on his own
+      head — is distinct from the general political contradiction. Was
+      there a moment of cognitive dissonance? Or had the reconciliation
+      already happened, so completely that the gesture felt natural?
+    dimensions_affected: [cognitive_distortions, sub_thoughts, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Lucien as the brother who defied him — the unacknowledged debt"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §8 describes Lucien saving the Brumaire coup. §12a mentions the
+      brothers' failures. But Lucien is unique: he saved Napoleon's career
+      at Brumaire, then married a commoner against Napoleon's wishes and
+      was exiled for it. He is the one brother who chose personal autonomy
+      over family loyalty, and Napoleon could never forgive or forget it.
+      The relationship arc — gratitude for salvation, fury at independence,
+      permanent estrangement — is a compressed version of the loyalty
+      paradox and is entirely absent as a named relationship despite being
+      referenced twice.
+    dimensions_affected: [relationships, theory_of_mind, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: consider
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Victory habituation — connection needed"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended omit. The trajectory exists implicitly: Toulon
+      "intoxicating" (§4) → Italy "happy" (§6) → Austerlitz "settled
+      satisfaction" (§11) → Borodino pyrrhic and empty (§16) → Waterloo
+      sluggish (§21). One sentence connecting these as a diminishing-
+      returns curve would serve the ADEQUATE habituation dimension without
+      new content.
+    dimensions_affected: [habituation, affect, drive_impact]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit, saying "one connecting sentence would
+      suffice." Agreed that it would suffice — but then it should be
+      written. The trajectory is the clearest hedonic adaptation example
+      in Napoleon's life. Upgrade to consider.
+
+  - topic: "Soldiers as longitudinal relationship — connection needed"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended omit, saying "needs connection, not new content."
+      The material exists across §6 (rhetoric), §11 (Austerlitz "my
+      children"), §17 (walking among them in retreat), §19 (farewell),
+      §20 (Laffrey defection). These are five instances of the same
+      relationship and they serve theory_of_mind (his accurate crowd
+      modeling, already noted in §7) and relationships (the charismatic
+      bond). Both are weak corpus dimensions.
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The material exists and serves two weak
+      corpus dimensions. The fix is a connecting sentence or paragraph
+      tracing the bond across the career. Upgrade to consider.

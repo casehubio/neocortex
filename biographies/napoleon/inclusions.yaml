@@ -1,0 +1,182 @@
+# inclusions.yaml — Judge decisions for Napoleon Bonaparte biography
+# Generated during first AAJ pass (#1294)
+#
+# Corpus boost: +0.05 per weak dimension (theory_of_mind, defense_mechanisms, habituation, relationships)
+# Max boost: +0.15. Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+
+decisions:
+
+  # === INCLUDE (9 items) ===
+
+  - topic: "Relationship with Letizia in adulthood"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.9, pattern_contribution: 0.5, contradiction_depth: 0.3, source_reliability: 0.8, relationship_richness: 0.7, temporal_coverage: 0.6, emotional_diversity: 0.5, network_density: 0.3}
+    composite: 0.53
+    corpus_boost: 0.15
+    adjusted_composite: 0.68
+    verdict: INCLUDE
+    reason: "Max corpus boost from 3 weak dimensions — Letizia as the person immune to his self-mythologising serves theory_of_mind, relationships, and habituation"
+
+  - topic: "The loyalty paradox — demanding what he never reciprocated"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.7, pattern_contribution: 0.7, contradiction_depth: 0.8, source_reliability: 0.6, relationship_richness: 0.5, temporal_coverage: 0.5, emotional_diversity: 0.3, network_density: 0.4}
+    composite: 0.53
+    corpus_boost: 0.10
+    adjusted_composite: 0.63
+    verdict: INCLUDE
+    reason: "High contradiction depth (0.8) + theory_of_mind and relationships boost — explains WHY the betrayals kept happening"
+
+  - topic: "Siblings as extensions and disappointments"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.5, contradiction_depth: 0.4, source_reliability: 0.8, relationship_richness: 0.7, temporal_coverage: 0.5, emotional_diversity: 0.4, network_density: 0.5}
+    composite: 0.52
+    corpus_boost: 0.10
+    adjusted_composite: 0.62
+    verdict: INCLUDE
+    reason: "Adversary correctly upgrades source to full — documented correspondence, not inference; serves theory_of_mind and relationships"
+
+  - topic: "Habituation to betrayal — escalating trajectory"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.8, pattern_contribution: 0.7, contradiction_depth: 0.3, source_reliability: 0.6, relationship_richness: 0.5, temporal_coverage: 0.7, emotional_diversity: 0.5, network_density: 0.3}
+    composite: 0.51
+    corpus_boost: 0.10
+    adjusted_composite: 0.61
+    verdict: INCLUDE
+    reason: "Strongest habituation example — the trajectory from open trust through selective distrust to paranoia serves habituation and relationships"
+
+  - topic: "Defense mechanism patterns as longitudinal connections"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.8, pattern_contribution: 0.9, contradiction_depth: 0.3, source_reliability: 0.9, relationship_richness: 0.3, temporal_coverage: 0.7, emotional_diversity: 0.3, network_density: 0.1}
+    composite: 0.50
+    corpus_boost: 0.10
+    adjusted_composite: 0.60
+    verdict: INCLUDE
+    reason: "Highest pattern contribution (0.9) — the narrative-rewriting mechanism appears 4+ times unconnected; same finding as highest-impact for Frida and Darwin"
+
+  - topic: "Theory of mind about Joséphine's perspective"
+    source: gaps.yaml
+    scores: {extraction_value: 0.13, uniqueness: 0.8, pattern_contribution: 0.5, contradiction_depth: 0.3, source_reliability: 0.5, relationship_richness: 0.8, temporal_coverage: 0.5, emotional_diversity: 0.5, network_density: 0.2}
+    composite: 0.47
+    corpus_boost: 0.10
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Theory_of_mind + relationships boost — the clearest ToM failure: he experienced her infidelity as a wound to himself without modeling her inner life"
+
+  - topic: "Caulaincourt — the honest adviser ignored then needed"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.8, pattern_contribution: 0.5, contradiction_depth: 0.3, source_reliability: 0.8, relationship_richness: 0.6, temporal_coverage: 0.3, emotional_diversity: 0.4, network_density: 0.3}
+    composite: 0.47
+    corpus_boost: 0.10
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Theory_of_mind + relationships boost — distinct from Talleyrand because Caulaincourt was loyal throughout; the sleigh ride from Moscow is documented intimacy in crisis"
+
+  - topic: "Accurate ToM for crowds vs poor ToM for individuals"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.8, contradiction_depth: 0.3, source_reliability: 0.6, relationship_richness: 0.4, temporal_coverage: 0.6, emotional_diversity: 0.3, network_density: 0.3}
+    composite: 0.47
+    corpus_boost: 0.10
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "High pattern contribution (0.8) — the most distinctive ToM pattern in the biography; his ToM operated at the level of types, not individuals"
+
+  - topic: "Talleyrand ToM — upgrade to include"
+    source: gaps.yaml
+    scores: {extraction_value: 0.13, uniqueness: 0.7, pattern_contribution: 0.5, contradiction_depth: 0.3, source_reliability: 0.7, relationship_richness: 0.7, temporal_coverage: 0.5, emotional_diversity: 0.3, network_density: 0.3}
+    composite: 0.46
+    corpus_boost: 0.10
+    adjusted_composite: 0.56
+    verdict: INCLUDE
+    reason: "Adversary correctly upgrades source — St Helena memoirs provide material; Napoleon could not model loyalty to an abstraction vs loyalty to a person"
+
+  # === DISCRETION (10 items) ===
+
+  - topic: "Reinstatement of slavery (1802)"
+    source: gaps.yaml
+    composite: 0.52
+    corpus_boost: 0.0
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "STRUCTURAL GAP NOTE: The most consequential domestic moral decision is absent. Score dragged down by zero relationship_richness and network_density. The Author should treat this as mandatory — a paragraph in §9 about the Civil Code's limits would resolve this."
+
+  - topic: "Victory habituation — diminishing-returns trajectory"
+    source: gaps.yaml
+    composite: 0.42
+    corpus_boost: 0.05
+    adjusted_composite: 0.47
+    verdict: DISCRETION
+    reason: "Only habituation boost — the trajectory needs explicit connection across §4, §6, §11, §16 but can be served by one sentence rather than a new passage"
+
+  - topic: "1793–1795: Thermidor and political survival"
+    source: gaps.yaml
+    composite: 0.47
+    corpus_boost: 0.0
+    adjusted_composite: 0.47
+    verdict: DISCRETION
+    reason: "No weak dimensions served — the imprisonment is a real gap but serves caps_inputs and action_tendencies rather than weak corpus dimensions"
+
+  - topic: "Corsican identity persistence through imperial years"
+    source: gaps.yaml
+    composite: 0.40
+    corpus_boost: 0.05
+    adjusted_composite: 0.45
+    verdict: DISCRETION
+    reason: "Only relationships boost — the outsider identity is real but partially served by the existing §1-§2 Corsican material"
+
+  - topic: "Family devotion vs family exploitation"
+    source: gaps.yaml
+    composite: 0.40
+    corpus_boost: 0.05
+    adjusted_composite: 0.45
+    verdict: DISCRETION
+    reason: "Partially served by siblings INCLUDE item — the Corsican cultural dimension adds texture but the dynamics are covered through the sibling relationships"
+
+  - topic: "Grandiosity escalation as measurable trajectory"
+    source: gaps.yaml
+    composite: 0.37
+    corpus_boost: 0.05
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "Habituation boost not enough — the escalation is present in existing quotes across passages; one connecting sentence would suffice"
+
+  - topic: "Revolutionary who became a monarch"
+    source: gaps.yaml
+    composite: 0.42
+    corpus_boost: 0.0
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "No corpus boost — high contradiction depth but zero network density; the reconciliation can be served within the coronation passage (§11)"
+
+  - topic: "Abdication-resurgence pattern"
+    source: gaps.yaml
+    composite: 0.38
+    corpus_boost: 0.05
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Defense_mechanisms boost but moderate scores — the pattern is implicit across §19-§20"
+
+  - topic: "Fouché — the spymaster"
+    source: gaps.yaml
+    composite: 0.38
+    corpus_boost: 0.10
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "ToM + relationships boost raises it but source reliability is lower; the dynamics are partly covered by Talleyrand INCLUDE"
+
+  - topic: "Relationship with soldiers — connection needed"
+    source: gaps.yaml
+    composite: 0.42
+    corpus_boost: 0.10
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "ToM + relationships boost but material already exists across §6, §11, §19, §20 — needs connection not new content"
+
+  # === OMIT (1 item) ===
+
+  - topic: "Medical decline trajectory"
+    source: gaps.yaml
+    composite: 0.33
+    corpus_boost: 0.0
+    adjusted_composite: 0.33
+    verdict: OMIT
+    reason: "Author and Adversary agree — implicit in §21/§23 narrative arc"

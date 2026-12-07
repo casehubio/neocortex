@@ -1,0 +1,284 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Marcus Aurelius
+# Generated during first AAJ pass (#1294)
+#
+# Total findings: 17
+#   - Blind scan: 8 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 2 (both identified independently)
+#   - Manifest challenge: 7 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 4 (theriac, Fronto, belief-feeling gap, generals)
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Habituation to child death — the trajectory of grief across 14 children"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Marcus and Faustina lost at least eight children. §4 describes the losses as
+      accumulating 'without respite' and shows Marcus processing them through philosophical
+      language. §9 describes Faustina's grief and the tension between their approaches.
+      But the trajectory — how the fifth death differed from the second, whether his
+      Stoic reframing became more effective or more desperate with repetition — is absent.
+      Did habituation occur? Did his grief diminish, sensitize, or transform? The biography
+      treats child death as a steady state rather than a changing experience.
+    dimensions_affected: [habituation, affect, defense_mechanisms, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Theory of mind about Faustina's grief — the unasked question"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §9 states that Faustina 'grieved as most people grieve — without a system' and
+      that Marcus 'processed these losses through his philosophy.' The biography positions
+      them as contrasting approaches but never shows Marcus modelling Faustina's experience.
+      Did he try to teach her Stoic discipline? Did he recognise it wouldn't work for her?
+      Did he envy her capacity for unprocessed grief? This is a theory_of_mind gap about
+      the person closest to him — the most intimate ToM question in the biography, and
+      it is entirely unexamined.
+    dimensions_affected: [theory_of_mind, relationships, affect]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "The reluctant warrior contradiction — cosmopolitanism vs commanding"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      §12 establishes Marcus's cosmopolitanism: 'the distinction between Roman and
+      barbarian, slave and emperor, was a convention, not a truth.' §6 describes him
+      spending 12 years commanding armies against those same barbarians. The contradiction
+      is stated in separate passages but never examined as a lived tension. How did
+      Marcus reconcile ordering the deaths of people he believed were his fellow
+      rational beings? The Meditations contain passages that read as attempts to resolve
+      this ('the duty of a limb is to serve the whole'), but the biography does not
+      connect them to the specific experience of frontier warfare.
+    dimensions_affected: [cognitive_distortions, moral_reasoning, sub_thoughts, contradiction_depth]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Premeditatio malorum as self-fulfilling prophecy"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      §11 names the morning anticipation practice and notes its cost: 'the habitual
+      anticipation of human failure trained him to perceive others through a lens of
+      diminished expectation. He was kind to everyone and close to almost no one, and
+      the two may have been connected.' This insight is offered in a single sentence
+      and never developed. Did Marcus recognise this cost? Did the practice that
+      protected him from disappointment also isolate him from connection? The
+      relationship between his philosophical defense and his interpersonal distance
+      is the most important unexplored psychological pattern in the biography.
+    dimensions_affected: [defense_mechanisms, relationships, habituation, theory_of_mind]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "The solitude of power (169–180) — 11 years entirely alone at the summit"
+    category: missing_life_period
+    found_in: blind_scan
+    description: >
+      §6 ends with 'The solitude of command... was now absolute' after Verus's death
+      in 169. The remaining 11 years are covered through war (§6, §13), philosophy
+      (§7, §11, §12), Cassius (§8), Faustina (§9), and Commodus (§10). But the
+      emotional experience of solitude itself — having no peer, no equal, no one who
+      could understand the specific loneliness of being the only emperor — is never
+      traced as a longitudinal experience. This is distinct from the philosophical
+      passages, which describe Marcus's techniques for managing solitude, not the
+      felt quality of it.
+    dimensions_affected: [affect, relationships, habituation, drive_impact]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Missing relationship: Claudius Pompeianus — the trusted general"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Claudius Pompeianus married Marcus's daughter Lucilla and served as his most
+      trusted military advisor for 15 years on the Danube frontier. He was the person
+      Marcus relied on most for military counsel — the equivalent of Darwin's Hooker
+      or Frida's Cristina post-reconciliation. The biography has no specific subordinate
+      relationships beyond the antagonistic Cassius (§8). For a man who spent 12 years
+      commanding armies, the absence of any trusted general as a named, characterised
+      relationship is a significant gap.
+    dimensions_affected: [relationships, theory_of_mind, action_tendencies]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Cultural context: Stoicism as elite social practice"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The biography treats Stoicism as Marcus's personal philosophy but never examines
+      it as a social phenomenon. Who else was Stoic? Was it a marker of class and
+      education? How did Stoic practice differ from the popular religious piety Marcus
+      participated in publicly while rejecting privately (§5)? The cultural_context
+      dimension requires this framing — without it, Marcus's Stoicism looks like an
+      individual choice rather than a practice embedded in a specific social milieu.
+    dimensions_affected: [cultural_context, moral_reasoning]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Habituation to frontier life — 12 years in military camps"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §6 describes the transition from court to camp as 'physically brutal.'
+      Marcus spent 12 of 14 years on the Danube frontier. How did his experience
+      of camp life change? The first year was a shock — the cold, the food, the
+      tent, the dawn councils. What about the fifth year? The tenth? Did he habituate
+      to the discomfort, or did each year cost more as his body declined? This is a
+      primary habituation trajectory — the longest sustained environmental change in
+      the biography — and it is entirely untraced.
+    dimensions_affected: [habituation, affect, action_tendencies, caps_inputs]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Philosophy as defense mechanism — unnamed mechanisms in the Meditations"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identified this. §7 raises 'wisdom or defense' but names zero
+      specific mechanisms. Intellectualization (converting grief into philosophical
+      principle — 'loss is nothing else but change'), suppression (the deliberate
+      'correction' of grief judgments — the morning anticipation practice), and reaction
+      formation (performing calm while feeling anguish — §11, §14) are all present in
+      the text but never identified as defense mechanisms. This is the same gap found
+      in Frida and Darwin — the most important defense taxonomy correction in every
+      biography so far.
+    dimensions_affected: [defense_mechanisms, habituation, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Relationship with Fronto in maturity — the break from rhetoric"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this. §3 covers the early relationship and the
+      intellectual turn. The correspondence documents Fronto's response to being
+      'outgrown' — a mixture of hurt and continued affection. Fronto died in the
+      mid-160s, probably during the Antonine Plague. The arc — intense intimacy,
+      intellectual divergence, painful honesty, continued affection, death — is a
+      complete relationship trajectory that the biography truncates at the point
+      of divergence.
+    dimensions_affected: [relationships, theory_of_mind, habituation]
+    source_available: partial
+    adversary_recommendation: include
+
+  # === MANIFEST CHALLENGES (Author omissions with challenged recommendations) ===
+
+  - topic: "Theory of mind about Commodus"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include. No challenge — agree with the recommendation.
+      Note: the omission text contains a typo ('Darwin's model' should be 'Marcus's
+      model'). §10 and §13 show Marcus's frustration but not his internal model of
+      what Commodus actually wanted — whether Marcus believed Commodus was incapable,
+      unwilling, or simply different.
+    dimensions_affected: [theory_of_mind, relationships, cognitive_distortions]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Theriac/opium habituation trajectory"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. The habituation trajectory is partially
+      recoverable from the Meditations' own concern about alertness (§11) and from the
+      correspondence about his health. The opium dependency — increasing doses, diminishing
+      clarity, the dependency dynamic — is comparable to Frida's Demerol trajectory and
+      is the strongest habituation example available for Marcus.
+    dimensions_affected: [habituation, affect, action_tendencies, cognitive_distortions]
+    source_available: partial
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. The opium habituation is the most
+      extractable habituation trajectory in the biography — Marcus's awareness of
+      the trade-off (pain relief vs mental clarity) is documented in the Meditations,
+      and the progression from medical necessity to dependency is inferrable from
+      the increasing references to theriac in his correspondence. For a corpus where
+      habituation is ADEQUATE in 2/5 biographies, this is high-value material.
+      Upgrade to include.
+
+  - topic: "Marcus's response to the rumours about Faustina"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. No challenge — agree. §8 and §9
+      handle the rumours competently, noting the ambiguity. The internal processing
+      question — did he believe the rumours, investigate, choose not to know? — is
+      genuinely speculative given available sources.
+    dimensions_affected: [theory_of_mind, cognitive_distortions, defense_mechanisms]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "The gap between belief and feeling — central tension unnamed"
+    category: missing_pattern
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT, arguing it is 'distributed across passages.' This is
+      precisely the problem. The same tension — 'believing it and feeling it were not
+      the same thing' (§15) — appears in §4 (child death grief processed through
+      philosophy), §7 (repetitions as evidence of unconvinced self), §9 (Faustina's
+      unframed grief vs Marcus's framed grief), §12 (the view from above's emotional
+      limitation), and §14 (the dying emperor afraid not of death but of failure).
+      Distribution without connection is the defense mechanisms pattern problem in
+      a different key.
+    dimensions_affected: [cognitive_distortions, sub_thoughts, affect]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The belief-feeling gap is the central psychological
+      tension of Marcus's life — the defining feature that makes the Meditations
+      a human document rather than a philosophy textbook. It is present in 5+ passages
+      but never connected as a through-line. The fix is a few connecting sentences,
+      not a new passage. Upgrade to consider.
+
+  - topic: "Marcus's moral reasoning about the gladiatorial games"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. No challenge — agree. The contradiction
+      (most powerful man in the world, morally repulsed by the games, continued them)
+      is genuine. §4 names it but doesn't explore the moral reasoning: political
+      necessity vs moral conviction, and what this tells us about Marcus's hierarchy
+      of values when duty and conscience conflicted.
+    dimensions_affected: [moral_reasoning, cognitive_distortions, cultural_context]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Marcus's relationships with his generals — Pompeianus specifically"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT for generals generally. My blind scan independently
+      identified Pompeianus as a specific gap. The general recommendation to omit
+      all military subordinates is too broad — Pompeianus specifically (married to
+      Marcus's daughter, most trusted advisor for 15 years) is documented enough
+      in the sources for a characterised paragraph.
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit for generals generally. Pompeianus is not a generic
+      general — he was Marcus's son-in-law and closest military collaborator for
+      15 years. The relationship served both relationship_richness and theory_of_mind
+      (how Marcus modelled a subordinate he trusted completely). Narrow the topic
+      to 'Pompeianus specifically' and upgrade to consider.
+
+  - topic: "The plague's psychological impact beyond administrative response"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. No challenge — agree. §5 covers
+      Marcus's administrative response but the personal psychological impact of
+      watching a third of the population die while maintaining Stoic composure
+      is thin. The plague is the strongest test of his philosophy — mass suffering
+      beyond any individual's control — and the biography treats it as an
+      administrative challenge rather than an existential one.
+    dimensions_affected: [affect, moral_reasoning, habituation]
+    source_available: partial
+    adversary_recommendation: include

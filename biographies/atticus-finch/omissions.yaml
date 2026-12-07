@@ -1,0 +1,46 @@
+# omissions.yaml — Author's manifest (revised — after first-pass incorporation)
+# Biography: Atticus Finch
+# 2 INCLUDE items incorporated: Mayella ToM (§7), Watchman evolution (§18)
+
+omissions:
+  - topic: "Habituation to social hostility over the Robinson case timeline"
+    reason: "§18 now addresses the 20-year Watchman habituation arc. But the within-novel timeline (name-calling → mob → trial → spitting → acceptance) is still untraced as a subjective trajectory."
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Theory of mind about Bob Ewell's escalation"
+    reason: "§8 describes minimization. §16 describes the attack. The gap between — Atticus's failure to model Ewell's escalation — is implicit. One sentence connecting §8's minimization to §16's consequence would serve this."
+    dimensions_affected: [theory_of_mind, cognitive_distortions, defense_mechanisms]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Atticus's childhood and formation beyond family background"
+    reason: "Canonical sources provide minimal material for pre-adult Atticus."
+    dimensions_affected: [relationships, drive_impact, cultural_context]
+    source_available: minimal
+    author_recommendation: omit
+
+  - topic: "The marriage and the wife's death — emotional depth"
+    reason: "§2 covers what canon provides. The wife is unnamed. Source limitations constrain further depth."
+    dimensions_affected: [relationships, affect, defense_mechanisms]
+    source_available: minimal
+    author_recommendation: omit
+
+  - topic: "Atticus's inner experience during the trial"
+    reason: "§5 covers the dissonance. §7 now covers the Mayella ToM complexity. The emotional cost of the trial is implicit across passages but never given standalone treatment."
+    dimensions_affected: [affect, sub_thoughts, defense_mechanisms]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Relationship with the Black community beyond the trial"
+    reason: "Canonical sources show the trial relationship only. §14 notes the structural limitation."
+    dimensions_affected: [relationships, cultural_context]
+    source_available: minimal
+    author_recommendation: omit
+
+  - topic: "Atticus's relationship with his brother Jack"
+    reason: "§1 and §18 reference Jack. GSAW provides material for the sibling dynamic but source reliability is contested."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    author_recommendation: omit

@@ -1,0 +1,123 @@
+# inclusions.yaml — Judge decisions for Atticus Finch biography
+# Generated during first AAJ pass (#1294)
+#
+# Corpus boost: +0.05 per weak dimension (theory_of_mind, defense_mechanisms, habituation, relationships)
+# Max boost: +0.15. Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+#
+# Atticus is RICH on 14/15 dimensions. Only habituation is ADEQUATE.
+# Accordingly, only 2 findings cross the INCLUDE threshold — appropriate selectivity
+# for the strongest biography in the corpus.
+
+decisions:
+
+  # === INCLUDE (2 items) ===
+
+  - topic: "Atticus's theory of mind about Mayella Ewell — the trial's hidden empathy"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.5, contradiction_depth: 0.5, source_reliability: 0.6, relationship_richness: 0.5, temporal_coverage: 0.2, emotional_diversity: 0.5, network_density: 0.4}
+    composite: 0.46
+    corpus_boost: 0.10
+    adjusted_composite: 0.56
+    verdict: INCLUDE
+    reason: "Theory_of_mind + relationships boost — the most complex ToM exercise in the trial: understanding the accuser as both perpetrator and victim. High-value for the corpus-weak theory_of_mind dimension"
+
+  - topic: "Atticus's experience of aging and the Watchman evolution"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.6, pattern_contribution: 0.6, contradiction_depth: 0.6, source_reliability: 0.4, relationship_richness: 0.3, temporal_coverage: 0.7, emotional_diversity: 0.4, network_density: 0.2}
+    composite: 0.45
+    corpus_boost: 0.10
+    adjusted_composite: 0.55
+    verdict: INCLUDE
+    reason: "Habituation + defense_mechanisms boost — the 20-year gap is the strongest habituation opportunity for a character whose only ADEQUATE dimension is habituation. Source reliability is low (GSAW as contested canon) but temporal coverage (0.7) is highest of any finding"
+
+  # === DISCRETION (10 items) ===
+
+  - topic: "Marriage/wife's death — emotional depth"
+    source: gaps.yaml
+    composite: 0.39
+    corpus_boost: 0.15
+    adjusted_composite: 0.54
+    verdict: DISCRETION
+    reason: "Max boost from 3 weak dimensions but low source reliability (0.4) for canonical limitations — the closest DISCRETION to the threshold; worth expanding §2 if natural"
+
+  - topic: "Theory of mind about Bob Ewell's escalation"
+    source: gaps.yaml
+    composite: 0.43
+    corpus_boost: 0.10
+    adjusted_composite: 0.53
+    verdict: DISCRETION
+    reason: "ToM + defense_mechanisms boost — the motivated ToM failure (choosing not to model the threat) is a genuinely interesting pattern but can be served by one sentence in §8 connecting the minimization to the attack"
+
+  - topic: "Emotional containment as organizing defense mechanism pattern"
+    source: gaps.yaml
+    composite: 0.42
+    corpus_boost: 0.10
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "Defense_mechanisms + habituation boost — same finding as all other biographies but Atticus's existing defense_mechanisms coverage is already RICH. The pattern is implicitly present across §2, §6, §7, §8, §16"
+
+  - topic: "Habituation to social hostility"
+    source: gaps.yaml
+    composite: 0.42
+    corpus_boost: 0.10
+    adjusted_composite: 0.52
+    verdict: DISCRETION
+    reason: "Habituation + defense_mechanisms boost — the primary habituation gap but low relationship_richness and network_density. The trajectory from trembling at the jail to joking about the spitting can be served by connecting existing material"
+
+  - topic: "Jem's broken arm — the cost Atticus could not prevent"
+    source: gaps.yaml
+    composite: 0.51
+    corpus_boost: 0.0
+    adjusted_composite: 0.51
+    verdict: DISCRETION
+    reason: "No corpus boost despite high contradiction depth (0.8) — the mockingbird principle's failure at home is a powerful insight that can be served by one paragraph in §16"
+
+  - topic: "Jack relationship — upgrade from include_if_inferrable"
+    source: gaps.yaml
+    composite: 0.39
+    corpus_boost: 0.10
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "ToM + relationships boost but moderate source reliability — GSAW provides material for a paragraph showing intellectual rapport and the choice-of-place contrast"
+
+  - topic: "Atticus's inner experience during the trial"
+    source: gaps.yaml
+    composite: 0.43
+    corpus_boost: 0.05
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "Defense_mechanisms boost only — high emotional diversity (moral injury) but speculative for a fictional character whose inner states are accessed only through Scout's narration"
+
+  - topic: "Calpurnia's ToM about Atticus"
+    source: gaps.yaml
+    composite: 0.37
+    corpus_boost: 0.10
+    adjusted_composite: 0.47
+    verdict: DISCRETION
+    reason: "ToM + relationships boost but very low source reliability (0.4) — canonical text provides almost no access to Calpurnia's private assessment of Atticus"
+
+  - topic: "Mockingbird principle as cognitive distortion"
+    source: gaps.yaml
+    composite: 0.38
+    corpus_boost: 0.05
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Defense_mechanisms boost — the self-sacrificial asymmetry is noted in §17 and can be connected to the attack consequences without a standalone addition"
+
+  - topic: "Judge Taylor relationship"
+    source: gaps.yaml
+    composite: 0.30
+    corpus_boost: 0.10
+    adjusted_composite: 0.40
+    verdict: DISCRETION
+    reason: "ToM + relationships boost raises it above OMIT — the deliberate appointment subtext is worth one sentence in §5 but not a passage"
+
+  # === OMIT (1 item) ===
+
+  - topic: "Atticus's reading habits and intellectual life"
+    source: gaps.yaml
+    composite: 0.27
+    corpus_boost: 0.0
+    adjusted_composite: 0.27
+    verdict: OMIT
+    reason: "Below threshold — no weak dimensions served, canonical text provides no material for Atticus's intellectual reading beyond law and newspapers"

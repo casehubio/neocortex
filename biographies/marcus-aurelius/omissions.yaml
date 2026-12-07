@@ -1,0 +1,40 @@
+# omissions.yaml — Author's manifest (revised — after first-pass incorporation)
+# Biography: Marcus Aurelius
+# 6 INCLUDE items incorporated; remaining omissions reflect revised scope
+
+omissions:
+  - topic: "Theriac/opium habituation trajectory"
+    reason: "§6 mentions theriac and §11 notes awareness of the trade-off. The habituation curve (increasing doses, diminishing clarity) is not traced explicitly. Source material is limited for internal dependency experience."
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Marcus's response to rumours about Faustina — internal processing"
+    reason: "§8 and §9 handle the rumours well — noting protectiveness, ambiguity, and the ToM gap about her grief. The specific question of whether he believed the rumours is addressed implicitly by his refusal to condemn or investigate."
+    dimensions_affected: [theory_of_mind, cognitive_distortions]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "The gap between belief and feeling as standalone treatment"
+    reason: "Now well-distributed across §4 (child death habituation), §7 (wisdom or defense), §9 (Faustina grief ToM), §11 (philosophy as defense), §12 (view from above), §15 (inner citadel). The tension IS the central theme — it doesn't need a standalone passage because it pervades the biography."
+    dimensions_affected: [cognitive_distortions, sub_thoughts, affect]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Marcus's moral reasoning about the gladiatorial games"
+    reason: "§4 notes private revulsion and public compliance. The moral reasoning about why he didn't abolish them is thin but sources are limited for his internal justification."
+    dimensions_affected: [moral_reasoning, cognitive_distortions, cultural_context]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Marcus's relationships with generals — Pompeianus specifically"
+    reason: "§6 describes military command approach. Pompeianus is documented but no specific interpersonal scenes survive beyond his marriage to Marcus's daughter. Limited extraction value without documented interactions."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Plague's psychological impact beyond administrative response"
+    reason: "§5 covers administrative response with implicit personal cost. §4 and §9 now handle grief processing more deeply. The plague's specific personal toll is obliquely referenced in the Meditations as 'occasions for acceptance.'"
+    dimensions_affected: [affect, moral_reasoning, habituation]
+    source_available: partial
+    author_recommendation: omit
