@@ -1,16 +1,16 @@
 package io.casehub.neocortex.cognitive.index;
 
 import io.casehub.neocortex.mindmap.CuriosityConfig;
-
 public record BehavioralDefaults(
         CuriosityConfig curiosity,
         TemporalFocusConfig temporalFocus,
         SocialCognitionDefaults socialCognition,
         CbrStrategyDefaults cbrStrategy,
-        HabitDefaults habitDefaults
+        HabitDefaults habitDefaults,
+        AffinityProfile affinityProfile
 ) {
     public static BehavioralDefaults empty() {
-        return new BehavioralDefaults(null, null, null, null, null);
+        return new BehavioralDefaults(null, null, null, null, null, null);
     }
 
     public BehavioralDefaults mergeWith(BehavioralDefaults derived) {
@@ -20,6 +20,7 @@ public record BehavioralDefaults(
                 temporalFocus != null ? temporalFocus : derived.temporalFocus(),
                 socialCognition != null ? socialCognition : derived.socialCognition(),
                 cbrStrategy != null ? cbrStrategy : derived.cbrStrategy(),
-                habitDefaults != null ? habitDefaults : derived.habitDefaults());
+                habitDefaults != null ? habitDefaults : derived.habitDefaults(),
+                affinityProfile != null ? affinityProfile : derived.affinityProfile());
     }
 }
