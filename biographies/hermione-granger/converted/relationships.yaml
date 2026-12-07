@@ -1,0 +1,1373 @@
+type: relationship
+entries:
+- id: person-hermione-granger
+  name: Hermione Granger
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  traits:
+  - Personable
+  properties:
+    fictional: 'True'
+    series: Harry Potter
+    mention_count: '12'
+    lifecycle.conceived: 1997 (Harry Potter series debut)
+    lifecycle.born: 1979~ (Muggle family; wizarding world)
+    lifecycle.nonstandard.achieved_equality: 1998~ (stood alongside Harry at the end,
+      equal in courage)
+  associations:
+  - entity_ref: fictional character
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Harry Potter series
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Achieve intellectual mastery and strategic knowledge acquisition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Earn social belonging and acceptance through competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid dismissal and rejection through intellectual superiority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ron
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Prioritize loyalty and friendship over personal safety and rational
+      judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Form deep, sustainable friendships based on mutual need and contribution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contribute meaningfully to collective success through intellectual
+      problem-solving
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Minerva McGonagall
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Solve the Chamber of Secrets crisis
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contribute meaningfully to collective success through intellectual
+      problem-solving
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect Muggle-born students from persecution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive and mitigate risks from blood status discrimination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve relationships and trust with Harry and friends
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate vulnerability through knowledge acquisition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain psychological equilibrium and sleep/health
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Preserve relationships and trust with Harry and friends
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Ministry of Magic
+    edge_type: enables
+    confidence: null
+  - entity_ref: Understand when rules serve justice versus when they obstruct it
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Act on moral conviction regardless of legal or institutional constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Save Buckbeak and Sirius Black from unjust execution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hagrid
+    edge_type: at
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: 'Habituation to rule-breaking (concept, 1 mentions, tier: gap-sweep)'
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Yule Ball
+    edge_type: participated
+    confidence: null
+  - entity_ref: library
+    edge_type: at
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: vulnerability and rejection cycle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: beauty as performance
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Bear witness to injustice through visible scarring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sleekeazy's Hair Potion
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Society for the Promotion of Elfish Welfare (S.P.E.W.)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual humility and recognize alternative ways of knowing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: paternalism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: at
+    confidence: null
+  - entity_ref: Coordinate tactical resistance operations with sophisticated security
+      protocols
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Support Harry Potter as leader despite not being in primary position
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual humility and recognize alternative ways of knowing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize loyalty and friendship over personal safety and rational
+      judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Coordinate tactical resistance operations with sophisticated security
+      protocols
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build trust with Luna Lovegood through shared combat experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acquire and prepare supplies for uncertain journey
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accumulate combat experience and tactical competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acquire and prepare supplies for uncertain journey
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety through structured inquiry and textual solutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and control emotional responses to Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Secure parental safety through memory modification
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure parental safety through memory modification
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain agency and control in wartime helplessness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Support Harry's war effort against Voldemort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop emotional self-sufficiency and internal processing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Choose agency over personal safety in service of larger good
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reverse memory modification and reunite with parents
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Voldemort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ron
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: the tent
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hold the group together through practical and emotional support
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual mastery and strategic knowledge acquisition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain sense of self and identity amid chaos
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand Ron's emotional needs and inner world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize mission commitment over personal relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the Deathly Hallows and their significance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acquire and prepare supplies for uncertain journey
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the hiding period
+    edge_type: participated
+    confidence: null
+  - entity_ref: Albus Dumbledore
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain cognitive function and resist interrogation under torture
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect Harry and Ron by withholding information about Gringotts vault
+      break-in
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Survive torture and escape captivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature of freedom and moral agency in house-elf context
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Bear witness to injustice through visible scarring
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ron
+    edge_type: shares-trauma-with
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: shares-trauma-with
+    confidence: null
+  - entity_ref: Malfoy Manor
+    edge_type: at
+    confidence: null
+  - entity_ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accumulate combat experience and tactical competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hold the group together through practical and emotional support
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate grief without emotional disruption
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ron
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Support Harry's war effort against Voldemort
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Choose agency over personal safety in service of larger good
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and control emotional responses to Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid being wrong or incompetent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Attachment theory
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Justice
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Knowledge as a weapon and shield
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Earn social belonging and acceptance through competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety through structured inquiry and textual solutions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: library
+    edge_type: pursues
+    confidence: null
+  - entity_ref: textual solution bias
+    edge_type: embodies
+    confidence: null
+  - entity_ref: competence-connection paradox
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Become indispensable through superior competence (goal, strategic,
+      mastery-and-competence)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual maturity integrating theory and experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend reliance on textual solutions for all problems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual maturity integrating theory and experience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lower defensive walls to reveal vulnerability to loved ones
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Muggle world
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: wizarding world
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: bathroom
+    edge_type: at
+    confidence: null
+  - entity_ref: Luna Lovegood
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hagrid
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: care/harm foundation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: S.P.E.W.
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: theory-of-mind failure
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: blood prejudice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mudblood
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Ministry of Magic
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Department of Magical Law Enforcement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: individual excellence vs. systemic change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and respect the actual desires of those affected by injustice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: intellectualisation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: sublimation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: reaction formation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Ron
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Horcrux hunt
+    edge_type: participated
+    confidence: null
+  - entity_ref: Dumbledore
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Complete formal education with N.E.W.T.s
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Combat social injustice through organized activism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure Ron's romantic commitment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate grief without emotional disruption
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mastery and prevent inadequacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: theory of mind
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Understand institutional systems and power structures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: institutional behaviour
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: competence insecurity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Understand and support Harry's emotional and behavioral patterns
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ron Weasley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Understand Ron's emotional needs and inner world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome limitations in emotional understanding across different personality
+      types
+    edge_type: pursues
+    confidence: null
+  - entity_ref: emotional logic
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Albus Dumbledore
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: manipulation by authority
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Process and reconcile betrayal by trusted authority figures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain faith in institutional authority and competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete formal education with N.E.W.T.s
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore order and predictability to life through rule-based systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance systemic change for marginalized magical beings through law
+      and policy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rise to senior leadership position in Department of Magical Law Enforcement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build stable family and intimate partnership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Determine whether systemic reform is possible within institutional
+      constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ministry of Magic
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: J.K. Rowling
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Choose and commit to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Choose and commit to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect loved ones from suffering by bearing burdens alone
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate the knowledge of personal moral capacity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hermione's parents
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hogwarts School of Witchcraft and Wizardry
+    edge_type: at
+    confidence: null
+  - entity_ref: wizarding world
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: memory modification of Hermione's parents
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Second Wizarding War
+    edge_type: participated
+    confidence: null
+  - entity_ref: Muggle world
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Knowledge as a weapon and shield
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Moral power and justice
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Fear of inadequacy and failure
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Muggle-born status
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Gender disparity (female devaluation)
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Pure-blood hierarchy
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Life's work of self-construction
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Achieve personal excellence to prove worth against prejudicial assumptions
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual mastery and strategic knowledge acquisition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Combat blood prejudice and discrimination against Muggle-borns
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage and mitigate existential fears through preparation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Stand as equal to peers despite systemic disadvantages
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome gender and social stereotypes in a male-dominated world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Private cost of achievement
+    edge_type: causes
+    confidence: null
+  - entity_ref: house-elves
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Society for the Promotion of Elfish Welfare (S.P.E.W.)
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Dumbledore's Army
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Ron
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Protect Muggle-born students from persecution
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Sirius Black
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Horcrux
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fred Weasley
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Colin Creevey
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Remus Lupin
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Nymphadora Tonks
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Muggle world
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: wizarding world
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: dungeon with fire
+    edge_type: at
+    confidence: null
+  - entity_ref: the Deathly Hallows
+    edge_type: pursues
+    confidence: null
+- id: person-j-k-rowling
+  name: J.K. Rowling
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 1965~
+  traits:
+  - Personable
+  properties:
+    role: author
+    notable_work: Harry Potter series
+    lifecycle.conceived: 1997 (Harry Potter series authorship begins)
+    lifecycle.nonstandard.published supplementary statements: 1998~ (clarifying whether
+      Hermione restored her parents' memories)
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: created-by
+    confidence: null
+- id: person-harry-potter
+  name: Harry Potter
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  traits:
+  - Personable
+  properties:
+    fictional: 'True'
+    series: Harry Potter
+    relationship_to_hermione: peer character
+    lifecycle.conceived: 1997 (Harry Potter series debut)
+    lifecycle.born: 1980~ (Great Britain)
+  associations:
+  - entity_ref: Harry Potter series
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Ron
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: at
+    confidence: null
+  - entity_ref: Support Harry Potter as leader despite not being in primary position
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the tent
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acquire and prepare supplies for uncertain journey
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the hiding period
+    edge_type: participated
+    confidence: null
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Horcrux hunt
+    edge_type: participated
+    confidence: null
+  - entity_ref: emotional logic
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Horcrux hunt
+    edge_type: participated
+    confidence: null
+  - entity_ref: Auror
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ron Weasley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Ron Weasley
+    edge_type: participated
+    confidence: null
+  - entity_ref: Hermione's parents
+    edge_type: protected-by
+    confidence: null
+  - entity_ref: Sirius Black
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Horcrux
+    edge_type: pursues
+    confidence: null
+- id: person-hermione-jean-granger
+  name: Hermione Jean Granger
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1979-09-19'
+  traits:
+  - Personable
+  properties:
+    birth_date: '1979-09-19'
+    nationality: British
+    role: witch
+    occupation: student
+    parents_type: Muggle dentists
+    lifecycle.born: '1979-09-19'
+    lifecycle.nonstandard.discovered-magical: 1990~ (received Hogwarts letter)
+    lifecycle.nonstandard.enrolled: 1991 (Platform Nine and Three-Quarters)
+  associations:
+  - entity_ref: Muggles
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: magical parentage
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: witch
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hogwarts letter
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Diagon Alley
+    edge_type: at
+    confidence: null
+  - entity_ref: Platform Nine and Three-Quarters
+    edge_type: at
+    confidence: null
+  - entity_ref: academic intensity / supplementary reading program
+    edge_type: participated
+    confidence: null
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate vulnerability through knowledge acquisition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and reframe her magical difference as gift
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection with Muggle parents despite worlds gap
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the gap between two worlds
+    edge_type: embodies
+    confidence: null
+- id: person-hermione-s-parents
+  name: Hermione's parents
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: '1979'
+  traits:
+  - Personable
+  properties:
+    occupation: dentists
+    nationality: British
+    type: Muggle
+    relationship_to_hermione: parents
+    lifecycle.nonstandard.birth-of-child: 1979-09-19 (Hermione born to two dentists)
+    lifecycle.nonstandard.separation: 1991 (Platform Nine and Three-Quarters farewell)
+    lifecycle.nonstandard.characterized: parents abandoned by Hermione in favor of
+      Harry's war
+    lifecycle.nonstandard.had memory modified: 1997~ (Hermione's protective measure,
+      they believed Hermione was not their daughter)
+    lifecycle.nonstandard.memory restored: 1998~ (Australia, after Second Wizarding
+      War)
+  associations:
+  - entity_ref: Hermione Jean Granger
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Muggles
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Diagon Alley
+    edge_type: at
+    confidence: null
+  - entity_ref: Platform Nine and Three-Quarters
+    edge_type: at
+    confidence: null
+  - entity_ref: Muggle world
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Hogwarts School of Witchcraft and Wizardry
+    edge_type: spatial
+    confidence: null
+  - entity_ref: wizarding world
+    edge_type: spatial
+    confidence: null
+- id: person-hogwarts-professor
+  name: Hogwarts professor
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1990~
+  traits:
+  - Personable
+  properties:
+    role: professor at Hogwarts
+    occupation: educator
+    task: delivered Hermione's acceptance letter
+    lifecycle.nonstandard.delivered-letter: 1990~ (explained to Hermione that she
+      was a witch)
+  associations:
+  - entity_ref: Hermione Jean Granger
+    edge_type: championed
+    confidence: null
+  - entity_ref: Hogwarts letter
+    edge_type: created-by
+    confidence: null
+  - entity_ref: witch
+    edge_type: taught-by
+    confidence: null
+- id: person-viktor-krum
+  name: Viktor Krum
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1994~
+  traits:
+  - Personable
+  properties:
+    nationality: Bulgarian
+    occupation: Quidditch star
+    role: Triwizard Tournament champion
+    interest: Hermione
+    lifecycle.nonstandard.arrived: 1994~ (Hogwarts for Triwizard Tournament)
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Yule Ball
+    edge_type: participated
+    confidence: null
+  - entity_ref: Triwizard Tournament
+    edge_type: participated
+    confidence: null
+  - entity_ref: Quidditch
+    edge_type: participated
+    confidence: null
+- id: person-ron
+  name: Ron
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: 0.1
+  valid_from: 1991~
+  traits:
+  - Personable
+  properties:
+    role: student, friend
+    occupation: student at Hogwarts
+    emotional_state_at_ball: furious
+    lifecycle.born: 1980~
+    lifecycle.nonstandard.confrontation: 1994~ (Yule Ball argument with Hermione)
+    lifecycle.nonstandard.hiding-period-began: 1997~ (lived in tent with Hermione
+      and Harry)
+    lifecycle.nonstandard.departure: 1997~ (left tent under locket's influence, hunger,
+      fear, and jealousy; said terrible things)
+    lifecycle.nonstandard.horcrux-destroyed: 1997~ (destroyed the locket Horcrux and
+      saved Harry from drowning)
+    lifecycle.nonstandard.return: 1997~ (returned weeks later; met with Hermione's
+      fury)
+    lifecycle.nonstandard.characterized: raised in family expressing love through
+      teasing and food
+    lifecycle.nonstandard.left: abandoned Hermione during mission
+    lifecycle.nonstandard.met-hermione: 1991~ (Hogwarts; beginning of seven-year emotional
+      cycle)
+    lifecycle.nonstandard.relationship-reconciliation: 1998~ (after seven years and
+      a war; breaking the vicious cycle)
+  associations:
+  - entity_ref: Yule Ball
+    edge_type: participated
+    confidence: null
+  - entity_ref: Achieve mutually complementary partnership with Ron
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hogwarts
+    edge_type: at
+    confidence: null
+  - entity_ref: Understand and control emotional responses to Ron
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: the tent
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acquire and prepare supplies for uncertain journey
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the hiding period
+    edge_type: participated
+    confidence: null
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ron's family
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Ron's brothers
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Develop emotional articulation and vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: vulnerability and rejection cycle
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: Build stable family and intimate partnership
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Auror
+    edge_type: participated
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: vulnerability and rejection cycle
+    edge_type: embodies
+    confidence: null
+- id: person-albus-dumbledore
+  name: Albus Dumbledore
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1881~
+  valid_until: 1997~
+  traits:
+  - Personable
+  properties:
+    role: deceased mentor, source of cryptic guidance
+    occupation: former headmaster
+    lifecycle.died: 1997~ (mentioned as having left cryptic bequests for Hermione
+      to decode)
+    lifecycle.born: 1881~ (Great Britain)
+  associations:
+  - entity_ref: manipulation by authority
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Hogwarts School of Witchcraft and Wizardry
+    edge_type: lives-at
+    confidence: null
+- id: person-ron-s-brothers
+  name: Ron's brothers
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.0
+    dominance: 0.5
+  traits:
+  - Personable
+  properties:
+    role: family members
+    relationship: siblings to Ron
+    characteristic: cast Ron in their shadow
+    lifecycle.nonstandard.characterized: brothers whose prominence casts Ron in shadow
+- id: person-luna-lovegood
+  name: Luna Lovegood
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: -0.3
+  valid_from: 1981~
+  traits:
+  - Personable
+  properties:
+    role: fellow student
+    occupation: witch, student
+    traits_attributed: '[''perceptive, non-rational'']'
+    lifecycle.born: 1981~
+  associations:
+  - entity_ref: Build trust with Luna Lovegood through shared combat experience
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Knowledge as a weapon and shield
+    edge_type: embodies
+    confidence: null
+- id: person-hagrid
+  name: Hagrid
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: -0.2
+  valid_from: 1960~
+  traits:
+  - Personable
+  properties:
+    role: mentor figure, keeper
+    occupation: game-keeper, educator
+    traits_attributed: '[''experiential wisdom'']'
+    lifecycle.born: 1960~
+  associations:
+  - entity_ref: Knowledge as a weapon and shield
+    edge_type: embodies
+    confidence: null
+- id: person-draco-malfoy
+  name: Draco Malfoy
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: 1991~
+  traits:
+  - Personable
+  properties:
+    role: student, antagonist
+    blood_status: pure-blood
+    nationality: British
+    notable_action: insulted Hermione with 'Mudblood' slur
+    lifecycle.nonstandard.insulted: 1992~ (called Hermione 'Mudblood')
+  associations:
+  - entity_ref: Mudblood
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: contradicts
+    confidence: null
+- id: person-dumbledore
+  name: Dumbledore
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.8
+  valid_from: 1991~
+  valid_until: 1997~
+  traits:
+  - Personable
+  properties:
+    role: headmaster, authority figure
+    significance: his death triggers Hermione's planning response
+    lifecycle.died: 1997~ (catalyst for Hermione's Horcrux hunt planning)
+  associations:
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: enabled
+    confidence: null
+  - entity_ref: the Astronomy Tower
+    edge_type: at
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: influenced-by
+    confidence: null
+- id: person-ginny
+  name: Ginny
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1991~
+  traits:
+  - Personable
+  properties:
+    role: minor character, close observer
+    emotional_awareness: capable of reading Hermione's signal regarding Ron
+    lifecycle.nonstandard.relationship-established: 1991~ (Hogwarts; becomes person
+      who can read Hermione's signals)
+  associations:
+  - entity_ref: Ron
+    edge_type: sibling-of
+    confidence: null
+- id: person-ron-weasley
+  name: Ron Weasley
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: 1980~
+  traits:
+  - Personable
+  properties:
+    role: friend, source of misunderstanding
+    occupation: student
+    emotional_insecurity_type: worth-based (am I needed?)
+    relationship_to_hermione: poorly understood by her despite being loved
+    lifecycle.born: 1980~ (Great Britain)
+    lifecycle.nonstandard.departed: 1998~ (Horcrux hunt; later returned)
+  associations:
+  - entity_ref: worth insecurity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Horcrux hunt
+    edge_type: participated
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+- id: person-minerva-mcgonagall
+  name: Minerva McGonagall
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: 1935~
+  traits:
+  - Personable
+  properties:
+    role: authority figure, trusted mentor
+    occupation: witch, educator, professor
+    relationship_to_hermione: implicitly trusted for years
+    lifecycle.born: 1935~ (Great Britain)
+  associations:
+  - entity_ref: Hogwarts School of Witchcraft and Wizardry
+    edge_type: lives-at
+    confidence: null
+- id: person-voldemort
+  name: Voldemort
+  properties:
+    role: dark wizard antagonist
+    significance: primary antagonist whose return Dumbledore claims and Umbridge suppresses
+    context: Harry Potter series
+  associations:
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: exemplifies
+    confidence: null
+- id: person-dolores-umbridge
+  name: Dolores Umbridge
+  properties:
+    role: Ministry bureaucrat and Hogwarts teacher
+    significance: authoritarian figure who suppresses truth about Voldemort's return
+      and bans practical Defence Against the Dark Arts instruction
+    methods: uses refined cruelty including a blood-quill for punishment
+    context: Catalyst for Hermione's formation of Dumbledore's Army
+  associations:
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: blocks
+    confidence: null
+- id: person-lavender-brown
+  name: Lavender Brown
+  properties:
+    role: Hogwarts student, Ron's romantic partner in sixth year
+    relationship_to_hermione: romantic rival, trigger for Hermione's jealousy and
+      loss of emotional control
+  associations:
+  - entity_ref: Understand and control emotional responses to Ron
+    edge_type: motivated-by
+    confidence: null
+- id: person-dobby
+  name: Dobby
+  properties:
+    role: house-elf
+    affiliation: Hogwarts
+    significance: Rescued Hermione, Harry, and Ron from Malfoy Manor; died in the
+      escape at Shell Cottage
+    character_arc: Freed by Harry Potter in second year; chose service and loyalty
+      over independence; died in service to friends
+  associations:
+  - entity_ref: Survive torture and escape captivity
+    edge_type: enables
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Ron
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Shell Cottage
+    edge_type: at
+    confidence: null
+- id: person-bellatrix-lestrange
+  name: Bellatrix Lestrange
+  properties:
+    role: Death Eater
+    affiliation: Voldemort's followers
+    significance: Tortured Hermione at Malfoy Manor; carved 'Mudblood' into Hermione's
+      forearm
+    character_archetype: Fanatical enforcer of blood prejudice
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: tortured
+    confidence: null
+  - entity_ref: Voldemort
+    edge_type: serves
+    confidence: null
+  - entity_ref: Ron
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: motivated-by
+    confidence: null
+- id: person-fred-weasley
+  name: Fred Weasley
+  properties:
+    description: Ron's older brother; member of the Weasley family
+    relationship_to_hermione: Friend through Ron; died during the Battle of Hogwarts
+    significance: His death is a source of grief that Hermione processes through supporting
+      Ron
+  associations:
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+  - entity_ref: Ron
+    edge_type: sibling-of
+    confidence: null
+- id: person-remus-lupin
+  name: Remus Lupin
+  properties:
+    description: Werewolf; former Hogwarts professor and member of the Order of the
+      Phoenix
+    relationship_to_hermione: Teacher and ally
+    significance: Dies during the Battle of Hogwarts
+  associations:
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+  - entity_ref: Nymphadora Tonks
+    edge_type: married-to
+    confidence: null
+- id: person-nymphadora-tonks
+  name: Nymphadora Tonks
+  properties:
+    description: Metamorphmagus; Auror and member of the Order of the Phoenix; wife
+      of Remus Lupin
+    relationship_to_hermione: Ally and fellow Order member
+    significance: Dies during the Battle of Hogwarts, often with Lupin
+  associations:
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+- id: person-colin-creevey
+  name: Colin Creevey
+  properties:
+    description: Muggle-born student at Hogwarts; devoted fan of Harry Potter
+    relationship_to_hermione: Peer; fellow Muggle-born student
+    significance: Dies during the Battle of Hogwarts defending the castle
+  associations:
+  - entity_ref: the Battle of Hogwarts
+    edge_type: participated
+    confidence: null
+- id: person-rose-granger-weasley
+  name: Rose Granger-Weasley
+  properties:
+    relationship: daughter of Hermione Granger and Ron Weasley
+    status: post-war generation
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: child-of
+    confidence: null
+- id: person-hugo-granger-weasley
+  name: Hugo Granger-Weasley
+  properties:
+    relationship: son of Hermione Granger and Ron Weasley
+    status: post-war generation
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: child-of
+    confidence: null
+- id: person-sirius-black
+  name: Sirius Black
+  properties:
+    description: Wrongfully imprisoned wizard and Harry Potter's godfather, subject
+      of unjust execution threat

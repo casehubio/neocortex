@@ -1,0 +1,157 @@
+type: organisation
+entries:
+- id: organisation-alabama-state-legislature
+  name: Alabama State Legislature
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: '1819'
+  traits:
+  - Organisational
+  properties:
+    jurisdiction: Alabama
+    type: legislative body
+    lifecycle.founded: 1819 (Alabama)
+- id: organisation-maycomb-tribune
+  name: Maycomb Tribune
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 1900~
+  traits:
+  - Organisational
+  properties:
+    type: newspaper
+    location: Maycomb
+    lifecycle.nonstandard.referenced: 1935~ (read aloud by Atticus to Scout)
+- id: organisation-first-purchase-church
+  name: First Purchase Church
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1850~
+  traits:
+  - Organisational
+  properties:
+    location: Maycomb
+    community: Black community
+    denomination: church congregation
+    role: community gathering place, moral center
+    lifecycle.founded: 1850~ (Black community institution in Maycomb)
+  associations:
+  - entity_ref: The Black Community
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: located-in
+    confidence: null
+  - entity_ref: The Black Community
+    edge_type: enables-autonomous-culture
+    confidence: null
+- id: organisation-the-black-community
+  name: The Black Community
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: -0.6
+  valid_from: 1800~
+  traits:
+  - Organisational
+  properties:
+    location: Maycomb
+    demographic: Black residents of Maycomb
+    institutions: First Purchase Church, family networks
+    relationship_to_Atticus: recognized him as ally but bounded ally
+    lifecycle.occurred: 1935~ (witnessed Atticus's defense in Robinson trial, courtroom
+      support)
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: First Purchase Church
+    edge_type: sustains-and-depends-on
+    confidence: null
+  - entity_ref: parallel institutions
+    edge_type: cultivates
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: forms-selective-alliance-with
+    confidence: null
+  - entity_ref: systemic powerlessness
+    edge_type: experiences-reinforcement-of
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: emotionally-activated-by
+    confidence: null
+  - entity_ref: internal community solidarity
+    edge_type: reinforces-commitment-to
+    confidence: null
+- id: organisation-maycomb-white-school
+  name: Maycomb White School
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1880~
+  traits:
+  - Organisational
+  properties:
+    location: Maycomb
+    demographic: white children
+    role: segregated educational institution
+    significance: marks boundary of Atticus's social integration
+    lifecycle.founded: 1880~ (segregated public education in Maycomb)
+- id: organisation-alabama-legislature
+  name: Alabama Legislature
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.0
+    dominance: 0.3
+  valid_from: '1819'
+  traits:
+  - Organisational
+  properties:
+    location: Alabama
+    role: state legislative body
+    representation: Atticus serves as representative from Maycomb
+    significance: source of Atticus's public standing and trust
+    lifecycle.founded: 1819 (Alabama state government)
+    lifecycle.occurred: 1930~ (Atticus elected as representative)
+- id: organisation-citizens-council
+  name: Citizens' Council
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  traits:
+  - Organisational
+  properties:
+    association: resistance to racial integration
+    historical_context: segregationist organization
+    lifecycle.nonstandard.attended: Atticus attended a Citizens' Council meeting
+  associations:
+  - entity_ref: racial integration
+    edge_type: blocks
+    confidence: null
+- id: organisation-the-missionary-society
+  name: The Missionary Society
+  properties:
+    description: A gathering of Maycomb's white women who express pious concern for
+      African tribes while treating their own Black neighbors with casual cruelty;
+      represents the hypocrisy and moral blindness of Maycomb society
+    composition: white women of Maycomb
+    moral_critique: embodiment of performative charity masking racism
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: located-in
+    confidence: null

@@ -1,0 +1,13 @@
+{
+  "nodes_mapped": 325,
+  "edges_mapped": 774,
+  "edges_specific": 63,
+  "edges_association": 711,
+  "edges_unattributable": 50,
+  "memories_mapped": 985,
+  "warnings": [
+    "Unknown subgraph_type: activity/event for node jail confrontation",
+    "Unknown subgraph_type: coping_mechanism for node internal emotional processing",
+    "Unknown subgraph_type: developmental_process for node hero-worship to complex understanding transition"
+  ]
+}

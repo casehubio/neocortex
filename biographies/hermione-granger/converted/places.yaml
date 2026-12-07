@@ -1,0 +1,186 @@
+type: place
+entries:
+- id: place-hogwarts
+  name: Hogwarts
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1990~
+  properties:
+    type: magical school
+    country: Britain
+  associations:
+  - entity_ref: Ministry of Magic
+    edge_type: conflicted-with
+    confidence: null
+  - entity_ref: Hogwarts professor
+    edge_type: spatial
+    confidence: null
+  - entity_ref: magical parentage
+    edge_type: embodies
+    confidence: null
+- id: place-diagon-alley
+  name: Diagon Alley
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.2
+  valid_from: '1991'
+  properties:
+    type: magical shopping district
+    country: Britain
+- id: place-platform-nine-and-three-quarters
+  name: Platform Nine and Three-Quarters
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1991'
+  properties:
+    type: magical train platform
+    location: King's Cross Station, London
+    country: Britain
+- id: place-library
+  name: library
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1991~
+  properties:
+    location: Hogwarts
+    significance: where Viktor Krum finds Hermione
+  associations:
+  - entity_ref: Manage anxiety through structured inquiry and textual solutions
+    edge_type: enables
+    confidence: null
+  - entity_ref: Sandwalk
+    edge_type: exemplifies
+    confidence: null
+- id: place-dungeon-with-fire
+  name: dungeon with fire
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: 1994~
+  properties:
+    location: Hogwarts
+    significance: metaphorical reference to Hermione's problem-solving abilities
+    challenge: logic puzzle in dangerous environment
+- id: place-the-tent
+  name: the tent
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: 1997~
+  valid_until: 1997~
+  properties:
+    description: mobile shelter, protected by enchantments
+    function: refuge and base camp
+- id: place-muggle-world
+  name: Muggle world
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.5
+  valid_from: 1979~
+  properties:
+    characteristics: non-magical, place where Hermione was 'strange'
+    contrast: opposite of wizarding world
+  associations:
+  - entity_ref: wizarding world
+    edge_type: contradicts
+    confidence: null
+- id: place-wizarding-world
+  name: wizarding world
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.1
+  valid_from: 1991~
+  properties:
+    characteristics: magical realm, place of Hermione's belonging
+    contrast: opposite of Muggle world
+- id: place-bathroom
+  name: bathroom
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1991~
+  properties:
+    function: private space for vulnerability
+    significance: place where Hermione cried, exposed her feelings
+- id: place-sandwalk
+  name: Sandwalk
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: -0.4
+    dominance: 0.3
+  valid_from: 1842~
+  properties:
+    function: analogue for Hermione's library, place of ordered thinking
+    reference: historical reference to Darwin's walking path
+  associations:
+  - entity_ref: Manage anxiety through structured inquiry and textual solutions
+    edge_type: exemplifies
+    confidence: null
+- id: place-hogwarts-school-of-witchcraft-and-wizardry
+  name: Hogwarts School of Witchcraft and Wizardry
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1000~
+  properties:
+    type_of_place: educational institution, castle
+    country: Great Britain
+    significance: setting for primary action, subject of Hermione's institutional
+      analysis
+  associations:
+  - entity_ref: wizarding world
+    edge_type: located-in
+    confidence: null
+- id: place-australia
+  name: Australia
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1997~
+  properties:
+    country: Australia
+    significance: location where Hermione's parents went after memory modification
+- id: place-the-astronomy-tower
+  name: the Astronomy Tower
+  properties:
+    location: Hogwarts
+    significance: site of Dumbledore's death at the hands of Snape, marking the end
+      of sixth year and the beginning of open war
+- id: place-malfoy-manor
+  name: Malfoy Manor
+  properties:
+    significance: Location where Hermione was captured and tortured by Bellatrix Lestrange
+    associated_characters: '[''Bellatrix Lestrange'', ''Draco Malfoy'']'
+    role_in_narrative: Site of torture and trauma
+- id: place-shell-cottage
+  name: Shell Cottage
+  properties:
+    significance: Location where Dobby died after the escape from Malfoy Manor
+    associated_events: '["Dobby''s death", ''aftermath of torture'']'
+    emotional_weight: Safe haven and site of grief

@@ -1,0 +1,2064 @@
+type: relationship
+entries:
+- id: person-harper-lee
+  name: Harper Lee
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1926'
+  traits:
+  - Personable
+  properties:
+    role: author
+    occupation: writer
+    lifecycle.published: 2015 (Go Set a Watchman)
+  associations:
+  - entity_ref: To Kill a Mockingbird
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Go Set a Watchman
+    edge_type: created-by
+    confidence: null
+  - entity_ref: artistic revisitation
+    edge_type: practices
+    confidence: null
+  - entity_ref: authorial agency in posthumous publication
+    edge_type: subject-of-ambiguity
+    confidence: null
+- id: person-atticus-finch
+  name: Atticus Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  valid_from: '1960'
+  traits:
+  - Personable
+  properties:
+    role: fictional character
+    occupation: lawyer
+    source: To Kill a Mockingbird and Go Set a Watchman
+    lifecycle.born: 1894~
+    lifecycle.occurred: 1935~ (defended Tom Robinson in trial)
+    lifecycle.nonstandard.first-introduced: 1960 (To Kill a Mockingbird)
+    lifecycle.nonstandard.reappeared: 2015 (Go Set a Watchman)
+    lifecycle.nonstandard.married: 1910~ (Mobile, Alabama)
+    lifecycle.nonstandard.widowed: 1930~ (wife died of heart attack)
+    lifecycle.nonstandard.raised children alone: 1930~ (single parenthood in 1930s
+      Alabama)
+    lifecycle.nonstandard.involved: 1935~ (Robinson case)
+    lifecycle.nonstandard.defended Tom Robinson: 1935~ (trial case)
+    lifecycle.nonstandard.elected: 1930~ (to the legislature)
+    lifecycle.nonstandard.revealed-skill: YYYY-02 (shot rabid dog on main street of
+      Maycomb)
+    lifecycle.nonstandard.attended: Citizens' Council meeting in Maycomb
+  associations:
+  - entity_ref: To Kill a Mockingbird
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: Go Set a Watchman
+    edge_type: depicted-in
+    confidence: null
+  - entity_ref: canonical text
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Pursue legal education and professional mastery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Serve and maintain obligation to one's community of origin
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge and transcend deterministic family-based social hierarchy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Alabama
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Atticus's wife
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Alexandra Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: emotional containment
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: emotional restraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: grief
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Raise children alone as a single parent
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and rationalize systemic failure through intellectual framing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist social pressure to remarry or accept feminine influence in
+      household
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain parental presence, attentiveness, and love despite grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Respect children's autonomy in processing grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: 'Atticus: Treat Calpurnia with genuine respect and dignity'
+    edge_type: pursues
+    confidence: null
+  - entity_ref: 'Atticus: Defend Black man''s right to justice in legal system'
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alexandra Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: The Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: systemic racial prejudice
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: treated-by
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Jeremy Atticus Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Alabama State Legislature
+    edge_type: participated
+    confidence: null
+  - entity_ref: the courts
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: conscience
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain personal moral integrity and consistency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend individual clients with legal integrity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Act according to conscience even when it conflicts with majority rule
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Model moral courage by defending racial equality despite social opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Serve the courts as an equalizer for all people
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach empathy through lived experience rather than abstract instruction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Act according to conscience even when it conflicts with majority rule
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept social consequences for defending Tom Robinson
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Construct an evidentially rigorous legal defense
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal integrity within moral constraints
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fulfill personal duty by delivering difficult news directly
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain engagement with unjust systems while resisting them
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Judge Taylor
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the legal system
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maycomb's Racial Order
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Prevent Tom Robinson's lynching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold moral authority through non-violent presence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Appeal to individual decency over collective malice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the jail
+    edge_type: at
+    confidence: null
+  - entity_ref: Advocate for Tom Robinson's appeal and trust in legal remedy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure the law is applied fairly and transparently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome systemic racial prejudice through reason and evidence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral composure in the face of defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Influence others through personal example rather than confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate competent legal advocacy for the defenseless
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: systemic racial prejudice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Helen Robinson
+    edge_type: participated
+    confidence: null
+  - entity_ref: Robinson home
+    edge_type: at
+    confidence: null
+  - entity_ref: trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: the legal system
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: procedural justice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: actual justice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fulfill personal duty by delivering difficult news directly
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold faith in the legal system despite systemic failures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and rationalize systemic failure through intellectual framing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robert E. Lee Ewell
+    edge_type: participated
+    confidence: null
+  - entity_ref: Raise children through reasoned dialogue and honest communication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate cognitive empathy as a moral discipline and decision-making
+      tool
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach empathy through lived experience rather than abstract instruction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish between person and position in moral judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Model moral courage by defending racial equality despite social opposition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: cognitive empathy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Robert E. Lee Ewell
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Mrs Dubose
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Arthur Radley
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alabama
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: reading ritual (Atticus and Scout)
+    edge_type: participated
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maycomb Tribune
+    edge_type: participated
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: embodies
+    confidence: null
+  - entity_ref: consistency
+    edge_type: embodies
+    confidence: null
+  - entity_ref: primacy of conscience
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain authentic self-expression
+    edge_type: enables
+    confidence: null
+  - entity_ref: Jeremy Atticus Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: Emotional regulation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Moral outrage
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Raise children through reasoned dialogue and honest communication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold transparency and truth in moral and legal matters
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure the law is applied fairly and transparently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal moral integrity and consistency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge and subvert Maycomb's racial hierarchy and social values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve integrity in relationships despite social pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find and nurture intellectual peers who share moral values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Acknowledge shared moral responsibility for systemic injustice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maudie Atkinson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: defended
+    confidence: null
+  - entity_ref: Acknowledge shared moral responsibility for systemic injustice
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: The Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Alabama Legislature
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain personal moral integrity and consistency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Influence others through personal example rather than confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Defend individual clients with legal integrity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold transparency and truth in moral and legal matters
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Raise children with moral character
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the experience of Black people in Maycomb
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Challenge structural racial injustice through systemic action
+    edge_type: blocks
+    confidence: null
+  - entity_ref: The Black Community
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maycomb's Racial Order
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Racial Justice
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: rabid dog
+    edge_type: participated
+    confidence: null
+  - entity_ref: One-Shot Finch
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: moral restraint
+    edge_type: embodies
+    confidence: null
+  - entity_ref: power and restraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Deploy power only when necessity demands, not when merely possible
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Deploy power only when necessity demands, not when merely possible
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach children to understand that gentleness is chosen, not imposed
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Ensure Jem's physical and emotional recovery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach children that the law cannot be bent without moral decay
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach children that the law cannot be bent without moral decay
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure Jem faces justice without special paternal protection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Balance moral rigidity with compassion for the vulnerable
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Heck Tate
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Mockingbird Principle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Stand against unjust mob pressure as an individual
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice moral humility and self-awareness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Absorb harm and suffering to shield others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the jail
+    edge_type: at
+    confidence: null
+  - entity_ref: Maudie Atkinson
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Citizens' Council
+    edge_type: participated
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: pursues
+    confidence: null
+  - entity_ref: procedural gradualism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Civil Rights movement
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Robert E. Lee Ewell
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Mrs Dubose
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Mayella Ewell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: participated
+    confidence: null
+  - entity_ref: Charles Baker Harris
+    edge_type: participated
+    confidence: null
+  - entity_ref: Reverend Sykes
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Alexandra Hancock
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: innocence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Calpurnia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Robinson
+    edge_type: championed
+    confidence: null
+  - entity_ref: morphine addiction
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: systemic racial prejudice
+    edge_type: confronts-and-is-defeated-by
+    confidence: null
+  - entity_ref: institutional injustice
+    edge_type: learns-hard-limits-of-action-against
+    confidence: null
+  - entity_ref: loss of faith in legal system
+    edge_type: undergoes
+    confidence: null
+  - entity_ref: moral education through lived example
+    edge_type: practices
+    confidence: null
+  - entity_ref: limits of individual ethics against institutional failure
+    edge_type: confronts-and-integrates
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: moral-education-through-example
+    confidence: null
+  - entity_ref: tension between personal integrity and familial protection
+    edge_type: underestimated-consequences-of
+    confidence: null
+  - entity_ref: moral authority through restraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: pedagogical method through example
+    edge_type: employs
+    confidence: null
+  - entity_ref: gap between private belief and public action
+    edge_type: embodies
+    confidence: null
+  - entity_ref: The Black Plague pamphlet
+    edge_type: conceals
+    confidence: null
+  - entity_ref: ritual as emotional stabilizer
+    edge_type: employs
+    confidence: null
+  - entity_ref: moral consistency across lifetime
+    edge_type: pursues-with-difficulty
+    confidence: null
+  - entity_ref: moral perspective-taking
+    edge_type: models
+    confidence: null
+  - entity_ref: legal theatre
+    edge_type: confronts
+    confidence: null
+  - entity_ref: moral scaffolding
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: models-moral-composure-for
+    confidence: null
+  - entity_ref: moral isolation
+    edge_type: experiences
+    confidence: null
+  - entity_ref: 'Atticus: Defend Black man''s right to justice in legal system'
+    edge_type: pursues
+    confidence: null
+  - entity_ref: hidden competence
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: perceived weakness as emboldening signal
+    edge_type: unintentionally-enables
+    confidence: null
+  - entity_ref: systemic inequality within individual respect
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: moral-social collision
+    edge_type: generates
+    confidence: null
+  - entity_ref: parental moral-protection gap
+    edge_type: fails-to-anticipate
+    confidence: null
+  - entity_ref: melancholic wisdom
+    edge_type: attains
+    confidence: null
+  - entity_ref: physical restraint as moral choice
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: paternal modeling
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: identity integration
+    edge_type: enables
+    confidence: null
+  - entity_ref: protective rage transformation
+    edge_type: models
+    confidence: null
+  - entity_ref: 'Scout: Develop awareness of social code-switching and identity complexity'
+    edge_type: enables
+    confidence: null
+  - entity_ref: hero-worship to complex understanding transition
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: moral restraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: models-restraint-and-complexity
+    confidence: null
+  - entity_ref: moral disillusionment
+    edge_type: causes
+    confidence: null
+  - entity_ref: institutional momentum
+    edge_type: challenged-by
+    confidence: null
+  - entity_ref: The Mockingbird Principle
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Mrs. Dubose
+    edge_type: models-cognitive-empathy-toward
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participates-in
+    confidence: null
+  - entity_ref: household moral equilibrium
+    edge_type: anchors
+    confidence: null
+  - entity_ref: the jail
+    edge_type: vigil-at
+    confidence: null
+  - entity_ref: moral agency limits
+    edge_type: confronts
+    confidence: null
+  - entity_ref: moral witnessing
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: innocence
+    edge_type: protects
+    confidence: null
+  - entity_ref: perspective-taking discipline
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: chemical dependence as crucible
+    edge_type: teaches-through
+    confidence: null
+  - entity_ref: deliberate cognitive defiance
+    edge_type: enacts
+    confidence: null
+  - entity_ref: dignity across social boundaries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: tradition versus conscience tension
+    edge_type: embodies
+    confidence: null
+  - entity_ref: heroic figure deconstruction
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: The Black Community
+    edge_type: moral-outsider-advocate-for
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: teaches
+    confidence: null
+  - entity_ref: moral presence
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: mob violence prevention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: systemic injustice
+    edge_type: blocks
+    confidence: null
+  - entity_ref: New York
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: conscience
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: systemic powerlessness
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: emotional restraint
+    edge_type: embodies
+    confidence: null
+  - entity_ref: mockingbird
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: The South
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: single parenthood
+    edge_type: embodies
+    confidence: null
+  - entity_ref: idolization and disillusionment cycle
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Maycomb White School
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Preserve discretion about personal capabilities within family
+    edge_type: pursues
+    confidence: null
+- id: person-jem-finch
+  name: Jem Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: -0.2
+    dominance: -0.1
+  valid_from: 1924~
+  traits:
+  - Personable
+  properties:
+    role: son
+    age_at_mother_death: six
+    father: Atticus Finch
+    sibling: Scout Finch
+    lifecycle.born: 1924~
+    lifecycle.nonstandard.mother died: 1930~ (age six)
+    lifecycle.nonstandard.learned-lesson: YYYY-02 (witnessed father's marksmanship,
+      gained new understanding of his character)
+  associations:
+  - entity_ref: Scout Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: grief
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Teach children to understand that gentleness is chosen, not imposed
+    edge_type: participates
+    confidence: null
+  - entity_ref: school
+    edge_type: at
+    confidence: null
+  - entity_ref: idolization and disillusionment cycle
+    edge_type: experiences
+    confidence: null
+  - entity_ref: moral scaffolding
+    edge_type: internalizes
+    confidence: null
+  - entity_ref: systemic racism through law
+    edge_type: gains-awareness-of
+    confidence: null
+  - entity_ref: moral practice through defiance
+    edge_type: engages-in
+    confidence: null
+  - entity_ref: vulnerability-empathy paradox
+    edge_type: embodies
+    confidence: null
+  - entity_ref: hidden mercy
+    edge_type: recognizes
+    confidence: null
+  - entity_ref: Arthur Radley
+    edge_type: protected-by
+    confidence: null
+  - entity_ref: jail confrontation
+    edge_type: participates-in
+    confidence: null
+  - entity_ref: Ewell's attack
+    edge_type: experiences
+    confidence: null
+  - entity_ref: embodied moral formation
+    edge_type: undergoes
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: earlier-to-grasp-moral-lesson
+    confidence: null
+  - entity_ref: moral disillusionment
+    edge_type: experiences
+    confidence: null
+  - entity_ref: binary moral thinking
+    edge_type: exemplifies-in-childhood
+    confidence: null
+  - entity_ref: nuanced moral realism
+    edge_type: develops-toward
+    confidence: null
+  - entity_ref: internal emotional processing
+    edge_type: employs-as-coping-mechanism
+    confidence: null
+  - entity_ref: Moral outrage
+    edge_type: validates-as-developmental-work
+    confidence: null
+  - entity_ref: hero-worship to complex understanding transition
+    edge_type: undergoes
+    confidence: null
+  - entity_ref: moral restraint
+    edge_type: learns-about
+    confidence: null
+  - entity_ref: integration of moral complexity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: grief as integrated emotion
+    edge_type: experiences
+    confidence: null
+  - entity_ref: Mrs. Dubose
+    edge_type: unintentionally-serves
+    confidence: null
+  - entity_ref: cognitive extraction pipeline
+    edge_type: learns-empathy-through
+    confidence: null
+  - entity_ref: schema reconstruction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: affective withdrawal
+    edge_type: experiences
+    confidence: null
+  - entity_ref: moral witnessing
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: perspective-taking discipline
+    edge_type: internalizes
+    confidence: null
+  - entity_ref: chemical dependence as crucible
+    edge_type: learns-through
+    confidence: null
+  - entity_ref: grief fragmentation within family
+    edge_type: exemplifies-active-processing
+    confidence: null
+  - entity_ref: children's moral clarity
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: systemic injustice
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: single parenthood
+    edge_type: experienced-through
+    confidence: null
+- id: person-scout-finch
+  name: Scout Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1928~
+  traits:
+  - Personable
+  properties:
+    role: daughter, narrator
+    age_at_mother_death: two
+    father: Atticus Finch
+    sibling: Jem Finch
+    narrative_perspective: first-person narrator
+    lifecycle.born: 1928~
+    lifecycle.nonstandard.mother died: 1930~ (age two)
+    lifecycle.nonstandard.witnessed Robinson trial: 1935~
+    lifecycle.nonstandard.learned-lesson: YYYY-02 (wanted to broadcast father's nickname
+      at school; instructed by Jem on discretion)
+  associations:
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: grief
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: 'Scout: Develop awareness of social code-switching and identity complexity'
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jeremy Atticus Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: First Purchase Church
+    edge_type: at
+    confidence: null
+  - entity_ref: Practice code-switching to navigate racial and social boundaries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Appeal to individual decency over collective malice
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Prevent Tom Robinson's lynching
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: Rescue and protect the Finch children from danger
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: colored balcony
+    edge_type: at
+    confidence: null
+  - entity_ref: Scout's physical confrontations over insults to Atticus
+    edge_type: participated
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: Raise children through reasoned dialogue and honest communication
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Teach children to understand that gentleness is chosen, not imposed
+    edge_type: participates
+    confidence: null
+  - entity_ref: school
+    edge_type: at
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Halloween pageant
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maycomb White School
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: participated
+    confidence: null
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: participated
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: cognitive empathy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: moral education through lived example
+    edge_type: internalizes-and-transcends
+    confidence: null
+  - entity_ref: idolization and disillusionment cycle
+    edge_type: experiences
+    confidence: null
+  - entity_ref: moral perspective-taking
+    edge_type: develops
+    confidence: null
+  - entity_ref: lived experience as moral teacher
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: social context navigation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: quiet heroism
+    edge_type: comes-to-recognize
+    confidence: null
+  - entity_ref: Arthur Radley
+    edge_type: protects
+    confidence: null
+  - entity_ref: protective mercy
+    edge_type: enacts
+    confidence: null
+  - entity_ref: dual-community navigation
+    edge_type: learns-about
+    confidence: null
+  - entity_ref: embodied moral formation
+    edge_type: undergoes
+    confidence: null
+  - entity_ref: double bind of restrained loyalty
+    edge_type: ensnared-by
+    confidence: null
+  - entity_ref: moral strength
+    edge_type: learns-about
+    confidence: null
+  - entity_ref: physical restraint as moral choice
+    edge_type: learns-about
+    confidence: null
+  - entity_ref: early independence
+    edge_type: develops
+    confidence: null
+  - entity_ref: childhood innocence fracturing
+    edge_type: experiences
+    confidence: null
+  - entity_ref: injustice as lived experience
+    edge_type: confronted-with
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: learns-moral-framework-from
+    confidence: null
+  - entity_ref: identity integration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral dissonance
+    edge_type: experiences
+    confidence: null
+  - entity_ref: protective rage transformation
+    edge_type: undergoes
+    confidence: null
+  - entity_ref: institutional momentum
+    edge_type: confronted-by
+    confidence: null
+  - entity_ref: the jail
+    edge_type: intervenes-at
+    confidence: null
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: calls-by-name
+    confidence: null
+  - entity_ref: moral witnessing
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: perspective-taking discipline
+    edge_type: internalizes
+    confidence: null
+  - entity_ref: grief fragmentation within family
+    edge_type: exemplifies-absorbed-processing
+    confidence: null
+  - entity_ref: disillusionment as crucible
+    edge_type: experiences
+    confidence: null
+  - entity_ref: children's moral clarity
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: emotional restraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: conscience
+    edge_type: influenced-by
+    confidence: null
+- id: person-atticus-s-wife
+  name: Atticus's wife
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: -0.6
+    dominance: -0.2
+  valid_from: 1890~
+  valid_until: 1930~
+  traits:
+  - Personable
+  properties:
+    role: mother, wife
+    family_origin: prominent family in Mobile
+    cause_of_death: heart attack
+    death_nature: sudden
+    children: '[''Jem Finch'', ''Scout Finch'']'
+    lifecycle.died: 1930~ (sudden heart attack)
+    lifecycle.nonstandard.married: 1910~ (Mobile, Alabama)
+  associations:
+  - entity_ref: Mobile
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Calpurnia
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: sudden heart attack
+    edge_type: died-from
+    confidence: null
+  - entity_ref: absent presence
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: unfulfilled maternal legacy
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: shaped-parenting-through-absence
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: exists-through-kept-photograph
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: exists-through-developmental-patterns
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lived-at
+    confidence: null
+  - entity_ref: grief
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: grief
+    edge_type: caused-by
+    confidence: null
+- id: person-alexandra-finch
+  name: Alexandra Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1890~
+  traits:
+  - Personable
+  properties:
+    role: sister
+    relation: Atticus's sister
+    concern: children's need for feminine influence
+    lifecycle.nonstandard.expressed concern: 1930~ (about children's upbringing after
+      mother's death)
+  associations:
+  - entity_ref: Resist social pressure to remarry or accept feminine influence in
+      household
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Preserve integrity in relationships despite social pressure
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Acknowledge shared moral responsibility for systemic injustice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: gender-role conflict
+    edge_type: introduces
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: concurrent-with
+    confidence: null
+- id: person-calpurnia
+  name: Calpurnia
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1930~
+  traits:
+  - Personable
+  properties:
+    role: cook, housekeeper, family anchor
+    race: Black
+    occupation: domestic worker
+    significance: emotional and domestic anchor for Finch family
+    lifecycle.nonstandard.joined household: 1930~ (became family's domestic anchor
+      after mother's death)
+  associations:
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Provide maternal care and structure to Finch children
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Educate Scout in literacy and moral development
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure permanent place within Finch family household
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain connection to Black community while serving Finch family
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice code-switching to navigate racial and social boundaries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Jeremy Atticus Finch
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: First Purchase Church
+    edge_type: at
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: teaches-identity-complexity-to
+    confidence: null
+  - entity_ref: moral scaffolding
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: code-switching and compartmentalization
+    edge_type: practices
+    confidence: null
+  - entity_ref: dual-community navigation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: surrogate motherhood through circumstance
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: systemic inequality within individual respect
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: teaching through lived example
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: mentors
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: mentors
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: enabled-development-of
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: stabilizes
+    confidence: null
+  - entity_ref: maternal substitution
+    edge_type: embodies
+    confidence: null
+  - entity_ref: dignity across social boundaries
+    edge_type: recipient-of
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: concurrent-with
+    confidence: null
+- id: person-tom-robinson
+  name: Tom Robinson
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: 1935~
+  valid_until: 1935~
+  traits:
+  - Personable
+  properties:
+    race: Black
+    charge: rape accusation
+    lifecycle.died: 1935~ (shot and killed while attempting to escape from Enfield
+      Prison Farm)
+    lifecycle.born: 1890~
+    lifecycle.occurred: 1935~ (trial in Maycomb courthouse)
+    lifecycle.destroyed: falsely accused, became victim of injustice
+    lifecycle.nonstandard.accused: 1935~ (Maycomb, rape charge)
+    lifecycle.nonstandard.defended: 1935~ (trial, Atticus as counsel)
+    lifecycle.nonstandard.tried: 1935~ (Robinson case in Maycomb)
+    lifecycle.nonstandard.convicted: 1935~ (jury verdict despite evidence of innocence)
+    lifecycle.nonstandard.helped_lonely_woman: act of kindness
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: the jail
+    edge_type: at
+    confidence: null
+  - entity_ref: Enfield Prison Farm
+    edge_type: at
+    confidence: null
+  - entity_ref: hope
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: appeal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: The Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: First Purchase Church
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Black Community
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Mockingbird Principle
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: innocence
+    edge_type: embodies
+    confidence: null
+  - entity_ref: the lonely woman
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: participated
+    confidence: null
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: participated
+    confidence: null
+  - entity_ref: loss of faith in legal system
+    edge_type: catalyzes
+    confidence: null
+  - entity_ref: systemic racial prejudice
+    edge_type: victimized-by
+    confidence: null
+  - entity_ref: false hope
+    edge_type: entrapped-by
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: psychological collapse
+    edge_type: experiences
+    confidence: null
+  - entity_ref: institutional momentum
+    edge_type: overwhelmed-by
+    confidence: null
+  - entity_ref: The Mockingbird Principle
+    edge_type: embodies
+    confidence: null
+  - entity_ref: the jail
+    edge_type: imprisoned-at
+    confidence: null
+  - entity_ref: loss of faith in legal system
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: occasion
+    confidence: null
+- id: person-jem
+  name: Jem
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 1920~
+  traits:
+  - Personable
+  properties:
+    relation: child of Atticus
+    age: adolescent
+    lifecycle.born: 1920~ (Maycomb)
+    lifecycle.nonstandard.experienced father's defense of Tom Robinson: 1935~ (Maycomb,
+      during trial)
+- id: person-mrs-dubose
+  name: Mrs. Dubose
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 1930~
+  traits:
+  - Personable
+  properties:
+    condition: morphine addiction
+    character: example of moral courage
+    lifecycle.nonstandard.exemplified moral courage: 1930~ (fighting morphine addiction)
+  associations:
+  - entity_ref: morphine addiction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: moral practice through defiance
+    edge_type: occasions
+    confidence: null
+  - entity_ref: morphine addiction
+    edge_type: struggles-with
+    confidence: null
+  - entity_ref: morphine withdrawal
+    edge_type: endures-during-reformation
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: unintentional service
+    edge_type: participates-in
+    confidence: null
+  - entity_ref: reframed courage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: cognitive empathy
+    edge_type: exemplary-subject-of
+    confidence: null
+  - entity_ref: withdrawal and recovery cycle
+    edge_type: experiences
+    confidence: null
+- id: person-helen-robinson
+  name: Helen Robinson
+  confidence_origin: STATED
+  pad:
+    pleasure: -1
+    arousal: 1
+    dominance: -1
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: spouse
+    relationship_to_tom_robinson: wife
+    lifecycle.nonstandard.informed_of_death: 1935~ (Atticus and sheriff delivered
+      news of Tom Robinson's death to her home)
+  associations:
+  - entity_ref: Robinson home
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: married-to
+    confidence: null
+- id: person-bob-ewell
+  name: Bob Ewell
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.3
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: accuser, antagonist
+    relationship_to_tom_robinson: accuser in trial
+    traits_noted: liar, abuser
+    lifecycle.nonstandard.testified: 1935~ (trial against Tom Robinson)
+    lifecycle.nonstandard.spat_upon_atticus: 1935~ (spat in Atticus's face on a Maycomb
+      street after trial)
+    lifecycle.nonstandard.mentioned: 1930s~ (Alabama, subject of Atticus's empathy
+      instruction)
+- id: person-the-sheriff
+  name: the sheriff
+  confidence_origin: STATED
+  pad:
+    pleasure: 0
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: UNKNOWN
+  traits:
+  - Personable
+  properties:
+    role: law enforcement
+    occupation: sheriff
+    lifecycle.nonstandard.accompanied_atticus: 1935~ (accompanied Atticus to Robinson
+      home to deliver death notification)
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Robinson home
+    edge_type: at
+    confidence: null
+- id: person-mrs-dubose-2
+  name: Mrs Dubose
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1930s
+  valid_until: 1930s
+  traits:
+  - Personable
+  properties:
+    role: neighbor
+    condition: morphine-addicted
+    social_status: recluse-adjacent
+    location: Alabama
+    lifecycle.died: 1930s~ (Alabama, shortly after Jem read to her during morphine
+      withdrawal)
+  associations:
+  - entity_ref: morphine addiction
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: morphine addiction
+    edge_type: embodies
+    confidence: null
+- id: person-boo-radley
+  name: Boo Radley
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 1930s
+  traits:
+  - Personable
+  properties:
+    role: recluse, neighbor
+    social_status: mysterious, isolated
+    location: Alabama
+    lifecycle.nonstandard.mentioned: 1930s~ (Alabama, subject of neighborhood fear
+      and Atticus's empathy instruction)
+    lifecycle.nonstandard.isolated_from_world: contact with world brings only pain
+- id: person-robinson
+  name: Robinson
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.8
+    dominance: -0.6
+  valid_from: 1930s
+  traits:
+  - Personable
+  properties:
+    role: defendant or plaintiff in legal case
+    location: Alabama
+    lifecycle.nonstandard.mentioned: 1930s~ (Alabama, subject of Robinson case legal
+      proceedings)
+  associations:
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+- id: person-jean-louise-finch-scout
+  name: Jean Louise Finch (Scout)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 1930~
+  traits:
+  - Personable
+  properties:
+    age_at_robinson_case: six years old
+    nickname: Scout
+    gender: female
+    relationship_to_atticus: younger child
+    lifecycle.born: 1930~
+    lifecycle.nonstandard.experienced: 1935~ (Robinson case begins when Scout is six
+      years old)
+  associations:
+  - entity_ref: Scout Finch
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Alexandra Hancock
+    edge_type: kinship
+    confidence: null
+  - entity_ref: reading ritual (Atticus and Scout)
+    edge_type: participated
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Southern femininity
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Maintain authentic self-expression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build emotional intimacy with father through shared reading
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be accepted by father as she naturally is
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fight injustice and defend father's honor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate cognitive empathy as a moral discipline and decision-making
+      tool
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: consistency
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: primacy of conscience
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: New York
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: See father as complicated human rather than idealized figure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Apply empathy principle to those who disappoint her
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish between person and position in moral judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mature moral vision through disillusionment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: See father as complicated human rather than idealized figure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: moral disillusionment
+    edge_type: experiences
+    confidence: null
+  - entity_ref: psychological exile
+    edge_type: pursues
+    confidence: null
+  - entity_ref: empathy principle
+    edge_type: internalizes
+    confidence: null
+  - entity_ref: moral vertigo
+    edge_type: experiences
+    confidence: null
+  - entity_ref: moral complexity
+    edge_type: achieves
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: New York
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Preserve moral idealism while accepting parental fallibility
+    edge_type: pursues
+    confidence: null
+- id: person-aunt-alexandra
+  name: Aunt Alexandra
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 1890~
+  traits:
+  - Personable
+  properties:
+    relationship_to_scout: aunt
+    values: Southern femininity, conformity, traditional gender roles
+    lifecycle.born: 1890~
+- id: person-jeremy-atticus-finch
+  name: Jeremy Atticus Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: 1920~
+  traits:
+  - Personable
+  properties:
+    age_at_trial: '12'
+    nickname: Jem
+    sibling: Scout
+    father: Atticus Finch
+    lifecycle.born: 1920~ (Maycomb, Alabama)
+    lifecycle.nonstandard.experienced moral disillusionment: 1935~ (Robinson trial
+      verdict)
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: First Purchase Church
+    edge_type: at
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Rescue and protect the Finch children from danger
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Maycomb County courthouse
+    edge_type: at
+    confidence: null
+  - entity_ref: Jem's destruction of Mrs Dubose's camellias
+    edge_type: participated
+    confidence: null
+  - entity_ref: Jem's reading sessions with Mrs Dubose
+    edge_type: participated
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Jem's mother
+    edge_type: child-of
+    confidence: null
+  - entity_ref: The Robinson case
+    edge_type: participated
+    confidence: null
+  - entity_ref: The trial
+    edge_type: participated
+    confidence: null
+  - entity_ref: Uphold faith in justice and moral absolutism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand the nature and sources of injustice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional autonomy and process trauma independently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Childhood hero worship
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Moral outrage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain human connection despite social isolation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Ensure Jem's physical and emotional recovery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Halloween pageant
+    edge_type: participated
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: participated
+    confidence: null
+  - entity_ref: Mrs Dubose
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: participated
+    confidence: null
+  - entity_ref: Finch household
+    edge_type: child-of
+    confidence: null
+- id: person-jem-s-mother
+  name: Jem's mother
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: -0.2
+    dominance: -0.1
+  valid_from: 1890~
+  valid_until: 1920~
+  traits:
+  - Personable
+  properties:
+    child: Jeremy Atticus Finch
+    status: deceased
+    lifecycle.died: 1920~ (before or around Jem's early childhood)
+- id: person-heck-tate
+  name: Heck Tate
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: YYYY
+  traits:
+  - Personable
+  properties:
+    role: sheriff of Maycomb
+    occupation: law enforcement
+    lifecycle.occurred: YYYY-02 (arrived with rifle to handle rabid dog, delegated
+      task to Atticus)
+  associations:
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: pragmatic moral relativism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: moral discretion in law enforcement
+    edge_type: practices
+    confidence: null
+  - entity_ref: protective deception
+    edge_type: employs
+    confidence: null
+  - entity_ref: Arthur Radley
+    edge_type: protects
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: moral_tension_with
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+- id: person-miss-maudie
+  name: Miss Maudie
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: YYYY
+  traits:
+  - Personable
+  properties:
+    role: community member, explainer of Atticus's past
+    relationship: neighbor or family friend
+    lifecycle.occurred: YYYY-02 (revealed Atticus's past marksmanship to children)
+    lifecycle.nonstandard.observed_atticus_statement: noted Atticus saying it was
+      sin to kill mockingbird
+- id: person-the-lonely-woman
+  name: the lonely woman
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: -0.2
+    dominance: -0.5
+  traits:
+  - Personable
+  properties:
+    role: beneficiary of Tom Robinson's kindness
+    status: implied vulnerability
+    lifecycle.nonstandard.received_help: Tom Robinson assisted her
+- id: person-dr-jack-finch
+  name: Dr Jack Finch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.0
+  traits:
+  - Personable
+  properties:
+    relationship: uncle of Jean Louise, supporter of Atticus
+    role: character
+    lifecycle.nonstandard.supported: appears to support moderation theory regarding
+      Atticus's Citizens' Council attendance
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Citizens' Council
+    edge_type: influenced-by
+    confidence: null
+- id: person-simon-finch
+  name: Simon Finch
+  properties:
+    era: colonial/early American period
+    occupations: '[''fur-trapper'', ''apothecary'']'
+    religion: Methodist
+    origin: England
+    achievements: '["established Simon''s Landing", ''founded Finch family settlement
+      in Alabama'']'
+  associations:
+  - entity_ref: Escape religious persecution and establish religious freedom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build self-sustaining economic security and establish landed wealth
+    edge_type: pursues
+    confidence: null
+  - entity_ref: England
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Simon's Landing
+    edge_type: created-by
+    confidence: null
+  - entity_ref: frontier opportunity and uncertainty
+    edge_type: encountered
+    confidence: null
+  - entity_ref: Alabama
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: created-by
+    confidence: null
+- id: person-john-hale-finch
+  name: John Hale Finch
+  properties:
+    relationship: Atticus Finch's older brother
+    education: medical school in Boston
+    era: late 19th/early 20th century
+  associations:
+  - entity_ref: Achieve intellectual achievement and education within family
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Boston
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: sibling-of
+    confidence: null
+- id: person-elder-mr-finch
+  name: Elder Mr Finch
+  properties:
+    relationship: Atticus Finch's father
+    characteristics: '[''moderate means'', ''quiet authority'']'
+    values: '[''educated'', ''literate'', ''Protestant'']'
+    era: mid-to-late 19th century
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: John Hale Finch
+    edge_type: parent-of
+    confidence: null
+- id: person-mayella-ewell
+  name: Mayella Ewell
+  properties:
+    role: alleged rape victim in Robinson case
+    family: daughter of Bob Ewell
+    social_status: lower-class white
+    injuries: right side of face, consistent with left-handed assailant
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+- id: person-judge-taylor
+  name: Judge Taylor
+  properties:
+    role: judicial authority in Maycomb County
+    action: appointed Atticus to defend Tom Robinson
+    significance: represents institutional legal structures
+- id: person-walter-cunningham-sr
+  name: Walter Cunningham Sr.
+  properties:
+    role: leader of lynch mob from Old Sarum
+    community: Old Sarum
+    relationship_to_Atticus: former legal client (entailment case)
+    relationship_to_Scout: father of Scout's schoolmate
+    moral_vulnerability: can be shamed into moral action through personal recognition
+  associations:
+  - entity_ref: mob mentality
+    edge_type: participated
+    confidence: null
+- id: person-dill
+  name: Dill
+  properties:
+    full_name: Charles Baker Harris (called Dill)
+    role: childhood friend of Scout and Jem
+    significance: present during jail-vigil confrontation and attack intervention
+- id: person-nathan-radley
+  name: Nathan Radley
+  properties:
+    relationship: Boo Radley's brother
+    role: antagonist to Boo's isolation
+    actions: cemented the knothole shut, cutting off Boo's anonymous communication
+      with the Finch children
+  associations:
+  - entity_ref: Maintain human connection despite social isolation
+    edge_type: blocks
+    confidence: null
+- id: person-stephanie-crawford
+  name: Stephanie Crawford
+  properties:
+    role: Maycomb resident and gossip
+    description: A woman in Maycomb who gossips about the Robinson case; represents
+      the spread of social criticism and speculation about Atticus's moral stance
+  associations:
+  - entity_ref: Robinson case
+    edge_type: participated
+    confidence: null
+- id: person-reverend-sykes
+  name: Reverend Sykes
+  properties:
+    role: religious leader at First Purchase Church
+    community: Black community in Maycomb
+    significance: mediates between Black community and white legal system
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: collaborated-with
+    confidence: null
+- id: person-reverend-sykes-2
+  name: Reverend Sykes
+  properties:
+    role: religious leader at First Purchase Church
+    community: Black community in Maycomb
+    significance: mediates between Black community and white legal system
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: collaborated-with
+    confidence: null

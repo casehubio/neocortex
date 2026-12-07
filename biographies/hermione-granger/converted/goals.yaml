@@ -1,0 +1,1115 @@
+type: goal
+entries:
+- id: goal-eliminate-vulnerability-through-knowledge-acquisition
+  name: Eliminate vulnerability through knowledge acquisition
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: If she could master the rules of this new world before she arrived
+    in it, no one could use her ignorance against her. The fear of being found out
+    — of being the wrong kind of witch, the kind without magical parents, the kind
+    who had to learn what others inherited — drove her academic intensity.
+  dependencies:
+  - ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Maintain psychological equilibrium and sleep/health
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Preserve relationships and trust with Harry and friends
+    edge_type: contradicts
+    confidence: null
+- id: goal-understand-and-reframe-her-magical-difference-as-gift
+  name: Understand and reframe her magical difference as gift
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She was not broken. She was magical. The reframing was so total
+    and so welcome that she seized it with both hands and never entirely let go.
+  dependencies:
+  - ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: contributes-to
+- id: goal-maintain-connection-with-muggle-parents-despite-worlds-gap
+  name: Maintain connection with Muggle parents despite worlds gap
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: They were losing their daughter to a world they could not enter...
+    She would notice it later — much later — when the gap between her two worlds became
+    a chasm she could not bridge without violence.
+- id: goal-earn-social-belonging-and-acceptance-through-competence
+  name: Earn social belonging and acceptance through competence
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She had tried to earn belonging through competence. The strategy
+    was designed to prevent isolation but produced exactly that outcome. By October
+    she had no friends.
+- id: goal-avoid-dismissal-and-rejection-through-intellectual-superiori
+  name: Avoid dismissal and rejection through intellectual superiority
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: The armour was knowledge, and she wore it the way some children
+    wear aggression — as a warning. If she was smarter than everyone, no one could
+    dismiss her.
+  associations:
+  - entity_ref: Earn social belonging and acceptance through competence
+    edge_type: contradicts
+    confidence: null
+- id: goal-form-deep-sustainable-friendships-based-on-mutual-need-and-c
+  name: Form deep, sustainable friendships based on mutual need and contribution
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The lie was the foundation of a friendship that would sustain all
+    three of them through seven years of escalating danger. The dynamic defined their
+    trio: Harry''s courage, Ron''s loyalty, and Hermione''s mind, each indispensable,
+    each insufficient alone.'
+  associations:
+  - entity_ref: Avoid dismissal and rejection through intellectual superiority
+    edge_type: contradicts
+    confidence: null
+- id: goal-contribute-meaningfully-to-collective-success-through-intell
+  name: Contribute meaningfully to collective success through intellectual problem-solving
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: She helped Harry and Ron navigate the protections guarding the Philosopher's
+    Stone — solving the logic puzzle that neither boy could have cracked.
+  dependencies:
+  - ref: Form deep, sustainable friendships based on mutual need and contribution
+    edge_type: contributes-to
+  - ref: Solve the Chamber of Secrets crisis
+    edge_type: contributes-to
+  - ref: Protect Muggle-born students from persecution
+    edge_type: contributes-to
+- id: goal-solve-the-chamber-of-secrets-crisis
+  name: Solve the Chamber of Secrets crisis
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She researched the Chamber of Secrets, identified the monster as
+    a Basilisk, deduced the method of its movement through the pipes, and was on her
+    way to tell Harry when she was petrified. Even in the moment of attack, she was
+    holding evidence.
+- id: goal-protect-muggle-born-students-from-persecution
+  name: Protect Muggle-born students from persecution
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'The attacks were directed at Muggle-born students — students like
+    her — and carried a message: you do not belong here. The graffiti was directed
+    at her as precisely as if her name had been written, suggesting personal investment
+    in preventing this discrimination.'
+  dependencies:
+  - ref: Solve the Chamber of Secrets crisis
+    edge_type: contributes-to
+- id: goal-survive-and-mitigate-risks-from-blood-status-discrimination
+  name: Survive and mitigate risks from blood status discrimination
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The year left her with a fear she had not carried before: that
+    her blood status made her a target regardless of her abilities. She could be the
+    smartest witch in her year and still be turned to stone for the accident of her
+    birth. The studying now carried a defensive edge it had not had before: she was
+    not merely learning to belong but learning to survive.'
+  associations:
+  - entity_ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-belong-in-the-wizarding-community-despite-muggle-born-status
+  name: Belong in the wizarding community despite Muggle-born status
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The message carried a weight of prejudice: you do not belong here.
+    The graffiti was directed at her as precisely as if her name had been written.
+    She was learning to belong — a goal that persisted even after the petrification
+    and the realization that knowledge alone is insufficient.'
+- id: goal-achieve-perfect-academic-mastery-and-never-abandon-a-course
+  name: Achieve perfect academic mastery and never abandon a course
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: She dropped [Divination], the first course she had ever abandoned.
+    The act of quitting was more traumatic than the overwork.
+  associations:
+  - entity_ref: Maintain psychological equilibrium and sleep/health
+    edge_type: contradicts
+    confidence: null
+- id: goal-understand-when-rules-serve-justice-versus-when-they-obstruc
+  name: Understand when rules serve justice versus when they obstruct it
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'The experience taught her something that no textbook could: that
+    rules existed to serve justice, and when they failed to serve justice, breaking
+    them was not disobedience but obligation.'
+  dependencies:
+  - ref: Act on moral conviction regardless of legal or institutional constraints
+    edge_type: requires
+- id: goal-act-on-moral-conviction-regardless-of-legal-or-institutional
+  name: Act on moral conviction regardless of legal or institutional constraints
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She would spend the next four years applying this lesson with increasing
+    boldness, each rule broken making the next one easier...By seventh year, she was
+    breaking into Gringotts under Polyjuice disguise, impersonating a Death Eater,
+    and riding a dragon out of a bank vault.
+- id: goal-save-buckbeak-and-sirius-black-from-unjust-execution
+  name: Save Buckbeak and Sirius Black from unjust execution
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: She went back in time, rescued Buckbeak, rescued Sirius, and broke
+    approximately a dozen laws in a single evening.
+  dependencies:
+  - ref: Preserve relationships and trust with Harry and friends
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Act on moral conviction regardless of legal or institutional constraints
+    edge_type: exemplifies
+    confidence: null
+- id: goal-maintain-psychological-equilibrium-and-sleep-health
+  name: Maintain psychological equilibrium and sleep/health
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: external
+  clarity: '0.8'
+  evidence_basis: She was not sleeping. She was not eating properly. She snapped at
+    her friends with a sharpness that alarmed them...The fear of missing knowledge...was
+    stronger than her awareness that she was destroying herself.
+- id: goal-preserve-relationships-and-trust-with-harry-and-friends
+  name: Preserve relationships and trust with Harry and friends
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The Time-Turner year revealed that the defense was unsustainable...the
+    attempt to do so was costing her the relationships and the health that made the
+    knowledge worth having. [She learns to] trust Harry's judgment over her own instinct.
+  dependencies:
+  - ref: Solve the Chamber of Secrets crisis
+    edge_type: contributes-to
+- id: goal-free-house-elves-from-bondage-through-direct-intervention
+  name: Free house-elves from bondage through direct intervention
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: She knitted hats and left them where elves would find them, hoping
+    to trick them into freedom. This strategy was paternalistic and rejected by the
+    house-elves themselves.
+  dependencies:
+  - ref: Achieve mutually complementary partnership with Ron
+    edge_type: enables
+  associations:
+  - entity_ref: paternalism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: paternalism
+    edge_type: blocked-by
+    confidence: null
+- id: goal-support-harry-potter-as-leader-despite-not-being-in-primary-
+  name: Support Harry Potter as leader despite not being in primary position
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The DA was also the first time Hermione placed herself in a subordinate
+    role voluntarily. Harry taught. She followed... She could read about a Patronus
+    Charm, but Harry had cast one against a hundred Dementors. The hierarchy was not
+    about intelligence; it was about a different kind of knowing, and Hermione was
+    honest enough to recognise the distinction even though it placed her in second
+    position.
+  dependencies:
+  - ref: Coordinate tactical resistance operations with sophisticated security protocols
+    edge_type: contributes-to
+- id: goal-develop-intellectual-humility-and-recognize-alternative-ways
+  name: Develop intellectual humility and recognize alternative ways of knowing
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'Luna believed in creatures no one had observed, trusted feelings
+    over evidence, and treated certainty as a limitation rather than a goal... The
+    shift came gradually, through shared danger rather than shared ideas... The evolution
+    from contempt to respect was a genuine theory-of-mind development: Hermione learned
+    to model a mind that worked differently from hers without dismissing it as defective.'
+  dependencies:
+  - ref: Build trust with Luna Lovegood through shared combat experience
+    edge_type: requires
+  associations:
+  - entity_ref: paternalism
+    edge_type: resulted-in
+    confidence: null
+- id: goal-prioritize-loyalty-and-friendship-over-personal-safety-and-r
+  name: Prioritize loyalty and friendship over personal safety and rational judgment
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Hermione followed Harry into danger she knew was a trap — she had
+    said so, explicitly, before they went — because friendship overrode caution, because
+    Harry needed her, because she could not let him go alone even when she knew he
+    was wrong... She was brilliant enough to see the danger and brave enough to walk
+    into it anyway, and the two qualities were not in harmony.
+  dependencies:
+  - ref: Support Harry Potter as leader despite not being in primary position
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Achieve intellectual mastery and strategic knowledge acquisition
+    edge_type: contradicts
+    confidence: null
+- id: goal-coordinate-tactical-resistance-operations-with-sophisticated
+  name: Coordinate tactical resistance operations with sophisticated security protocols
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'She planned the logistics: the meeting location (the Room of Requirement),
+    the recruitment strategy (carefully selected students she trusted), the communication
+    method (enchanted Galleon coins that transmitted meeting times), and the security
+    measures (a jinxed signup sheet that would mark any traitor)... running an underground
+    resistance cell with a tactical precision that would have impressed a wartime
+    intelligence officer.'
+  dependencies:
+  - ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: decomposes-into
+  - ref: Coordinate tactical resistance operations with sophisticated security protocols
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Hogwarts
+    edge_type: at
+    confidence: null
+- id: goal-resist-ministry-of-magic-s-suppression-of-truth-about-voldem
+  name: Resist Ministry of Magic's suppression of truth about Voldemort
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.58
+    dominance: 0.26
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Umbridge... punished students who spoke the truth about Voldemort's
+    return... Hermione proposed the formation of Dumbledore's Army — a secret student
+    group that would learn defensive magic from Harry, in defiance of Umbridge's ban.
+- id: goal-build-trust-with-luna-lovegood-through-shared-combat-experie
+  name: Build trust with Luna Lovegood through shared combat experience
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Luna fought beside Hermione at the Ministry, at the Astronomy Tower,
+    and at the Battle of Hogwarts, with a courage that did not depend on knowledge
+    and a calm that did not depend on preparation... By the final year, Hermione trusted
+    Luna in combat without reservation.
+- id: goal-acquire-and-prepare-supplies-for-uncertain-journey
+  name: Acquire and prepare supplies for uncertain journey
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She began carrying a small beaded bag that she had charmed with
+    an Undetectable Extension Charm — filling it with books, supplies, and equipment
+    for a journey she was not yet sure she would need to take.
+  dependencies:
+  - ref: Acquire and prepare supplies for uncertain journey
+    edge_type: contributes-to
+- id: goal-understand-and-control-emotional-responses-to-ron
+  name: Understand and control emotional responses to Ron
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Hermione, who had waited years for Ron to notice her, responded
+    with a jealousy she tried and failed to intellectualise... evidence that her emotional
+    life operated on different principles than her intellectual life, and that the
+    gap between the two was wider than she had believed.
+  dependencies:
+  - ref: Achieve mutually complementary partnership with Ron
+    edge_type: contributes-to
+- id: goal-secure-parental-safety-through-memory-modification
+  name: Secure parental safety through memory modification
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The logic was sound. The execution was flawless. The cost was annihilating...
+    She had to hold simultaneously the knowledge that she was doing the right thing
+    and the experience of doing something that felt like murder.
+  dependencies:
+  - ref: Secure parental safety through memory modification
+    edge_type: enables
+  associations:
+  - entity_ref: Develop emotional self-sufficiency and internal processing
+    edge_type: resulted-in
+    confidence: null
+- id: goal-maintain-agency-and-control-in-wartime-helplessness
+  name: Maintain agency and control in wartime helplessness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She could not control Voldemort, could not control the war, could
+    not control whether she or Harry or Ron would survive. But she could control this...
+    The act of doing something — of making a decision, executing a plan, taking action
+    — was itself a defense against the helplessness that threatened to paralyse her.
+- id: goal-support-harry-s-war-effort-against-voldemort
+  name: Support Harry's war effort against Voldemort
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She chose the wizarding world over the Muggle one, Harry's war over
+    her parents' safety, and she did it with a precision that concealed the magnitude
+    of the sacrifice from everyone except herself. Before leaving to join Harry on
+    the Horcrux hunt...
+  associations:
+  - entity_ref: Choose agency over personal safety in service of larger good
+    edge_type: exemplifies
+    confidence: null
+- id: goal-develop-emotional-self-sufficiency-and-internal-processing
+  name: Develop emotional self-sufficiency and internal processing
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: She told no one the full weight of what she had done... Neither
+    understood what it felt like to look at your mother and know that she would not
+    recognise you tomorrow. Hermione carried this alone, adding it to the growing
+    inventory of things she processed internally rather than shared — a pattern of
+    emotional self-sufficiency.
+  associations:
+  - entity_ref: Choose agency over personal safety in service of larger good
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-choose-agency-over-personal-safety-in-service-of-larger-good
+  name: Choose agency over personal safety in service of larger good
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She chose agency over safety, as she had been choosing since the
+    night with the troll, and the choice cost her everything she had not yet been
+    asked to give.
+  dependencies:
+  - ref: Support Harry's war effort against Voldemort
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Maintain agency and control in wartime helplessness
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-reverse-memory-modification-and-reunite-with-parents
+  name: Reverse memory modification and reunite with parents
+  confidence_origin: SPECULATED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: She could not guarantee she would survive to reverse it... implicit
+    in the conditional nature of the memory modification as a temporary protective
+    measure rather than permanent estrangement.
+  associations:
+  - entity_ref: Secure parental safety through memory modification
+    edge_type: succeeded-by
+    confidence: null
+- id: goal-hold-the-group-together-through-practical-and-emotional-supp
+  name: Hold the group together through practical and emotional support
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Hermione held the group together through logistics: she cooked,
+    she maintained the wards, she planned the moves, she kept the books.'
+  dependencies:
+  - ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: contributes-to
+- id: goal-prioritize-mission-commitment-over-personal-relationships
+  name: Prioritize mission commitment over personal relationships
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The choice was not a choice against Ron — it was a choice for the
+    mission, for the promise they had made, for the conviction that the war mattered
+    more than her personal devastation... duty over desire, commitment over comfort,
+    the abstract principle over the specific person.
+- id: goal-maintain-sense-of-self-and-identity-amid-chaos
+  name: Maintain sense of self and identity amid chaos
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: it was the activity that made her feel like herself when everything
+    else was stripping her identity away.
+- id: goal-understand-the-deathly-hallows-and-their-significance
+  name: Understand the Deathly Hallows and their significance
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: trying to understand what the Deathly Hallows were and whether they
+    mattered.
+  dependencies:
+  - ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: contributes-to
+  associations:
+  - entity_ref: the Deathly Hallows
+    edge_type: exemplifies
+    confidence: null
+- id: goal-maintain-cognitive-function-and-resist-interrogation-under-t
+  name: Maintain cognitive function and resist interrogation under torture
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Hermione 'did not break' under the Cruciatus Curse and 'lied under
+    torture — told Bellatrix the sword was a copy — and held the lie long enough for
+    Dobby the house-elf to rescue them.' She maintained 'cognitive function (the lie,
+    the strategy, the awareness that the lie must be consistent) while the body was
+    being destroyed.'
+  dependencies:
+  - ref: Protect Harry and Ron by withholding information about Gringotts vault break-in
+    edge_type: enables
+- id: goal-protect-harry-and-ron-by-withholding-information-about-gring
+  name: Protect Harry and Ron by withholding information about Gringotts vault break-in
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Bellatrix 'recognised the Sword of Gryffindor and concluded that
+    they had broken into her Gringotts vault.' Hermione resisted torture by lying
+    about the sword being a copy, protecting her companions' mission.
+  dependencies:
+  - ref: Survive torture and escape captivity
+    edge_type: contributes-to
+- id: goal-understand-the-nature-of-freedom-and-moral-agency-in-house-e
+  name: Understand the nature of freedom and moral agency in house-elf context
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: After witnessing Dobby's death, Hermione recognized that 'his freedom
+    did not look like what Hermione had pictured' and that she 'had been wrong about
+    what freedom meant.' She 'grieved for Dobby with an anguish that was partly for
+    him and partly for the inadequacy of her own understanding.' The distinction 'between
+    slavery and chosen loyalty — was one her moral framework had not accommodated.'
+  dependencies:
+  - ref: Free house-elves from bondage through direct intervention
+    edge_type: contributes-to
+- id: goal-bear-witness-to-injustice-through-visible-scarring
+  name: Bear witness to injustice through visible scarring
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: Hermione 'could have had it [the scar] removed by magical means,
+    but canonical sources suggest she kept it.' The inference is that 'the scar was
+    evidence. It was proof of what she had survived, proof of what the prejudice actually
+    meant when it was not an abstraction but a knife, and proof that the word had
+    not destroyed her.'
+  dependencies:
+  - ref: Understand the nature of freedom and moral agency in house-elf context
+    edge_type: contributes-to
+- id: goal-survive-torture-and-escape-captivity
+  name: Survive torture and escape captivity
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Hermione was tortured by Bellatrix but 'did not break' and 'held
+    the lie long enough for Dobby the house-elf to rescue them.' She survived the
+    ordeal and escaped.
+  associations:
+  - entity_ref: Bear witness to injustice through visible scarring
+    edge_type: resulted-in
+    confidence: null
+- id: goal-defeat-voldemort-and-restore-peace-to-the-wizarding-world
+  name: Defeat Voldemort and restore peace to the wizarding world
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The Battle of Hogwarts was the culmination of everything Hermione
+    had been preparing for since sixth year. She fought alongside Harry and Ron, destroying
+    a Horcrux, coordinating defences, demonstrating years of accumulated combat experience.
+  dependencies:
+  - ref: Acquire and prepare supplies for uncertain journey
+    edge_type: contributes-to
+  associations:
+  - entity_ref: the Battle of Hogwarts
+    edge_type: at
+    confidence: null
+  - entity_ref: the war
+    edge_type: exemplifies
+    confidence: null
+- id: goal-accumulate-combat-experience-and-tactical-competence
+  name: Accumulate combat experience and tactical competence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Hermione demonstrated 'tactical awareness that combined her book
+    knowledge with the combat experience she had accumulated over six years of irregular
+    warfare.' She destroyed a Horcrux and coordinated defences, showing deliberate
+    skill-building.
+  dependencies:
+  - ref: Acquire and prepare supplies for uncertain journey
+    edge_type: contributes-to
+  - ref: Defeat Voldemort and restore peace to the wizarding world
+    edge_type: contributes-to
+- id: goal-develop-emotional-articulation-and-vulnerability
+  name: Develop emotional articulation and vulnerability
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: Hermione, who had vocabulary for everything, could not understand
+    how someone could feel something strongly and not be able to name it—implicit
+    recognition of her own limitation in feeling expression
+- id: goal-achieve-mutually-complementary-partnership-with-ron
+  name: Achieve mutually complementary partnership with Ron
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The relationship worked, eventually, because it was built on complementarity
+    rather than similarity. Ron gave Hermione what she could not give herself: the
+    ability to laugh at the things she took too seriously, the permission to be wrong
+    without catastrophe'
+- id: goal-avoid-being-wrong-or-incompetent
+  name: Avoid being wrong or incompetent
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: Ron gave Hermione...the permission to be wrong without catastrophe—suggests
+    Hermione normally experiences wrongness as catastrophic
+- id: goal-manage-anxiety-through-structured-inquiry-and-textual-soluti
+  name: Manage anxiety through structured inquiry and textual solutions
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: When something frightened her, she went to the library. When something
+    confused her, she went to the library. When something hurt her, she went to the
+    library. The library was her Sandwalk — the place where anxiety was managed through
+    the ritual of structured inquiry.
+  dependencies:
+  - ref: Successfully execute the Horcrux hunt
+    edge_type: enables
+  - ref: Accumulate combat experience and tactical competence
+    edge_type: contributes-to
+  - ref: Acquire and prepare supplies for uncertain journey
+    edge_type: contributes-to
+- id: goal-develop-intellectual-maturity-integrating-theory-and-experie
+  name: Develop intellectual maturity integrating theory and experience
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Her intellectual evolution over seven years traced a recognisable
+    arc: from the girl who believed that knowing the textbook answer was sufficient,
+    through the dawning recognition that textbook answers did not address the situations
+    she actually faced, to the young woman who could integrate book knowledge with
+    experiential judgment and emerge with something more reliable than either alone.'
+  dependencies:
+  - ref: Transcend reliance on textual solutions for all problems
+    edge_type: enables
+- id: goal-transcend-reliance-on-textual-solutions-for-all-problems
+  name: Transcend reliance on textual solutions for all problems
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: It was the one puzzle for which the library had no answer... She
+    was becoming the kind of thinker who could hold a principle in one hand and an
+    exception in the other without dropping either.
+- id: goal-lower-defensive-walls-to-reveal-vulnerability-to-loved-ones
+  name: Lower defensive walls to reveal vulnerability to loved ones
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Ron loved her not because of her brilliance but despite it — or
+    rather, he loved the person underneath the brilliance, the person who cried in
+    bathrooms... The tragedy was that the brilliance was the wall she had built to
+    protect the person underneath, and she could not lower the wall without exposing
+    the vulnerability it was designed to conceal.
+- id: goal-combat-blood-prejudice-and-discrimination-against-muggle-bor
+  name: Combat blood prejudice and discrimination against Muggle-borns
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.75
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The prejudice against Muggle-born witches and wizards was an existential
+    threat to her identity... She fought this prejudice by being undeniably excellent.
+- id: goal-achieve-personal-excellence-to-prove-worth-against-prejudici
+  name: Achieve personal excellence to prove worth against prejudicial assumptions
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: She fought this prejudice by being undeniably excellent — by being
+    the best student in every class, the most reliable friend, the most capable fighter...
+    she was, by any measure, one of the most talented witches of her generation.
+  associations:
+  - entity_ref: Combat blood prejudice and discrimination against Muggle-borns
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-advance-systemic-change-for-marginalized-magical-beings-thro
+  name: Advance systemic change for marginalized magical beings through law and policy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.75
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She would eventually work at the Ministry of Magic, rising to a
+    senior position in the Department of Magical Law Enforcement, where she continued
+    her work on behalf of Muggle-borns and other marginalised magical beings.
+  dependencies:
+  - ref: Free house-elves from bondage through direct intervention
+    edge_type: enables
+  associations:
+  - entity_ref: Determine whether systemic reform is possible within institutional
+      constraints
+    edge_type: exemplifies
+    confidence: null
+- id: goal-understand-and-respect-the-actual-desires-of-those-affected-
+  name: Understand and respect the actual desires of those affected by injustice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.5
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: The collision between Hermione's moral certainty and the house-elves'
+    resistance was the most significant challenge to her ethical framework... justice
+    for others must begin with understanding what others actually want.
+  dependencies:
+  - ref: Free house-elves from bondage through direct intervention
+    edge_type: requires
+- id: goal-rise-to-senior-leadership-position-in-department-of-magical-
+  name: Rise to senior leadership position in Department of Magical Law Enforcement
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: She would eventually work at the Ministry of Magic, rising to a
+    senior position in the Department of Magical Law Enforcement.
+  dependencies:
+  - ref: Advance systemic change for marginalized magical beings through law and policy
+    edge_type: enables
+  associations:
+  - entity_ref: Determine whether systemic reform is possible within institutional
+      constraints
+    edge_type: occasion
+    confidence: null
+- id: goal-combat-social-injustice-through-organized-activism
+  name: Combat social injustice through organized activism
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Her anger at injustice became S.P.E.W... S.P.E.W. was a real moral
+    cause
+- id: goal-secure-ron-s-romantic-commitment
+  name: Secure Ron's romantic commitment
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: She wanted him; she criticised him. She needed him; she pushed him
+    away. She desired his attention; she punished him for giving it to someone else...
+    the more harshly she treated Ron, the more she cared
+- id: goal-successfully-execute-the-horcrux-hunt
+  name: Successfully execute the Horcrux hunt
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: responding to Dumbledore's death by planning the Horcrux hunt within
+    hours... Her grief at her parents' erasure became logistical competence during
+    the Horcrux hunt... the logistics were genuinely life-saving
+  dependencies:
+  - ref: Acquire and prepare supplies for uncertain journey
+    edge_type: contributes-to
+- id: goal-process-and-integrate-grief-without-emotional-disruption
+  name: Process and integrate grief without emotional disruption
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: When she was grieving, she planned... Her grief at her parents'
+    erasure became logistical competence during the Horcrux hunt... a way of feeling
+    without having to acknowledge the feeling
+  dependencies:
+  - ref: Hold the group together through practical and emotional support
+    edge_type: contributes-to
+- id: goal-achieve-mastery-and-prevent-inadequacy
+  name: Achieve mastery and prevent inadequacy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Her fear of inadequacy became academic excellence... responding
+    to social rejection by studying harder
+- id: goal-understand-institutional-systems-and-power-structures
+  name: Understand institutional systems and power structures
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'She was excellent at reading institutional behaviour: understanding
+    how Hogwarts operated, how the Ministry of Magic could be manipulated, how bureaucracies
+    responded to pressure.'
+- id: goal-understand-and-support-harry-s-emotional-and-behavioral-patt
+  name: Understand and support Harry's emotional and behavioral patterns
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Her readings of Harry were generally accurate. She understood his
+    guilt, his impulsiveness, his need to act even when action was premature. She
+    could predict when he would do something reckless and position herself to either
+    prevent it or accompany it.
+- id: goal-understand-ron-s-emotional-needs-and-inner-world
+  name: Understand Ron's emotional needs and inner world
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She could not model his insecurity because she did not share it.
+    She interpreted his jealousy as pettiness when it was existential fear, his anger
+    as hostility when it was frustrated love. Each misreading compounded the last,
+    because she could not revise her model without acknowledging that her intelligence
+    was insufficient for understanding the person she loved most.
+  dependencies:
+  - ref: Overcome limitations in emotional understanding across different personality
+      types
+    edge_type: contributes-to
+- id: goal-overcome-limitations-in-emotional-understanding-across-diffe
+  name: Overcome limitations in emotional understanding across different personality
+    types
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: She was poor at reading emotional states in people whose emotional
+    logic differed from her own. This pattern revealed the underlying architecture
+    of her psychology — a systematic blind spot in domains where emotion operates
+    differently than her own processing.
+- id: goal-maintain-faith-in-institutional-authority-and-competence
+  name: Maintain faith in institutional authority and competence
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: She trusted McGonagall and Dumbledore implicitly for years, extending
+    to them a faith in institutional competence that her own experience should have
+    undermined. When the manipulation became undeniable, Hermione processed it as
+    disappointment rather than betrayal — a cognitive frame that preserved her faith
+    in authority as a category while acknowledging imperfection.
+- id: goal-process-and-reconcile-betrayal-by-trusted-authority-figures
+  name: Process and reconcile betrayal by trusted authority figures
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: When Dumbledore's manipulation became undeniable in the final year,
+    Hermione processed it as disappointment rather than betrayal, suggesting an ongoing
+    effort to integrate this knowledge into her worldview.
+  associations:
+  - entity_ref: Dumbledore
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Maintain faith in institutional authority and competence
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-complete-formal-education-with-n-e-w-t-s
+  name: Complete formal education with N.E.W.T.s
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: she needed the N.E.W.T.s, needed the formal completion, needed the
+    evidence that she had done the thing properly
+  dependencies:
+  - ref: Restore order and predictability to life through rule-based systems
+    edge_type: contributes-to
+- id: goal-restore-order-and-predictability-to-life-through-rule-based-
+  name: Restore order and predictability to life through rule-based systems
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: If she could finish school, she could contain the chaos. If she
+    could earn the grades, she could prove that the world still operated by rules.
+    The discipline was both admirable and diagnostic — suggested that her need for
+    completion was not merely conscientiousness but a defense against the disorder
+    that the war had introduced into her life.
+- id: goal-build-stable-family-and-intimate-partnership
+  name: Build stable family and intimate partnership
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She married Ron. They had two children, Rose and Hugo. The marriage
+    was, by all canonical indications, functional and loving
+  dependencies:
+  - ref: Restore order and predictability to life through rule-based systems
+    edge_type: contributes-to
+- id: goal-determine-whether-systemic-reform-is-possible-within-institu
+  name: Determine whether systemic reform is possible within institutional constraints
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Whether working within the system was the most effective way to
+    change it or the most subtle way to be absorbed by it — was a question she would
+    spend her career answering
+- id: goal-choose-and-commit-to-the-wizarding-world
+  name: Choose and commit to the wizarding world
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She chose the wizarding world, comprehensively and irreversibly...
+    each term at Hogwarts pulling her further from the life her parents understood,
+    each crisis deepening her commitment to a world they could never enter.
+  dependencies:
+  - ref: Choose and commit to the wizarding world
+    edge_type: decomposes-into
+  - ref: Memory modification of parents to spare them knowledge of sacrifice
+    edge_type: requires
+- id: goal-protect-loved-ones-from-suffering-by-bearing-burdens-alone
+  name: Protect loved ones from suffering by bearing burdens alone
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: She took the harder path so that others could take the easier one...
+    carrying the weight herself was preferable to sharing it with people who could
+    not carry it safely. This was the pattern of her life compressed into a single
+    act.
+  dependencies:
+  - ref: Memory modification of parents to spare them knowledge of sacrifice
+    edge_type: decomposes-into
+- id: goal-memory-modification-of-parents-to-spare-them-knowledge-of-sa
+  name: Memory modification of parents to spare them knowledge of sacrifice
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: The memory modification of her parents was the most dramatic expression
+    of this choice... she had engineered deliberately, because carrying the weight
+    herself was preferable to sharing it with people who could not carry it safely.
+- id: goal-restore-parents-memories-and-reunite-after-the-war
+  name: Restore parents' memories and reunite after the war
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The inference — supported by Rowling's supplementary statements
+    — is that she found her parents in Australia after the war and restored their
+    memories.
+  associations:
+  - entity_ref: Second Wizarding War
+    edge_type: succeeded-by
+    confidence: null
+  - entity_ref: Australia
+    edge_type: at
+    confidence: null
+- id: goal-avoid-vulnerability-and-maintain-emotional-self-sufficiency
+  name: Avoid vulnerability and maintain emotional self-sufficiency
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She did not ask for recognition because recognition would have required
+    vulnerability, and vulnerability was the one thing she could not afford.
+  dependencies:
+  - ref: Achieve mutually complementary partnership with Ron
+    edge_type: blocks
+  - ref: vulnerability and rejection cycle
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Protect loved ones from suffering by bearing burdens alone
+    edge_type: motivates
+    confidence: null
+- id: goal-process-and-integrate-the-knowledge-of-personal-moral-capaci
+  name: Process and integrate the knowledge of personal moral capacity
+  confidence_origin: SPECULATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: She had proven to herself that she was capable of erasing the people
+    she loved most if the cause was important enough, and that knowledge — the knowledge
+    of what she could do — was itself a burden that no memory charm could lift...
+    and the living was the hardest part.
+  dependencies:
+  - ref: Memory modification of parents to spare them knowledge of sacrifice
+    edge_type: requires
+- id: goal-achieve-intellectual-mastery-and-strategic-knowledge-acquisi
+  name: Achieve intellectual mastery and strategic knowledge acquisition
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Her brightness was strategic: she used knowledge as a weapon, a
+    shield, and a bridge. She managed these fears through work, through preparation,
+    through the relentless acquisition of information that might, someday, be the
+    difference between survival and disaster.'
+  dependencies:
+  - ref: Stand as equal to peers despite systemic disadvantages
+    edge_type: contributes-to
+- id: goal-manage-and-mitigate-existential-fears-through-preparation
+  name: Manage and mitigate existential fears through preparation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.6
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: She was afraid of failure, afraid of inadequacy, afraid of the moment
+    when knowledge would not be enough. She managed these fears through work, through
+    preparation, through the relentless acquisition of information that might, someday,
+    be the difference between survival and disaster.
+  dependencies:
+  - ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: contributes-to
+- id: goal-stand-as-equal-to-peers-despite-systemic-disadvantages
+  name: Stand as equal to peers despite systemic disadvantages
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: she stood alongside Harry at the end, equal in courage if different
+    in kind, having earned through effort what others had been given by accident.
+    The achievement was real.
+- id: goal-overcome-gender-and-social-stereotypes-in-a-male-dominated-w
+  name: Overcome gender and social stereotypes in a male-dominated world
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Female in a world that valued male courage. She took every disadvantage
+    and converted it into evidence for the prosecution — proof that the categories
+    were wrong.

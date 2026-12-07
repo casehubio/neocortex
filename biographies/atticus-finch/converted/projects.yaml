@@ -1,0 +1,95 @@
+type: project
+entries:
+- id: project-to-kill-a-mockingbird
+  name: To Kill a Mockingbird
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '1960'
+  properties:
+    medium: novel
+    author: Harper Lee
+    status: completed
+    lifecycle.published: '1960'
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: moral crystallization
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Go Set a Watchman
+    edge_type: superseded-by-recontextualization
+    confidence: null
+  - entity_ref: dual-nature artifact
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: interpretive destabilization
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: canonical text
+    edge_type: becomes
+    confidence: null
+  - entity_ref: heroic figure deconstruction
+    edge_type: enables
+    confidence: null
+- id: project-go-set-a-watchman
+  name: Go Set a Watchman
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: '2015'
+  properties:
+    medium: novel
+    author: Harper Lee
+    status: completed
+    lifecycle.published: '2015'
+    lifecycle.conceived: drafted before To Kill a Mockingbird
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: To Kill a Mockingbird
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: idolization and disillusionment cycle
+    edge_type: embodies
+    confidence: null
+  - entity_ref: interpretive destabilization
+    edge_type: causes
+    confidence: null
+  - entity_ref: authorial agency in posthumous publication
+    edge_type: embodies
+    confidence: null
+  - entity_ref: manuscript dormancy
+    edge_type: experienced
+    confidence: null
+  - entity_ref: literary recontextualization
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: depicts-in
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: depicts-in
+    confidence: null
+- id: project-the-black-plague-pamphlet
+  name: The Black Plague pamphlet
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.7
+  properties:
+    medium: pamphlet
+    content: segregationist material
+    significance: catalyst for Jean Louise's disillusionment
+    lifecycle.nonstandard.discovered: found in Atticus's chair in Maycomb
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: created-by
+    confidence: null

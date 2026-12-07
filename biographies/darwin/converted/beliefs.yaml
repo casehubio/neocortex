@@ -1,0 +1,462 @@
+type: belief
+entries:
+- id: concept-theory-of-mind
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1831~
+  description: theory of mind
+- id: concept-hypervigilance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: '1831'
+  description: hypervigilance
+  associations:
+  - entity_ref: Understand and manage others' emotional states through behavioral
+      cues
+    edge_type: caused-by
+    confidence: null
+- id: concept-depression-and-suicidal-tendencies
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1805~
+  valid_until: '1865'
+  description: depression and suicidal tendencies
+- id: concept-genesis
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1831'
+  description: Genesis
+- id: concept-naval-protocol
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1831'
+  description: naval protocol
+- id: concept-father-son-wound
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1820~
+  description: father-son wound
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: influenced-by
+    confidence: null
+- id: concept-psychosomatic-illness-pattern
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 1830s~
+  description: psychosomatic illness pattern
+- id: concept-divergence-mechanism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 1844~
+  description: divergence (mechanism)
+  associations:
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: embodies
+    confidence: null
+- id: concept-geographical-distribution-of-species
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: 1844~
+  description: geographical distribution (of species)
+  associations:
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: contributes-to
+    confidence: null
+- id: concept-priority-anxiety
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.5
+  valid_from: 1844~
+  description: priority anxiety
+- id: concept-fantail-pigeons
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1850~
+  description: fantail pigeons
+- id: concept-pouter-pigeons
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1850~
+  description: pouter pigeons
+- id: concept-tumbler-pigeons
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1850~
+  description: tumbler pigeons
+- id: concept-domestic-selection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1850~
+  description: domestic selection
+- id: concept-religious-faith
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.8
+  valid_from: '1809'
+  valid_until: '1851-04-23'
+  description: religious faith
+  associations:
+  - entity_ref: agnosticism
+    edge_type: contradicts
+    confidence: null
+- id: concept-god
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.9
+  valid_from: '1851-04-23'
+  description: God
+  associations:
+  - entity_ref: religious faith
+    edge_type: embodies
+    confidence: null
+- id: concept-heaven
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: '1851-04-23'
+  description: heaven
+- id: concept-chronic-illness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1830~
+  description: Chronic illness
+  associations:
+  - entity_ref: Anxiety
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Down House
+    edge_type: at
+    confidence: null
+  - entity_ref: Intellectual work
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Cold-water treatments
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Darwin's daily routine
+    edge_type: motivated-by
+    confidence: null
+- id: concept-anxiety
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.5
+  valid_from: 1830~
+  description: Anxiety
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Intellectual work
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Down House
+    edge_type: at
+    confidence: null
+  - entity_ref: The Sandwalk
+    edge_type: enables
+    confidence: null
+  - entity_ref: Cold-water treatments
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Darwin's daily routine
+    edge_type: motivated-by
+    confidence: null
+- id: concept-placebo-effect
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.4
+  valid_from: 1850~
+  description: Placebo effect
+- id: concept-scarlet-fever
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.9
+    dominance: -0.9
+  valid_from: 1858-07-01~
+  description: scarlet fever
+  associations:
+  - entity_ref: Charles Waring Darwin
+    edge_type: caused-by
+    confidence: null
+- id: concept-palaeontology
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1700~
+  description: palaeontology
+  associations:
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: contributes-to
+    confidence: null
+- id: concept-embryology
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1750~
+  description: embryology
+  associations:
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: contributes-to
+    confidence: null
+- id: concept-genetics
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 1860~
+  description: genetics
+  associations:
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: contributes-to
+    confidence: null
+- id: concept-theory-of-natural-selection
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: '1859'
+  description: theory of natural selection
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: created-by
+    confidence: null
+- id: concept-dinosaur-concept
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1842~
+  description: dinosaur concept
+- id: concept-evolution-of-the-human-mind
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: '1858'
+  description: evolution of the human mind
+  associations:
+  - entity_ref: spiritual forces
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: Natural Selection
+    edge_type: contradicts
+    confidence: null
+- id: concept-spiritual-forces
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.2
+  valid_from: '1870'
+  description: spiritual forces
+- id: concept-agnosticism
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: '1869'
+  description: agnosticism
+- id: concept-geological-record
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: '1831'
+  description: geological record
+- id: concept-ichneumonidae-parasitic-wasps
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: '1856'
+  description: Ichneumonidae (parasitic wasps)
+  associations:
+  - entity_ref: the problem of suffering in nature
+    edge_type: exemplifies
+    confidence: null
+- id: concept-christianity
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: '1809'
+  description: Christianity
+- id: concept-the-problem-of-suffering-in-nature
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.5
+  valid_from: '1831'
+  description: the problem of suffering in nature
+  associations:
+  - entity_ref: Reconcile observed cruelty in nature with belief in a benevolent God
+    edge_type: exemplifies
+    confidence: null
+- id: concept-slavery
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: 1500~
+  description: slavery
+- id: concept-abolition
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.1
+  valid_from: 1700~
+  description: abolition
+- id: concept-darwin-s-moral-conviction-regarding-suffering
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.3
+  valid_from: '1833'
+  description: Darwin's moral conviction regarding suffering
+  associations:
+  - entity_ref: slavery
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: vivisection
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: abolition
+    edge_type: contributes-to
+    confidence: null
+- id: concept-human-evolution
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: 0.1
+  valid_from: '1871'
+  description: human evolution
+  associations:
+  - entity_ref: The Descent of Man
+    edge_type: embodied-in
+    confidence: null
+- id: concept-emotional-expression
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1872'
+  description: emotional expression
+  associations:
+  - entity_ref: The Expression of the Emotions in Man and Animals
+    edge_type: embodied-in
+    confidence: null
+- id: concept-religious-condemnation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: '1859'
+  description: religious condemnation
+- id: concept-fear-of-scandal-and-atheism-accusations
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.2
+  valid_from: '1859'
+  description: Fear of scandal and atheism accusations
+- id: concept-existential-terror
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: 0.1
+  valid_from: '1859'
+  description: Existential terror
+- id: concept-principle-of-cumulative-gradual-change
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.85
+    arousal: 0.6
+    dominance: 0.75
+  valid_from: '1859'
+  description: Principle of cumulative gradual change

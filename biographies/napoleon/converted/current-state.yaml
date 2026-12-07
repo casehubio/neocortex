@@ -1,0 +1,1069 @@
+type: current-state
+entries:
+- id: mood-0317
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during 1779-1793 (Corsican adolescence & early military):
+    Outsider status, passionate Corsican identity, intellectual hunger, but subordinate
+    military rank. High arousal from ambition and resentment; low dominance from actual
+    powerlessness; moderate pleasure from intellectual mastery through reading.'
+  timestamp: 1779-1793 (Corsican adolescence & early military)
+- id: mood-0318
+  mood:
+    pleasure: 0.68
+    arousal: 0.82
+    dominance: 0.75
+  recent_context: 'Mood during 1793-1804 (Rise to power: Siege of Toulon to Consulate):
+    Rapid ascent, military victories, increasing authority. High pleasure from achievement
+    and recognition; sustained high arousal from relentless work (18-hour days); dominance
+    grows as power consolidates. Peak psychological alignment of ambition with reality.'
+  timestamp: '1793-1804 (Rise to power: Siege of Toulon to Consulate)'
+- id: mood-0319
+  mood:
+    pleasure: 0.72
+    arousal: 0.68
+    dominance: 0.88
+  recent_context: 'Mood during 1804-1812 (Empire: Coronation to Russian invasion):
+    Absolute power achieved; extensive conquests (Austerlitz); continental mastery.
+    Pleasure sustained but increasingly hollow as external validation requirements
+    escalate. Arousal moderates slightly as power feels assured. Dominance peaks but
+    begins generating psychological brittleness.'
+  timestamp: '1804-1812 (Empire: Coronation to Russian invasion)'
+- id: mood-0320
+  mood:
+    pleasure: 0.25
+    arousal: 0.78
+    dominance: 0.35
+  recent_context: 'Mood during 1812-1814 (Collapse: Russian campaign to first abdication):
+    Military defeats accumulate; marshals refuse commitment; exile to Elba. Pleasure
+    plummets as invulnerability myth shatters. Arousal remains high (desperation,
+    final resistance). Dominance collapses as actual power evaporates—psychological
+    crisis.'
+  timestamp: '1812-1814 (Collapse: Russian campaign to first abdication)'
+- id: mood-0321
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.6
+  recent_context: 'Mood during 1814-1815 (Elba & Hundred Days): Devastating loss of
+    empire; exile produces suicidal ideation (poison attempt). Pleasure minimal but
+    briefly restored during Hundred Days gamble. High arousal from desperation and
+    final attempt at restoration. Dominance partially recovered through restored military
+    authority, but fragile.'
+  timestamp: 1814-1815 (Elba & Hundred Days)
+- id: mood-0322
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.15
+  recent_context: 'Mood during 1815-1821 (St. Helena exile): Total powerlessness;
+    isolated island captivity; grief over separation from son. Pleasure minimal; arousal
+    drops as options narrow. Dominance nearly eradicated; shift to retrospective narrative
+    construction (memoirs) as only available control mechanism.'
+  timestamp: 1815-1821 (St. Helena exile)
+- id: mood-0323
+  mood:
+    pleasure: 0.85
+    arousal: 0.9
+    dominance: 0.75
+  recent_context: 'Mood during 1793-1794 (Siege of Toulon): Rapid validation of superior
+    judgment; exceptional tactical execution; youth combined with authority; clear
+    feedback loop between risk and reward. High arousal from combat and advancement,
+    high pleasure from recognition, moderate dominance as a brigadier still subordinate
+    to larger command structure.'
+  timestamp: 1793-1794 (Siege of Toulon)
+- id: mood-0324
+  mood:
+    pleasure: 0.9
+    arousal: 0.85
+    dominance: 0.9
+  recent_context: 'Mood during 1796-1798 (Italian Campaign): Peak psychological state:
+    independent command, repeated victories, escalating territorial control, accumulation
+    of looted wealth, suppression of rivals, and establishment of personal authority.
+    High pleasure from mythmaking and troop devotion; high dominance from marginalising
+    the Directory; sustained arousal from continued risk-taking and tactical innovation.
+    Conviction of invincibility at zenith.'
+  timestamp: 1796-1798 (Italian Campaign)
+- id: mood-0325
+  mood:
+    pleasure: 0.7
+    arousal: 0.95
+    dominance: 0.85
+  recent_context: 'Mood during 1799 (Egypt & 18 Brumaire): Acute anxiety masked by
+    hyperactivity: Egyptian campaign stalling, reputation at risk, requires immediate
+    political action. High arousal from crisis and opportunistic seizure; pleasure
+    diminished by the need to construct political legitimacy rather than military
+    dominance; dominance reasserted through coup and narrative control. Transition
+    period with underlying fragility.'
+  timestamp: 1799 (Egypt & 18 Brumaire)
+- id: mood-0326
+  mood:
+    pleasure: 0.88
+    arousal: 0.7
+    dominance: 0.95
+  recent_context: 'Mood during 1800-1807 (Consul & Early Empire): Consolidation and
+    codification: Consulate and Napoleonic Code provide institutional backing for
+    personal authority; continued military victories (Austerlitz) validate strategic
+    superiority; dominance approaching absolute, arousal lower as power is now institutionalised
+    rather than contested. Pleasure sustained through sustained validation and unchallenged
+    authority.'
+  timestamp: 1800-1807 (Consul & Early Empire)
+- id: mood-0327
+  mood:
+    pleasure: 0.3
+    arousal: 0.95
+    dominance: 0.45
+  recent_context: 'Mood during 1812 (Russian Campaign): Catastrophic psychological
+    state: past strategies failing; massive armies consumed by logistical collapse
+    and Russian strategy; anchoring bias preventing strategic pivot; trapped in Moscow
+    as leverage evaporates. Very high arousal from crisis and desperation; pleasure
+    plummeting from loss of control; dominance severely eroded as subordinates and
+    allies perceive invulnerability myth collapsing. Defensive and rigid cognitive
+    response.'
+  timestamp: 1812 (Russian Campaign)
+- id: mood-0328
+  mood:
+    pleasure: 0.25
+    arousal: 0.65
+    dominance: 0.3
+  recent_context: 'Mood during 1813-1815 (Decline & Exile): Prolonged state of defensive
+    reaction: continued military campaigns increasingly futile; conviction of superiority
+    now contradicted by material reality; oscillation between attempts to restore
+    former dominance (Hundred Days) and acceptance of reduced circumstances. Low pleasure,
+    diminished dominance, moderate arousal as psychological investment shifts from
+    expansion to preservation and vindication narratives.'
+  timestamp: 1813-1815 (Decline & Exile)
+- id: mood-0329
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1796-1798 (Early marriage & Italian campaign): Newly
+    married to an intensely devoted but controlling husband; thrilled by his passion
+    but constrained by his demands for exclusive emotional availability; beginning
+    of affairs suggesting discomfort with subordination.'
+  timestamp: 1796-1798 (Early marriage & Italian campaign)
+- id: mood-0330
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1798-1804 (Hippolyte Charles affair & consolidation):
+    Navigating infidelity while maintaining her position; caught between Napoleon''s
+    explosive possessiveness and her own need for autonomy; anxious about discovery
+    and loss of status; coronation briefly restored validation.'
+  timestamp: 1798-1804 (Hippolyte Charles affair & consolidation)
+- id: mood-0331
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 1804-1809 (Empress to dismissed): Height of prestige
+    but increasing vulnerability as pressure for heir mounts; awareness of her replaceable
+    status despite tenderness shown; growing dread of divorce becoming inevitable;
+    helplessness against dynastic logic.'
+  timestamp: 1804-1809 (Empress to dismissed)
+- id: mood-0332
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 1809-1814 (Post-divorce & Malmaison): Paradoxical relief
+    mixed with profound loss; financial security but emotional abandonment; freedom
+    from possessive scrutiny but loss of identity as Empress; bittersweet knowledge
+    of Napoleon''s enduring but distant affection.'
+  timestamp: 1809-1814 (Post-divorce & Malmaison)
+- id: mood-0333
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1769-1799 (Pre-Consulship): Corsican outsider, military
+    rise, ideological ferment; high energy but subordinate position, contempt for
+    his father''s accommodation, driven by ambition but politically marginal'
+  timestamp: 1769-1799 (Pre-Consulship)
+- id: mood-0334
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during 1799-1804 (Consulship): Rapid consolidation of power,
+    18-hour work days, administrative triumph, reorganization of France; extraordinary
+    activation, control established, reform achieved, peak confidence'
+  timestamp: 1799-1804 (Consulship)
+- id: mood-0335
+  mood:
+    pleasure: 0.6
+    arousal: 0.95
+    dominance: 0.95
+  recent_context: 'Mood during 1804-1812 (Napoleonic Wars Ascendancy): Imperial coronation,
+    continental dominance, Spanish resistance beginning; sustained high activation
+    but early signs of overreach, pleasure tempered by mounting contradictions'
+  timestamp: 1804-1812 (Napoleonic Wars Ascendancy)
+- id: mood-0336
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1812-1814 (Collapse): Russia, Leipzig, abdication;
+    catastrophic loss of control masked by denial, high arousal from crisis but no
+    commensurate dominance, pleasure collapsed'
+  timestamp: 1812-1814 (Collapse)
+- id: mood-0337
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 1805-1811 (pre-invasion): Russia as a distant, manageable
+    strategic problem; Continental System enforcement maintaining illusion of control;
+    coalition building appears successful. Russia is a territory to be incorporated
+    into the European order Napoleon commands.'
+  timestamp: 1805-1811 (pre-invasion)
+- id: mood-0338
+  mood:
+    pleasure: 0.3
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during 1812 (invasion and campaign): Russia as an actively
+    resisting force; scorched earth strategy creates mounting anxiety; victories (Borodino)
+    fail to produce submission; supply lines collapse; space becomes oppressive. Dominance
+    erodes as Napoleon realizes his army cannot occupy and control simultaneously.'
+  timestamp: 1812 (invasion and campaign)
+- id: mood-0339
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during 1812-1813 (retreat and aftermath): Russia as existential
+    threat and historical rupture; the Grande Armée''s destruction signals systemic
+    failure; Russia''s survival despite invasion proves Napoleon''s model of conquest
+    incomplete; coalition forms against France. Russia shifts from conquered territory
+    to symbolic representation of Napoleon''s limits.'
+  timestamp: 1812-1813 (retreat and aftermath)
+- id: mood-0340
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1769-1793 (Corsica, pre-imperial): Managing household
+    survival, bearing and raising thirteen children, navigating poverty and uncertain
+    status. High arousal from material precarity and domestic demands; moderate dominance
+    as matriarch of her own household but subject to broader economic constraints;
+    pleasure tempered by scarcity and struggle.'
+  timestamp: 1769-1793 (Corsica, pre-imperial)
+- id: mood-0341
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1794-1815 (rise and peak of empire): Witness to son''s
+    unprecedented rise; material security achieved but lived with continued frugality
+    and skepticism. High arousal from witnessing empire''s volatility and demands;
+    low pleasure despite wealth—maintained Corsican simplicity; dominance further
+    constrained by imperial logic surrounding her, which contradicts her values.'
+  timestamp: 1794-1815 (rise and peak of empire)
+- id: mood-0342
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1815-1836 (post-Waterloo, old age): Empire collapsed;
+    Napoleon exiled; Letizia lived in Rome and died in 1836. Low pleasure from witnessing
+    son''s fall and separation; maintained emotional distance and financial caution;
+    dominance slightly elevated as eldest Bonaparte family figure, but arousal remains
+    high from instability and loss.'
+  timestamp: 1815-1836 (post-Waterloo, old age)
+- id: mood-0343
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 1805 (Austerlitz): Militarily defeated, humiliated
+    on the battlefield, yet mobilizing for continued resistance through diplomatic
+    channels'
+  timestamp: 1805 (Austerlitz)
+- id: mood-0344
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1810 (Marie Louise marriage): Attempting to manage
+    tension through dynastic alliance; oscillating between hope for stability and
+    anxiety about underlying contradictions'
+  timestamp: 1810 (Marie Louise marriage)
+- id: mood-0345
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1813 (Leipzig coalition): Vindicated by joining winning
+    coalition; arousal high due to military engagement, dominance restored through
+    collective action'
+  timestamp: 1813 (Leipzig coalition)
+- id: mood-0346
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1793-1795 (Early Paris command): Successfully suppresses
+    royalist uprising; gains rapid command and reversal of power hierarchy. High arousal
+    from achievement but dominance still contested (Directory controls overall authority).'
+  timestamp: 1793-1795 (Early Paris command)
+- id: mood-0347
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during 1796-1807 (Distant campaigns, issuing orders to Paris):
+    Ignores Directory orders; imagines swift return to Paris. High dominance through
+    strategic independence, but pleasure tempered by distance from seat of power.
+    Arousal maintained through defiance.'
+  timestamp: 1796-1807 (Distant campaigns, issuing orders to Paris)
+- id: mood-0348
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1812-1814 (Russian retreat and abdication approach):
+    Denial of disaster; feverish bulletins issued from retreating position. Low pleasure
+    from acknowledged losses; arousal from frantic attempts to maintain narrative
+    control; dominance collapsing as marshals refuse Paris defense.'
+  timestamp: 1812-1814 (Russian retreat and abdication approach)
+- id: mood-0349
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1815 (Hundred Days return to Paris): Manic energy;
+    rapid northward march; re-enters Tuileries. Very high arousal from resurrection
+    fantasy; pleasure provisional and brittle; dominance illusory—promised reforms
+    suggest insecurity.'
+  timestamp: 1815 (Hundred Days return to Paris)
+- id: mood-0350
+  mood:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.1
+  recent_context: 'Mood during 1815 (Post-Waterloo in Paris): Second abdication imminent.
+    Low across all dimensions; Paris becomes place of final acknowledgment of defeat.
+    Arousal reduced to resignation.'
+  timestamp: 1815 (Post-Waterloo in Paris)
+- id: mood-0351
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during 1812-early-invasion: Assembly and initial offensive
+    momentum; unprecedented scale and power; expectations of swift victory aligned
+    with historical precedent'
+  timestamp: 1812-early-invasion
+- id: mood-0352
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1812-mid-campaign: Pyrrhic victory at Borodino; supply
+    strain emerging; Russian refusal to capitulate; first signs that magnitude exceeds
+    control'
+  timestamp: 1812-mid-campaign
+- id: mood-0353
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during 1812-retreat: Catastrophic loss of cohesion; disease
+    and desertion accelerating; environment and enemy strategy overwhelming organizational
+    capacity; leadership denial amplifying demoralization'
+  timestamp: 1812-retreat
+- id: mood-0354
+  mood:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.8
+  recent_context: 'Mood during 1796-1797 (Italian Campaign): High arousal from combat
+    and rapid decision-making; strong pleasure from decisive victories and vindication
+    of contemned youth; dominance elevated as Directory''s attempts to constrain him
+    become routinely circumvented through military necessity and accumulated prestige.
+    Frustration with political overlords tempered by exhilaration of autonomous command.'
+  timestamp: 1796-1797 (Italian Campaign)
+- id: mood-0355
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1796-1797 (Italian campaign): Mixture of romantic intensity
+    (letters to Joséphine), professional vindication (military success against odds),
+    and exhilaration from defying authority. High arousal from combat and subordinates''
+    resistance; pleasure from proving capability; dominance from reshaping army culture
+    and circumventing Directory orders.'
+  timestamp: 1796-1797 (Italian campaign)
+- id: mood-0356
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1809-1814 (later references to Italy in context of
+    broader decline): Italy becomes a contested territory rather than a site of personal
+    transformation. Concerns about peace terms and loss of control. Emotional heaviness
+    from Joséphine separation unresolved.'
+  timestamp: 1809-1814 (later references to Italy in context of broader decline)
+- id: mood-0357
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1793 (Siege of Toulon - before appointment): Ambitious
+    young officer in Revolutionary chaos; uncertain position; seeking opportunity.
+    High arousal from instability, low dominance from lack of authority, moderate
+    pleasure from ideological alignment with Republic.'
+  timestamp: 1793 (Siege of Toulon - before appointment)
+- id: mood-0358
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1793 (Siege of Toulon - during assault): Direct command
+    of artillery; tactical execution unfolding successfully; rising influence within
+    the siege operation. High arousal from combat intensity, increasing dominance
+    from operational success, high pleasure from alignment of vision and execution.'
+  timestamp: 1793 (Siege of Toulon - during assault)
+- id: mood-0359
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 1793-1794 (Post-Toulon promotion): Brigadier general
+    at 24; conviction of superior vision crystallizing; rapid advancement secured.
+    High pleasure from status elevation and vindication, sustained arousal from expanded
+    responsibility, high dominance from external recognition of authority.'
+  timestamp: 1793-1794 (Post-Toulon promotion)
+- id: mood-0360
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1769-1778: Infancy in a recently annexed island; family
+    navigating new French sovereignty; exposure to Paoli''s revolutionary resistance
+    ethos and Letizia''s pragmatic adaptation'
+  timestamp: 1769-1778
+- id: mood-0361
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1778-1793: Adolescence and early manhood: internalization
+    of power-seizure necessity; garrison frustration; Corsica becoming increasingly
+    distant as career took precedence; ambivalence toward French vs. Corsican identity'
+  timestamp: 1778-1793
+- id: mood-0362
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during 1793-1815: Corsica recedes from lived experience but
+    remains symbolic; island becomes ideological touchstone for understanding national
+    conquest and personal destiny; family ties to Corsica maintained through Letizia'
+  timestamp: 1793-1815
+- id: mood-0363
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.1
+  recent_context: 'Mood during 1815-1836: Exile period: Corsica unreachable; Letizia''s
+    death severs last living connection to original chapter; Corsica becomes pure
+    memory and lost origin'
+  timestamp: 1815-1836
+- id: mood-0364
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1795-1799: The Directory maintains formal authority
+    over France but faces constant threats: economic instability, royalist insurrection,
+    and rising military commanders. Early optimism about post-revolutionary governance
+    is eroded by the realisation that institutional structures alone cannot stabilise
+    the nation.'
+  timestamp: 1795-1799
+- id: mood-0365
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1796-1797 (Italian Campaign): The Directory becomes
+    increasingly anxious as Napoleon''s military successes in Italy occur outside
+    its direct control. Despite initial relief at military victories, the Directory
+    experiences a loss of dominance—orders are ignored, resources are diverted, and
+    Napoleon acts as an independent actor rather than subordinate.'
+  timestamp: 1796-1797 (Italian Campaign)
+- id: mood-0366
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during 1798-1799 (Pre-Coup): The Directory''s authority visibly
+    collapses. It is blocked from maintaining order domestically while being contradicted
+    militarily. The organisation exists in a state of acute vulnerability, aware that
+    it has lost effective control but unable to restore it through its institutional
+    mechanisms alone.'
+  timestamp: 1798-1799 (Pre-Coup)
+- id: mood-0367
+  mood:
+    pleasure: 0.25
+    arousal: 0.75
+    dominance: 0.2
+  recent_context: 'Mood during 1810 (marriage negotiation and ceremony): Duty-bound
+    entry into marriage with a man framed as enemy; high cognitive and emotional activation
+    but constrained agency; Habsburg princess compelled by dynastic obligation'
+  timestamp: 1810 (marriage negotiation and ceremony)
+- id: mood-0368
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1811-1814 (motherhood and empire''s stability): Birth
+    of heir provided maternal purpose and improved relational warmth; dutiful affection
+    stabilized; awareness of empire''s fragility increasing'
+  timestamp: 1811-1814 (motherhood and empire's stability)
+- id: mood-0369
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.15
+  recent_context: 'Mood during 1814-1815 (empire collapse and separation): Rapid institutional
+    dissolution; return to Austria with son; caught between loyalty obligations and
+    national realignment; high distress, constrained choice'
+  timestamp: 1814-1815 (empire collapse and separation)
+- id: mood-0370
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during September-October 1812 (Moscow occupation): Initial
+    triumph at occupation rapidly eroded into confusion, then growing panic. High
+    arousal from strategic uncertainty; dominance declining as Tsar''s refusal to
+    negotiate became clear; pleasure collapsing as the burning city revealed the occupation
+    was hollow—a geographic fact without political meaning.'
+  timestamp: September-October 1812 (Moscow occupation)
+- id: mood-0371
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during October-November 1812 (retreat from Moscow): Acute
+    distress. Moscow transformed from symbol of conquest to symbol of miscalculation.
+    The city''s refusal (through Tsar''s agency) to capitulate triggered cognitive
+    crisis. Arousal maximal; dominance collapsing; pleasure near zero as the full
+    catastrophe of overcommitment became undeniable.'
+  timestamp: October-November 1812 (retreat from Moscow)
+- id: mood-0372
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during 1798-1799 (Napoleon''s Egyptian Campaign): Initial
+    triumph at the Pyramids; sense of historical grandeur through military conquest
+    and scholarly mission; high activation and perceived control over both military
+    and intellectual domains.'
+  timestamp: 1798-1799 (Napoleon's Egyptian Campaign)
+- id: mood-0373
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1799 (Post-Aboukir to Departure): Fleet destroyed,
+    strategic position deteriorating, 30,000 troops stranded; maintained arousal and
+    urgency but dominance collapsed; pleasure diminished by reality of entrapment
+    and failed ambition.'
+  timestamp: 1799 (Post-Aboukir to Departure)
+- id: mood-0374
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during October 1812 (retreat itself): Acute crisis: commanding
+    an army in collapse amid winter, starvation, and enemy harassment. Loss of control,
+    mounting horror at preventable deaths, desperation to preserve remaining forces
+    and maintain command authority.'
+  timestamp: October 1812 (retreat itself)
+- id: mood-0375
+  mood:
+    pleasure: 0.05
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1812-1814 (immediate aftermath): Shock and disorientation:
+    the myth of invincibility shattered. Rapid deterioration of alliance loyalty,
+    escalating military pressure, and the psychological weight of irreversible strategic
+    failure.'
+  timestamp: 1812-1814 (immediate aftermath)
+- id: mood-0376
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1815-1821 (St Helena exile): Rumination and sorrow:
+    confined, stripped of power, revisiting the retreat as a wound that never closed.
+    Memory of the retreat triggers profound grief rather than strategic analysis.'
+  timestamp: 1815-1821 (St Helena exile)
+- id: mood-0377
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.75
+  recent_context: 'Mood during 1793 (Siege of Toulon): Acute sense of purpose, tactical
+    engagement at high stakes, rapid elevation in status and military authority. High
+    arousal from combat proximity and decision-making urgency; high pleasure from
+    professional vindication and recognition; elevated dominance from being strategically
+    indispensable to the Revolutionary government.'
+  timestamp: 1793 (Siege of Toulon)
+- id: mood-0378
+  mood:
+    pleasure: 0.95
+    arousal: 0.85
+    dominance: 0.95
+  recent_context: 'Mood during 1805-12-02 (Battle of Austerlitz): During and immediately
+    after victory: extreme high arousal paired with absolute dominance and profound
+    satisfaction. The pleasure is not hedonistic but triumphalist—rooted in successful
+    execution and confirmation of strategic genius.'
+  timestamp: 1805-12-02 (Battle of Austerlitz)
+- id: mood-0379
+  mood:
+    pleasure: 0.88
+    arousal: 0.65
+    dominance: 0.92
+  recent_context: 'Mood during 1805-12-03 (Post-battle reflection): Following battlefield
+    tour: pleasure settles into deep, stable satisfaction. Arousal decreases as the
+    immediate contest ends, but dominance remains extremely high. The mood is one
+    of crystallized achievement rather than active conquest.'
+  timestamp: 1805-12-03 (Post-battle reflection)
+- id: mood-0380
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1811-1814: Early infancy as celebrated heir to the
+    empire; father''s tenderness; symbolic status as King of Rome; high arousal from
+    imperial expectations and parental attention'
+  timestamp: 1811-1814
+- id: mood-0381
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 1814-1815: Empire''s collapse; separation from father;
+    mother''s departure to Austria; profound loss and disorientation; helplessness
+    as a pawn in diplomatic realignment'
+  timestamp: 1814-1815
+- id: mood-0382
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.2
+  recent_context: 'Mood during 1815-1832: Childhood in Austria under Habsburg guardianship;
+    distant from French identity; named Franz Joseph II; constrained agency; longing
+    and uncertainty about paternal connection'
+  timestamp: 1815-1832
+- id: mood-0383
+  mood:
+    pleasure: 0.7
+    arousal: 0.95
+    dominance: 0.85
+  recent_context: 'Mood during 7 September 1812 (Battle of Borodino): Tactical field
+    control achieved; Grande Armée held ground against Russian resistance; perceived
+    as victory. High arousal from sustained combat intensity. Dominance reflects battlefield
+    tactical superiority despite heavy cost.'
+  timestamp: 7 September 1812 (Battle of Borodino)
+- id: mood-0384
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during October 1812 (Retreat): Strategic initiative inverted;
+    Grande Armée degraded by attrition, supply failure, and environmental hostility.
+    Arousal sustained by crisis conditions. Dominance collapsed as losses exceed replacement
+    capacity and terrain/climate become primary adversary.'
+  timestamp: October 1812 (Retreat)
+- id: mood-0385
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1815-1816 (arrival and early exile): Newly arrived
+    after military defeat; shock of confinement in remote location; loss of agency
+    and power; initial adjustment to permanent exile'
+  timestamp: 1815-1816 (arrival and early exile)
+- id: mood-0386
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.15
+  recent_context: 'Mood during 1816-1820 (mid-exile, reflective period): Emotional
+    processing of past through memory; weeping when recalling retreat; oscillation
+    between nostalgia and sorrow; some stabilization of exile routine'
+  timestamp: 1816-1820 (mid-exile, reflective period)
+- id: mood-0387
+  mood:
+    pleasure: 0.15
+    arousal: 0.5
+    dominance: 0.1
+  recent_context: 'Mood during 1820-1821 (final years, deteriorating relations): Increased
+    isolation and quarrelling with companions; physical and psychological decline;
+    frustration with confinement; interpersonal tension as primary emotional experience'
+  timestamp: 1820-1821 (final years, deteriorating relations)
+- id: mood-0388
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during 1798-1807 (Egyptian & Early Russian campaigns): Campaigns
+    actively underway; justification unnecessary due to momentum and external success.
+    High arousal from conquest, pleasure from victory, dominance from military authority.'
+  timestamp: 1798-1807 (Egyptian & Early Russian campaigns)
+- id: mood-0389
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1808-1812 (Spanish War & Later Russian campaign): Campaigns
+    encounter resistance and attrition; doubts begin to surface. Reinterpretation
+    efforts intensify as external validation wavers. Pleasure remains moderate but
+    arousal stays high due to defensive effort.'
+  timestamp: 1808-1812 (Spanish War & Later Russian campaign)
+- id: mood-0390
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1815+ (Post-Waterloo): Defeat and exile force intensive
+    reinterpretation. Low pleasure from loss, low dominance from powerlessness, but
+    continued high arousal from guilt management. Reinterpretation becomes primary
+    psychological task.'
+  timestamp: 1815+ (Post-Waterloo)
+- id: mood-0391
+  mood:
+    pleasure: 0.85
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during 1793-1804 (Toulon through Coronation): Feedback loop
+    functioning optimally—each risk-taking action produces decisive victory and self-validation;
+    ascending confidence and mastery'
+  timestamp: 1793-1804 (Toulon through Coronation)
+- id: mood-0392
+  mood:
+    pleasure: 0.7
+    arousal: 0.85
+    dominance: 0.85
+  recent_context: 'Mood during 1805-1812 (Austerlitz through Russian Campaign): Loop
+    still functioning but requiring escalation; victories no longer feel entirely
+    decisive; first whispers of doubt appear alongside continued dominance'
+  timestamp: 1805-1812 (Austerlitz through Russian Campaign)
+- id: mood-0393
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.3
+  recent_context: 'Mood during 1813-1815 (Leipzig through Waterloo): Feedback loop
+    shattered—risk-taking produces catastrophic defeat; validation mechanism completely
+    inverted; extreme arousal without pleasure or dominance creates psychological
+    crisis'
+  timestamp: 1813-1815 (Leipzig through Waterloo)
+- id: mood-0394
+  mood:
+    pleasure: 0.15
+    arousal: 0.4
+    dominance: 0.1
+  recent_context: 'Mood during 1815-1821 (Exile): Total loop collapse; unable to take
+    action, unable to validate identity through victory; reduced to narration of past
+    glories with no mechanism for present validation'
+  timestamp: 1815-1821 (Exile)
+- id: mood-0395
+  mood:
+    pleasure: 0.7
+    arousal: 0.95
+    dominance: 0.85
+  recent_context: 'Mood during 1799 (18 Brumaire coup): Active intervention in the
+    coup; exercised decisive political authority; rallied grenadiers; controlled the
+    Council chamber. High agency and consequence.'
+  timestamp: 1799 (18 Brumaire coup)
+- id: mood-0396
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1799-1804 (post-coup period): Championing Napoleon
+    while remaining in his shadow; political utility declining as Napoleon consolidates
+    sole power; unacknowledged sacrifice breeding resentment.'
+  timestamp: 1799-1804 (post-coup period)
+- id: mood-0397
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.3
+  recent_context: 'Mood during 1815-06-18 (Waterloo itself): High arousal from military
+    engagement, but dominance collapsing as the battle turns. Pleasure plummeting
+    as the feedback loop breaks—actions no longer validate genius but expose vulnerability.'
+  timestamp: 1815-06-18 (Waterloo itself)
+- id: mood-0398
+  mood:
+    pleasure: 0.0
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during 1815-06-19 onwards (immediate aftermath): Acute distress;
+    the narrative foundation has cracked. Arousal remains high from the existential
+    crisis, but dominance has inverted—events are now acting upon the agent rather
+    than the reverse.'
+  timestamp: 1815-06-19 onwards (immediate aftermath)
+- id: mood-0399
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.2
+  recent_context: 'Mood during 1815-06 to 1821 (exile and death): Resignation and
+    cognitive reconstruction. The reinterpretation of past campaigns becomes a melancholic
+    activity—recovering meaning from failure through retroactive narrative justification.'
+  timestamp: 1815-06 to 1821 (exile and death)
+- id: mood-0400
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1809-1810 (Divorce period): The Tuileries Palace as
+    site of Napoleon''s formal divorce: high emotional arousal from the dissolution
+    ceremony, low pleasure from the severing of intimacy, moderate dominance as the
+    palace is stage for state power overriding personal will.'
+  timestamp: 1809-1810 (Divorce period)
+- id: mood-0401
+  mood:
+    pleasure: 0.7
+    arousal: 0.85
+    dominance: 0.9
+  recent_context: 'Mood during 1796-1804 (Rise and Consulate): Rapid consolidation
+    of power; brothers positioned as instruments of expanding authority; high confidence
+    in personal capability to orchestrate family and state simultaneously.'
+  timestamp: 1796-1804 (Rise and Consulate)
+- id: mood-0402
+  mood:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.85
+  recent_context: 'Mood during 1804-1810 (Empire establishment): Active installation
+    of brothers as satellite rulers (Joseph in Naples/Spain, Louis in Holland, Jérôme
+    in Westphalia); some frustration emerging as brothers display independent judgment;
+    dominance remains high but requires increasing active enforcement.'
+  timestamp: 1804-1810 (Empire establishment)
+- id: mood-0403
+  mood:
+    pleasure: 0.3
+    arousal: 0.65
+    dominance: 0.5
+  recent_context: 'Mood during 1810-1815 (Decline and restoration): Brothers'' defections
+    and failures (Louis''s refusal to enforce Continental System, Jérôme''s military
+    incompetence, Joseph''s cautious politics) undermine the extension-of-authority
+    model; shift from confident orchestration to reactive damage control.'
+  timestamp: 1810-1815 (Decline and restoration)
+- id: mood-0404
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.95
+  recent_context: 'Mood during 1804-1812 (Ascendancy to peak power): Confidence in
+    absolute control masks underlying hypervigilance; each loyalty confirmation temporarily
+    resolves anxiety but reinforces the need for constant reassurance. High dominance
+    sustains the illusion that betrayals are externalities rather than systematic
+    outcomes.'
+  timestamp: 1804-1812 (Ascendancy to peak power)
+- id: mood-0405
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1812-1815 (Reversals and exile): Cascading betrayals
+    (Murat, Bernadotte, Talleyrand''s earlier conspiracies) trigger acute distress,
+    but the defensive refusal to extract systemic lessons prevents adaptive response.
+    Arousal peaks as the gap between myth and reality widens; dominance collapses
+    but no learning occurs—only blame externalization.'
+  timestamp: 1812-1815 (Reversals and exile)
+- id: mood-0406
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during 1815-1821 (St. Helena): Imprisonment paradoxically
+    reduces situational vigilance triggers but hardens the refusal to reintegrate:
+    the narrative shifts to martyrdom and historical vindication rather than introspection.
+    Minimal arousal from new betrayal threats; dominance further eroded but no corresponding
+    epistemic humility.'
+  timestamp: 1815-1821 (St. Helena)
+- id: mood-0407
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during campaign-planning-phase: High confidence in military
+    superiority and strategic vision; arousal from impending decisive action; dominance
+    from commanding vast forces and resources'
+  timestamp: campaign-planning-phase
+- id: mood-0408
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during campaign-execution-vs-resistance: Pleasure diminished
+    by unexpected Russian resistance and terrain challenges; arousal intensified by
+    mounting operational pressure; dominance eroded as adversary refuses decisive
+    engagement'
+  timestamp: campaign-execution-vs-resistance
+- id: mood-0409
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during pre-Waterloo: High cognitive and emotional activation
+    around tactical mastery; dominance moderately sustained despite encircling political/military
+    pressures; pleasure diminished by awareness of stakes and opposition (Ney''s blocking
+    role)'
+  timestamp: pre-Waterloo
+- id: mood-0410
+  mood:
+    pleasure: 0.2
+    arousal: 1.0
+    dominance: 0.5
+  recent_context: 'Mood during Waterloo engagement: Maximal arousal; dominance eroded
+    by real-time loss of control; pleasure collapsed as invincibility narrative fails;
+    gap between mental will and physical execution becomes unbridgeable'
+  timestamp: Waterloo engagement
+- id: mood-0411
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during post-defeat contingency: Shift to damage-containment
+    mode; arousal remains elevated but redirected toward securing refuge; dominance
+    severely compromised; pleasure minimal as legacy-preservation goal becomes impossible'
+  timestamp: post-defeat contingency
+- id: mood-0412
+  mood:
+    pleasure: 0.6
+    arousal: 0.95
+    dominance: 0.7
+  recent_context: 'Mood during 1799-11-09 (18 Brumaire): High-stakes political action
+    with family coordination; uncertainty about outcome mixed with anticipation of
+    power consolidation; potential performance anxiety about personal role execution'
+  timestamp: 1799-11-09 (18 Brumaire)
+- id: mood-0413
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.85
+  recent_context: 'Mood during 1799-11-10 onwards (immediate aftermath): Achievement
+    of institutional position (First Consul) offset by internalized criticism regarding
+    personal competence during the event; victory tinged with private dissatisfaction'
+  timestamp: 1799-11-10 onwards (immediate aftermath)
+- id: mood-0414
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.85
+  recent_context: 'Mood during 1793-1794 (Siege of Toulon onwards): Post-Toulon period
+    marked by exhilaration of vindication, high activation from rapid rise in rank/recognition,
+    and emerging sense of executive power and unique capability. Mood characterized
+    by confidence bordering on euphoria.'
+  timestamp: 1793-1794 (Siege of Toulon onwards)
+- id: mood-0415
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 1796-1809 (Early relationship with Joséphine): Napoleon
+    experiences euphoric attachment to Joséphine while simultaneously ascending to
+    military and political power; emotional connection enhances rather than competes
+    with ambition.'
+  timestamp: 1796-1809 (Early relationship with Joséphine)
+- id: mood-0416
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1809-1814 (Divorce period and aftermath): Profound
+    sorrow and internal conflict; the rational decision to divorce for dynastic reasons
+    creates acute emotional distress; loss of Joséphine destabilizes his emotional
+    world despite continued external power.'
+  timestamp: 1809-1814 (Divorce period and aftermath)
+- id: mood-0417
+  mood:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during 1814-1821 (Exile and separation): Lasting melancholy
+    and yearning; emotional life becomes dominated by longing for what was lost; the
+    separation from Joséphine (and her death in 1814) represents a permanent void
+    that neither empire nor exile can fill.'
+  timestamp: 1814-1821 (Exile and separation)
+- id: mood-0418
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during 1812-Russian-invasion: High arousal from commitment
+    to decisive action; dominance maintained through authority despite mounting evidence
+    of failure; pleasure eroded by cognitive dissonance between anchor (victory is
+    imminent) and reality (winter, supply collapse)'
+  timestamp: 1812-Russian-invasion
+- id: mood-0419
+  mood:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during Moscow-five-week-wait: Trapped in amber: mechanically
+    reapplying initial strategy despite contradictory signals; arousal sustained by
+    pressure to act, but dominance declining as the environment resists control; pleasure
+    collapsed as the anchor becomes a prison'
+  timestamp: Moscow-five-week-wait
+- id: mood-0420
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 1807-1811 (Continental System era): Economic constraint
+    and diplomatic subordination to Napoleon; Alexander experiences diminished autonomy
+    and resentment at being forced into alliance, yet maintains diplomatic restraint.'
+  timestamp: 1807-1811 (Continental System era)
+- id: mood-0421
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.65
+  recent_context: 'Mood during 1812 (Russian invasion & Moscow burning): Acute crisis:
+    catastrophic military threat, Moscow destroyed, yet Alexander asserts dominance
+    through refusal to surrender. High arousal, low pleasure, but rising sense of
+    control through principled resistance.'
+  timestamp: 1812 (Russian invasion & Moscow burning)
+- id: mood-0422
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1812-1815 (Post-invasion, Napoleon''s defeat): Vindication
+    of resistance; Russia emerges as European power. High pleasure and dominance;
+    moderate arousal reflects consolidation of authority and satisfaction of defeating
+    invader.'
+  timestamp: 1812-1815 (Post-invasion, Napoleon's defeat)
+- id: mood-0423
+  mood:
+    pleasure: 0.95
+    arousal: 0.9
+    dominance: 0.95
+  recent_context: 'Mood during 1805 (Austerlitz victory): Apotheosis of mastery: total
+    military victory consolidates European dominance; confidence and momentum at absolute
+    peak'
+  timestamp: 1805 (Austerlitz victory)
+- id: mood-0424
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1812 (Moscow campaign: application of Austerlitz strategies):
+    Strategies mechanically reapplied in hostile context; trapped by anchoring bias;
+    dominance eroding as past methods fail'
+  timestamp: '1812 (Moscow campaign: application of Austerlitz strategies)'

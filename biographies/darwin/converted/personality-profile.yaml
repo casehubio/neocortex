@@ -1,0 +1,607 @@
+type: personality-profile
+entries:
+- id: personality-charles-darwin
+  entity_ref: Charles Darwin
+  frameworks:
+    ocean:
+      openness: 0.92
+      conscientiousness: 0.88
+      extraversion: 0.28
+      agreeableness: 0.65
+      neuroticism: 0.78
+      evidence: 'Openness (0.92): Darwin demonstrated extraordinary intellectual curiosity
+        and openness to novel ideas. He challenged established theological doctrine
+        with evolutionary theory (memory [2], [7]); explored geological uniformitarianism
+        under Lyell''s influence; conducted experimental work on earthworms testing
+        unconventional hypotheses (memory [14]). Conscientiousness (0.88): Meticulous
+        attention to detail in observation and documentation (memory [10], ''walks
+        with Henslow''); accumulated empirical evidence over decades; conducted rigorous
+        experimental protocols; published only after overwhelming evidence gathered.
+        Extraversion (0.28): Profoundly introverted, withdrew from social interaction,
+        experienced distress at social events (memory [39]); maintained public invisibility
+        and eccentric persona; relied on small circle of trusted collaborators rather
+        than broad networks. Agreeableness (0.65): Demonstrated genuine warmth toward
+        close relationships (Hooker, Henslow, Wallace); celebrated friends'' successes
+        (memory [21], [23]); lobbied for Wallace''s pension without being asked (memory
+        [31]); but harbored intense hatred toward Owen and explicitly resolved to
+        ''cherish hatred'' (memory [6]), indicating competitive skepticism in adversarial
+        contexts. Neuroticism (0.78): Chronic psychosomatic illness pattern exemplified
+        (memory [0], [3], [35]); intense anxiety about priority claims and publication
+        (memory [24], [25]); catastrophizing about Wallace''s discovery; acute distress
+        at social events (memory [39]); emotional reactivity to criticism and institutional
+        competition.'
+      confidence: 0.9
+      source: extracted
+    mbti:
+      type: intp
+      evidence: 'Introverted Thinking (dominant): Darwin built internal logical frameworks
+        of profound complexity—the theory of natural selection represents a coherent,
+        internally consistent logical system developed in isolation. Ti-dominant individuals
+        prioritize precision and internal consistency; Darwin''s meticulous observation
+        and documentation (memory [10], [14]) reflect this. He used scientific language
+        as a coping mechanism (memory [12]), retreating into analytical frameworks
+        during emotional crises. Introverted Intuition (auxiliary): Darwin synthesized
+        patterns from disparate observations into singular insights—the mechanism
+        of natural selection emerged from barnacles, pigeons, finches, and earthworms.
+        His letters reveal pattern-seeking cognition (''the man who walks with Henslow''—seeking
+        deep understanding through sustained observation). Extraverted Feeling (tertiary):
+        Low but present—Darwin maintained meaningful relationships selectively (Hooker,
+        Henslow, Wallace) but could not sustain broad social engagement. His marriage
+        with Emma over the afterlife represents Fi/Fe tension. Extraverted Sensing
+        (inferior): Darwin''s discomfort with concrete present-moment social demands,
+        difficulty with public presentation, preference for reflective retreat. INTP
+        pattern: analytical innovator who develops ideas internally before reluctant
+        publication; anxious about reception; intense focus on logical consistency;
+        socially withdrawn but capable of genuine intellectual collaboration with
+        trusted peers.'
+      confidence: 0.88
+      source: extracted
+    jungian_stack:
+    - function: ti
+      weight: 0.38
+      evidence: 'Dominant function. Darwin''s core cognitive process was building
+        internal logical systems of extraordinary rigor. The theory of natural selection
+        demonstrates classic Ti: an internally consistent framework explaining vast
+        empirical data through logical deduction. His use of scientific language as
+        emotional regulation (memory [12]) during Annie''s illness, his meticulous
+        experimental protocols (memory [14]), and his obsessive documentation all
+        reflect Ti''s drive for internal logical coherence. Memory [33] shows him
+        explicitly contrasting analytical earthworm work with ''avoidance-driven''
+        barnacle work—classic Ti metacognition about its own functioning.'
+    - function: ni
+      weight: 0.22
+      evidence: Auxiliary function. Darwin's capacity to synthesize patterns into
+        unified insights—natural selection emerges from observation of pigeons, barnacles,
+        and finches as a singular explanatory principle. His long engagement with
+        Lyell shaped his ability to perceive deep temporal and causal patterns. Henslow
+        mentorship (memory [17]) emphasizes precision observation that feeds into
+        pattern-synthesis. Ni-users integrate data into archetypal models; Darwin's
+        model of nature as governed by selection-pressure is classically Ni in its
+        unified elegance.
+    - function: fe
+      weight: 0.18
+      evidence: 'Tertiary function. Darwin demonstrated selective but genuine Fe-awareness:
+        deep affection for Hooker, genuine grief at Henslow''s death (memory [5]),
+        capacity to celebrate friends'' success (memory [23], [21]). His marriage
+        with Emma, despite irreconcilable afterlife beliefs, shows him attempting
+        to harmonize diverging values. However, Fe appears tertiary because: (1) it
+        emerges only in intimate relationships; (2) social gatherings triggered physical
+        distress (memory [39]); (3) his primary emotional processing was private rather
+        than group-focused; (4) intense hatred of Owen was not modulated by social
+        concern (memory [6]).'
+    - function: se
+      weight: 0.12
+      evidence: 'Inferior function. Darwin''s discomfort with immediate sensory-social
+        demands evident in memory [39]—dinner parties, public events, confrontational
+        situations triggered nausea and retreat. His distress at surgical operations
+        (memory [34]) reflects Se-inferior''s difficulty with direct sensory intensity.
+        His preference for controlled environments (Down House, Sandwalk routine)
+        suggests avoidance of unstructured Se stimulation. Classic Se-inferior pattern:
+        withdrawal from present-moment social/sensory engagement, preference for internal
+        reflection.'
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type-5 (Investigator): Darwin''s core motivation was to understand
+        and become competent in explaining natural phenomena. He accumulated knowledge
+        obsessively (earthworm experiments, barnacle dissection, pigeon breeding);
+        researched in isolation for decades before publishing; feared incompetence
+        and intellectual inadequacy (''living in Hell'' contemplating reception, memory
+        [13]). Type-5s seek to understand systems completely before engaging; Darwin''s
+        delayed publication reflects this. The ''secretive'' aspect of Type-5 matches
+        his private development of revolutionary theory. Type-5w4 wing: Darwin expressed
+        his investigative work with unusual emotional depth and personal meaning.
+        The wing-4 shows in: (1) his profound grief over Annie''s death and its spiritual
+        implications (memory [2], [7]); (2) his sense of being different/eccentric;
+        (3) emotional reactivity to criticism and priority threats (memory [25]);
+        (4) his introspective, identity-focused struggles with faith (memory [2],
+        reconciling worldview with suffering); (5) his creativity in novel experimental
+        designs and theoretical synthesis. The 5w4 combination produces the ''creative
+        investigator'' who seeks not just understanding but meaningful understanding—Darwin
+        cared deeply about what his findings meant for human existence and morality,
+        not merely abstract knowledge.'
+      confidence: 0.86
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: influence
+      evidence: 'Primary (Conscientiousness/Analytical-DISC): Darwin demonstrated
+        DISC-C''s core drives: accuracy, quality focus, systematic methodology, risk-aversion
+        in public claims. He accumulated overwhelming evidence before publication
+        (memory [33], delayed strategy); conducted meticulous experiments (memory
+        [14]); maintained detailed documentation; prioritized correctness over speed.
+        DISC-C''s low-dominance pattern matches his retirement from public life, his
+        discomfort with confrontation, his anxiety about institutional power dynamics
+        with Owen. Secondary (Influence): Darwin''s secondary Influence appears in
+        his collaborations—his relationships with Hooker, Henslow, and Wallace show
+        warmth, enthusiasm for shared investigation, and ability to inspire confidence
+        and intellectual partnership (memory [20], [30]). He maintained loyalty and
+        expressed genuine enthusiasm for friends'' achievements (memory [21]). However,
+        Influence is clearly subordinate because: (1) he avoided large groups and
+        public engagement; (2) his primary motivator was accuracy rather than persuasion;
+        (3) social anxiety overrode collaborative impulses; (4) he worked in isolation
+        for decades.'
+      confidence: 0.82
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: specialist
+      evidence: 'Monitor-Evaluator (primary): Darwin''s core Belbin role reflects
+        his sober, strategic assessment of evidence and his judgment of competing
+        ideas. He evaluated rival hypotheses carefully (''sees all options and judges
+        accurately'')—evident in his weighing of geological theories, anatomical homologies,
+        and botanical patterns. His letters show cautious evaluation of others'' ideas
+        before acceptance. He strategically assessed risks of publication (memory
+        [24], [25] show catastrophizing but also careful calculation of institutional
+        threats). Memory [29] shows him accurately perceiving Owen''s misrepresentation
+        through institutional analysis. Specialist (secondary): Darwin''s decades-long
+        focus on natural selection, earthworms, and barnacles represents the ''self-starting,
+        single-minded'' specialist role. Memory [33] explicitly shows him returning
+        to childhood natural history as his core specialist domain. His pigeon-fancy
+        hobby (memory [9]) and earthworm research (memory [14], [32]) show specialist''s
+        ''dedicated'' engagement with narrow domains of expertise. However, he is
+        not primarily specialist because his work required evaluation and integration
+        of broader patterns, not isolated expertise.'
+      confidence: 0.79
+      source: extracted
+    thomas_kilmann:
+      primary: avoiding
+      evidence: 'Darwin''s dominant conflict mode was Avoiding (low assertiveness,
+        low cooperativeness). Evidence: (1) Delayed publication of natural selection
+        for 20+ years—a classic avoidance of direct confrontation with institutional
+        and religious opposition; (2) Memory [24], [25]—upon Wallace''s discovery,
+        Darwin''s response was distress and retreating rather than direct engagement;
+        (3) Memory [35]—too ill to attend father''s funeral during emotional crisis;
+        (4) Memory [39]—physical avoidance of social/dinner situations; (5) His relationship
+        with Owen: rather than directly confronting misrepresentation, Darwin ''carefully
+        cherished hatred'' (memory [6])—internal resentment rather than assertive
+        resolution; (6) Memory [27]—Huxley ''combative and theatrical'' while Darwin
+        ''retiring''—delegation of public conflict to proxies. When forced toward
+        publication (via Wallace''s threat), Darwin briefly shifted toward Collaborating
+        with Lyell and Hooker to jointly present, but his baseline was withdrawal.
+        His psychosomatic illness pattern functioned partly as avoidance mechanism—physical
+        symptoms provided socially acceptable reason to withdraw from threatening
+        situations.'
+      confidence: 0.85
+      source: extracted
+    sdi:
+      primary: green
+      secondary: blue
+      evidence: 'Primary (Analytic-Autonomizing/Green): Darwin''s core motivational
+        value was establishing order and making sense of nature through systematic
+        analysis. Memory [14] shows meticulous experimental protocols—green''s drive
+        to ''make sense of things'' through methodical investigation. His decades
+        of data accumulation, categorization, and logical synthesis reflect green''s
+        desire for systematic understanding and self-reliant competence. Green motivates
+        by autonomy and mastery through knowledge—Darwin pursued ''Advance geological
+        and evolutionary understanding through careful observation'' as a core strategic
+        goal. His earthworm research (memory [33]) represents green''s return to ''patient,
+        detail-oriented natural history''—restoring order and meaning through precise
+        observation. Green''s secondary competence-anxiety appears in his catastrophizing
+        over priority (memories [24], [25], [11]) and institutional threats—threats
+        to his competent understanding and autonomy. Secondary (Altruistic-Nurturing/Blue):
+        Darwin demonstrated blue''s concern for others'' welfare selectively within
+        intimate relationships. Memory [5] shows genuine grief at Henslow''s death;
+        memory [21] shows joy in friend''s success; memory [31] shows proactive advocacy
+        for Wallace''s welfare. His moral conviction against slavery (memory [8])
+        and his relationship with Emma despite irreconcilable afterlife beliefs (memory
+        [37]) reflect blue values. However, blue is secondary because: (1) it manifests
+        primarily in one-on-one relationships rather than broad group concern; (2)
+        his primary anxiety was about understanding, not about helping; (3) he could
+        not sustain broad social engagement despite blue values.'
+      confidence: 0.84
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 18
+      grandiosity: 32
+      deceitfulness: 22
+      attention_seeking: 28
+      hostility: 48
+      suspiciousness: 62
+      intimacy_avoidance: 55
+      emotional_lability: 72
+      anxiousness: 76
+      risk_taking: 25
+      impulsivity: 20
+      withdrawal: 68
+      evidence: 'Callousness (25, low): Darwin demonstrated genuine empathy in intimate
+        relationships and moral conviction against slavery (memory [8]). No evidence
+        of callous disregard for others'' suffering; his grief over Annie was profound
+        and sincere. He mourned Henslow''s death openly (memory [5]). Manipulativeness
+        (18, very low): Darwin''s interactions show directness rather than manipulation.
+        His lobbying for Wallace''s pension (memory [31]) was straightforward advocacy,
+        not manipulation. Grandiosity (32, slightly elevated): Some evidence of grandiose
+        self-view—developing world-changing theory and believing it merited decades
+        of private development; catastrophizing over Wallace''s parallel discovery
+        suggests some entitlement to priority; however, his public retirement and
+        reluctance to claim credit (''maintain public invisibility'') suggest lower
+        grandiosity than would be expected if this were primary pathology. Deceitfulness
+        (22, low): Darwin was not notably deceptive. His delayed publication was strategic
+        avoidance, not deception. His private theory-development was secretive but
+        not dishonest in interpersonal interactions. Attention-seeking (28, slightly
+        low): Darwin avoided public attention, contradicting attention-seeking pathology.
+        His ''eccentric persona'' was defensive withdrawal, not narcissistic exhibitionism.
+        Hostility (48, average): Darwin''s hatred of Owen (memory [6], [28], [29])
+        represents genuine hostility—explicit, sustained, and consciously cultivated
+        (''cherish my hatred''). This is his clearest pathological elevation. Suspiciousness
+        (62, elevated): Darwin''s anxiety about priority, catastrophizing over Wallace''s
+        discovery (memory [24], [25]), and careful assessment of institutional threats
+        (Owen''s misrepresentation, memory [29]) show elevated suspicion. His decades
+        of secret development and monitoring ''scientific developments and establish
+        priority claims'' reflect paranoid concern about others'' intentions. Intimacy-avoidance
+        (55, slightly elevated): Darwin''s profound withdrawal from social engagement
+        (memory [39], preference for Down House isolation) and difficulty with public/marital
+        intimacy (memory [37]—irreconcilable difference on afterlife created ''permanent
+        sorrow'') suggest slight avoidance, though his capacity for deep one-on-one
+        connection (Hooker, Emma) prevents higher scoring. Emotional-lability (72,
+        elevated): Darwin''s emotions were reactive and volatile—acute distress upon
+        Wallace''s discovery (memory [25]), intense grief over losses (memories [2],
+        [3], [5]), physical manifestations of emotional distress (memory [39]), and
+        catastrophizing patterns (memory [13]) all indicate emotional dysregulation.
+        Anxiousness (76, elevated): Darwin''s core pathology. Chronic anxiety about
+        publication reception (memory [13]—''living in Hell''), priority threats (memories
+        [24], [25]), social situations (memory [39]), and intellectual adequacy all
+        centrally characterize his psychology. His psychosomatic illness pattern functioned
+        partly as anxiety manifestation. Hypervigilance is explicitly noted in graph
+        (''embodies hypervigilance''). Risk-taking (25, low): Darwin avoided risks—delayed
+        publication, withdrew from public engagement, avoided confrontation. His cautious
+        accumulation of evidence reflects risk-aversion. Impulsivity (20, very low):
+        Darwin''s decades-long methodical work, careful collaboration with Lyell/Hooker,
+        and strategic thinking all contradict impulsivity. His decisions were deliberate
+        and often paralyzed by anxiety rather than impulsive. Withdrawal (68, elevated):
+        Core feature—physical retreat from social situations (memory [39]), isolation
+        at Down House, avoidance of public engagement, delegation of public defense
+        to Huxley. ''Embodies hypervigilance'' in graph suggests scanning for threats
+        with simultaneous withdrawal.'
+      confidence: 0.79
+      source: extracted
+    attachment:
+      style: anxious-preoccupied
+      anxiety: 0.76
+      avoidance: 0.42
+      evidence: 'Anxiety (0.76, elevated): Darwin''s attachment anxiety is pronounced
+        across relationships. Memory [5] shows open grief upon Henslow''s death—emotional
+        dependence on valued relationships. Memory [24], [25]—acute distress upon
+        Wallace''s discovery suggests threat-to-attachment in the form of threat to
+        his life''s work identity. Memory [35]—''greatest loss I have or probably
+        shall ever have'' regarding his father''s death, coupled with his inability
+        to attend the funeral due to psychosomatic illness, suggests unresolved paternal
+        attachment anxiety. The graph explicitly notes ''father-son wound'' and goals
+        like ''Achieve paternal validation and acknowledgment'' and ''Resolve childhood
+        emotional wound before paternal death,'' indicating anxious attachment dynamics
+        with paternal figure. Memory [37]—permanent sorrow in marriage over afterlife
+        disagreement suggests anxious preoccupation with Emma''s potential rejection
+        of his worldview. His priority anxiety and catastrophizing reflect classic
+        anxious attachment patterns: hypervigilance to threat, escalated distress
+        response. Avoidance (0.42, moderate): Darwin''s avoidance dimension is present
+        but secondary. Physical withdrawal from social situations (memory [39]) and
+        emotional retreat into work represent avoidant mechanisms. His difficulty
+        with public confrontation (delegating to Huxley, memory [27]) and delayed
+        publication reflect avoidant conflict-handling. However, avoidance is not
+        his primary attachment style because: (1) his relationships with Hooker and
+        Henslow show strong proximity-seeking and distress at separation; (2) he maintained
+        marital commitment despite irreconcilable differences (memory [37]); (3) his
+        anxiety emerges when relationships are threatened, not when they might require
+        closeness. Combined pattern (anxious-preoccupied): Darwin shows classic anxious-preoccupied
+        characteristics: (1) heightened sensitivity to rejection or loss (Wallace''s
+        discovery, Owen''s competition); (2) strong desire for closeness evidenced
+        in sustained relationships (Hooker as ''primary confidant''); (3) emotional
+        reactivity and catastrophizing; (4) psychosomatic manifestations of attachment
+        anxiety; (5) simultaneous tendency toward avoidance through withdrawal, but
+        avoidance serves to manage anxiety rather than avoid intimacy per se. His
+        father-wound activated by father''s death during unresolved conflict (memory
+        [35]) is classic anxious attachment trauma.'
+      confidence: 0.83
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        scientific_understanding: internal
+        health_and_psychosomatic_illness: external
+        publication_and_institutional_reception: external
+        relationships: internal
+        religious_faith: internal
+        father_validation: external
+      evidence: 'General (Mixed): Darwin''s locus of control is domain-dependent,
+        shifting between internal and external based on psychological threat level.
+        Scientific-understanding (Internal): Darwin demonstrates strong internal locus
+        regarding his actual investigative work. Memory [14] shows him confidently
+        designing earthworm experiments and interpreting results. His decades-long
+        accumulation of evidence reflects internal belief in his capacity to understand
+        nature through observation. His theory-building shows internal agency—he synthesized
+        data into coherent frameworks. Health-and-psychosomatic-illness (External):
+        Darwin''s chronic illness pattern suggests externalizing of control. Memory
+        [39] shows dinner parties ''reliably trigger[ing] vomiting''—as though illness
+        acts as independent external force. Memory [35]—''too ill to attend the funeral''
+        during emotional crisis suggests body acting as separate agent. Memory [12]—using
+        ''scientific language and observational precision as a coping mechanism''
+        during Annie''s illness implies illness was overwhelming external threat he
+        could not control. His exemplification of ''psychosomatic illness pattern''
+        in graph indicates perceived loss of bodily control. Publication-and-institutional-reception
+        (External): Darwin''s anxiety about publication reception (memory [13]—''living
+        in Hell''), his decades of delay, his catastrophizing over Wallace''s discovery
+        (memory [24], [25]), and his reliance on institutional proxies (Huxley, Lyell,
+        Hooker) all indicate externalized control beliefs. He feared he could not
+        control how ideas would be received, misrepresented (by Owen, memory [29]),
+        or stolen (by Wallace). His priority anxiety reflects belief that external
+        forces threatened his life''s work. Relationships (Internal): Darwin maintained
+        strong internal agency in relationships—he chose to collaborate with Hooker
+        and Henslow, sustained correspondence with Wallace, chose Emma as partner
+        despite doctrinal disagreement. Memory [23] notes ''security of attachment
+        that allowed him to separate his own needs from his friends'' fortunes''—suggesting
+        internal sense of self-determination. Father-validation (External): Darwin''s
+        core wound involved externalizing paternal approval. Graph shows goals: ''Achieve
+        paternal validation,'' ''Prove Robert Darwin''s "disgrace" prediction wrong,''
+        ''Build adult relationship with father based on mutual respect.'' His father''s
+        death during unresolved conflict (memory [35]) left him unable to secure validation—external
+        locus regarding paternal acceptance. Religious-faith (Internal): Darwin''s
+        reconciliation with loss of faith (memory [2], [7]) reflects internal control—he
+        actively processed grief, confronted theological implications, made conscious
+        decision against belief. This was his work, not external imposition.'
+      confidence: 0.8
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sage
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - hypothesis-driven
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Darwin's entire life work was built on systematic experimentation and
+      evidence collection. The biographical data shows he 'conducted meticulous experiments
+      on earthworms at Down House—testing their response to vibrations on piano keys,
+      sensitivity to air currents.' He pursued 'Advance geological and evolutionary
+      understanding through careful observation' and 'Accumulate empirical evidence
+      supporting evolutionary theory.' His transformation of natural history into
+      a rigorous empirical science, documented across 262 edges of collaborative and
+      observational work, exemplifies the scientist archetype's commitment to discovering
+      truth through systematic methodology. Even his grief over Anne's death was processed
+      through 'scientific language and observational precision as a coping mechanism.'
+    confidence: 0.95
+  - rank: 2
+    family: explorer
+    sub_archetype: seeker
+    adjectives:
+    - questioning
+    - philosophical
+    - introspective
+    - searching
+    - contemplative
+    - deep
+    evidence: Darwin's journey was fundamentally one of meaning-seeking rather than
+      mere geographic exploration. The biographical data reveals he pursued 'Reconcile
+      faith with the suffering and death of an innocent child' and 'Process grief
+      without returning to religious belief.' His famous religious crisis—where Anne
+      Elizabeth Darwin's death 'destroyed Charles Darwin's remaining religious faith;
+      he could not reconcile belief in a benevolent God with the suffering'—demonstrates
+      a seeker engaging with existential and spiritual questions. His HMS Beagle voyage,
+      while geographic, was explicitly about understanding life's origins and meaning.
+      The contradiction between his faith and his daughter's suffering shows him as
+      a deep philosophical questioner, not merely an adventurer.
+    confidence: 0.88
+  - rank: 3
+    family: everyman
+    sub_archetype: servant
+    adjectives:
+    - humble
+    - reliable
+    - devoted
+    - quiet
+    - essential
+    - steadfast
+    - thorough
+    evidence: Despite his revolutionary ideas that shook Victorian society, Darwin
+      maintained an extraordinarily quiet, devoted, and unassuming public presence.
+      The data shows he pursued 'Maintain public invisibility and eccentric persona'
+      and was known for his anxiety about intellectual reception. His relationship
+      with Hooker and other collaborators was based on quiet devotion—'Darwin maintained
+      deep affection for his former mentor John Stevens Henslow throughout Henslow's
+      career.' He exemplified steadfast reliability through decades of meticulous,
+      unglamorous work (earthworms, barnacles, pigeon breeding). His 'security of
+      attachment allowed him to separate his own needs from his friends' fortunes,
+      enabling him to celebrate their success.' This speaks to the servant's essential
+      but humble contribution to shared scientific endeavor.
+    confidence: 0.8
+  - rank: 4
+    family: lover
+    sub_archetype: companion
+    adjectives:
+    - loyal
+    - present
+    - steady
+    - devoted
+    - reliable
+    - warm
+    - grounding
+    evidence: Darwin's relationships reveal a deeply committed, loyal companion archetype.
+      His marriage to Emma Darwin was grounded in constancy despite irreconcilable
+      differences—'Navigate marital intimacy despite irreconcilable difference on
+      afterlife' shows his devotion to maintaining connection despite theological
+      rupture. His mentorship with Henslow was described as transformative and enduring.
+      The data indicates 'Darwin maintained deep affection for his former mentor John
+      Stevens Henslow throughout Henslow's career as a country vicar' and 'experienced
+      open grief upon Henslow's death.' His relationship with Hooker was built on
+      'mutual respect and trust, with Hooker serving as his primary confidant.' His
+      private memorial to Anne Elizabeth Darwin reveals 'deep tenderness and grief,'
+      and he 'quietly lobbied for a government pension for Wallace' without being
+      asked—acts of loyal companionship.
+    confidence: 0.75
+  - rank: 5
+    family: magician
+    sub_archetype: innovator
+    adjectives:
+    - disruptive
+    - bold
+    - inventive
+    - unconventional
+    - visionary
+    - daring
+    evidence: Darwin's theory of natural selection was profoundly disruptive and visionary,
+      fundamentally reshaping how humanity understood its place in nature. The biographical
+      data shows he pursued 'Develop and refine the theory of natural selection' and
+      'Develop and publish revolutionary ideas about species and evolution privately
+      until evidence is overwhelming.' His innovative approach transformed traditional
+      natural history into evolutionary biology. However, his innovation was deeply
+      cautious and anxiety-driven—he delayed publication for decades, pursued 'Delay
+      publication and confrontation with public scrutiny,' and experienced acute distress
+      when Wallace's independent discovery threatened his priority. This makes him
+      a more anxious, strategic innovator than a bold one, placing this archetype
+      as secondary rather than primary.
+    confidence: 0.7
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTP (Wikipedia and biographical typing communities commonly classify Darwin
+      as INTP—'Logician.' This aligns with the present assessment. INTP is well-established
+      in typology communities for Darwin, reflecting his analytical theory-building
+      and introverted, detail-oriented research style.)
+    - 5w4 or 5w6 (Enneagram typology communities suggest Darwin as Type-5 Investigator.
+      Some sources indicate 5w6 (the 'iconoclast'), while others suggest 5w4 (the
+      'iconoclast' with emotional depth). The present assessment (5w4) emphasizes
+      the emotional reactivity to faith loss and grief, which may be slightly more
+      pronounced than a pure 5w6 would suggest, but the base Type-5 motivation is
+      clearly supported across sources.)
+    - 'anxious-preoccupied with avoidant secondary features (Biographical and psychohistorical
+      analyses (e.g., Janet Browne''s ''Charles Darwin: Voyaging'' and ''Charles Darwin:
+      The Power of Place'') consistently identify Darwin''s attachment patterns as
+      involving anxious responses to loss, threat, and separation, alongside avoidant
+      withdrawal. His father-wound, response to Annie''s death, and marital tensions
+      over faith are interpreted as reflecting anxious-preoccupied attachment dynamics
+      in the literature.)'
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 35
+      emotional-lability: 28
+      withdrawal: 20
+      suspiciousness: 15
+    evidence: 'Darwin''s response to Wallace''s independent discovery of natural selection
+      (1858) demonstrates acute stress amplification: he was unable to eat, catastrophized
+      about losing his life''s work, and experienced priority anxiety cycles. Anne
+      Elizabeth Darwin''s death (1851) triggered severe emotional dysregulation—Darwin
+      oscillated between scientific detachment and profound grief, eventually losing
+      religious faith. His father''s death (1848) manifested as psychosomatic illness
+      preventing funeral attendance. Darwin''s chronic stomach distress at social
+      events reflects sustained anxiety under social-stress overlap. The Wallace crisis
+      and Annie''s illness episodes show marked increases in both anxiousness and
+      emotional volatility beyond his baseline.'
+  - mode: flow
+    facet_deltas:
+      anxiousness: -25
+      withdrawal: -15
+      emotional-lability: -18
+    evidence: 'Darwin''s earthworm research (1875-1881) represents a return to childhood
+      joy in patient, detail-oriented natural history—he conducted meticulous experiments
+      with evident absorption, and the resulting book outsold Origin in its first
+      weeks, contradicting his chronic publication anxiety. His Cambridge years with
+      Henslow show marked behavioral shift: he was known as ''the man who walks with
+      Henslow,'' indicating social engagement and genuine happiness (''marked contrast''
+      to Edinburgh distress), with beetle-collecting and intellectual mastery states
+      reducing his baseline anxiousness. During HMS Beagle voyage (1831-1836), geological
+      studies and careful observation toward advancing evolutionary understanding
+      represent sustained flow states where anxiety and withdrawal diminished relative
+      to his later hermitic phase.'
+  - mode: social_collaborative
+    facet_deltas:
+      anxiousness: -20
+      withdrawal: -18
+      callousness: -15
+      hostility: -12
+    evidence: Darwin's intellectual partnership with Joseph Dalton Hooker (his primary
+      confidant for decades) shows marked reduction in social withdrawal and anxiousness.
+      He celebrated Hooker's appointment as Director of Kew Gardens with genuine joy,
+      demonstrating capacity for secure attachment and lack of competitive hostility.
+      His relationship with Henslow involved transformative mentorship and deep affection
+      maintained throughout Henslow's career; Darwin's open grief upon Henslow's death
+      (1861) demonstrates emotional availability contrary to his baseline reserve.
+      His quiet lobbying for Wallace's government pension (1879)—without being asked—reveals
+      suppression of callousness and competitive drive in collaborative contexts.
+      Darwin-FitzRoy collaboration aboard HMS Beagle involved tactical maintenance
+      of social harmony, suggesting he modulated hostility and suspiciousness to preserve
+      his position.
+  - mode: social_competitive
+    facet_deltas:
+      suspiciousness: 32
+      hostility: 28
+      attention-seeking: -8
+      callousness: 18
+    evidence: 'Darwin''s rivalry with Richard Owen crystallized into explicit, sustained
+      hatred: he ''carefully cherish[ed] my hatred and contempt to the last days of
+      my life'' upon discovering Owen''s anonymous negative reviews and institutional
+      sabotage. This represents dramatic elevation in both hostility and suspiciousness
+      beyond baseline. Owen''s power-wielding against Darwin''s supporters amplified
+      Darwin''s threat-perception. The Wallace priority crisis (1858) triggered acute
+      suspiciousness and competitive anxiety, though Darwin''s subsequent warm correspondence
+      with Wallace shows this spike was contextual rather than trait-stable. Darwin
+      notably did NOT pursue public vindication or attention-seeking despite competitive
+      threat, maintaining his private, eccentric persona—suggesting competitive contexts
+      suppress his already-low attention-seeking further. The Owen rivalry demonstrates
+      how competitive threat can unmask latent callousness Darwin otherwise suppresses
+      in his more habitual collaborative and humanitarian postures.'
+  - mode: social_hierarchical
+    facet_deltas:
+      anxiousness: 18
+      suspiciousness: 12
+      hostility: -10
+      withdrawal: 8
+    evidence: 'Darwin''s father-son wound with Robert Darwin (unresolved until Robert''s
+      death in 1848) generated sustained anxiety in hierarchical contexts: Robert''s
+      prediction of Darwin''s ''disgrace'' created a need for paternal validation
+      through scientific achievement—a goal-structure indicating elevated anxiousness
+      under paternal authority. Darwin''s psychosomatic illness during his father''s
+      death suggests the hierarchical stress of potential loss of authority-figure
+      approval. HMS Beagle captain FitzRoy represented institutional hierarchy that
+      Darwin navigated tactically to ''maintain social harmony and avoid conflict''—indicating
+      elevation of strategic caution and mild suspension of hostility to manage subordinate
+      status. However, Darwin''s later position as established naturalist-mentor to
+      younger scientists (Huxley, Wallace) shows reversed hierarchy produced behavioral
+      shift toward reduced anxiety and withdrawal, suggesting his hierarchical anxiety
+      was position-dependent rather than trait-stable. His support for financial independence
+      and securing household reflects motivation to escape childhood subordination.'

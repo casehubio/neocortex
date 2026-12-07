@@ -1,0 +1,96 @@
+type: organisation
+entries:
+- id: organisation-the-geological-society
+  name: The Geological Society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: '1807'
+  traits:
+  - Organisational
+  properties:
+    type: scientific society
+    location: London, England
+    member: Charles Darwin
+    lifecycle.founded: '1807'
+    lifecycle.nonstandard.elected: 1837~ (Charles Darwin elected to membership)
+- id: organisation-the-linnean-society
+  name: the Linnean Society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1788'
+  traits:
+  - Organisational
+  properties:
+    industry: science, natural history
+    type: learned society
+    lifecycle.founded: '1788'
+    lifecycle.nonstandard.hosted joint presentation: 1858-07-01 (Darwin and Wallace
+      papers on natural selection presented)
+    lifecycle.nonstandard.hosted-darwin-wallace-arrangement: 1858 (Venue for presentation
+      of natural selection theory by Darwin and Wallace)
+- id: organisation-british-association-for-the-advancement-of-science
+  name: British Association for the Advancement of Science
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1831'
+  traits:
+  - Organisational
+  properties:
+    industry: scientific research and advocacy
+    type: learned society
+    founded: '1831'
+    lifecycle.nonstandard.hosted_meeting: 1860-06-30 (Oxford meeting where evolutionary
+      debate occurred)
+- id: organisation-british-natural-history-establishment
+  name: British natural history establishment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1700s~
+  traits:
+  - Organisational
+  properties:
+    domain: natural sciences
+    location: England
+    leader: Richard Owen (supreme authority)
+    significance: institutional power base for Owen's influence
+    lifecycle.founded: 1700s~ (as scientific community)
+    lifecycle.original.founded: established
+    lifecycle.nonstandard.dominated: 1830s-1870s~ (by Owen's institutional power and
+      influence)
+- id: organisation-linnean-society
+  name: Linnean Society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: '1788'
+  traits:
+  - Organisational
+  properties:
+    type: scientific society
+    industry: natural sciences
+    lifecycle.nonstandard.hosted-joint-presentation: 1858-07-01 (Darwin and Wallace
+      presentation on natural selection)
+- id: organisation-royal-society
+  name: Royal Society
+  properties:
+    description: British scientific institution that awarded Darwin the Royal Medal
+      in 1853 for his barnacle work
+    historical_period: 19th century
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: collaborated-with
+    confidence: null

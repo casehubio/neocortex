@@ -1,0 +1,264 @@
+type: organisation
+entries:
+- id: organisation-revolutionary-government
+  name: Revolutionary government
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.65
+  valid_from: 1789~
+  traits:
+  - Organisational
+  properties:
+    country: France
+    type: government
+    period: French Revolutionary period
+    opponent: Royalist rebels in Toulon
+    lifecycle.founded: 1789~ (French Revolution)
+  associations:
+  - entity_ref: Toulon
+    edge_type: besieged
+    confidence: null
+- id: organisation-british-fleet
+  name: British fleet
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: 1793-09
+  traits:
+  - Organisational
+  properties:
+    country: United Kingdom
+    type: military naval force
+    action: Occupied Toulon harbour
+    lifecycle.occurred: 1793-09 (Evacuated Toulon harbour after L'Éguillette fell)
+  associations:
+  - entity_ref: Toulon
+    edge_type: occupied
+    confidence: null
+- id: organisation-french-directory
+  name: French Directory
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: -0.8
+  valid_from: '1795'
+  valid_until: '1799-11-09'
+  traits:
+  - Organisational
+  properties:
+    industry: government
+    country: France
+    role: governmental authority
+    lifecycle.founded: 1795 (French Republic)
+    lifecycle.dissolved: 1799-11-09 (coup of 18 Brumaire)
+    lifecycle.nonstandard.first-mentioned: 1796 (Sends orders to Napoleon; he ignores
+      them)
+    lifecycle.nonstandard.sends-commissioners: 1796~ (To supervise Napoleon in Italy)
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Paris
+    edge_type: located-in
+    confidence: null
+  - entity_ref: France
+    edge_type: at
+    confidence: null
+  - entity_ref: Italian campaign
+    edge_type: blocks
+    confidence: null
+- id: organisation-italian-states
+  name: Italian states
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.9
+  valid_from: '1796'
+  traits:
+  - Organisational
+  properties:
+    region: Italy
+    type: political entities
+    reorganized_by: Napoleon
+    lifecycle.nonstandard.reorganized: 1796~ (By Napoleon without permission from
+      Directory)
+- id: organisation-council-of-five-hundred
+  name: Council of Five Hundred
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: '1795'
+  traits:
+  - Organisational
+  properties:
+    industry: government
+    type: legislative body of French Republic
+    role: lower house of legislature
+    lifecycle.nonstandard.convened: 1799-11-09 (disrupted by Napoleon's coup attempt)
+- id: organisation-british-empire
+  name: British Empire
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '1707'
+  traits:
+  - Organisational
+  properties:
+    industry: military, government
+    type: nation-state
+    role: military adversary
+    lifecycle.nonstandard.accepted-surrender: 1801~ (30,000 French troops from Egypt)
+  associations:
+  - entity_ref: Egyptian Campaign
+    edge_type: at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: blocks
+    confidence: null
+  - entity_ref: France
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Prussia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Russia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Sweden
+    edge_type: collaborated-with
+    confidence: null
+- id: organisation-grande-arm-e
+  name: Grande Armée
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.9
+  valid_from: 1812-06
+  valid_until: '1812'
+  traits:
+  - Organisational
+  properties:
+    size: over 600,000 men
+    founded: '1812'
+    description: Largest army ever assembled in European history
+    lifecycle.founded: 1812-06 (Assembled for Russian invasion)
+    lifecycle.conceived: 1811 (French invasion of Russia planned)
+    lifecycle.started: 1812-06 (crossed into Russia)
+    lifecycle.nonstandard.defeated: 1812-10-19 (retreat began after Battle of Borodino)
+  associations:
+  - entity_ref: Russia
+    edge_type: at
+    confidence: null
+  - entity_ref: Retreat from Russia
+    edge_type: participated
+    confidence: null
+  - entity_ref: Battle of Borodino
+    edge_type: participated
+    confidence: null
+  - entity_ref: Berezina River
+    edge_type: at
+    confidence: null
+- id: organisation-cossacks
+  name: Cossacks
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: '1812'
+  traits:
+  - Organisational
+  properties:
+    affiliation: Russian forces
+    role: cavalry, harassment
+    nationality: Russian
+    lifecycle.nonstandard.harassed-retreat: 1812-10-19 to 1812-12 (attacked French
+      flanks during retreat)
+  associations:
+  - entity_ref: Retreat from Russia
+    edge_type: participated
+    confidence: null
+- id: organisation-coalition-powers
+  name: coalition powers
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: '1812'
+  traits:
+  - Organisational
+  properties:
+    affiliation: anti-Napoleon alliance
+    significance: threatened to exploit French weakness
+    lifecycle.nonstandard.referenced: 1812-12 (Napoleon concerned about their exploitation
+      of his weakness)
+  associations:
+  - entity_ref: Leipzig
+    edge_type: at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: organisation-french-military-academies
+  name: French military academies
+  properties:
+    role: institutions that educated Napoleon and his brothers through scholarships
+      secured by Carlo
+    significance: pathway for Corsican outsider to gain entry into French military
+      hierarchy
+- id: organization-institut-d-gypte
+  name: Institut d'Égypte
+  properties:
+    founded_by: Napoleon Bonaparte
+    location: Egypt
+    purpose: Scientific and scholarly institution
+    historical_significance: Part of Napoleon's strategy to conceal military stalemate
+      through scientific and cultural achievement; contributed to Description de l'Égypte
+  associations:
+  - entity_ref: Conceal military stalemate through scientific and cultural achievement
+    edge_type: contributes-to
+    confidence: null
+- id: organisation-catholic-church
+  name: Catholic Church
+  properties:
+    role: institution providing spiritual legitimacy for political control
+    description: Reconciled with Napoleon through the Concordat of 1801; Napoleon
+      leveraged religious authority as a tool for social control and governance, recognizing
+      that 'inequality of fortunes cannot exist without religion'
+  associations:
+  - entity_ref: Secure spiritual legitimacy for political control
+    edge_type: enables
+    confidence: null
+- id: organisation-bourbons
+  name: Bourbons
+  properties:
+    role: French royal family restored after Napoleon's fall
+    action_against_ney: tried and executed Ney for treason
+- id: organisation-holy-roman-empire
+  name: Holy Roman Empire
+  properties:
+    context: abolished by Napoleon; European political institution he dissolved and
+      replaced
+- id: organisation-confederation-of-the-rhine
+  name: Confederation of the Rhine
+  properties:
+    context: created by Napoleon to replace the Holy Roman Empire; confederation of
+      German and Italian states under French domination
+- id: organisation-imperial-guard
+  name: Imperial Guard
+  properties:
+    description: elite military unit serving as Napoleon's personal guard and strategic
+      reserve
+    role: maintained absolute operational control and enforced authority

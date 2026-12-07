@@ -1,0 +1,269 @@
+type: project
+entries:
+- id: project-natural-selection
+  name: Natural Selection
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  valid_from: 1844~
+  description: definitive statement of evolutionary theory
+  properties:
+    status: in-progress
+    type: multi-volume treatise
+    lifecycle.conceived: 1844~ (Darwin began writing the treatise after completing
+      barnacle studies)
+    lifecycle.started: 1844~ (Darwin commenced writing with intensive correspondence
+      and evidence gathering)
+    lifecycle.published: 1858-07 (Joint Linnean Society presentation by Darwin and
+      Wallace)
+    lifecycle.popularised: 1859 (On the Origin of Species)
+    lifecycle.nonstandard.independently discovered: 1858-06 (Wallace arrives at same
+      theory in Malay Archipelago)
+    lifecycle.nonstandard.presented publicly: 1858-07-01 (Joint presentation at Linnean
+      Society)
+  associations:
+  - entity_ref: religious faith
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: created-by
+    confidence: null
+  - entity_ref: On the Origin of Species
+    edge_type: embodied-in
+    confidence: null
+  - entity_ref: The Descent of Man
+    edge_type: embodied-in
+    confidence: null
+  - entity_ref: vivisection
+    edge_type: contradicts
+    confidence: null
+- id: project-memorial-of-annie
+  name: Memorial of Annie
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: '1851-04-30'
+  properties:
+    creator: Darwin
+    type: written memorial
+    status: private, unpublished
+    subject: Annie's character and life
+    lifecycle.conceived: 1851-04-23 (Annie's death triggered the impulse to write)
+    lifecycle.nonstandard.written: 1851-04-30~ (written one week after Annie's death,
+      not intended for publication)
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: created-by
+    confidence: null
+- id: project-on-the-tendency-of-varieties-to-depart-indefinitely-from-the
+  name: On the Tendency of Varieties to Depart Indefinitely from the Original Type
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: 1858-06
+  properties:
+    author: Alfred Russel Wallace
+    type: essay
+    subject: natural selection
+    status: published
+    lifecycle.published: 1858-06 (sent to Darwin in letter from Wallace)
+    lifecycle.nonstandard.presented: 1858-07-01 (at Linnean Society as joint presentation
+      with Darwin's work)
+  associations:
+  - entity_ref: Natural Selection
+    edge_type: embodies
+    confidence: null
+- id: project-darwin-s-ms-sketch
+  name: Darwin's MS sketch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.2
+  valid_from: '1842'
+  properties:
+    author: Charles Darwin
+    type: manuscript
+    subject: natural selection
+    status: unpublished at time of Wallace's essay
+    lifecycle.nonstandard.written: 1842 (Darwin's early formulation of natural selection
+      theory)
+    lifecycle.nonstandard.compared to Wallace's essay: 1858-06 (Darwin notes striking
+      similarity to Wallace's independent work)
+  associations:
+  - entity_ref: Natural Selection
+    edge_type: embodies
+    confidence: null
+- id: project-on-the-origin-of-species
+  name: On the Origin of Species
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: '1859'
+  properties:
+    type: book
+    author: Charles Darwin
+    subject: evolution by natural selection
+    status: published, under attack
+    lifecycle.published: 1859-11-24 (Darwin's revolutionary work on evolution)
+    lifecycle.nonstandard.attacked: 1860-06-30 (Bishop Wilberforce attacked it at
+      Oxford meeting)
+    lifecycle.nonstandard.defended: 1860-06-30 (Huxley defended it publicly)
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Principle of cumulative gradual change
+    edge_type: embodies
+    confidence: null
+- id: project-darwin-s-autobiography
+  name: Darwin's Autobiography
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: 1870s~
+  description: memoir reflecting on Darwin's life and career
+  properties:
+    status: written
+    written_period: 1870s
+    lifecycle.nonstandard.written: 1870s~ (decades after Owen conflict, with puzzled
+      tone about Owen)
+- id: project-the-geographical-distribution-of-animals
+  name: The Geographical Distribution of Animals
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1876'
+  properties:
+    author: Alfred Russel Wallace
+    type: book
+    subject: biogeography
+    lifecycle.published: 1876 (Wallace's landmark biogeographical work)
+- id: project-emma-s-letter-about-the-afterlife
+  name: Emma's letter about the afterlife
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: '1839'
+  properties:
+    author: Emma Darwin
+    recipient: Charles Darwin
+    content: expression of faith in afterlife and divine comfort
+    significance: symbol of unbridgeable theological difference in marriage
+    lifecycle.nonstandard.written: 1839~ (Shortly after marriage)
+    lifecycle.nonstandard.annotated: 1851~ (Darwin kept it with his note about kissing
+      and crying over it; remained touchstone of their relationship)
+- id: project-the-variation-of-animals-and-plants-under-domestication
+  name: The Variation of Animals and Plants under Domestication
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.2
+  valid_from: '1868'
+  description: detailed evidence for evolutionary mechanisms
+  properties:
+    status: published
+    year_published: '1868'
+    lifecycle.published: 1868 (provided detailed evidence sketched in the Origin)
+  associations:
+  - entity_ref: On the Origin of Species
+    edge_type: succeeded-by
+    confidence: null
+- id: project-the-descent-of-man
+  name: The Descent of Man
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: '1871'
+  description: extended natural selection to human evolution; argued humans and apes
+    share common ancestor
+  properties:
+    status: published
+    year_published: '1871'
+    emotional_significance: dreaded by author
+    lifecycle.conceived: 1859~ (deliberately omitted from the Origin)
+    lifecycle.published: 1871 (extended natural selection to human evolution)
+  associations:
+  - entity_ref: On the Origin of Species
+    edge_type: succeeded-by
+    confidence: null
+  - entity_ref: human evolution
+    edge_type: embodies
+    confidence: null
+- id: project-the-expression-of-the-emotions-in-man-and-animals
+  name: The Expression of the Emotions in Man and Animals
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: '1872'
+  description: pioneering study of emotional expression across species; argued human
+    emotions not unique but shared with animals
+  properties:
+    status: published
+    year_published: '1872'
+    lifecycle.published: 1872 (evolutionary basis of emotional expression)
+  associations:
+  - entity_ref: The Descent of Man
+    edge_type: succeeded-by
+    confidence: null
+  - entity_ref: Achieve emotional self-understanding through scientific study
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Manage anxiety and emotional distress through intellectual reframing
+    edge_type: contributes-to
+    confidence: null
+- id: project-the-formation-of-vegetable-mould-through-the-action-of-worms
+  name: The Formation of Vegetable Mould through the Action of Worms
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.4
+    dominance: 0.7
+  valid_from: '1881'
+  description: Scientific treatise on earthworms and soil formation
+  properties:
+    status: published
+    lifecycle.published: 1881 (Darwin's final major work)
+  associations:
+  - entity_ref: Principle of cumulative gradual change
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve public recognition without moral or religious controversy
+    edge_type: contributes-to
+    confidence: null
+- id: project-on-the-various-contrivances-by-which-orchids-are-fertilised
+  name: On the Various Contrivances by Which Orchids Are Fertilised
+  description: Darwin's book demonstrating that elaborate orchid flower structures
+    are functional adaptations for insect pollination rather than divine ornaments
+  properties:
+    published: '1862'
+    significance: Represented precise, uncontroversial work extending natural selection
+      into new domains; provided Darwin intellectual satisfaction through detailed
+      observation
+  associations:
+  - entity_ref: Extend natural selection theory into new domains
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Achieve intellectual satisfaction through non-controversial scientific
+      work
+    edge_type: contributes-to
+    confidence: null

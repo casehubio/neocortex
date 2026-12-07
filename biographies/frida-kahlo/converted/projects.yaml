@@ -189,6 +189,20 @@ entries:
   - entity_ref: Process betrayal and emotional pain through artistic expression
     edge_type: contributes-to
     confidence: null
+- id: artwork-self-portrait-for-leon-trotsky
+  name: Self-portrait for Leon Trotsky
+  properties:
+    inscription: For Leon Trotsky, with all love
+    date: 7 November 1937
+    significance: birthday and Russian Revolution anniversary
+    symbolism: personal and political layering
+  associations:
+  - entity_ref: Frida Kahlo
+    edge_type: created-by
+    confidence: null
+  - entity_ref: León Trotsky
+    edge_type: depicts-in
+    confidence: null
 - id: project-the-frame
   name: The Frame
   properties:

@@ -1,0 +1,547 @@
+type: personality-profile
+entries:
+- id: personality-marcus-aurelius
+  entity_ref: Marcus Aurelius
+  frameworks:
+    ocean:
+      openness: 0.78
+      conscientiousness: 0.92
+      extraversion: 0.35
+      agreeableness: 0.72
+      neuroticism: 0.68
+      evidence: 'Openness (0.78): Deep engagement with Stoic philosophy, intellectual
+        curiosity evidenced by Meditations composition and study under Fronto; willingness
+        to question and reframe experience. However, also valued established philosophical
+        systems rather than radically novel thinking. Conscientiousness (0.92): Extraordinary
+        self-discipline—''daily philosophical exercises,'' ''morning exercise and
+        evening review'' (edge), deliberate practice to ''close the gap between ethical
+        knowledge and virtuous action,'' mastery of ''administrative competence,''
+        ''maintain physical simplicity and minimal self-indulgence.'' Extreme conscientiousness
+        in governance and personal conduct. Extraversion (0.35): Reserved, reflective;
+        preferred library to military camp (memory [29]); writings show introspective
+        rather than outward-focused energy. Participated in public duties but evidence
+        emphasizes internal processing. Agreeableness (0.72): Expressed ''gratitude,
+        tenderness, and protectiveness toward Faustina'' (memory [8]); pursued ''emotional
+        bond with Faustina despite arranged marriage,'' ''maintain emotional connection
+        and gratitude''; acted with ''justice and cosmopolitan'' principles in governance.
+        Yet also shows some competitive, challenging elements in philosophical rigor
+        and political decision-making (designated unfit son Commodus as heir). Neuroticism
+        (0.68): Struggled acutely with personal loss—''lost at least fourteen children
+        over thirty-one years'' (memory [0]), ''accumulated grief of multiple child
+        deaths'' (memory [5]). ''Deep fear in his final days'' (memory [26]), though
+        rationally managed through philosophical discipline. Emotional reactivity
+        present but actively controlled. High emotional stakes in family domain contrasts
+        with composed external presentation.'
+      confidence: 0.82
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Introverted Intuition (dominant): Meditations demonstrates systematic
+        pattern-seeking and deep synthesis of Stoic principles into unified philosophical
+        framework. ''Return to first principles when confusion threatens'' (edge)
+        shows Ni-driven integration. Strategic vision for empire governance and succession
+        planning. Introverted Thinking (auxiliary): Rigorous logical consistency in
+        philosophical reasoning; ''Eliminate emotional disturbance through rational
+        control'' (edge) shows Te-like systematic application, but deployed internally.
+        Build ''internal logical frameworks'' around control distinction and virtue.
+        Extraverted Sensing (tertiary): ''Participated in morning exercise, evening
+        review, chariot races, gladiatorial games'' (edges)—engagement with concrete
+        present, though reluctant (morally repulsed by games [memory [21]]). Extraverted
+        Feeling (inferior): Struggles evident in family relationships. Though capable
+        of genuine emotional connection with Faustina and parental affection toward
+        Commodus, primary mode is rationalization rather than empathetic attunement.
+        The gap between Faustina''s authentic grief and Marcus''s philosophical reframing
+        (memory [13]) shows underdeveloped Fe. INTJ architecture: visionary long-term
+        strategic thinking (''philosopher-king,'' succession planning), internal logical
+        rigor, reserved demeanor, difficulty with emotional attunement, discomfort
+        with inefficiency and irrationality (gladiatorial games).'
+      confidence: 0.85
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: Dominant pattern-synthesis across Meditations. 'Return to first principles
+        when confusion threatens' shows Ni's drive to unify disparate experience into
+        singular coherent frameworks. Strategic insight into imperial governance,
+        long-term succession planning, and philosophical architecture demonstrate
+        vision-oriented introverted intuition. Processes grief and loss through philosophical
+        pattern ('loss was natural change' [memory [7]]), not through sensory detail
+        but through abstract meaning-making.
+    - function: ti
+      weight: 0.22
+      evidence: 'Auxiliary logical framework-building. The ''control distinction—between
+        what is in one''s control (judgments, responses, effort) and what is not (outcomes,
+        others'' actions, circumstance)'' (memory [37]) is Ti architecture: internal
+        precision logic applied to ethical reasoning. ''Achieve mastery in administrative
+        competence'' through systematic application of principle. Precision in distinguishing
+        self from body, rational self from emotion. ''Convince himself repeatedly
+        of philosophical truths to maintain certainty''—reinforcement of internal
+        logical consistency.'
+    - function: se
+      weight: 0.18
+      evidence: Tertiary function. 'Participated in morning exercise, evening review,
+        chariot races, gladiatorial games' shows engagement with sensory/physical
+        present. Military campaigns on Danube indicate on-site presence and tactical
+        attention. However, evidence suggests reluctant or duty-bound engagement—'morally
+        repulsed by gladiatorial games' (memory [21]) indicates Se is not valued but
+        deployed. Present-moment awareness in physical discipline but not in authentic
+        sensory enjoyment.
+    - function: fe
+      weight: 0.1
+      evidence: Inferior function. Despite genuine emotional bond with Faustina and
+        parental care for children, primary relational mode is duty and philosophical
+        principle rather than emotional attunement. 'Faustina rejected the Stoic detachment
+        that Marcus practiced, particularly regarding grief' (memory [13])—his Fe
+        remains underdeveloped relative to Fi or harmony-seeking needs. 'Manage grief
+        through philosophical discipline and reframing loss' (edge) rather than emotional
+        processing. Assigned Commodus to succession despite doubts, showing prioritization
+        of principle over interpersonal comfort.
+    enneagram:
+      type: type-1
+      wing: '1'
+      evidence: 'Type-1 (Reformer) alignment: Core motivation to be right, improve
+        things, and maintain integrity. Extensive evidence of principled action: ''Maintain
+        philosophical integrity while fulfilling imperial duties'' (edge), ''Achieve
+        equanimity through rational control of judgment,'' ''Act in accordance with
+        the common good and cosmic reason'' (edges). Pursued ''Reform or abolish gladiatorial
+        games'' (edge) despite political constraints—idealistic drive to improve moral
+        landscape. ''Self-controlled'' and ''purposeful'' throughout governance and
+        personal life. High standards for self and others evident in attempted mentorship
+        of Commodus. The ''philosophical divergence'' with Faustina (memory [13])
+        reflects Type-1 conviction that one''s principle-based approach is superior.
+        1w1 (rather than 1w9): No evidence of withdrawn or peace-seeking accommodation.
+        Instead, Marcus actively pursues reform, maintains rigorous standards, and
+        engages directly with contradiction between ideal and reality. The ''psychological
+        tension'' and deep fear at end of life (memory [26]) reflects Type-1 concern
+        with unfinished work and legacy integrity. No secondary wing evidence; primary
+        vector is self-correction and principle.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: dominance
+      evidence: 'Primary: Conscientiousness (Analytical-DISC-C). Obsessive attention
+        to accuracy, quality, and systematic methodology. ''Daily philosophical exercises
+        to maintain conviction,'' ''repeated'' self-convincing of truths (edges) show
+        quality-focused repetition. Governance emphasizes ''discipline, justice, and
+        cosmopolitan'' principles—systematic, standards-based. High concern with internal
+        consistency and correct application of principle. ''Close the gap between
+        ethical knowledge and virtuous action'' reflects DISC-C drive for precision
+        alignment. Secondary: Dominance. Despite reserved demeanor, Marcus exercised
+        decisive imperial authority. ''Govern the Roman empire justly and competently''
+        (edge) and strategic long-term succession planning show results-driven orientation.
+        Willingness to make difficult decisions (designating Commodus despite doubts).
+        However, Dominance is secondary: Marcus prioritizes correctness and systematic
+        process over pure outcome achievement. Low Influence (reserved, internal processing,
+        limited evidence of motivating others through enthusiasm). Low Steadiness
+        (while reliable, showed limited interest in stability/tradition per se; instead
+        pursued philosophical principle).'
+      confidence: 0.79
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: plant
+      evidence: 'Primary: Monitor-Evaluator. ''Sober, strategic, discerning; sees
+        all options and judges accurately.'' Meditations demonstrates capacity to
+        ''return to first principles when confusion threatens'' and carefully weigh
+        judgments. Strategic succession planning and decision-making about Commodus
+        (memory [24])—evaluated situation accurately despite emotional stakes. ''Close
+        the gap between ethical knowledge and virtuous action'' reflects Monitor-Evaluator''s
+        concern with accurate assessment of reality vs. aspiration. Governance characterized
+        by careful judgment rather than rapid action. Secondary: Plant. ''Creative,
+        unorthodox problem-solver.'' Though rooted in established Stoic tradition,
+        Marcus applied philosophical principles in novel ways to governance and personal
+        ethics. The integration of grief into philosophical practice (memory [10])
+        rather than rejecting it represents creative psychological problem-solving.
+        However, Primary is not Plant because Marcus operated within established frameworks
+        (Stoicism, imperial structure) rather than generating wholly new paradigms.
+        No evidence of Shaper (lacks driving dynamic energy), Resource Investigator
+        (reserved, internal), Coordinator (not focused on team decision-making), Teamworker
+        (secondary at best; principled rather than consensus-seeking), Implementer
+        (relied on others for execution), or Completer-Finisher (focused on principle
+        over perfectionist detail).'
+      confidence: 0.76
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'Primary conflict mode: Competing (high assertiveness, low cooperativeness).
+        Despite composed external presentation, Marcus pursued his philosophical and
+        political agenda with principled rigidity. The ''philosophical divergence''
+        with Faustina (memory [13]) shows Marcus maintaining his reframing approach
+        rather than seeking compromise. Designated Commodus despite recognizing unfitness—asserted
+        his judgment over contrary counsel. ''Moral repulsion'' at gladiatorial games
+        (memory [21]) but lacked courage to fully abolish them, suggesting frustration
+        from unresolved competing impulse. Military campaigns show strategic assertiveness.
+        However, competing is moderated by conscientiousness and principled concern
+        for others'' welfare, preventing aggressive confrontation. Alternative reading:
+        Compromising secondary tendency—Marcus did compromise on gladiatorial games
+        (permitted them while seeking reform), compromised on Commodus (accepted his
+        judgment over others'' doubts). But default mode in documented decisions leans
+        toward competing (asserting principled position) rather than collaborating
+        (seeking joint problem-solving) or accommodating (yielding to others'' emotional
+        needs). No evidence of avoiding (actively engaged with crises and decisions)
+        or strong collaborating (imposed rather than consulted on major decisions).'
+      confidence: 0.71
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Primary motivational value: Analytic-Autonomizing (Green). ''Motivated
+        by establishing order and making sense of things; methodical and self-reliant.''
+        Meditations demonstrates relentless drive to establish rational order through
+        philosophical principle. ''Develop genuine emotional bond with Faustina despite
+        arranged marriage'' and grief management both reflect need to ''make sense''
+        of experience rather than accept it as emotionally given. Daily practice of
+        philosophical ''return to first principles'' shows methodical ordering. ''Maintain
+        physical simplicity'' reflects autonomous self-sufficiency. Administrative
+        mastery pursued through systematic principle. The ''control distinction''
+        (memory [37]) is fundamentally Green: dividing the world into what can be
+        ordered (judgments, internal responses) and what cannot, then establishing
+        order within personal domain. Secondary consideration: Blue (Altruistic-Nurturing).
+        Evidence of concern for others'' welfare: ''Act in accordance with the common
+        good and cosmic reason,'' governance based on ''justice,'' tender expression
+        toward Faustina and children. However, Blue is secondary because Marcus subordinates
+        emotional nurture to principle. Faustina''s authentic grief was dismissed
+        in favor of philosophical reframing—Green autonomy and order-making takes
+        precedence over Blue relational harmony. Not Red (Assertive-Directing): while
+        results-oriented in governance, Marcus prioritized principle over pure outcome
+        achievement (willing to die without completing Danubian conquest). Not Hub
+        (seeks compromise and group cohesion); instead maintained rigorous principle.'
+      confidence: 0.8
+      source: extracted
+    ampd:
+      callousness: 42
+      manipulativeness: 35
+      grandiosity: 48
+      deceitfulness: 32
+      attention_seeking: 28
+      hostility: 38
+      suspiciousness: 52
+      intimacy_avoidance: 58
+      emotional_lability: 55
+      anxiousness: 62
+      risk_taking: 38
+      impulsivity: 25
+      withdrawal: 48
+      evidence: 'Callousness (42): Not callous; showed genuine care for Faustina and
+        children (''gratitude, tenderness, protectiveness'' [memory [8]]). However,
+        not highest empathy—philosophical reframing of others'' grief (Faustina''s
+        authentic loss) shows some emotional distance. Manipulativeness (35): Low;
+        operated through principled action and direct governance rather than manipulation.
+        Grandiosity (48): Near-average. While engaged in philosopher-king ideal and
+        strategic vision, no evidence of inflated self-regard or entitlement. Presented
+        himself as subject to same principles (''I am mortal like all''). Deceitfulness
+        (32): Low; maintained integrity and philosophical consistency; writings reveal
+        rather than conceal internal struggle. Attention-seeking (28): Low; reserved,
+        internal focus; Meditations written privately without expectation of publication.
+        Hostility (38): Moderate-low. Morally repulsed by gladiatorial games but lacked
+        courage for confrontation; frustration evident but not aggressive acting-out.
+        Some tension with Lucius Verus but bounded. Suspiciousness (52): Moderate-high.
+        ''Prepare for disappointment by managing expectations of others'' (edge) reflects
+        vigilance about others'' reliability. Concern about Commodus''s fitness, though
+        ultimately trusted succession to him. Wariness of human nature runs through
+        Meditations. Intimacy-avoidance (58): Moderate-high. Despite emotional bond
+        with Faustina, evidence shows some protective distance. ''Distinguish between
+        body and rational self to transcend physical deterioration'' (edge) suggests
+        some emotional withdrawal from embodied intimacy. Preference for philosophical
+        relationship over full emotional availability. Emotional-lability (55): Moderate-high.
+        ''Struggled more acutely with personal [loss]'' (memory [28]) despite philosophical
+        discipline; grief recurs throughout life; ''deep fear in final days'' (memory
+        [26]). Internally volatile emotional state managed through discipline, not
+        naturally stable. Anxiousness (62): Moderate-high. ''Overcome fear of death
+        through rational understanding'' (edge) indicates ongoing death anxiety requiring
+        cognitive management. Concern about leaving work unfinished (memory [26]).
+        Anticipatory anxiety about grief and loss. Risk-taking (38): Low. Avoided
+        impulsive action; cautious governance; philosophical discipline minimizes
+        risk-seeking. Impulsivity (25): Low; systematic daily practice, deliberate
+        decision-making, controlled affect. Withdrawal (48): Moderate. Preferred internal
+        reflection and library to external engagement; reserved social demeanor; but
+        actively governed empire and maintained relationships, so not severely withdrawn.'
+      confidence: 0.68
+      source: extracted
+    attachment:
+      style: secure
+      anxiety: 0.42
+      avoidance: 0.48
+      evidence: 'Attachment style: Secure with organized anxious and avoidant features.
+        Marcus demonstrated capacity for genuine emotional bond with Faustina despite
+        arranged marriage (memory [19]): ''developed genuine, complex, and enduring
+        feelings.'' Expressed ''gratitude, tenderness, and protectiveness'' (memory
+        [8]) and refused remarriage after her death to ''honor Faustina''s irreplaceability''
+        (edge). This reflects secure attachment capacity: ability to maintain emotional
+        connection and commitment. Anxiety (0.42): Moderate anxiety present. Loss
+        of fourteen children generated recurring grief and anticipatory anxiety about
+        further loss. ''Prepare for disappointment by managing expectations of others''
+        (edge) reflects anxious preoccupation with potential relational loss. Fear
+        in final days about leaving work unfinished suggests attachment anxiety about
+        legacy and impact on others (Commodus). However, anxiety is managed through
+        philosophical discipline rather than expressed as clinging or desperate reassurance-seeking.
+        Avoidance (0.48): Moderate avoidance features. ''Distinguish between body
+        and rational self to transcend physical deterioration'' (edge) suggests some
+        emotional distancing from embodied vulnerability. Faustina''s authentic grief
+        was reframed philosophically rather than met with emotional reciprocity (memory
+        [13])—evidence of avoidant de-escalation of emotional intensity. Philosophical
+        withdrawal from full emotional availability, particularly during crisis (Marcomannic
+        Wars), shows some avoidant coping. However, avoidance does not prevent commitment
+        or caring behavior; instead, it creates emotional distance within ongoing
+        relationships. Overall: Secure base with organized anxious and avoidant secondary
+        features. Marcus maintained long-term commitment and expressed affection toward
+        Faustina and children, but managed emotional intensity through philosophical
+        discipline and some protective withdrawal. Earned security (developed through
+        deliberate practice and cognitive reframing) rather than natural secure baseline.'
+      confidence: 0.73
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        philosophical_development: internal
+        military_outcomes: external
+        governance_justice: internal
+        emotional_processing: internal
+        child_mortality: external
+        imperial_legacy: mixed
+        personal_discipline: internal
+      evidence: 'General: Mixed locus of control reflecting stoic philosophy''s explicit
+        distinction between what is in and out of one''s control. Philosophical-development
+        (internal): ''Master Stoic philosophical principles through daily practice,''
+        ''practice daily philosophical exercises to maintain conviction'' (edges)—Marcus
+        believed he controlled his philosophical progress through deliberate practice.
+        Military-outcomes (external): Despite strategies and effort, ''external circumstances
+        reached maximum volatility with betrayal'' (memory [38]); Danubian Wars remained
+        unconquered (memory [26]); believed outcomes ultimately beyond control. This
+        reflects Stoic cosmology. Governance-justice (internal): ''Govern the Roman
+        empire justly and competently'' (edge) reflects belief that he controlled
+        his judgment and administration, though outcomes dependent on others'' compliance.
+        Emotional-processing (internal): ''Manage grief through philosophical discipline
+        and reframing loss,'' ''achieve equanimity through rational control of judgment''
+        (edges)—Marcus took responsibility for internal emotional state through cognitive
+        management, not circumstantial change. Child-mortality (external): ''Lost
+        at least fourteen children'' with ''staggering mortality rate''—recognized
+        this as beyond his control, hence reframed through philosophy rather than
+        attempted medical intervention (though ''pursued theriac,'' suggesting some
+        internal locus regarding health). Imperial-legacy (mixed): ''Failure to form
+        his son Commodus to inherit his philosophical values'' (memory [32])—took
+        responsibility for mentorship effort but recognized limitation of his influence
+        on outcomes. Fear of ''work unfinished'' (memory [26]) suggests belief that
+        sustained effort could have altered Commodus''s trajectory, yet recognition
+        that outcomes escaped his control. Personal-discipline (internal): ''Maintain
+        physical simplicity and minimal self-indulgence,'' morning exercise, evening
+        review—full internal control exercised over personal practices. Overall: Marcus
+        exemplifies internally-focused locus for controllable mental and behavioral
+        domains, externally-focused for circumstantial and outcome domains, with sophisticated
+        meta-awareness of the boundary (the control distinction [memory [37]]). This
+        is philosophically coherent rather than defensive.'
+      confidence: 0.86
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sage
+    sub_archetype: mentor
+    adjectives:
+    - wise
+    - patient
+    - developmental
+    - guiding
+    - experienced
+    - insightful
+    evidence: Marcus Aurelius created Meditations as a philosophical record of wisdom
+      cultivation through daily practice. He mentored his son Commodus through military
+      exposure and attempted to instill virtue and moral character development. His
+      entire reign was characterized by bringing philosophical training to bear on
+      empire management, demonstrating wisdom gained through decades of Stoic practice.
+    confidence: 0.95
+  - rank: 2
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    - responsible
+    evidence: Marcus Aurelius governed the Roman Empire as philosopher-king, exercising
+      power to build and maintain systems through discipline and justice. He managed
+      the Marcomannic Wars, maintained administrative competence, and pursued goals
+      of governing the empire justly and competently. He created order through philosophical
+      principles applied systematically to imperial administration.
+    confidence: 0.93
+  - rank: 3
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    - honorable
+    evidence: Marcus Aurelius fought the Marcomannic Wars with strategic determination,
+      spending years on the Danube frontier despite physical decline. He maintained
+      philosophical discipline under extreme adversity—repeated child loss, plague,
+      military setbacks, and political betrayals. His final years show tenacity in
+      pursuing his mission despite mounting personal and systemic failures.
+    confidence: 0.9
+  - rank: 4
+    family: magician
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - hypothesis-driven
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    evidence: 'Marcus Aurelius practiced systematic philosophical experimentation
+      through daily morning exercises and evening reviews. He approached self-discipline
+      methodically, testing Stoic principles through lived experience. His Meditations
+      reveal hypothesis-driven thinking: testing whether rational control of judgment
+      produces equanimity, whether accepting impermanence reduces suffering, returning
+      to first principles when confusion threatens.'
+    confidence: 0.88
+  - rank: 5
+    family: lover
+    sub_archetype: companion
+    adjectives:
+    - loyal
+    - present
+    - steady
+    - devoted
+    - reliable
+    - warm
+    evidence: Despite the arranged nature of his marriage to Faustina the Younger,
+      Marcus developed genuine emotional connection that deepened over thirty-one
+      years. His Meditations express tenderness, gratitude, and protectiveness toward
+      her. He refused remarriage after her death to honor her irreplaceability and
+      maintained emotional connection and gratitude despite profound grief from their
+      fourteen child losses.
+    confidence: 0.87
+  - rank: 6
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - passionate
+    - persistent
+    - courageous
+    - empathic
+    evidence: Marcus Aurelius pursued the reform or abolition of gladiatorial games,
+      expressing moral repulsion at entertainment spectacle. Though he lacked political
+      power to abolish them and perhaps moral courage to enforce change, his principled
+      stance against the practice demonstrates advocacy for ethical transformation.
+      He attempted to instill philosophical discipline and moral character development
+      in Commodus.
+    confidence: 0.8
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: semi-autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ (Typology communities and biographical studies commonly identify Marcus
+      Aurelius as INTJ (Architect), emphasizing his strategic vision, internal consistency,
+      and philosophical system-building. This aligns with the present assessment.)
+    - 'type-1 (Reformer) or type-5 (Investigator) (Published Enneagram typologies
+      vary between Type-1 (principled, reform-oriented) and Type-5 (investigator,
+      knowledge-seeking). The present assessment identifies Type-1 based on evidence
+      of motivation to improve and maintain integrity; Type-5 is secondary consideration
+      given intense philosophical investigation but subordinated to principle. Disagreement
+      noted: some sources emphasize Type-5''s withdrawn intellectualism; present assessment
+      prioritizes Type-1''s moral urgency and reform impulse.)'
+    - C (Conscientiousness/Analytical) or S (Steadiness) (Some typologies identify
+      Marcus as DISC-C (systematic, quality-focused); others as DISC-S (reliable,
+      stable). Present assessment identifies DISC-C primary with DISC-D secondary,
+      emphasizing systematic rigor and principled decision-making over stability/tradition-following.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 18
+      emotional-lability: 12
+      withdrawal: -15
+    evidence: During the loss of fourteen children over thirty-one years (particularly
+      twin sons in 149 and son Marcus Annius Verus Caesar at age seven in 169), Marcus
+      experienced acute anxiety and emotional turbulence despite philosophical training.
+      Memory [0] documents sustained child mortality as formative experience; Memory
+      [28] notes Marcus 'struggled more acutely with personal loss' than military
+      setbacks. However, Memory [7] shows he actively countered withdrawal by using
+      philosophical discipline to process loss, reducing his tendency to withdraw.
+      Memory [26] documents 'deep fear in his final days' at the Danube, confirming
+      stress-induced anxiousness.
+  - mode: flow
+    facet_deltas:
+      anxiousness: -22
+      emotional-lability: -18
+      withdrawal: -12
+    evidence: Marcus achieved peak functioning through philosophical practice and
+      administrative mastery. Memory [33] states that Meditations transformed his
+      legacy through daily philosophical practice demonstrating sustained engagement.
+      Memory [30] documents Marcus 'governed as a philosopher-king, bringing philosophical
+      training to bear on empire management through discipline, justice, and cosmopolitanism'—evidence
+      of flow state mastery. Memory [35] shows he channeled impermanence and grief
+      directly into philosophical construction, achieving absorption in meaning-making.
+      These activities reduced baseline anxiousness and emotional-lability as he entered
+      states of philosophical and administrative mastery.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -20
+      callousness: -14
+      emotional-lability: -8
+    evidence: Marcus developed a genuine emotional bond with Faustina despite arranged
+      marriage. Memory [8] documents Marcus 'expressed gratitude, tenderness, and
+      protectiveness toward Faustina the Younger in his Meditations, letters to Fronto,
+      and public acts.' Memory [11] confirms the marriage 'became a genuine emotional
+      connection that deepened rather than diminished.' Memory [22] shows Marcus 'valued
+      Faustina's presence in his life' and chose not to remarry, honoring her irreplaceability.
+      His collaboration with Fronto on rhetoric and philosophy also reflects reduced
+      intimacy-avoidance. His mentorship relationship with his grandfather (Memory
+      [17]) modeled unified emotional and philosophical teaching, further evidencing
+      capacity for genuine collaborative connection that reduced his callousness baseline.
+  - mode: social_hierarchical
+    facet_deltas:
+      hostility: -16
+      suspiciousness: 14
+      emotional-lability: 11
+    evidence: As emperor and later during co-rule with Commodus, Marcus navigated
+      complex hierarchical authority dynamics. Memory [38] documents 'maximum volatility
+      with betrayal, plague, and military setback' during his governance phase, increasing
+      suspiciousness of subordinates and political actors. However, his refusal to
+      exercise tyrannical power—notably his moral repugnance at gladiatorial games
+      (Memory [21]) despite having authority to abolish them—demonstrates reduced
+      hostility in hierarchical contexts. Memory [23] shows emotional turbulence when
+      elevated Commodus to co-emperor at age fifteen; Memory [26] reflects fear about
+      leaving work unfinished regarding 'unconquered Danubian provinces, an unprepared
+      successor'—evidence of heightened emotional-lability and suspicion in contexts
+      where his authority faced limits or succession uncertainty.
+  - mode: social_competitive
+    facet_deltas:
+      hostility: -18
+      grandiosity: -20
+      suspiciousness: 12
+    evidence: 'Despite commanding military forces in the Marcomannic Wars and governing
+      Rome, Marcus demonstrated reduced hostility and grandiosity in competitive contexts.
+      Memory [28] states ''Marcus maintained equanimity in the face of military setbacks,
+      political betrayals, and physical pain,'' indicating suppressed hostility response
+      to competition/adversity. Memory [30] emphasizes his governance through ''discipline,
+      justice, and cosmopolitanism'' rather than dominance-seeking. His Stoic training
+      explicitly cultivated detachment from competitive outcomes (Memory [37]: ''control
+      distinction—between what is in one''s control and what is not''). However, Memory
+      [38] shows heightened suspiciousness during crisis periods with ''betrayal''
+      and military volatility, suggesting competitive/adversarial contexts activated
+      his suspicion despite philosophical training against hostility.'

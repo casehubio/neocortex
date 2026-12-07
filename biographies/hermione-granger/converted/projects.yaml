@@ -1,0 +1,118 @@
+type: project
+entries:
+- id: project-harry-potter-series
+  name: Harry Potter series
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  valid_until: '2007'
+  properties:
+    author: J.K. Rowling
+    medium: novel
+    volume_count: '7'
+    span: 1997–2007
+    lifecycle.started: 1997 (first novel published)
+    lifecycle.completed: 2007 (seventh and final novel published)
+  associations:
+  - entity_ref: J.K. Rowling
+    edge_type: created-by
+    confidence: null
+  - entity_ref: canonical text
+    edge_type: exemplifies
+    confidence: null
+- id: project-cognitive-extraction-pipeline
+  name: cognitive extraction pipeline
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  properties:
+    domain: natural language processing
+    application: entity extraction
+    source_material: Harry Potter series
+    lifecycle.conceived: 1997 (applied to Harry Potter source material)
+  associations:
+  - entity_ref: Harry Potter series
+    edge_type: pursues
+    confidence: null
+- id: project-hogwarts-letter
+  name: Hogwarts letter
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: 1990~
+  description: letter delivered by Hogwarts professor explaining Hermione is a witch
+  properties:
+    recipient: Hermione Jean Granger
+    lifecycle.nonstandard.delivered: 1990~ (by Hogwarts professor to Hermione)
+  associations:
+  - entity_ref: Hogwarts
+    edge_type: located-in
+    confidence: null
+  - entity_ref: magical parentage
+    edge_type: embodies
+    confidence: null
+  - entity_ref: witch
+    edge_type: enabled
+    confidence: null
+- id: project-the-locket-horcrux
+  name: the locket Horcrux
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.8
+  valid_from: 1990~
+  valid_until: 1997~
+  description: a Horcrux in the form of a locket that poisons and corrupts the wearer
+  properties:
+    status: actively hunted, eventually destroyed
+    effect: amplifies fear, resentment, doubt; drove Ron away
+    lifecycle.destroyed: 1997~ (Ron destroyed the locket Horcrux upon his return)
+    lifecycle.nonstandard.carried: 1997~ (trio carried the locket in turns; it poisoned
+      whoever wore it)
+  associations:
+  - entity_ref: Horcrux
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Ron
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Ron
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: Harry Potter
+    edge_type: at
+    confidence: null
+  - entity_ref: Hermione Granger
+    edge_type: at
+    confidence: null
+  - entity_ref: the war
+    edge_type: concurrent-with
+    confidence: null
+- id: project-life-s-work-of-self-construction
+  name: Life's work of self-construction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  valid_from: 1979~
+  valid_until: 1998~
+  description: Hermione's systematic conversion of disadvantages into achievements;
+    building herself from materials not supposed to be enough
+  properties:
+    status: completed with success
+    methodology: work, preparation, relentless acquisition of knowledge, moral courage
+    outcome: stood equal alongside Harry, earning through effort what others were
+      given by accident
+    lifecycle.conceived: 1979~ (beginning of Hermione's life as Muggle-born witch)
+    lifecycle.completed: 1998~ (standing equal alongside Harry; achievement proven;
+      personal cost absorbed privately)

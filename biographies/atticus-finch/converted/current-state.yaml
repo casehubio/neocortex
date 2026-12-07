@@ -1,0 +1,3061 @@
+type: current-state
+entries:
+- id: mood-0674
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Pre-Robinson trial (1930s early): Secure position as
+    respected lawyer and father in Maycomb; confidence in legal system and moral framework;
+    measured, controlled engagement with community and children'
+  timestamp: Pre-Robinson trial (1930s early)
+- id: mood-0675
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Robinson trial period (1933-1934): High cognitive and
+    emotional engagement; confrontation with public hostility and moral stakes; loss
+    of social comfort but maintained ethical conviction; sustained intensity and tension'
+  timestamp: Robinson trial period (1933-1934)
+- id: mood-0676
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-trial, post-Robinson''s death (1934-1935): Profound
+    dissonance and grief; recognition of systemic failure; continued social marginalization
+    and direct hostility (Ewell); emotional composure maintained but underlying demoralization;
+    focus shifts to children''s moral education as redemptive purpose'
+  timestamp: Post-trial, post-Robinson's death (1934-1935)
+- id: mood-0677
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during Later reflection period (Boo Radley resolution): Partial
+    restoration through Scout''s moral insight and protection of Boo; recognition
+    that principled action has local, relational impact even without systemic vindication;
+    re-grounding in family and individual acts of courage'
+  timestamp: Later reflection period (Boo Radley resolution)
+- id: mood-0678
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1926 (Early childhood: Pre-mother''s death through
+    early school): Secure attachment to both parents, age-appropriate curiosity and
+    play. Mother''s presence anchors emotional baseline. Sibling relationship with
+    Scout provides companionship. No major systemic awareness yet.'
+  timestamp: '1920-1926 (Early childhood: Pre-mother''s death through early school)'
+- id: mood-0679
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1926-1930 (Post-mother''s death: Acute grief and adaptation):
+    Acute loss at age 6; retreats to photograph of mother. Increased dependence on
+    Atticus and Calpurnia. Heightened sensitivity to emotional undercurrents. Begins
+    internalization of his father''s composure as model.'
+  timestamp: '1926-1930 (Post-mother''s death: Acute grief and adaptation)'
+- id: mood-0680
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1930-1935 (Mid-childhood: Idealization phase): Hero-worship
+    of Atticus intensifies. School engagement provides structure and peer interaction.
+    Beginning moral scaffolding through example. Sense of family pride and stability,
+    though underpinned by awareness of loss.'
+  timestamp: '1930-1935 (Mid-childhood: Idealization phase)'
+- id: mood-0681
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1935-1945 (Adolescence: Trial and disillusionment):
+    Witness to Robinson trial; experiences moral outrage at injustice. Idealized father
+    image fractures upon learning of his marksmanship and understanding his powerlessness.
+    Ewell''s attack is embodied violation. High emotional volatility; grief fragments
+    alongside moral crisis.'
+  timestamp: '1935-1945 (Adolescence: Trial and disillusionment)'
+- id: mood-0682
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1945-1960+ (Young adulthood: Integration and processing):
+    Pursues schema reconstruction and integration of moral complexity. Affective withdrawal
+    at times gives way to purposeful engagement. Recognizes hidden mercy in Boo Radley''s
+    protection. Grief becomes integrated rather than fragmenting. Moral courage crystallizes
+    as personal commitment.'
+  timestamp: '1945-1960+ (Young adulthood: Integration and processing)'
+- id: mood-0683
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 1922-1930 (early childhood, post-mother''s death):
+    Protected childhood within Finch household; mother''s absence is normalized through
+    Calpurnia''s presence and Atticus''s steady care. Emotional tone is secure but
+    tinged with underlying grief fragmentation. Scout develops early independence
+    as adaptive response to parental attention divided by loss and civic duty.'
+  timestamp: 1922-1930 (early childhood, post-mother's death)
+- id: mood-0684
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1930-1935 (school entrance, pre-trial innocence): Relatively
+    sheltered childhood with idolization of father and community figures intact. Social
+    navigation at school introduces identity complexity via Calpurnia''s dual-community
+    teaching. Mood is playful but increasingly aware of social hierarchies and behavioral
+    expectations. Boastfulness about father''s shooting skill suggests unintegrated
+    admiration.'
+  timestamp: 1930-1935 (school entrance, pre-trial innocence)
+- id: mood-0685
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1935-1937 (Robinson trial period): Childhood innocence
+    fractures as Scout confronts injustice as lived experience, not abstraction. Arousal
+    peaks through moral dissonance, fear (Ewell attack), and witnessing institutional
+    momentum override justice. Dominance remains low—Scout is powerless to change
+    verdict. Moral witnessing begins; protective rage emerges.'
+  timestamp: 1935-1937 (Robinson trial period)
+- id: mood-0686
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1937-1940+ (post-trial integration): Scout undergoes
+    identity integration and embodied moral formation. Disillusionment becomes crucible
+    rather than wound. Quiet heroism (Boo Radley, her father''s restraint) is recognized
+    and internalized. Mood stabilizes around perspective-taking discipline and protective
+    mercy as chosen responses. Early adolescent competence emerges.'
+  timestamp: 1937-1940+ (post-trial integration)
+- id: mood-0687
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during pre-trial (before Robinson case): Ordinary life in
+    Black Maycomb community; employed, married, integrated into First Purchase Church;
+    unaware of impending false accusation'
+  timestamp: pre-trial (before Robinson case)
+- id: mood-0688
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during arrest to trial preparation: Acute anxiety; confronted
+    with false rape charge; jail confinement; depends entirely on Atticus''s advocacy;
+    vulnerable to lynch mob'
+  timestamp: arrest to trial preparation
+- id: mood-0689
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during trial and guilty verdict: Public humiliation; systematic
+    legal destruction; watched prejudice override evidence; initial shock of verdict,
+    then psychological dissociation'
+  timestamp: trial and guilty verdict
+- id: mood-0690
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during appeal period (false hope phase): Conditional optimism
+    sustained by Atticus''s assurances; imprisoned at Maycomb jail; trapped between
+    institutional momentum and desperate faith in reversal'
+  timestamp: appeal period (false hope phase)
+- id: mood-0691
+  mood:
+    pleasure: 0.0
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during final collapse (Enfield Prison Farm escape/death):
+    Complete psychological breakdown; recognition that system is irreversible; loss
+    of faith in both legal protection and personal survival; fatal desperation'
+  timestamp: final collapse (Enfield Prison Farm escape/death)
+- id: mood-0692
+  mood:
+    pleasure: 0.2
+    arousal: 0.85
+    dominance: 0.4
+  recent_context: 'Mood during 1934-1935 (Robinson case trial period): Atticus experiences
+    sustained internal conflict knowing his principled defense will likely fail against
+    systemic racism. High moral arousal and emotional intensity, but low sense of
+    agency or control over outcome. The case creates visible strain on composure,
+    particularly after the verdict.'
+  timestamp: 1934-1935 (Robinson case trial period)
+- id: mood-0693
+  mood:
+    pleasure: 0.15
+    arousal: 0.9
+    dominance: 0.25
+  recent_context: 'Mood during During Robinson case (Scout/Jem perspective): Scout
+    and Jem experience acute moral dissonance and social distress. High arousal from
+    social confrontation and cognitive dissonance between father''s moral teaching
+    and systemic outcome. Low dominance as they navigate social ostracism and moral
+    confusion without adequate frameworks for understanding systemic injustice.'
+  timestamp: During Robinson case (Scout/Jem perspective)
+- id: mood-0694
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.35
+  recent_context: 'Mood during Post-verdict (Atticus): Moral outrage fully activated
+    but channeled into protective reinvestment in children and strategic adaptation.
+    The gap between private moral conviction and public institutional failure generates
+    melancholic wisdom—a resignation to systemic limitation combined with ethical
+    commitment to continued resistance.'
+  timestamp: Post-verdict (Atticus)
+- id: mood-0695
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.75
+  recent_context: 'Mood during Post-case (Maycomb community): Institutional momentum
+    reasserts; racial hierarchies reaffirm. For those invested in systemic racism,
+    the case outcome restores comfortable dominance. For the Black community and moral
+    dissenters, isolation deepens. The case generates unresolved moral tension that
+    institutional processes actively suppress.'
+  timestamp: Post-case (Maycomb community)
+- id: mood-0696
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during early-childhood-pre-trial: Innocent curiosity about
+    neighborhood (Boo Radley, gifts in knothole) tempered by early awareness of social
+    boundaries and codes; Calpurnia''s presence provides stability and instruction.'
+  timestamp: early-childhood-pre-trial
+- id: mood-0697
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during robinson-trial-exposure: High emotional intensity and
+    confusion; witnessing injustice and collective malice; physical confrontation
+    with peers; learning that moral clarity doesn''t guarantee social approval; Atticus''s
+    principled stance conflicts with community pressure.'
+  timestamp: robinson-trial-exposure
+- id: mood-0698
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during post-trial-integration: Processing trauma and moral
+    insight; recognizing Boo Radley''s humanity through rescue; reframing vulnerability
+    as strength; arguing for protection over exposure; consolidating empathy-based
+    reasoning.'
+  timestamp: post-trial-integration
+- id: mood-0699
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during Halloween-attack-aftermath: Physical danger and violation;
+    shock at Boo''s intervention and identity; grappling with gratitude toward the
+    marginalized; moment of acute moral clarity about mockingbird principle.'
+  timestamp: Halloween-attack-aftermath
+- id: mood-0700
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during pre-1920s (Atticus''s childhood in Maycomb): Secure,
+    hierarchical, self-contained social world where family position is stable and
+    unquestioned; comfortable in insularity but unmarked by external moral pressure'
+  timestamp: pre-1920s (Atticus's childhood in Maycomb)
+- id: mood-0701
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 1920s-1930s (Atticus''s establishment and early career):
+    Quiet respect accumulates; Atticus''s integrity earns social capital; town is
+    predictable, orderly, hierarchical but personally affirming'
+  timestamp: 1920s-1930s (Atticus's establishment and early career)
+- id: mood-0702
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1933-1935 (Robinson case trial period): Town fractures
+    into visible moral conflict; social hostility increases despite Atticus''s universal
+    prior respect; intimacy becomes conditional; uncertainty and pressure dominate'
+  timestamp: 1933-1935 (Robinson case trial period)
+- id: mood-0703
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1935-1950s (post-trial Maycomb): Continued social tension
+    beneath surface civility; moral contradictions remain unresolved; individual conscience
+    isolated within collective conformity; Atticus endures through steadfast presence'
+  timestamp: 1935-1950s (post-trial Maycomb)
+- id: mood-0704
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1950s-1960s (Jean Louise''s return/adult reflection):
+    Maycomb''s comfortable illusions exposed; generational gap reveals that moral
+    stagnation has persisted; town''s racism no longer veiled by individual virtue;
+    dissonance and disillusionment'
+  timestamp: 1950s-1960s (Jean Louise's return/adult reflection)
+- id: mood-0705
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during 1920s-1930s (early seclusion): Withdrawn into house;
+    minimal external contact; world filtered through shuttered windows; passive observation
+    of community life'
+  timestamp: 1920s-1930s (early seclusion)
+- id: mood-0706
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during 1930s (gift-giving phase): Anonymous connection with
+    Scout and Jem through tree knothole; cautious hope; fear of discovery mixed with
+    quiet satisfaction'
+  timestamp: 1930s (gift-giving phase)
+- id: mood-0707
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Post-knothole-cemented (1930s mid): Acute despair;
+    severed communication channel; heightened vigilance; internal conflict between
+    protective instinct and enforced passivity'
+  timestamp: Post-knothole-cemented (1930s mid)
+- id: mood-0708
+  mood:
+    pleasure: 0.3
+    arousal: 0.95
+    dominance: 0.7
+  recent_context: 'Mood during Night of the attack (1930s late): Moment of decisive
+    action; protective purpose crystallized; highest agency and arousal; fear and
+    clarity coexist'
+  timestamp: Night of the attack (1930s late)
+- id: mood-0709
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during After rescue (aftermath): Bittersweet recognition;
+    gratitude from Scout tempered by fear of exposure; brief human acknowledgment
+    followed by return to isolation'
+  timestamp: After rescue (aftermath)
+- id: mood-0710
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1930-1934 (Pre-trial childhood): Childhood adventure
+    and curiosity dominate; Jem is relatively sheltered, engaged in imaginative play
+    with Scout and Dill around Boo Radley. Moderate social confidence balanced by
+    growing awareness of family difference (fatherless household, Atticus''s unusual
+    parenting).'
+  timestamp: 1930-1934 (Pre-trial childhood)
+- id: mood-0711
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1934-1935 (Robinson trial period): High tension and
+    arousal; Jem is exposed to adult moral complexity and social hostility for the
+    first time. Witnessing the lynch mob confrontation and the trial''s injustice
+    generates distress. Pleasure diminishes as he confronts prejudice. Low dominance
+    as he realizes his family''s social vulnerability.'
+  timestamp: 1934-1935 (Robinson trial period)
+- id: mood-0712
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 1935 (Post-trial, attack recovery): Physical and emotional
+    trauma from Bob Ewell''s attack; Jem is physically incapacitated and psychologically
+    shaken by violence. High arousal from pain and shock. Recovery process begins
+    with Atticus''s protective presence and emerging understanding of Boo''s heroism,
+    gradually restoring some sense of safety and meaning.'
+  timestamp: 1935 (Post-trial, attack recovery)
+- id: mood-0713
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during Pre-trial period (domestic stability): Calpurnia operates
+    within established household rhythms—her authority is recognized by the children,
+    her relationship with Atticus is respectful and collaborative. She maintains dual
+    community presence without acute crisis. Moderate satisfaction in competence and
+    secure place, but constrained dominance due to systemic inequality.'
+  timestamp: Pre-trial period (domestic stability)
+- id: mood-0714
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During Tom Robinson trial and community upheaval: High
+    emotional arousal as systemic racism is laid bare; Tom Robinson''s trial activates
+    the contradiction between Atticus''s individual decency and institutional cruelty.
+    Calpurnia experiences acute awareness of her vulnerability and her community''s
+    vulnerability. Low pleasure and dominance reflect helplessness within larger forces.'
+  timestamp: During Tom Robinson trial and community upheaval
+- id: mood-0715
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Teaching moments with Scout (ongoing): In pedagogical
+    interactions, Calpurnia exercises genuine authority and intellectual contribution.
+    The pleasure of meaningful transmission of knowledge and values; moderate arousal
+    from the weight of shaping moral consciousness; dominance restored in the domain
+    where she has undeniable expertise and responsibility.'
+  timestamp: Teaching moments with Scout (ongoing)
+- id: mood-0716
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Pre-trial (before Robinson case): Bob Ewell operates
+    with unchecked social contempt in Maycomb; his abuse of Mayella and neglect are
+    tolerated or invisible. Moderate satisfaction in his unchallenged authority within
+    his household and social margin.'
+  timestamp: Pre-trial (before Robinson case)
+- id: mood-0717
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during During trial (Robinson case proceedings): Initial elevation
+    from public attention and opportunity to frame narrative; escalating anxiety as
+    Atticus systematically dismantles his testimony. High arousal from courtroom exposure
+    and loss of narrative control.'
+  timestamp: During trial (Robinson case proceedings)
+- id: mood-0718
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during Post-trial verdict through spitting incident: Acute
+    humiliation and rage. Despite jury conviction, Atticus''s cross-examination has
+    publicly exposed Bob as liar, abuser, and man with unstable grasp on truth. Spitting
+    represents desperate attempt to restore dominance through physical transgression.'
+  timestamp: Post-trial verdict through spitting incident
+- id: mood-0719
+  mood:
+    pleasure: 0.1
+    arousal: 0.95
+    dominance: 0.2
+  recent_context: 'Mood during Post-spitting through Halloween attack: Sustained narcissistic
+    injury with no resolution. Atticus''s non-response intensifies rage. Planning
+    and executing violence against Finch children represents desperate, systematic
+    attempt to inflict injury equivalent to his own humiliation and to restore masculine
+    authority through fear.'
+  timestamp: Post-spitting through Halloween attack
+- id: mood-0720
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during pre-trial period (1930-1932): Moral courage as potential,
+    not yet fully activated. The community exists in a state of unexamined assumptions
+    about justice and social order. Atticus''s moral framework is in place but not
+    yet publicly tested; Scout and Jem are acquiring moral vocabulary without yet
+    understanding its weight.'
+  timestamp: pre-trial period (1930-1932)
+- id: mood-0721
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during Robinson trial period (1960-1961): Moral courage fully
+    activated and tested. Atticus experiences moral outrage channeled into principled
+    action; the community experiences acute moral distress as racial injustice becomes
+    undeniable. High arousal, low pleasure (the trial outcome wounds), low dominance
+    (institutional racism reasserts itself despite virtue).'
+  timestamp: Robinson trial period (1960-1961)
+- id: mood-0722
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during post-trial period (1961 onwards): Moral courage transformed
+    into sustainable framework. Scout integrates multiple moral perspectives; Jem
+    processes the gap between principle and outcome; the community witnesses systemic
+    racism''s resilience. Moral courage becomes less about individual heroism, more
+    about quiet dignity amid structural failure.'
+  timestamp: post-trial period (1961 onwards)
+- id: mood-0723
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during Mrs. Dubose''s addiction struggle: Moral courage as
+    internal battle against addiction. High arousal (physical and psychological torment),
+    low pleasure (suffering), low dominance (physiological dependency). Yet her daily
+    choice to resist transforms this into the purest expression of moral courage—not
+    against external enemy but against self.'
+  timestamp: Mrs. Dubose's addiction struggle
+- id: mood-0724
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.1
+  recent_context: 'Mood during Boo Radley''s protective concealment: Moral courage
+    as hidden action, expressed through absence and restraint. Boo''s protection of
+    Scout and Jem from systemic harm occurs in darkness, unacknowledged, structurally
+    powerless. Low arousal (quiet vigilance), low dominance (social marginalization),
+    low pleasure (isolation is the price).'
+  timestamp: Boo Radley's protective concealment
+- id: mood-0725
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during pre-death (Mobile, conventional life): Conventional
+    domestic role as middle-class wife and mother in Mobile. Socially structured,
+    emotionally contained, constrained by period expectations of womanhood. Domestic
+    competence but limited self-actualization beyond maternal/marital duty.'
+  timestamp: pre-death (Mobile, conventional life)
+- id: mood-0726
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during moment-of-death (sudden heart attack): Abrupt termination.
+    No agency, no preparation, no final words. Complete loss of dominance and pleasure;
+    physiological crisis overriding all psychological states. Witnessed by household,
+    incomprehensible to youngest children.'
+  timestamp: moment-of-death (sudden heart attack)
+- id: mood-0727
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during post-death (through children''s experience, 1920s-1930s):
+    Exists now only through psychological imprint on others. For Jem: preserved in
+    photograph, active grief-work, remembered presence. For Scout: foundational emotional
+    baseline shaped by unconscious loss. For Atticus: defining wound that necessitated
+    intellectual reframing of duty and virtue. She becomes ''absent presence''—felt,
+    shaping behavior, but inaccessible to direct relationship.'
+  timestamp: post-death (through children's experience, 1920s-1930s)
+- id: mood-0728
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during morphine-dependent phase: Mrs. Dubose maintains her
+    household through narcotic dependence, using acerbic social performance to preserve
+    perceived control while her body demands the drug she is simultaneously pursuing
+    and struggling against.'
+  timestamp: morphine-dependent phase
+- id: mood-0729
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during withdrawal and reformation (Jem''s reading sessions):
+    Internal physiological and psychological torment peaks as morphine tapers. Mrs.
+    Dubose''s social dominance fractures; vulnerability emerges beneath the performance.
+    Physical distress is at maximum; psychological clarity begins to crystallize.'
+  timestamp: withdrawal and reformation (Jem's reading sessions)
+- id: mood-0730
+  mood:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during post-addiction (final phase): Hard-won dignity replaces
+    compulsive control. Mrs. Dubose achieves quiet acceptance of her mortality and
+    her achievement. Arousal drops as the internal struggle resolves; a mature dominance
+    emerges—not through domination, but through self-mastery.'
+  timestamp: post-addiction (final phase)
+- id: mood-0731
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during childhood-adolescence (pre-1950s): Secure moral framework
+    under Atticus''s mentorship; confident in idealized father-figure and clear ethical
+    hierarchy; Maycomb provides coherent worldview'
+  timestamp: childhood-adolescence (pre-1950s)
+- id: mood-0732
+  mood:
+    pleasure: 0.6
+    arousal: 0.55
+    dominance: 0.75
+  recent_context: 'Mood during early-adulthood-in-new-york (early-mid 1950s): Autonomous
+    identity formation in psychological distance; independent but emotionally detached
+    from origins; building selfhood separate from paternal influence'
+  timestamp: early-adulthood-in-new-york (early-mid 1950s)
+- id: mood-0733
+  mood:
+    pleasure: 0.15
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during discovery-of-betrayal (return-to-maycomb, age-26):
+    Acute moral vertigo upon discovering father''s segregationist sympathies; idealized
+    figure shattered; profound disorientation and loss of ethical certainty; sense
+    of powerlessness'
+  timestamp: discovery-of-betrayal (return-to-maycomb, age-26)
+- id: mood-0734
+  mood:
+    pleasure: 0.65
+    arousal: 0.4
+    dominance: 0.65
+  recent_context: 'Mood during reconciliation-and-integration (mature-acceptance):
+    Restored agency through application of internalized empathy principle; acceptance
+    of moral complexity in both father and self; sadder but more authentic relationship
+    restored'
+  timestamp: reconciliation-and-integration (mature-acceptance)
+- id: mood-0735
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1700s-1750s (Frontier founding): Maycomb County in
+    its nascent phase: frontier optimism, refuge-seeking energy, settlement-building
+    purpose. High arousal from frontier challenges; moderate dominance as the land
+    itself presents resistance; pleasure from escape and new possibility.'
+  timestamp: 1700s-1750s (Frontier founding)
+- id: mood-0736
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during 1800s (Antebellum consolidation): County becomes established,
+    institutional structures solidify. Rising dominance as white power structures
+    cement themselves through law and custom. Pleasure from stability and prosperity
+    (for the dominant group). Lower arousal as systems become routinized.'
+  timestamp: 1800s (Antebellum consolidation)
+- id: mood-0737
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1930s (Trial period & mid-century): Moral crisis: individual
+    conscience (Atticus) disrupts institutional normalcy. Arousal elevated by trial
+    confrontation and exposed contradictions. Pleasure dampened by cognitive dissonance
+    between founding ideals and present injustice. Dominance remains stable as institutions
+    absorb the challenge.'
+  timestamp: 1930s (Trial period & mid-century)
+- id: mood-0738
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during Post-trial (Institutional reassertion): County returns
+    to institutional equilibrium. Arousal decreases as moral disruption is contained.
+    Dominance reasserts through verdict and status quo restoration. Pleasure partial—the
+    system prevails, but the trial has left residual doubt in the community consciousness.'
+  timestamp: Post-trial (Institutional reassertion)
+- id: mood-0739
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.75
+  recent_context: 'Mood during 1920-1930 (pre-trial era): Established equilibrium
+    with clear roles: Atticus as moral authority, Calpurnia as domestic anchor, Scout
+    and Jem in protected childhood. Social position secure within Maycomb hierarchy.
+    Low external threat.'
+  timestamp: 1920-1930 (pre-trial era)
+- id: mood-0740
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1933-1934 (Robinson trial period): Crisis destabilizes
+    household: Alexandra''s arrival signals external judgment; Scout and Jem experience
+    acute social hostility; moral convictions collide with social cohesion. Household
+    loses control of its public image. High uncertainty and threat.'
+  timestamp: 1933-1934 (Robinson trial period)
+- id: mood-0741
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.65
+  recent_context: 'Mood during 1934+ (post-trial consolidation): Stability restored
+    but transformed. Household''s ethical framework is now explicitly forged by crisis
+    rather than implicit in routine. Members have integrated moral complexity. Regained
+    agency in self-definition.'
+  timestamp: 1934+ (post-trial consolidation)
+- id: mood-0742
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during pre-Robinson case (1930-1960): Sustained equilibrium
+    through intellectualized duty and moral framework; restraint functions as integrated
+    identity; social authority derives from perceived strength-through-limitation'
+  timestamp: pre-Robinson case (1930-1960)
+- id: mood-0743
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during Robinson case trial (1960-1961): Moral outrage fully
+    activated beneath maintained composure; visible restraint masks intense internal
+    activation; the case blocks restraint by forcing confrontation with injustice'
+  timestamp: Robinson case trial (1960-1961)
+- id: mood-0744
+  mood:
+    pleasure: 0.15
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during post-verdict (1961+): Breach of composure signals restraint
+    strategy failure; intellectualization capacity diminished; moral authority undermined
+    by demonstration that restraint could not contain the injury'
+  timestamp: post-verdict (1961+)
+- id: mood-0745
+  mood:
+    pleasure: 0.35
+    arousal: 0.3
+    dominance: 0.15
+  recent_context: 'Mood during pre-1935: Established muted external agency sustained
+    by internal spiritual and cultural institutions; stable but constrained baseline
+    mood.'
+  timestamp: pre-1935
+- id: mood-0746
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.25
+  recent_context: 'Mood during 1935-1936 (trial period): High emotional activation
+    around Robinson case; cautious hope mixed with vigilant awareness of systemic
+    vulnerability; temporary surge in perceived agency.'
+  timestamp: 1935-1936 (trial period)
+- id: mood-0747
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during 1936+ (post-trial): Disillusionment from trial outcome
+    tempered by recognition of Atticus''s genuine moral stance; reinforced commitment
+    to internal solidarity; return to defensive baseline with added melancholy.'
+  timestamp: 1936+ (post-trial)
+- id: mood-0748
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1957-1960 (composition and revision phase): Active
+    creative engagement with material under editorial pressure; iterative revision
+    suggests both investment and uncertainty about narrative direction; sustained
+    grappling with ideological contradictions'
+  timestamp: 1957-1960 (composition and revision phase)
+- id: mood-0749
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during 1960-2015 (manuscript dormancy): Work in suspended
+    animation; author maintained control through non-publication; external world continued
+    ideological crystallization around predecessor text; passive institutional custody'
+  timestamp: 1960-2015 (manuscript dormancy)
+- id: mood-0750
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during 2015+ (posthumous publication and recontextualization):
+    Violent destabilization of interpretive frameworks; loss of authorial control
+    over meaning; high reader activation but low agency in shaping reception; exists
+    in permanent hermeneutic rupture with its own predecessor'
+  timestamp: 2015+ (posthumous publication and recontextualization)
+- id: mood-0751
+  mood:
+    pleasure: 0.75
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during 1926-1931 (early childhood, pre-school): Safe, intellectually
+    stimulated home environment with evening reading rituals and paternal acceptance.
+    Physical freedom (tomboyish play) combined with literacy and emotional security.
+    High contentment but active, spirited engagement.'
+  timestamp: 1926-1931 (early childhood, pre-school)
+- id: mood-0752
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.45
+  recent_context: 'Mood during 1932-1934 (Robinson case period, ages 6-8): Acute moral
+    distress. Exposure to hatred directed at father, witnessed injustice, internal
+    conflict between protective rage and learned empathy. High emotional activation
+    but powerlessness in the face of systemic failure. Confusion about world''s moral
+    coherence.'
+  timestamp: 1932-1934 (Robinson case period, ages 6-8)
+- id: mood-0753
+  mood:
+    pleasure: 0.5
+    arousal: 0.65
+    dominance: 0.55
+  recent_context: 'Mood during 1934+ (post-trial, early adolescence): Integration
+    phase. Sadness tempered by commitment to principle. Elevated arousal from ongoing
+    tension between ideals and reality, but growing dominance as she internalizes
+    moral agency. Resigned maturity beginning to emerge.'
+  timestamp: 1934+ (post-trial, early adolescence)
+- id: mood-0754
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during pre-crisis (baseline in Maycomb): Heck Tate is established,
+    respected, in control of his domain. He operates with quiet confidence in his
+    role as moral arbiter of Maycomb''s justice system. Low arousal reflects his practiced
+    ease; high dominance reflects his institutional authority and self-assured moral
+    judgment.'
+  timestamp: pre-crisis (baseline in Maycomb)
+- id: mood-0755
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during during Ewell crisis (Boo''s act): High arousal from
+    the moral urgency and need for rapid decision-making. Pleasure drops as Tate confronts
+    competing loyalties and the necessity of deception. Dominance remains high because
+    he acts decisively within his authority, but with the tension of overriding literal
+    truth.'
+  timestamp: during Ewell crisis (Boo's act)
+- id: mood-0756
+  mood:
+    pleasure: 0.65
+    arousal: 0.45
+    dominance: 0.78
+  recent_context: 'Mood during aftermath (after Atticus accepts the lie): Relief and
+    mild satisfaction: Tate''s moral vision has prevailed, Boo is protected, and even
+    Atticus—the town''s moral exemplar—has accepted the necessity of his approach.
+    Arousal decreases as the crisis resolves. Dominance slightly increases as Tate''s
+    pragmatic framework proves its worth.'
+  timestamp: aftermath (after Atticus accepts the lie)
+- id: mood-0757
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during pre-trial (childhood certainty): Jem held absolute
+    certainty in moral order: innocence + proof = justice. World felt knowable, predictable,
+    controllable through virtue.'
+  timestamp: pre-trial (childhood certainty)
+- id: mood-0758
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during during-trial (engagement and mounting dread): High
+    cognitive/emotional engagement but increasing anxiety as evidence accumulates.
+    Jem experiences growing awareness that outcome may contradict logic, triggering
+    hypervigilance.'
+  timestamp: during-trial (engagement and mounting dread)
+- id: mood-0759
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during verdict-announcement (shock and betrayal): Visceral
+    flooding of shock, betrayal, rage. The verdict is experienced as not merely wrong
+    but as a shattering of fundamental assumptions about how reality operates.'
+  timestamp: verdict-announcement (shock and betrayal)
+- id: mood-0760
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during post-trial (withdrawal and reconstruction): Emotional
+    withdrawal masks active cognitive labor. Moodiness and sensitivity reflect ongoing
+    internal struggle to construct new moral frameworks. Neither optimism nor despair
+    dominates.'
+  timestamp: post-trial (withdrawal and reconstruction)
+- id: mood-0761
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during Pre-trial (childhood): Hero worship of Atticus; moral
+    certainty; sense of control through justice system; play-based engagement with
+    world'
+  timestamp: Pre-trial (childhood)
+- id: mood-0762
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During Robinson trial: Intense moral investment; helplessness
+    watching trial unfold; heightened emotional responsiveness; active confrontation
+    with injustice'
+  timestamp: During Robinson trial
+- id: mood-0763
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Immediately post-verdict: Acute disillusionment; emotional
+    numbness alternating with outbursts; withdrawal from social engagement; moodiness
+    and sensitivity'
+  timestamp: Immediately post-verdict
+- id: mood-0764
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during During moral reconstruction: Gradual reengagement;
+    integrating complexity; reframing hero worship into nuanced respect; learning
+    to hold outrage without cynicism'
+  timestamp: During moral reconstruction
+- id: mood-0765
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during night-before-trial (memory 37): Atticus''s solitary
+    vigil: calm determination mixed with underlying tension; he has established moral
+    dominance through positioning himself as a barrier, but the anticipated confrontation
+    creates sustained alertness.'
+  timestamp: night-before-trial (memory 37)
+- id: mood-0766
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during mob-confrontation (memory 271): Intense collective
+    energy from the mob; Atticus''s composure creates a competing presence that fragments
+    the mob''s dominance; emotional stakes are maximal; violence feels imminent.'
+  timestamp: mob-confrontation (memory 271)
+- id: mood-0767
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during post-confrontation (memory 273): Moral vertigo: the
+    mob''s certainty has collapsed; individuals experience shame and disorientation;
+    the intensity subsides into uncertain reflection; dominance relations are reordered.'
+  timestamp: post-confrontation (memory 273)
+- id: mood-0768
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during scout-witness-perspective (memory 83): Childhood vulnerability
+    and cognitive dissonance: Scout hears her father attacked while witnessing mob
+    violence; she is powerless but observing, which establishes the foundation for
+    her later intervention.'
+  timestamp: scout-witness-perspective (memory 83)
+- id: mood-0769
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during During active morphine dependence: Mrs. Dubose maintains
+    social control through acerbic wit and sharp commentary despite underlying physiological
+    desperation. High arousal from physical withdrawal and psychological craving;
+    sustained dominance through verbal aggression as compensation; pleasure artificially
+    maintained through morphine use.'
+  timestamp: During active morphine dependence
+- id: mood-0770
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during During addiction recovery (Jem''s reading sessions):
+    Peak psychological and physiological distress as addiction is actively resisted.
+    Arousal maximized by withdrawal symptoms and cognitive effort required to refuse
+    morphine. Dominance dramatically reduced as external structure (Jem''s visits,
+    imposed reading) replaces self-directed control. Pleasure minimal but grounded
+    in something other than substance.'
+  timestamp: During addiction recovery (Jem's reading sessions)
+- id: mood-0771
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Post-addiction (final phase): Quiet dignity emerges
+    as the acute crisis resolves. Arousal normalizes; pleasure derives from authenticity
+    and acceptance rather than chemical buffering. Dominance stabilizes at a sustainable
+    level, no longer compensatory. The hard-won peace carries existential weight.'
+  timestamp: Post-addiction (final phase)
+- id: mood-0772
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1957-1960 (composition and revision): Intensive creative
+    engagement with material; working through revision with editor; uncertainty about
+    final form and moral positioning of protagonist.'
+  timestamp: 1957-1960 (composition and revision)
+- id: mood-0773
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during 1960-1961 (publication and immediate reception): Critical
+    and popular success; canonical establishment; Atticus Finch crystallized as moral
+    icon; author experiences validation but also constraint by interpretation.'
+  timestamp: 1960-1961 (publication and immediate reception)
+- id: mood-0774
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 1961-2015 (canonical stabilization): Sustained cultural
+    authority; institutional embedding (education, law schools); interpretive closure;
+    reduced novelty but stable influence.'
+  timestamp: 1961-2015 (canonical stabilization)
+- id: mood-0775
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 2015-present (post-Go Set a Watchman): Interpretive
+    destabilization; recontextualization as predecessor text; Atticus Finch deconstructed;
+    canonical authority questioned but deepened through complexity.'
+  timestamp: 2015-present (post-Go Set a Watchman)
+- id: mood-0776
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Abstract principle (pre-crisis): Empathy principle
+    as doctrine taught from respected authority figure; intellectually coherent but
+    emotionally untested; high confidence in moral clarity'
+  timestamp: Abstract principle (pre-crisis)
+- id: mood-0777
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During disillusionment (crisis activation): Principle
+    tested against devastating revelations; high emotional turbulence; sense of control
+    eroded; theoretical understanding collides with betrayal'
+  timestamp: During disillusionment (crisis activation)
+- id: mood-0778
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Post-reconciliation (integrated practice): Empathy
+    principle operationalized through deliberate practice; moral complexity accepted;
+    restored agency grounded in harder-won understanding; emotional stability with
+    heightened sophistication'
+  timestamp: Post-reconciliation (integrated practice)
+- id: mood-0779
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during pedagogical-transmission (formative period): Atticus
+    and his children engage in the deliberate cultivation of empathic understanding.
+    High arousal from intellectual/moral effort; dominance from the agency of choosing
+    compassion; pleasure from ethical clarity and relational deepening.'
+  timestamp: pedagogical-transmission (formative period)
+- id: mood-0780
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during exemplification-through-difficulty (Mrs Dubose engagement):
+    The practice of cognitive empathy toward antagonistic figures is emotionally costly.
+    High arousal from discomfort and moral tension; reduced dominance from the vulnerability
+    required; muted pleasure offset by integrity achieved.'
+  timestamp: exemplification-through-difficulty (Mrs Dubose engagement)
+- id: mood-0781
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during reconciliation-of-capacities (bridging moral courage):
+    When cognitive empathy integrates with moral courage, the affective state shifts
+    toward agency and coherence. Understanding enables action without cruelty; dominance
+    increases through the unification of perception and response.'
+  timestamp: reconciliation-of-capacities (bridging moral courage)
+- id: mood-0782
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1700s (Simon Finch era): Frontier refuge: high uncertainty
+    and danger balanced against escape from persecution; refuge-seeking motivation
+    creates cautious optimism but limited autonomy'
+  timestamp: 1700s (Simon Finch era)
+- id: mood-0783
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1930s (Atticus era): Post-Depression stability with
+    rigid social hierarchy; conformity pressures create surface calm but underlying
+    tension between conscience and convention; established position allows greater
+    principled autonomy'
+  timestamp: 1930s (Atticus era)
+- id: mood-0784
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during Pre-institutional-confrontation: Innocence as state
+    of being—Boo and Tom exist in relative safety before the machinery of injustice
+    activates. There is clarity and trust, but fragility beneath.'
+  timestamp: Pre-institutional-confrontation
+- id: mood-0785
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during During-institutional-threat: Innocence under siege.
+    Existential vulnerability becomes acute. The emotional texture shifts to anxiety,
+    fear, and the sharp recognition that moral clarity offers no practical protection.'
+  timestamp: During-institutional-threat
+- id: mood-0786
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during In-the-presence-of-protection: When Atticus actively
+    defends innocence, there is a bittersweet emotional landscape: hope mixed with
+    realistic understanding that protection is temporary, that the world remains hostile
+    to the innocent.'
+  timestamp: In-the-presence-of-protection
+- id: mood-0787
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1933-1935 (Trial period): High moral stakes activate
+    conscience acutely. Atticus and Scout experience ethical clarity and purposefulness
+    (high arousal) but constrained dominance—conscience creates obligation that may
+    conflict with desired outcomes. Mixed pleasure from moral integrity vs. pain of
+    witnessing injustice.'
+  timestamp: 1933-1935 (Trial period)
+- id: mood-0788
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during Post-trial integration (1933 onwards): Scout''s internalization
+    of her father''s moral framework brings equilibrium. Conscience becomes less turbulent
+    and more integrated into identity. Moderate dominance reflects acceptance that
+    conscience constrains but also enables agency through moral coherence.'
+  timestamp: Post-trial integration (1933 onwards)
+- id: mood-0789
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during During mob confrontation: Maximum arousal as conscience
+    operates under pressure. Low dominance reflects the vulnerability of individual
+    conscience against institutional force. Minimal pleasure—conscience here is duty,
+    not satisfaction. High uncertainty about outcome.'
+  timestamp: During mob confrontation
+- id: mood-0790
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during pre-novel (chronic addiction phase): High physiological
+    arousal from morphine dependency and withdrawal cycles; maintained dominance through
+    verbal harshness and social authority; pleasure severely diminished by chronic
+    pain and chemical craving.'
+  timestamp: pre-novel (chronic addiction phase)
+- id: mood-0791
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during during Jem''s reading sessions: Slight improvement
+    in pleasure and reduction in arousal as distraction and companionship provide
+    relief; dominance tempered by vulnerability as her addiction struggle becomes
+    witnessed by another; a window of reduced isolation.'
+  timestamp: during Jem's reading sessions
+- id: mood-0792
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during end of life (post-addiction victory): Elevated pleasure
+    from achievement and peace; arousal reduced with physical freedom from addiction;
+    dominance restored through the pride of having conquered her addiction—a triumph
+    that redefines her social standing.'
+  timestamp: end of life (post-addiction victory)
+- id: mood-0793
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during pre-trial (childhood certainty): Moral world feels
+    ordered; Atticus represents reliable authority; justice appears achievable through
+    virtue and legal process'
+  timestamp: pre-trial (childhood certainty)
+- id: mood-0794
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during trial proceedings (mounting cognitive dissonance):
+    High engagement but escalating anxiety; awareness that legal/moral systems are
+    misaligned; helpless observation of injustice unfolding'
+  timestamp: trial proceedings (mounting cognitive dissonance)
+- id: mood-0795
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during verdict announcement (acute betrayal): Shock, flooding
+    emotional response; visceral recognition that virtue offers no protection; complete
+    loss of control over moral outcomes'
+  timestamp: verdict announcement (acute betrayal)
+- id: mood-0796
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during post-verdict disillusionment (psychological exile):
+    Withdrawn, hypersensitive; affective numbing; emotional investment retracted;
+    world perceived as fundamentally unsafe and unjust'
+  timestamp: post-verdict disillusionment (psychological exile)
+- id: mood-0797
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Throughout (timeless principle): The Mockingbird Principle
+    maintains a melancholic but resolute emotional signature: aware of the vulnerability
+    and destruction of innocence (low pleasure, low dominance), yet energized by the
+    moral imperative to recognize and protect it (moderate arousal). The principle
+    acknowledges tragedy while maintaining ethical clarity.'
+  timestamp: Throughout (timeless principle)
+- id: mood-0798
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during pre-trial (childhood innocence phase): World experienced
+    as fundamentally just; moral actors are rewarded; institutions function as intended.
+    High comfort, low vigilance.'
+  timestamp: pre-trial (childhood innocence phase)
+- id: mood-0799
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during during-trial (cognitive-emotional engagement): High
+    cognitive engagement and emotional intensity; growing awareness that virtuous
+    action may not align with institutional outcomes. System revealed as adversarial.'
+  timestamp: during-trial (cognitive-emotional engagement)
+- id: mood-0800
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during verdict-announcement (shock-and-betrayal): Visceral
+    flooding of emotion; epistemic rupture; recognition that the trial was always
+    predetermined. Powerlessness acute.'
+  timestamp: verdict-announcement (shock-and-betrayal)
+- id: mood-0801
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during post-verdict-reckoning (moral clarity emergence): Disillusionment
+    crystallizes into clarity about systemic nature of injustice; moral resolve hardens;
+    acceptance of partial victories (lynching prevented, not acquittal achieved).'
+  timestamp: post-verdict-reckoning (moral clarity emergence)
+- id: mood-0802
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during principle-manifestation-across-embodiments: The Mockingbird
+    Principle generates high arousal (moral stakes, systemic opposition) with low
+    dominance (the innocent cannot control outcomes) and moderate pleasure (ethical
+    alignment provides meaning, but outcomes are often tragic). Those who embody it
+    experience persistent tension between conviction and powerlessness.'
+  timestamp: principle-manifestation-across-embodiments
+- id: mood-0803
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1957-1960: Active revision phase with editor Tay Hohoff;
+    engaged creative collaboration but constrained by editorial feedback and uncertain
+    about final direction'
+  timestamp: 1957-1960
+- id: mood-0804
+  mood:
+    pleasure: 0.8
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1960-1961: Pulitzer Prize success for To Kill a Mockingbird;
+    peak recognition and validation but accompanied by awareness of the alternative
+    manuscript in drawer'
+  timestamp: 1960-1961
+- id: mood-0805
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 1961-2015: Long period of relative silence; protective
+    withdrawal from public sphere; increasing privacy as literary estate became contested
+    territory; ambivalence about legacy'
+  timestamp: 1961-2015
+- id: mood-0806
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 2015: Posthumous publication of Go Set a Watchman amid
+    ethical controversy; loss of authorial control over timing and framing; reputational
+    recontextualization beyond intentional agency'
+  timestamp: '2015'
+- id: mood-0807
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during pre-1935 (pre-trial baseline): Established institutional
+    stability with constrained external agency; muted but functional community rhythm
+    sustained through Church-centered practices; paradoxical visibility—deeply embedded
+    yet socially peripheral.'
+  timestamp: pre-1935 (pre-trial baseline)
+- id: mood-0808
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during during-trial-period (1935+): Heightened emotional intensity
+    as Church becomes focal point for community solidarity and survival during Tom
+    Robinson''s trial; increased visibility and scrutiny; mobilization of previously
+    muted agency; tension between protective sanctuary and exposed vulnerability.'
+  timestamp: during-trial-period (1935+)
+- id: mood-0809
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1917-1920 (Pre-loss): Family intact; Atticus establishing
+    professional identity and parental role with wife present as co-regulator of family
+    life.'
+  timestamp: 1917-1920 (Pre-loss)
+- id: mood-0810
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during 1920-1928 (Early loss and integration): Scout age 2-10;
+    Jem age 6-14. Acute grief processed through intensified self-control, intellectual
+    frameworks, and redirection into duty. Household operates under emotional restraint
+    as norm.'
+  timestamp: 1920-1928 (Early loss and integration)
+- id: mood-0811
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.75
+  recent_context: 'Mood during 1928-1935 (Grief as baseline): Grief has become structural
+    rather than acute. Children develop character within grief''s frame; Atticus''s
+    restraint models emotional management; absence of mother is unremarkable to younger
+    generation.'
+  timestamp: 1928-1935 (Grief as baseline)
+- id: mood-0812
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during pre-trial-awareness: Institutional injustice exists
+    as a recognized but theoretically manageable problem; belief in the corrective
+    power of legal argument and moral appeal maintains relative equilibrium'
+  timestamp: pre-trial-awareness
+- id: mood-0813
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during trial-and-verdict: Direct confrontation with institutional
+    machinery reveals its impermeability to moral reasoning; powerlessness in the
+    face of predetermined verdict generates acute distress'
+  timestamp: trial-and-verdict
+- id: mood-0814
+  mood:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during post-robinson-death: Systemic tragedy deepens into
+    existential concern; sustained melancholy reflects the internalization of institutional
+    injustice as an intrinsic structural feature rather than a correctable aberration'
+  timestamp: post-robinson-death
+- id: mood-0815
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during During the trial: High tension and moral urgency; community
+    divisions laid bare; Atticus and his family experience acute social pressure and
+    emotional intensity, with minimal control over the outcome despite principled
+    action.'
+  timestamp: During the trial
+- id: mood-0816
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Post-verdict: Moral defeat despite ethical victory;
+    the case exposed systemic injustice while failing to prevent it; lingering disillusionment
+    tempered by recognition of moral courage.'
+  timestamp: Post-verdict
+- id: mood-0817
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.1
+  recent_context: 'Mood during 1934-1935 (Robinson trial period): Systemic racial
+    prejudice operates at maximum visibility and power during the trial; it generates
+    high institutional arousal and determines outcomes with near-total dominance,
+    while producing minimal pleasure for its victims or principled opponents'
+  timestamp: 1934-1935 (Robinson trial period)
+- id: mood-0818
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Pre-trial (pre-1934): Systemic racial prejudice exists
+    in latent form—normalized, accepted, requiring no active enforcement; it maintains
+    dominance through invisibility and cultural consensus'
+  timestamp: Pre-trial (pre-1934)
+- id: mood-0819
+  mood:
+    pleasure: 0.15
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during Post-trial (1935+): The system reasserts control through
+    Tom Robinson''s destruction; arousal remains elevated due to the need to suppress
+    resistance and reinforce the verdict''s legitimacy'
+  timestamp: Post-trial (1935+)
+- id: mood-0820
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during during-emotional-containment: Active maintenance of
+    emotional equilibrium; subdued affect masks internal processing; high sense of
+    control and responsibility'
+  timestamp: during-emotional-containment
+- id: mood-0821
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during moments-of-revelation: When emotional containment is
+    witnessed or penetrated (through intimate presence or crisis); vulnerability becomes
+    visible; shared understanding temporarily breaks containment'
+  timestamp: moments-of-revelation
+- id: mood-0822
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during During reading sessions (initial phase): Jem is initially
+    reluctant, performing punishment, uncertain of the dynamics, exposed to an elderly
+    woman''s irritability and unpredictability'
+  timestamp: During reading sessions (initial phase)
+- id: mood-0823
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during During reading sessions (later phase): Jem develops
+    understanding of Mrs Dubose''s struggle; sense of meaningful purpose emerges;
+    recognition of his own agency in witnessing her courage'
+  timestamp: During reading sessions (later phase)
+- id: mood-0824
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during pre-Robinson case (1920s-1934): Racial order operates
+    with unchallenged stability; white dominance feels natural and uncontested; low
+    social arousal as norms are reinforced without resistance'
+  timestamp: pre-Robinson case (1920s-1934)
+- id: mood-0825
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during Robinson case and trial (1935): System experiences
+    acute pressure; individual moral actors challenge prescribed roles; dominance
+    maintained but requires active defense; high emotional turbulence'
+  timestamp: Robinson case and trial (1935)
+- id: mood-0826
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during post-trial aftermath (1935-1936): Order reasserts itself;
+    moral actors are reintegrated into hierarchy; crisis resolved through absorption
+    of dissent; stability restored at cost of revealed contradictions'
+  timestamp: post-trial aftermath (1935-1936)
+- id: mood-0827
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during Atticus''s mature adulthood (sustained across narrative):
+    High capability + voluntary restraint creates a distinctive emotional stance:
+    confident but controlled, principled but not aggressive, satisfied through alignment
+    with values rather than external assertion.'
+  timestamp: Atticus's mature adulthood (sustained across narrative)
+- id: mood-0828
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Jem''s developmental arc (ages 8-14): Gradual shift
+    from childhood innocence toward mature understanding; increasing arousal as moral
+    complexity becomes visible; dominance low because growth involves recognizing
+    limits and accepting guidance.'
+  timestamp: Jem's developmental arc (ages 8-14)
+- id: mood-0829
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during pre-departure-to-New York: Jean Louise embedded in
+    Maycomb social structures, father idealized and unquestioned, identity shaped
+    by familial and regional context'
+  timestamp: pre-departure-to-New York
+- id: mood-0830
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during during-New-York-residence: Independent life, psychological
+    distance enabling critical perspective, greater autonomy and self-directed identity
+    formation'
+  timestamp: during-New-York-residence
+- id: mood-0831
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during return-to-Maycomb-age-twenty-six: Disillusionment upon
+    discovering father''s moral limitations, heightened emotional arousal from confrontation
+    between idealized memory and lived reality'
+  timestamp: return-to-Maycomb-age-twenty-six
+- id: mood-0832
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during pre-trial: Professional confidence in legal system
+    as instrument of justice; measured optimism about rational persuasion'
+  timestamp: pre-trial
+- id: mood-0833
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during during-trial: Acute awareness of system''s corruption;
+    heightened tension between procedural correctness and substantive injustice'
+  timestamp: during-trial
+- id: mood-0834
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during post-verdict: Existential melancholy; loss of foundational
+    belief in legal system''s capacity for justice; sustained concern about institutional
+    integrity'
+  timestamp: post-verdict
+- id: mood-0835
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during post-robinson-death: Deepened existential crisis; faith
+    transformed into active disillusionment; recognition of system''s lethal consequences'
+  timestamp: post-robinson-death
+- id: mood-0836
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during During Robinson case advocacy: Atticus experiences
+    elevated arousal from moral conviction, but diminished pleasure due to social
+    ostracism and the weight of fighting systemic injustice. Dominance remains moderate—conviction
+    does not translate to control over outcomes.'
+  timestamp: During Robinson case advocacy
+- id: mood-0837
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Post-verdict social isolation: Moral clarity brings
+    sustained tension. Despite ethical validation, Atticus remains isolated within
+    Maycomb''s social hierarchy. Arousal persists from the unresolved injustice; dominance
+    erodes as the system rejects his moral authority.'
+  timestamp: Post-verdict social isolation
+- id: mood-0838
+  mood:
+    pleasure: 0.2
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during jail-vigil confrontation (moment-to-moment): High tension
+    and danger; collective threat-response; fear dominates but moral purpose sustains
+    action. The mob represents powerful external threat (low dominance) but Atticus''s
+    presence creates psychological stability (slight pleasure from moral alignment).'
+  timestamp: jail-vigil confrontation (moment-to-moment)
+- id: mood-0839
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during post-lynching prevention (immediate aftermath): Relief
+    and moral victory; recognition of individual agency prevailing; heightened sense
+    of efficacy and rightness. Arousal remains elevated (adrenaline aftermath) but
+    shifts toward positive valence.'
+  timestamp: post-lynching prevention (immediate aftermath)
+- id: mood-0840
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1954-1964: The movement''s emergence and intensification
+    created high-stakes moral urgency across the nation, particularly acute in Southern
+    contexts where existing hierarchies were directly challenged. Pleasure tempered
+    by conflict; arousal high due to social mobilization; dominance low as the movement
+    represented challenge to established order.'
+  timestamp: 1954-1964
+- id: mood-0841
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 1964-1970: Post-Civil Rights Act period marked by sustained
+    tension between legislative gains and persistent resistance, with growing radicalization
+    fragmenting earlier consensus. Decreased pleasure as systemic change proved harder
+    than symbolic victories; arousal sustained through ongoing conflict; dominance
+    further diminished as movement shifted from integration appeals to systemic critique.'
+  timestamp: 1964-1970
+- id: mood-0842
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 1920s-1930s (post-wife''s death to Robinson trial):
+    Atticus processes early widowhood through dedication to law, parenting, and community
+    obligation. Emotional restraint is functional; dominance through intellectual
+    mastery and moral steadiness compensates for private grief. Low pleasure reflects
+    the sober tone of grief-channeled-into-duty.'
+  timestamp: 1920s-1930s (post-wife's death to Robinson trial)
+- id: mood-0843
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1934-1935 (Robinson trial period): Moral outrage fully
+    activated. High arousal from confrontation with systemic injustice and community
+    hostility, yet dominance slightly reduced as external forces (jury verdict, social
+    pressure) constrain his control. Pleasure diminished by the breach in his composure
+    and Tom''s despair.'
+  timestamp: 1934-1935 (Robinson trial period)
+- id: mood-0844
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during 1954-1960 (post-trial, before Jean Louise''s return):
+    Atticus returns to equilibrium. The trial''s moral failure has been processed
+    into a stable (if tragic) worldview. Dominance restored through legal practice
+    and parental authority. Pleasure slightly elevated as moral example has taken
+    root in his children, albeit at cost of their disillusionment.'
+  timestamp: 1954-1960 (post-trial, before Jean Louise's return)
+- id: mood-0845
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1960+ (Jean Louise''s disillusionment phase, Go Set
+    a Watchman): The unmasking of Atticus''s segregationist position creates acute
+    tension. Arousal elevated by daughter''s moral crisis and his own defensive rationalization.
+    Dominance erodes as his constructed moral authority is questioned. Pleasure minimal
+    as the gap between exemplar and complicit citizen widens.'
+  timestamp: 1960+ (Jean Louise's disillusionment phase, Go Set a Watchman)
+- id: mood-0846
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1926 (Early Childhood: Pre-Loss): Secure childhood
+    with two parents; developing trust in household stability and parental presence.
+    Binary moral thinking emerging but not yet tested.'
+  timestamp: '1920-1926 (Early Childhood: Pre-Loss)'
+- id: mood-0847
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1926-1930 (Post-Maternal Loss: Adolescent Reorganization):
+    Grief integrated into daily life; increased reliance on father as sole moral authority.
+    Intellectual curiosity about moral principles intensifies as emotional outlet.'
+  timestamp: '1926-1930 (Post-Maternal Loss: Adolescent Reorganization)'
+- id: mood-0848
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1933-1935 (Pre-Trial: Secure Faith in Atticus): High
+    confidence in father''s moral authority; engaged intellectually with trial proceedings;
+    hero-worship at peak. Secure in binary moral framework.'
+  timestamp: '1933-1935 (Pre-Trial: Secure Faith in Atticus)'
+- id: mood-0849
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1935 (Trial Period: High Cognitive-Emotional Engagement):
+    Intense emotional and cognitive engagement; mounting anxiety as evidence accumulates;
+    visible stress. Moral certainty beginning to fracture.'
+  timestamp: '1935 (Trial Period: High Cognitive-Emotional Engagement)'
+- id: mood-0850
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1935-1936 (Post-Verdict: Acute Disillusionment): Shock
+    and betrayal flooding emotional response; withdrawn and hypersensitive; affective
+    crisis. Active processing of grief fragmentation within family system.'
+  timestamp: '1935-1936 (Post-Verdict: Acute Disillusionment)'
+- id: mood-0851
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1936-1938 (Recovery Phase: Schema Reconstruction):
+    Gradual integration of moral complexity; moving from disillusionment toward nuanced
+    realism. Processing Ewell attack and Boo''s protection as moral lessons. Developing
+    emotional restraint and perspective-taking discipline.'
+  timestamp: '1936-1938 (Recovery Phase: Schema Reconstruction)'
+- id: mood-0852
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1927 (Early childhood: pre-Robinson case): Relatively
+    secure childhood marked by paternal attentiveness and Calpurnia''s consistent
+    care, but shadowed by maternal absence and awareness of social difference. Tomboyish
+    independence is tolerated and even encouraged within the household.'
+  timestamp: '1920-1927 (Early childhood: pre-Robinson case)'
+- id: mood-0853
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1930-1932 (Robinson case emergence and trial): Acute
+    moral distress and protective rage as Scout confronts systemic injustice as lived
+    experience. School becomes a site of conflict; childhood innocence fractures.
+    High arousal from witnessing institutional momentum that grinds toward predetermined
+    outcomes despite evident truth.'
+  timestamp: 1930-1932 (Robinson case emergence and trial)
+- id: mood-0854
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1932-1935 (Post-trial maturation): Moral dissonance
+    becomes generative rather than purely painful. Scout begins integrating protective
+    rage into moral perspective-taking. Recognition of quiet heroism (Boo) and her
+    own moral witnessing capacity increases sense of agency, though sadness about
+    injustice persists.'
+  timestamp: 1932-1935 (Post-trial maturation)
+- id: mood-0855
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1935+ (Identity consolidation into adulthood): Hard-won
+    moral clarity and identity integration. Scout demonstrates emotional maturity
+    marked by perspective-taking discipline and capacity for protective mercy. Disillusionment
+    with idealized versions of her father eventually leads to more nuanced understanding
+    of human complexity.'
+  timestamp: 1935+ (Identity consolidation into adulthood)
+- id: mood-0856
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1933-1934 (pre-trial): Tom lives quietly in Maycomb''s
+    Black community, works steadily, maintains family bonds. Physical vulnerability
+    from cotton gin accident is accepted. Sudden accusation by Mayella Ewell shatters
+    equilibrium. Some hope persists in Atticus''s advocacy.'
+  timestamp: 1933-1934 (pre-trial)
+- id: mood-0857
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1934 (trial period): High arousal from public scrutiny,
+    confrontation with false testimony, legal proceedings. Pleasure minimal due to
+    stress and humiliation. Dominance extremely low—subjected to jury system, cross-examination,
+    racial subordination. Brief moments of hope during Atticus''s defense.'
+  timestamp: 1934 (trial period)
+- id: mood-0858
+  mood:
+    pleasure: 0.15
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during 1934-1935 (post-conviction, appeal period): Convicted
+    despite innocence, imprisoned at Maycomb jail. Psychological oscillation between
+    faint hope of appeal and deepening despair. Institutional momentum becomes overwhelming.
+    Dominance collapses—imprisoned, subject to institutional control, racial system
+    reinforces powerlessness.'
+  timestamp: 1934-1935 (post-conviction, appeal period)
+- id: mood-0859
+  mood:
+    pleasure: 0.05
+    arousal: 0.9
+    dominance: 0.05
+  recent_context: 'Mood during 1935 (Enfield Prison Farm, final period): Total institutional
+    immersion. Appeal hope exhausted. Escape attempt reflects maximum arousal and
+    minimum dominance—a desperate bid for agency in face of certain injustice. Death
+    while fleeing represents final collapse of pleasure, agency, and belief in system.'
+  timestamp: 1935 (Enfield Prison Farm, final period)
+- id: mood-0860
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during pre-trial (1933-1934): Anticipation and moral resolve
+    mixed with social tension; Atticus prepares defense while Maycomb gossip intensifies;
+    Bob Ewell maintains impunity. Family household still relatively protected.'
+  timestamp: pre-trial (1933-1934)
+- id: mood-0861
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during trial period (1934-1935 trial, 1960-1961 narrative
+    present): Peak moral outrage and legal urgency; Atticus fully activated; Scout
+    and Jem experience acute distress; courtroom becomes theater of systemic injustice;
+    emotional restraint fractures.'
+  timestamp: trial period (1934-1935 trial, 1960-1961 narrative present)
+- id: mood-0862
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during immediate post-verdict (late 1934-1935): Acute disillusionment
+    and moral crisis; Jem withdrawn and hypersensitive; Tom''s fate sealed; breach
+    of Atticus''s composure; institutional momentum reasserts; emotional restraint
+    becomes impossible.'
+  timestamp: immediate post-verdict (late 1934-1935)
+- id: mood-0863
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during post-trial consolidation (late 1934+, narrative reflection):
+    Melancholic wisdom emerges; moral clarity crystallizes from tragedy; household
+    stability gradually restored but fundamentally transformed; moral isolation accepted
+    as the price of conscience; ethical framework hardened by crisis.'
+  timestamp: post-trial consolidation (late 1934+, narrative reflection)
+- id: mood-0864
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1932 (pre-trial stability): Maycomb exists in
+    a state of benign stagnation—socially stable, hierarchies unquestioned, moral
+    contradictions dormant. The town experiences modest contentment through tradition
+    and routine, with low external threat perception. Atticus''s presence provides
+    intellectual and moral ballast.'
+  timestamp: 1920-1932 (pre-trial stability)
+- id: mood-0865
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1933-1935 (Robinson case trial): The trial acts as
+    a destabilising force, raising emotional arousal to crisis levels. Maycomb''s
+    comfortable hierarchies are openly contested; pleasure collapses as the town''s
+    true moral character is exposed. Dominance shifts unpredictably—Atticus gains
+    moral authority but loses social standing. The community fractures.'
+  timestamp: 1933-1935 (Robinson case trial)
+- id: mood-0866
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1935-1936 (post-verdict): Maycomb settles into a tense
+    normalisation: the verdict is delivered, Tom is dead, and the town reasserts its
+    hierarchies—but with visible cracks. Moral clarity has emerged for some (Atticus,
+    Jem, Scout) but isolation for those who hold it. The town maintains dominance
+    through denial and forgetting.'
+  timestamp: 1935-1936 (post-verdict)
+- id: mood-0867
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1954+ (Jean Louise''s return): Maycomb''s true character
+    fully revealed: the town has not changed, only deepened its resistance to equality.
+    Jean Louise discovers that moral authority she inherited from Atticus is incompatible
+    with the town''s entrenched hierarchies. Pleasure is low; arousal remains high
+    due to ideological crisis.'
+  timestamp: 1954+ (Jean Louise's return)
+- id: mood-0868
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during Pre-attack isolation (formative years through trial):
+    Years of reclusive withdrawal, subject to childhood curiosity and speculation.
+    Low social contact, controlled environment, internal emotional life. Dominant
+    emotional tone: resignation to isolation with occasional glimmers of connection
+    through anonymous gift-giving.'
+  timestamp: Pre-attack isolation (formative years through trial)
+- id: mood-0869
+  mood:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during Knothole communication phase (gift-giving period):
+    Fragile channel of connection established through tree gifts. Measured engagement
+    with the Finch children without direct contact. Pleasure derived from anonymous
+    compassion; arousal from risk of discovery; low dominance as gifts are dependent
+    on children''s reciprocation.'
+  timestamp: Knothole communication phase (gift-giving period)
+- id: mood-0870
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during Post-knothole closure (trauma and silence): Acute distress
+    following Nathan Radley''s closure of the knothole. Loss of only communication
+    channel. High arousal reflects emotional turbulence; low pleasure reflects deprivation;
+    continued low dominance as Boo remains passive and reactive.'
+  timestamp: Post-knothole closure (trauma and silence)
+- id: mood-0871
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during Attack intervention and rescue (moment of decisive
+    action): Extreme physiological arousal as Boo emerges to defend the children.
+    Moderate pleasure from fulfilling protective purpose. Elevated dominance as Boo
+    takes decisive action, but tempered by his discomfort in direct confrontation
+    and social exposure.'
+  timestamp: Attack intervention and rescue (moment of decisive action)
+- id: mood-0872
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.4
+  recent_context: 'Mood during Post-rescue concealment (aftermath and acceptance):
+    Bittersweet resolution. Pleasure from successful rescue and Scout''s understanding;
+    arousal from lingering social exposure anxiety; moderate dominance as Boo accepts
+    dignified concealment rather than public recognition, exercising agency through
+    discretion.'
+  timestamp: Post-rescue concealment (aftermath and acceptance)
+- id: mood-0873
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1928 (Pre-trial domestic stability): Established
+    role within Finch household, meaningful relationships with Atticus and children,
+    secure employment, but constrained by racial hierarchies and social boundaries.
+    High satisfaction with interpersonal dynamics, low arousal from established routines,
+    moderate sense of agency within defined constraints.'
+  timestamp: 1920-1928 (Pre-trial domestic stability)
+- id: mood-0874
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1928-1935 (Trial period and aftermath): Tom Robinson
+    trial forces integration of compartmentalized identities. High emotional arousal
+    from witnessing injustice, reduced pleasure from destabilized equilibrium, diminished
+    dominance as external systems override household stability. Strain between competing
+    loyalties and identities intensifies.'
+  timestamp: 1928-1935 (Trial period and aftermath)
+- id: mood-0875
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-trial (Recalibration): Persistent emotional weight
+    from trial outcome, continued navigation of systemic inequality, but household
+    remains functional. Arousal remains elevated but less acute; pleasure recovers
+    partially through renewed focus on children''s development. Dominance remains
+    constrained but dignified through Atticus''s continued respect.'
+  timestamp: Post-trial (Recalibration)
+- id: mood-0876
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during 1933-1934 (pre-trial): Bob maintains relative social
+    impunity in Maycomb; his family''s low status is offset by perceived racial supremacy
+    and community indifference to his behavior. He occupies a stable (if precarious)
+    position of local authority over his household.'
+  timestamp: 1933-1934 (pre-trial)
+- id: mood-0877
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1934 (trial period): Public cross-examination dismantles
+    Bob''s narrative authority. Atticus''s methodical evidence presentation creates
+    acute cognitive dissonance—the trial outcome he expected (social validation through
+    testimony) produces the opposite (public exposure as a liar and abuser).'
+  timestamp: 1934 (trial period)
+- id: mood-0878
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1934-1935 (post-trial, pre-attack): Tom Robinson''s
+    conviction provides only hollow satisfaction; the trial''s exposure of Bob''s
+    abuse of Mayella and his perjury creates sustained humiliation. His dominance
+    is fractured—recognized internally as illegitimate. Arousal remains high as he
+    seeks restoration.'
+  timestamp: 1934-1935 (post-trial, pre-attack)
+- id: mood-0879
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1935 (attack night and aftermath): Premeditated violence
+    against children temporarily restores a sense of control and power—the only domain
+    where he remains unchallenged. Death itself may represent a final escape from
+    the irresolvable cognitive dissonance of his failed authority.'
+  timestamp: 1935 (attack night and aftermath)
+- id: mood-0880
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Pre-Robinson case (1930-1932): Moral courage exists
+    as potential and principle, tested through daily incremental choices (Mrs. Dubose''s
+    struggle, Atticus''s quiet authority). Scout experiences acute moral distress
+    as she begins perceiving structural injustice.'
+  timestamp: Pre-Robinson case (1930-1932)
+- id: mood-0881
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Robinson trial period (1933-1935): Moral courage fully
+    activated in public context. Atticus experiences moral outrage channeled into
+    principled action. Jem confronts the gap between moral teaching and institutional
+    resistance. High arousal from conflict; low dominance reflects principled constraint
+    against violence.'
+  timestamp: Robinson trial period (1933-1935)
+- id: mood-0882
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during Post-trial integration (1935-1940): Scout internalizes
+    moral framework; Jem processes systemic racism''s power. Moral courage becomes
+    integrated into worldview rather than acute experience. Recognition that virtuous
+    action cannot prevent systemic reassertion creates sobered but stable equilibrium.'
+  timestamp: Post-trial integration (1935-1940)
+- id: mood-0883
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Mrs. Dubose''s final phase (addiction resolution):
+    Post-addiction achievement of quiet dignity. Moral courage manifests as acceptance
+    rather than struggle. Low arousal reflects hard-won equilibrium; moderate-to-high
+    dominance reflects agency within constraints, not external power.'
+  timestamp: Mrs. Dubose's final phase (addiction resolution)
+- id: mood-0884
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during pre-1922 (before death): Conventional middle-class
+    domestic life in Mobile as wife and mother; fulfilled traditional role with modest
+    stability, though biographical record suggests limited agency or distinctive identity
+    beyond domestic sphere'
+  timestamp: pre-1922 (before death)
+- id: mood-0885
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during 1922 (moment of death): Sudden heart attack—no transition,
+    no farewell, no opportunity for integration or closure; death as rupture rather
+    than narrative'
+  timestamp: 1922 (moment of death)
+- id: mood-0886
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1922-1932 (post-death, her absence): Exists only through
+    others'' grief, memory, and behavioral patterns; presence felt as structuring
+    absence in household decisions, parenting approaches, and emotional baselines
+    of children'
+  timestamp: 1922-1932 (post-death, her absence)
+- id: mood-0887
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during pre-reformation (morphine-dependent phase): Mrs. Dubose
+    maintains social control through aggressive wit and racial vitriol despite underlying
+    morphine addiction. High arousal from physiological withdrawal cycles; dominance
+    performed through verbal aggression to mask deteriorating self-control.'
+  timestamp: pre-reformation (morphine-dependent phase)
+- id: mood-0888
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during early reformation (Jem''s reading sessions begin):
+    Internal morphine withdrawal struggle intensifies. Dominance erodes as physical
+    and psychological dependency manifests during tapering. Arousal peaks from internal
+    conflict between addiction pull and reformation effort.'
+  timestamp: early reformation (Jem's reading sessions begin)
+- id: mood-0889
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during late reformation (tapering phase completion): Withdrawal
+    decreases in intensity but internal work intensifies. Dominance lower as false
+    control surrenders. Pleasure remains muted—this phase is characterized by endurance
+    rather than satisfaction.'
+  timestamp: late reformation (tapering phase completion)
+- id: mood-0890
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during post-addiction (final dignity): Quiet acceptance achieved.
+    Pleasure rises modestly—not from sensation but from integrity. Arousal low; dominance
+    restored but now grounded in authentic self-mastery rather than social performance.
+    Remaining time carries earned weight.'
+  timestamp: post-addiction (final dignity)
+- id: mood-0891
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1931-1944 (Maycomb childhood/adolescence): Secure in
+    moral certainty under Atticus''s mentorship; high pleasure from idealized father-figure
+    and clear ethical framework; moderate dominance tempered by child''s dependence
+    on parental authority'
+  timestamp: 1931-1944 (Maycomb childhood/adolescence)
+- id: mood-0892
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1944-1950 (New York independence): Autonomous identity
+    formation away from Maycomb; maintained baseline contentment but with reduced
+    arousal of idealization; increased sense of personal agency and control over own
+    moral vision'
+  timestamp: 1944-1950 (New York independence)
+- id: mood-0893
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1950 (Return & Discovery): Acute moral vertigo upon
+    discovering father''s segregationist position; pleasure collapsed by disillusionment;
+    arousal maximal from cognitive-emotional crisis; dominance plummeted—moral ground
+    unstable beneath her'
+  timestamp: 1950 (Return & Discovery)
+- id: mood-0894
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during 1950-1951 (Reconciliation & Integration): Gradual reconstruction
+    through applying empathy principle; pleasure remained tempered by loss of idealization
+    but stabilized through agency; arousal sustained by ongoing integration work;
+    dominance restored through self-directed moral reasoning'
+  timestamp: 1950-1951 (Reconciliation & Integration)
+- id: mood-0895
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1740s-1750s (Simon Finch founding): Frontier optimism,
+    refuge and new beginning, risk and uncertainty of settlement. Religious freedom
+    from persecution creates initial sense of liberation and possibility.'
+  timestamp: 1740s-1750s (Simon Finch founding)
+- id: mood-0896
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 1750s-1930s (antebellum and Jim Crow consolidation):
+    Settled order based on racial hierarchy. White dominance is normalized and institutionalized.
+    Surface stability masks underlying injustice. Low arousal reflects entrenchment
+    of system.'
+  timestamp: 1750s-1930s (antebellum and Jim Crow consolidation)
+- id: mood-0897
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1933-1935 (trial period): Moral disturbance and cognitive
+    dissonance. Trial forces confrontation with contradiction between founding myth
+    and actual practice. High arousal from explicit challenge to hidden system. White
+    dominance reasserted through verdict.'
+  timestamp: 1933-1935 (trial period)
+- id: mood-0898
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during 1935-1960s (post-trial, unresolved tension): Return
+    to surface stability but with cracks exposed. Institutional momentum restores
+    racist order, but moral awareness persists in some inhabitants. Domination reasserts
+    itself, but its inevitability is now questioned.'
+  timestamp: 1935-1960s (post-trial, unresolved tension)
+- id: mood-0899
+  mood:
+    pleasure: 0.65
+    arousal: 0.35
+    dominance: 0.7
+  recent_context: 'Mood during 1920-1932 (pre-trial stability): Established domestic
+    equilibrium with Atticus''s competent, loving presence and Calpurnia''s stabilizing
+    role. Routines are secure, though underpinned by quiet adaptation to maternal
+    absence. The household maintains coherence through established patterns.'
+  timestamp: 1920-1932 (pre-trial stability)
+- id: mood-0900
+  mood:
+    pleasure: 0.25
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1933-1934 (Robinson trial / crisis period): Alexandra''s
+    arrival disrupts established dynamics; Scout and Jem face acute social hostility.
+    The household becomes a battleground between external pressure (Maycomb''s racism)
+    and internal commitment (Atticus''s moral stance). Stability is threatened but
+    actively defended.'
+  timestamp: 1933-1934 (Robinson trial / crisis period)
+- id: mood-0901
+  mood:
+    pleasure: 0.55
+    arousal: 0.45
+    dominance: 0.65
+  recent_context: 'Mood during 1934+ (post-trial consolidation): Household emerges
+    with ethical framework consolidated. Members recognize that family stability is
+    rooted in moral principle, not convention. A quieter equilibrium settles, but
+    one forged through crisis and thereby more consciously maintained.'
+  timestamp: 1934+ (post-trial consolidation)
+- id: mood-0902
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during Pre-Robinson case (1930s-1958): Atticus maintains steady
+    emotional equilibrium through intellectualization and civic duty. Restraint functions
+    as a sustainable coping mechanism. Pleasure derives from intellectual engagement
+    and moral coherence, not emotional expressiveness. Low arousal reflects habitual
+    emotional regulation.'
+  timestamp: Pre-Robinson case (1930s-1958)
+- id: mood-0903
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Robinson case trial (1960-1961): Moral outrage fully
+    activated. Restraint becomes effortful, requiring constant vigilance. Pleasure
+    diminishes due to injustice awareness. Arousal spikes from internal conflict between
+    emotional response and behavioral discipline. Dominance erodes as external forces
+    (jury prejudice, community hostility) constrain agency. The verdict breach indicates
+    restraint failing under sustained pressure.'
+  timestamp: Robinson case trial (1960-1961)
+- id: mood-0904
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Post-verdict period (1961+): Recalibration phase. Restraint
+    reasserts but with acknowledged limitations. Arousal remains elevated from unresolved
+    moral injury. Dominance partially recovers through renewed commitment to principle
+    despite outcome. Pleasure remains low but shifts toward acceptance of tragic limitation
+    rather than denial.'
+  timestamp: Post-verdict period (1961+)
+- id: mood-0905
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Scout''s developmental arc (1933-1961): Scout experiences
+    rising arousal from social hostility and double-bind instruction. Pleasure fluctuates
+    as she internalizes restraint-as-moral-choice. Dominance low initially (child
+    subordinate to adult guidance), rising through the trial as she claims agency
+    over her own emotional responses. Post-trial mood reflects integrated understanding:
+    restraint becomes autonomously chosen.'
+  timestamp: Scout's developmental arc (1933-1961)
+- id: mood-0906
+  mood:
+    pleasure: 0.35
+    arousal: 0.3
+    dominance: 0.15
+  recent_context: 'Mood during pre-1935: Established muted external agency; sustained
+    by internal institutions and circumscribed social roles. Baseline conditions of
+    systemic powerlessness accepted as structural fact rather than subject to change.'
+  timestamp: pre-1935
+- id: mood-0907
+  mood:
+    pleasure: 0.5
+    arousal: 0.75
+    dominance: 0.2
+  recent_context: 'Mood during 1935-1936 (trial period): High emotional activation
+    around Robinson case; cautious hope generated by Atticus''s moral advocacy. Arousal
+    driven by stakes of trial outcome; dominance remains constrained despite moral
+    recognition.'
+  timestamp: 1935-1936 (trial period)
+- id: mood-0908
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.18
+  recent_context: 'Mood during 1936+ (post-trial): Disillusionment tempered by recognition
+    of Atticus''s genuine moral stance. Arousal sustained by awareness of ongoing
+    injustice; reinforced internal solidarity provides modest psychological elevation
+    despite structural outcome.'
+  timestamp: 1936+ (post-trial)
+- id: mood-0909
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1957-1960 (composition and revision phase): Harper
+    Lee actively engaged in revision work, suggesting creative intensity and iterative
+    struggle. The low pleasure reflects the difficulty of artistic revisitation; moderate
+    dominance reflects collaborative revision with editors.'
+  timestamp: 1957-1960 (composition and revision phase)
+- id: mood-0910
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 1960-2015 (manuscript dormancy): The work existed in
+    suspended animation—unpublished, unresolved, neither abandoned nor completed.
+    This liminal state suggests artistic stasis and potential ambivalence about public
+    revelation.'
+  timestamp: 1960-2015 (manuscript dormancy)
+- id: mood-0911
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 2015-present (posthumous publication and interpretive
+    aftermath): High arousal from interpretive destabilization and canonical rupture;
+    low dominance reflects the work''s escape from authorial control into contested
+    interpretive terrain; negative pleasure reflects the disillusionment it catalyzes.'
+  timestamp: 2015-present (posthumous publication and interpretive aftermath)
+- id: mood-0912
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Pre-Ewell Crisis (baseline): Heck Tate operates with
+    professional confidence in his role as sheriff. He is established, respected,
+    and maintains equilibrium in Maycomb''s social order. His mood reflects quiet
+    authority tempered by awareness of the complexities he navigates.'
+  timestamp: Pre-Ewell Crisis (baseline)
+- id: mood-0913
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during During Ewell Crisis & Aftermath: High cognitive and
+    emotional load as Heck Tate must decide between upholding law literally and protecting
+    an innocent, vulnerable person. Conflict with Atticus''s moral framework creates
+    tension. His arousal is elevated by the crisis; his dominance slightly diminished
+    by the weight of choosing between two ethical goods.'
+  timestamp: During Ewell Crisis & Aftermath
+- id: mood-0914
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during Resolution Phase (post-decision): After Atticus accepts
+    his lie, Heck Tate experiences restored equilibrium and even satisfaction. His
+    dominance is reasserted—he has successfully navigated a moral crisis and protected
+    Boo while maintaining his authority. The pleasure reflects relief that his judgment
+    has been vindicated.'
+  timestamp: Resolution Phase (post-decision)
+- id: mood-0915
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during Pre-trial (childhood certainty): Jem operates from
+    unexamined optimism: belief in natural correspondence between innocence, truth,
+    and exoneration. High agency, stable worldview.'
+  timestamp: Pre-trial (childhood certainty)
+- id: mood-0916
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.4
+  recent_context: 'Mood during During trial proceedings: Intense cognitive and emotional
+    engagement; mounting dread as evidence of systemic bias accumulates. High arousal
+    from mounting cognitive dissonance, reduced dominance as assumptions destabilize.'
+  timestamp: During trial proceedings
+- id: mood-0917
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during Verdict announcement: Shock, betrayal, visceral flooding
+    of emotion. Jem''s sense of agency and interpretive control collapses in the face
+    of injustice''s manifestation.'
+  timestamp: Verdict announcement
+- id: mood-0918
+  mood:
+    pleasure: 0.25
+    arousal: 0.65
+    dominance: 0.35
+  recent_context: 'Mood during Post-verdict emotional withdrawal (weeks/months): Moodiness,
+    sensitivity, withdrawn affect masking active internal cognitive labour. Arousal
+    remains elevated from unresolved dissonance; dominance low as he recalibrates
+    understanding.'
+  timestamp: Post-verdict emotional withdrawal (weeks/months)
+- id: mood-0919
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during Moral framework reconstruction: Gradual stabilization
+    as mature ethical framework emerges. Can hold contradictions (virtue ≠ justice
+    guaranteed). Pleasure remains tempered by tragic realism; dominance restored through
+    intellectual integration.'
+  timestamp: Moral framework reconstruction
+- id: mood-0920
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during night-before-trial (memory 37): Atticus''s solitary
+    vigil: calm resolve in anticipation of confrontation; low pleasure (grave circumstances),
+    high arousal (tension/vigilance), low dominance (vulnerable position facing potential
+    violence)'
+  timestamp: night-before-trial (memory 37)
+- id: mood-0921
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during mob-confrontation (memory 271): Intense tension at
+    jail; collective rage meets individual principle; extreme arousal (threat/conflict),
+    very low pleasure (violence imminent), low dominance (moral actors outnumbered
+    by mob)'
+  timestamp: mob-confrontation (memory 271)
+- id: mood-0922
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during post-confrontation-resolution (memory 273): Shift from
+    violent intent to moral uncertainty; ambiguous mood reflecting internal discomfort;
+    moderate pleasure (violence averted), reduced arousal (tension broken), rising
+    dominance (conscience reasserting itself)'
+  timestamp: post-confrontation-resolution (memory 273)
+- id: mood-0923
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during During active morphine dependence (pre-recovery): Mrs.
+    Dubose maintains high physiological arousal from withdrawal cycles and high dominance
+    through verbal acerbity; pleasure is blunted by the drug itself and masked by
+    the need for continued use. The addiction creates a brittle stability maintained
+    through aggressive social posturing.'
+  timestamp: During active morphine dependence (pre-recovery)
+- id: mood-0924
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.65
+  recent_context: 'Mood during During recovery phase (Jem''s reading sessions): Maximum
+    psychological arousal from active withdrawal management; dominance begins to soften
+    as the imposed external structure (Jem''s presence) provides unexpected support.
+    Pleasure remains depressed but the trajectory shifts toward authentic sources
+    rather than chemical ones.'
+  timestamp: During recovery phase (Jem's reading sessions)
+- id: mood-0925
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during Post-addiction (final phase): Pleasure increases through
+    quiet dignity and hard-won acceptance; arousal normalizes as physiological dependence
+    resolves; dominance moderates toward genuine respect rather than defensive aggression.
+    The mood reflects peaceful integration of the crucible experience.'
+  timestamp: Post-addiction (final phase)
+- id: mood-0926
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1957-1960 (composition and revision phase): Harper
+    Lee actively revising manuscript with editor; creative control high, but intensive
+    editing labor suggests both investment and tension. Arousal elevated by compositional
+    uncertainty; dominance stable through authorial agency.'
+  timestamp: 1957-1960 (composition and revision phase)
+- id: mood-0927
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 1960-1961 (publication and immediate reception): Pulitzer
+    Prize, rapid canonical establishment, cultural authority solidifying. The work
+    achieves dominance in literary discourse; pleasure from recognition and moral
+    resonance; arousal from unexpected scale of success.'
+  timestamp: 1960-1961 (publication and immediate reception)
+- id: mood-0928
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.9
+  recent_context: 'Mood during 1961-2015 (stable canonical phase): Sustained institutional
+    and cultural authority; predictable interpretive frameworks established. Low arousal
+    reflects settled status; dominance reflects pervasive canonical position in education
+    and culture. Pleasure stable but habituated.'
+  timestamp: 1961-2015 (stable canonical phase)
+- id: mood-0929
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 2015-present (post-Go Set a Watchman destabilization):
+    Canonical authority complicated by hermeneutic rupture; interpretive frameworks
+    destabilized; new contexts demanded. Pleasure diminished by loss of coherence;
+    arousal elevated by reinterpretive demand; dominance challenged by prequel''s
+    recontextualization.'
+  timestamp: 2015-present (post-Go Set a Watchman destabilization)
+- id: mood-0930
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Abstract doctrine phase (childhood/adolescence): Empathy
+    principle learned as moral ideal from father; intellectually clear, emotionally
+    unchallenged. High confidence in its rightness, low activation because untested.'
+  timestamp: Abstract doctrine phase (childhood/adolescence)
+- id: mood-0931
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Disillusionment crisis (young adulthood): Empathy principle
+    collides with reality of Atticus''s moral limitations. High arousal from cognitive-emotional
+    conflict; low dominance as inherited worldview fractures.'
+  timestamp: Disillusionment crisis (young adulthood)
+- id: mood-0932
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during Disciplined integration (mature adulthood): Empathy
+    principle owned and internalized through conscious practice. Moderate pleasure
+    from moral agency restored; sustained arousal reflects ongoing difficulty; recovered
+    dominance from accepting complexity as sophisticated choice.'
+  timestamp: Disciplined integration (mature adulthood)
+- id: mood-0933
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during pedagogical-transmission (Atticus teaching Scout/Jem):
+    Calm, purposeful instruction; Atticus demonstrates cognitive empathy as a paternal
+    gift and moral imperative. Moderate emotional activation paired with quiet authority.'
+  timestamp: pedagogical-transmission (Atticus teaching Scout/Jem)
+- id: mood-0934
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during formative-struggle (Scout/Jem learning empathy): Discomfort
+    and cognitive friction as children practice empathy toward Mrs. Dubose and other
+    antagonists. High arousal from moral confusion; low dominance due to uncertainty.'
+  timestamp: formative-struggle (Scout/Jem learning empathy)
+- id: mood-0935
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during exemplification (Mrs. Dubose practicing empathy): The
+    strain of practicing empathy toward oneself despite moral failings; dignified
+    resistance to moral collapse. Subdued pleasure, persistent discomfort, hard-won
+    agency.'
+  timestamp: exemplification (Mrs. Dubose practicing empathy)
+- id: mood-0936
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1700s (Simon Finch era): Frontier uncertainty, religious
+    persecution as driver. Refuge-seeking creates cautious optimism amid high environmental
+    unpredictability and limited control.'
+  timestamp: 1700s (Simon Finch era)
+- id: mood-0937
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1930s (Atticus era): Post-Depression stability maintained
+    through rigid hierarchy. Social conformity pressure is pervasive; those with resources
+    (like Atticus) experience dominance through compliance or isolation through resistance.'
+  timestamp: 1930s (Atticus era)
+- id: mood-0938
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.3
+  recent_context: 'Mood during innocence-as-abstract-principle: Innocence carries
+    capacity for wonder and trust, but is shadowed by awareness of its fragility.
+    The emotional texture is bittersweet—beauty mixed with vulnerability and dread
+    of its destruction.'
+  timestamp: innocence-as-abstract-principle
+- id: mood-0939
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.25
+  recent_context: 'Mood during innocence-under-threat: When innocence faces institutional
+    injustice (as with Tom Robinson), tension intensifies. Arousal heightens as the
+    stakes of protection become acute; dominance decreases because innocence is inherently
+    defenseless.'
+  timestamp: innocence-under-threat
+- id: mood-0940
+  mood:
+    pleasure: 0.5
+    arousal: 0.55
+    dominance: 0.6
+  recent_context: 'Mood during innocence-recognized-and-protected: When Atticus successfully
+    recognizes and defends innocence, there is moral satisfaction and a temporary
+    restoration of agency. Pleasure rises with the act of principled protection; dominance
+    reflects the moral authority of the protector.'
+  timestamp: innocence-recognized-and-protected
+- id: mood-0941
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during pre-trial establishment (1930-1934): Conscience as
+    latent potential—recognized as principle but not yet tested; Atticus and Scout
+    are developing foundational moral understanding in a stable (if unjust) system;
+    moderate arousal from emerging awareness of moral stakes.'
+  timestamp: pre-trial establishment (1930-1934)
+- id: mood-0942
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during trial and systemic confrontation (1934-1935): Conscience
+    under maximum stress—individual ethical conviction confronts institutional power;
+    high arousal from moral urgency and systemic resistance; low dominance reflecting
+    the defeat of conscience-driven action against entrenched racism.'
+  timestamp: trial and systemic confrontation (1934-1935)
+- id: mood-0943
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during post-trial reintegration (1933 onwards): Conscience
+    internalized as ongoing practice—Scout restabilizes by internalizing her father''s
+    moral framework; moderate pleasure from ethical coherence; maintained arousal
+    from understanding that conscience requires sustained commitment despite systemic
+    indifference.'
+  timestamp: post-trial reintegration (1933 onwards)
+- id: mood-0944
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during pre-trial (childhood certainty): Moral world appears
+    coherent, ordered, controllable through adherence to paternal principles and legal
+    structures'
+  timestamp: pre-trial (childhood certainty)
+- id: mood-0945
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during during-trial (mounting cognitive dissonance): High
+    engagement but increasing anxiety as evidence accumulates that system may not
+    function as believed; observer helplessness'
+  timestamp: during-trial (mounting cognitive dissonance)
+- id: mood-0946
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during verdict-moment (acute betrayal): Shock and visceral
+    flooding as certainties collapse; sense of powerlessness confronting systemic
+    complicity'
+  timestamp: verdict-moment (acute betrayal)
+- id: mood-0947
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.2
+  recent_context: 'Mood during post-verdict (withdrawal phase): Acute withdrawal,
+    hypersensitivity, psychological retreat; construction of protective distance from
+    belief systems and relational engagement'
+  timestamp: post-verdict (withdrawal phase)
+- id: mood-0948
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.6
+  recent_context: 'Mood during Pre-trial (childhood innocence phase): Jem and Scout
+    operate within a framework of moral certainty inherited from Atticus. The world
+    is comprehensible, virtue is rewarded, justice systems function. High pleasure
+    from safety and coherence; low arousal from absence of threat; moderate dominance
+    from child''s secure position in family hierarchy.'
+  timestamp: Pre-trial (childhood innocence phase)
+- id: mood-0949
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During trial proceedings: High cognitive and emotional
+    engagement produces elevated arousal. The emergence of systemic contradictions
+    (evidence of innocence coupled with anticipated injustice) creates cognitive dissonance.
+    Pleasure collapses as moral framework destabilizes. Dominance plummets—Jem recognizes
+    powerlessness before institutional machinery.'
+  timestamp: During trial proceedings
+- id: mood-0950
+  mood:
+    pleasure: 0.0
+    arousal: 0.95
+    dominance: 0.1
+  recent_context: 'Mood during Verdict announcement: Shock and betrayal flooding.
+    The confirmation of systemic injustice produces maximum arousal (visceral emotional
+    response) and near-total collapse of pleasure and dominance. This is the moment
+    of epistemic rupture—the shattering of childhood certainty.'
+  timestamp: Verdict announcement
+- id: mood-0951
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Post-verdict reckoning (moral clarity phase): The emotional
+    storm subsides into crystalline moral understanding. Atticus and allies achieve
+    ''unwavering moral clarity'' about injustice—a bittersweet state: low pleasure
+    (the world is revealed as unjust), sustained arousal (moral urgency remains),
+    slightly elevated dominance (moral knowledge provides a form of agency even in
+    powerlessness).'
+  timestamp: Post-verdict reckoning (moral clarity phase)
+- id: mood-0952
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during conceptual-enactment: The Mockingbird Principle generates
+    persistent affective tension: moral clarity paired with systemic powerlessness;
+    elevated arousal from the constant friction between ethical imperative and structural
+    inability to prevent innocence destruction; low dominance reflecting the humbling
+    recognition that protection is fragile and often fails.'
+  timestamp: conceptual-enactment
+- id: mood-0953
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during atticus-enactment: Deliberate moral courage creates
+    moderate satisfaction from principled action, but sustained tension from isolation—community
+    disapproval, case loss, moral isolation despite integrity. Arousal elevated by
+    the weight of responsibility; limited dominance from systemic constraints.'
+  timestamp: atticus-enactment
+- id: mood-0954
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during tom-embodiment: Involuntary innocence combined with
+    systemic destruction: extreme arousal from danger and injustice, minimal pleasure,
+    nearly absent dominance. Tom embodies the Principle through suffering rather than
+    choice, maximizing the tension.'
+  timestamp: tom-embodiment
+- id: mood-0955
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during boo-embodiment: Protective withdrawal as moral enactment:
+    moderate arousal from the need for vigilance, low pleasure from isolation, minimal
+    dominance—Boo''s protection is exercised from the margins, unseen and unrewarded.'
+  timestamp: boo-embodiment
+- id: mood-0956
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1957-1960: Active revision phase with editor Tay Hohoff;
+    Mockingbird nearing completion; creative momentum high but contested with manuscript
+    material (Watchman) undergoing substantial revision'
+  timestamp: 1957-1960
+- id: mood-0957
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during 1960-1990: Post-Mockingbird success; enforced creative
+    silence; high dominance through authorial control and withdrawal; low arousal
+    reflects deliberate retreat from public literary production'
+  timestamp: 1960-1990
+- id: mood-0958
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 2015: Posthumous publication of Watchman amid contested
+    agency questions; loss of control over her own narrative and manuscript; high
+    arousal from controversy, low dominance over how work is received and contextualized'
+  timestamp: '2015'
+- id: mood-0959
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during Pre-1935 (pre-trial baseline): The church sustains
+    the Black community in muted external agency but provides internal coherence.
+    Mood is characterized by quiet resilience rather than vitality—a holding pattern
+    of dignity within constraint.'
+  timestamp: Pre-1935 (pre-trial baseline)
+- id: mood-0960
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during During trial period (1935 onwards): The church intensifies
+    its role as sanctuary and gathering place. Arousal increases as external threat
+    to community members (Tom Robinson) escalates, while dominance remains constrained
+    by social position.'
+  timestamp: During trial period (1935 onwards)
+- id: mood-0961
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1920-1926 (immediately following mother''s death):
+    Early childhood shaped by maternal absence; grief present but not acute. Atticus
+    maintains household through duty and restraint. Children experience formative
+    loss but within stable, ordered environment.'
+  timestamp: 1920-1926 (immediately following mother's death)
+- id: mood-0962
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1926-1935 (childhood/early adolescence): Grief integrated
+    into family identity. Scout and Jem develop within framework where emotional restraint
+    and moral duty are valued. Atticus''s quiet leadership creates stability that
+    permits normal childhood development alongside underlying loss.'
+  timestamp: 1926-1935 (childhood/early adolescence)
+- id: mood-0963
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1935-1944 (adolescence/early adulthood): Early grief
+    has been metabolized into character strength. Jem and Scout demonstrate moral
+    courage and emotional complexity. The loss of their mother no longer dominates
+    consciousness but continues to shape ethical decision-making and restraint.'
+  timestamp: 1935-1944 (adolescence/early adulthood)
+- id: mood-0964
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during pre-trial-establishment-faith: Institutional systems
+    are assumed to be correctable through reason, individual virtue, and legal procedure.
+    High confidence in the possibility of justice.'
+  timestamp: pre-trial-establishment-faith
+- id: mood-0965
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during trial-and-confrontation: The machinery of institutional
+    injustice becomes visible—reasoned argument meets predetermined racial verdict.
+    Acute tension between moral clarity and structural powerlessness.'
+  timestamp: trial-and-confrontation
+- id: mood-0966
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during post-trial-collapse: Tom Robinson''s death consolidates
+    the realization that institutions protect power hierarchies, not innocence. Sustained
+    melancholy reflecting the loss of faith in legal legitimacy.'
+  timestamp: post-trial-collapse
+- id: mood-0967
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.9
+  recent_context: 'Mood during pre-1934 (systemic entrenchment): Systemic racial prejudice
+    operates with unreflective dominance, little challenged, generating low friction.
+    The system is stable, invisible in its normality.'
+  timestamp: pre-1934 (systemic entrenchment)
+- id: mood-0968
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.85
+  recent_context: 'Mood during 1934-1935 (Robinson trial crisis): The system faces
+    acute activation: principled opposition emerges, evidence threatens the narrative,
+    but institutional defenses mobilize. Dominance is threatened but reasserts itself
+    through legal machinery.'
+  timestamp: 1934-1935 (Robinson trial crisis)
+- id: mood-0969
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.95
+  recent_context: 'Mood during post-trial (consolidation): The system reasserts dominance
+    through Tom Robinson''s death and the trial''s outcome. The challenge has been
+    absorbed, neutralized, and converted into further justification for prejudice.'
+  timestamp: post-trial (consolidation)
+- id: mood-0970
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during general-state: Emotional containment as a practice
+    maintains low arousal (calm, controlled) with moderate pleasure (satisfaction
+    from duty fulfilled) and high dominance (mastery over emotional expression through
+    discipline and intellectualization)'
+  timestamp: general-state
+- id: mood-0971
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Atticus''s exemplification (continuous across narrative):
+    Calm authority derived from inner conviction rather than external assertion; restraint
+    creates psychological stability and grounds moral authority'
+  timestamp: Atticus's exemplification (continuous across narrative)
+- id: mood-0972
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Jem''s early learning (ages 8-10): Confusion and gradual
+    awareness; observing power withheld triggers curiosity rather than admiration;
+    dominance low due to incomplete understanding'
+  timestamp: Jem's early learning (ages 8-10)
+- id: mood-0973
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during Jem''s moral maturation (ages 10-14): Increasing respect
+    and internalized understanding; pleasure rises as restraint''s purpose becomes
+    clear; dominance increases through identification with father''s integrated moral
+    stance'
+  timestamp: Jem's moral maturation (ages 10-14)
+- id: mood-0974
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during pre-move to New York: Childhood/adolescence in Maycomb
+    under Atticus''s moral shadow—security and admiration, but limited autonomy'
+  timestamp: pre-move to New York
+- id: mood-0975
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during early residence in New York: Independent life formation;
+    psychological distance enabling self-definition and increased agency'
+  timestamp: early residence in New York
+- id: mood-0976
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during return to Maycomb from New York (age 26+): Idealized
+    father narrative shattered; confrontation with Atticus''s actual moral limitations
+    and human flaws'
+  timestamp: return to Maycomb from New York (age 26+)
+- id: mood-0977
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during pre-Robinson-case: Atticus maintains faith in legal
+    processes as vehicles for moral truth; confidence in institutional frameworks'
+  timestamp: pre-Robinson-case
+- id: mood-0978
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during during-trial: High engagement but growing recognition
+    of institutional resistance; effort against mounting evidence of systemic bias'
+  timestamp: during-trial
+- id: mood-0979
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during post-verdict: Acute despair following verdict; loss
+    of agency and control; system revealed as impervious to moral argument'
+  timestamp: post-verdict
+- id: mood-0980
+  mood:
+    pleasure: 0.15
+    arousal: 0.4
+    dominance: 0.2
+  recent_context: 'Mood during post-Tom''s-death: Sustained melancholy; existential
+    concern replacing active despair; recalibration of foundational beliefs about
+    justice'
+  timestamp: post-Tom's-death
+- id: mood-0981
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Pre-Robinson case (early moral development): Atticus
+    enjoys intellectual respect and social standing; moral convictions held in relative
+    equilibrium with community expectation'
+  timestamp: Pre-Robinson case (early moral development)
+- id: mood-0982
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Robinson case (moral action): Elevated tension between
+    ethical commitment and social rupture; persistent affective strain as principle
+    demands costly public stance'
+  timestamp: Robinson case (moral action)
+- id: mood-0983
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during Post-verdict (isolation consolidation): Moral integrity
+    sustained but social isolation deepened; respect from principled others (Maudie,
+    Scout) insufficient to offset community estrangement'
+  timestamp: Post-verdict (isolation consolidation)
+- id: mood-0984
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during jail-vigil-confrontation (single event): High tension
+    and danger (lynch mob threat), offset by moral clarity and purposeful action.
+    Fear is present but subordinated to conviction. Atticus maintains composure; Jem
+    and Scout experience acute anxiety tempered by witnessing paternal courage.'
+  timestamp: jail-vigil-confrontation (single event)

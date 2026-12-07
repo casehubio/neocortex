@@ -1,0 +1,672 @@
+type: belief
+entries:
+- id: concept-duty-and-obligation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 0124~
+  description: duty and obligation
+  associations:
+  - entity_ref: Stoicism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: addressed-in
+    confidence: null
+  - entity_ref: Roman Empire
+    edge_type: embodies
+    confidence: null
+- id: concept-stoicism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: '0136'
+  description: Stoicism
+  associations:
+  - entity_ref: Continue philosophical studies despite imperial obligations
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: embodies
+    confidence: null
+  - entity_ref: judgment error
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Epictetus
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Repetitive habituation
+    edge_type: requires
+    confidence: null
+  - entity_ref: control distinction
+    edge_type: founded-on
+    confidence: null
+  - entity_ref: daily Stoic discipline
+    edge_type: operationalized-by
+    confidence: null
+  - entity_ref: inner citadel
+    edge_type: protects
+    confidence: null
+  - entity_ref: existential conflict
+    edge_type: emerges-from
+    confidence: null
+  - entity_ref: Epictetus
+    edge_type: informed-by
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: foundational-principle-of
+    confidence: null
+  - entity_ref: Virtue and reason as the enduring
+    edge_type: emphasizes
+    confidence: null
+- id: concept-philosophy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: '0136'
+  description: Philosophy
+  associations:
+  - entity_ref: Stoicism
+    edge_type: instantiates
+    confidence: null
+  - entity_ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: enables
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: enables
+    confidence: null
+- id: concept-imperial-succession
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '0145'
+  description: imperial succession
+  associations:
+  - entity_ref: Achieve dynastic continuity through marriage and heirs
+    edge_type: motivates
+    confidence: null
+- id: concept-stoic-philosophy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: -0300~
+  description: Stoic philosophy
+- id: concept-roman-historiography
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: -0100~
+  description: Roman historiography
+- id: concept-infant-mortality
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: -1000~
+  description: Infant mortality
+  associations:
+  - entity_ref: Manage grief through philosophical discipline and reframing loss
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Process and express grief authentically without philosophical reframing
+      (Faustina)
+    edge_type: resulted-in
+    confidence: null
+- id: concept-premeditatio-malorum
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 0170~
+  description: premeditatio malorum
+  associations:
+  - entity_ref: emotional disturbance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: cognitive immunization
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: emotional regulation through negative anticipation
+    edge_type: operationalizes
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: supports
+    confidence: null
+  - entity_ref: cognitive ritual of mastery
+    edge_type: instantiates
+    confidence: null
+- id: concept-emotional-disturbance
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 0170~
+  description: emotional disturbance
+- id: concept-judgment-error
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 0170~
+  description: judgment error
+- id: concept-philosopher-emperor-role
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.6
+  valid_from: '0161'
+  description: philosopher-emperor role
+- id: concept-inner-citadel
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  valid_from: 0100~
+  description: inner citadel
+  associations:
+  - entity_ref: Stoicism
+    edge_type: enables
+    confidence: null
+- id: concept-attention
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 0100~
+  description: attention
+  associations:
+  - entity_ref: Impermanence as lived experience
+    edge_type: emerges-from
+    confidence: null
+  - entity_ref: presence
+    edge_type: enables
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+- id: concept-grief-induced-philosophical-weaponization
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.65
+    arousal: 0.62
+    dominance: 0.35
+  description: grief-induced philosophical weaponization
+  associations:
+  - entity_ref: Meditations
+    edge_type: evidenced-in
+    confidence: null
+- id: concept-moral-imprisonment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.35
+    arousal: 0.45
+    dominance: -0.6
+  description: moral imprisonment
+- id: concept-psychological-partitioning
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.7
+  description: Psychological partitioning
+  associations:
+  - entity_ref: Suppress inner emotional life in service of public function
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: Continue philosophical studies despite imperial obligations
+    edge_type: decomposes-into
+    confidence: null
+- id: concept-control-through-self-negation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.75
+  description: Control through self-negation
+- id: concept-emotional-reliability-paradox
+  confidence_origin: INFERRED
+  description: Emotional reliability paradox
+- id: concept-imperial-anxiety
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.13
+    arousal: 0.55
+    dominance: -0.04
+  description: Imperial anxiety
+- id: concept-verissimus-identity-construction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.3
+    dominance: -0.3
+  description: Verissimus identity construction
+- id: concept-interior-radical-honesty
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.53
+    arousal: 0.37
+    dominance: 0.63
+  description: Interior radical honesty
+- id: concept-integration-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.5
+  description: Integration paradox
+- id: concept-impermanence-as-lived-experience
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.37
+    arousal: 0.4
+    dominance: 0.57
+  description: Impermanence as lived experience
+  associations:
+  - entity_ref: attention
+    edge_type: enables
+    confidence: null
+  - entity_ref: attachment
+    edge_type: liberates-from
+    confidence: null
+  - entity_ref: presence
+    edge_type: enables
+    confidence: null
+  - entity_ref: finite things
+    edge_type: conditions-valuation-of
+    confidence: null
+  - entity_ref: Interior radical honesty
+    edge_type: contributes-to
+    confidence: null
+- id: concept-knowing-doing-gap
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: 0.2
+    dominance: -0.3
+  description: knowing-doing gap
+- id: concept-control-distinction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.6
+    dominance: 0.7
+  description: control distinction
+- id: concept-existential-conflict
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.4
+  description: existential conflict
+- id: concept-philosophical-succession
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.68
+    arousal: 0.4
+    dominance: 0.75
+  description: Philosophical succession
+- id: concept-imperial-power-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: 0.4
+    dominance: 0.3
+  description: Imperial power paradox
+  associations:
+  - entity_ref: Resist unwanted imperial power and succession
+    edge_type: creates-tension-with
+    confidence: null
+- id: concept-relational-identity-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.45
+    arousal: 0.35
+    dominance: -0.55
+  description: Relational identity paradox
+- id: concept-tolerated-mediocrity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.25
+    arousal: 0.15
+    dominance: 0.05
+  description: Tolerated mediocrity
+- id: concept-shadow-of-authority
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.6
+  description: Shadow of authority
+- id: concept-embodied-grief-versus-stoic-abstraction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: 0.5
+  description: Embodied grief versus Stoic abstraction
+  associations:
+  - entity_ref: Stoicism
+    edge_type: contrasts-with
+    confidence: null
+- id: concept-narrative-rewriting-of-agency
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: -0.7
+  description: Narrative rewriting of agency
+- id: concept-gap-between-philosophical-ideals-and-governing-pragmatism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: -0.2
+  description: Gap between philosophical ideals and governing pragmatism
+  associations:
+  - entity_ref: Meditations
+    edge_type: generates
+    confidence: null
+- id: concept-rome-as-crucible-of-virtue
+  confidence_origin: INFERRED
+  description: Rome as crucible of virtue
+  associations:
+  - entity_ref: Marcus Aurelius
+    edge_type: shapes
+    confidence: null
+- id: concept-dynastic-continuity-and-succession-obligation
+  confidence_origin: INFERRED
+  description: Dynastic Continuity and Succession Obligation
+  associations:
+  - entity_ref: Achieve dynastic continuity through marriage and heirs
+    edge_type: embodies
+    confidence: null
+- id: concept-internal-sovereignty
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.65
+    arousal: 0.45
+    dominance: 0.75
+  description: Internal sovereignty
+- id: concept-practical-philosophy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.35
+    dominance: 0.7
+  description: Practical philosophy
+  associations:
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+- id: concept-teaching-through-constraint
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.65
+    arousal: 0.4
+    dominance: 0.75
+  description: Teaching through constraint
+  associations:
+  - entity_ref: Internal sovereignty
+    edge_type: enables
+    confidence: null
+- id: concept-emotional-containment-through-duty
+  confidence_origin: INFERRED
+  description: Emotional containment through duty
+- id: concept-relational-security-via-exemplary-conduct
+  confidence_origin: INFERRED
+  description: Relational security via exemplary conduct
+- id: concept-restraint-and-stability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.5
+  description: Restraint and stability
+  associations:
+  - entity_ref: Marcus Aurelius
+    edge_type: inherited-by
+    confidence: null
+- id: concept-equanimity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.3
+  description: Equanimity
+  associations:
+  - entity_ref: Marcus Aurelius
+    edge_type: moral-inheritance-to
+    confidence: null
+- id: concept-crisis-and-tumult
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.5
+  description: Crisis and tumult
+- id: concept-institutional-legitimacy-tension
+  confidence_origin: INFERRED
+  description: Institutional legitimacy tension
+- id: concept-contemplative-military-paradox
+  confidence_origin: INFERRED
+  description: Contemplative-Military Paradox
+- id: concept-senatorial-wealth-inheritance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.8
+  description: Senatorial wealth inheritance
+- id: concept-cognitive-immunization
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.2
+    dominance: 0.6
+  description: cognitive immunization
+- id: concept-emotional-regulation-through-negative-anticipation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.17
+    arousal: 0.25
+    dominance: 0.65
+  description: emotional regulation through negative anticipation
+- id: concept-metacognitive-anchoring
+  confidence_origin: INFERRED
+  description: metacognitive anchoring
+- id: concept-imperial-prerogative-override-of-succession
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.7
+  description: Imperial prerogative override of succession
+- id: concept-senate-structural-vulnerability-in-succession
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.7
+  description: Senate structural vulnerability in succession
+- id: concept-principled-emperor-trustworthiness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  description: Principled emperor trustworthiness
+- id: concept-attachment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  description: attachment
+- id: concept-presence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.56
+    arousal: 0.38
+    dominance: 0.6
+  description: presence
+  associations:
+  - entity_ref: Stoicism
+    edge_type: embodies
+    confidence: null
+- id: concept-finite-things
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.6
+  description: finite things
+- id: concept-urgency
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.6
+  description: urgency
+- id: concept-measured-acceptance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.6
+  description: measured acceptance
+- id: concept-self-perception-versus-external-legacy-gap
+  confidence_origin: INFERRED
+  description: self-perception versus external legacy gap
+- id: concept-imperial-legitimacy-through-visible-sacrifice
+  confidence_origin: INFERRED
+  description: Imperial legitimacy through visible sacrifice
+- id: concept-stoic-austerity-in-imperial-self-presentation
+  confidence_origin: INFERRED
+  description: Stoic austerity in imperial self-presentation
+- id: concept-institutional-exhaustion-masked-by-personal-virtue
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.4
+  description: Institutional exhaustion masked by personal virtue
+- id: concept-tension-between-scale-and-personal-authority
+  confidence_origin: INFERRED
+  description: Tension between scale and personal authority
+- id: concept-philosopher-ruler-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.0
+    arousal: 0.2
+    dominance: 0.3
+  description: Philosopher-ruler paradox
+- id: concept-virtue-recursion
+  confidence_origin: INFERRED
+  description: Virtue recursion
+  associations:
+  - entity_ref: Practice virtue through wise use of power
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Philosopher-ruler paradox
+    edge_type: relates-to
+    confidence: null
+- id: concept-transcendence-of-expedience
+  confidence_origin: INFERRED
+  description: Transcendence of expedience
+- id: concept-calm-focus
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.6
+  description: calm focus
+- id: concept-quiet-mastery-of-mind
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.6
+  description: quiet mastery of mind
+- id: concept-philosophical-idealism-vs-pragmatic-administration-interpret
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.35
+  description: Philosophical idealism vs. pragmatic administration (interpretive tension)
+- id: concept-meditations-as-private-philosophical-notebook
+  confidence_origin: INFERRED
+  description: Meditations as private philosophical notebook
+- id: concept-cognitive-reframing-of-transience
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  description: Cognitive reframing of transience
+- id: concept-existential-vulnerability-as-philosophical-anchor
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  description: Existential vulnerability as philosophical anchor
+- id: concept-virtue-and-reason-as-the-enduring
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.6
+  description: Virtue and reason as the enduring
+- id: concept-cognitive-bifurcation-in-imperial-philosophy
+  confidence_origin: INFERRED
+  description: Cognitive bifurcation in imperial philosophy
+- id: concept-rational-assessment-versus-paternal-hope
+  confidence_origin: INFERRED
+  description: Rational assessment versus paternal hope
+- id: concept-cosmological-detachment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.6
+  description: Cosmological detachment
+- id: concept-rational-distance-from-suffering
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.7
+  description: Rational distance from suffering
+- id: concept-duty-aligned-contentment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.7
+  description: Duty-aligned contentment

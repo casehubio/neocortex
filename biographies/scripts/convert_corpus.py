@@ -41,9 +41,14 @@ NODE_TYPE_MAP = {
     "goal": "goal",
     "person": "relationship",
     "place": "place",
+    "place/gathering space": "place",
     "activity": "activity",
+    "event": "activity",
+    "historical_event": "activity",
     "project": "project",
+    "artwork": "project",
     "organisation": "organisation",
+    "organization": "organisation",
     "concept": "belief",
 }
 
@@ -95,13 +100,16 @@ def _normalize_typed_list(val):
 
 def _flatten_activations(activations):
     if not activations or not isinstance(activations, dict):
-        return activations
+        return None
     flat = {}
     for key, val in activations.items():
         if isinstance(val, dict):
             for k, v in val.items():
                 if isinstance(v, (int, float)):
-                    flat[k] = v
+                    if k in flat and flat[k] != v:
+                        flat[k] = max(flat[k], v)
+                    else:
+                        flat[k] = v
         elif isinstance(val, (int, float)):
             flat[key] = val
     return flat if flat else None
@@ -328,8 +336,8 @@ def _map_memory_to_life_event(mem, seen_ids, index):
         "description": mem["text"],
     }
 
-    conf = mem.get("confidence") or {}
-    if conf.get("origin"):
+    conf = mem.get("confidence")
+    if isinstance(conf, dict) and conf.get("origin"):
         entry["confidence_origin"] = conf["origin"]
     if mem.get("period"):
         entry["timestamp"] = str(mem["period"])

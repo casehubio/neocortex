@@ -1,0 +1,132 @@
+type: organisation
+entries:
+- id: organisation-annii-veri
+  name: Annii Veri
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.4
+  valid_from: 0050~
+  traits:
+  - Organisational
+  properties:
+    type: family, senatorial house
+    origin: Spain
+    founded: 0050~
+    industry: agriculture, manufacturing
+    size: extended family
+    lifecycle.founded: 0050~ (family of Spanish provincial origin)
+    lifecycle.nonstandard.entered-senate: 0080~ (great-grandfather was the first of
+      the line to enter the Senate)
+    lifecycle.nonstandard.rose-to-prominence: 0110~ (generation by generation climbed
+      into Roman senatorial aristocracy)
+  associations:
+  - entity_ref: Baetica
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Rome
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Spain
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Senatorial wealth inheritance
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Dispersed power network strategy
+    edge_type: employs
+    confidence: null
+  - entity_ref: Roman Senate
+    edge_type: embedded-in
+    confidence: null
+- id: organisation-roman-senate
+  name: Roman Senate
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: -0509
+  traits:
+  - Organisational
+  properties:
+    type: governing body
+    location: Rome
+    founded: -0509
+    industry: government, law
+    lifecycle.nonstandard.patron-introduced-marcus: 0130~ (Grandfather brought Marcus
+      to the Senate and introduced him to the rituals of Roman public life)
+  associations:
+  - entity_ref: Imperial Succession Plan
+    edge_type: resisted
+    confidence: null
+- id: organisation-senate
+  name: Senate
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '0136'
+  traits:
+  - Organisational
+  properties:
+    role: Roman governing body
+    reaction: baffled by Hadrian's choice of Lucius Aelius Caesar
+    lifecycle.nonstandard.reacted: 0136 (Baffled by Hadrian's adoption of Lucius Aelius
+      Caesar)
+  associations:
+  - entity_ref: Imperial Succession Plan
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Senate structural vulnerability in succession
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: Imperial prerogative override of succession
+    edge_type: constrained-by
+    confidence: null
+- id: organisation-roman-empire
+  name: Roman Empire
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 0027~
+  valid_until: '0476'
+  traits:
+  - Organisational
+  properties:
+    type: imperial state
+    government: autocracy with Senate
+    scope: Mediterranean and beyond
+    lifecycle.founded: 0027 (Augustus becomes emperor)
+    lifecycle.nonstandard.governed: 0145~0161 (under Antoninus Pius)
+  associations:
+  - entity_ref: Tension between scale and personal authority
+    edge_type: structured-by
+    confidence: null
+  - entity_ref: Stoic austerity in imperial self-presentation
+    edge_type: cultural-shift-toward
+    confidence: null
+  - entity_ref: Institutional exhaustion masked by personal virtue
+    edge_type: condition-of
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+- id: organisation-parthian-empire
+  name: Parthian Empire
+  properties:
+    period: 2nd century CE
+    relationship_to_Rome: Military adversary and rival imperial power
+    notable_actions: Invaded Roman client state of Armenia; defeated Roman garrison;
+      capital Ctesiphon sacked in 165 CE
+  associations:
+  - entity_ref: Armenia
+    edge_type: at
+    confidence: null

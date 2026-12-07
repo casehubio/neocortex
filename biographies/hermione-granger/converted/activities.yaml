@@ -1,0 +1,123 @@
+type: activity
+entries:
+- id: activity-academic-intensity-supplementary-reading-program
+  name: academic intensity / supplementary reading program
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1990~
+  date: 1990~-ongoing
+  associations:
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: enables
+    confidence: null
+  - entity_ref: Eliminate vulnerability through knowledge acquisition
+    edge_type: enables
+    confidence: null
+- id: activity-triwizard-tournament
+  name: Triwizard Tournament
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 1994~
+  activity_type: magical competition
+  date: 1994~
+- id: activity-yule-ball
+  name: Yule Ball
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.2
+  valid_from: 1994~
+  activity_type: formal dance
+  date: 1994~
+- id: activity-quidditch
+  name: Quidditch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 1990~
+  activity_type: magical sport
+- id: activity-the-war
+  name: the war
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.95
+    dominance: -0.5
+  valid_from: 1990~
+  valid_until: 1998~
+  date: 1997~
+- id: activity-the-hiding-period
+  name: the hiding period
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.85
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: 1997~
+  valid_until: 1997~
+  date: 1997~
+  place_ref: the tent
+  associations:
+  - entity_ref: the war
+    edge_type: concurrent-with
+    confidence: null
+- id: activity-horcrux-hunt
+  name: Horcrux hunt
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.9
+    dominance: 0.4
+  valid_from: 1997~
+  valid_until: 1998~
+  date: 1997~
+  associations:
+  - entity_ref: Successfully execute the Horcrux hunt
+    edge_type: embodies
+    confidence: null
+- id: activity-parents-erasure
+  name: parents' erasure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -1.0
+    arousal: 1.0
+    dominance: 0.0
+  valid_from: 1997~
+  date: 1997~
+  associations:
+  - entity_ref: Process and integrate grief without emotional disruption
+    edge_type: motivated-by
+    confidence: null
+- id: activity-memory-modification-of-hermione-s-parents
+  name: memory modification of Hermione's parents
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: 0.5
+  valid_from: 1997~
+  activity_type: magical act
+  date: 1997~
+  place_ref: Hermione's parents
+- id: activity-second-wizarding-war
+  name: Second Wizarding War
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.9
+    dominance: -0.1
+  valid_from: '1997'
+  valid_until: '1998'
+  activity_type: conflict
+  date: 1997-1998
+- id: activity-the-battle-of-hogwarts
+  name: the Battle of Hogwarts

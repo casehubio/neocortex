@@ -1,0 +1,207 @@
+type: belief
+entries:
+- id: concept-feedback-loop-between-risk-action-and-validation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.65
+    arousal: 0.75
+    dominance: 0.7
+  valid_from: 1793-09
+  description: feedback loop between risk, action, and validation
+- id: concept-conviction-of-superior-vision
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.85
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: 1793-09
+  description: conviction of superior vision
+  associations:
+  - entity_ref: Siege of Toulon
+    edge_type: resulted-in
+    confidence: null
+- id: concept-le-petit-caporal
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: '1796'
+  description: Le Petit Caporal
+- id: concept-corsican-identity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: '1796'
+  description: Corsican identity
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: exemplifies
+    confidence: null
+- id: concept-self-mythologising
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1799~
+  description: Self-mythologising
+  associations:
+  - entity_ref: Narcissism
+    edge_type: embodies
+    confidence: null
+- id: concept-narcissism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: 1799~
+  description: Narcissism
+- id: concept-self-mythologizing
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 1790~
+  description: self-mythologizing
+- id: concept-destiny-s-instrument
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 1.0
+  valid_from: 1790~
+  description: destiny's instrument
+- id: concept-bonds-of-blood
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1750~
+  description: bonds of blood
+- id: concept-logic-of-empire
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.9
+  valid_from: 1804~
+  description: logic of empire
+- id: concept-emotional-life
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 1796~
+  valid_until: 1809~
+  description: Emotional life
+  associations:
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: associated-with
+    confidence: null
+- id: concept-unguarded-feeling
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.5
+    dominance: -0.7
+  valid_from: 1796~
+  valid_until: 1809~
+  description: Unguarded feeling
+  associations:
+  - entity_ref: Emotional life
+    edge_type: exemplifies
+    confidence: null
+- id: concept-dynasty
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1810'
+  description: dynasty
+- id: concept-austrian-court-protocols
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '1810'
+  description: Austrian court protocols
+- id: concept-continental-system
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: '1806'
+  description: Continental System
+- id: concept-anchoring-bias
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: -0.4
+  valid_from: 1812-09
+  description: Anchoring bias
+  associations:
+  - entity_ref: Anchoring bias
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Execute a quick decisive military campaign
+    edge_type: motivated-by
+    confidence: null
+- id: concept-pyrrhic-victory
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: '1812-09-07'
+  description: Pyrrhic victory
+- id: concept-disease-and-desertion
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: '1812'
+  description: disease and desertion
+  associations:
+  - entity_ref: Grande Armée
+    edge_type: caused-by
+    confidence: null
+- id: concept-military-catastrophe
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.6
+  valid_from: '1812-10-19'
+  description: military catastrophe
+- id: concept-character-complexity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '1812'
+  description: character complexity
+- id: concept-retrospective-grief
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: '1815'
+  description: retrospective grief
+  associations:
+  - entity_ref: character complexity
+    edge_type: exemplifies
+    confidence: null

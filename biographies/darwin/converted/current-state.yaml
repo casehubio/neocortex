@@ -1,0 +1,1063 @@
+type: current-state
+entries:
+- id: mood-0326
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1854-1862 (Malay Archipelago & Theory Development):
+    Engaged in independent discovery, remote fieldwork providing intellectual freedom
+    but also isolation; theorising natural selection without institutional validation;
+    high intellectual arousal balanced against lower social dominance position.'
+  timestamp: 1854-1862 (Malay Archipelago & Theory Development)
+- id: mood-0327
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1858-1859 (Priority Crisis & Joint Presentation): Acute
+    anxiety over priority; external validation through joint presentation but subordinate
+    positioning; Darwin''s distress transmitted through correspondence; Wallace potentially
+    experiencing both vindication (theory confirmed) and displacement (Darwin''s primacy
+    secured).'
+  timestamp: 1858-1859 (Priority Crisis & Joint Presentation)
+- id: mood-0328
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1860-1880 (Established Correspondence & Divergence):
+    Warm intellectual partnership crystallised; contentment in sustained dialogue;
+    arousal moderate (disagreement about human mind) but managed through mutual respect;
+    persistent lower dominance reflects acceptance of secondary scientific standing
+    despite equal theoretical contributions.'
+  timestamp: 1860-1880 (Established Correspondence & Divergence)
+- id: mood-0329
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1880+ (Legacy & Spiritualising Phase): Intellectual
+    confidence in distinctive vision (spiritualism, human exceptionalism); less constrained
+    by Darwin''s shadow; moderate pleasure suggesting partial vindication but continued
+    awareness of being the ''other'' theorist of evolution.'
+  timestamp: 1880+ (Legacy & Spiritualising Phase)
+- id: mood-0330
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 1836-1842 (Early collaboration phase): Owen at peak
+    institutional authority; Darwin''s Beagle specimens enhance Owen''s anatomical
+    reputation. Collaboration is mutually beneficial and Owen is secure in his dominance
+    within natural history establishment.'
+  timestamp: 1836-1842 (Early collaboration phase)
+- id: mood-0331
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1844-1859 (Theory development, pre-Origin): Growing
+    awareness of Darwin''s theoretical direction; Owen''s anatomical findings increasingly
+    reframed through evolutionary lens by others. Rising anxiety about loss of interpretive
+    control; defensive posturing begins.'
+  timestamp: 1844-1859 (Theory development, pre-Origin)
+- id: mood-0332
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1859-1870 (Origin publication and after): Direct threat
+    to Owen''s theoretical framework and institutional preeminence. High arousal from
+    active intellectual combat; pleasure diminished as Origin succeeds despite Owen''s
+    opposition. Dominance eroded as natural selection gains acceptance.'
+  timestamp: 1859-1870 (Origin publication and after)
+- id: mood-0333
+  mood:
+    pleasure: 0.4
+    arousal: 0.75
+    dominance: 0.8
+  recent_context: 'Mood during 1831-1836 (HMS Beagle voyage): Command authority provided
+    structure and dominance satisfaction, but persistent religious-scientific tension
+    created underlying anxiety. Emotional volatility masked by naval protocol. Relationships
+    emotionally demanding.'
+  timestamp: 1831-1836 (HMS Beagle voyage)
+- id: mood-0334
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.6
+  recent_context: 'Mood during 1836-1845 (Post-voyage professional period): Loss of
+    command structure upon return. Increasing awareness of slavery''s moral indefensibility
+    creating cognitive dissonance. Professional achievements (chart-making, weather
+    prediction work) provided temporary structure but could not resolve core ideological
+    conflicts.'
+  timestamp: 1836-1845 (Post-voyage professional period)
+- id: mood-0335
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1845-1865 (Final decline): Progressive loss of professional
+    status and command authority. Religious certainties eroded by accumulating scientific
+    evidence. Darwin''s evolutionary theory fundamentally threatened worldview. Depression
+    and suicidal ideation increasingly dominant. Loss of dominance and purpose.'
+  timestamp: 1845-1865 (Final decline)
+- id: mood-0336
+  mood:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.5
+  recent_context: 'Mood during 1844-1850: Early confessional correspondence with Hooker;
+    shared intellectual excitement tempered by acute priority anxiety; compulsive
+    monitoring of competing naturalists; high intellectual arousal but underlying
+    insecurity about precedence'
+  timestamp: 1844-1850
+- id: mood-0337
+  mood:
+    pleasure: 0.65
+    arousal: 0.6
+    dominance: 0.55
+  recent_context: 'Mood during 1850-1858: Deepening intellectual partnership with
+    Hooker; intensive collaborative testing of arguments; sustained correspondence
+    network; moderate anxiety about competition; some relief through shared theoretical
+    work'
+  timestamp: 1850-1858
+- id: mood-0338
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1858-1859: Wallace''s independent discovery triggers
+    acute distress; inability to eat; competing impulses between self-preservation
+    and ethical fairness; highest arousal state; lowest dominance due to perceived
+    loss of control over priority'
+  timestamp: 1858-1859
+- id: mood-0339
+  mood:
+    pleasure: 0.75
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1859-1865: Post-publication period; successful joint
+    presentation executed; Hooker''s advancement celebrated; anxiety subsides into
+    satisfaction; collaborative relationships solidified; sense of restored dominance
+    through collective achievement'
+  timestamp: 1859-1865
+- id: mood-0340
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1838-1844 (Initial theory development & MS sketch):
+    Intellectual exhilaration of theoretical breakthrough; mastery of explanatory
+    framework; controlled, private development without public pressure. High arousal
+    from cognitive achievement tempered by awareness of theory''s controversial implications.'
+  timestamp: 1838-1844 (Initial theory development & MS sketch)
+- id: mood-0341
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1844-1858 (Accumulation of evidence & delay): Growing
+    confidence in theory undermined by moral ambivalence and social anxiety. Pleasure
+    from evidence accumulation offset by restraint and suppression. Dominance diminished
+    by external constraints—religious culture, family expectations, fear of ridicule.
+    Sustained tension between conviction and silence.'
+  timestamp: 1844-1858 (Accumulation of evidence & delay)
+- id: mood-0342
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1858-1859 (Wallace catalyst & Origin publication):
+    Urgency imposed by Wallace forces acceleration; exhilaration of finally publishing,
+    but tempered by strategic omissions (human evolution delayed). Very high arousal
+    from public stakes and need for rapid synthesis. Dominance constrained by need
+    to manage public reception and modify theory for palatability.'
+  timestamp: 1858-1859 (Wallace catalyst & Origin publication)
+- id: mood-0343
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1860-1871 (Post-Origin consolidation & Descent composition):
+    Vindication of theory within scientific community provides background pleasure,
+    but active work on human evolution re-ignites moral conflict. Arousal sustained
+    by ongoing controversy and the deliberate choice to now address the most transgressive
+    implication. Dominance increases slightly as theory becomes culturally established,
+    allowing bolder claims.'
+  timestamp: 1860-1871 (Post-Origin consolidation & Descent composition)
+- id: mood-0344
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1871 onward (Post-Descent reception): Paradox: triumph
+    (theory largely accepted) but unresolved internal conflict (moral anguish over
+    vivisection and suffering remains). Arousal decreases as controversy proves less
+    severe than feared, but pleasure is complicated by inability to reconcile theory
+    with moral conviction. Dominance increases as theory becomes orthodoxy, but personal
+    satisfaction is limited by persistent existential discomfort.'
+  timestamp: 1871 onward (Post-Descent reception)
+- id: mood-0345
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1859-1860 (pre-Oxford debate): Anticipation of Darwin''s
+    Origin; awareness of intellectual stakes; positioning as champion of a paradigm-shifting
+    theory'
+  timestamp: 1859-1860 (pre-Oxford debate)
+- id: mood-0346
+  mood:
+    pleasure: 0.7
+    arousal: 0.95
+    dominance: 0.85
+  recent_context: 'Mood during 1860 (Oxford debate): Public confrontation with Wilberforce;
+    moment of rhetorical victory; validation of combative intellectual style; heightened
+    sense of agency in defending evolutionary theory'
+  timestamp: 1860 (Oxford debate)
+- id: mood-0347
+  mood:
+    pleasure: 0.65
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1860-1870 (consolidation phase): Sustained collaboration
+    with Darwin''s circle; establishment as principal public voice for evolution;
+    crystallisation of agnostic philosophy; role as defender of scientific naturalism'
+  timestamp: 1860-1870 (consolidation phase)
+- id: mood-0348
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1840-1850 (early Down House years): Newly settled,
+    anxiety acute and unpredictable; seeking control through routine; social obligations
+    trigger distress; intellectual work provides temporary respite.'
+  timestamp: 1840-1850 (early Down House years)
+- id: mood-0349
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1850-1870 (consolidation phase): Routines habituated;
+    anxiety responses automated; Sandwalk ritual established; social withdrawal normalized;
+    intellectual confidence increasing; anticipatory dread before publications.'
+  timestamp: 1850-1870 (consolidation phase)
+- id: mood-0350
+  mood:
+    pleasure: 0.45
+    arousal: 0.4
+    dominance: 0.65
+  recent_context: 'Mood during 1870-1882 (later years): Anxiety chronic but emotionally
+    flattened through habituation; rituals performed with minimal affect; intellectual
+    mastery high; social anxiety persists but managed through avoidance; existential
+    concerns about legacy.'
+  timestamp: 1870-1882 (later years)
+- id: mood-0351
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1836-1842 (Post-Beagle Integration): Darwin ascending
+    into scientific elite with Lyell''s mentorship; excitement tempered by anxiety
+    about competing ideas and need for validation from established figures'
+  timestamp: 1836-1842 (Post-Beagle Integration)
+- id: mood-0352
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1843-1856 (Secret Theory Development): Intensive correspondence
+    with Lyell and Hooker as anxiety containment mechanism; Lyell''s presence moderates
+    paranoia about priority theft but does not eliminate it'
+  timestamp: 1843-1856 (Secret Theory Development)
+- id: mood-0353
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1858-1859 (Wallace Crisis & Resolution): Acute distress
+    upon Wallace''s essay; Lyell''s intervention (joint presentation strategy) restores
+    agency and competitive positioning; relief mixed with residual resentment at forced
+    collaboration'
+  timestamp: 1858-1859 (Wallace Crisis & Resolution)
+- id: mood-0354
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1842-1860 (early Down House years): Newly settled;
+    establishing routine and domestic stability; chronic illness emerging but intellectual
+    momentum high; sense of control over experimental design and household structure.'
+  timestamp: 1842-1860 (early Down House years)
+- id: mood-0355
+  mood:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1860-1882 (later Down House years): Illness and anxiety
+    intensified; mobility decreased; pleasure derived from epistolary contact and
+    refined observation rather than external movement; dominance maintained through
+    intellectual authority despite physical constraint.'
+  timestamp: 1860-1882 (later Down House years)
+- id: mood-0356
+  mood:
+    pleasure: 0.45
+    arousal: 0.5
+    dominance: 0.65
+  recent_context: 'Mood during Throughout residence (baseline): Chronic low-level
+    anxiety and somatic distress; structured routine provided sense of control; Emma''s
+    stabilizing presence; intellectual engagement sustained modest pleasure; home
+    functioned as both refuge and productive laboratory.'
+  timestamp: Throughout residence (baseline)
+- id: mood-0357
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1831-08 (pre-voyage): Recommendation secured but paternal
+    authority blocking departure; excited prospect constrained by family conflict
+    and uncertainty about acceptance'
+  timestamp: 1831-08 (pre-voyage)
+- id: mood-0358
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1831-12 to 1836-10 (voyage): Engaged in observation
+    and discovery but subordinated to captain''s authority; ethical convictions sharpened
+    through witnessing cruelty; social isolation after slavery confrontation'
+  timestamp: 1831-12 to 1836-10 (voyage)
+- id: mood-0359
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1836+ (post-voyage): Vindication and intellectual independence;
+    transition from ship-based empiricism to home-based synthesis; father''s approval
+    restored but Darwin increasingly withdrawn into private domestic work'
+  timestamp: 1836+ (post-voyage)
+- id: mood-0360
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1859 (publication): Public release of carefully guarded
+    theory amid high anticipation and certain controversy. High arousal from exposure/stakes;
+    moderate pleasure from vindication of long work; uncertain dominance given powerful
+    institutional opposition.'
+  timestamp: 1859 (publication)
+- id: mood-0361
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1860-1870 (conflict phase): Active attacks from Wilberforce,
+    Owen, anonymous reviewers. Origin itself under sustained assault despite growing
+    scientific acceptance. High arousal from ongoing conflict; low pleasure from personal/institutional
+    hostility; dominance challenged by establishment resistance.'
+  timestamp: 1860-1870 (conflict phase)
+- id: mood-0362
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 1868-1872 (elaboration phase): Variation and Descent
+    publications extend and defend Origin through detailed evidence. Shift to productive
+    response rather than defensive reaction. Moderate pleasure from methodical vindication;
+    sustained arousal from continued controversy over human descent; growing dominance
+    as scientific community aligns.'
+  timestamp: 1868-1872 (elaboration phase)
+- id: mood-0363
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during 1875+ (legacy crystallization): Origin established
+    as foundational scientific framework. Later works (earthworms) demonstrate principle''s
+    explanatory reach. High pleasure from vindication and intellectual influence;
+    reduced arousal as controversy settles; dominance secured in scientific discourse.'
+  timestamp: 1875+ (legacy crystallization)
+- id: mood-0364
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1839-1850 (early marriage, pre-Anne''s death): Secure
+    in faith and marital companionship; religious certainty provides stable emotional
+    baseline; contentment tempered by Charles''s growing intellectual doubts.'
+  timestamp: 1839-1850 (early marriage, pre-Anne's death)
+- id: mood-0365
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1851 (Anne''s death and aftermath): Acute grief; faith
+    becomes both anchor and source of isolation from Charles; acute awareness of their
+    theological divergence; heightened emotional vulnerability.'
+  timestamp: 1851 (Anne's death and aftermath)
+- id: mood-0366
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1851-1882 (consolidation of divergent faith): Chronic
+    sorrow stabilized through mutual tenderness; faith remains steady but bittersweet,
+    now inextricable from longing for Anne; acceptance of unbridgeable divide with
+    Charles.'
+  timestamp: 1851-1882 (consolidation of divergent faith)
+- id: mood-0367
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1841-1850 (childhood/early life): Bright, affectionate,
+    joyful child; favoured by father; embedded in stable (though theologically complex)
+    family structure. High pleasure from familial affection, low dominance as child.'
+  timestamp: 1841-1850 (childhood/early life)
+- id: mood-0368
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1850-1851 (illness and treatment): Acute physical suffering
+    during illness; subjected to water cure treatment at Malvern; parents'' anxiety
+    and intervention attempts. High arousal from pain/uncertainty, low pleasure and
+    dominance as passive patient.'
+  timestamp: 1850-1851 (illness and treatment)
+- id: mood-0369
+  mood:
+    pleasure: 0.0
+    arousal: 1.0
+    dominance: 0.0
+  recent_context: 'Mood during April 1851 (death): Death at age ten; termination of
+    experience. Extreme arousal as organism ceases; no pleasure or dominance capacity.'
+  timestamp: April 1851 (death)
+- id: mood-0370
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during 1850-1858 (pre-Origin): Secure in ecclesiastical and
+    intellectual authority; established collaborative networks with Owen and Sedgwick;
+    no existential challenge to worldview'
+  timestamp: 1850-1858 (pre-Origin)
+- id: mood-0371
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1859-1860 (Origin publication and Oxford debate): Acute
+    threat to authority; mobilised rhetorical defences; confronted with Huxley''s
+    public rebuttal; institutional dominance challenged by empirical discourse'
+  timestamp: 1859-1860 (Origin publication and Oxford debate)
+- id: mood-0372
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1860+ (post-debate): Evolutionary theory gaining scientific
+    acceptance despite resistance; Wilberforce''s authority waning relative to Huxley
+    and Darwin; sustained opposition but diminishing efficacy'
+  timestamp: 1860+ (post-debate)
+- id: mood-0373
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1820s (Charles''s Edinburgh years): Robert Darwin disapproving
+    of medical studies; Charles anxious but compliant; household tension around educational
+    expectations'
+  timestamp: 1820s (Charles's Edinburgh years)
+- id: mood-0374
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1831 (Beagle voyage negotiation): Robert initially
+    refuses permission; Charles in state of desperation; paternal authority absolute
+    and unquestionable'
+  timestamp: 1831 (Beagle voyage negotiation)
+- id: mood-0375
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1836-1842 (Post-Beagle establishment): Robert surprised
+    and approving; financial support increased; Charles gaining independence but still
+    monitoring father''s reactions anxiously'
+  timestamp: 1836-1842 (Post-Beagle establishment)
+- id: mood-0376
+  mood:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1848 (Robert''s death): Charles physically unable to
+    grieve directly; profound loss of the relationship that never fully reconciled;
+    emotional crisis expressed as bodily dysfunction'
+  timestamp: 1848 (Robert's death)
+- id: mood-0377
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1831-1839 (Voyage of the Beagle onwards): Pre-chronic-illness
+    baseline; high intellectual engagement and adventure, but emerging anxiety and
+    physical symptoms toward voyage''s end'
+  timestamp: 1831-1839 (Voyage of the Beagle onwards)
+- id: mood-0378
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1840-1850 (Early illness emergence): Chronic illness
+    newly manifest; high distress and arousal; loss of control over body; anxiety
+    about social participation and work capacity'
+  timestamp: 1840-1850 (Early illness emergence)
+- id: mood-0379
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1851-1870 (Routine establishment and habituation):
+    Illness integrated into structured daily life; regained sense of control through
+    routine; pleasure derived from intellectual work within safe boundaries'
+  timestamp: 1851-1870 (Routine establishment and habituation)
+- id: mood-0380
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during 1870-1882 (Late adulthood, automatic management): Chronic
+    illness fully automated into habitual coping; reduced acute distress; dominance
+    restored through mastery of personal environment and legacy work'
+  timestamp: 1870-1882 (Late adulthood, automatic management)
+- id: mood-0381
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1809-1831 (early life through Beagle voyage): Religious
+    faith provides framework for understanding natural world; intellectual curiosity
+    aligned with theological purpose; sense of spiritual security'
+  timestamp: 1809-1831 (early life through Beagle voyage)
+- id: mood-0382
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1831-1845 (Beagle voyage and early married life): Observations
+    of suffering in nature begin to strain faith; marriage to Emma (who embodies faith)
+    creates supportive but emotionally divided household; gradual erosion begins'
+  timestamp: 1831-1845 (Beagle voyage and early married life)
+- id: mood-0383
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1845-1850 (pre-Annie''s death): Faith actively crumbling
+    through decades of observation; intellectual conviction in natural selection incompatible
+    with Christian theology; growing emotional distance from Emma''s consolations'
+  timestamp: 1845-1850 (pre-Annie's death)
+- id: mood-0384
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.4
+  recent_context: 'Mood during 1851-1882 (post-Annie''s death, later life): Religious
+    faith definitively abandoned; profound grief not only for lost child but for lost
+    faith-structure; agnostic acceptance achieved but without consolation; Emma''s
+    faith highlights Darwin''s isolation'
+  timestamp: 1851-1882 (post-Annie's death, later life)
+- id: mood-0385
+  mood:
+    pleasure: 0.75
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1809-1818 (early childhood at The Mount): Safe, stimulating
+    domestic environment; freedom to explore natural curiosities; protected from adult
+    obligations; aesthetic and intellectual nurturing by family structure'
+  timestamp: 1809-1818 (early childhood at The Mount)
+- id: mood-0386
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.3
+  recent_context: 'Mood during 1818-1825 (schooling away from Shrewsbury): Separation
+    from place of origin; institutional constraints; subjection to conventional educational
+    regimes; underlying dissatisfaction with formal pedagogy'
+  timestamp: 1818-1825 (schooling away from Shrewsbury)
+- id: mood-0387
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1825-1836 (formative collecting years): Return to Shrewsbury
+    and surrounding environs; mastery through systematic collection; solitude and
+    autonomy in natural pursuits; emerging identity as naturalist'
+  timestamp: 1825-1836 (formative collecting years)
+- id: mood-0388
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1838-1850s (revisiting Shrewsbury): Nostalgia mixed
+    with estrangement; recognition of personal transformation; townscape unchanged
+    but self profoundly altered; melancholic distance from youthful immediacy'
+  timestamp: 1838-1850s (revisiting Shrewsbury)
+- id: mood-0389
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1859-1870 (pre-Descent planning): High cognitive engagement
+    with human evolution theory, but anticipatory anxiety about reception; intellectual
+    confidence tempered by awareness of social transgression.'
+  timestamp: 1859-1870 (pre-Descent planning)
+- id: mood-0390
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1870-1871 (Descent composition and publication): Acute
+    anxiety about controversy; existential dread about public reaction (''living in'');
+    yet proceeding with conviction despite emotional burden.'
+  timestamp: 1870-1871 (Descent composition and publication)
+- id: mood-0391
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1871-1872 (post-publication): Relief and vindication
+    as feared backlash fails to materialize; cultural conditions had shifted enough
+    to absorb human evolution; anxiety inversely rewarded.'
+  timestamp: 1871-1872 (post-publication)
+- id: mood-0392
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1840s-1850s (establishing routine): Active construction
+    of daily structure; anxiety high but channeled into systematic habit-formation;
+    pleasure derives from intellectual engagement rather than life circumstances'
+  timestamp: 1840s-1850s (establishing routine)
+- id: mood-0393
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 1850s-1870s (habituated routine): Routine becomes automatic;
+    anxiety managed through ritual predictability; dominance increases as Darwin exerts
+    control over his environment and schedule; reduced arousal from habituation'
+  timestamp: 1850s-1870s (habituated routine)
+- id: mood-0394
+  mood:
+    pleasure: 0.45
+    arousal: 0.3
+    dominance: 0.65
+  recent_context: 'Mood during 1870s-1880s (late life): Routine deeply ingrained;
+    pleasure stable but limited by physical decline; arousal minimal due to complete
+    habituation; sense of control high as routine has become second nature'
+  timestamp: 1870s-1880s (late life)
+- id: mood-0395
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1842-1854 (Early Down House years): Illness emerging;
+    intellectual work demanding but anxiety mounting; control sought through routine-building;
+    productivity high but emotional cost rising.'
+  timestamp: 1842-1854 (Early Down House years)
+- id: mood-0396
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.65
+  recent_context: 'Mood during 1854-1870 (Established routine phase): Structured schedule
+    fully embedded; chronic illness chronic but managed; intellectual output sustained;
+    anxiety present but ritualised; sense of agency through discipline.'
+  timestamp: 1854-1870 (Established routine phase)
+- id: mood-0397
+  mood:
+    pleasure: 0.4
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1870-1882 (Late years, declining health): Illness intensifying;
+    routine becoming struggle; intellectual work increasingly difficult; anxiety about
+    capacity rising; dominance eroding as body imposes harder constraints.'
+  timestamp: 1870-1882 (Late years, declining health)
+- id: mood-0398
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Earthworm experiments (late career, ~1870s-1881): Patient,
+    methodical work on small organisms; intellectual redemption through humble subjects;
+    retreat into the safety of detailed observation after decades of existential controversy.
+    High pleasure (intellectual satisfaction, return to childhood joy), low arousal
+    (steady, predictable work), moderate dominance (mastery through careful control
+    of experimental conditions).'
+  timestamp: Earthworm experiments (late career, ~1870s-1881)
+- id: mood-0399
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 1855-1872: Active pigeon breeding at Down House; physical
+    engagement with breeding experiments providing grounding during periods of theoretical
+    anxiety and health fluctuations. The work is methodical, controllable, and produces
+    tangible evidence.'
+  timestamp: 1855-1872
+- id: mood-0400
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 1859 (publication proximity): Pigeons become central
+    exemplar in Origin of Species arguments; the embodied work provides emotional
+    stability against publication anxieties and anticipated intellectual opposition.'
+  timestamp: 1859 (publication proximity)
+- id: mood-0401
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Pre-Wallace pressure (1844-1858): Engaged in secret
+    theorising and evidence collection; intellectually stimulated but psychologically
+    constrained by fear of controversy and need to protect existing reputation'
+  timestamp: Pre-Wallace pressure (1844-1858)
+- id: mood-0402
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Wallace letter period (1858-1859): High anxiety and
+    urgency; sense of agency diminished by external threat; forced acceleration of
+    publication timeline; existential pressure to secure legacy before being scooped'
+  timestamp: Wallace letter period (1858-1859)
+- id: mood-0403
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during Publication and debate (1859 onwards): Vindication
+    mixed with ongoing defensiveness; theory published but reputation under sustained
+    assault; dominance restored through published authority, but arousal remains high
+    due to continuing controversy'
+  timestamp: Publication and debate (1859 onwards)
+- id: mood-0404
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1850s-1880s (peak cold-water treatment period): During
+    bouts of chronic illness and anxiety, Darwin would engage in cold-water immersion.
+    The experience likely generated mild positive affect through perceived control,
+    elevated arousal from physical shock, and temporary sense of mastery over bodily
+    processes.'
+  timestamp: 1850s-1880s (peak cold-water treatment period)
+- id: mood-0405
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Post-treatment cycles: Temporary relief following treatment
+    sessions, followed by anxious anticipation of next episode—a cycle that reinforced
+    both hope and dependency on the ritual.'
+  timestamp: Post-treatment cycles
+- id: mood-0406
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1835-1839 (Darwin''s residence post-Beagle voyage):
+    England as site of intellectual ferment and social pressure; excitement of new
+    observations meeting resistance from established orthodoxy'
+  timestamp: 1835-1839 (Darwin's residence post-Beagle voyage)
+- id: mood-0407
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1839-1859 (decades of private theorizing): England
+    as intellectual sanctuary but also constraining force; sustained tension between
+    insight and silence, possibility and institutional risk'
+  timestamp: 1839-1859 (decades of private theorizing)
+- id: mood-0408
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1859 onwards (publication era): England as amplifier
+    of Darwin''s ideas through its scientific networks; heightened public stakes and
+    collaborative validation through figures like Owen and Gould'
+  timestamp: 1859 onwards (publication era)
+- id: mood-0409
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Darwin''s engagement with vivisection question (1850s-1880s):
+    High moral distress over the practice; visceral opposition despite scientific
+    understanding; experience of being caught between institutional scientific norms
+    and personal ethical conviction'
+  timestamp: Darwin's engagement with vivisection question (1850s-1880s)
+- id: mood-0410
+  mood:
+    pleasure: 0.4
+    arousal: 0.95
+    dominance: 0.5
+  recent_context: 'Mood during 1860-06-30 (Oxford debate day): Oxford as contested
+    intellectual arena—high tension, uncertainty about outcome, institutional authority
+    under acute challenge. The place itself becomes charged with significance as competing
+    worldviews collide.'
+  timestamp: 1860-06-30 (Oxford debate day)
+- id: mood-0411
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during 1860-07-01 onwards (aftermath): Oxford consolidates
+    its new role as site where scientific rationalism has demonstrated cultural ascendance.
+    The place acquires enhanced symbolic weight as the location of institutional authority''s
+    rhetorical defeat.'
+  timestamp: 1860-07-01 onwards (aftermath)
+- id: mood-0412
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1831-1836 (HMS Beagle voyage): Intellectual exhilaration
+    and discovery tempered by seasickness and isolation; high engagement with observations,
+    moderate control over circumstances'
+  timestamp: 1831-1836 (HMS Beagle voyage)
+- id: mood-0413
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 1837-1844 (Early theory development, privately): Anxiety
+    about theoretical implications and personal health crises; aroused by intellectual
+    stakes; low sense of control over illness and social reception'
+  timestamp: 1837-1844 (Early theory development, privately)
+- id: mood-0414
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 1844-1858 (Extended private refinement): Chronic illness
+    becomes baseline; pleasure from quiet observation and correspondence; moderate
+    arousal from theoretical problems; persistent sense of vulnerability'
+  timestamp: 1844-1858 (Extended private refinement)
+- id: mood-0415
+  mood:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1858-1859 (Wallace catalyst and publication): High
+    arousal from urgency and competitive pressure; renewed pleasure in synthesizing
+    evidence; increased dominance through peer validation and publication'
+  timestamp: 1858-1859 (Wallace catalyst and publication)
+- id: mood-0416
+  mood:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during Oxford debate (1860, day-of/immediate aftermath): High-stakes
+    public intellectual confrontation; competing authorities (science vs. theology)
+    clash before prestigious audience; outcome feels consequential and emotionally
+    charged.'
+  timestamp: Oxford debate (1860, day-of/immediate aftermath)
+- id: mood-0417
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during Post-debate cultural shift (1860s onward): Evolution
+    transitions from culturally illegitimate to publicly discussable; intellectuals
+    experience relief and empowerment; ridicule no longer the default response to
+    evolution.'
+  timestamp: Post-debate cultural shift (1860s onward)
+- id: mood-0418
+  mood:
+    pleasure: 0.6
+    arousal: 0.75
+    dominance: 0.7
+  recent_context: 'Mood during Project development (1867-1872): Systematic investigation
+    of emotion through comparative observation; intellectual mastery providing containment
+    of the affective material being examined'
+  timestamp: Project development (1867-1872)
+- id: mood-0419
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during daily-routine-sandwalk: During Sandwalk walks: low
+    hedonic tone but high agitation and sense of agency; the ritual provides dominance
+    through self-imposed structure despite underlying anxiety'
+  timestamp: daily-routine-sandwalk
+- id: mood-0420
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during pre-sandwalk-periods: Without the Sandwalk: anxiety
+    spikes, emotional dysregulation, sense of helplessness in the face of illness'
+  timestamp: pre-sandwalk-periods
+- id: mood-0421
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1831-1836 (Beagle voyage, Brazil encounter): Witnessing
+    enslavement and violence; visceral moral disturbance; powerlessness to intervene;
+    conflict with FitzRoy''s acceptance of slavery'
+  timestamp: 1831-1836 (Beagle voyage, Brazil encounter)
+- id: mood-0422
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 1836-1860s (Post-voyage consolidation): Moral conviction
+    crystallizing into theoretical framework; channeling emotional response into advocacy;
+    building intellectual architecture that proves slavery contradicts natural order'
+  timestamp: 1836-1860s (Post-voyage consolidation)
+- id: mood-0423
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 1851 (water cure period): Active engagement with hydropathic
+    treatment at Malvern; hope mixed with underlying anxiety about Anne Elizabeth''s
+    condition; sense of agency through medical intervention, but ultimately overwhelmed
+    by mortality'
+  timestamp: 1851 (water cure period)
+- id: mood-0424
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during pre-1851 (faith-holding phase): Religious certainty
+    provided framework and comfort; intellectual questions present but contained within
+    faith structure'
+  timestamp: pre-1851 (faith-holding phase)
+- id: mood-0425
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 1851-1855 (crisis and transition): Annie''s death shattered
+    faith-based theodicy; existential distress high; seeking intellectual honesty
+    despite psychological cost'
+  timestamp: 1851-1855 (crisis and transition)
+- id: mood-0426
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 1855+ (agnostic consolidation): Adoption of agnostic
+    position provides stable framework; intellectual honesty achieved but emotional
+    consolation gap remains (contrast with Emma''s faith)'
+  timestamp: 1855+ (agnostic consolidation)
+- id: mood-0427
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during Huxley''s engagement (concurrent): Agnosticism as intellectual
+    weapon and epistemological clarity; active defense against religious certainty
+    claims; sense of intellectual authority'
+  timestamp: Huxley's engagement (concurrent)
+- id: mood-0428
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during during-ritual-implementation: Engaged in structured
+    activity (walking, cold water, scheduled routine); sense of agency and predictability
+    stabilizes mood; anxiety reduced through external ordering.'
+  timestamp: during-ritual-implementation
+- id: mood-0429
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during pre-ritual-or-disrupted-schedule: Without structure,
+    internal chaos emerges; heightened arousal and reduced sense of control; anxiety
+    peaks when routine is threatened or absent.'
+  timestamp: pre-ritual-or-disrupted-schedule
+- id: mood-0430
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 1858 (joint presentation event): Institutional authority
+    activated during high-stakes scientific dispute; formal procedures invoked to
+    manage competing claims; organization asserting gatekeeping power over evolutionary
+    theory''s public debut.'
+  timestamp: 1858 (joint presentation event)
+- id: mood-0431
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1858-07-01 (presentation date): Public presentation
+    of transformative theory under time pressure from Wallace; mixture of vindication
+    and anxiety about reception; reliance on institutional and peer legitimacy'
+  timestamp: 1858-07-01 (presentation date)
+- id: mood-0432
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1844-1858 (pre-publication anxiety): Theory formulated
+    but unpublished; fear of ridicule and institutional rejection; dependent on allies;
+    vulnerable to preemption by competitors'
+  timestamp: 1844-1858 (pre-publication anxiety)
+- id: mood-0433
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.5
+  recent_context: 'Mood during 1858-1860 (publication and Oxford debate): Public spotlight;
+    theory under direct assault from respected authorities; vindication through Huxley''s
+    defense; fluctuating social standing'
+  timestamp: 1858-1860 (publication and Oxford debate)
+- id: mood-0434
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1860-1882 (consolidation phase): Growing institutional
+    acceptance; younger naturalists rally to theory; opposition persists but loses
+    institutional force; legacy becomes increasingly secure'
+  timestamp: 1860-1882 (consolidation phase)
+- id: mood-0435
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during pre-public-disclosure: Anticipatory state while securing
+    allies; high tension between desire for acceptance and anxiety about public reception;
+    moderate sense of control through strategic planning'
+  timestamp: pre-public-disclosure
+- id: mood-0436
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during active-alliance-building: Engaged in persuasion and
+    coordination; increased pleasure from securing commitments; heightened dominance
+    through orchestrating multiple voices; sustained arousal from ongoing uncertainty'
+  timestamp: active-alliance-building
+- id: mood-0437
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1860s-1880s (conceptual emergence): High intellectual
+    tension: Wallace and Darwin in productive but divergent pursuit of understanding
+    mind''s origins. Arousal driven by unresolved questions about consciousness; moderate
+    dominance reflects shared framework (evolution) with competing interpretations.'
+  timestamp: 1860s-1880s (conceptual emergence)

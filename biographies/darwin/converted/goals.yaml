@@ -1,0 +1,1486 @@
+type: goal
+entries:
+- id: goal-master-natural-history-through-systematic-collection-and-cla
+  name: Master natural history through systematic collection and classification
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He collected beetles, minerals, shells, and birds' eggs with an
+    intensity that baffled his family. He was not merely gathering objects; he was
+    classifying them, comparing them, noticing variations that others overlooked.
+  associations:
+  - entity_ref: Recover the physical freedom and intellectual stimulation of field
+      exploration
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Avoid situations causing emotional distress and physical revulsion
+    edge_type: contradicts
+    confidence: null
+- id: goal-manage-interpersonal-conflict-through-compliance-rather-than
+  name: Manage interpersonal conflict through compliance rather than confrontation
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: He learned early to manage the expectations of others by compliance
+    rather than confrontation — a strategy that would become his default response
+    to conflict for the rest of his life.
+  dependencies:
+  - ref: Embark on HMS Beagle voyage as gentleman naturalist
+    edge_type: enables
+- id: goal-understand-and-examine-his-own-emotional-responses-with-clin
+  name: Understand and examine his own emotional responses with clinical objectivity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: This early experience of loss planted in Darwin a lifelong sensitivity
+    to the fragility of attachment and a habit of examining his own emotional responses
+    with clinical suspicion.
+- id: goal-escape-emotional-constraint-and-respectability-through-solit
+  name: Escape emotional constraint and respectability through solitary natural world
+    engagement
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: What saved his childhood from respectability and dullness was the
+    natural world... He spent hours alone in the countryside... feeling a joy in the
+    natural order that he could not articulate but that was more real to him than
+    anything that happened indoors.
+  dependencies:
+  - ref: Master natural history through systematic collection and classification
+    edge_type: enables
+  associations:
+  - entity_ref: Recover the physical freedom and intellectual stimulation of field
+      exploration
+    edge_type: associated-with
+    confidence: null
+- id: goal-process-and-integrate-grief-related-memories-through-emotion
+  name: Process and integrate grief-related memories through emotional suppression
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: He would later confess that he could recall almost nothing of her
+    except her deathbed, her black velvet gown, and her worktable — the memory was
+    so painful that he had suppressed it.
+  dependencies:
+  - ref: Understand and examine his own emotional responses with clinical objectivity
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Understand and examine his own emotional responses with clinical objectivity
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-overcome-internal-paternal-judgment-voice-and-prove-parental
+  name: Overcome internal paternal judgment voice and prove parental criticism unfounded
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: The words stung, and Charles remembered them verbatim for the rest
+    of his life. They became an internal voice of judgment — a standard he could never
+    quite satisfy, even when his achievements far exceeded anything Robert Darwin
+    had envisioned.
+  dependencies:
+  - ref: Build adult relationship with father based on mutual respect
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Protect scientific reputation built since the Beagle
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Master natural history through systematic collection and classification
+    edge_type: pursues
+    confidence: null
+- id: goal-avoid-situations-causing-emotional-distress-and-physical-rev
+  name: Avoid situations causing emotional distress and physical revulsion
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Darwin fled the anatomy theatre during the second operation on
+    a child ''unable to endure the screaming''; he developed ''permanent revulsion
+    at the sight of blood'' and recognized he was ''temperamentally unsuited to medicine'';
+    this established ''a pattern that would define his life: intense emotional sensitivity
+    leading to physical avoidance of distressing situations'''
+  associations:
+  - entity_ref: Avoid direct confrontation with father; secure parental approval indirectly
+    edge_type: exemplifies
+    confidence: null
+- id: goal-secure-validation-and-approval-from-trusted-authority-figure
+  name: Secure validation and approval from trusted authority figures
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'Darwin''s confidence was ''fragile after his father''s dismissal''
+    and grew ''under Henslow''s generous attention''; the relationship with Henslow
+    ''established a template Darwin would seek throughout his life: a trusted older
+    figure whose approval validated his worth, who could see capacities in him that
+    he could not reliably see in himself'''
+  dependencies:
+  - ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: requires
+  associations:
+  - entity_ref: Avoid situations causing emotional distress and physical revulsion
+    edge_type: contradicts
+    confidence: null
+- id: goal-seek-mentorship-and-intellectual-guidance-from-respected-nat
+  name: Seek mentorship and intellectual guidance from respected naturalists
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Darwin fell in with beetle-collecting peers at Cambridge and developed
+    a transformative relationship with Henslow, learning to 'observe with precision,
+    to record with care, and to think about what he saw'; he was known as 'the man
+    who walks with Henslow' due to their frequent walks together
+  dependencies:
+  - ref: Build evidential authority through meticulous observation
+    edge_type: enables
+  associations:
+  - entity_ref: Secure validation and approval from trusted authority figures
+    edge_type: exemplifies
+    confidence: null
+- id: goal-embark-on-hms-beagle-voyage-as-gentleman-naturalist
+  name: Embark on HMS Beagle voyage as gentleman naturalist
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: In August 1831, Henslow recommended Darwin for the position of gentleman
+    naturalist aboard HMS Beagle. 'Darwin, ecstatic, began packing.' He 'wanted the
+    voyage desperately' but initially needed his uncle Josiah Wedgwood II to intercede
+    with his father Robert Darwin to gain permission
+  dependencies:
+  - ref: Master natural history through systematic collection and classification
+    edge_type: contributes-to
+  - ref: Avoid direct confrontation with father; secure parental approval indirectly
+    edge_type: requires
+- id: goal-avoid-direct-confrontation-with-father-secure-parental-appro
+  name: Avoid direct confrontation with father; secure parental approval indirectly
+  confidence_origin: STATED
+  content_domain: avoidance
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''The pattern of his decision-making was already visible: he wanted
+    the voyage desperately but could not bring himself to defy his father directly.
+    He needed an intermediary — someone else to make the case, to absorb the confrontation,
+    to give him permission to do what he already knew he wanted to do.'''
+  associations:
+  - entity_ref: Manage chronic illness without full public acknowledgment
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Secure validation and approval from trusted authority figures
+    edge_type: associated-with
+    confidence: null
+- id: goal-understand-and-manage-others-emotional-states-through-behavi
+  name: Understand and manage others' emotional states through behavioral cues
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Darwin became 'skilled at managing FitzRoy's moods' by tracking
+    'a tightening around FitzRoy's mouth, a sudden formality in his speech'; developed
+    'social intelligence of a particular kind'
+- id: goal-advance-geological-and-evolutionary-understanding-through-ca
+  name: Advance geological and evolutionary understanding through careful observation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Darwin was 'absorbing Lyell's geology and his own observations of
+    fossils and strata'; he moved in the opposite direction from FitzRoy's literalist
+    biblical interpretation based on evidence
+  dependencies:
+  - ref: Achieve intellectual understanding of biological life through rigorous analytical
+      method
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Patagonia
+    edge_type: at
+    confidence: null
+  - entity_ref: Chile
+    edge_type: at
+    confidence: null
+- id: goal-develop-and-publish-revolutionary-ideas-about-species-and-ev
+  name: Develop and publish revolutionary ideas about species and evolution privately
+    until evidence is overwhelming
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Darwin concluded 'that some truths were too threatening to state
+    openly, and the wise course was to hold them privately until the evidence was
+    overwhelming and the audience prepared. This became his fundamental strategy for
+    the next twenty years'
+  dependencies:
+  - ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: requires
+  - ref: Avoid ridicule and professional ruin through strategic disclosure
+    edge_type: enables
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: enables
+  - ref: Protect scientific reputation built since the Beagle
+    edge_type: blocks
+  - ref: Protect scientific reputation built since the Beagle
+    edge_type: blocks
+- id: goal-manage-anxiety-about-intellectual-work-reception-and-critici
+  name: Manage anxiety about intellectual work reception and criticism
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Darwin's hypervigilance about others' emotional states manifested
+    as 'persistent anxiety about how his work would be received by critics, colleagues,
+    and the public'
+  dependencies:
+  - ref: Ground anxious thoughts through physical work and observation
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: religious condemnation
+    edge_type: motivated-by
+    confidence: null
+- id: goal-collect-and-document-biological-specimens-systematically-dur
+  name: Collect and document biological specimens systematically during voyage
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''Darwin collected specimens and took notes'' in the Galápagos
+    Islands, and ''the ornithologist John Gould examined his bird collections'' upon
+    return to England, demonstrating systematic specimen collection across the voyage.'
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: contributes-to
+  - ref: Secure legacy by ensuring theory survives after death
+    edge_type: contributes-to
+  - ref: Achieve intellectual understanding of biological life through rigorous analytical
+      method
+    edge_type: enables
+  associations:
+  - entity_ref: HMS Beagle
+    edge_type: at
+    confidence: null
+  - entity_ref: Galápagos Islands
+    edge_type: at
+    confidence: null
+- id: goal-avoid-ridicule-and-professional-ruin-through-strategic-discl
+  name: Avoid ridicule and professional ruin through strategic disclosure
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: The passage states the idea was 'too dangerous, too radical, too
+    likely to bring ridicule and ruin' and that Darwin 'kept it in his notebooks,
+    circled it, approached it, retreated from it, and carried it in private like a
+    man harbouring a guilty secret,' indicating fear of social and professional consequences.
+  dependencies:
+  - ref: Develop and publish revolutionary ideas about species and evolution privately
+      until evidence is overwhelming
+    edge_type: blocks
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: enables
+- id: goal-develop-and-validate-a-comprehensive-theory-of-species-chang
+  name: Develop and validate a comprehensive theory of species change
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Darwin was 'privately filling Notebook B with speculations about
+    the transmutation of species' and after reading Malthus, 'the mechanism clicked
+    into place.' He 'was beginning to see the outline of something vast — a mechanism
+    that could explain the diversity of life' and experienced 'the mixture of excitement
+    and terror this produced.'
+  dependencies:
+  - ref: Navigate publication of materialist theory while managing spiritual and social
+      consequences
+    edge_type: requires
+  - ref: Build evidential authority through meticulous observation
+    edge_type: requires
+  - ref: Secure legacy by ensuring theory survives after death
+    edge_type: contributes-to
+- id: goal-recover-the-physical-freedom-and-intellectual-stimulation-of
+  name: Recover the physical freedom and intellectual stimulation of field exploration
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: '''The transition from adventurer to London gentleman-scientist
+    was not easy. He missed the physical freedom of the voyage, the daily encounter
+    with new landscapes and creatures. He was restless, socially awkward in drawing
+    rooms.'''
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: contributes-to
+- id: goal-overcome-social-anxiety-and-perform-scientific-respectabilit
+  name: Overcome social anxiety and perform scientific respectability
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Darwin was 'socially awkward in drawing rooms' and suffered from
+    'mysterious stomach complaints' triggered by 'social engagements that required
+    him to perform confidence he did not feel' leaving him 'nauseated and exhausted.'
+  dependencies:
+  - ref: Establish credentials as meticulous systematist
+    edge_type: enables
+  associations:
+  - entity_ref: Recover the physical freedom and intellectual stimulation of field
+      exploration
+    edge_type: opposes
+    confidence: null
+- id: goal-vindicate-himself-against-family-expectations-of-failure
+  name: Vindicate himself against family expectations of failure
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''The boy who had been told he would be a disgrace to his family
+    was suddenly a promising young naturalist with an extraordinary collection and
+    ideas that commanded respect. He felt pride — a justified, exhilarating pride
+    that he had done something worthy.'''
+  associations:
+  - entity_ref: father-son wound
+    edge_type: pursues
+    confidence: null
+- id: goal-establish-financial-independence-and-secure-household
+  name: Establish financial independence and secure household
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Robert 'increased Charles's allowance, settled a generous income
+    on him, and provided the financial security that made the life at Down House possible.'
+  dependencies:
+  - ref: Build adult relationship with father based on mutual respect
+    edge_type: enables
+- id: goal-build-adult-relationship-with-father-based-on-mutual-respect
+  name: Build adult relationship with father based on mutual respect
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Charles 'visited Shrewsbury regularly during the late 1830s and
+    1840s, sitting with his father in the study...He found, to his surprise, that
+    he liked his father's company more as an adult than he had as a child. Robert's
+    physical presence...was less intimidating when Charles had his own household and
+    his own reputation.'
+- id: goal-secure-companionship-and-domestic-comfort-through-marriage
+  name: Secure companionship and domestic comfort through marriage
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Darwin drew up pros and cons list weighing 'companionship, children,
+    and a "nice soft wife on a sofa" against loss of freedom'; concluded 'Marry —
+    Marry — Marry. Q.E.D.' and proposed to Emma in November 1838.
+  dependencies:
+  - ref: Create an intellectual and scientific sanctuary at Down House
+    edge_type: enables
+  - ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: contributes-to
+- id: goal-create-an-intellectual-and-scientific-sanctuary-at-down-hous
+  name: Create an intellectual and scientific sanctuary at Down House
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: In 1842, 'the Darwins moved from London to Down House in the village
+    of Downe, Kent. The house was remote, unfashionable, and surrounded by the kind
+    of countryside Darwin had loved since childhood. He converted it into a scientific
+    headquarters — a greenhouse, a dissecting room, a study lined with books and specimens
+    — and rarely left it again.'
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: enables
+- id: goal-preserve-emotional-intimacy-with-emma-despite-fundamental-re
+  name: Preserve emotional intimacy with Emma despite fundamental religious disagreement
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'Emma ''believed in salvation and an afterlife; Darwin was losing
+    his faith.'' Emma wrote expressing ''her fear that his doubts would separate them
+    in eternity. Darwin kept the letter for the rest of his life and wrote on it:
+    "When I am dead, know that many times, I have kissed and cried over this." Their
+    relationship contained ''a wound that never fully healed.'''
+  dependencies:
+  - ref: Develop and publish revolutionary ideas about species and evolution privately
+      until evidence is overwhelming
+    edge_type: requires
+  - ref: Navigate publication of materialist theory while managing spiritual and social
+      consequences
+    edge_type: requires
+- id: goal-navigate-publication-of-materialist-theory-while-managing-sp
+  name: Navigate publication of materialist theory while managing spiritual and social
+    consequences
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Darwin 'knew the theory would be attacked as materialist, atheist,
+    and destructive of the moral order. He compared the prospect of publishing to
+    "confessing a murder."' The 'secrecy was deliberate and agonised.'
+- id: goal-achieve-intellectual-understanding-of-biological-life-throug
+  name: Achieve intellectual understanding of biological life through rigorous analytical
+    method
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Darwin 'approached marriage with the same analytical method he applied
+    to barnacles'; he conducted decades of systematic scientific work resulting in
+    Origin of Species, Descent of Man, and other major works.
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: contributes-to
+- id: goal-protect-scientific-reputation-built-since-the-beagle
+  name: Protect scientific reputation built since the Beagle
+  confidence_origin: STATED
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Professionally, he feared the destruction of the reputation he had
+    painstakingly built since the Beagle; the fear of being savagely attacked like
+    Chambers prevented publication
+  dependencies:
+  - ref: Avoid ridicule and professional ruin through strategic disclosure
+    edge_type: contributes-to
+- id: goal-manage-anxiety-and-psychosomatic-illness-through-coping-mech
+  name: Manage anxiety and psychosomatic illness through coping mechanisms
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: 'The fear expressed itself in his body: stomach churned, heart raced,
+    he vomited; developed elaborate coping mechanisms; worked on theory privately
+    while pursuing safe projects; barnacle study served as a foxhole'
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: enables
+  - ref: Establish and maintain a structured daily schedule that optimizes cognitive
+      function
+    edge_type: decomposes-into
+  - ref: Use rhythmic walking as a tool for problem-solving and emotional regulation
+    edge_type: decomposes-into
+  - ref: Exert psychological control over bodily processes through cold-water treatments
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Maintain psychological distance through intellectualization and humor
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Convert emotional experience into scientific data and measurement
+    edge_type: associated-with
+    confidence: null
+- id: goal-build-evidential-authority-through-meticulous-observation
+  name: Build evidential authority through meticulous observation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The barnacle study allowed him to demonstrate meticulous observational
+    competence that would later lend authority to his more dangerous ideas; essay
+    was more rigorous than sketch with examples from multiple domains
+  dependencies:
+  - ref: Master natural history through systematic collection and classification
+    edge_type: contributes-to
+  - ref: Develop and publish revolutionary ideas about species and evolution privately
+      until evidence is overwhelming
+    edge_type: enables
+  - ref: theory of natural selection
+    edge_type: contributes-to
+- id: goal-secure-legacy-by-ensuring-theory-survives-after-death
+  name: Secure legacy by ensuring theory survives after death
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He again told Emma to publish the essay if he died, and arranged
+    for a sum of money to be set aside for editing
+  dependencies:
+  - ref: Develop and publish revolutionary ideas about species and evolution privately
+      until evidence is overwhelming
+    edge_type: requires
+  - ref: Avoid ridicule and professional ruin through strategic disclosure
+    edge_type: requires
+- id: goal-establish-credentials-as-meticulous-systematist
+  name: Establish credentials as meticulous systematist
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The barnacle work 'established his credentials as a meticulous systematist,
+    not merely a speculative theorist' — a deliberate reputation-building effort to
+    counter dismissal as merely theoretical.
+  dependencies:
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: requires
+  - ref: Vindicate himself against family expectations of failure
+    edge_type: contributes-to
+- id: goal-understand-variation-within-species-as-foundation-for-theory
+  name: Understand variation within species as foundation for theory
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''The barnacles taught him about variation within species — the
+    raw material of natural selection'' and Darwin ''told himself he was building
+    the foundation for his larger argument.'''
+  dependencies:
+  - ref: Natural Selection
+    edge_type: contributes-to
+- id: goal-delay-publishing-theory-through-sustained-alternative-work
+  name: Delay publishing theory through sustained alternative work
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: '''The underlying reality — that he was spending years on a project
+    he had not planned, while the theory that mattered most to him gathered dust —
+    was a source of quiet anguish that he acknowledged only in private.'' The barnacle
+    work functioned as active displacement of publication anxiety.'
+  dependencies:
+  - ref: Secure legacy by ensuring theory survives after death
+    edge_type: blocks
+  - ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: enables
+- id: goal-master-barnacle-taxonomy-through-sustained-disciplined-work
+  name: Master barnacle taxonomy through sustained disciplined work
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Darwin 'dissected, classified, and described barnacles — every known
+    species, living and fossil' over eight years, producing 'four definitive volumes'
+    through 'sheer discipline.' The work demonstrated 'capacity for sustained engagement
+    with unrewarding work.'
+  dependencies:
+  - ref: Establish credentials as meticulous systematist
+    edge_type: contributes-to
+  - ref: Understand variation within species as foundation for theory
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Delay publishing theory through sustained alternative work
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-convert-emotional-experience-into-scientific-data-and-measur
+  name: Convert emotional experience into scientific data and measurement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''When Annie was dying, he tracked her pulse and appetite in letters
+    to Emma. When the Origin was reviewed, he maintained a tally of supporters and
+    detractors. When his own emotions threatened to overwhelm him, he studied them.''
+    This intellectualization was ''a strategy deployed precisely because the emotions
+    were too intense to endure in their raw form. The data was a container.'''
+- id: goal-maintain-psychological-distance-through-intellectualization-
+  name: Maintain psychological distance through intellectualization and humor
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Darwin deployed 'humor — a defense mechanism' and 'intellectualization'
+    to create 'distance from painful material.' His letters to Hooker 'were laced
+    with self-deprecating wit' and he used sardonic observations that 'converted the
+    sting of criticism into shared amusement between friends.'
+  associations:
+  - entity_ref: Convert emotional experience into scientific data and measurement
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-secure-intermediaries-to-fight-unavoidable-public-battles
+  name: Secure intermediaries to fight unavoidable public battles
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Darwin was 'remarkably skilled at identifying people who could and
+    would fight them for him — and at earning their loyalty through genuine generosity
+    rather than manipulation.' The pattern shows reliance on 'Hooker, Lyell, Huxley,
+    eventually Wallace' to 'force the confrontation for him.'
+  dependencies:
+  - ref: Achieve scientific legitimacy and acceptance
+    edge_type: contributes-to
+- id: goal-examine-own-psychological-architecture-through-comparative-s
+  name: Examine own psychological architecture through comparative study
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''The Expression of the Emotions was, among other things, Darwin
+    examining his own psychological architecture through the safe lens of comparative
+    biology.'' This work represented self-understanding channeled through scientific
+    methodology.'
+  dependencies:
+  - ref: The Expression of the Emotions in Man and Animals
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Convert emotional experience into scientific data and measurement
+    edge_type: associated-with
+    confidence: null
+- id: goal-sustain-daily-disciplined-work-despite-loss-of-intrinsic-eng
+  name: Sustain daily disciplined work despite loss of intrinsic engagement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: By the fifth year of barnacle work, Darwin 'habituated to the tedium
+    itself — it no longer distressed him, but neither did it engage him. He continued
+    through sheer discipline, the act of daily microscope work becoming a ritual emptied
+    of its original purpose.' He demonstrated capacity to 'tolerate discomfort indefinitely
+    if the alternative was confronting something more frightening.'
+  dependencies:
+  - ref: Maximize intellectual productivity through efficient working methods
+    edge_type: requires
+  associations:
+  - entity_ref: Master barnacle taxonomy through sustained disciplined work
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Delay publishing theory through sustained alternative work
+    edge_type: associated-with
+    confidence: null
+- id: goal-monitor-scientific-developments-and-establish-priority-claim
+  name: Monitor scientific developments and establish priority claims
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: 'He maintained an elaborate correspondence network that served partly
+    as intelligence-gathering: who was working on what, who had noticed the patterns
+    he had noticed, who might publish first. The monitoring was compulsive and self-aware
+    — he knew it was driven by anxiety rather than scientific curiosity.'
+  associations:
+  - entity_ref: priority anxiety
+    edge_type: resulted-in
+    confidence: null
+- id: goal-ground-anxious-thoughts-through-physical-work-and-observatio
+  name: Ground anxious thoughts through physical work and observation
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The pigeons were simultaneously evidence and therapy: tending them,
+    measuring their skeletons, comparing their plumage gave him the same grounding
+    that the Sandwalk provided.'
+  dependencies:
+  - ref: pigeons (domestic selection breeding)
+    edge_type: enables
+  - ref: The Sandwalk
+    edge_type: enables
+- id: goal-preserve-annie-s-memory-and-character
+  name: Preserve Annie's memory and character
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Darwin wrote a memorial of Annie a week after her death, describing
+    her character with tenderness: ''Her dear face now rises before me, as she used
+    sometimes to come running downstairs with a stolen pinch of snuff for me, her
+    whole form radiant with the pleasure of giving pleasure.'''
+- id: goal-reconcile-faith-with-the-suffering-and-death-of-an-innocent-
+  name: Reconcile faith with the suffering and death of an innocent child
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Annie''s death destroyed Darwin''s remaining religious faith: ''He
+    could not reconcile a benevolent God with the suffering of a ten-year-old girl.
+    The theological argument was not abstract — it was Annie''s face, Annie''s suffering,
+    the fact that no prayer had saved her.'''
+  associations:
+  - entity_ref: Process grief without returning to religious belief
+    edge_type: succeeded-by
+    confidence: null
+- id: goal-maintain-financial-support-of-parish-and-family-structure-de
+  name: Maintain financial support of parish and family structure despite loss of
+    faith
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Despite ceasing religious practice, Darwin 'continued to support
+    the parish financially and walked with the family to the church door before turning
+    back alone.' This balances personal conviction with family and community obligation.
+- id: goal-navigate-marital-intimacy-despite-irreconcilable-difference-
+  name: Navigate marital intimacy despite irreconcilable difference on afterlife
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The passage notes a 'permanent sorrow in their marriage' due to
+    the distance between Darwin's loss of faith and Emma's belief in heavenly reunion.
+    'Emma understood, and did not press him,' suggesting mutual commitment to manage
+    unresolved spiritual difference.
+- id: goal-process-grief-without-returning-to-religious-belief
+  name: Process grief without returning to religious belief
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: '''He never recovered from the grief, and he never again attended
+    church with Emma'' — Darwin''s sustained absence from church after Annie''s death
+    signals ongoing commitment to intellectual honesty despite emotional devastation.'
+- id: goal-establish-and-maintain-a-structured-daily-schedule-that-opti
+  name: Establish and maintain a structured daily schedule that optimizes cognitive
+    function
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: 'Darwin maintained a highly specific daily schedule: rising before
+    seven, working 8:00-9:30 AM, resting, returning to work 10:30 AM-noon, declaring
+    ''I''ve done a good day''s work'' with regularity, afternoon correspondence and
+    rest, rarely working past five. This schedule was followed automatically by his
+    sixties, suggesting deep commitment.'
+  dependencies:
+  - ref: Intellectual work
+    edge_type: enables
+- id: goal-use-rhythmic-walking-as-a-tool-for-problem-solving-and-emoti
+  name: Use rhythmic walking as a tool for problem-solving and emotional regulation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The Sandwalk was 'the physical centre of his routine and the closest
+    thing he had to a meditative practice.' Darwin 'walked it daily,' and 'He solved
+    problems on the Sandwalk. He worked through anxieties on the Sandwalk.' The 'rhythmic
+    physical motion dampening the neural agitation' produced measurable calm.
+- id: goal-exert-psychological-control-over-bodily-processes-through-co
+  name: Exert psychological control over bodily processes through cold-water treatments
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Darwin pursued cold-water treatments 'throughout his life' despite
+    lack of sound medical basis. He 'believed they helped' and valued them as 'something
+    he could control' when 'His illness was unpredictable' and 'His intellectual problems
+    were intractable.' After treatment he 'felt...that he had taken action against
+    the disorder of his body.'
+- id: goal-habituate-anxiety-responses-to-minimize-emotional-reactivity
+  name: Habituate anxiety responses to minimize emotional reactivity over time
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: By his sixties, repeated routine exposure habituated Darwin's emotional
+    responses. 'Situations that had once caused acute distress (reading critical reviews,
+    for instance) produced, in later years, only a dull discomfort. The anxiety never
+    disappeared, but it wore smooth, like a stone in a riverbed.'
+  dependencies:
+  - ref: Anxiety
+    edge_type: contributes-to
+  - ref: Face death without fear, rooted in accumulated resilience
+    edge_type: contributes-to
+- id: goal-develop-and-validate-evolutionary-theory-through-trusted-col
+  name: Develop and validate evolutionary theory through trusted collaborator
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Darwin trusted Hooker absolutely — trusted him with the dangerous
+    theory, trusted him not to publish independently, trusted him to tell the truth
+    about the quality of Darwin's arguments.
+  dependencies:
+  - ref: Maintain warm intellectual partnership with Wallace
+    edge_type: requires
+- id: goal-celebrate-friends-independent-achievements-without-competiti
+  name: Celebrate friends' independent achievements without competitive threat
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: What these friendships shared was Darwin's capacity for disinterested
+    happiness at another person's success... his competitiveness coexisted with a
+    generosity of spirit that allowed him to celebrate others without feeling diminished.
+  dependencies:
+  - ref: Achieve personal security of attachment enabling non-competitive relationships
+    edge_type: requires
+- id: goal-support-hooker-s-advancement-to-leadership-at-kew-gardens
+  name: Support Hooker's advancement to leadership at Kew Gardens
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: When Hooker was appointed Director of Kew Gardens in 1865, following
+    his father's death, Darwin was genuinely pleased — not because the appointment
+    benefited his own research (though it did) but because Hooker deserved it, and
+    watching a friend succeed in something that mattered to them was, for Darwin,
+    one of the genuine joys of life.
+  dependencies:
+  - ref: Maintain warm intellectual partnership with Wallace
+    edge_type: contributes-to
+- id: goal-maintain-mentoring-relationship-with-henslow-despite-geograp
+  name: Maintain mentoring relationship with Henslow despite geographical distance
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Henslow — the man who had shaped Darwin's scientific career more
+    than anyone except Darwin himself — spent his later years as the vicar of Hitcham
+    in Suffolk, far from academic circles... Darwin watched Henslow's work with a
+    warmth that combined affection for his old mentor with genuine pleasure at Henslow's
+    independent achievements.
+  dependencies:
+  - ref: Celebrate friends' independent achievements without competitive threat
+    edge_type: contributes-to
+  - ref: Develop and validate evolutionary theory through trusted collaborator
+    edge_type: contributes-to
+- id: goal-achieve-personal-security-of-attachment-enabling-non-competi
+  name: Achieve personal security of attachment enabling non-competitive relationships
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: 'This capacity was rooted in a security of attachment that allowed
+    him to separate his own needs from his friends'' fortunes: Hooker''s success at
+    Kew did not threaten Darwin''s standing, and Henslow''s parish work in Suffolk
+    did not diminish Darwin''s scientific importance.'
+  dependencies:
+  - ref: Maintain mentoring relationship with Henslow despite geographical distance
+    edge_type: enables
+- id: goal-maintain-intellectual-integrity-and-recognize-merit-in-other
+  name: Maintain intellectual integrity and recognize merit in others
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Darwin 'felt genuine admiration for Wallace's achievement' and recognized
+    'the brilliance of Wallace's insight and respected the intellectual courage it
+    represented.' He insisted 'that Wallace be treated as an equal contributor' and
+    praised the essay as 'admirably expressed'
+- id: goal-demonstrate-generosity-and-grace-under-existential-threat
+  name: Demonstrate generosity and grace under existential threat
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage notes Darwin expressed 'simultaneous' distress for himself
+    and admiration for Wallace, and exhibited 'generosity under pressure that was
+    not performed for an audience but expressed in private letters to people whose
+    opinions Darwin cared about'
+- id: goal-achieve-scientific-legitimacy-and-acceptance
+  name: Achieve scientific legitimacy and acceptance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.58
+    dominance: 0.27
+  content_domain: mastery-and-competence
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Darwin monitored reviews obsessively, tracking whether each was
+    'for' or 'against'; his relief at favorable reviews was 'palpable' and distress
+    at attacks was 'physical'; he sought support from leading scientists like Huxley,
+    Hooker, and Lyell
+  dependencies:
+  - ref: palaeontology
+    edge_type: requires
+  - ref: embryology
+    edge_type: requires
+  - ref: genetics
+    edge_type: requires
+- id: goal-manage-anxiety-and-emotional-distress-through-intellectual-r
+  name: Manage anxiety and emotional distress through intellectual reframing
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The passage states Darwin''s list-making was ''a coping mechanism:
+    it transformed an overwhelming emotional experience into a data-collection exercise,
+    the same intellectual reframing he had used throughout his career to manage feelings
+    that threatened to engulf him'''
+  dependencies:
+  - ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: enables
+  - ref: Achieve scientific legitimacy and acceptance
+    edge_type: contributes-to
+- id: goal-public-confrontation
+  name: public confrontation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: '1859'
+- id: goal-build-rigorous-scientific-case-for-evolution-over-decades
+  name: Build rigorous scientific case for evolution over decades
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Darwin''s own courage was of a different kind: the quiet, persistent,
+    private courage of thinking the dangerous thing for twenty years and building
+    the case that would eventually make it undeniable.'
+  dependencies:
+  - ref: Achieve scientific legitimacy and acceptance
+    edge_type: contributes-to
+  associations:
+  - entity_ref: evolution of the human mind
+    edge_type: pursues
+    confidence: null
+- id: goal-extend-natural-selection-theory-into-new-domains
+  name: Extend natural selection theory into new domains
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Darwin settled into experimental work that produced a string of
+    books, each extending natural selection into a new domain
+  dependencies:
+  - ref: Manage dissemination and control distortions of evolutionary theory
+    edge_type: requires
+  - ref: Publish comprehensive evidence for evolutionary theory
+    edge_type: decomposes-into
+- id: goal-achieve-intellectual-satisfaction-through-non-controversial-
+  name: Achieve intellectual satisfaction through non-controversial scientific work
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The book delighted Darwin in a way the Origin never could: it was
+    precise, uncontroversial, and beautiful, and writing it felt like play rather
+    than combat'
+- id: goal-sharpen-and-refine-arguments-about-evolution-through-rigorou
+  name: Sharpen and refine arguments about evolution through rigorous debate
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Their debate, conducted through hundreds of letters, forced Darwin
+    to sharpen his arguments about chance and necessity with a precision the Origin's
+    critics had never demanded
+  dependencies:
+  - ref: Achieve public recognition without moral or religious controversy
+    edge_type: contributes-to
+  - ref: Extend natural selection theory into new domains
+    edge_type: contributes-to
+  associations:
+  - entity_ref: evolution of the human mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual satisfaction through non-controversial scientific
+      work
+    edge_type: associated-with
+    confidence: null
+- id: goal-maintain-intellectual-respect-and-friendship-with-serious-ch
+  name: Maintain intellectual respect and friendship with serious Christian scientists
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'He found in Gray something he had not expected: a theological opponent
+    who made him think harder, not a theological opponent who made him angry'
+  associations:
+  - entity_ref: Reconcile wife's religious faith with scientific understanding
+    edge_type: associated-with
+    confidence: null
+- id: goal-reconcile-wife-s-religious-faith-with-scientific-understandi
+  name: Reconcile wife's religious faith with scientific understanding
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: The correspondence also provided an oblique comfort regarding Emma
+    — Gray's demonstration that a serious scientist could be a serious Christian suggested
+    that Emma's faith was not the intellectual limitation Darwin sometimes feared
+    it might be
+- id: goal-manage-dissemination-and-control-distortions-of-evolutionary
+  name: Manage dissemination and control distortions of evolutionary theory
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: 'He watched their progress with the same mixture of pride and anxiety
+    he had felt about his own early work: pleased that the ideas were spreading, worried
+    that the spread would bring distortions he could not control'
+- id: goal-process-and-emotionally-resolve-the-owen-conflict
+  name: Process and emotionally resolve the Owen conflict
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The Owen episode was 'the most psychologically painful professional
+    relationship of Darwin's career.' Even decades later, writing his autobiography,
+    'Darwin's account of Owen reads as puzzled rather than bitter' and his bewilderment
+    'never fully resolved into understanding,' indicating an unmet goal of emotional
+    closure.
+  dependencies:
+  - ref: Process and emotionally resolve the Owen conflict
+    edge_type: decomposes-into
+- id: goal-maintain-warm-intellectual-partnership-with-wallace
+  name: Maintain warm intellectual partnership with Wallace
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Darwin and Wallace maintained a warm and generous correspondence
+    that lasted for decades. Darwin followed Wallace's career with genuine interest
+    and consistent warmth.
+- id: goal-manage-intellectual-disagreements-through-diplomatic-languag
+  name: Manage intellectual disagreements through diplomatic language and respect
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Darwin disagreed strongly but expressed his disagreement with a
+    gentleness that reflected both his respect for Wallace and his aversion to direct
+    confrontation. The care he took not to damage the relationship, even when he believed
+    Wallace was fundamentally wrong, revealed his habitual strategy of managing conflict
+    through diplomatic language rather than open dispute.
+- id: goal-secure-financial-stability-for-wallace-through-institutional
+  name: Secure financial stability for Wallace through institutional support
+  confidence_origin: STATED
+  content_subdomain: help-others
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Darwin — without being asked and without making a performance of
+    it — quietly lobbied for a government pension for Wallace. In 1879, he organised
+    a petition to Prime Minister Gladstone, gathering signatures from prominent scientists
+    and arguing that Wallace's contributions to science merited public support. The
+    pension was granted in 1881 — £200 per year.
+- id: goal-deliver-practical-generosity-through-indirect-institutional-
+  name: Deliver practical generosity through indirect institutional channels
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Darwin's act was characteristic — practical generosity delivered
+    through institutional channels rather than personal confrontation, the same indirect
+    strategy Darwin applied to intellectual disputes.
+- id: goal-reconcile-observed-cruelty-in-nature-with-belief-in-a-benevo
+  name: Reconcile observed cruelty in nature with belief in a benevolent God
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.3
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Darwin''s visceral rejection of theodicy: ''He had watched nature
+    too closely to believe it was benevolent, and the tension between the beauty he
+    perceived and the cruelty he documented was a permanent source of intellectual
+    and emotional discomfort.'' Specific example: ''I cannot persuade myself that
+    a beneficent and omnipotent God would have designedly created the Ichneumonidae
+    with the express intention of their feeding within the living bodies of Caterpillars.'''
+- id: goal-achieve-intellectual-honesty-about-matters-of-faith
+  name: Achieve intellectual honesty about matters of faith
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.4
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Darwin''s adoption of agnosticism as intellectually honest position:
+    ''He described himself as an agnostic — a word his friend Huxley had coined —
+    and said that the question of God''s existence was beyond the reach of human reason.''
+    He chose not to pretend: ''neither willing to pretend'' about the disagreement
+    with Emma.'
+  dependencies:
+  - ref: Accept agnostic uncertainty rather than assert atheism
+    edge_type: decomposes-into
+- id: goal-maintain-intimate-relationship-with-emma-despite-theological
+  name: Maintain intimate relationship with Emma despite theological disagreement
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'Darwin and Emma''s deliberate approach: ''The theological tension
+    in his marriage was managed with extraordinary mutual tenderness. Emma did not
+    try to reconvert him. Darwin did not try to dissuade her. They simply lived with
+    the disagreement, each knowing that it caused the other pain, neither willing
+    to pretend.'' Emma''s letter ''remained a touchstone of their relationship: the
+    one place where their love could not bridge the gap between their convictions.'''
+  dependencies:
+  - ref: Maintain intellectual respect and friendship with serious Christian scientists
+    edge_type: requires
+- id: goal-accept-agnostic-uncertainty-rather-than-assert-atheism
+  name: Accept agnostic uncertainty rather than assert atheism
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Darwin''s explicit philosophical choice: ''He described himself
+    as an agnostic — a word his friend Huxley had coined — and said that the question
+    of God''s existence was beyond the reach of human reason.'' He chose not ''to
+    make public declarations of atheism'' but instead adopted a position of epistemological
+    humility.'
+- id: goal-darwin-s-family-expectation-to-become-a-clergyman
+  name: Darwin's family expectation to become a clergyman
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.5
+  valid_from: 1820~
+- id: goal-maintain-moral-consistency-between-convictions-and-practice
+  name: Maintain moral consistency between convictions and practice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Darwin 'agonised over the contradiction — the man who understood
+    natural selection as a process of suffering and death was personally unable to
+    tolerate the deliberate infliction of pain'; he acknowledged some animal experimentation
+    was 'scientifically necessary' while opposing vivisection
+  dependencies:
+  - ref: Natural Selection
+    edge_type: requires
+- id: goal-prioritize-reduction-of-suffering-as-the-primary-moral-lens
+  name: Prioritize reduction of suffering as the primary moral lens
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Darwin''s moral convictions ''were visceral responses to witnessed
+    suffering that hardened into permanent commitments''; ''the pipeline of care/harm
+    dominated: he evaluated moral questions primarily through the lens of suffering
+    and cruelty rather than through loyalty, authority, or fairness''; ''What moved
+    him was pain — the sight of it, the knowledge of it, the imagination of it'''
+  dependencies:
+  - ref: slavery
+    edge_type: blocks
+  - ref: vivisection
+    edge_type: blocks
+  - ref: abolition
+    edge_type: enables
+- id: goal-practice-equitable-treatment-regardless-of-social-hierarchy
+  name: Practice equitable treatment regardless of social hierarchy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Darwin was 'relatively indifferent to social hierarchy (he treated
+    servants and colleagues with similar courtesy)', indicating a deliberate approach
+    to disregarding status distinctions
+- id: goal-publish-comprehensive-evidence-for-evolutionary-theory
+  name: Publish comprehensive evidence for evolutionary theory
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Darwin continued to publish at a remarkable rate despite chronic
+    illness. The Variation of Animals and Plants under Domestication (1868) provided
+    detailed evidence the Origin had only sketched.
+- id: goal-achieve-emotional-self-understanding-through-scientific-stud
+  name: Achieve emotional self-understanding through scientific study
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The Expression of the Emotions (1872) allowed Darwin to examine
+    emotion itself as a natural phenomenon. The book was a sense Darwin studying himself
+    — trying to understand why he felt the things he felt. Scientific distance was
+    itself a coping mechanism.
+  dependencies:
+  - ref: Process and emotionally resolve the Owen conflict
+    edge_type: requires
+- id: goal-overcome-chronic-illness-to-maintain-scholarly-productivity
+  name: Overcome chronic illness to maintain scholarly productivity
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Darwin continued to publish at a rate that would have been remarkable
+    for a healthy man and was astonishing for one as chronically ill as he was.
+  dependencies:
+  - ref: Develop and demonstrate intellectual courage in scientific inference
+    edge_type: enables
+- id: goal-calibrate-emotional-responses-to-realistic-threat-levels
+  name: Calibrate emotional responses to realistic threat levels
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Darwin knew his fears were disproportionate. He knew his anxiety
+    exaggerated threats. He knew this, and he could not stop it. The self-awareness
+    did not dissolve the anxiety; it merely added a layer of frustration at his own
+    inability to proportion his emotional responses.
+- id: goal-escape-from-the-existential-terror-and-scandal-associated-wi
+  name: Escape from the existential terror and scandal associated with evolutionary
+    theory
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: No one would be scandalised by earthworms. No one would accuse him
+    of atheism... the pleasure was uncomplicated by fear... stripped of the existential
+    terror that had accompanied his grander theories
+  dependencies:
+  - ref: Social engagements and dinner parties
+    edge_type: blocks
+  - ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: requires
+  - ref: Achieve intellectual satisfaction through non-controversial scientific work
+    edge_type: enables
+- id: goal-conduct-meticulous-observational-research-on-earthworms-and-
+  name: Conduct meticulous observational research on earthworms and soil processes
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He conducted experiments at Down House... He placed earthworms on
+    piano keys... He measured the rate at which stone circles sank into worm-turned
+    soil over decades... The meticulousness was unchanged from the barnacle years
+  dependencies:
+  - ref: Achieve intellectual satisfaction through non-controversial scientific work
+    edge_type: decomposes-into
+- id: goal-recapture-the-pure-joy-of-childhood-natural-observation-stri
+  name: Recapture the pure joy of childhood natural observation stripped of philosophical
+    burden
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: enjoy-life
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'There was something restorative about returning to the kind of
+    patient, detail-oriented natural history that had made him happy as a child: watching,
+    measuring, counting, recording. The earthworms were a return to the beetles of
+    Shrewsbury — the same joy in observation, the same pleasure in pattern'
+- id: goal-demonstrate-that-small-cumulative-processes-produce-grand-ef
+  name: Demonstrate that small cumulative processes produce grand effects through
+    humble organisms
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The earthworm book demonstrated the same principle that the Origin
+    had articulated — that small, gradual, cumulative processes could produce enormous
+    effects over time — and doing so with the humblest of organisms gave Darwin a
+    quiet intellectual pleasure
+- id: goal-achieve-public-recognition-without-moral-or-religious-contro
+  name: Achieve public recognition without moral or religious controversy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: It sold more copies in its first weeks than the Origin had. Darwin
+    was amused and pleased. The book's success gratified him in a way that the Origin's
+    success had not, because the pleasure was uncomplicated by fear
+- id: goal-maximize-intellectual-productivity-through-efficient-working
+  name: Maximize intellectual productivity through efficient working methods
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'His illness ''transformed his working methods in ways that, paradoxically,
+    increased his productivity: forced to work in short bursts rather than long stretches,
+    he became ruthlessly efficient, unable to waste time because he had so little
+    of it.'''
+- id: goal-transmit-scientific-method-to-the-next-generation
+  name: Transmit scientific method to the next generation
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'With his son Francis, ''Working with Francis gave Darwin a pleasure
+    he had not anticipated: the experience of transmitting his method to someone who
+    could use it, without the anxiety of teacher-student hierarchy that had coloured
+    his relationship with Henslow.'' They co-authored papers on plant movement together.'
+  dependencies:
+  - ref: Maximize intellectual productivity through efficient working methods
+    edge_type: contributes-to
+- id: goal-understand-and-accept-diverse-child-temperaments
+  name: Understand and accept diverse child temperaments
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: With William, 'Darwin was proud of William's stability and slightly
+    baffled by it, as if calmness were a foreign language he could admire but not
+    speak.' This reflects tension between accepting children's differences and his
+    own anxious nature.
+  dependencies:
+  - ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: contributes-to
+- id: goal-manage-chronic-illness-without-full-public-acknowledgment
+  name: Manage chronic illness without full public acknowledgment
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: The illness 'served psychological functions that he recognised dimly
+    and never fully acknowledged.' His symptoms were 'genuine and debilitating' yet
+    also strategically useful in justifying withdrawal and structuring his life.
+  dependencies:
+  - ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: enables
+- id: goal-build-and-sustain-an-intimate-marriage-founded-on-kindness-a
+  name: Build and sustain an intimate marriage founded on kindness and honesty
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Their marriage, tested by grief, religious disagreement, and chronic
+    illness, had endured — not because it was without pain, but because both of them
+    valued kindness and honesty above comfort. They had built a life together around
+    the management of difficulty, and the management had become, over time, indistinguishable
+    from the life itself.
+  dependencies:
+  - ref: Preserve emotional intimacy with Emma despite fundamental religious disagreement
+    edge_type: contributes-to
+  - ref: Develop and validate a comprehensive theory of species change
+    edge_type: enables
+  - ref: Manage chronic illness without full public acknowledgment
+    edge_type: enables
+  - ref: Maximize intellectual productivity through efficient working methods
+    edge_type: enables
+  - ref: Overcome chronic illness to maintain scholarly productivity
+    edge_type: enables
+- id: goal-develop-and-demonstrate-intellectual-courage-in-scientific-i
+  name: Develop and demonstrate intellectual courage in scientific inference
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Darwin's legacy — the theory that explained the diversity of life
+    on earth, the method of patient observation and courageous inference that produced
+    it, and the personal qualities of honesty, kindness, and intellectual generosity
+    that sustained it — belonged to the world.
+  dependencies:
+  - ref: theory of natural selection
+    edge_type: contributes-to
+- id: goal-manage-impressions-and-control-narrative-through-careful-doc
+  name: Manage impressions and control narrative through careful documentation
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: Even at the end, he was monitoring, recording, and trying to manage
+    the impressions of those around him.
+  associations:
+  - entity_ref: Develop and demonstrate intellectual courage in scientific inference
+    edge_type: associated-with
+    confidence: null
+- id: goal-express-gratitude-and-affirm-familial-bonds-at-life-s-end
+  name: Express gratitude and affirm familial bonds at life's end
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'His last recorded words to Emma were: ''I am not the least afraid
+    of death. Remember what a good wife you have been to me. Tell all my children
+    to remember how good they have been to me.'''
+  dependencies:
+  - ref: Maximize intellectual productivity through efficient working methods
+    edge_type: enables
+  - ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: contributes-to
+- id: goal-face-death-without-fear-rooted-in-accumulated-resilience
+  name: Face death without fear, rooted in accumulated resilience
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: I am not the least afraid of death. He had learned, over forty years
+    at Down House, that the worst rarely happened, and that when it did — Annie's
+    death, the Sedgwick review, the Wallace letter — he survived it.
+  associations:
+  - entity_ref: Express gratitude and affirm familial bonds at life's end
+    edge_type: associated-with
+    confidence: null
+- id: goal-maintain-intellectual-partnership-and-scholarly-rigor-in-mar
+  name: Maintain intellectual partnership and scholarly rigor in marriage

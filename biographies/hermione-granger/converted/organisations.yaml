@@ -1,0 +1,114 @@
+type: organisation
+entries:
+- id: organisation-society-for-the-promotion-of-elfish-welfare-s-p-e-w
+  name: Society for the Promotion of Elfish Welfare (S.P.E.W.)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1994~
+  traits:
+  - Organisational
+  properties:
+    founder: Hermione
+    mission: liberation of enslaved house-elves
+    status: active but dismissed
+    founded_date: 1994~
+    lifecycle.founded: 1994~ (Hogwarts, by Hermione in response to house-elf slavery)
+  associations:
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: house-elves
+    edge_type: pursues
+    confidence: null
+- id: organisation-ron-s-family
+  name: Ron's family
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: -0.3
+  traits:
+  - Organisational
+  properties:
+    industry: domestic
+    size: large
+    characteristic: expresses love through teasing and food rather than words
+    lifecycle.nonstandard.characterized: family culture of emotional expression through
+      teasing and food
+- id: organisation-s-p-e-w
+  name: S.P.E.W.
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: 1994~
+  traits:
+  - Organisational
+  properties:
+    industry: social activism, house-elf rights
+    size: small
+    founded: 1994~
+    lifecycle.founded: 1994~ (Hogwarts, by Hermione to campaign for house-elf liberation)
+  associations:
+  - entity_ref: Free house-elves from bondage through direct intervention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Combat social injustice through organized activism
+    edge_type: exemplifies
+    confidence: null
+- id: organisation-ministry-of-magic
+  name: Ministry of Magic
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: 1707~
+  traits:
+  - Organisational
+  properties:
+    industry: magical government
+    type: government
+    country: United Kingdom
+    lifecycle.founded: 1700~ (Great Britain)
+    lifecycle.nonstandard.employed: 1998~ (Hermione joins in senior capacity)
+  associations:
+  - entity_ref: Achieve perfect academic mastery and never abandon a course
+    edge_type: enables
+    confidence: null
+  - entity_ref: Resist Ministry of Magic's suppression of truth about Voldemort
+    edge_type: blocks
+    confidence: null
+- id: organisation-department-of-magical-law-enforcement
+  name: Department of Magical Law Enforcement
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1707~
+  traits:
+  - Organisational
+  properties:
+    parent_organisation: Ministry of Magic
+    industry: law enforcement, magical justice
+    type: government department
+    lifecycle.nonstandard.joined: 1998~ (Hermione assumes senior position)
+  associations:
+  - entity_ref: Ministry of Magic
+    edge_type: located-in
+    confidence: null
+- id: organisation-dumbledore-s-army
+  name: Dumbledore's Army
+  properties:
+    description: Student resistance organization founded by Harry Potter to teach
+      Defense Against the Dark Arts and coordinate tactical resistance against Ministry
+      of Magic suppression
+  associations:
+  - entity_ref: Harry Potter
+    edge_type: led-by
+    confidence: null

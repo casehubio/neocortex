@@ -1,0 +1,269 @@
+type: place
+entries:
+- id: place-hms-beagle
+  name: HMS Beagle
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: '1831'
+  valid_until: '1836'
+  properties:
+    type: naval vessel
+    purpose: scientific expedition
+    captain: Robert FitzRoy
+  associations:
+  - entity_ref: Down House
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: geological record
+    edge_type: contributed-to
+    confidence: null
+- id: place-captain-s-cabin
+  name: captain's cabin
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: -0.4
+  valid_from: '1831'
+  properties:
+    type: private quarters
+    location: HMS Beagle
+    function: captain's private space
+- id: place-down-house
+  name: Down House
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: -0.3
+    dominance: 0.4
+  valid_from: '1842'
+  properties:
+    type: residence
+    location: Down, Kent, England
+    resident: Charles Darwin
+    significance: home and scientific workplace
+  associations:
+  - entity_ref: Down House
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Kent
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Intellectual work
+    edge_type: enables
+    confidence: null
+- id: place-shrewsbury
+  name: Shrewsbury
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.3
+  valid_from: '1809'
+  properties:
+    type: town, residence
+    location: Shropshire, England
+    significance: Darwin family home town
+    landmark: The Mount
+  associations:
+  - entity_ref: Shropshire
+    edge_type: located-in
+    confidence: null
+- id: place-the-mount
+  name: The Mount
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.4
+  valid_from: 1760~
+  properties:
+    type: house, residence
+    location: Shrewsbury, England
+    resident: Robert Darwin
+    significance: Darwin family home, site of childhood and adult visits
+  associations:
+  - entity_ref: Shrewsbury
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Shrewsbury
+    edge_type: located-in
+    confidence: null
+- id: place-malvern
+  name: Malvern
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: '1851-04-23'
+  properties:
+    country: England
+    known-for: water cure treatment
+- id: place-parish-church
+  name: parish church
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: -0.6
+  valid_from: '1851-04-23'
+  properties:
+    country: England
+    religious-function: Anglican parish church
+    significance: site of Darwin and Emma's worship; Darwin stopped attending after
+      Annie's death
+- id: place-the-sandwalk
+  name: The Sandwalk
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: -0.6
+    dominance: 0.2
+  valid_from: 1842~
+  properties:
+    type: gravel path
+    location: Down House property
+    features: small wood, flint pile for lap counting
+    function: walking path, meditative practice
+  associations:
+  - entity_ref: Down House
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Use rhythmic walking as a tool for problem-solving and emotional regulation
+    edge_type: enables
+    confidence: null
+- id: place-the-malay-archipelago
+  name: the Malay Archipelago
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 1858-06
+  properties:
+    region: Southeast Asia
+    description: archipelago where Wallace collected specimens
+- id: place-oxford
+  name: Oxford
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: '1096'
+  properties:
+    city: Oxford
+    country: United Kingdom
+    type: university town
+- id: place-sudbrook-park
+  name: Sudbrook Park
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: -0.3
+    dominance: -0.2
+  valid_from: 1850~
+  properties:
+    type: water cure facility
+    country: United Kingdom
+- id: place-england
+  name: England
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.0
+  valid_from: 1800s
+  properties:
+    country: United Kingdom
+    region: British Isles
+    significance: center of 19th-century natural history science
+  associations:
+  - entity_ref: John Gould
+    edge_type: collaborated-with
+    confidence: null
+- id: place-brazil
+  name: Brazil
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.3
+  valid_from: 1500~
+  properties:
+    country: Brazil
+    significance: location where Darwin witnessed slavery in 1833
+- id: place-stonehenge
+  name: Stonehenge
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: 3000~
+  properties:
+    location: Wiltshire
+    country: England
+    significance: Archaeological site Darwin used for soil measurement experiments
+- id: place-shropshire
+  name: Shropshire
+  properties:
+    country: England
+    significance: County where The Mount and Shrewsbury are located; Darwin's birthplace
+      region
+- id: place-south-america
+  name: South America
+  properties:
+    significance: Region visited during HMS Beagle voyage where Darwin collected fossil
+      evidence and observed geological phenomena that shaped his evolutionary thinking
+- id: place-patagonia
+  name: Patagonia
+  properties:
+    region: South America
+    significance: Site where Darwin discovered fossil bones of extinct megatherium,
+      mylodon, and toxodon in geological strata alongside modern shells
+- id: place-chile
+  name: Chile
+  properties:
+    region: South America
+    significance: Location where Darwin experienced an earthquake that raised the
+      coastline and found marine shells high in the Andes, confirming earth's mutability
+- id: place-gal-pagos-islands
+  name: Galápagos Islands
+  properties:
+    visited: September 1835
+    significance: Archipelago where Darwin observed island-specific variations in
+      mockingbirds and tortoises, and collected finch specimens that became central
+      evidence for species divergence
+- id: place-london
+  name: London
+  properties:
+    country: England
+    significance: Major scientific and cultural center where Darwin established himself
+      in the scientific elite after returning from the Beagle voyage
+- id: place-kent
+  name: Kent
+  properties:
+    country: England
+    note: County in southeastern England where Down House is located
+- id: place-cambridge
+  name: Cambridge
+  properties:
+    role: university where Darwin studied geology under Sedgwick
+- id: place-westminster-abbey
+  name: Westminster Abbey
+  properties:
+    description: Church in London where Darwin was buried near Isaac Newton
+    significance: symbolic burial location representing Darwin's scientific legacy
+- id: place-downe-churchyard
+  name: Downe churchyard
+  properties:
+    description: Parish churchyard at Down House where Darwin originally expected
+      to be buried
+    location: Downe, Kent
+    significance: represents Darwin's local community connection despite decades of
+      non-attendance

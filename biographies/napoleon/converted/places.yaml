@@ -1,0 +1,423 @@
+type: place
+entries:
+- id: place-toulon
+  name: Toulon
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.75
+    arousal: 0.85
+    dominance: 0.7
+  valid_from: 1793-09
+  properties:
+    country: France
+    type: port city
+    significance: Harbor fortress
+- id: place-l-guillette
+  name: L'Éguillette
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.85
+  valid_from: 1793-09
+  properties:
+    type: promontory
+    location: Toulon harbour
+    strategic_importance: Commands harbour entrance
+- id: place-russia
+  name: Russia
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.8
+    dominance: -0.75
+  valid_from: 1812~
+  properties:
+    country: Russia
+    significance: Site of Napoleon's military failure
+  associations:
+  - entity_ref: feedback loop between risk, action, and validation
+    edge_type: caused-failure-of
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Sweden
+    edge_type: collaborated-with
+    confidence: null
+- id: place-leipzig
+  name: Leipzig
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.85
+    dominance: -0.8
+  valid_from: 1813-10
+  properties:
+    country: Germany
+    type: city
+    significance: Site of major military defeat
+  associations:
+  - entity_ref: feedback loop between risk, action, and validation
+    edge_type: caused-failure-of
+    confidence: null
+- id: place-waterloo
+  name: Waterloo
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.9
+  valid_from: 1815-06
+  properties:
+    country: Belgium
+    type: battlefield
+    significance: Final defeat and end of Napoleon's rule
+  associations:
+  - entity_ref: feedback loop between risk, action, and validation
+    edge_type: caused-failure-of
+    confidence: null
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: contributed-to
+    confidence: null
+- id: place-italy
+  name: Italy
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.0
+  valid_from: 1796-03
+  properties:
+    country: Italy
+    region_type: country
+- id: place-paris
+  name: Paris
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: '1796'
+  properties:
+    city: Paris
+    country: France
+- id: place-montenotte
+  name: Montenotte
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: '1796'
+  properties:
+    place_type: battle site
+    country: Italy
+- id: place-lodi
+  name: Lodi
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.95
+    dominance: 0.95
+  valid_from: '1796'
+  properties:
+    place_type: battle site
+    country: Italy
+- id: place-arcole
+  name: Arcole
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: '1796'
+  properties:
+    place_type: battle site
+    country: Italy
+- id: place-rivoli
+  name: Rivoli
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: '1796'
+  properties:
+    place_type: battle site
+    country: Italy
+- id: place-france
+  name: France
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: '1792'
+  properties:
+    country: France
+    political_entity: French Republic
+- id: place-egypt
+  name: Egypt
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: '1798'
+  properties:
+    country: Egypt
+    region: North Africa
+- id: place-cathedral-of-notre-dame
+  name: Cathedral of Notre-Dame
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 1163~
+  properties:
+    city: Paris
+    country: France
+    type: cathedral
+- id: place-austria
+  name: Austria
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1278~
+  properties:
+    country: Austria
+    type: empire
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Russia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: British Empire
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Prussia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Sweden
+    edge_type: collaborated-with
+    confidence: null
+- id: place-corsica
+  name: Corsica
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: 1768~
+  properties:
+    city: Ajaccio
+    country: France
+    type: island
+  associations:
+  - entity_ref: Genoa
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Pasquale Paoli
+    edge_type: located-in
+    confidence: null
+- id: place-tuileries-palace
+  name: Tuileries Palace
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 1564~
+  valid_until: 1871~
+  properties:
+    location: Paris, France
+    function: royal residence and administrative seat
+- id: place-ch-teau-de-malmaison
+  name: Château de Malmaison
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '1799'
+  properties:
+    location: France
+    purpose: imperial residence
+- id: place-rome
+  name: Rome
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 27-BC
+  properties:
+    city: Rome
+    country: Italy
+    significance: symbolic location, historical empire seat
+- id: place-moscow
+  name: Moscow
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.85
+    dominance: -0.5
+  valid_from: '1812-09-14'
+  properties:
+    city: Moscow
+    country: Russia
+    role: Capital city, strategic objective
+- id: place-berezina-river
+  name: Berezina River
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.7
+  valid_from: '1812'
+  properties:
+    country: Russia (Belarus)
+    significance: site of catastrophic crossing during retreat
+- id: place-st-helena
+  name: St Helena
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: -0.7
+  valid_from: '1815'
+  properties:
+    place_type: island
+    country: British territory
+    significance: location of Napoleon's exile and death
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: lives-at
+    confidence: null
+- id: place-ajaccio
+  name: Ajaccio
+  properties:
+    location: Corsica
+    significance: birthplace of Napoleon Bonaparte on 15 August 1769
+  associations:
+  - entity_ref: Corsica
+    edge_type: located-in
+    confidence: null
+- id: place-genoa
+  name: Genoa
+  properties:
+    historical_role: former ruler of Corsica; ceded the island to France in 1768
+    significance: represents the external powers that controlled Corsican destiny
+- id: place-coll-ge-d-autun
+  name: Collège d'Autun
+  properties:
+    location: mainland France
+    significance: first school Napoleon attended in January 1779, where he experienced
+      mockery for his accent and poverty
+  associations:
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+- id: place-royal-military-school-at-brienne
+  name: Royal Military School at Brienne
+  properties:
+    location: France
+    significance: military academy where Napoleon transferred in May 1779, formative
+      experience of isolation and competitive excellence
+- id: place-cole-militaire-in-paris
+  name: École Militaire in Paris
+  properties:
+    description: Military academy in Paris where Napoleon graduated in 1785, ranking
+      forty-second out of fifty-eight students
+    location: Paris
+    significance: Site of Napoleon's military education and commission as second lieutenant
+      in artillery
+- id: place-sweden
+  name: Sweden
+  properties:
+    significance: elected Bernadotte as Crown Prince in 1810, source of Napoleon's
+      resentment
+    role_in_napoleonic_wars: joined coalition against Napoleon in 1813
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: blocks
+    confidence: null
+- id: place-spain
+  name: Spain
+  properties:
+    context: European nation occupied by Napoleon; site of unconquerable guerrilla
+      warfare
+- id: place-holland
+  name: Holland
+  properties:
+    context: European territory where Louis Bonaparte was installed as king by Napoleon
+- id: place-westphalia
+  name: Westphalia
+  properties:
+    context: European territory where Jérôme Bonaparte was installed as king by Napoleon
+- id: place-prussia
+  name: Prussia
+  properties:
+    description: German state and coalition power against Napoleon in 1813
+    role: military opponent in Napoleonic Wars
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Russia
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Sweden
+    edge_type: collaborated-with
+    confidence: null
+- id: place-elba
+  name: Elba
+  properties:
+    description: Island in the Mediterranean Sea where Napoleon was exiled in 1814
+    location: Mediterranean
+    population: 12,000 inhabitants
+    size: comparable to a Paris arrondissement
+    sovereignty: granted to Napoleon during his exile
+  associations:
+  - entity_ref: Mediterranean
+    edge_type: located-in
+    confidence: null
+- id: place-mediterranean
+  name: Mediterranean
+  properties:
+    description: Sea where Elba is located
+    significance: region of strategic and geographical importance in Napoleon's experience
+- id: place-golfe-juan
+  name: Golfe-Juan
+  properties:
+    location: Mediterranean coast near Antibes, France
+    historical_significance: Landing site of Napoleon's return from Elba on 1 March
+      1815
+- id: place-vienna
+  name: Vienna
+  properties:
+    description: Capital of Austria, where Napoleon's son was raised as an Austrian
+      prince
+    region: Austria
+    historical_significance: Location where Napoleon II was educated away from his
+      father's influence
+- id: place-sch-nbrunn-palace
+  name: Schönbrunn Palace
+  properties:
+    description: Royal palace in Vienna where Napoleon's son was raised
+    location: Vienna, Austria
+    historical_significance: Residence of Napoleon II during his upbringing as an
+      Austrian prince
+  associations:
+  - entity_ref: Vienna
+    edge_type: located-in
+    confidence: null

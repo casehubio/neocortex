@@ -108,6 +108,12 @@ entries:
     significance: location where Frida was present during her mother's terminal illness
       in early 1930s, unable to provide care
     emotional_impact: source of guilt and regret for Frida regarding maternal relationship
+- id: place/gathering space-tina-modotti-s-salon
+  name: Tina Modotti's salon
+  properties:
+    function: intellectual and artistic gathering space
+    attendees: artists, intellectuals, and political activists
+    significance: hub for Frida's re-entry into artistic and political community
 - id: place-san-francisco-stock-exchange
   name: San Francisco Stock Exchange
   properties:

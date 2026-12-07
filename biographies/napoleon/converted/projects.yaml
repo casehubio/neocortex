@@ -1,0 +1,45 @@
+type: project
+entries:
+- id: project-looted-art
+  name: looted art
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.9
+  valid_from: '1796'
+  description: art taken from Italian states and sent back to France
+  properties:
+    agent: Napoleon
+    status: completed
+    lifecycle.nonstandard.executed: 1796~ (Napoleon sent back looted art as fait accompli,
+      without authorization)
+- id: project-egyptian-campaign
+  name: Egyptian Campaign
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: '1798'
+  valid_until: '1801'
+  description: military campaign in Egypt under Napoleon's command
+  properties:
+    status: abandoned
+    outcome: 30,000 troops surrendered to British
+    deadline: ongoing
+    commander: Napoleon Bonaparte
+    lifecycle.started: 1798 (Napoleon's military campaign)
+    lifecycle.completed: 1801~ (30,000 troops surrendered to British)
+    lifecycle.nonstandard.abandoned: 1799-08 (Napoleon sailed for France in secret)
+  associations:
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: contributed-to
+    confidence: null
+- id: project-napoleonic-code
+  name: Napoleonic Code
+  description: comprehensive legal system establishing rational, orderly governance
+    based on meritocracy
+  properties:
+    formal_name: Civil Code of 1804
+    related_goal: Establish rational, orderly legal system based on meritocracy

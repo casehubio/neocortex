@@ -1,0 +1,1197 @@
+type: belief
+entries:
+- id: concept-canonical-text
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: '1960'
+  description: canonical text
+- id: concept-emotional-containment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: -0.4
+    dominance: 0.5
+  valid_from: 1930~
+  description: emotional containment
+- id: concept-emotional-restraint
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: -0.3
+    dominance: 0.4
+  valid_from: 1930~
+  description: emotional restraint
+  associations:
+  - entity_ref: emotional containment
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: perceived weakness as emboldening signal
+    edge_type: can-be-misinterpreted-as
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: grief
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: influenced-by
+    confidence: null
+- id: concept-single-parenthood
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.1
+  valid_from: 1930~
+  description: single parenthood
+- id: concept-grief
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: -0.5
+    dominance: -0.3
+  valid_from: 1930~
+  description: grief
+- id: concept-moral-courage
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  valid_from: 1935~
+  description: moral courage
+  associations:
+  - entity_ref: protective mercy
+    edge_type: manifests-as
+    confidence: null
+  - entity_ref: emotional restraint
+    edge_type: distinct-from
+    confidence: null
+  - entity_ref: morphine addiction
+    edge_type: contradicts
+    confidence: null
+- id: concept-conscience
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: 1935~
+  description: conscience
+  associations:
+  - entity_ref: moral courage
+    edge_type: enables
+    confidence: null
+- id: concept-morphine-addiction
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 1930~
+  valid_until: 1930s
+  description: morphine addiction
+  associations:
+  - entity_ref: chemical dependence as crucible
+    edge_type: instantiates
+    confidence: null
+  - entity_ref: restitution as liberation
+    edge_type: enables
+    confidence: null
+- id: concept-the-legal-system
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: UNKNOWN
+  description: the legal system
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: blocks
+    confidence: null
+- id: concept-procedural-justice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0
+  valid_from: 1935~
+  description: procedural justice
+  associations:
+  - entity_ref: actual justice
+    edge_type: contradicts
+    confidence: null
+- id: concept-actual-justice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.5
+    dominance: -0.2
+  valid_from: 1935~
+  description: actual justice
+- id: concept-hope
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: -0.5
+    dominance: -1
+  valid_from: 1935~
+  description: hope
+- id: concept-cognitive-empathy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 1930s
+  description: cognitive empathy
+  associations:
+  - entity_ref: Jeremy Atticus Finch
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Mrs Dubose
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: perspective-taking discipline
+    edge_type: instantiates
+    confidence: null
+  - entity_ref: narrative modeling
+    edge_type: transmitted-through
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: bridges-to
+    confidence: null
+  - entity_ref: moral dignity preservation
+    edge_type: enables
+    confidence: null
+- id: concept-consistency
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1935~
+  description: consistency
+- id: concept-primacy-of-conscience
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.4
+    dominance: 0.4
+  valid_from: 1935~
+  description: primacy of conscience
+- id: concept-southern-femininity
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.3
+  valid_from: 1930~
+  description: Southern femininity
+- id: concept-moral-outrage
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.9
+    dominance: -0.2
+  valid_from: 1935~
+  description: Moral outrage
+- id: concept-emotional-regulation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: -0.5
+    dominance: 0.4
+  valid_from: 1935~
+  description: Emotional regulation
+- id: concept-moral-framework
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 1935~
+  description: Moral framework
+- id: concept-cynicism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.3
+    dominance: -0.4
+  valid_from: 1935~
+  description: Cynicism
+- id: concept-childhood-hero-worship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: -0.3
+  valid_from: 1920~
+  valid_until: 1935~
+  description: Childhood hero worship
+  associations:
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: preceded-by
+    confidence: null
+- id: concept-racial-justice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 1930~
+  description: Racial Justice
+- id: concept-maycomb-s-racial-order
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1900~
+  description: Maycomb's Racial Order
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: The Black Community
+    edge_type: blocks
+    confidence: null
+- id: concept-one-shot-finch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.6
+  valid_from: YYYY-02
+  description: One-Shot Finch
+- id: concept-moral-restraint
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: YYYY
+  description: moral restraint
+  associations:
+  - entity_ref: moral courage
+    edge_type: related-to
+    confidence: null
+- id: concept-power-and-restraint
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: YYYY
+  description: power and restraint
+- id: concept-the-mockingbird-principle
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  description: The Mockingbird Principle
+  associations:
+  - entity_ref: Recognize and affirm human innocence and goodness
+    edge_type: enables
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: enables
+    confidence: null
+  - entity_ref: mockingbird
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: conscience
+    edge_type: grounded-in
+    confidence: null
+  - entity_ref: systemic innocence destruction
+    edge_type: opposes
+    confidence: null
+  - entity_ref: moral isolation
+    edge_type: generates
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: applies-to
+    confidence: null
+- id: concept-innocence
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: -0.2
+  description: innocence
+  associations:
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: requires
+    confidence: null
+  - entity_ref: The Mockingbird Principle
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: existential vulnerability
+    edge_type: characterized-by
+    confidence: null
+- id: concept-mockingbird
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: -0.7
+  description: mockingbird
+- id: concept-moral-humility
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: -0.4
+  description: moral humility
+  associations:
+  - entity_ref: Practice moral humility and self-awareness
+    edge_type: exemplifies
+    confidence: null
+- id: concept-procedural-gradualism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.3
+  description: procedural gradualism
+  associations:
+  - entity_ref: The South
+    edge_type: embodies
+    confidence: null
+- id: concept-empathy-principle
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.2
+  description: empathy principle
+  associations:
+  - entity_ref: moral complexity
+    edge_type: generates
+    confidence: null
+  - entity_ref: moral judgment suspension
+    edge_type: operationalized-through
+    confidence: null
+  - entity_ref: cognitive sophistication in empathy
+    edge_type: requires
+    confidence: null
+- id: concept-systemic-racial-prejudice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.35
+    arousal: 0.57
+    dominance: -0.22
+  description: systemic racial prejudice
+  associations:
+  - entity_ref: Robinson case
+    edge_type: determines-outcome-of
+    confidence: null
+- id: concept-institutional-injustice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.1
+    arousal: 0.56
+    dominance: -0.17
+  description: institutional injustice
+  associations:
+  - entity_ref: innocence
+    edge_type: threatens
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: caused-by
+    confidence: null
+  - entity_ref: loss of faith in legal system
+    edge_type: resulted-in
+    confidence: null
+- id: concept-tension-between-personal-integrity-and-familial-protection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.3
+  description: tension between personal integrity and familial protection
+  associations:
+  - entity_ref: Atticus Finch
+    edge_type: experienced-by
+    confidence: null
+- id: concept-loss-of-faith-in-legal-system
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.17
+    arousal: 0.59
+    dominance: -0.1
+  description: loss of faith in legal system
+- id: concept-moral-education-through-lived-example
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.5
+  description: moral education through lived example
+- id: concept-limits-of-individual-ethics-against-institutional-failure
+  confidence_origin: INFERRED
+  description: limits of individual ethics against institutional failure
+- id: concept-moral-authority-through-restraint
+  confidence_origin: INFERRED
+  description: moral authority through restraint
+- id: concept-performative-masculinity
+  confidence_origin: INFERRED
+  description: performative masculinity
+- id: concept-pedagogical-method-through-example
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  description: pedagogical method through example
+- id: concept-moral-consistency-across-lifetime
+  confidence_origin: INFERRED
+  description: moral consistency across lifetime
+- id: concept-gap-between-private-belief-and-public-action
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: 0.4
+  description: gap between private belief and public action
+- id: concept-idolization-and-disillusionment-cycle
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.57
+    dominance: -0.35
+  description: idolization and disillusionment cycle
+- id: concept-ritual-as-emotional-stabilizer
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.2
+    dominance: 0.6
+  description: ritual as emotional stabilizer
+- id: concept-moral-perspective-taking
+  confidence_origin: INFERRED
+  description: moral perspective-taking
+- id: concept-lived-experience-as-moral-teacher
+  confidence_origin: INFERRED
+  description: lived experience as moral teacher
+- id: concept-quiet-heroism
+  confidence_origin: INFERRED
+  description: quiet heroism
+- id: concept-social-context-navigation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.2
+  description: social context navigation
+- id: concept-protective-mercy
+  confidence_origin: INFERRED
+  description: protective mercy
+- id: concept-false-hope
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.88
+    arousal: 0.88
+    dominance: -0.88
+  description: false hope
+  associations:
+  - entity_ref: psychological collapse
+    edge_type: precipitates
+    confidence: null
+- id: concept-legal-theatre
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.7
+  description: legal theatre
+  associations:
+  - entity_ref: systemic racial prejudice
+    edge_type: masks
+    confidence: null
+- id: concept-psychological-collapse
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.88
+    arousal: 0.88
+    dominance: -0.88
+  description: psychological collapse
+- id: concept-moral-scaffolding
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.5
+  description: moral scaffolding
+- id: concept-moral-practice-through-defiance
+  confidence_origin: INFERRED
+  description: moral practice through defiance
+- id: concept-vulnerability-empathy-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.2
+  description: vulnerability-empathy paradox
+- id: concept-hidden-mercy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.3
+  description: hidden mercy
+- id: concept-moral-isolation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.02
+    arousal: 0.45
+    dominance: 0.04
+  description: moral isolation
+- id: concept-systemic-resistance-to-equality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.4
+  description: systemic resistance to equality
+- id: concept-code-switching-and-compartmentalization
+  confidence_origin: INFERRED
+  description: code-switching and compartmentalization
+- id: concept-nested-hierarchies-of-intimacy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.4
+  description: nested hierarchies of intimacy
+- id: concept-unresolved-moral-tension
+  confidence_origin: INFERRED
+  description: unresolved moral tension
+- id: concept-hidden-competence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.4
+  description: hidden competence
+- id: concept-masculine-paternal-authority-restoration-through-violence
+  confidence_origin: INFERRED
+  description: masculine/paternal authority restoration through violence
+- id: concept-social-humiliation-escalation-cycle
+  confidence_origin: INFERRED
+  description: social humiliation escalation cycle
+- id: concept-perceived-weakness-as-emboldening-signal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.5
+    dominance: -0.2
+  description: perceived weakness as emboldening signal
+- id: concept-anonymous-compassion
+  confidence_origin: INFERRED
+  description: anonymous compassion
+- id: concept-moral-rescue-through-action
+  confidence_origin: INFERRED
+  description: moral rescue through action
+- id: concept-compassionate-concealment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  description: compassionate concealment
+  associations:
+  - entity_ref: moral rescue through action
+    edge_type: supports
+    confidence: null
+- id: concept-protective-isolation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  description: protective isolation
+  associations:
+  - entity_ref: moral clarity without practical power
+    edge_type: enables
+    confidence: null
+- id: concept-dual-community-navigation
+  confidence_origin: INFERRED
+  description: dual-community navigation
+- id: concept-systemic-inequality-within-individual-respect
+  confidence_origin: INFERRED
+  description: systemic inequality within individual respect
+- id: concept-surrogate-motherhood-through-circumstance
+  confidence_origin: INFERRED
+  description: surrogate motherhood through circumstance
+- id: concept-teaching-through-lived-example
+  confidence_origin: INFERRED
+  description: teaching through lived example
+- id: concept-moral-social-collision
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: -0.4
+  description: moral-social collision
+- id: concept-embodied-moral-formation
+  confidence_origin: INFERRED
+  description: embodied moral formation
+  associations:
+  - entity_ref: emotional restraint
+    edge_type: operationalizes-through
+    confidence: null
+- id: concept-parental-moral-protection-gap
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: -0.3
+  description: parental moral-protection gap
+  associations:
+  - entity_ref: Robinson case
+    edge_type: emerges-during
+    confidence: null
+- id: concept-double-bind-of-restrained-loyalty
+  confidence_origin: INFERRED
+  description: double bind of restrained loyalty
+  associations:
+  - entity_ref: emotional restraint
+    edge_type: enforces
+    confidence: null
+- id: concept-melancholic-wisdom
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.4
+  description: melancholic wisdom
+- id: concept-moral-strength
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  description: moral strength
+- id: concept-physical-restraint-as-moral-choice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  description: physical restraint as moral choice
+- id: concept-early-independence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.2
+    dominance: 0.5
+  description: early independence
+- id: concept-childhood-innocence-fracturing
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.65
+    dominance: -0.3
+  description: childhood innocence fracturing
+  associations:
+  - entity_ref: systemic injustice
+    edge_type: encounters-at
+    confidence: null
+- id: concept-injustice-as-lived-experience
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.65
+    dominance: -0.3
+  description: injustice as lived experience
+- id: concept-paternal-modeling
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  description: paternal modeling
+  associations:
+  - entity_ref: Scout Finch
+    edge_type: shapes
+    confidence: null
+- id: concept-moral-dissonance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.1
+  description: moral dissonance
+  associations:
+  - entity_ref: Scout Finch
+    edge_type: contributes-to-moral-development
+    confidence: null
+- id: concept-identity-integration
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.65
+    arousal: 0.35
+    dominance: 0.55
+  description: identity integration
+- id: concept-protective-rage-transformation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.65
+    dominance: 0.3
+  description: protective rage transformation
+- id: concept-moral-disillusionment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.29
+    arousal: 0.64
+    dominance: -0.29
+  description: moral disillusionment
+  associations:
+  - entity_ref: affective withdrawal
+    edge_type: triggers
+    confidence: null
+  - entity_ref: systemic injustice
+    edge_type: caused-by
+    confidence: null
+- id: concept-binary-moral-thinking
+  confidence_origin: INFERRED
+  description: binary moral thinking
+  associations:
+  - entity_ref: nuanced moral realism
+    edge_type: developmental-progression-of
+    confidence: null
+- id: concept-nuanced-moral-realism
+  confidence_origin: INFERRED
+  description: nuanced moral realism
+- id: concept-integration-of-moral-complexity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  description: integration of moral complexity
+- id: concept-grief-as-integrated-emotion
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: -0.2
+    dominance: 0.3
+  description: grief as integrated emotion
+- id: concept-moral-complexity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.7
+  description: moral complexity
+- id: concept-psychological-exile
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.45
+    dominance: 0.1
+  description: psychological exile
+  associations:
+  - entity_ref: moral disillusionment
+    edge_type: enables
+    confidence: null
+- id: concept-moral-vertigo
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.85
+    arousal: 0.9
+    dominance: -0.75
+  description: moral vertigo
+- id: concept-systemic-racism-through-law
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.63
+    arousal: 0.37
+    dominance: -0.67
+  description: systemic racism through law
+- id: concept-institutional-momentum
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.5
+    dominance: -0.8
+  description: institutional momentum
+  associations:
+  - entity_ref: Robinson case
+    edge_type: reasserts-after
+    confidence: null
+- id: concept-systemic-innocence-destruction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.3
+  description: systemic innocence destruction
+- id: concept-morphine-withdrawal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: 0.3
+  description: morphine withdrawal
+- id: concept-unintentional-service
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.1
+  description: unintentional service
+- id: concept-reframed-courage
+  confidence_origin: INFERRED
+  description: reframed courage
+- id: concept-pragmatic-moral-relativism
+  confidence_origin: INFERRED
+  description: pragmatic moral relativism
+  associations:
+  - entity_ref: emotional restraint
+    edge_type: contrasts-with
+    confidence: null
+- id: concept-moral-discretion-in-law-enforcement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.6
+  description: moral discretion in law enforcement
+- id: concept-protective-deception
+  confidence_origin: INFERRED
+  description: protective deception
+- id: concept-systemic-injustice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.16
+    arousal: 0.61
+    dominance: -0.17
+  description: systemic injustice
+- id: concept-schema-reconstruction
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.1
+    dominance: -0.3
+  description: schema reconstruction
+- id: concept-affective-withdrawal
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.1
+    dominance: -0.3
+  description: affective withdrawal
+- id: concept-household-moral-equilibrium
+  confidence_origin: INFERRED
+  description: household moral equilibrium
+  associations:
+  - entity_ref: emotional containment
+    edge_type: depends-on
+    confidence: null
+- id: concept-maternal-substitution
+  confidence_origin: INFERRED
+  description: maternal substitution
+- id: concept-gender-role-conflict
+  confidence_origin: INFERRED
+  description: gender-role conflict
+- id: concept-crisis-forged-ethical-framework
+  confidence_origin: INFERRED
+  description: crisis-forged ethical framework
+- id: concept-mob-mentality
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.05
+    arousal: 0.59
+    dominance: 0.19
+  description: mob mentality
+  associations:
+  - entity_ref: the jail
+    edge_type: at
+    confidence: null
+  - entity_ref: individual recognition
+    edge_type: disrupted-by
+    confidence: null
+- id: concept-moral-reckoning
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.3
+  description: moral reckoning
+- id: concept-ideological-imprisonment
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.7
+  description: ideological imprisonment
+- id: concept-individual-recognition
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.75
+  description: individual recognition
+- id: concept-moral-agency-limits
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.2
+  description: moral agency limits
+- id: concept-moral-clarity-without-practical-power
+  confidence_origin: INFERRED
+  description: moral clarity without practical power
+- id: concept-moral-witnessing
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  description: moral witnessing
+  associations:
+  - entity_ref: institutional injustice
+    edge_type: opposes
+    confidence: null
+- id: concept-existential-vulnerability
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  description: existential vulnerability
+- id: concept-perspective-taking-discipline
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.35
+    dominance: 0.2
+  description: perspective-taking discipline
+- id: concept-narrative-modeling
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  description: narrative modeling
+- id: concept-moral-dignity-preservation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.13
+    arousal: 0.37
+    dominance: 0.37
+  description: moral dignity preservation
+- id: concept-chemical-dependence-as-crucible
+  confidence_origin: INFERRED
+  description: chemical dependence as crucible
+- id: concept-restitution-as-liberation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.5
+  description: restitution as liberation
+- id: concept-withdrawal-and-recovery-cycle
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.6
+    dominance: -0.5
+  description: withdrawal and recovery cycle
+- id: concept-social-conformity-pressure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.4
+    dominance: 0.3
+  description: social conformity pressure
+- id: concept-deliberate-cognitive-defiance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  description: deliberate cognitive defiance
+- id: concept-dignity-across-social-boundaries
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.6
+  description: dignity across social boundaries
+- id: concept-frontier-opportunity-and-uncertainty
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: -0.3
+  description: frontier opportunity and uncertainty
+- id: concept-post-depression-rigid-hierarchy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: 0.3
+  description: post-Depression rigid hierarchy
+- id: concept-tradition-versus-conscience-tension
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: 0.3
+  description: tradition versus conscience tension
+- id: concept-absent-presence
+  confidence_origin: INFERRED
+  description: absent presence
+- id: concept-unfulfilled-maternal-legacy
+  confidence_origin: INFERRED
+  description: unfulfilled maternal legacy
+- id: concept-grief-fragmentation-within-family
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.5
+    dominance: -0.4
+  description: grief fragmentation within family
+- id: concept-moral-crystallization
+  confidence_origin: INFERRED
+  description: moral crystallization
+- id: concept-artistic-revisitation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  description: artistic revisitation
+- id: concept-interpretive-destabilization
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.5
+  description: interpretive destabilization
+- id: concept-dual-nature-artifact
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  description: dual-nature artifact
+- id: concept-manuscript-dormancy
+  confidence_origin: INFERRED
+  description: manuscript dormancy
+- id: concept-authorial-agency-in-posthumous-publication
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: -0.7
+  description: authorial agency in posthumous publication
+- id: concept-heroic-figure-deconstruction
+  confidence_origin: INFERRED
+  description: heroic figure deconstruction
+- id: concept-literary-recontextualization
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: -0.4
+  description: literary recontextualization
+- id: concept-parallel-institutions
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.6
+  description: parallel institutions
+- id: concept-systemic-powerlessness
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.07
+    arousal: 0.37
+    dominance: -0.5
+  description: systemic powerlessness
+- id: concept-individual-conscience
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: -0.4
+  description: individual conscience
+  associations:
+  - entity_ref: systemic powerlessness
+    edge_type: insufficient-to-overcome
+    confidence: null
+- id: concept-internal-community-solidarity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.4
+    arousal: 0.2
+    dominance: -0.6
+  description: internal community solidarity
+- id: concept-moral-judgment-suspension
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.35
+    arousal: 0.35
+    dominance: 0.6
+  description: moral judgment suspension
+- id: concept-cognitive-sophistication-in-empathy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.35
+    arousal: 0.35
+    dominance: 0.6
+  description: cognitive sophistication in empathy
+- id: concept-disillusionment-as-crucible
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.4
+  description: disillusionment as crucible
+  associations:
+  - entity_ref: empathy principle
+    edge_type: transforms
+    confidence: null
+- id: concept-mob-violence-prevention
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.55
+    dominance: 0.65
+  description: mob violence prevention
+  associations:
+  - entity_ref: conscience
+    edge_type: appeals-to
+    confidence: null
+- id: concept-moral-presence
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.55
+    dominance: 0.65
+  description: moral presence
+  associations:
+  - entity_ref: mob violence prevention
+    edge_type: enables
+    confidence: null
+- id: concept-children-s-moral-clarity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  description: children's moral clarity

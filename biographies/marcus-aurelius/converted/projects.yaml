@@ -1,0 +1,195 @@
+type: project
+entries:
+- id: project-meditations
+  name: Meditations
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 161~
+  properties:
+    original_title: Ta eis heauton
+    author: Marcus Aurelius
+    genre: philosophical treatise, personal journal
+    language: Koine Greek
+    lifecycle.conceived: 161~ (during Marcus Aurelius' reign)
+    lifecycle.completed: 180~ (Marcus Aurelius' death)
+    lifecycle.nonstandard.written: '0160~ (first book contains reflections on his
+      father''s death: ''From my father''s reputation and my memory of him, modesty
+      and manliness'')'
+  associations:
+  - entity_ref: Impermanence as lived experience
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve emotional equanimity through cosmological perspective
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: embodies
+    confidence: null
+  - entity_ref: attention
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Self-correction through writing
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Interior radical honesty
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Repetitive habituation
+    edge_type: documents
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: processes
+    confidence: null
+  - entity_ref: attention
+    edge_type: trains
+    confidence: null
+  - entity_ref: calm focus
+    edge_type: cultivates
+    confidence: null
+  - entity_ref: quiet mastery of mind
+    edge_type: cultivates
+    confidence: null
+  - entity_ref: Meditations as private philosophical notebook
+    edge_type: characterized-as
+    confidence: null
+  - entity_ref: Cognitive reframing of transience
+    edge_type: documents
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: enables
+    confidence: null
+  - entity_ref: Reconstruct Marcus Aurelius's biography through chronological analysis
+    edge_type: enables
+    confidence: null
+- id: project-ta-eis-heauton
+  name: Ta eis heauton
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: 161~
+  properties:
+    english_title: Meditations
+    author: Marcus Aurelius
+    genre: philosophical work
+    original_language: Koine Greek
+    lifecycle.conceived: 161~ (original composition by Marcus Aurelius)
+    lifecycle.completed: 180~ (finalized before emperor's death)
+- id: project-roman-history
+  name: Roman History
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 200~
+  properties:
+    author: Cassius Dio
+    genre: historical chronicle
+    scope: from mythological origins to 229 CE
+    lifecycle.conceived: 200~ (Cassius Dio's historical research)
+    lifecycle.completed: 229~ (early 3rd century)
+- id: project-historia-augusta
+  name: Historia Augusta
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 300~
+  properties:
+    genre: historical biography collection
+    scope: biographies of Roman emperors
+    language: Latin
+    authorship: disputed
+    lifecycle.conceived: 300~ (Late Antique compilation)
+    lifecycle.completed: 330~ (early 4th century)
+    lifecycle.nonstandard.compiled: 0300~ (More than a century after events described)
+  associations:
+  - entity_ref: Roman historiography
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: created-by
+    confidence: null
+- id: project-imperial-succession-plan
+  name: Imperial Succession Plan
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.8
+  valid_from: '0136'
+  description: Hadrian's arrangement for succession through Antoninus to Marcus with
+    Lucius Verus as secondary heir
+  properties:
+    status: partially executed, modified
+    initiator: Hadrian
+    first_phase: adoption of Lucius Ceionius Commodus (failed)
+    second_phase: adoption of Titus Aurelius Antoninus with condition to adopt Marcus
+      and Lucius Verus
+    lifecycle.conceived: 0136 (Hadrian's succession plan began)
+    lifecycle.nonstandard.first_phase_failed: 0138-01-01 (Lucius Aelius Caesar died
+      before Hadrian)
+    lifecycle.nonstandard.revised: 0136 (Hadrian adopted Antoninus with condition
+      for Marcus succession)
+  associations:
+  - entity_ref: Resist unwanted imperial power and succession
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: requires
+    confidence: null
+  - entity_ref: Institutional legitimacy tension
+    edge_type: generates
+    confidence: null
+  - entity_ref: Succession correction mechanism
+    edge_type: enables
+    confidence: null
+  - entity_ref: Lucius Ceionius Commodus
+    edge_type: involves
+    confidence: null
+- id: project-theriac
+  name: theriac
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: -0.4
+    dominance: -0.2
+  valid_from: 0170~
+  properties:
+    type: medicinal compound
+    user: Marcus Aurelius
+    purpose: pain relief
+    active_ingredient: opium
+    side_effect: reduced mental clarity
+    lifecycle.started: 0170~ (Marcus Aurelius's chronic pain management)
+  associations:
+  - entity_ref: Manage chronic pain and illness to maintain function
+    edge_type: contributes-to
+    confidence: null

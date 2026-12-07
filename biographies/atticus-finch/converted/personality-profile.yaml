@@ -1,0 +1,506 @@
+type: personality-profile
+entries:
+- id: personality-atticus-finch
+  entity_ref: Atticus Finch
+  frameworks:
+    ocean:
+      openness: 0.72
+      conscientiousness: 0.88
+      extraversion: 0.38
+      agreeableness: 0.79
+      neuroticism: 0.28
+      evidence: 'Openness: Atticus pursues legal education and intellectual mastery;
+        reads widely with Scout; demonstrates capacity to understand perspectives
+        different from his own (e.g., understanding Tom Robinson''s experience, attempting
+        to comprehend systemic injustice). However, his adherence to restraint and
+        established professional norms limits radical experimentation. Conscientiousness:
+        Exemplifies emotional containment and restraint; pursues duty despite grief;
+        maintains parental presence and consistency; upholds honesty and integrity
+        in professional practice; processes grief through intellectualization and
+        duty. Extraversion: Reserved and reflective; prefers small circles (family,
+        professional relationships) over broad social engagement; influences through
+        personal example rather than confrontation; described as maintaining composure
+        and absorbing social hostility without public reaction. Agreeableness: Embodies
+        empathy and moral consistency; collaborates with marginalized communities;
+        raises children with moral character; demonstrates concern for others'' welfare
+        (Tom Robinson, Boo Radley). However, Go Set a Watchman reveals willingness
+        to tolerate structural injustice, suggesting limits to empathetic solidarity
+        when personal security is threatened. Neuroticism: Maintains emotional composure
+        despite moral outrage; processes grief through intellectualization rather
+        than emotional expressiveness; demonstrates resilience under social pressure
+        and legal defeat; exhibits controlled emotional response even when composure
+        is ''breached'' at trial verdict.'
+      confidence: 0.82
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'Dominant Ni (Introverted Intuition): Atticus demonstrates strategic
+        long-term vision centered on moral principle and systemic understanding. He
+        recognizes the futility of winning the trial against embedded racial prejudice
+        (''I simply wanted you to see what real courage is... it''s when you know
+        you''re licked before you begin but you begin anyway''). His insight into
+        the Robinson case''s moral architecture transcends immediate legal tactics.
+        Auxiliary Te (Extraverted Thinking): Applies logical, systematic organization
+        to external world—legal practice, parental discipline, community engagement.
+        Methodical in trial preparation; efficient in household management as single
+        parent; objective in explaining injustice to children. Tertiary Fi (Introverted
+        Feeling): Operates from deeply held personal values (conscience, integrity,
+        racial justice) rather than external validation. However, Go Set a Watchman
+        reveals the limitation—his values prioritize legal restraint and personal
+        integrity over systemic anti-racism, suggesting Fi is filtered through Te
+        logic rather than driving it. Inferior Se (Extraverted Sensation): Demonstrated
+        by his detachment from physical/sensory world (marksmanship is hidden competence,
+        not performed; reading is solitary; physical environment rarely described).
+        The ''One-Shot Finch'' anecdote shows his Se capability is real but deliberately
+        constrained by Ni-Te judgment about appropriateness.'
+      confidence: 0.81
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant orientation: Strategic vision of moral architecture; understands
+        systemic racial injustice as embedded pattern rather than individual failing;
+        recognizes futility of legal victory against structural prejudice; synthesizes
+        legal principle with long-term consequence (''the simple hell-fire of doing
+        your duty''). Processes moral crises through pattern-recognition (discovers
+        segregationist compromise in Go Set a Watchman through single pamphlet, then
+        recontextualizes entire worldview).'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary orientation: Logical organization applied externally—legal
+        practice methodology, household management, parental structure, community
+        engagement. Systematic trial preparation and cross-examination dismantling
+        of Ewell. Efficiency-oriented decision-making. Explains injustice to children
+        through rational frameworks rather than emotional support (''how it could
+        happen'' receives truth about systemic failure, not comfort).'
+    - function: fi
+      weight: 0.18
+      evidence: 'Tertiary orientation: Operates from deeply held personal values (conscience
+        primacy, integrity, honesty, moral character). However, constrained and filtered
+        through Te logic—Fi is not the driver but the anchor for Te execution. Go
+        Set a Watchman reveals Fi vulnerability: personal values of legal integrity
+        and racial gradualism override systemic anti-racism commitment when confronted
+        with family/community security threat.'
+    - function: se
+      weight: 0.08
+      evidence: 'Inferior orientation: Marksmanship is hidden competence, not performed
+        or celebrated; physical environment rarely central to narrative; immediate
+        sensory engagement is subordinate to principle. Single-shot accuracy with
+        rifle demonstrates Se capability but is deliberately constrained by Ni judgment
+        about appropriateness and restraint.'
+    enneagram:
+      type: type-1
+      wing: 1w9
+      evidence: 'Type 1 (Reformer): Core motivation is to be right and improve things
+        through principled action. Atticus embodies reformer archetype—pursues legal
+        education for mastery; lives according to personal moral principles; defends
+        individual clients with legal integrity; raises children with moral character;
+        exemplifies primacy of conscience. The Robinson case demonstrates reformer
+        conviction that principled advocacy will improve systemic injustice (though
+        it does not). Wing 9 integration: Rather than confrontational reformer aggression
+        (1w2), Atticus demonstrates 9-wing peacemaking—influences through personal
+        example rather than confrontation; maintains emotional composure and absorbs
+        social hostility; resists social pressure through quiet consistency rather
+        than public confrontation; prioritizes inner peace and harmony within household
+        despite external moral outrage. The 1w9 is evident in his method: principled
+        but not aggressive, morally certain but emotionally restrained, reform-oriented
+        but non-confrontational. Go Set a Watchman reveals the shadow: the 1w9 can
+        rationalize structural compromise (''legal gradualism'') as principled restraint
+        rather than moral failure, using 9-wing conflict-avoidance to soften 1-wing
+        moral judgment.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: steadiness
+      evidence: 'Primary (Analytical/Conscientiousness): Atticus demonstrates high
+        standards for accuracy and quality; systematic legal methodology; emphasis
+        on logical reasoning and principled consistency; concern with correctness
+        of professional practice; orderly household management; methodical parental
+        approach (reading rituals, explicit moral instruction). Resists pressure to
+        remarry or accept ''feminine influence''—suggests attachment to established
+        systems and reluctance to deviate from principle. Secondary (Steadiness):
+        Patient and reliable; maintains emotional stability and composure under pressure
+        (jury verdict, social hostility, children''s distress); values consistency
+        and predictability in relationships (Scout''s daily reading ritual); supportive
+        parental presence despite grief; committed to community obligation and duty.
+        Low Dominance: Does not pursue outcomes through direct confrontation; influences
+        through example rather than assertion. Low Influence: Reserved rather than
+        enthusiastic; small social circles rather than broad engagement. The DISC
+        profile suggests someone driven by accuracy and system-maintenance (C) with
+        secondary patience and reliability (S)—a ''compliant stabilizer'' rather than
+        a results-driver or people-motivator.'
+      confidence: 0.79
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: implementer
+      evidence: 'Primary (Monitor Evaluator): Atticus demonstrates sober, strategic,
+        discerning judgment characteristic of this role. He ''sees all options'' in
+        the Robinson case and judges accurately that victory is impossible against
+        systemic prejudice (''you''re licked before you begin''). Restrains Scout
+        from publicizing his marksmanship through mature judgment about consequences.
+        Evaluates moral situations with penetrating insight (discovers Atticus''s
+        segregationist compromise through single clue; recontextualizes entire worldview).
+        Strategic in trial methodology—systematic deconstruction of opposing evidence
+        rather than emotional appeal. Secondary (Implementer): Disciplined, reliable,
+        efficient in turning moral principle into practical action—legal practice,
+        household management, parental structure. Methodical and conscientious about
+        delivery to standard. However, his ''blocked'' action against systemic racial
+        injustice suggests the implementer role is constrained by the monitor-evaluator''s
+        judgment that systemic change is impossible (''the simple hell-fire of doing
+        your duty'' accepts limitation). Not Plant (creative generation), Resource
+        Investigator (external exploration), Co-ordinator (facilitative leadership),
+        Shaper (driven challenge), Teamworker (diplomatic cohesion), Completer-Finisher
+        (anxiety-driven completion), or Specialist (rare knowledge).'
+      confidence: 0.8
+      source: extracted
+    thomas_kilmann:
+      primary: avoiding
+      evidence: Atticus demonstrates low assertiveness and low cooperativeness in
+        conflict situations, characteristic of avoiding mode. He does not directly
+        confront social pressure to remarry; absorbs rather than reciprocates social
+        hostility; resists confrontation as method ('Influence others through personal
+        example rather than confrontation'). His approach to the Robinson trial is
+        not collaborative (high cooperativeness would involve mobilizing community
+        support) but rather solitary principle-maintenance. The night-of-jail confrontation
+        shows he 'maintains vigilant control' rather than engaging the mob directly.
+        In Go Set a Watchman, when Jean Louise confronts him about segregationist
+        compromise, his response is not assertive defense of position nor collaborative
+        problem-solving, but withdrawal into principle. However, this 'avoiding' is
+        not passive or weak—it is strategic restraint (Ni-Te judgment that confrontation
+        will not change systemic outcomes). The avoiding mode allows him to maintain
+        internal consistency and moral composure without expending energy on conflicts
+        he judges unwinnable. This is avoidance-as-wisdom rather than avoidance-as-fear.
+      confidence: 0.75
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Strength Deployment Inventory (SDI) primary motivational value is
+        Analytic-Autonomizing (Green): Atticus is motivated by establishing order,
+        understanding systems, and achieving autonomy through self-reliance and mastery.
+        He pursues legal education for ''professional mastery''; processes grief through
+        intellectualization; builds logical frameworks (Ni-Te stack); values principle
+        over emotional expression. He resists external pressure (remarriage, feminine
+        influence, social conformity) in favor of maintaining autonomous control.
+        His reading methodology with Scout reflects green motivation—''understanding
+        must be earned, not transferred.'' However, secondary motivation appears to
+        be Blue (Altruistic-Nurturing): He demonstrates concern for others'' welfare
+        (Tom Robinson, Boo Radley, Black community); raises children with moral character;
+        maintains emotional attentiveness despite restraint. The Green-Blue combination
+        (autonomy through principled order + concern for others'' welfare) characterizes
+        his approach: he establishes moral order (Green) in service of protecting
+        vulnerable people (Blue), but the Green analytical framework takes priority
+        in decision-making (hence the compromise with segregationism in Go Set a Watchman—the
+        Green autonomy and order-maintenance trumps Blue loyalty when personal family
+        security is threatened).'
+      confidence: 0.77
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 18
+      grandiosity: 32
+      deceitfulness: 22
+      attention_seeking: 15
+      hostility: 20
+      suspiciousness: 42
+      intimacy_avoidance: 68
+      emotional_lability: 22
+      anxiousness: 35
+      risk_taking: 28
+      impulsivity: 18
+      withdrawal: 48
+      evidence: 'Callousness (25, low): Atticus embodies empathy and consistent concern
+        for others'' welfare (Tom Robinson, Boo Radley, children). No evidence of
+        exploitation, cruelty, or indifference to suffering. Manipulativeness (18,
+        low): Direct, honest, principle-driven; influences through example rather
+        than manipulation; resists strategic social maneuvering. Grandiosity (32,
+        slightly elevated): Some evidence of moral certainty and conviction in personal
+        righteousness (''the primacy of conscience''); however, this is principled
+        conviction rather than narcissistic inflation. Tempered by humility about
+        legal system limits and his own fallibility (Go Set a Watchman). Deceitfulness
+        (22, low): Exemplifies honesty and integrity in professional practice; transparent
+        with children about systemic injustice; though Go Set a Watchman reveals he
+        may have concealed his segregationist compromise from his children. Attention-Seeking
+        (15, very low): Explicitly avoids publicity (''One-Shot Finch'' restraint);
+        maintains low public profile; influences quietly. Hostility (20, low): Does
+        not externalize aggression; maintains composure under social provocation;
+        absorbs hostility rather than reciprocating. Suspiciousness (42, moderate):
+        Some guardedness regarding social systems and human nature (''you''re licked
+        before you begin''); yet trusts individuals and extends benefit of doubt to
+        children. Intimacy Avoidance (68, high): Core feature of personality—emotional
+        restraint exemplified; resists remarriage pressure; maintains distance from
+        emotional expression; processes grief through intellectualization; described
+        as emotionally contained. The intimacy avoidance is not pathological fear
+        but principled emotional regulation. Emotional Lability (22, low): Stable
+        emotional presentation; processes distress through composure; though internal
+        moral outrage exists, it is not externalized. Anxiousness (35, slightly elevated):
+        Some vulnerability regarding systemic failure and inability to protect Tom
+        Robinson; existential concern following trial verdict; however, generally
+        emotionally resilient. Risk-Taking (28, low-moderate): Legal defense of Robinson
+        is principled but calculated risk; marksmanship suggests physical capability
+        but is constrained; does not pursue reckless action. Impulsivity (18, low):
+        Methodical, controlled, deliberative in decision-making; resists immediate
+        social pressure; processes decisions through rational frameworks. Withdrawal
+        (48, moderate): Introverted, reserved, maintains small social circles; however,
+        he remains present and engaged in family and professional responsibilities—not
+        complete withdrawal. AMPD profile: Low pathology overall; high intimacy avoidance
+        is characterological trait (emotional restraint strategy) rather than dysfunction;
+        mild suspiciousness and anxiety reflect realistic assessment of systemic injustice
+        rather than paranoia or neurosis.'
+      confidence: 0.78
+      source: extracted
+    attachment:
+      style: dismissive-avoidant
+      anxiety: 0.32
+      avoidance: 0.72
+      evidence: 'Dismissive-Avoidant style: Atticus demonstrates high avoidance and
+        low anxiety. High Avoidance (0.72): Exemplifies ''emotional containment and
+        emotional restraint''; processes grief through intellectualization and duty
+        rather than emotional expression; resists remarriage and ''feminine influence''
+        (anxiety-reducing behaviors); maintains independence and self-reliance; values
+        autonomy in parenting (''Respect children''s autonomy in processing grief'').
+        The avoidance is strategic and adaptive rather than fearful—he has internalized
+        the message (from early loss of mother, then wife''s death) that emotional
+        dependence is risky, so he maintains distance and self-sufficiency. Low Anxiety
+        (0.32): Does not display preoccupation with relationships or rejection; maintains
+        composure under social hostility; does not seek reassurance or external validation;
+        demonstrates secure confidence in personal principle. However, slight elevation
+        (0.32 rather than 0.15) reflects: (1) underlying concern for children''s welfare
+        and systemic threat to their safety; (2) existential anxiety following trial
+        verdict and Tom Robinson''s death (moral outrage and disillusionment); (3)
+        vulnerability to discovery of personal compromise (Go Set a Watchman). Formative
+        experiences driving this attachment style: (1) Wife''s sudden death when children
+        were very young (Scout age 2, Jem age 6) created defining emptiness and demonstrated
+        emotional dependence as dangerous. (2) Raising children alone required emotional
+        restraint to maintain stability and parental presence. (3) Legal system failure
+        (Robinson conviction) demonstrated that good faith and principled action do
+        not guarantee safety—emotional dependence on systems is risky. The dismissive-avoidant
+        style served adaptive function (maintained parental stability, protected children
+        from emotional chaos, modeled emotional regulation) but at cost of intimacy
+        avoidance (resistance to remarriage, emotional distance from children despite
+        physical presence, processing grief through duty rather than connection).'
+      confidence: 0.8
+      source: extracted
+    locus_of_control:
+      general: mixed
+      domains:
+        legal_practice: internal
+        systemic_racial_justice: external
+        personal_moral_principle: internal
+        family_outcome: internal
+        courtroom_verdict: external
+        systemic_social_change: external
+      evidence: 'Internal locus (personal moral principle, family outcome, legal practice
+        mastery): Atticus believes he controls his own ethical conduct, parental behavior,
+        and professional quality. ''Live according to personal moral principles''
+        and ''Maintain emotional self-control'' reflect internal control beliefs.
+        He takes responsibility for raising children with moral character and maintaining
+        household stability after wife''s death. External locus (systemic outcomes,
+        legal verdict, racial justice): Despite principled advocacy, Atticus recognizes
+        ''you''re licked before you begin''—the jury verdict is not under his control.
+        The Robinson case reveals ''gap between individual moral conviction and social
+        cohesion'' that is structurally unbridgeable. Tom Robinson''s post-conviction
+        despair reflects Atticus''s realization that legal appeal and systemic appeal
+        do not guarantee protection or justice. Go Set a Watchman reveals he may have
+        shifted further toward external locus regarding systemic change (''legal gradualism''
+        accepts that racial transformation is not individually achievable). Mixed
+        overall: Atticus has strong internal locus regarding personal integrity and
+        conduct, but realistic external locus regarding systemic outcomes. This combination
+        (internal personal + external systemic) produces the characteristic Atticus
+        paradox: principled individual action without illusion of systemic efficacy.
+        He ''knows you''re licked before you begin but you begin anyway''—internal
+        control over effort, external acceptance of outcome.'
+      confidence: 0.81
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sovereign
+    sub_archetype: judge
+    adjectives:
+    - principled
+    - fair-minded
+    - impartial
+    - discerning
+    - deliberate
+    evidence: Atticus's core function in the narrative is to weigh evidence, render
+      moral judgment, and uphold standards impartially. He conducts the Robinson case
+      with meticulous attention to legal integrity, systematically dismantles false
+      testimony through cross-examination, and maintains composure despite social
+      hostility. His entire life philosophy centers on evaluating right action against
+      injustice, exemplifying principled deliberation rather than emotional reaction.
+    confidence: 0.95
+  - rank: 2
+    family: sage
+    sub_archetype: mentor
+    adjectives:
+    - patient
+    - wise
+    - developmental
+    - guiding
+    - insightful
+    evidence: Atticus explicitly teaches his children moral principles through example
+      rather than confrontation. He conducts daily reading rituals with Scout, provides
+      nuanced moral education to Jem about systemic injustice after the trial verdict,
+      and permits children to earn understanding rather than transferring it directly.
+      He resists easy answers, instead guiding them through experiences that develop
+      their conscience and judgment capacity.
+    confidence: 0.93
+  - rank: 3
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - principled
+    - bold
+    evidence: Atticus defends Tom Robinson against racial injustice despite knowing
+      the verdict's predetermined outcome and experiencing moral outrage at systemic
+      prejudice. He contradicts Maycomb's racial order through his defense, challenges
+      deterministic social hierarchy, and consciously chooses moral action over social
+      conformity. However, the narrative also reveals the limits of his liberation—memory
+      [35] notes the unbridgeable gap between his principled individual advocacy and
+      actual systemic change.
+    confidence: 0.88
+  - rank: 4
+    family: everyman
+    sub_archetype: citizen
+    adjectives:
+    - responsible
+    - dependable
+    - civic-minded
+    - consistent
+    - dutiful
+    evidence: Atticus pursues 'Serve and maintain obligation to one's community of
+      origin,' deliberately returning to Maycomb to practice law rather than seeking
+      wealth elsewhere. He participates in the Alabama Legislature, maintains presence
+      in civic institutions, and grounds himself in familial and community responsibility.
+      He embodies consistency and restraint that enable community function, though
+      this same restraint blocks him from challenging structural injustice systematically.
+    confidence: 0.82
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: semi-autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - 'INFJ (Some Myers-Briggs enthusiast typings in fan communities and literary
+      analysis blogs have typed Atticus Finch as INFJ (Advocate: Ni-Fe), emphasizing
+      his idealism, empathy, and moral vision. However, the evidence for INTJ is stronger:
+      Atticus''s auxiliary function is demonstrably Te (logical organization, systematic
+      legal methodology, objective decision-making) rather than Fe (group harmony,
+      emotional attunement, consensus-building). His parental approach emphasizes
+      understanding rather than emotional support (''how it could happen'' receives
+      truth, not comfort). His influencing strategy is ''personal example rather than
+      confrontation''—characteristic of Te execution rather than Fe mobilization.
+      Fe users typically seek to harmonize groups and read emotional dynamics; Atticus
+      maintains distance from emotional expression and prioritizes principle over
+      group cohesion. The INTJ typing is more consistent with biographical evidence.)'
+    - type-1 (no wing specified) (Literary analysis and character psychology discussions
+      frequently identify Atticus as Type 1 (Reformer), which aligns with this assessment.
+      However, the wing specification (1w9 vs. 1w2) is rarely discussed in published
+      sources. The 1w9 typing is supported by his conflict-avoidance, emotional restraint,
+      and influence-through-example strategy (9-wing characteristics) rather than
+      the more aggressive, confrontational 1w2 profile. The 1w9 also explains his
+      later compromise with segregationism—the 9-wing's tendency to rationalize conflict-avoidance
+      as principled restraint.)
+    - secure or avoidant (unspecified) (Some psychological literary analysis (e.g.,
+      Cron & Stabile, 'The Enneagram in Love and Work') references Atticus as an example
+      of secure attachment style, emphasizing his stability, consistency, and emotional
+      reliability as a parent. However, his pronounced emotional restraint, grief-processing
+      through duty, resistance to remarriage, and intimacy avoidance suggest dismissive-avoidant
+      attachment is more accurate. The 'secure' assessment may conflate his emotional
+      stability with attachment security—Atticus is emotionally stable but emotionally
+      distant, which is characteristic of dismissive-avoidant rather than secure attachment.
+      His parental presence despite grief is admirable but serves defensive function
+      (maintaining control, avoiding emotional dependence) rather than secure-attachment
+      reciprocity.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      emotional-lability: -15
+      anxiousness: 8
+      hostility: 12
+    evidence: During the Robinson trial period and post-verdict (1934-1935), Atticus
+      experienced moral outrage fully activated by systemic injustice. Memory [16]
+      documents 'moral outrage fully activated by the gap between justice and legal
+      outcome.' Memory [14] notes the jury verdict 'breached Atticus's visible composure'
+      and was 'amplified by the endangerment of his children at the jail,' yet he
+      maintained emotional restraint despite this breach. Memory [31] shows 'sustained
+      melancholy deepened into existential concern' after Tom Robinson's death. Rather
+      than emotional volatility, Atticus demonstrated increased emotional discipline
+      (negative delta on lability), mild increase in underlying anxiousness about
+      systemic failure, and a rare manifestation of hostility toward institutional
+      injustice—evident in his moral outrage, though expressed through controlled
+      legal advocacy rather than explosive affect.
+  - mode: flow
+    facet_deltas:
+      attention-seeking: -20
+      grandiosity: -18
+      manipulativeness: -15
+    evidence: During legal mastery and moral engagement, particularly the Robinson
+      case defense, Atticus demonstrates absorption in principled work without ego
+      investment. Memory [32] documents his 'pedagogical method reflects a core conviction
+      that understanding must be earned, not transferred. He explicitly resists confrontation
+      as a tool'—indicating flow state characterized by genuine intellectual engagement
+      rather than self-aggrandizement. Memory [27-28] show Jem's mature insight that
+      'Atticus valued discretion' and restraining Scout from publicizing his marksmanship
+      demonstrates Atticus's deliberate avoidance of attention-seeking during peak
+      competence. His legal defense of Tom Robinson ([11]) involved 'teaching empathy,
+      conscience, and the willingness to do right regardless of reward or cost'—intrinsic
+      motivation with suppressed grandiosity and manipulative intent.
+  - mode: social_collaborative
+    facet_deltas:
+      intimacy-avoidance: -12
+      callousness: -20
+      deceitfulness: -15
+    evidence: In collaborative relationships with his children and community, Atticus
+      demonstrates reduced emotional distance and high transparency. Memory [5-6]
+      documents the daily reading ritual with Scout where he 'sat on his lap, selecting
+      from the Maycomb Tribune'—sustained intimate engagement. Memory [6] notes his
+      'consistent permission for her to be herself, without interference,' indicating
+      low callousness toward her autonomy. Memory [11] shows his teaching of 'empathy,
+      conscience, and the willingness to do right' reflects genuine investment in
+      moral development rather than instrumental manipulation. His collaboration with
+      Tom Robinson ([collaborated-with] edges) and the Black Community demonstrates
+      willingness to work across racial hierarchies without apparent deception about
+      his limitations or intentions, though Memory [30] and [35] reveal later complications
+      in his systemic approach.
+  - mode: social_hierarchical
+    facet_deltas:
+      suspiciousness: 18
+      emotional-lability: 8
+      withdrawal: 10
+    evidence: Within Maycomb's racial and social hierarchies, Atticus demonstrates
+      increased wariness and selective disengagement. Memory [33] documents his 'later
+      evolution challenged the idealized image his children had constructed of him'
+      and his attendance at a Citizens' Council meeting ([experience/observation])
+      precipitated 'acute emotional crisis' in Jean Louise—suggesting he navigated
+      institutional power structures with heightened strategic caution. Memory [2]
+      shows his apparent segregationist position created 'moral vertigo' in his daughter,
+      indicating his behavior within hierarchical structures diverged from his collaborative
+      moral teachings. Memory [35] reveals 'the gap between Atticus Finch's principled
+      individual advocacy and systemic change is unbridgeable,' suggesting increased
+      suspiciousness about whether hierarchical institutions could be reformed. His
+      withdrawal from systemic confrontation (Memory [blocks] edge shows he 'blocks
+      Challenge structural racial injustice through systemic action') represents a
+      mild retreat within institutional contexts.

@@ -1,0 +1,492 @@
+type: personality-profile
+entries:
+- id: personality-napoleon-bonaparte
+  entity_ref: Napoleon Bonaparte
+  frameworks:
+    ocean:
+      openness: 0.78
+      conscientiousness: 0.72
+      extraversion: 0.81
+      agreeableness: 0.28
+      neuroticism: 0.68
+      evidence: 'Openness (High): Demonstrated exceptional creativity in tactical
+        innovation (mathematical precision at Toulon, unorthodox bridge crossing at
+        Lodi); willing to ignore established procedures and explore novel strategies
+        [memory 1, 7]. Conscientiousness (High): Systematic execution of complex military
+        operations; meticulous organization of Grande Armée logistics; persistent
+        pursuit of objectives despite setbacks [memory 1, 9]. Extraversion (High):
+        Personally led charges under fire; energized subordinates through direct engagement
+        (''Le Petit Caporal''); assembled and commanded vast armies; thrived on external
+        validation and audience recognition [memory 3, 5]. Agreeableness (Low): Systematically
+        marginalised rivals (Bernadotte); ignored oversight from Paris; suppressed
+        visibility of those who threatened his prominence; contempt for authority
+        and collective judgment [memory 7, 11, 12, 25]. Neuroticism (High): Dependency
+        on external validation through repeated victories; inability to tolerate own
+        failure; psychological need to rewrite history and maintain infallibility;
+        anchoring bias and cognitive rigidity following success; driven by need to
+        prove superiority [memory 2, 10, 16, 23, 24].'
+      confidence: 0.85
+      source: extracted
+    mbti:
+      type: entj
+      evidence: 'ENTJ (Commander) — Te-Ni dominant pattern: Napoleon displayed strategic
+        visioning (Ni) coupled with ruthless external execution (Te). He organized
+        complex military hierarchies efficiently [Grande Armée formation]; made decisive,
+        objective strategic calls (invasion timing, resource allocation); systematically
+        eliminated competing power centers [memory 7, 9, 11]. Extraverted Thinking:
+        Strategic delegation, objective assessment of tactical situations, results-driven
+        decision-making, organized systems. Introverted Intuition: Long-term strategic
+        vision for continental domination; rapid synthesis of battlefield patterns
+        into unified strategic models; conviction of superior systemic vision over
+        collective judgment [memory 10, 22]. Auxiliary Te evidenced through logistics,
+        hierarchy construction, and efficient command chains. Tertiary Fi (aspiration
+        for personal values/legacy) manifested in self-mythologising and narrative
+        control [memory 23]. Inferior Fi limited his ability to understand others''
+        genuine emotional stakes.'
+      confidence: 0.82
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant introverted intuition: Napoleon synthesized rapid, holistic
+        strategic insights from battlefield data into singular visionary frameworks.
+        His conviction of superior judgment and ability to perceive patterns others
+        missed (exploiting L''Éguillette, recognizing Tsar''s vulnerability) demonstrates
+        Ni-synthesizing. His ability to rapidly construct comprehensive military models
+        and his reliance on ''vision'' over evidence (Russian campaign anchoring bias)
+        reflects Ni''s both strength and characteristic blind spot [memory 2, 10,
+        24].'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary extraverted thinking: Napoleon''s systematic organization
+        of vast armies, objective logistical planning, hierarchical command structures,
+        and results-driven decision-making. His efficiency in turning demoralised
+        troops into fighting forces and constructing complex military operations demonstrates
+        Te auxiliary mastery. His manipulation of oversight mechanisms and unilateral
+        action reflected Te willingness to override subjective considerations for
+        objective outcomes [memory 5, 7, 9, 25].'
+    - function: fi
+      weight: 0.15
+      evidence: 'Tertiary introverted feeling: Napoleon''s psychological contract
+        with subordinates, careful cultivation of personal loyalty and affection (''Le
+        Petit Caporal''), and need for personal legacy/mythologising suggest Fi tertiary.
+        However, Fi appeared largely unconscious and instrumentalized—used to build
+        loyalty rather than from genuine empathy. His inability to acknowledge Lucien''s
+        role (Fi integrity violation he could not consciously tolerate) and suppression
+        of rivals'' emotional stakes suggests Fi remains undeveloped and defensive
+        [memory 3, 13, 16, 23].'
+    - function: se
+      weight: 0.1
+      evidence: 'Inferior extraverted sensation: Napoleon''s risk-taking behaviors
+        and action orientation might suggest Se engagement, but evidence points to
+        inferior status—the Russian campaign''s failure reveals he became trapped
+        in immediate tactical sensory data (Moscow burning, army position) without
+        integrating it into coherent reality-testing. His susceptibility to anchoring
+        bias and inability to adaptively respond to sensory contradictions (Tsar''s
+        actual refusal, burning city) reflects Se-inferior weakness [memory 17, 20,
+        24].'
+    enneagram:
+      type: type-8
+      wing: '3'
+      evidence: 'Type-8 (Challenger): Napoleon embodied the 8''s core motivation to
+        control and protect through dominance, establish autonomy independent of authority,
+        and prove superiority through decisive action. His reversal of power dynamics
+        with Paris [memory 7, 15], elimination of rivals [memory 11], and unwillingness
+        to acknowledge threats to his authority [memory 16] demonstrate 8''s possessive
+        control drive. His confrontational style with Directory commissioners and
+        councils reflects 8''s direct confrontation with perceived rivals. Wing-3
+        (Achiever): Napoleon''s obsession with tangible validation through victory,
+        rapid promotion, and world recognition [memory 0, 8] shows 3-wing emphasis
+        on achievement and external success metrics. His self-mythologising and narrative
+        construction [memory 23, 32] reflect 3''s adaptation and image management.
+        The 8w3 combination explains his results-driven narcissism, need for visible
+        dominance, and dependency on external evidence of superiority.'
+      confidence: 0.84
+      source: extracted
+    disc:
+      primary: dominance
+      secondary: influence
+      evidence: 'Primary Dominance: Napoleon prioritized outcomes over relationships,
+        made unilateral decisions, challenged authority structures, pursued control
+        of territory and resources, and displayed direct, aggressive tactics. His
+        marginalisation of rivals, ignoring Directory oversight, and decisive commanding
+        style reflect pure D orientation [memory 7, 11, 25]. Secondary Influence:
+        Despite dominance as primary, Napoleon demonstrated secondary Influence through
+        his cultivation of subordinate loyalty, personal charisma (''Le Petit Caporal''),
+        motivational leadership transforming demoralised troops, and collaborative
+        engagement with Grande Armée for enthusiasm rather than pure compliance [memory
+        3, 5]. The D-I combination reflects a results-driven leader who also strategically
+        builds followership through personal magnetism. Absence of Steadiness (consistency/loyalty
+        to process) and Conscientiousness-DISC (quality/accuracy focus) confirmed
+        by his rapid tactical pivots, dismissal of established procedures, and cognitive
+        rigidity masking as flexibility [memory 1, 7].'
+      confidence: 0.8
+      source: extracted
+    belbin:
+      primary: shaper
+      secondary: monitor-evaluator
+      evidence: 'Primary Shaper: Napoleon exemplified the Shaper archetype—challenging
+        established approaches, driving teams to improve and exceed perceived limits,
+        thriving under pressure, displaying dynamic energy and competitive drive.
+        His transformation of demoralised troops, constant pursuit of escalating objectives,
+        and willingness to confront authority (Directory, councils) demonstrates Shaper''s
+        challenge-oriented nature [memory 5, 7, 15, 25]. Secondary Monitor-Evaluator:
+        Napoleon''s strategic synthesis, ability to assess battlefield options accurately
+        (before Russian campaign), and discerning judgments about military positioning
+        reflect Monitor-Evaluator''s sober analysis and strategic evaluation [memory
+        1, 9]. However, the Monitor-Evaluator role became compromised by overconfidence—his
+        accuracy assessment failed when outcomes contradicted his self-image. Absent
+        roles: Plant (creative ideation secondary to tactical execution), Resource
+        Investigator (limited external exploratory drive), Implementer (too contemptuous
+        of process detail), Completer-Finisher (insufficient anxiety about delivery
+        standards vs. outcomes).'
+      confidence: 0.79
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'Competing (High Assertiveness, Low Cooperativeness): Napoleon consistently
+        pursued his own position in conflict at the expense of others'' concerns.
+        His unilateral decisions during Italian campaign, marginalisation of Bernadotte
+        and Directory oversight, dismissal of collective judgment in favor of personal
+        vision, and refusal to negotiate meaningfully with Tsar Alexander I all reflect
+        competing orientation [memory 7, 11, 17]. His address to Council of Five Hundred
+        showed competing under pressure—incoherent but assertively confrontational
+        rather than collaborative or accommodating [memory 15]. No evidence of collaborating
+        (would require genuine joint problem-solving with Directory, Tsar, or councils—not
+        demonstrated). No evidence of compromising (would require moderate assertion
+        and actual yielding—contradicts behavior). Avoiding absent (too assertive).
+        Accommodating absent (never yields to others'' legitimate concerns) [memory
+        16, 25].'
+      confidence: 0.86
+      source: extracted
+    sdi:
+      primary: red
+      evidence: 'Red (Assertive-Directing): Napoleon''s motivational core was action-oriented,
+        results-driven achievement. He pursued rapid promotion, tangible military
+        dominance, territorial control, and resource accumulation—all Red values [memory
+        0, 18, 19]. His impatience with process, contempt for collective oversight,
+        and willingness to manipulate systems to achieve objectives reflect Red''s
+        task-first orientation [memory 7, 25]. His risk-taking and escalation pattern
+        (each victory justifying larger gambits) demonstrates Red''s action bias and
+        outcome focus [memory 2]. Secondary Blue (Altruistic-Nurturing) minimal: While
+        he cultivated loyalty and affection from troops, this was instrumentalized
+        for control and followership rather than genuinely motivated by others'' welfare—closer
+        to Machiavellian loyalty engineering [memory 3, 5]. No Green (Analytic-Autonomizing):
+        Napoleon showed contempt for systematic oversight and established order—the
+        opposite of Green''s methodical autonomy [memory 25]. No Hub (Flexible-Cohering):
+        Never prioritized group cohesion or compromise over personal vision.'
+      confidence: 0.82
+      source: extracted
+    ampd:
+      callousness: 72
+      manipulativeness: 76
+      grandiosity: 84
+      deceitfulness: 68
+      attention_seeking: 79
+      hostility: 71
+      suspiciousness: 65
+      intimacy_avoidance: 58
+      emotional_lability: 64
+      anxiousness: 63
+      risk_taking: 75
+      impulsivity: 61
+      withdrawal: 32
+      evidence: 'Callousness (72): Systematically marginalised rivals; abandoned 30,000
+        troops in Egypt without emotional acknowledgment [memory 11, 18]. Demonstrated
+        indifference to psychological cost of Russian campaign on subordinates. Manipulativeness
+        (76): Constructed psychological contracts with troops; ignored oversight mechanisms;
+        orchestrated coups through narrative control and strategic positioning; suppressed
+        Lucien''s role while publicly benefiting from it [memory 7, 13, 16, 25]. Grandiosity
+        (84): Conviction of superior vision, need for world recognition to match self-perception,
+        self-mythologising, refusal to acknowledge failure, anchoring bias rooted
+        in past invincibility [memory 10, 16, 23, 24]. Deceitfulness (68): Rewrote
+        history of 18 Brumaire to erase incompetence; employed mythmaking through
+        narrative control; constructed idealized personal narrative at odds with reality
+        [memory 16, 23]. Attention-seeking (79): Obsessive cultivation of ''Le Petit
+        Caporal'' image; needed validation through visible military triumph; exhibited
+        pattern of risk-escalation to maintain external validation [memory 3, 2, 8].
+        Hostility (71): Contempt for authority; aggressive marginalisation of rivals;
+        confrontational challenge of established order [memory 7, 11, 25]. Suspiciousness
+        (65): Froze out Bernadotte preemptively; isolated from Paris oversight; hypersensitive
+        to perceived threats to authority [memory 11]. Intimacy-avoidance (58): Limited
+        evidence of deep emotional relationships; psychological contract with troops
+        was transactional; instrumentalized Lucien''s loyalty [memory 13, 16]. Emotional-lability
+        (64): Dependency on external validation created mood volatility; inability
+        to tolerate own failure; oscillation between invincibility conviction and
+        despair (Elba exile) [memory 2, 10, 23]. Anxiousness (63): Underlying anxiety
+        about superiority being challenged drove constant escalation; fears of being
+        revealed as inferior; compulsive need for new validation [memory 2, 10]. Risk-taking
+        (75): Repeated escalating gambles from Toulon through Russian campaign; psychological
+        addiction to risk-action-validation loop; catastrophic miscalculation in Russia
+        [memory 2, 9, 19]. Impulsivity (61): Moderate—strategic decisions were premeditated,
+        but emotional reactions to threat (marginalising Bernadotte, rewriting narratives)
+        showed impulsive defensiveness [memory 11, 16]. Withdrawal (32): Low—Napoleon
+        was extremely extraverted and socially engaged; never withdrew from conflict
+        or interaction.'
+      confidence: 0.78
+      source: extracted
+    attachment:
+      style: fearful-avoidant
+      anxiety: 0.72
+      avoidance: 0.64
+      evidence: 'Fearful-Avoidant attachment pattern with strong anxiety and moderate-to-high
+        avoidance: High Anxiety (0.72): Napoleon displayed intense dependency on external
+        validation, requiring repeated military victories to prove worth; driven by
+        deep anxiety about being revealed as ordinary or inferior; compulsive need
+        for recognition and world alignment with self-image [memory 10, 16, 17]. His
+        anxiety manifested as hypervigilance to rival threats (Bernadotte preemptively
+        frozen out) and hypersensitivity to perceived slights [memory 11]. The 1812
+        Russian campaign reveals anxiety-driven overreach—escalating risk-taking to
+        manage underlying doubt about invincibility. Moderate-High Avoidance (0.64):
+        Napoleon avoided genuine intimacy and interdependence; constructed transactional
+        psychological contracts rather than reciprocal relationships; instrumentalized
+        loyalty and affection [memory 5, 13]. His refusal to acknowledge Lucien''s
+        crucial role or his own incompetence at 18 Brumaire demonstrates avoidance
+        of authentic vulnerability and interdependence [memory 15, 16]. His abandonment
+        of Egyptian troops without explanation reflects avoidance-driven detachment
+        when situations threatened his autonomy or self-image [memory 18]. The fearful-avoidant
+        pattern explains the contradiction: desperate need for external validation
+        (anxiety) coupled with inability to form genuine reciprocal relationships
+        (avoidance). He needed proof of superiority from others but could not risk
+        true intimacy or acknowledgment of dependence on others'' efforts.'
+      confidence: 0.76
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        military_strategy: internal
+        political_power: internal
+        military_outcomes_early_career: internal
+        military_outcomes_russian_campaign: external_misattributed_as_internal
+        rival_suppression: internal
+        subordinate_loyalty: internal
+      evidence: 'General Locus of Control: Strongly Internal. Napoleon attributed
+        outcomes to his own decisions, vision, and superior judgment rather than to
+        external forces [memory 10]. He believed he controlled events through superior
+        strategy and willpower. Military Strategy (Internal): Explicitly pursued validation
+        through ''decisive action and tangible victory''; believed his judgment superior
+        to collective decision-making; orchestrated campaigns as expressions of personal
+        will [memory 1, 6, 7]. Political Power (Internal): Actively seized political
+        power rather than waiting for opportunities; orchestrated 18 Brumaire coup;
+        reversed power dynamics with Paris through strategic positioning [memory 15,
+        29, 30]. Early Military Outcomes (Internal): Attributed rapid promotion and
+        victories to his tactical genius, not luck or circumstance, despite evidence
+        of fortunate timing at Toulon [memory 0, 1]. Russian Campaign (Misattributed
+        External-as-Internal): Critical domain showing locus-of-control distortion.
+        Napoleon mechanically applied logic of past victories (Austerlitz template)
+        to Russia, anchored to past success [memory 24]. When reality contradicted
+        expectations (Tsar''s refusal, burning Moscow, army collapse), he initially
+        externalized blame (geography, Tsar''s unreasonableness) while maintaining
+        conviction in his superior judgment. This represents internal locus attribution
+        to past successes but resistance to updating when outcomes contradicted predictions—a
+        defensive distortion rather than pure external attribution [memory 17, 22].
+        Rival Suppression (Internal): Believed he could control rivals'' visibility
+        and power through strategic action; proactively neutralized Bernadotte rather
+        than leaving to chance [memory 11]. Subordinate Loyalty (Internal): Believed
+        his charisma and psychological contracts directly created loyalty; instrumentalized
+        affection as controllable outcome [memory 3, 5].'
+      confidence: 0.8
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    evidence: Napoleon's entire military career epitomizes the warrior archetype.
+      He demonstrated strategic brilliance across campaigns (Italian, Egyptian), disciplined
+      execution (mathematical precision at Toulon, systematic victories at Montenotte,
+      Lodi, Arcole, Rivoli), and unwavering mission focus on military dominance. He
+      transformed a demoralized army into an effective fighting force through sheer
+      determination and tenacity, commanding the Grande Armée of 600,000—the largest
+      European army ever assembled.
+    confidence: 0.95
+  - rank: 2
+    family: sovereign
+    sub_archetype: ruler
+    adjectives:
+    - commanding
+    - systemic
+    - order-creating
+    - decisive
+    - strategic
+    - powerful
+    evidence: Napoleon's trajectory from military officer to First Consul demonstrates
+      classic ruler archetype behavior. He orchestrated the Coup of 18 Brumaire to
+      seize political power, created and maintained systematic control over France,
+      made decisive strategic decisions (invading Russia, looting art, negotiating
+      treaties), and built order through authoritative command. His pursuit to 'Return
+      to France to restore order' and establish 'First Consul of France' reflects
+      the ruler's drive to create and maintain systems through concentrated power.
+    confidence: 0.93
+  - rank: 3
+    family: rebel
+    sub_archetype: gambler
+    adjectives:
+    - risk-embracing
+    - instinctive
+    - high-stakes
+    - bold
+    - decisive
+    - fearless
+    evidence: 'Napoleon''s psychological profile reveals a classic gambler: he maintained
+      ''escalating risk-taking through repeated successful gambles,'' exemplified
+      by ignoring Directory orders in Italy, abandoning his army in Egypt to return
+      to France, and the catastrophic 1812 Russian invasion based on overconfidence.
+      His formative feedback loop between ''risk, action, and validation'' shows he
+      was addicted to high-stakes decision-making. Each victory reinforced his belief
+      he could exceed the limits of prudence, culminating in increasingly reckless
+      military campaigns.'
+    confidence: 0.91
+  - rank: 4
+    family: creator
+    sub_archetype: visionary
+    adjectives:
+    - prophetic
+    - conceptual
+    - revolutionary
+    - far-sighted
+    - bold
+    evidence: Napoleon embodied visionary thinking through his conviction of 'superior
+      vision' and his pursuit to 'Prove superiority of personal vision over collective
+      judgment.' He saw opportunities others missed (L'Éguillette at Toulon, rapid
+      maneuver tactics in Italy) and reimagined European political architecture. His
+      'creation' of Le Petit Caporal mythology and self-mythologising demonstrate
+      his ability to imagine and construct alternative realities that transcended
+      current constraints.
+    confidence: 0.88
+  - rank: 5
+    family: jester
+    sub_archetype: shapeshifter
+    adjectives:
+    - adaptive
+    - context-reading
+    - fluid
+    - versatile
+    - elusive
+    evidence: Napoleon's psychological pattern of 'narrative construction' and 'self-mythologising'
+      reveals shapeshifter qualities. He rewritten historical events to match his
+      self-image (denying Lucien's role in 18 Brumaire), 'created and propagated idealized
+      personal narratives,' and employed 'mythmaking through narrative control.' His
+      ability to manipulate perception of events and shift his self-presentation based
+      on strategic needs reflects the shapeshifter's chameleonic adaptability.
+    confidence: 0.75
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: flexible
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: bold
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: competing
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - ENTJ (inferred from multiple historical-psychology sources) (Historical personality
+      typology communities commonly type Napoleon as ENTJ based on strategic vision
+      and commanding decisiveness. Current assessment aligns with ENTJ classification.)
+    - type-8 or type-3 (varies by source) (Some enneagram sources type Napoleon as
+      pure type-8 (Challenger), while others suggest type-3w8 (Achiever with 8-wing).
+      Current assessment identifies type-8w3, emphasizing control-orientation primary
+      with achievement secondary. Sources disagree on wing direction; current evidence-based
+      assessment supports type-8 core with 3-wing for achievement emphasis.)
+    - No formal published OCEAN assessment identified (Historical psychology literature
+      lacks standardized OCEAN typing for pre-modern subjects. Current assessment
+      derived entirely from biographical evidence of openness to innovation, conscientiousness
+      in execution, high extraversion, low agreeableness, and elevated neuroticism
+      related to validation dependency.)
+    - No formal published AMPD assessment identified (AMPD is contemporary framework
+      not applied historically. Current assessment based on biographical evidence
+      of narcissistic personality features (grandiosity, callousness, attention-seeking,
+      manipulativeness) and maladaptive patterns (validation-dependency, hostility,
+      risk-escalation).)
+    disagreements: []
+  inconsistencies:
+  - High OCEAN extraversion (0.81) conflicts with MBTI entj mapping to socialOrient=independent
+  situational_profiles:
+  - mode: flow
+    facet_deltas:
+      grandiosity: 25
+      attention-seeking: 20
+      risk-taking: 30
+      impulsivity: 15
+    evidence: During the Italian campaign (1796-97), Napoleon demonstrated peak tactical
+      engagement with 'mathematical precision' at Toulon and legendary victories at
+      Montenotte, Lodi, Arcole, and Rivoli. The Siege of Toulon established a 'formative
+      psychological feedback loop between risk-taking, decisive action, and tangible
+      validation' that became psychologically intoxicating. His personal leadership
+      at Lodi—leading a charge under fire—earned the affectionate nickname 'Le Petit
+      Caporal,' validating his grandiosity and attention-seeking. The Italian campaign
+      showed him systematically ignoring Directory orders and marginalizing their
+      commissioners, indicating elevated risk-taking and impulsivity in a state of
+      creative military mastery.
+  - mode: social_hierarchical
+    facet_deltas:
+      manipulativeness: 25
+      callousness: 20
+      deceitfulness: 20
+      grandiosity: 30
+      hostility: 15
+    evidence: During the Italian campaign, Napoleon 'ignored orders from the French
+      Directory in Paris, marginalised their commissioners, negotiated unauthorised
+      treaties,' demonstrating elevated manipulativeness and deceitfulness in hierarchical
+      relationships. When General Bernadotte displayed independent ambition and won
+      a minor engagement, Napoleon 'froze him out and reassigned him,' showing callousness
+      and hostility toward potential rivals. The campaign 'revealed Napoleon's contempt
+      for authority and his willingness to manipulate, ignore oversight, and act unilaterally.'
+      His reversal of the power hierarchy with Paris created 'a formative validation
+      of his superiority complex,' elevating grandiosity in hierarchical contexts.
+  - mode: social_competitive
+    facet_deltas:
+      suspiciousness: 25
+      hostility: 20
+      callousness: 20
+      manipulativeness: 15
+      grandiosity: 25
+    evidence: Napoleon systematically marginalized and eliminated rivals. When Bernadotte
+      won a minor engagement, Napoleon 'froze him out,' establishing a pattern where
+      suppressing rivals' visibility 'brought him satisfaction.' During the Coup of
+      18 Brumaire, he recast events to erase Lucien's crucial role in saving the coup,
+      never acknowledging his brother's agency and instead 'rewriting his narrative'—demonstrating
+      hostility, callousness, and manipulativeness in competitive contexts. His pursuit
+      to 'eliminate or marginalise potential rivals and threats' and 'prove superiority
+      of personal vision over collective judgment' shows elevated suspiciousness and
+      grandiosity in competitive situations.
+  - mode: stress
+    facet_deltas:
+      deceitfulness: 30
+      emotional-lability: 20
+      anxiousness: 15
+      impulsivity: 20
+      grandiosity: 20
+      risk-taking: -20
+    evidence: The 1812 Russian invasion catastrophe revealed stress-induced personality
+      shifts. Napoleon 'predicted a swift campaign ending in one or two decisive battles'
+      but faced the burning of Moscow and Tsar Alexander I's refusal to negotiate
+      on 14 September 1812. His 'reliance on past success at Austerlitz created a
+      critical cognitive blind spot'—he became 'trapped by anchoring bias, mechanically
+      applying the logic of Austerlitz to a fundamentally different situation.' Under
+      stress, his mind 'could not tolerate its own failure, replacing truth with versions
+      matching his self-image,' demonstrating elevated deceitfulness. The strategic
+      miscalculation and five-week paralysis in Moscow show increased anxiousness
+      and emotional-lability. His abandonment of 30,000 men in Egypt (1799) when fearing
+      displacement reveals impulsivity and anxiousness under institutional stress.
+      The paradox of elevated grandiosity even during catastrophe (maintaining 'infallibility'
+      narrative) alongside diminished risk-taking (entrapment rather than decisive
+      action) characterizes his stress response.

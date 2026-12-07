@@ -1,0 +1,878 @@
+type: current-state
+entries:
+- id: mood-0244
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.3
+  recent_context: 'Mood during 1994-1995 (Yule Ball era): Acute jealousy and social
+    anxiety dominate; Ron experiences intense emotional reactions to perceived romantic
+    slights (Hermione with Krum), indicating high arousal but low sense of control
+    or agency. Pleasure is muted by comparison-based inadequacy.'
+  timestamp: 1994-1995 (Yule Ball era)
+- id: mood-0245
+  mood:
+    pleasure: 0.25
+    arousal: 0.65
+    dominance: 0.25
+  recent_context: 'Mood during 1996-1997 (Sixth year and hiding): Prolonged stress
+    during the hiding period; Ron experiences fear, hunger, and the corrupting influence
+    of the locket Horcrux. Arousal remains elevated but shifts toward anxiety rather
+    than reactive anger. Dominance plummets as external circumstances constrain agency.'
+  timestamp: 1996-1997 (Sixth year and hiding)
+- id: mood-0246
+  mood:
+    pleasure: 0.15
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 1997-1998 (Horcrux hunt and tent period): Peak psychological
+    distress: isolation, resource scarcity, the Horcrux''s psychological influence,
+    and unresolved romantic tension with Hermione. Ron abandons the group, indicating
+    complete loss of dominance; arousal is at maximum (threat-driven). Pleasure is
+    virtually absent.'
+  timestamp: 1997-1998 (Horcrux hunt and tent period)
+- id: mood-0247
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.55
+  recent_context: 'Mood during 1998 (Battle of Hogwarts): Action-oriented clarity;
+    Ron reunites with Harry and Hermione, restores sense of purpose and agency. The
+    kiss with Hermione provides relational validation. Arousal remains high but is
+    channelled toward concrete goals. Dominance recovers as Ron regains emotional
+    and tactical control.'
+  timestamp: 1998 (Battle of Hogwarts)
+- id: mood-0248
+  mood:
+    pleasure: 0.65
+    arousal: 0.4
+    dominance: 0.65
+  recent_context: 'Mood during 1998-present (Post-war partnership): Stability emerges
+    through marriage and family. Ron achieves functional partnership with Hermione;
+    pleasure increases through relational security. Arousal normalizes as existential
+    threats recede. Dominance stabilizes as Ron integrates emotional articulation
+    and builds intentional family structure.'
+  timestamp: 1998-present (Post-war partnership)
+- id: mood-0249
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 1991-1996 (Hogwarts years 1-5): Adolescence marked
+    by increasing recognition of threat (Voldemort''s return), deepening friendships
+    (Hermione, Ron), but also social elevation and the burden of fame. Moments of
+    safety and belonging interrupted by repeated danger.'
+  timestamp: 1991-1996 (Hogwarts years 1-5)
+- id: mood-0250
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 1996-1997 (Seventh year/hiding): Constant vigilance,
+    hunger, cold, and isolation in the tent. Loss of institutional shelter (Hogwarts)
+    and adult guidance (Dumbledore dead). Relationships strained by proximity and
+    the locket''s psychological warfare. High stress, low control, minimal comfort.'
+  timestamp: 1996-1997 (Seventh year/hiding)
+- id: mood-0251
+  mood:
+    pleasure: 0.4
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during 1997-1998 (Battle of Hogwarts and aftermath): Acute
+    danger, but on familiar ground (Hogwarts). Purpose crystallises into direct confrontation.
+    Loss of allies (Dobby, others) but also resolution and return to dominance through
+    sacrifice. Post-war: survivor''s complexity—victory without joy.'
+  timestamp: 1997-1998 (Battle of Hogwarts and aftermath)
+- id: mood-0252
+  mood:
+    pleasure: 0.6
+    arousal: 0.65
+    dominance: 0.7
+  recent_context: 'Mood during 1991-1996 (Hogwarts early years): High intellectual
+    engagement and belonging through achievement; social friction from peers; controlled
+    confidence offset by perfectionism and need to prove worth.'
+  timestamp: 1991-1996 (Hogwarts early years)
+- id: mood-0253
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.5
+  recent_context: 'Mood during 1996-1997 (Sixth year and war approach): Sustained
+    anxiety about approaching conflict; emotional turbulence from Ron''s relationship;
+    hypervigilance and preparation mode; intellectual control deteriorating under
+    emotional pressure.'
+  timestamp: 1996-1997 (Sixth year and war approach)
+- id: mood-0254
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.65
+  recent_context: 'Mood during 1997-1998 (Horcrux hunt and final conflict): Extreme
+    stress, isolation, continuous danger; emotional and physical exhaustion; grief
+    integrated into action; dominance reasserts through strategic necessity and moral
+    clarity.'
+  timestamp: 1997-1998 (Horcrux hunt and final conflict)
+- id: mood-0255
+  mood:
+    pleasure: 0.7
+    arousal: 0.45
+    dominance: 0.8
+  recent_context: 'Mood during 1998-onwards (Post-war): Recognition of achievement
+    and legitimacy secured; reduced existential threat; capacity for emotional processing
+    and relationship stability; earned confidence replacing defensive superiority.'
+  timestamp: 1998-onwards (Post-war)
+- id: mood-0256
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 1980-1991 (childhood, pre-Hogwarts): Supportive, stable
+    Muggle household; parents facilitating magical education; comfortable in role
+    as dentists and guardians, unaware of the wizarding world''s demands'
+  timestamp: 1980-1991 (childhood, pre-Hogwarts)
+- id: mood-0257
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 1991-1996 (Hogwarts years 1-5): Growing emotional distance
+    as Hermione becomes embedded in wizarding world; parents increasingly peripheral
+    to their daughter''s life; awareness of mounting dangers without full understanding'
+  timestamp: 1991-1996 (Hogwarts years 1-5)
+- id: mood-0258
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 1997 (the memory modification crisis): Acute psychological
+    rupture; parents unaware of the act performed upon them; Hermione making irrevocable
+    choice; profound isolation and sacrifice masquerading as protection'
+  timestamp: 1997 (the memory modification crisis)
+- id: mood-0259
+  mood:
+    pleasure: 0.1
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 1997-1998 (post-modification, during war): Parents
+    effectively deceased in Hermione''s psychological reality; existing in Australia
+    with false identity; no capacity to intervene or understand their daughter''s
+    danger'
+  timestamp: 1997-1998 (post-modification, during war)
+- id: mood-0260
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 1998+ (memory restoration and after): Reunion achieved;
+    memories restored but the gap remains unbridgeable; parents now aware of what
+    was done to them and what their daughter endured; relationship fundamentally altered
+    by the forced forgetting'
+  timestamp: 1998+ (memory restoration and after)
+- id: mood-0261
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Pre-Hogwarts (age 0-11): Hermione experiences involuntary
+    magical phenomena with no framework for understanding them. She feels isolated,
+    afraid, and ''wrong.'' High arousal from uncontrolled events; low dominance from
+    inability to predict or control her own abilities; moderate pleasure from intellectual
+    pursuits (reading) as refuge.'
+  timestamp: Pre-Hogwarts (age 0-11)
+- id: mood-0262
+  mood:
+    pleasure: 0.9
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during Hogwarts letter arrival (age 11, brief moment): The
+    letter reframes Hermione''s ''wrongness'' as giftedness. Moment of profound validation
+    and permission. Arousal peaks with excitement; pleasure spikes with belonging;
+    dominance rises as external authority validates her identity. This is the turning
+    point.'
+  timestamp: Hogwarts letter arrival (age 11, brief moment)
+- id: mood-0263
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Early Hogwarts transition (age 11, departure): Hermione
+    is too excited about magical world to fully process the separation from parents.
+    She channels anxiety into academic preparation—reading, memorising, achieving
+    control through knowledge. This becomes her baseline coping mode: when uncertain,
+    become expert.'
+  timestamp: Early Hogwarts transition (age 11, departure)
+- id: mood-0264
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during Established at Hogwarts (ongoing from age 11+): In
+    the magical world where her abilities are validated, Hermione experiences sustained
+    high pleasure and high dominance through academic mastery. Arousal remains moderate—the
+    initial shock of discovery is replaced by focused intensity. This period consolidates
+    her identity as ''gifted student'' rather than ''wrong child.'''
+  timestamp: Established at Hogwarts (ongoing from age 11+)
+- id: mood-0265
+  mood:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 1991-1992 (First year arrival): Hermione''s initial
+    euphoria at discovering a place where her intellectual intensity is normalized;
+    high excitement mixed with social uncertainty and initial isolation.'
+  timestamp: 1991-1992 (First year arrival)
+- id: mood-0266
+  mood:
+    pleasure: 0.7
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1992-1995 (Early years): Established academic superiority
+    and friendship; Hogwarts as validating space where intellect and moral concern
+    are cultivated, though social friction persists.'
+  timestamp: 1992-1995 (Early years)
+- id: mood-0267
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 1995-1996 (Yule Ball / Umbridge year): Increased social
+    recognition mixed with deep moral distress at institutional corruption and hidden
+    slavery; Hogwarts revealed as morally compromised, spurring resistance.'
+  timestamp: 1995-1996 (Yule Ball / Umbridge year)
+- id: mood-0268
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during 1996-1998 (War period): Hogwarts as active conflict
+    zone; Hermione''s dominance through organized resistance (D.A., later war efforts)
+    counters severe diminishment of pleasure and security.'
+  timestamp: 1996-1998 (War period)
+- id: mood-0269
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 1998+ (Return for N.E.W.T.s): Reclamation of Hogwarts
+    as educational and peaceful space; solitary completion of ambitions in a liberated
+    institution, bittersweet nostalgia mixed with purposeful closure.'
+  timestamp: 1998+ (Return for N.E.W.T.s)
+- id: mood-0270
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Early School Years (Age 11-13): New friendships form
+    amid constant social comparison. High energy and excitement about belonging, but
+    persistent low-level anxiety about his status relative to Harry and Hermione.
+    Quick defensive reactions mask deeper inadequacy.'
+  timestamp: Early School Years (Age 11-13)
+- id: mood-0271
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during Mid School Years (Age 14-15): Acute worth insecurity
+    peaks. Social situations trigger defensiveness. The mockery incident (8) reflects
+    high arousal anxiety and attempt to regain dominance through verbal strikes. Vulnerable
+    but trying to mask it.'
+  timestamp: Mid School Years (Age 14-15)
+- id: mood-0272
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during Crisis Period—Horcrux Hunt (Age 17-18): Extreme stress
+    and isolation. The departure reflects maximum arousal (fear, doubt, desperation)
+    with near-zero sense of agency or worth. Horcrux influence may amplify baseline
+    insecurity into crisis state.'
+  timestamp: Crisis Period—Horcrux Hunt (Age 17-18)
+- id: mood-0273
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during Post-Crisis Reconnection (Age 18+): After being needed
+    and proven reliable, pleasure and dominance stabilize. Still carries underlying
+    arousal (the insecurity doesn''t disappear), but it becomes manageable within
+    the context of proven loyalty and reciprocated trust.'
+  timestamp: Post-Crisis Reconnection (Age 18+)
+- id: mood-0274
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.7
+  recent_context: 'Mood during early-discovery-phase (Hogwarts): Moral outrage at
+    injustice, energised by certainty about what is right, high agency in attempting
+    intervention'
+  timestamp: early-discovery-phase (Hogwarts)
+- id: mood-0275
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during s-p-e-w-campaign-phase: Sustained purposeful activity,
+    but tension between intent and house-elf resistance—arousal remains high but satisfaction
+    low'
+  timestamp: s-p-e-w-campaign-phase
+- id: mood-0276
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during post-hogwarts-reflection-phase: Growing ambivalence
+    about paternalism itself; reduced dominance as agency becomes more constrained
+    by recognition of others'' autonomy'
+  timestamp: post-hogwarts-reflection-phase
+- id: mood-0277
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 1995-1996 (Umbridge era): Suppressed by institutional
+    authority; maintaining composure and strategic restraint despite provocation;
+    continued subtle influence'
+  timestamp: 1995-1996 (Umbridge era)
+- id: mood-0278
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 1996-1997 (sixth year, pre-death): Increasingly withdrawn
+    and absent; burdened by knowledge of Horcrux mission; managing physical decline
+    while grooming successor consciousness'
+  timestamp: 1996-1997 (sixth year, pre-death)
+- id: mood-0279
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during At Astronomy Tower (death): Moment of vulnerability
+    and betrayal; interaction with Snape representing culmination of long-held secrets
+    and tragic necessity'
+  timestamp: At Astronomy Tower (death)
+- id: mood-0280
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during pre-Hogwarts (childhood): Anticipatory excitement about
+    magical world discovery, tempered by anxiety about belonging and social acceptance
+    in an unfamiliar cultural system.'
+  timestamp: pre-Hogwarts (childhood)
+- id: mood-0281
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during early-Hogwarts (years 1-3): High engagement with wizarding
+    knowledge systems; moderate social friction; growing awareness of the Muggle-wizarding
+    divide creates subtle underlying tension.'
+  timestamp: early-Hogwarts (years 1-3)
+- id: mood-0282
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during mid-to-late-Hogwarts (years 4-7): Increased emotional
+    investment in wizarding world affairs (politics, war, justice); parental visits
+    become awkward and emotionally draining; sense of divided loyalty intensifies.'
+  timestamp: mid-to-late-Hogwarts (years 4-7)
+- id: mood-0283
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.1
+  recent_context: 'Mood during early-childhood-to-11: Orphaned, neglected by Dursleys,
+    isolated from magical world; low agency, high distress'
+  timestamp: early-childhood-to-11
+- id: mood-0284
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 11-15: Hogwarts introduces belonging and purpose, but
+    volatile—celebrity status, recurring danger, impulsive responses to threats'
+  timestamp: 11-15
+- id: mood-0285
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 15-17: Horcrux Hunt: high stress, increasing agency/leadership,
+    betrayal by authority, emotional dependence on peer relationships intensifies'
+  timestamp: 15-17
+- id: mood-0286
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during post-war: Survival and vindication; agency reclaimed;
+    able to choose path forward rather than react to externally-imposed threats'
+  timestamp: post-war
+- id: mood-0287
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during post-Dumbledore-death-to-hunt-initiation: Acute grief,
+    rapid cognitive mobilisation, sense of urgency and responsibility. High arousal
+    reflects adrenaline-driven planning; low pleasure reflects loss; moderate dominance
+    reflects uncertainty about capacity to succeed despite determination.'
+  timestamp: post-Dumbledore-death-to-hunt-initiation
+- id: mood-0288
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during during-horcrux-hunt-active-phase: Sustained tension
+    punctuated by moments of agency. Increased dominance reflects growing competence
+    and collaborative power; high arousal reflects continued threat/danger; low-moderate
+    pleasure reflects absence of safety despite progress.'
+  timestamp: during-horcrux-hunt-active-phase
+- id: mood-0289
+  mood:
+    pleasure: 0.75
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during as-sanctuary: Hogwarts at its core function: a place
+    of safety, learning, and magical community for those who belong to the wizarding
+    world'
+  timestamp: as-sanctuary
+- id: mood-0290
+  mood:
+    pleasure: 0.5
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during for-mixed-heritage-students: The experience of Muggle-born
+    and half-blood students who feel the tension between their origin families and
+    their new identity; oscillation between belonging and alienation'
+  timestamp: for-mixed-heritage-students
+- id: mood-0291
+  mood:
+    pleasure: 0.35
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during as-isolating-force: The progressive estrangement of
+    students from non-magical families with each passing term; institutional separation
+    that becomes existential'
+  timestamp: as-isolating-force
+- id: mood-0292
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during pre-manipulation-awareness: Secure institutional environment,
+    trusted authority figures, implicit faith in leadership. Psychological safety
+    sufficient to engage openly with mentors.'
+  timestamp: pre-manipulation-awareness
+- id: mood-0293
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during manipulation-revelation: Acute cognitive dissonance
+    between internalized mentor-ideal and evidence of instrumental use. High arousal
+    from betrayal; low dominance as agency is re-evaluated.'
+  timestamp: manipulation-revelation
+- id: mood-0294
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during post-reframing: Maintained institutional engagement
+    despite compromised trust. Reframed manipulation as paternalistic disappointment
+    rather than systematic abuse. Partial restoration of equilibrium.'
+  timestamp: post-reframing
+- id: mood-0295
+  mood:
+    pleasure: 0.35
+    arousal: 0.75
+    dominance: 0.4
+  recent_context: 'Mood during hiding-period: The tent as shelter oscillates between
+    refuge (moments of connection, shared meals, planning) and prison (paranoia from
+    Horcrux influence, constant danger, monotony). Pleasure derives from human connection
+    despite deprivation; arousal from sustained threat; dominance low due to external
+    control and internal corruption.'
+  timestamp: hiding-period
+- id: mood-0296
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during tent-hiding-phase: Constant movement, hunted status,
+    Horcrux presence induces hypervigilance and learned helplessness; small domestic
+    rituals (Hermione''s labor) provide minimal pleasure; group is dominated by external
+    threat and internal corruption'
+  timestamp: tent-hiding-phase
+- id: mood-0297
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during During possession/influence (worn by Ron): Constant
+    amplification of negative emotions—hunger becomes desperation, fear becomes paranoia,
+    jealousy becomes consuming resentment. The locket generates high emotional activation
+    but strips agency and positive affect.'
+  timestamp: During possession/influence (worn by Ron)
+- id: mood-0298
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during Pre-activation (inert object): Dormant power; aesthetic
+    object bearing latent threat. Presence noted but contained—a loaded threat that
+    hasn''t yet detonated.'
+  timestamp: Pre-activation (inert object)
+- id: mood-0299
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Post-destruction: Relief and loss intertwined. The
+    group''s vulnerability is exposed once the external scapegoat for their fracture
+    is removed, forcing confrontation with damage already inflicted.'
+  timestamp: Post-destruction
+- id: mood-0300
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during S.P.E.W. founding and initial campaign: Moral outrage
+    at discovered injustice paired with energetic activism; low dominance reflects
+    powerlessness against institutional resistance and peer dismissal'
+  timestamp: S.P.E.W. founding and initial campaign
+- id: mood-0301
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during Realisation of paternalistic contradiction: Dissonance
+    between noble intent and harmful method; sustained concern without control or
+    social power; shift toward reflective humility'
+  timestamp: Realisation of paternalistic contradiction
+- id: mood-0302
+  mood:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.0
+  recent_context: 'Mood during pre-consciousness (magical binding era): Bound to service,
+    purpose-driven through magical compulsion, existing in a state of enforced contentment
+    and obedience'
+  timestamp: pre-consciousness (magical binding era)
+- id: mood-0303
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during post-consciousness (exposure to emancipation discourse):
+    Confronted with contradiction between internalized purpose and external assertions
+    of oppression; experiencing cognitive dissonance without agency to resolve it'
+  timestamp: post-consciousness (exposure to emancipation discourse)
+- id: mood-0304
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during early-formation (formative learning phase): Knowledge
+    acquisition generates genuine pleasure and intellectual arousal, but dominance
+    is conditional—dependent on external validation of mastery and belonging through
+    achievement.'
+  timestamp: early-formation (formative learning phase)
+- id: mood-0305
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during library-refuge phase (anxiety management): Within epistemic
+    domain, high dominance and control; arousal lowered through retreat into structured
+    knowledge systems. Pleasure diminished by instrumental nature of learning—knowledge
+    as anxiolytic rather than intrinsic joy.'
+  timestamp: library-refuge phase (anxiety management)
+- id: mood-0306
+  mood:
+    pleasure: 0.65
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during maturation phase (seven-year evolution): Integration
+    of textbook knowledge with experiential wisdom; increased intrinsic pleasure in
+    learning itself. Dominance grows as knowledge becomes less about external proof,
+    more about genuine understanding and agency.'
+  timestamp: maturation phase (seven-year evolution)
+- id: mood-0307
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Pre-quest (early awareness of Horcruxes): Discovery
+    of Horcrux concept creates anxiety and sense of overwhelming odds; characters
+    feel powerless against an enemy with fragmented immortality.'
+  timestamp: Pre-quest (early awareness of Horcruxes)
+- id: mood-0308
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Active quest phase (hunt and destroy): Purposeful action
+    elevates mood despite danger; each destruction provides small victories and sense
+    of agency; interpersonal tensions from sustained hardship present.'
+  timestamp: Active quest phase (hunt and destroy)
+- id: mood-0309
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.6
+  recent_context: 'Mood during Final convergence (approach to war): Quest nears completion;
+    heightened tension as the goal visibly contributes to war readiness; sense of
+    momentum tempered by awareness of sacrifice required.'
+  timestamp: Final convergence (approach to war)
+- id: mood-0310
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during Pre-hunt (Year 6): Goal intellectually understood but
+    not yet pursued; anxiety about Voldemort''s power; uncertainty about method'
+  timestamp: Pre-hunt (Year 6)
+- id: mood-0311
+  mood:
+    pleasure: 0.1
+    arousal: 0.9
+    dominance: 0.2
+  recent_context: 'Mood during Active hunt (Year 7): Constant danger, resource scarcity,
+    repeated failures to locate/destroy; emotional exhaustion from hiding; interpersonal
+    tension'
+  timestamp: Active hunt (Year 7)
+- id: mood-0312
+  mood:
+    pleasure: 0.3
+    arousal: 0.95
+    dominance: 0.4
+  recent_context: 'Mood during Crisis points (Horcrux discoveries): Brief surges of
+    purpose and progress; followed by realization of vast remaining work; oscillation
+    between hope and despair'
+  timestamp: Crisis points (Horcrux discoveries)
+- id: mood-0313
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during pre-Hogwarts (Muggle childhood): Secure in Muggle environment;
+    books and learning provide comfort and achievement; parents'' professional success
+    model internalized'
+  timestamp: pre-Hogwarts (Muggle childhood)
+- id: mood-0314
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during early Hogwarts (age 11-13): High anxiety about Muggle-born
+    status; hypervigilance regarding peer acceptance; aggressive overachievement to
+    compensate; awareness of prejudice'
+  timestamp: early Hogwarts (age 11-13)
+- id: mood-0315
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during mid-Hogwarts (age 14-16): Growing confidence in intellectual
+    authority; Muggle background increasingly framed as advantage (rational thinking);
+    defensive pride solidifying'
+  timestamp: mid-Hogwarts (age 14-16)
+- id: mood-0316
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during late Hogwarts (age 17+): Integrated identity; Muggle
+    world values (rule of law, information access, equality) now explicitly defended
+    against wizarding conservatism; activist orientation'
+  timestamp: late Hogwarts (age 17+)
+- id: mood-0317
+  mood:
+    pleasure: 0.85
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during moment-of-receipt: Receiving confirmation of magical
+    identity from an authority figure; excitement and wonder at newfound belonging,
+    but subordinate to the professor''s explanation and institutional authority'
+  timestamp: moment-of-receipt
+- id: mood-0318
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during post-receipt-reflection: Integration of new identity;
+    the letter enables agency (witch status) while remaining an artifact of an institution
+    that defines her'
+  timestamp: post-receipt-reflection
+- id: mood-0319
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during S.P.E.W. founding and early operation: High moral arousal
+    and conviction driving organizational activity; moderate pleasure from principled
+    action and emerging sense of agency; elevated dominance as Hermione exerts will
+    to reshape social structures, tempered by resistance from intended beneficiaries'
+  timestamp: S.P.E.W. founding and early operation
+- id: mood-0320
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during S.P.E.W. ongoing operations (sustained phase): Moderate
+    pleasure from incremental progress and organizational identity; sustained (not
+    peak) arousal as ongoing injustice requires continued advocacy; stable dominance
+    reflecting institutionalized rather than revolutionary power—the organization
+    becomes a vehicle rather than a surge of personal will'
+  timestamp: S.P.E.W. ongoing operations (sustained phase)
+- id: mood-0321
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.75
+  recent_context: 'Mood during During Triwizard Tournament: High status as celebrated
+    athlete and tournament champion; pursuit of Hermione suggests confidence and positive
+    affect, though unaware of interpersonal consequences.'
+  timestamp: During Triwizard Tournament
+- id: mood-0322
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during Yule Ball / Post-Yule Ball: Outward confidence in attending
+    with Hermione, but potentially dampened pleasure as social friction emerges; dominance
+    slightly reduced by realisation of unintended conflict.'
+  timestamp: Yule Ball / Post-Yule Ball
+- id: mood-0323
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during S.P.E.W. founding and early campaign: Moral conviction
+    driving action; high engagement and sense of righteous purpose, but limited consideration
+    of counterargument or alternative perspectives'
+  timestamp: S.P.E.W. founding and early campaign
+- id: mood-0324
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Encounter with house-elf resistance: Frustration and
+    dissonance as the campaign faced unexpected resistance from those it aimed to
+    help; arousal sustained by conflict, but dominance and pleasure diminished by
+    loss of control over narrative'
+  timestamp: Encounter with house-elf resistance
+- id: mood-0325
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Yule Ball event: High-arousal social occasion marked
+    by conflicting emotions: excitement/anxiety about formal event, underlying romantic
+    tension, and status consciousness (Bulgarian Quidditch star presence). Low dominance
+    reflects how the event exposed vulnerability and lack of control over others''
+    emotional responses.'
+  timestamp: Yule Ball event
+- id: mood-0326
+  mood:
+    pleasure: 0.2
+    arousal: 0.85
+    dominance: 0.3
+  recent_context: 'Mood during Post-slur experience (after memory 94): Acute threat
+    to identity; mobilization toward defensive excellence; recognition of powerlessness
+    against systemic devaluation'
+  timestamp: Post-slur experience (after memory 94)
+- id: mood-0327
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.65
+  recent_context: 'Mood during During individual achievement phase (memory 95 era):
+    Goal-directed focus; validation through accomplishment; partial recovery of agency;
+    underlying tension about sufficiency'
+  timestamp: During individual achievement phase (memory 95 era)
+- id: mood-0328
+  mood:
+    pleasure: 0.35
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Post-realization phase (after memory 96): Disillusionment
+    with individual-merit strategy; recognition of systemic futility; mobilization
+    toward structural resistance'
+  timestamp: Post-realization phase (after memory 96)
+- id: mood-0329
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 1997-2007 (publication arc): Series establishes canonical
+    authority and global reach; each release generates high engagement and cultural
+    saturation. The entity (as cultural product) exerts strong narrative control over
+    reader experience.'
+  timestamp: 1997-2007 (publication arc)
+- id: mood-0330
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 2007-2024 (post-completion, fan-extension era): Fixed
+    canonical text; cultural influence persists but narrative control diffuses into
+    fan interpretations, prequels, stage plays, and secondary canons. The entity becomes
+    a reference point rather than an active narrative force.'
+  timestamp: 2007-2024 (post-completion, fan-extension era)
+- id: mood-0331
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during library-use-pattern: Within the library environment:
+    high satisfaction from mastery and knowledge-seeking, low physiological activation
+    (calm focus), high sense of agency and control over information and outcomes'
+  timestamp: library-use-pattern
+- id: mood-0332
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during pre-library-retreat: During anxiety or confusion: emotional
+    discomfort, heightened activation, low sense of control—triggering the motivation
+    to retreat to the library'
+  timestamp: pre-library-retreat
+- id: mood-0333
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during resistance-operational: During active coordination
+    of resistance: high cognitive engagement, controlled anxiety, sense of agency
+    through enabling others'' actions. Satisfaction tempered by constant danger awareness.'
+  timestamp: resistance-operational
+- id: mood-0334
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during resistance-planning: During strategic planning and
+    security protocol development: intellectual engagement high, sense of competence
+    and control, but underlying tension from systemic threat.'
+  timestamp: resistance-planning
+- id: mood-0335
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Ministry suppression phase: High tension from institutional
+    opposition; low pleasure due to systemic barriers; low dominance reflecting powerlessness
+    against state apparatus; sustained arousal from active resistance work'
+  timestamp: Ministry suppression phase
+- id: mood-0336
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Underground network establishment: Moderate pleasure
+    from collective agency and solidarity; sustained arousal from operational risk;
+    emerging sense of dominance through organized counter-power'
+  timestamp: Underground network establishment

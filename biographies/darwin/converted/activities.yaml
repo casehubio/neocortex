@@ -1,0 +1,302 @@
+type: activity
+entries:
+- id: activity-religious-tension
+  name: religious tension
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.2
+  valid_from: '1831'
+  valid_until: '1836'
+  date: 1831-1836
+  place_ref: captain's cabin
+  participants:
+  - entity_ref: Charles Darwin
+  - entity_ref: Robert FitzRoy
+- id: activity-geological-studies
+  name: geological studies
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1831'
+  date: 1831-1836
+  participants:
+  - entity_ref: Charles Darwin
+  place_ref: captain's cabin
+- id: activity-robert-darwin-s-death
+  name: Robert Darwin's death
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '1848-11-13'
+  activity_type: death event
+  date: '1848-11-13'
+  associations:
+  - entity_ref: psychosomatic illness pattern
+    edge_type: resulted-in
+    confidence: null
+- id: activity-pigeons-domestic-selection-breeding
+  name: pigeons (domestic selection breeding)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1850~
+  activity_type: experimental breeding and study
+  date: 1850~
+  place_ref: Down House
+  associations:
+  - entity_ref: fantail pigeons
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: pouter pigeons
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: tumbler pigeons
+    edge_type: decomposes-into
+    confidence: null
+  - entity_ref: domestic selection
+    edge_type: exemplifies
+    confidence: null
+- id: activity-pigeon-fancy-hobby-culture
+  name: pigeon fancy (hobby culture)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.3
+  valid_from: 1850~
+  activity_type: cultural practice and community
+  date: 1850~
+- id: activity-water-cure
+  name: water cure
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1851-04
+  activity_type: hydrotherapy treatment
+  date: 1851-04-23~
+  place_ref: Sudbrook Park
+- id: activity-darwin-s-daily-routine
+  name: Darwin's daily routine
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: -0.5
+    dominance: 0.6
+  valid_from: 1842~
+  date: daily
+  place_ref: Down House
+  associations:
+  - entity_ref: Sustain daily disciplined work despite loss of intrinsic engagement
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Manage anxiety and psychosomatic illness through coping mechanisms
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Maximize intellectual productivity through efficient working methods
+    edge_type: contributes-to
+    confidence: null
+- id: activity-cold-water-treatments
+  name: Cold-water treatments
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.5
+    dominance: 0.4
+  valid_from: 1830~
+  associations:
+  - entity_ref: Exert psychological control over bodily processes through cold-water
+      treatments
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Manage anxiety and psychosomatic illness through coping mechanisms
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Placebo effect
+    edge_type: resulted-in
+    confidence: null
+- id: activity-social-engagements-and-dinner-parties
+  name: Social engagements and dinner parties
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.4
+  valid_from: 1840~
+  associations:
+  - entity_ref: Anxiety
+    edge_type: caused-by
+    confidence: null
+- id: activity-intellectual-work
+  name: Intellectual work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  valid_from: 1842~
+  associations:
+  - entity_ref: Sustain daily disciplined work despite loss of intrinsic engagement
+    edge_type: contributes-to
+    confidence: null
+- id: activity-crisis-of-priority
+  name: crisis of priority
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.95
+    dominance: -0.4
+  valid_from: 1858-06
+  valid_until: '1858-07-01'
+  date: 1858-06~1858-07
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: involves
+    confidence: null
+  - entity_ref: Alfred Russel Wallace
+    edge_type: involves
+    confidence: null
+- id: activity-joint-presentation-at-the-linnean-society
+  name: joint presentation at the Linnean Society
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: '1858-07-01'
+  date: '1858-07-01'
+  place_ref: the Linnean Society
+- id: activity-oxford-debate
+  name: Oxford debate
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.9
+    dominance: 0.5
+  valid_from: '1860-06-30'
+  activity_type: public debate
+  date: '1860-06-30'
+  place_ref: Oxford
+  associations:
+  - entity_ref: British Association for the Advancement of Science
+    edge_type: occasion
+    confidence: null
+  - entity_ref: Achieve public recognition without moral or religious controversy
+    edge_type: resulted-in
+    confidence: null
+- id: activity-anonymous-reviews-attack
+  name: anonymous reviews attack
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: 1859~
+  date: 1859~
+  associations:
+  - entity_ref: On the Origin of Species
+    edge_type: blocks
+    confidence: null
+- id: activity-government-pension-for-wallace
+  name: government pension for Wallace
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1879'
+  activity_type: financial support
+  date: 1879-1881
+  associations:
+  - entity_ref: William Ewart Gladstone
+    edge_type: enables
+    confidence: null
+  - entity_ref: Secure financial stability for Wallace through institutional support
+    edge_type: contributes-to
+    confidence: null
+- id: activity-darwin-wallace-correspondence
+  name: Darwin-Wallace correspondence
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '1858'
+  activity_type: scientific correspondence
+  associations:
+  - entity_ref: Linnean Society
+    edge_type: preceded-by
+    confidence: null
+- id: activity-vivisection
+  name: vivisection
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.2
+  valid_from: 1600~
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: opposed-by
+    confidence: null
+- id: activity-earthworm-experiments
+  name: Earthworm experiments
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.85
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 1870~
+  valid_until: '1881'
+  date: 1870s~1881
+  place_ref: Stonehenge
+  associations:
+  - entity_ref: Demonstrate that small cumulative processes produce grand effects
+      through humble organisms
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Childhood beetle collection
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: contradicts
+    confidence: null
+- id: activity-childhood-beetle-collection
+  name: Childhood beetle collection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1810~
+  valid_until: 1825~
+  place_ref: Shrewsbury
+  associations:
+  - entity_ref: Recapture the pure joy of childhood natural observation stripped of
+      philosophical burden
+    edge_type: inspired-by
+    confidence: null
+- id: activity-barnacle-research-period
+  name: Barnacle research period
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: 1846~
+  valid_until: 1854~
+  associations:
+  - entity_ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: exemplifies
+    confidence: null

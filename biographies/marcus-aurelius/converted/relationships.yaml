@@ -1,0 +1,1588 @@
+type: relationship
+entries:
+- id: person-fronto
+  name: Fronto
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 120~
+  valid_until: 166~
+  traits:
+  - Personable
+  properties:
+    role: correspondent
+    historical_significance: tutor and correspondent of Marcus Aurelius
+    lifecycle.born: 120~ (Roman Empire)
+    lifecycle.died: 166~ (Rome)
+    lifecycle.nonstandard.corresponded: 0130~ (With Marcus Aurelius)
+- id: person-cassius-dio
+  name: Cassius Dio
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 155~
+  valid_until: 235~
+  traits:
+  - Personable
+  properties:
+    role: historian
+    work: Roman History
+    nationality: Greek-Roman
+    lifecycle.born: 155~ (Nicaea, Bithynia)
+    lifecycle.died: 235~ (Bithynia or Rome)
+  associations:
+  - entity_ref: Roman History
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: championed
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: created-by
+    confidence: null
+- id: person-marcus-aurelius
+  name: Marcus Aurelius
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.7
+  valid_from: '121'
+  valid_until: '180'
+  traits:
+  - Personable
+  properties:
+    role: Roman Emperor, philosopher
+    birth_date: 121 CE
+    death_date: 180 CE
+    nationality: Roman
+    philosophy: Stoicism
+    lifecycle.born: 121-04-26 (Rome)
+    lifecycle.died: 180-03-17 (Vindobona (Vienna), on campaign)
+    lifecycle.nonstandard.became emperor: 161 (accession to throne)
+    lifecycle.nonstandard.married: 0145 (to Faustina the Younger, daughter of Antoninus
+      Pius)
+    lifecycle.nonstandard.served-as: 0145~ (quaestor, consul, senior magistracies)
+    lifecycle.nonstandard.began-reign: 0161 (Upon death of Antoninus Pius)
+  associations:
+  - entity_ref: Meditations
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Ta eis heauton
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Marcus Cornelius Fronto
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Cultivate patient, thoughtful, and modest character
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek genuine intellectual companionship and mentorship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve philosophical wisdom over rhetorical beauty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Attain radical inner freedom through mastery of judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop virtuous character through disciplined self-work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Antoninus Pius
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Marcus Cornelius Fronto
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Junius Rusticus
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Apollonius of Chalcedon
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Sextus of Chaeronea
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Alexander of Cotiaeum
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Italy
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Faustina the Younger
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Tiberius Aelius Aurelius
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Process and endure repeated loss of children
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop genuine emotional bond with Faustina despite arranged marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master military command despite lack of training
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve philosophical wisdom over rhetorical beauty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain philosophical integrity while fulfilling imperial duties
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain cordial but bounded relationship with Lucius Verus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prepare for primary ruling responsibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Antoninus's court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: gladiatorial games
+    edge_type: participated
+    confidence: null
+  - entity_ref: chariot races
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Manage empire with composure and equanimity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Share power equitably rather than concentrate authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Honor predecessor's adoption arrangement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political stability and secure imperial succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Fund plague relief without burdening taxpayers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice Stoic acceptance of death and grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain rational Stoic theology despite public religious expectations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Rome
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Master military command despite lack of training
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage chronic pain and illness to maintain function
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Share the burden of imperial rule with an equal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lead through moral example and honesty rather than charisma
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Apply philosophical method to practical military problems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Danube Frontier
+    edge_type: at
+    confidence: null
+  - entity_ref: Practice daily philosophical exercises to maintain conviction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept and internalize the impermanence of all things
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Act in accordance with the common good and cosmic reason (logos)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept and internalize the impermanence of all things
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prepare for disappointment by managing expectations of others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Distinguish between body and rational self to transcend physical deterioration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convince himself repeatedly of philosophical truths to maintain certainty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice daily philosophical exercises to maintain conviction
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convince himself repeatedly of philosophical truths to maintain certainty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend suffering through philosophical construction or accept suffering
+      without feeling it
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avidius Cassius
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Respond militarily to Cassius's rebellion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish a precedent of senatorial immunity from execution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish a precedent of senatorial immunity from execution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain philosophical integrity while fulfilling imperial duties
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate philosophical magnanimity in response to rebellion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Restore stability to eastern provinces following rebellion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Faustina the Younger
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Refuse remarriage to honor Faustina's irreplaceability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish charitable foundation supporting girls (Puellae Faustinianae)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain internal consistency between competing truths about Faustina
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Senate
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Stoic philosophy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain internal consistency between competing truths about Faustina
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect children from experiencing a stepmother
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Refuse remarriage to honor Faustina's irreplaceability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage grief through philosophical discipline and reframing loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Marcus's reign
+    edge_type: participated
+    confidence: null
+  - entity_ref: Imperial court of Antoninus
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Rome
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Lucius Aurelius Commodus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Instill philosophical discipline and administrative competence in
+      Commodus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Instill philosophical discipline and administrative competence in
+      Commodus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Instill philosophical discipline and administrative competence in
+      Commodus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile philosophical duty with paternal responsibility
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: morning exercise
+    edge_type: participated
+    confidence: null
+  - entity_ref: evening review
+    edge_type: participated
+    confidence: null
+  - entity_ref: Roman Empire
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: theriac
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master Stoic philosophical principles through daily practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional equanimity through cosmological perspective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Close the gap between ethical knowledge and virtuous action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Govern the Roman empire justly and competently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project authentic philosophical simplicity despite imperial pressures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Project authentic philosophical simplicity despite imperial pressures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage chronic pain and illness to maintain function
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Appear outwardly calm and composed as the philosopher-emperor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: philosopher-emperor role
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve emotional equanimity through cosmological perspective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate right action as the ultimate moral imperative
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Govern the Roman empire justly and competently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Expand moral treatment to all rational beings across boundaries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Expand moral treatment to all rational beings across boundaries
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Implement legal reforms improving status of vulnerable populations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile philosophical understanding with emotional reality
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage grief through philosophical discipline and reframing loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve most significant Roman territorial expansion since Trajan
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Complete military campaign regardless of personal cost
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Instill philosophical discipline and administrative competence in
+      Commodus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal discipline and endurance on the frontier
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve most significant Roman territorial expansion since Trajan
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Form his son to inherit philosophical values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resolve the empire's crisis and stabilize state security
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master Stoic philosophical principles through daily practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain public confidence in succession despite private doubts
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold truthfulness and virtue as supreme values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Uphold truthfulness and virtue as supreme values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lead soldiers through personal example and shared sacrifice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert personal suffering into universal teaching
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindobona
+    edge_type: at
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: participated
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Epictetus
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: inner citadel
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain inner rational self-governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional equanimity through cosmological perspective
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice virtue through wise use of power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain inner rational self-governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cultivate right action as the ultimate moral imperative
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Close the gap between ethical knowledge and virtuous action
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Danube Frontier
+    edge_type: at
+    confidence: null
+  - entity_ref: Adopt a cosmopolitan perspective in governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Adopt a cosmopolitan perspective in governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Adopt a cosmopolitan perspective in governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice virtue through wise use of power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pay daily attention to what matters
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept and internalize the impermanence of all things
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Form his son to inherit philosophical values
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Roman Empire
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Lucius Aurelius Commodus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Danube Frontier
+    edge_type: at
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: participated
+    confidence: null
+  - entity_ref: Antoninus Pius
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: premeditatio malorum
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Danube Frontier
+    edge_type: at
+    confidence: null
+  - entity_ref: attention
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: grief-induced philosophical weaponization
+    edge_type: employs-as-coping-strategy
+    confidence: null
+  - entity_ref: moral imprisonment
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: theriac use
+    edge_type: engaged-in
+    confidence: null
+  - entity_ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: pursues-but-constrained-by
+    confidence: null
+  - entity_ref: Self-correction through writing
+    edge_type: practices
+    confidence: null
+  - entity_ref: Integration paradox
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: confronts
+    confidence: null
+  - entity_ref: Interior radical honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: control distinction
+    edge_type: applies
+    confidence: null
+  - entity_ref: inner citadel
+    edge_type: maintains
+    confidence: null
+  - entity_ref: daily Stoic discipline
+    edge_type: practices
+    confidence: null
+  - entity_ref: knowing-doing gap
+    edge_type: contends-with
+    confidence: null
+  - entity_ref: Deathbed philosophical crucible
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: cordial-but-distant-co-rule-with
+    confidence: null
+  - entity_ref: Faustina the Younger
+    edge_type: refused-remarriage-after
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: wrote-from-frontier-exile
+    confidence: null
+  - entity_ref: Imperial absence from Rome
+    edge_type: causes-during-reign
+    confidence: null
+  - entity_ref: Crisis and tumult
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Danube Frontier
+    edge_type: stationed-at
+    confidence: null
+  - entity_ref: Germanic Invasion Crisis
+    edge_type: responded-to
+    confidence: null
+  - entity_ref: Contemplative-Military Paradox
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Cassius Dio
+    edge_type: faced-betrayal-from
+    confidence: null
+  - entity_ref: duty and obligation
+    edge_type: exemplifies-through-frontier-service
+    confidence: null
+  - entity_ref: Stoic practice of acceptance
+    edge_type: practices
+    confidence: null
+  - entity_ref: metacognitive anchoring
+    edge_type: practices
+    confidence: null
+  - entity_ref: judgment error scrutiny
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Imperial prerogative override of succession
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Principled emperor trustworthiness
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Senate
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: philosophically-engaged-with
+    confidence: null
+  - entity_ref: measured acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: self-perception versus external legacy gap
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Imperial legitimacy through visible sacrifice
+    edge_type: embodied
+    confidence: null
+  - entity_ref: Northern frontier conflicts
+    edge_type: managed
+    confidence: null
+  - entity_ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Philosopher-ruler paradox
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Transcendence of expedience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Impermanence as lived experience
+    edge_type: philosophy-grounded-in
+    confidence: null
+  - entity_ref: presence
+    edge_type: values-as-durable-possession
+    confidence: null
+  - entity_ref: calm focus
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Cognitive reframing of transience
+    edge_type: practices
+    confidence: null
+  - entity_ref: Existential vulnerability as philosophical anchor
+    edge_type: employs
+    confidence: null
+  - entity_ref: Intellectual clarity through impermanence
+    edge_type: generates
+    confidence: null
+  - entity_ref: Cognitive bifurcation in imperial philosophy
+    edge_type: experiences
+    confidence: null
+  - entity_ref: Rational assessment versus paternal hope
+    edge_type: experiences
+    confidence: null
+  - entity_ref: Cosmological detachment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Rational distance from suffering
+    edge_type: employs
+    confidence: null
+  - entity_ref: Duty-aligned contentment
+    edge_type: achieves
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Imperial Succession Plan
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Senate
+    edge_type: at
+    confidence: null
+  - entity_ref: duty and obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Roman Empire
+    edge_type: at
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Armenia
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Parthia
+    edge_type: participated
+    confidence: null
+  - entity_ref: Roman Empire
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Philosophical succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Tolerated mediocrity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve mastery of duty and stoic obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Reconstruct Marcus Aurelius's biography through chronological analysis
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: imperial succession
+    edge_type: pursues
+    confidence: null
+- id: person-birley-1987
+  name: Birley 1987
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 1930~
+  traits:
+  - Personable
+  properties:
+    role: modern scholar
+    work: Marcus Aurelius biography/scholarship
+    year: '1987'
+    lifecycle.published: 1987 (modern scholarship on Marcus Aurelius)
+  associations:
+  - entity_ref: Philosophical idealism vs. pragmatic administration (interpretive
+      tension)
+    edge_type: emphasizes-aspect-of
+    confidence: null
+- id: person-mclynn-2009
+  name: McLynn 2009
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: 1950~
+  traits:
+  - Personable
+  properties:
+    role: modern scholar
+    work: Marcus Aurelius biography/scholarship
+    year: '2009'
+    lifecycle.published: 2009 (modern scholarship on Marcus Aurelius)
+  associations:
+  - entity_ref: Philosophical idealism vs. pragmatic administration (interpretive
+      tension)
+    edge_type: emphasizes-aspect-of
+    confidence: null
+- id: person-hadot-1998
+  name: Hadot 1998
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1922~
+  valid_until: 2010~
+  traits:
+  - Personable
+  properties:
+    role: modern scholar
+    work: Stoicism and philosophy scholarship
+    year: '1998'
+    lifecycle.published: 1998 (philosophy and Stoicism scholarship)
+  associations:
+  - entity_ref: Philosophical idealism vs. pragmatic administration (interpretive
+      tension)
+    edge_type: emphasizes-aspect-of
+    confidence: null
+- id: person-marcus-annius-verus-grandfather
+  name: Marcus Annius Verus (grandfather)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: -0.3
+    dominance: 0.5
+  valid_from: 0070~
+  traits:
+  - Personable
+  properties:
+    birth_date: 0070~
+    death_date: 0140~
+    nationality: Roman
+    family: Annii Veri
+    role: senator, consul
+    occupation: imperial advisor, public official
+    lifecycle.nonstandard.elected-consul: 0105~ (served three times as consul)
+    lifecycle.nonstandard.advisor-to-hadrian: 0117~ (among the closest advisors to
+      Emperor Hadrian)
+  associations:
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Domitia Lucilla
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Annii Veri
+    edge_type: member-of
+    confidence: null
+  - entity_ref: Annii Veri
+    edge_type: member-of
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Roman Senate
+    edge_type: participated
+    confidence: null
+  - entity_ref: Roman Senate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: imperial selection
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Rome
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Achieve mastery of duty and stoic obligation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Suppress inner emotional life in service of public function
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political caution and power management
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political caution and power management
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Embody truthfulness and gravity as personal identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate imperial favor with caution and awareness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice austerity and reject luxury
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Honor paternal legacy through virtuous conduct
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mastery of duty and stoic obligation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: duty and obligation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Adoption of Marcus
+    edge_type: participated
+    confidence: null
+  - entity_ref: Apprenticeship of Marcus
+    edge_type: participated
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Epictetus
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Continue philosophical studies despite imperial obligations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid moral corruption and cruelty through self-mastery
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Continue philosophical studies despite imperial obligations
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional control and rational judgment under pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate twenty-three-year apprenticeship to emperorship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Palatine Hill
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marcomannic Wars
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Baetica
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Spain
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Psychological partitioning
+    edge_type: employs-coping-strategy
+    confidence: null
+  - entity_ref: Control through self-negation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emotional reliability paradox
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Emotional reliability paradox
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Emotional reliability paradox
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Imperial anxiety
+    edge_type: experiences
+    confidence: null
+  - entity_ref: Verissimus identity construction
+    edge_type: performs-identity
+    confidence: null
+  - entity_ref: Emotional containment through duty
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Emotional containment through duty
+    edge_type: learned-from
+    confidence: null
+  - entity_ref: Relational security via exemplary conduct
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Relational security via exemplary conduct
+    edge_type: internalized
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: served-under
+    confidence: null
+  - entity_ref: Succession correction mechanism
+    edge_type: outcome-of
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: duty and obligation
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Baetica
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: depicted-in
+    confidence: null
+- id: person-domitia-lucilla
+  name: Domitia Lucilla
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: -0.2
+    dominance: 0.3
+  valid_from: 0090~
+  traits:
+  - Personable
+  properties:
+    nationality: Roman
+    role: matron, household manager
+    occupation: mother, estate administrator
+    education: literate in Greek
+    wealth: substantial
+    lifecycle.nonstandard.managed-household: 0124~ (ran the household with quiet competence
+      after her husband's death)
+  associations:
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: parent-of
+    confidence: null
+- id: person-hadrian
+  name: Hadrian
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 1.0
+  valid_from: '0076'
+  valid_until: 0138
+  traits:
+  - Personable
+  properties:
+    birth_date: '0076'
+    death_date: 0138
+    nationality: Roman
+    role: Emperor of Rome
+    occupation: emperor, military commander
+    lifecycle.died: 0138-07-10 (Rome, after terminal illness)
+    lifecycle.nonstandard.noticed-marcus: 0130~ (Hadrian noticed the boy's gravity
+      and nicknamed him 'Verissimus')
+  associations:
+  - entity_ref: Imperial Succession Plan
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Lucius Ceionius Commodus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Palatine Hill
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Rome
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Lucius Ceionius Commodus
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Verissimus identity construction
+    edge_type: created-nickname
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: mentored-through-example
+    confidence: null
+  - entity_ref: Philosophical succession
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Imperial power paradox
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Senate validation process
+    edge_type: required-approval-from
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: championed
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: championed
+    confidence: null
+  - entity_ref: Senate
+    edge_type: at
+    confidence: null
+  - entity_ref: Imperial anxiety
+    edge_type: caused-by
+    confidence: null
+- id: person-titus-aurelius-antoninus
+  name: Titus Aurelius Antoninus
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.5
+  valid_from: 0149
+  valid_until: 0149~
+  traits:
+  - Personable
+  properties:
+    birth_name: Titus Aurelius Antoninus
+    role: senator, adopted heir to Hadrian, future emperor
+    occupation: senator
+    character: mild, competent, no particular ambition
+    lifecycle.born: 0149 (as twin son)
+    lifecycle.died: 0149~ (infancy)
+    lifecycle.nonstandard.adopted: 0136 (By Hadrian as successor, with condition to
+      adopt Marcus and Lucius Verus)
+    lifecycle.nonstandard.became_emperor: 0138-07-10 (Upon Hadrian's death)
+  associations:
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: subjected-to-succession-plan
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: obligated-to-adopt
+    confidence: null
+  - entity_ref: duty and obligation
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Suppress inner emotional life in service of public function
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Dynastic Continuity and Succession Obligation
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: Restraint and stability
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Equanimity
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: governance-template-provider
+    confidence: null
+- id: person-lucius-ceionius-commodus
+  name: Lucius Ceionius Commodus
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: '0136'
+  valid_until: '0138-01-01'
+  traits:
+  - Personable
+  properties:
+    role: first adopted heir to Hadrian
+    new_name: Lucius Aelius Caesar
+    character: charming, dissolute aristocrat
+    death_date: '0138-01-01'
+    competence: not especially competent, not especially serious, not especially well
+    lifecycle.died: 0138-01-01 (Before Hadrian, rendering succession plan void)
+    lifecycle.nonstandard.adopted: 0136 (By Hadrian, given name Lucius Aelius Caesar)
+  associations:
+  - entity_ref: Lucius Verus
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Marcus Annius Verus (grandfather)
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: child-of
+    confidence: null
+  - entity_ref: imperial selection
+    edge_type: failed-in
+    confidence: null
+  - entity_ref: Succession correction mechanism
+    edge_type: subject-of
+    confidence: null
+  - entity_ref: imperial selection
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Hadrian
+    edge_type: championed
+    confidence: null
+- id: person-lucius-verus
+  name: Lucius Verus
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.1
+    dominance: -0.5
+  valid_from: '0131'
+  traits:
+  - Personable
+  properties:
+    age_at_arrangement: '7'
+    role: secondary heir, son of Lucius Ceionius Commodus
+    status: insurance policy or burden
+    lifecycle.nonstandard.adopted: 0136 (To be adopted by Antoninus, as secondary
+      heir to Hadrian)
+    lifecycle.nonstandard.designated: 0145~ (co-heir with Marcus Aurelius)
+  associations:
+  - entity_ref: Antoninus's court
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain political stability and secure imperial succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avidius Cassius
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Statius Priscus
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Antioch
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Share the burden of imperial rule with an equal
+    edge_type: enables
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Armenia
+    edge_type: at
+    confidence: null
+  - entity_ref: Parthian Empire
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: eclipsed-by
+    confidence: null
+  - entity_ref: Relational identity paradox
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Tolerated mediocrity
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Shadow of authority
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: Paternal legitimacy seeking
+    edge_type: experiences
+    confidence: null
+  - entity_ref: Senate
+    edge_type: at
+    confidence: null
+  - entity_ref: Rome
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Armenia
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: exemplifies
+    confidence: null
+- id: person-epictetus
+  name: Epictetus
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 0050~
+  valid_until: 0135~
+  traits:
+  - Personable
+  properties:
+    role: Stoic philosopher
+    influence: Marcus was reading his works and understanding philosophy
+    lifecycle.born: 0050~ (Roman Empire)
+    lifecycle.died: 0135~ (Roman Empire)
+    lifecycle.nonstandard.influenced: 0136 (Marcus Annius Verus read his works)
+  associations:
+  - entity_ref: Attain radical inner freedom through mastery of judgment
+    edge_type: enables
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Junius Rusticus
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Internal sovereignty
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Practical philosophy
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Teaching through constraint
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Internal sovereignty
+    edge_type: created-by
+    confidence: null
+- id: person-faustina-the-younger
+  name: Faustina the Younger
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.2
+  valid_from: 0125~
+  valid_until: 0175~
+  traits:
+  - Personable
+  properties:
+    role: Roman Empress
+    father: Antoninus Pius
+    marital_status: married to Marcus Aurelius
+    children_count: at least fourteen
+    lifecycle.born: 0130~ (Roman Empire)
+    lifecycle.died: 0175~ (Provincial town, during military campaign)
+    lifecycle.nonstandard.married: 0145 (to Marcus Aurelius)
+  associations:
+  - entity_ref: Antoninus Pius
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Halala
+    edge_type: at
+    confidence: null
+  - entity_ref: Maintain presence and partnership with Marcus despite hardship and
+      danger
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and express grief authentically without philosophical reframing
+      (Faustina)
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Military campaign
+    edge_type: participated
+    confidence: null
+  - entity_ref: Marcus's reign
+    edge_type: participated
+    confidence: null
+  - entity_ref: Imperial court of Antoninus
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: valued-by
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: spouse-of
+    confidence: null
+  - entity_ref: Suppress inner emotional life in service of public function
+    edge_type: rejects
+    confidence: null
+  - entity_ref: Historia Augusta
+    edge_type: misrepresented-by
+    confidence: null
+  - entity_ref: Parthian Wars and Plague period
+    edge_type: experienced-during
+    confidence: null
+  - entity_ref: Embodied grief versus Stoic abstraction
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: contradicts
+    confidence: null
+- id: person-antoninus-pius
+  name: Antoninus Pius
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: -0.2
+    dominance: 0.6
+  valid_from: 0138
+  valid_until: '0161'
+  traits:
+  - Personable
+  properties:
+    role: Roman Emperor
+    daughter: Faustina the Younger
+    designated_heir: Marcus Aurelius
+    lifecycle.born: 0086~
+    lifecycle.died: '0161'
+    lifecycle.nonstandard.reigned: 0138~0161 (Roman Emperor)
+    lifecycle.nonstandard.began-reign: 0138
+  associations:
+  - entity_ref: Rome
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Lorium
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: parent-of
+    confidence: null
+- id: person-tiberius-aelius-aurelius
+  name: Tiberius Aelius Aurelius
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 0149
+  valid_until: 0149~
+  traits:
+  - Personable
+  properties:
+    role: son of Marcus Aurelius and Faustina
+    status: died in infancy
+    lifecycle.born: 0149 (as twin son)
+    lifecycle.died: 0149~ (infancy)
+- id: person-commodus
+  name: Commodus
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.13
+    arousal: 0.52
+    dominance: 0.08
+  traits:
+  - inadequate as successor (in Marcus's assessment)
+  - object of doubt and concern
+  - unfinished preparation as legacy concern
+  properties:
+    role: designated heir to Marcus Aurelius
+    relationship: son
+    significance: source of deep anxiety in Marcus's final years
+- id: person-twin-sons-of-titus-aurelius-antoninus
+  name: Twin Sons of Titus Aurelius Antoninus
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.65
+  traits:
+  - deceased
+  - imperial family
+  - catalyst for philosophical development
+  properties:
+    domain: family
+    relationship: biological children of Titus Aurelius Antoninus
+    death_period: c. 161 CE
+    significance: Their loss crystallized the tension between paternal love and imperial
+      duty
+  associations:
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: child-of
+    confidence: null
+- id: person-junius-rusticus
+  name: Junius Rusticus
+  properties:
+    role: Stoic philosopher
+    description: Old school Stoic philosopher, blunt and personally austere, who introduced
+      Marcus Aurelius to Epictetus's Discourses
+    philosophical_school: Stoicism
+    influence_on_marcus: Made the deepest intellectual mark; taught Marcus the awareness
+      that character required ongoing work and training
+  associations:
+  - entity_ref: Achieve philosophical wisdom over rhetorical beauty
+    edge_type: enables
+    confidence: null
+  - entity_ref: Attain radical inner freedom through mastery of judgment
+    edge_type: enables
+    confidence: null
+  - entity_ref: Develop virtuous character through disciplined self-work
+    edge_type: enables
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: taught-by
+    confidence: null
+- id: person-sextus-of-chaeronea
+  name: Sextus of Chaeronea
+  properties:
+    role: Philosopher and teacher
+    description: Grandson of Plutarch who taught Marcus Aurelius gentleness and tolerance
+      for human weakness
+    lineage: Grandson of Plutarch
+    teaching_focus: Stoic philosophy with emphasis on gentleness and human compassion
+  associations:
+  - entity_ref: Cultivate patient, thoughtful, and modest character
+    edge_type: enables
+    confidence: null
+  - entity_ref: Chaeronea
+    edge_type: located-in
+    confidence: null
+- id: person-apollonius-of-chalcedon
+  name: Apollonius of Chalcedon
+  properties:
+    role: Philosopher and teacher
+    description: Stoic philosopher who taught Marcus Aurelius Stoic ethics and the
+      discipline of equanimity
+    teaching_focus: Stoic ethics and equanimity
+    philosophical_school: Stoicism
+  associations:
+  - entity_ref: Cultivate patient, thoughtful, and modest character
+    edge_type: enables
+    confidence: null
+- id: person-alexander-of-cotiaeum
+  name: Alexander of Cotiaeum
+  properties:
+    role: Grammarian and teacher
+    description: Teacher who instructed Marcus Aurelius in grammar and instilled the
+      habit of precise expression
+    teaching_focus: Grammar and precise language
+    influence_on_marcus: Contributed to Marcus's emphasis on Master precise language
+      and expression
+  associations:
+  - entity_ref: Master precise language and expression
+    edge_type: enables
+    confidence: null
+- id: person-avidius-cassius
+  name: Avidius Cassius
+  properties:
+    role: Roman general under Lucius Verus
+    period: 2nd century CE
+    notable_actions: Commanded armies in Parthian Wars; largely conducted campaign
+      while Verus remained in Antioch
+  associations:
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Respond militarily to Cassius's rebellion
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Syria
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Restore stability to eastern provinces following rebellion
+    edge_type: lives-at
+    confidence: null
+- id: person-statius-priscus
+  name: Statius Priscus
+  properties:
+    role: Roman general under Lucius Verus
+    period: 2nd century CE
+    notable_actions: Commanded armies in Parthian Wars; conducted campaign while Verus
+      remained in Antioch
+  associations:
+  - entity_ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: pursues
+    confidence: null
+- id: person-plato
+  name: Plato
+  properties:
+    role: Ancient Greek philosopher
+    historical_period: Classical antiquity
+    significance: Originated the concept of philosopher-kings as ideal rulers
+    influence_on_marcus: Intellectual foundation for Marcus Aurelius's understanding
+      of philosophical governance
+  associations:
+  - entity_ref: Adopt a cosmopolitan perspective in governance
+    edge_type: inspired-by
+    confidence: null

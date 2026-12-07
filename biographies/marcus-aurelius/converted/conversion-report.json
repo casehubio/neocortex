@@ -1,0 +1,25 @@
+{
+  "nodes_mapped": 238,
+  "edges_mapped": 624,
+  "edges_specific": 79,
+  "edges_association": 545,
+  "edges_unattributable": 15,
+  "memories_mapped": 806,
+  "warnings": [
+    "Unknown subgraph_type: practice for node Self-correction through writing",
+    "Unknown subgraph_type: practice for node Repetitive habituation",
+    "Unknown subgraph_type: practice for node daily Stoic discipline",
+    "Unknown subgraph_type: condition for node Imperial absence from Rome",
+    "Unknown subgraph_type: condition for node Imperial cosmopolitan vulnerability",
+    "Unknown subgraph_type: philosophical_practice for node Stoic practice of acceptance",
+    "Unknown subgraph_type: philosophical_practice for node Philosophy as governance framework",
+    "Unknown subgraph_type: practice for node cognitive ritual of mastery",
+    "Unknown subgraph_type: practice for node judgment error scrutiny",
+    "Unknown subgraph_type: cognitive_system for node temporal bracketing cognitive loop",
+    "Unknown subgraph_type: psychological_state for node disciplinary mastery",
+    "Unknown subgraph_type: methodology for node source reliability assessment",
+    "Unknown subgraph_type: constraint for node historical record incompleteness",
+    "Unknown subgraph_type: psychological_state for node Intellectual clarity through impermanence",
+    "Unknown subgraph_type: psychological_state for node Paternal legitimacy seeking"
+  ]
+}

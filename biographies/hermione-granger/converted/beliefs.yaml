@@ -1,0 +1,416 @@
+type: belief
+entries:
+- id: concept-fictional-character
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  description: fictional character
+- id: concept-canonical-text
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1997'
+  description: canonical text
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: embodies
+    confidence: null
+- id: concept-muggles
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: -0.5
+  valid_from: '1979'
+  description: Muggles
+- id: concept-witch
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.4
+  valid_from: 1990~
+  description: witch
+- id: concept-magical-parentage
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1990~
+  description: magical parentage
+  associations:
+  - entity_ref: Belong in the wizarding community despite Muggle-born status
+    edge_type: contradicts
+    confidence: null
+- id: concept-the-gap-between-two-worlds
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '1991'
+  description: the gap between two worlds
+  associations:
+  - entity_ref: Maintain connection with Muggle parents despite worlds gap
+    edge_type: blocks
+    confidence: null
+- id: concept-house-elves
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 1994~
+  description: house-elves
+  associations:
+  - entity_ref: Hogwarts
+    edge_type: at
+    confidence: null
+  - entity_ref: paternalism
+    edge_type: subjected-to
+    confidence: null
+- id: concept-sleekeazy-s-hair-potion
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: -0.2
+  valid_from: 1994~
+  description: Sleekeazy's Hair Potion
+- id: concept-beauty-as-performance
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.5
+    dominance: -0.3
+  valid_from: 1994~
+  description: beauty as performance
+- id: concept-paternalism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.2
+  valid_from: 1994~
+  description: paternalism
+  associations:
+  - entity_ref: Society for the Promotion of Elfish Welfare (S.P.E.W.)
+    edge_type: contradicts
+    confidence: null
+- id: concept-horcrux
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: 1990~
+  description: Horcrux
+  associations:
+  - entity_ref: Ron
+    edge_type: at
+    confidence: null
+  - entity_ref: the tent
+    edge_type: located-in
+    confidence: null
+- id: concept-the-deathly-hallows
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1997~
+  description: the Deathly Hallows
+- id: concept-attachment-theory
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.0
+  description: Attachment theory
+- id: concept-justice
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.2
+  description: Justice
+- id: concept-intellectual-maturity
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.4
+  valid_from: 1991~
+  description: intellectual maturity
+  associations:
+  - entity_ref: Develop intellectual maturity integrating theory and experience
+    edge_type: influenced-by
+    confidence: null
+- id: concept-competence-connection-paradox
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: 1979~
+  description: competence-connection paradox
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: embodies
+    confidence: null
+- id: concept-textual-solution-bias
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.5
+  valid_from: 1979~
+  description: textual solution bias
+  associations:
+  - entity_ref: Develop intellectual maturity integrating theory and experience
+    edge_type: contradicts
+    confidence: null
+- id: concept-care-harm-foundation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: 1994~
+  description: care/harm foundation
+- id: concept-blood-prejudice
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: 1991~
+  description: blood prejudice
+  associations:
+  - entity_ref: blood purity
+    edge_type: exemplifies
+    confidence: null
+- id: concept-blood-purity
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: 1991~
+  description: blood purity
+  associations:
+  - entity_ref: Hermione Granger
+    edge_type: contradicts
+    confidence: null
+- id: concept-mudblood
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 0.95
+    dominance: -0.9
+  valid_from: 1992~
+  description: Mudblood
+- id: concept-theory-of-mind-failure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: 1994~
+  description: theory-of-mind failure
+  associations:
+  - entity_ref: paternalism
+    edge_type: concurrent-with
+    confidence: null
+- id: concept-individual-excellence-vs-systemic-change
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.0
+  valid_from: 1998~
+  description: individual excellence vs. systemic change
+  associations:
+  - entity_ref: blood prejudice
+    edge_type: contributes-to
+    confidence: null
+- id: concept-intellectualisation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.6
+  valid_from: 1991~
+  description: intellectualisation
+  associations:
+  - entity_ref: Avoid vulnerability and maintain emotional self-sufficiency
+    edge_type: enables
+    confidence: null
+- id: concept-sublimation
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1991~
+  description: sublimation
+  associations:
+  - entity_ref: Combat social injustice through organized activism
+    edge_type: enables
+    confidence: null
+  - entity_ref: Complete formal education with N.E.W.T.s
+    edge_type: enables
+    confidence: null
+- id: concept-reaction-formation
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: 1991~
+  description: reaction formation
+  associations:
+  - entity_ref: Secure Ron's romantic commitment
+    edge_type: blocks
+    confidence: null
+- id: concept-vulnerability-and-rejection-cycle
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: 1991~
+  valid_until: 1998~
+  description: vulnerability and rejection cycle
+- id: concept-theory-of-mind
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1998~
+  description: theory of mind
+- id: concept-emotional-logic
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  valid_from: 1998~
+  description: emotional logic
+- id: concept-institutional-behaviour
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  valid_from: 1990~
+  description: institutional behaviour
+- id: concept-competence-insecurity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: 0.4
+  valid_from: 1990~
+  description: competence insecurity
+- id: concept-worth-insecurity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: 0.1
+  valid_from: 1980~
+  description: worth insecurity
+- id: concept-manipulation-by-authority
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: -0.3
+  valid_from: 1990~
+  description: manipulation by authority
+- id: concept-knowledge-as-a-weapon-and-shield
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  valid_from: 1979~
+  description: Knowledge as a weapon and shield
+  associations:
+  - entity_ref: Earn social belonging and acceptance through competence
+    edge_type: enables
+    confidence: null
+- id: concept-fear-of-inadequacy-and-failure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: 1979~
+  description: Fear of inadequacy and failure
+  associations:
+  - entity_ref: Manage and mitigate existential fears through preparation
+    edge_type: motivates
+    confidence: null
+- id: concept-muggle-born-status
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: 1979~
+  description: Muggle-born status
+- id: concept-pure-blood-hierarchy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.6
+  valid_from: 1979~
+  description: Pure-blood hierarchy
+- id: concept-gender-disparity-female-devaluation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.7
+  valid_from: 1979~
+  description: Gender disparity (female devaluation)
+- id: concept-value-of-bookish-knowledge-vs-wand-work
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: 1979~
+  description: Value of bookish knowledge vs. wand-work
+  associations:
+  - entity_ref: Gender disparity (female devaluation)
+    edge_type: related-to
+    confidence: null
+- id: concept-moral-power-and-justice
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1979~
+  description: Moral power and justice
+- id: concept-private-cost-of-achievement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.7
+    dominance: -0.3
+  valid_from: 1979~
+  description: Private cost of achievement
+- id: concept-auror
+  description: Auror

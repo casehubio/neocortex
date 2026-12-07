@@ -1,0 +1,2528 @@
+type: current-state
+entries:
+- id: mood-0551
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during Pre-Stoic adoption (Marcus Aurelius, pre-139 CE): Youth
+    with philosophical curiosity but limited framework; exposed to multiple schools;
+    underlying anxiety about imperial expectation and loss'
+  timestamp: Pre-Stoic adoption (Marcus Aurelius, pre-139 CE)
+- id: mood-0552
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during Adoption and Stoic immersion (139-161 CE): Crisis of
+    identity upon adoption; intensive engagement with Epictetus and control distinction;
+    high arousal from internal conflict between duty and authenticity; emerging sense
+    of mastery through discipline'
+  timestamp: Adoption and Stoic immersion (139-161 CE)
+- id: mood-0553
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during Imperial rule and Danube Frontier (161-180 CE): Stoic
+    philosophy tested against material reality: war, plague, grief, betrayal; pleasure
+    suppressed but dominance strengthened through practiced equanimity; sustained
+    arousal from unresolved tensions between ideal and actual'
+  timestamp: Imperial rule and Danube Frontier (161-180 CE)
+- id: mood-0554
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during Meditations composition (170-180 CE): Reflective integration
+    of lived Stoicism; shift from crisis-driven practice to deliberate self-correction;
+    pleasure minimal but stable; dominance maintained through intellectual mastery
+    of contradiction'
+  timestamp: Meditations composition (170-180 CE)
+- id: mood-0555
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 121-124 (infancy to age 3): Secure early childhood
+    in wealthy household; father present but impression vague. Normal infant contentment
+    punctuated by lack of strong paternal imprint.'
+  timestamp: 121-124 (infancy to age 3)
+- id: mood-0556
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 124-137 (age 3 to 16, grandfather''s household): Serious,
+    self-directed child in orderly but emotionally restrained environment. Grandfather
+    as anchor; self-discipline as path to security. Loss internalized as lesson in
+    duty over emotion.'
+  timestamp: 124-137 (age 3 to 16, grandfather's household)
+- id: mood-0557
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 137-138 (age 16, adoption and Hadrian''s palace): Acute
+    imperial anxiety. Identity fractured between private philosophical self and performed
+    ''Verissimus'' heir. High arousal from both honor and existential threat. Low
+    dominance—subject to Hadrian''s will and imperial machinery.'
+  timestamp: 137-138 (age 16, adoption and Hadrian's palace)
+- id: mood-0558
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 138-161 (age 17 to 40, apprenticeship under Antoninus
+    Pius): Psychological limbo: neither free nor in power. Pleasure suppressed through
+    austerity and self-negation. Arousal moderate but chronic—sustained vigilance.
+    Dominance low; relational security pursued through exemplary conduct rather than
+    authority.'
+  timestamp: 138-161 (age 17 to 40, apprenticeship under Antoninus Pius)
+- id: mood-0559
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 161 onwards (assumption of imperial power): Duty actualized
+    but inner conflict remains. Greater dominance through authority, but arousal sustained
+    by awareness of imperial burden. Pleasure remains constrained by philosophical
+    conviction that it is incompatible with virtuous rule.'
+  timestamp: 161 onwards (assumption of imperial power)
+- id: mood-0560
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 140-150 (early composition, pre-plague): Early writings
+    show Marcus establishing philosophical discipline amidst intellectual confidence
+    and imperial expectation; gratitude for Faustina''s presence; emerging awareness
+    of impermanence but not yet tested by catastrophic loss.'
+  timestamp: 140-150 (early composition, pre-plague)
+- id: mood-0561
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 150-170 (plague years, child deaths): Acute grief and
+    cognitive urgency. Marcus processes fourteen child deaths through reframing exercises.
+    High arousal from unresolved tension between feeling loss and philosophically
+    correcting that feeling as ''judgment.'' Low dominance—mortality asserts dominion
+    over him.'
+  timestamp: 150-170 (plague years, child deaths)
+- id: mood-0562
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 170-180 (Danube Frontier, late composition): Philosophical
+    mastery achieved but existentially hollow. Marcus recognizes he ''fought for things
+    he was unsure mattered.'' Meditations becomes evening discipline and morning anticipation—a
+    container for the unresolved gap between duty and doubt. Calm focus achieved through
+    habituation, not conviction.'
+  timestamp: 170-180 (Danube Frontier, late composition)
+- id: mood-0563
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 117-125 CE (Early Reign - Consolidation): Secure grip
+    on power after military campaigns, initiating grand architectural projects (Pantheon
+    construction begins ~120), establishing personal authority through visible monuments
+    and Senate relations.'
+  timestamp: 117-125 CE (Early Reign - Consolidation)
+- id: mood-0564
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.95
+  recent_context: 'Mood during 125-130 CE (Mid Reign - Apotheosis): Zenith of active
+    reign—major monuments nearing completion, extensive provincial tours consolidating
+    imperial presence, philosophical influence at peak, little succession anxiety
+    (Verissimus nickname bestowed ~128).'
+  timestamp: 125-130 CE (Mid Reign - Apotheosis)
+- id: mood-0565
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 130-135 CE (Succession Crisis Begins): Initial succession
+    plan fails (Lucius Aelius Caeser proves incompetent/dissolute), forcing Hadrian
+    to recalibrate strategy; physical symptoms emerge; anxiety about legacy intensifies.'
+  timestamp: 130-135 CE (Succession Crisis Begins)
+- id: mood-0566
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 135-138 CE (Final Years - Decline & Deathbed Mentorship):
+    Severe physical suffering, loss of motor control, deliberate psychological withdrawal
+    from direct governance; shift to indirect influence through carefully choreographed
+    succession naming; dominance shifts to symbolic and mentorship channels.'
+  timestamp: 135-138 CE (Final Years - Decline & Deathbed Mentorship)
+- id: mood-0567
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 140-161 CE (Anticipatory Phase): Designated as heir
+    by Hadrian''s succession plan; living in Antoninus''s court alongside Marcus Aurelius;
+    awareness of elevated status but subordinate position to adoptive brother; formative
+    experiences marked by institutional validation and familial distance'
+  timestamp: 140-161 CE (Anticipatory Phase)
+- id: mood-0568
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 161-165 CE (Early Co-reign): Elevated to co-emperor
+    status by Marcus Aurelius; administrative responsibilities increasing; cordial
+    but distant relationship with Marcus maintained; Senate adapting to dual leadership;
+    period of tentative authority and collaborative uncertainty'
+  timestamp: 161-165 CE (Early Co-reign)
+- id: mood-0569
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 165-169 CE (Parthian Campaign and Plague): Dispatched
+    east to command against Parthian invasion; campaign succeeds but credit flows
+    to generals; Antonine Plague ravaging empire; living in shadow of military responsibility
+    without commensurate recognition; existential test providing momentary autonomy
+    before mortality intrudes'
+  timestamp: 165-169 CE (Parthian Campaign and Plague)
+- id: mood-0570
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during 169 CE (Terminal Phase): Death by stroke while travelling
+    with Marcus; plague still active; legacy incomplete; end of relational identity
+    paradox through cessation rather than resolution'
+  timestamp: 169 CE (Terminal Phase)
+- id: mood-0571
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 145-161 (Antoninus Pius reign): Relative stability
+    of her father''s quiet reign; politically arranged but warming marriage to Marcus;
+    early fertility (multiple children born); sheltered imperial court environment
+    with established protocols and lower external threat'
+  timestamp: 145-161 (Antoninus Pius reign)
+- id: mood-0572
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 161-166 (Early reign, Parthian Wars onset): Transition
+    from domestic comfort to military campaigns; visible affection from Marcus deepening;
+    first major losses of children; exposure to war zones and plague early warnings;
+    active choice to accompany Marcus despite danger'
+  timestamp: 161-166 (Early reign, Parthian Wars onset)
+- id: mood-0573
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.2
+  recent_context: 'Mood during 166-180 (Plague years, later reign): Cascading child
+    mortality (at least 14 total); endemic plague; sustained military campaigns in
+    hostile territories; authentic grief expression without philosophical buffer;
+    aging amid prolonged crisis; awareness of historical misrepresentation'
+  timestamp: 166-180 (Plague years, later reign)
+- id: mood-0574
+  mood:
+    pleasure: 0.0
+    arousal: 0.6
+    dominance: 0.0
+  recent_context: 'Mood during Post-death legacy (historiography): Character systematically
+    maligned by Historia Augusta; actual agency and authenticity obscured; powerless
+    to defend reputation; Marcus''s devotion the only counterweight to defamation;
+    historical erasure compounds loss'
+  timestamp: Post-death legacy (historiography)
+- id: mood-0575
+  mood:
+    pleasure: 0.35
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during 138-145 CE (early reign—consolidation phase): Newly
+    elevated to emperor following Hadrian''s death; managing succession anxieties
+    and institutional consolidation. High dominance reflecting imperial authority;
+    low pleasure suggesting dutiful restraint rather than satisfaction.'
+  timestamp: 138-145 CE (early reign—consolidation phase)
+- id: mood-0576
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 145-155 CE (mid-reign—peak stability): Reign characterized
+    by orderly governance and prosperous consolidation. Minimal arousal reflects peaceful
+    conditions; pleasure remains muted, suggesting emotional suppression as institutional
+    norm.'
+  timestamp: 145-155 CE (mid-reign—peak stability)
+- id: mood-0577
+  mood:
+    pleasure: 0.25
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during 155-161 CE (late reign—personal loss and transition):
+    Twin sons'' deaths (c.161) represent acute personal grief channeled into institutional
+    continuity. Arousal elevated by succession anxiety; pleasure further diminished
+    as personal and dynastic identities converge in final years.'
+  timestamp: 155-161 CE (late reign—personal loss and transition)
+- id: mood-0578
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 121-138 (Hadrian''s reign): Rome radiates as stable
+    intellectual capital. Hadrian''s presence is active; virtue is recognized and
+    cultivated. Marcus enters as a child into a city at the zenith of directed imperial
+    attention.'
+  timestamp: 121-138 (Hadrian's reign)
+- id: mood-0579
+  mood:
+    pleasure: 0.75
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during 138-161 (Antoninus Pius reign): Rome consolidates into
+    orderly prosperity. Administrative stability dominates; succession is clarified.
+    The city functions as seat of institutional continuity rather than creative ferment.'
+  timestamp: 138-161 (Antoninus Pius reign)
+- id: mood-0580
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 161-165 (Early co-reign, pre-plague): Rome adapts to
+    dual leadership. Latent tension as two emperors share authority; administrative
+    complexity increases. The city is still present center of power.'
+  timestamp: 161-165 (Early co-reign, pre-plague)
+- id: mood-0581
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 165-169 (Antonine Plague): Rome''s mortality exposed.
+    Plague flows through trade networks. The city loses agency; it is afflicted rather
+    than commanding. Vulnerability dominates the emotional register.'
+  timestamp: 165-169 (Antonine Plague)
+- id: mood-0582
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 169-180 (Marcus absent, managing frontier): Rome becomes
+    distant administrative center. Governance occurs without the emperor''s physical
+    presence. The city is functionally displaced from the locus of power and moral
+    authority.'
+  timestamp: 169-180 (Marcus absent, managing frontier)
+- id: mood-0583
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 180+ (Commodus regime): Rome witnesses collapse of
+    Aurelius ideals. Commodus''s immediate abandonment of frontier campaigns and unprincipled
+    peace-making signal the city''s loss of coherence as site of virtue. Rome becomes
+    seat of arbitrary power rather than imperial reason.'
+  timestamp: 180+ (Commodus regime)
+- id: mood-0584
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 161-177 CE (Commodus''s youth as heir-apparent): Athletic,
+    impulsive, fascinated by spectacle; elevated early but constrained by father''s
+    authority and expectations; caught between attraction to gladiatorial entertainment
+    and duty to Stoic discipline'
+  timestamp: 161-177 CE (Commodus's youth as heir-apparent)
+- id: mood-0585
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 169-177 CE (Marcus Aurelius''s intensified training
+    on Danubian frontier): Commodus resisting military discipline and philosophical
+    instruction; experiencing sustained pressure to conform to values he did not share;
+    resentful of constraint and boredom with duty'
+  timestamp: 169-177 CE (Marcus Aurelius's intensified training on Danubian frontier)
+- id: mood-0586
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.9
+  recent_context: 'Mood during 180 CE (Marcus Aurelius''s final days and Commodus''s
+    succession): Commodus suddenly liberated from paternal constraint; relief and
+    exhilaration at unchecked power; immediate abandonment of military campaign and
+    embrace of hedonistic imperial life'
+  timestamp: 180 CE (Marcus Aurelius's final days and Commodus's succession)
+- id: mood-0587
+  mood:
+    pleasure: 0.8
+    arousal: 0.7
+    dominance: 0.9
+  recent_context: 'Mood during 180-192 CE (Commodus''s post-succession reign): Unrestrained
+    gratification through gladiatorial combat, spectacle, and autocratic power; systematic
+    dismantling of paternal reforms; high dominance but increasing instability and
+    paranoia as power breeds isolation'
+  timestamp: 180-192 CE (Commodus's post-succession reign)
+- id: mood-0588
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during 60-90 CE (enslaved years): Physical bondage, vulnerability
+    to master''s will, constant threat; yet high arousal from active resistance through
+    philosophical practice and internal assertion against external powerlessness.'
+  timestamp: 60-90 CE (enslaved years)
+- id: mood-0589
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 90-110 CE (teaching years at Nicopolis): Intellectual
+    authority and autonomy as a teacher; pleasure from witnessing students grasp liberation
+    through philosophy; dominance through shaping minds and transmitting practical
+    wisdom; maintained high arousal through rigorous pedagogical engagement.'
+  timestamp: 90-110 CE (teaching years at Nicopolis)
+- id: mood-0590
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 120-137 (pre-Hadrian service): Established household
+    authority, training young Marcus, internal family structure; moderate emotional
+    engagement, sustained focus on duty and discipline, secure position within Annii
+    Veri social standing.'
+  timestamp: 120-137 (pre-Hadrian service)
+- id: mood-0591
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 137-145 (Hadrian service, peak political influence):
+    Active collaboration with Hadrian, Senate prominence, exemplary conduct generating
+    social recognition; elevated activation from political engagement, high perceived
+    control and status, constrained emotional expression.'
+  timestamp: 137-145 (Hadrian service, peak political influence)
+- id: mood-0592
+  mood:
+    pleasure: 0.45
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during Post-137 (elder years, legacy phase): Diminished active
+    political role, focus on household governance and philosophical transmission to
+    grandsons; stable, contained emotional state, sustained sense of authority through
+    influence on younger generation, reduced external stimulation.'
+  timestamp: Post-137 (elder years, legacy phase)
+- id: mood-0593
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 130-136 CE (Initial Planning Phase): Hadrian actively
+    designs succession strategy amid physical decline; high strategic engagement but
+    awareness of mortality; dominant assertion of will tempered by health anxiety.
+    Senate participation indicates formal control, yet underlying institutional resistance
+    creates tension.'
+  timestamp: 130-136 CE (Initial Planning Phase)
+- id: mood-0594
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 136-138 CE (Lucius Aelius Ceionius Commodus Designation):
+    Hadrian''s choice increasingly appears miscalculated; Lucius experiences paradoxical
+    burden of designation despite inadequacy; institutional doubt accumulates. High
+    arousal reflects active correction-seeking; dominance declining as Senate resistance
+    strengthens and succession plan requires revision.'
+  timestamp: 136-138 CE (Lucius Aelius Ceionius Commodus Designation)
+- id: mood-0595
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 138-161 CE (Execution & Institutional Scrutiny Phase):
+    Adoption of Marcus Aurelius and Lucius Verus represents corrected succession;
+    institutional legitimacy restored through dual appointment. Moderate pleasure
+    reflects stabilization; arousal sustained by ongoing governance demands; dominance
+    restored through Senate collaboration rather than unilateral will.'
+  timestamp: 138-161 CE (Execution & Institutional Scrutiny Phase)
+- id: mood-0596
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 161-180 CE (Co-Rule & Philosophical Tension Phase):
+    Marcus Aurelius executes succession plan while experiencing sustained cognitive
+    dissonance between philosophical ideals and dynastic role. Moderate pleasure reflects
+    duty-bound acceptance; reduced arousal as role becomes internalized; dominance
+    moderated by shared authority with Lucius Verus and institutional constraints.'
+  timestamp: 161-180 CE (Co-Rule & Philosophical Tension Phase)
+- id: mood-0597
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 120-140 (adolescence and philosophical formation):
+    Duty experienced as inherited constraint under Hadrian''s succession planning;
+    grandfather''s modeling created obligation without explicit instruction; underlying
+    uncertainty about identity beneath imposed trajectory'
+  timestamp: 120-140 (adolescence and philosophical formation)
+- id: mood-0598
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during 140-161 (philosophical study and early imperial service):
+    Duty began to transform into chosen practice through philosophical study; increasing
+    theoretical integration of obligation with reason; dominance rising as imperial
+    succession became inevitable'
+  timestamp: 140-161 (philosophical study and early imperial service)
+- id: mood-0599
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 161-166 (early reign, pre-crisis): Duty fully embodied
+    as philosophical principle; high arousal from reconciling theoretical philosophy
+    with imperial governance; dominance elevated by absolute authority but constrained
+    by Stoic detachment demands'
+  timestamp: 161-166 (early reign, pre-crisis)
+- id: mood-0600
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 166-180 (Danube frontier, existential pressure): Duty
+    transformed into existential practice under continuous military/plague crisis;
+    pleasure collapsed by sustained suffering; arousal maximized by threat to both
+    empire and philosophical equanimity; dominance paradoxically decreased despite
+    absolute authority—constrained by inability to control outcomes'
+  timestamp: 166-180 (Danube frontier, existential pressure)
+- id: mood-0601
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 120-140 (adolescence: philosophical formation): Philosophy
+    emerges amid inherited duty and Hadrian''s autocratic shadow; uncertain but intellectually
+    engaged. The pursuit offers possibility amid constraint.'
+  timestamp: '120-140 (adolescence: philosophical formation)'
+- id: mood-0602
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 140-161 (young adulthood: philosophical integration
+    under Antoninus): Philosophy begins to resolve structural contradictions between
+    authority and virtue. Meditations and practice stabilise the paradox of power;
+    moderate satisfaction emerges.'
+  timestamp: '140-161 (young adulthood: philosophical integration under Antoninus)'
+- id: mood-0603
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 161-180 (imperial rule: philosophy as governance):
+    Philosophy sustains equanimity under existential pressure of empire. Rational
+    control is high; pleasure remains moderate—philosophy prevents despair but not
+    flourishing.'
+  timestamp: '161-180 (imperial rule: philosophy as governance)'
+- id: mood-0604
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during conceptual-instantiation: Impermanence as a philosophical
+    principle generates liberatory affect: the pleasure of release from illusion,
+    moderate arousal from confronting mortality, and high dominance through mastery
+    of this framework as a tool for living.'
+  timestamp: conceptual-instantiation
+- id: mood-0605
+  mood:
+    pleasure: 0.8
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during meditative-integration: When impermanence shifts from
+    intellectual assent to embodied practice (via Meditations), affect becomes tranquil
+    yet empowered: low arousal (acceptance rather than agitation), sustained pleasure
+    (freedom from fear), moderate-high dominance (agency through alignment).'
+  timestamp: meditative-integration
+- id: mood-0606
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 120-136 CE (Pre-designation): Rising prominence through
+    Hadrian''s favour; elevated status and opportunity without yet bearing ultimate
+    responsibility. Relatively stable contentment.'
+  timestamp: 120-136 CE (Pre-designation)
+- id: mood-0607
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 136-138 CE (Designated heir, pre-succession): High
+    tension and paradoxical burden: chosen but inadequate, visible but ineffectual.
+    Acute awareness of expectations exceeding capacities. Institutional pressure mounting.'
+  timestamp: 136-138 CE (Designated heir, pre-succession)
+- id: mood-0608
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 138-161 CE (Post-succession, actual reign period):
+    Structural irrelevance despite nominal position. Real power flows through Titus
+    Aurelius Antoninus and succession mechanisms. Institutional sentiment gradually
+    corrects course around him.'
+  timestamp: 138-161 CE (Post-succession, actual reign period)
+- id: mood-0609
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 138-161 (Hadrian succession through Antoninus Pius):
+    Senate invested hope in Hadrian''s succession plan but faced mounting institutional
+    uncertainty as the designated heir proved unsuitable. Dominant feeling: anxious
+    anticipation with diminished agency.'
+  timestamp: 138-161 (Hadrian succession through Antoninus Pius)
+- id: mood-0610
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 161-166 (Marcus Aurelius accession and co-emperor elevation):
+    Initial succession uncertainty resolved by Marcus Aurelius''s immediate elevation
+    of Lucius Verus as co-emperor—an action that aligned with Senate preferences and
+    restored institutional confidence in the succession process.'
+  timestamp: 161-166 (Marcus Aurelius accession and co-emperor elevation)
+- id: mood-0611
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during 166-180 (Cassius rebellion and clemency period): Senate
+    witnessed Marcus Aurelius''s clemency toward the Cassius rebellion, reinforcing
+    the emperor''s collaborative posture. Pleasure derived from alignment of values,
+    but arousal remains moderate due to continued structural vulnerability.'
+  timestamp: 166-180 (Cassius rebellion and clemency period)
+- id: mood-0612
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 161-180 CE (Marcus Aurelius reign): High administrative
+    stress and military pressure; Stoic discipline maintained outward composure while
+    managing chronic institutional strain. The empire projected duty and restraint
+    rather than confidence or expansion.'
+  timestamp: 161-180 CE (Marcus Aurelius reign)
+- id: mood-0613
+  mood:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during Crisis years (170-180 CE): Persistent frontier conflicts
+    escalated existential anxiety. Personal virtue became the primary mechanism for
+    maintaining institutional coherence. Exhaustion was visible beneath the Stoic
+    facade.'
+  timestamp: Crisis years (170-180 CE)
+- id: mood-0614
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during daily-evening-review-state: During and immediately
+    after evening self-examination: moderate satisfaction from honest judgment scrutiny;
+    low agitation from accepting error; high sense of agency from deliberate metacognitive
+    control. The affective state reflects acceptance of imperfection paired with mastery
+    over the examination process itself.'
+  timestamp: daily-evening-review-state
+- id: mood-0615
+  mood:
+    pleasure: 0.5
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during post-review-integration: Following the closing of the
+    temporal bracketing loop: calm clarity from having converted daily experience
+    into philosophical knowledge; reduced uncertainty from systematic scrutiny; elevated
+    sense of control from operationalizing Stoic principles into daily discipline.'
+  timestamp: post-review-integration
+- id: mood-0616
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during morning-practice-phase: During deliberate rehearsal
+    of adversity; controlled negative affect paired with high sense of intentional
+    agency and preparedness'
+  timestamp: morning-practice-phase
+- id: mood-0617
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during post-anticipation-encounter-phase: When anticipated
+    difficulties materialize; emotional disturbance is diminished relative to unprepared
+    encounters, creating relative relief and sense of mastery'
+  timestamp: post-anticipation-encounter-phase
+- id: mood-0618
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during unprepared-adversity-phase: Hypothetical state without
+    premeditatio malorum; high emotional disturbance, vulnerability, reactive rather
+    than proactive positioning'
+  timestamp: unprepared-adversity-phase
+- id: mood-0619
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 166-168 CE (Initial Crisis): Confronting the Germanic
+    invasion crisis; Marcus''s initial mood was overwhelming confusion and anxiety
+    about an external threat he could not fully control or predict.'
+  timestamp: 166-168 CE (Initial Crisis)
+- id: mood-0620
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 170-176 CE (Mid-Campaign Crisis Management): Managing
+    simultaneous crises: military campaign, Cassius''s rebellion, disease spread.
+    High arousal from external threats, increasing dominance through infrastructural
+    control, but persistent low pleasure from burden and isolation.'
+  timestamp: 170-176 CE (Mid-Campaign Crisis Management)
+- id: mood-0621
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 177-180 CE (Final Years, Declining Health): Physical
+    decline, terminal illness, persistent external crisis. Arousal decreased as resignation
+    set in; dominance remained moderate through sustained leadership despite embodied
+    weakness; pleasure remained minimal throughout.'
+  timestamp: 177-180 CE (Final Years, Declining Health)
+- id: mood-0622
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during meditative-practice-continuous: The state of sustained
+    attention to present reality. Pleasure derives from clarity and alignment; arousal
+    remains moderate (focus without agitation); dominance reflects mastery of one''s
+    own perceptual field rather than external control.'
+  timestamp: meditative-practice-continuous
+- id: mood-0623
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during recognition-of-impermanence: The moment of confronting
+    transience. Lower pleasure (sobering recognition), elevated arousal (the existential
+    jolt of impermanence), moderate dominance (humbled by forces beyond control, yet
+    still capable of conscious choice).'
+  timestamp: recognition-of-impermanence
+- id: mood-0624
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during distraction-or-inattention: States of habituation or
+    absent presence. Low pleasure (disconnection from reality), suppressed arousal
+    (dull automaticity), low dominance (swept along by external events, unconscious
+    responsiveness).'
+  timestamp: distraction-or-inattention
+- id: mood-0625
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Marcus Aurelius in office (161-180 CE): High cognitive
+    engagement with philosophical principles; moderate satisfaction from virtuous
+    action; sustained arousal from managing competing governance demands; dominance
+    tempered by conscious self-restraint through Stoic discipline.'
+  timestamp: Marcus Aurelius in office (161-180 CE)
+- id: mood-0626
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during During Meditations composition: Lower hedonistic pleasure
+    (intentional ascetic framing); reduced arousal in private reflection; dominance
+    surrendered to reason and cosmological perspective; focus on acceptance rather
+    than control.'
+  timestamp: During Meditations composition
+- id: mood-0627
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during engagement-with-primary-sources: Active intellectual
+    work of source comparison, detection of contradictions between accounts, and methodological
+    refinement creates sustained engagement with moderate epistemic confidence'
+  timestamp: engagement-with-primary-sources
+- id: mood-0628
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during confrontation-with-source-limitations: Awareness of
+    historiographical constraints, unreliable sources, and gaps in evidence generates
+    frustrated intellectual arousal coupled with low sense of control over the interpretive
+    outcome'
+  timestamp: confrontation-with-source-limitations
+- id: mood-0629
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during meditations-as-private-insight: Direct engagement with
+    Meditations as authentic philosophical record (rather than curated public persona)
+    produces high pleasure and sense of interpretive agency, though with moderate
+    arousal'
+  timestamp: meditations-as-private-insight
+- id: mood-0630
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during 121-180 CE (Marcus Annius Verus lifecycle): Secure
+    senatorial wealth, Spanish estates provide steady economic base, embedded in Roman
+    power structures with high institutional legitimacy'
+  timestamp: 121-180 CE (Marcus Annius Verus lifecycle)
+- id: mood-0631
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.75
+  recent_context: 'Mood during Multi-generational (institutional persistence across
+    2+ generations): Stable institutional reproduction, low volatility due to geographic
+    diversification, sustained senatorial status indicates predictable power maintenance'
+  timestamp: Multi-generational (institutional persistence across 2+ generations)
+- id: mood-0632
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  recent_context: 'Mood during Pre-3 years (Marcus Annius Verus father''s lifetime):
+    Limited direct memory, but suggested as a period of paternal kindness and security
+    before sudden loss disrupted the infant''s attachment landscape.'
+  timestamp: Pre-3 years (Marcus Annius Verus father's lifetime)
+- id: mood-0633
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 3-10 years (Post-paternal loss, grandfather-led household):
+    Structured, duty-oriented household under grandfather; emotional warmth replaced
+    by reliable discipline; absence of father intensified through comparison to grandfather''s
+    stern constancy.'
+  timestamp: 3-10 years (Post-paternal loss, grandfather-led household)
+- id: mood-0634
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Throughout Marcus Aurelius''s life (father as symbol):
+    Father functions as idealized abstraction—invoked in Meditations as model of duty
+    and restraint; emotional distance from actual person creates philosophical rather
+    than relational bond.'
+  timestamp: Throughout Marcus Aurelius's life (father as symbol)
+- id: mood-0635
+  mood:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during philosophical_maturation: Deep engagement with Stoic
+    philosophy; equanimity achieved through intellectual mastery and acceptance of
+    cosmic order. High sense of control through alignment with duty, but constrained
+    hedonic tone—emotions deliberately moderated.'
+  timestamp: philosophical_maturation
+- id: mood-0636
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.9
+  recent_context: 'Mood during imperial_governance: Equanimity under pressure; emotional
+    control deployed as a governance tool. Dominant sense of authority and responsibility;
+    pleasure suppressed in service of duty. Arousal elevated by constant demands but
+    contained through rational judgment.'
+  timestamp: imperial_governance
+- id: mood-0637
+  mood:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: 0.7
+  recent_context: 'Mood during meditative_reflection: In solitude with Meditations;
+    equanimity most naturally expressed through contemplation. Pleasure rises slightly
+    as emotional constraint is chosen rather than imposed. Low arousal reflects internal
+    focus. Dominance maintained through intellectual mastery of cosmological perspective.'
+  timestamp: meditative_reflection
+- id: mood-0638
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during c.120-136 CE (Marcus''s grandfather''s Senate maturity):
+    Secure institutional position under Hadrian; active administrative service; emotional
+    authority as family anchor; embedded in stable senatorial networks'
+  timestamp: c.120-136 CE (Marcus's grandfather's Senate maturity)
+- id: mood-0639
+  mood:
+    pleasure: 0.5
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during c.136-138 CE (Succession planning initiation): Active
+    succession design phase; Senate witnessing (but not controlling) imperial planning;
+    institutional uncertainty mixed with family strategic positioning'
+  timestamp: c.136-138 CE (Succession planning initiation)
+- id: mood-0640
+  mood:
+    pleasure: 0.55
+    arousal: 0.65
+    dominance: 0.65
+  recent_context: 'Mood during c.138-161 CE (Succession execution & institutional
+    scrutiny): Senate adapting to new imperial regime; Annii Veri family demonstrating
+    institutional resilience; active resistance limited by structural subordination;
+    geographic diversification maintaining family continuity'
+  timestamp: c.138-161 CE (Succession execution & institutional scrutiny)
+- id: mood-0641
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 138-161 CE (Antoninus Pius''s reign): Long period of
+    relative peace, stable administration, deliberate avoidance of military expansion.
+    High sense of control and competence; low external threat or agitation. Pleasure
+    derived from orderly governance and philosophical pursuit rather than conquest.'
+  timestamp: 138-161 CE (Antoninus Pius's reign)
+- id: mood-0642
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 140-161 CE (Marcus Aurelius''s formative years under
+    Antoninus Pius): Youth spent in the quiet comfort of a stable empire. Exposure
+    to administrative duties but sheltered from urgent crises. Moral disturbance regarding
+    gladiatorial games indicates emerging ethical sensitivity. Low dominance reflects
+    subordinate position and lack of real-world testing.'
+  timestamp: 140-161 CE (Marcus Aurelius's formative years under Antoninus Pius)
+- id: mood-0643
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 161 CE (Antoninus Pius''s death): Moment of loss and
+    transition. Death marked by profound utterance of equanimity, suggesting acceptance
+    and philosophical composure even in mortality. For witnesses (especially Marcus),
+    high arousal from the loss combined with the crystallizing power of the final
+    message.'
+  timestamp: 161 CE (Antoninus Pius's death)
+- id: mood-0644
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during Pre-Marcus Aurelius Stoic development: Stoicism emerges
+    as urgent response to existential conflict; high intellectual engagement but struggle
+    against adversity'
+  timestamp: Pre-Marcus Aurelius Stoic development
+- id: mood-0645
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during Marcus Aurelius mature practice phase: Inner citadel
+    well-established through discipline; psychological mastery creates appearance
+    of natural calmness despite external complexity'
+  timestamp: Marcus Aurelius mature practice phase
+- id: mood-0646
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during Marcus Aurelius crisis/later governance: External circumstances
+    severely test the citadel; maintained through discipline but arousal elevated
+    by genuine military/governmental threats'
+  timestamp: Marcus Aurelius crisis/later governance
+- id: mood-0647
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 138-161 (Apprenticeship): Constrained by role and succession
+    requirements; high internal pressure to perform; limited external control drives
+    inward focus on what can be controlled (thoughts, judgments, responses). Stoic
+    philosophy offers framework for reinterpreting powerlessness as philosophical
+    freedom.'
+  timestamp: 138-161 (Apprenticeship)
+- id: mood-0648
+  mood:
+    pleasure: 0.5
+    arousal: 0.55
+    dominance: 0.75
+  recent_context: 'Mood during 161-180 (Imperial rule with Stoic practice): Increased
+    external power but channeled through philosophical discipline. Regular practice
+    of premeditatio malorum and cosmological contemplation reduces affective reactivity
+    to crises. Pleasure moderate but stable; dominance high because internal mastery
+    is maintained despite external demands.'
+  timestamp: 161-180 (Imperial rule with Stoic practice)
+- id: mood-0649
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during During acute pressure/crisis: When anticipated difficulties
+    materialize, emotional disturbance is minimal because cognitive preparation has
+    already occurred. Arousal remains controlled through mental rehearsal; dominance
+    remains high because the situation was internally pre-processed. The goal is functionally
+    achieved in real-time.'
+  timestamp: During acute pressure/crisis
+- id: mood-0650
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Historia Augusta composition (late 3rd-early 4th century
+    CE, retrospective on 2nd century): The project operates in a mode of narrative
+    authority and interpretive control—high dominance through the power to authorize
+    accounts of the past, but constrained pleasure due to reliance on fragmentary
+    sources and formulaic rhetorical conventions. Arousal reflects tension between
+    constructing coherent narrative and accommodating contradictory evidence.'
+  timestamp: Historia Augusta composition (late 3rd-early 4th century CE, retrospective
+    on 2nd century)
+- id: mood-0651
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during formative-years-influenced-by-grandfather: Observing
+    grandfather''s unwavering duty; worth is perceived as conditional on flawless
+    execution. Arousal from vigilance about performance; dominance from identification
+    with exemplar''s authority.'
+  timestamp: formative-years-influenced-by-grandfather
+- id: mood-0652
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during philosophical-formation-to-principate: Philosophy operationalized
+    as governance framework; emotional life systematically subordinated to administrative
+    function. High dominance reflects sense of control through rational suppression;
+    moderate pleasure from conceptual mastery.'
+  timestamp: philosophical-formation-to-principate
+- id: mood-0653
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during mature-principate-sustained-obligation: Chronic emotional
+    suppression stabilized through habituation and philosophical conviction. Low pleasure
+    reflects dampened affect; maintained dominance from continued perfect execution
+    of duty despite internal cost.'
+  timestamp: mature-principate-sustained-obligation
+- id: mood-0654
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 121-140 CE (childhood and early training): Privileged
+    but constrained circumstances. Formal Stoic education imposed by powerful mentors
+    (Rusticus, Fronto). Oscillation between intellectual curiosity and hierarchical
+    obedience. High arousal from competition for status; low dominance due to youth
+    and subject position.'
+  timestamp: 121-140 CE (childhood and early training)
+- id: mood-0655
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 140-161 CE (adoption and co-rule preparation): Elevated
+    status through adoption by Antoninus Pius creates mixed emotions. Increasing responsibility
+    and visibility intensify arousal. Moderate dominance as co-heir but still subordinate
+    to reigning emperor. Philosophical study becomes refuge and identity anchor.'
+  timestamp: 140-161 CE (adoption and co-rule preparation)
+- id: mood-0656
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 161-180 CE (sole rule, wars, plague): Persistent crisis
+    management (Parthian War, Marcomanni invasions, Antonine Plague). Pleasure sharply
+    reduced by duty and suffering witnessed. Arousal maximal due to military/administrative
+    demands. High dominance externally (emperor''s authority) but internal powerlessness
+    over plague and moral exhaustion. Meditations written as night-time reflections—coping
+    with inadequacy.'
+  timestamp: 161-180 CE (sole rule, wars, plague)
+- id: mood-0657
+  mood:
+    pleasure: 0.15
+    arousal: 0.75
+    dominance: 0.65
+  recent_context: 'Mood during 170-180 CE (later reign, succession anxiety): Aging,
+    declining health, uncertainty about succession (Commodus). Philosophical acceptance
+    intellectually advocated but emotionally strained. High arousal from unresolved
+    legacy concerns. Dominance beginning to fragment as physical decline and dynastic
+    vulnerability increase. Meditations become more anxious, insistent on virtue as
+    only controllable good.'
+  timestamp: 170-180 CE (later reign, succession anxiety)
+- id: mood-0658
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during childhood (post-paternal-loss): Ordered household under
+    grandfather''s stoic discipline; emotional expression discouraged; duty framed
+    as noble suppression'
+  timestamp: childhood (post-paternal-loss)
+- id: mood-0659
+  mood:
+    pleasure: 0.3
+    arousal: 0.3
+    dominance: 0.7
+  recent_context: 'Mood during early-adulthood-imperial-formation: Public role solidifying;
+    emotional restraint rewarded; inner turbulence compartmentalized; philosophical
+    study as approved outlet'
+  timestamp: early-adulthood-imperial-formation
+- id: mood-0660
+  mood:
+    pleasure: 0.25
+    arousal: 0.35
+    dominance: 0.8
+  recent_context: 'Mood during mature-rule: Mastery of suppression achieved; public
+    trust maximized; personal emotional life relegated to private journals (Meditations);
+    chronic low-grade dissatisfaction persists'
+  timestamp: mature-rule
+- id: mood-0661
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 166-168 (crisis onset): Germanic invasion forces Marcus
+    to abandon intellectual life; high alert to external threat, diminished sense
+    of control over circumstances'
+  timestamp: 166-168 (crisis onset)
+- id: mood-0662
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 168-180 (Danube years): Sustained military campaign;
+    resigned acceptance of duty mixed with underlying discomfort; moderate arousal
+    from ongoing strategic demands; some recovery of agency through leadership despite
+    hostile environment'
+  timestamp: 168-180 (Danube years)
+- id: mood-0663
+  mood:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.3
+  recent_context: 'Mood during 179-180 (final months): Death approaching in military
+    camp far from preferred intellectual refuge; declining physical vitality, acceptance
+    of mortality, diminished ability to shape circumstances'
+  timestamp: 179-180 (final months)
+- id: mood-0664
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.3
+  recent_context: 'Mood during pre-adoption (121-137 CE): Secure lineage but uncertain
+    political future; privilege without clarity of direction'
+  timestamp: pre-adoption (121-137 CE)
+- id: mood-0665
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during adoption crisis (137-138 CE): Acute threat and opportunity;
+    arbitrary selection shatters inherited certainty; hypervigilance to Hadrian''s
+    judgment'
+  timestamp: adoption crisis (137-138 CE)
+- id: mood-0666
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during post-adoption (138-161 CE): Chronic anxiety stabilized
+    into habitual performance; designated heir but perpetually observed; austerity
+    as anxiety containment'
+  timestamp: post-adoption (138-161 CE)
+- id: mood-0667
+  mood:
+    pleasure: 0.3
+    arousal: 0.85
+    dominance: 0.4
+  recent_context: 'Mood during imperial-selection-process: During active imperial
+    selection: high cognitive and emotional activation, uncertainty about outcome,
+    constrained agency despite apparent advancement, public scrutiny of fitness'
+  timestamp: imperial-selection-process
+- id: mood-0668
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during post-selection-designated: After being selected/designated
+    as successor: mixed validation with persistent anxiety about maintaining status,
+    awareness of public expectations, psychological weight of designation'
+  timestamp: post-selection-designated
+- id: mood-0669
+  mood:
+    pleasure: 0.2
+    arousal: 0.65
+    dominance: 0.25
+  recent_context: 'Mood during post-selection-failed: After failing in imperial selection:
+    public rejection of one''s candidacy, diminished social standing, internalization
+    of unfitness verdict, persistent awareness of lost opportunity'
+  timestamp: post-selection-failed
+- id: mood-0670
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 137-138 (Adoption crisis): Moment of selection: shock,
+    disorientation, loss of agency. High arousal from identity fracture; low pleasure
+    from non-consensual elevation; minimal dominance despite nominal power gain.'
+  timestamp: 137-138 (Adoption crisis)
+- id: mood-0671
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during 138-161 (Post-adoption adjustment): Gradual integration
+    into imperial role; some satisfaction from philosophical legitimacy, but persistent
+    tension between private values and public demands. Moderate dominance as formal
+    power accrues.'
+  timestamp: 138-161 (Post-adoption adjustment)
+- id: mood-0672
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.25
+  recent_context: 'Mood during 138-161 (Apprenticeship years): Psychological limbo:
+    intellectual engagement with philosophy provides meaning, but social limbo and
+    constrained agency create persistent tension. High cognitive arousal paired with
+    low sense of control.'
+  timestamp: 138-161 (Apprenticeship years)
+- id: mood-0673
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.45
+  recent_context: 'Mood during 161-180 (Imperial reign): Increased external power
+    and duty demands paradoxically heighten internal conflict. Greater dominance in
+    role execution, but philosophical mastery remains elusive. Arousal sustained by
+    constant ethical demands.'
+  timestamp: 161-180 (Imperial reign)
+- id: mood-0674
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 170-180 (Meditations composition): Philosophical practice
+    becomes stabilising. The act of writing-to-oneself creates modest pleasure through
+    coherence-seeking. Arousal moderates as framework solidifies, though dominance
+    remains contested between self-understanding and duty.'
+  timestamp: 170-180 (Meditations composition)
+- id: mood-0675
+  mood:
+    pleasure: 0.55
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 180 (Deathbed): Final clarity: acceptance that mastery
+    lies in the discipline itself, not its fruits. Reduced arousal as struggle concludes.
+    Modest pleasure from integrated understanding. Dominance restored through reframing
+    the goal entirely.'
+  timestamp: 180 (Deathbed)
+- id: mood-0676
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during early-practice-phase: Friction between intellectual
+    conviction and emotional resistance; daily discipline feels effortful and somewhat
+    joyless as practitioner encounters the knowing-doing gap repeatedly.'
+  timestamp: early-practice-phase
+- id: mood-0677
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during mature-practice-phase: Daily practice becomes automatized;
+    emotional reactivity diminishes; a calm equanimity replaces struggle as the discipline
+    consolidates into stable personality structure (exemplified by Marcus Aurelius
+    in governance).'
+  timestamp: mature-practice-phase
+- id: mood-0678
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during timeless-philosophical: Presence as a concept embodies
+    a tranquil yet alert state: contentment (pleasure) derived from acceptance, engaged
+    focus (arousal) on the immediate, and self-directed agency (dominance) through
+    disciplined attention.'
+  timestamp: timeless-philosophical
+- id: mood-0679
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.4
+  recent_context: 'Mood during 121-138 (Hadrian''s reign, formative years): Privileged
+    intellectual formation in stable imperial court; access to Greek philosophy and
+    rhetoric through Fronto. Relative absence of personal crisis; preparing for future
+    authority without yet bearing it.'
+  timestamp: 121-138 (Hadrian's reign, formative years)
+- id: mood-0680
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 138-161 (Antoninus Pius reign, ascent): Marriage to
+    Faustina (arranged but becoming affectionate); co-designated heir; administrative
+    apprenticeship. Beginning of child losses (twin sons). Moderate stress with deepening
+    philosophical practice.'
+  timestamp: 138-161 (Antoninus Pius reign, ascent)
+- id: mood-0681
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 161-169 (Early reign, plague and losses): Co-rule with
+    Lucius Verus; Antonine Plague kills thousands; Lucius dies; Marcus loses three
+    more children. High arousal from external crises; philosophical discipline attempting
+    containment but under severe strain. Pleasure suppressed by accumulating grief.'
+  timestamp: 161-169 (Early reign, plague and losses)
+- id: mood-0682
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.7
+  recent_context: 'Mood during 169-176 (Marcomannic Wars, mid-reign): Active military
+    campaigns on Danube frontier; continued child mortality; writing Meditations as
+    coping mechanism. High dominance exerted through command but with emotional exhaustion.
+    Pleasure minimal; philosophical practice becomes survival mechanism.'
+  timestamp: 169-176 (Marcomannic Wars, mid-reign)
+- id: mood-0683
+  mood:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 176-180 (Final decline): Physical deterioration, illness,
+    resignation to mortality. Arousal decreasing with age and illness. Dominance maintained
+    through role but internal resources depleted. Acceptance of impermanence as lived
+    reality rather than intellectual exercise.'
+  timestamp: 176-180 (Final decline)
+- id: mood-0684
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during pre-adoption (childhood, formative exposure to Stoic
+    models): Early exposure to grandfather and Hadrian''s Stoic exemplars; philosophical
+    curiosity awakening amid privilege; anticipatory anxiety regarding imperial destiny'
+  timestamp: pre-adoption (childhood, formative exposure to Stoic models)
+- id: mood-0685
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during adoption and early governance (age 16-40, Stoic crisis
+    and integration): Identity shattered by adoption; existential conflict between
+    private selfhood and imperial obligation; intensive philosophical study as psychological
+    stabilization; Stoic framework initially defensive'
+  timestamp: adoption and early governance (age 16-40, Stoic crisis and integration)
+- id: mood-0686
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during mature active practice (age 40-60, integrated Stoic
+    mastery): Stoicism internalized as natural equanimity; military crises and bereavements
+    processed through control distinction; philosophy no longer effortful but embodied;
+    sustained duty amid loss'
+  timestamp: mature active practice (age 40-60, integrated Stoic mastery)
+- id: mood-0687
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during late governance and decline (age 60+, Stoic fortitude
+    under siege): Constant military pressure on Danube Frontier tests Stoic framework
+    repeatedly; cumulative loss (children, companions) requires deepening philosophical
+    commitment; equanimity increasingly hard-won'
+  timestamp: late governance and decline (age 60+, Stoic fortitude under siege)
+- id: mood-0688
+  mood:
+    pleasure: 0.35
+    arousal: 0.45
+    dominance: 0.4
+  recent_context: 'Mood during 121-137 CE (childhood and early adolescence): Serious,
+    disciplined childhood under grandfather''s orderly household. Hadrian''s attention
+    provided approval but created anticipatory anxiety. Early stoic practice and voluntary
+    austerity indicate emotional suppression and internalization of duty. Father''s
+    absence established baseline of relational unreliability.'
+  timestamp: 121-137 CE (childhood and early adolescence)
+- id: mood-0689
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 137-138 CE (adoption crisis): Adoption at 16 creates
+    acute imperial anxiety and identity fracture. The ''Verissimus'' label locks him
+    into performed gravity. High arousal from arbitrary selection and sudden elevation.
+    Dominance severely constrained by powerlessness within imperial system. Emotional
+    containment becomes survival mechanism.'
+  timestamp: 137-138 CE (adoption crisis)
+- id: mood-0690
+  mood:
+    pleasure: 0.25
+    arousal: 0.65
+    dominance: 0.35
+  recent_context: 'Mood during 138-161 CE (apprenticeship to emperorship): Prolonged
+    psychological limbo: neither free nor truly empowered. Sustained institutional
+    scrutiny and performance anxiety. Philosophy pursued as refuge but constrained
+    by public obligations. Emotional reliability paradox intensifies—must appear stable
+    while remaining perpetually evaluated. Austerity deepens as control strategy.'
+  timestamp: 138-161 CE (apprenticeship to emperorship)
+- id: mood-0691
+  mood:
+    pleasure: 0.3
+    arousal: 0.55
+    dominance: 0.5
+  recent_context: 'Mood during 161 CE onward (accession to emperorship): Achievement
+    of formal power provides no relief; instead crystallizes the impossible dual mandate:
+    be emperor and remain philosopher. Meditations becomes outlet for suppressed emotional
+    life. Dominance increases nominally but paradoxically constrained by stoic conviction
+    that virtue requires self-negation. Perpetual tension between role and authentic
+    self.'
+  timestamp: 161 CE onward (accession to emperorship)
+- id: mood-0692
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.75
+  recent_context: 'Mood during early-composition-phase (170-176 CE, Danube frontier):
+    Marcus writing under frontier conditions, processing recent child deaths and plague
+    trauma. High arousal from external pressures (military governance) and internal
+    psychological work (grief processing). Dominance maintained through philosophical
+    mastery, but pleasure muted by ongoing losses and existential confrontation.'
+  timestamp: early-composition-phase (170-176 CE, Danube frontier)
+- id: mood-0693
+  mood:
+    pleasure: 0.4
+    arousal: 0.58
+    dominance: 0.8
+  recent_context: 'Mood during mid-composition-phase (176-180 CE, continued frontier/palace):
+    Philosophical practice increasingly stabilizes emotional responses. Repetitive
+    habituation of Stoic reframes begins to show effect. Marcus achieves ''calm focus''
+    and ''quiet mastery of mind'' through writing. Dominance increases as internal
+    coherence between ideals and practice improves, though foundational grief remains.'
+  timestamp: mid-composition-phase (176-180 CE, continued frontier/palace)
+- id: mood-0694
+  mood:
+    pleasure: 0.3
+    arousal: 0.42
+    dominance: 0.7
+  recent_context: 'Mood during late-composition-phase (180 CE, deathbed/final entries):
+    Marcus dies in military camp, far from philosophical refuge. Arousal decreases
+    as life force diminishes. Pleasure remains low but dominance persists—the philosophical
+    framework remains stable even as body fails. The text''s final incompleteness
+    mirrors the incomplete reconciliation of ideals and pragmatic governance.'
+  timestamp: late-composition-phase (180 CE, deathbed/final entries)
+- id: mood-0695
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 120-130 CE (Active Reign Zenith): Hadrian at peak power—architectural
+    vision realized, stable empire, intellectual authority unchallenged. High dominance
+    reflects absolute imperial control; high arousal from active construction and
+    governance; pleasure from mastery and legacy-building.'
+  timestamp: 120-130 CE (Active Reign Zenith)
+- id: mood-0696
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 130-138 CE (Declining Years & Succession Deliberation):
+    Physical decline intensifies existential anxiety about succession and legacy.
+    Pleasure diminishes due to bodily suffering and awareness of mortality. Arousal
+    remains elevated due to succession crisis and deliberation stress. Dominance maintained
+    through obsessive control over succession planning—attempting to design virtue
+    into the system itself.'
+  timestamp: 130-138 CE (Declining Years & Succession Deliberation)
+- id: mood-0697
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.75
+  recent_context: 'Mood during 136-138 CE (Succession Phase: Post-Designation): Maximum
+    psychological tension as death approaches. Hadrian watches chosen successors navigate
+    the burden he has imposed. Arousal peaks from active succession management; pleasure
+    collapses due to physical suffering and anxiety about whether his philosophical
+    vision will survive; dominance slightly reduced as outcomes move beyond his direct
+    control.'
+  timestamp: '136-138 CE (Succession Phase: Post-Designation)'
+- id: mood-0698
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 140-161 (Pre-co-reign): Adolescence in Antoninus''s
+    court as designated heir awaiting elevation. Pleasure tempered by awareness of
+    mediocrity relative to Marcus; high arousal from succession uncertainty and pressure;
+    low dominance—dependent on paternal legitimation and Hadrian''s championing.'
+  timestamp: 140-161 (Pre-co-reign)
+- id: mood-0699
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 161-165 (Early co-reign): Elevated to co-emperor but
+    immediately eclipsed by Marcus''s philosophical authority. Pleasure from imperial
+    status; arousal from cordial-but-distant relationship and pressure to prove worth;
+    dominance remains constrained—formal equality masks operational subordination.'
+  timestamp: 161-165 (Early co-reign)
+- id: mood-0700
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during 165-169 (Parthian campaign & plague): Brief expansion
+    of autonomous authority via Parthian command, yet success belonged to generals;
+    arousal heightened by military crisis and plague mortality; dominance peaked but
+    remained hollow—achievement mediated by others. Pleasure diminished by proximity
+    to death and unattainability of independent legacy.'
+  timestamp: 165-169 (Parthian campaign & plague)
+- id: mood-0701
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.4
+  recent_context: 'Mood during 145-161 (Antoninus Pius reign): Arranged marriage,
+    dynastic comfort, relative political stability. Initial emotional detachment giving
+    way to genuine connection with Marcus. Low external threat; inner life largely
+    private.'
+  timestamp: 145-161 (Antoninus Pius reign)
+- id: mood-0702
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 161-166 (Early Marcus Aurelius reign, pre-plague):
+    Transition to turbulent rule; military campaigns; first major child losses. Faustina
+    experiences gap between Marcus''s philosophical equanimity and her embodied grief.
+    Increased emotional activation without commensurate external control.'
+  timestamp: 161-166 (Early Marcus Aurelius reign, pre-plague)
+- id: mood-0703
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.3
+  recent_context: 'Mood during 166-180 (Parthian Wars and plague period): Cascading
+    losses of children, plague, prolonged military hardship. Faustina''s grief becomes
+    explicit and unfiltered. High arousal driven by loss; low dominance reflects powerlessness
+    over mortality. Presence becomes her primary assertion of agency.'
+  timestamp: 166-180 (Parthian Wars and plague period)
+- id: mood-0704
+  mood:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during 180+ (After her death—Marcus''s perspective): Marcus''s
+    refusal of remarriage suggests persistent emotional attachment despite ideological
+    divergence. Her absence becomes a form of continued presence in his choices.'
+  timestamp: 180+ (After her death—Marcus's perspective)
+- id: mood-0705
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 117-138 (Hadrian''s reign, pre-succession): Anticipatory
+    anxiety under succession planning; role unclear; living in shadow of predecessor''s
+    autocratic vision; institutional scrutiny high.'
+  timestamp: 117-138 (Hadrian's reign, pre-succession)
+- id: mood-0706
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.65
+  recent_context: 'Mood during 138-161 (Pius''s reign as emperor): Stable prosperity;
+    consolidation phase; control over institutional trajectory; emotional life deliberately
+    suppressed in service of orderly governance; Marcus''s training becomes focus.'
+  timestamp: 138-161 (Pius's reign as emperor)
+- id: mood-0707
+  mood:
+    pleasure: 0.5
+    arousal: 0.25
+    dominance: 0.7
+  recent_context: 'Mood during 138-161 (Psychological baseline): Deep equanimity achieved;
+    inner emotional life structured as secondary to public function; sense of duty
+    fully integrated into identity; anticipatory awareness of mortality.'
+  timestamp: 138-161 (Psychological baseline)
+- id: mood-0708
+  mood:
+    pleasure: 0.75
+    arousal: 0.65
+    dominance: 0.8
+  recent_context: 'Mood during 121-138 (Hadrian''s reign): Rome radiates as stable
+    intellectual capital. Imperial selection and patronage are active forces. The
+    city is at zenith of active reign, with cultural achievement and administrative
+    confidence high. Hadrian''s presence anchors the system.'
+  timestamp: 121-138 (Hadrian's reign)
+- id: mood-0709
+  mood:
+    pleasure: 0.7
+    arousal: 0.45
+    dominance: 0.75
+  recent_context: 'Mood during 138-161 (Antoninus Pius reign): Rome settles into orderly
+    consolidation. The city functions as stable seat of succession, with diminished
+    turbulence but also reduced dynamism. Administrative rhythms are established;
+    Marcus is integrated into the system. Prosperous but static.'
+  timestamp: 138-161 (Antoninus Pius reign)
+- id: mood-0710
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.6
+  recent_context: 'Mood during 161-165 (Early co-reign, pre-plague): Rome adapts to
+    dual leadership. Administrative complexity increases. The city is in transition—neither
+    the stability of Pius nor the crisis of plague. Latent tension between orderly
+    governance and emerging challenges.'
+  timestamp: 161-165 (Early co-reign, pre-plague)
+- id: mood-0711
+  mood:
+    pleasure: 0.25
+    arousal: 0.85
+    dominance: 0.35
+  recent_context: 'Mood during 165-169 (Antonine Plague crisis): Rome''s vulnerability
+    is catastrophically exposed. Contagion spreads through trade networks. The city
+    loses its sense of control and mastery. Fear and mortality dominate the collective
+    mood. Even imperial authority cannot contain the plague.'
+  timestamp: 165-169 (Antonine Plague crisis)
+- id: mood-0712
+  mood:
+    pleasure: 0.4
+    arousal: 0.55
+    dominance: 0.5
+  recent_context: 'Mood during 169-180 (Marcus absent on frontier): Rome becomes a
+    distant administrative center managed without its emperor. The city is displaced
+    from the locus of power. It maintains order but lacks the presence that animates
+    it. Virtue is written elsewhere; Rome watches from afar.'
+  timestamp: 169-180 (Marcus absent on frontier)
+- id: mood-0713
+  mood:
+    pleasure: 0.55
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 180+ (Commodus reign): Rome witnesses the antithesis
+    of Aurelius''s virtue. Imperial ideals collapse into spectacle. The city retains
+    pleasure and arousal through entertainment and excess, but loses dominance—it
+    becomes puppet to its emperor''s narcissism rather than shaper of leaders.'
+  timestamp: 180+ (Commodus reign)
+- id: mood-0714
+  mood:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during 161-177 (Childhood and adolescence): Commodus exhibits
+    athletic capability and gladiatorial fascination; physically capable but psychologically
+    unmoored by paternal expectations. High arousal from physical activity and imperial
+    privilege; low dominance as he remains under paternal authority attempting to
+    shape him.'
+  timestamp: 161-177 (Childhood and adolescence)
+- id: mood-0715
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 177-180 (Co-emperor with Marcus Aurelius): Elevated
+    to Augustus but forced into Danubian campaign and philosophical training against
+    inclination. Pleasure diminished by coercion; arousal sustained by power but constrained
+    by paternal oversight; dominance low as Marcus Aurelius actively blocks his preferred
+    pursuits (gladiatorial combat, spectacle).'
+  timestamp: 177-180 (Co-emperor with Marcus Aurelius)
+- id: mood-0716
+  mood:
+    pleasure: 0.8
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 180-192 (Sole emperor, post-Marcus): Immediate abandonment
+    of frontier duties and embrace of gladiatorial participation. High pleasure from
+    freedom to pursue natural inclinations; high arousal from unconstrained power;
+    high dominance as all blocking influences removed. Imperial ideology inverted
+    through authentic expression of personal preference.'
+  timestamp: 180-192 (Sole emperor, post-Marcus)
+- id: mood-0717
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.1
+  recent_context: 'Mood during 60-80 CE (enslaved years): Physical bondage, master''s
+    violence (leg broken), complete external powerlessness; but interior philosophical
+    awakening beginning—recognizing what cannot be taken: judgment, will, assent'
+  timestamp: 60-80 CE (enslaved years)
+- id: mood-0718
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 80-90 CE (late slavery/philosophical emergence): Gradual
+    freedom from slavery, beginning to teach; oscillating between residual trauma
+    and growing recognition of inner sovereignty; constraint sharpening philosophical
+    clarity'
+  timestamp: 80-90 CE (late slavery/philosophical emergence)
+- id: mood-0719
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 90-110 CE (Nicopolis teaching years): Established teacher,
+    transformed from enslaved to revered; pleasure derived not from comfort but from
+    purpose and transmission; dominance through influence and moral authority; sustained
+    arousal from engagement with students and philosophy'
+  timestamp: 90-110 CE (Nicopolis teaching years)
+- id: mood-0720
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during 120-135 (Early adulthood during Hadrian''s reign):
+    Active in Senate and administration under Hadrian; duty-driven engagement masked
+    by emotional restraint; satisfaction derived from institutional service rather
+    than personal gratification.'
+  timestamp: 120-135 (Early adulthood during Hadrian's reign)
+- id: mood-0721
+  mood:
+    pleasure: 0.35
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during 135-138 (Raising Marcus as grandfather): High sense
+    of control and responsibility; low affective pleasure; profound satisfaction through
+    principled parenting and philosophical transmission; emotional containment at
+    peak.'
+  timestamp: 135-138 (Raising Marcus as grandfather)
+- id: mood-0722
+  mood:
+    pleasure: 0.35
+    arousal: 0.55
+    dominance: 0.78
+  recent_context: 'Mood during Overall characterological state: Chronically subdued
+    hedonic tone; moderate activation maintained through duty and hierarchical engagement;
+    high dominance through mastery of self and institutional role.'
+  timestamp: Overall characterological state
+- id: mood-0723
+  mood:
+    pleasure: 0.4
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during 130-136 CE (Initial Design Phase): Hadrian actively
+    designing succession, vesting hope in Lucius Ceionius Commodus. High arousal reflects
+    the stakes and urgency of immortalizing authority; high dominance reflects confidence
+    in institutional control. Moderate pleasure due to recognition of physical decline
+    driving the need.'
+  timestamp: 130-136 CE (Initial Design Phase)
+- id: mood-0724
+  mood:
+    pleasure: 0.3
+    arousal: 0.9
+    dominance: 0.8
+  recent_context: 'Mood during 136-138 CE (Designation & Correction Phase): Active
+    succession deliberation with mounting recognition of Lucius Ceionius Commodus''s
+    unfitness. High arousal reflects crisis and correction urgency. Dominance remains
+    elevated as Hadrian executes corrective measures, but pleasure drops due to acknowledgment
+    of initial error and health deterioration.'
+  timestamp: 136-138 CE (Designation & Correction Phase)
+- id: mood-0725
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 138-161 CE (Execution & Institutional Scrutiny): Marcus
+    Aurelius executes the plan amid Senate scrutiny and institutional tension. The
+    mood reflects stabilization—the plan is in motion—but sustained cognitive dissonance
+    between philosophical ideals and pragmatic succession politics. Senate resistance
+    moderates dominance perception.'
+  timestamp: 138-161 CE (Execution & Institutional Scrutiny)
+- id: mood-0726
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 120-140 (adolescence): Duty experienced as inherited
+    expectation amid uncertainty. Philosophy beginning as coping mechanism for unresolved
+    emotional loss. High arousal from competing demands (Hadrian''s succession planning,
+    philosophical study), low dominance as young heir navigating predetermined path.'
+  timestamp: 120-140 (adolescence)
+- id: mood-0727
+  mood:
+    pleasure: 0.4
+    arousal: 0.55
+    dominance: 0.6
+  recent_context: 'Mood during 140-161 (philosophical formation): Duty internalized
+    as philosophical principle. Grandfather''s modeling of worth-through-obligation
+    provided structural clarity. Moderate pleasure from intellectual mastery, rising
+    dominance as authority gradually transferred, still subordinate to emperors.'
+  timestamp: 140-161 (philosophical formation)
+- id: mood-0728
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during 161-166 (early reign): Duty transformed into absolute
+    responsibility. High arousal from administrative pressure and plague. Rising dominance
+    as emperor but constrained by philosophical commitment to cosmopolitan responsibility.
+    Pleasure diminished by weight of obligation.'
+  timestamp: 161-166 (early reign)
+- id: mood-0729
+  mood:
+    pleasure: 0.25
+    arousal: 0.8
+    dominance: 0.65
+  recent_context: 'Mood during 166-180 (frontier campaigns): Duty as existential necessity.
+    Highest arousal from military/governance pressure and constant physical hardship.
+    Dominance tempered by philosophical surrender to circumstance. Lowest pleasure—duty
+    fully stripped of any gratification, pure obligation under conditions of deprivation.'
+  timestamp: 166-180 (frontier campaigns)
+- id: mood-0730
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 120-140 (adolescence: philosophical awakening): Philosophy
+    emerges amid inherited uncertainty and Hadrian''s dominating presence; Marcus
+    seeks intellectual coherence as counterbalance to powerlessness'
+  timestamp: '120-140 (adolescence: philosophical awakening)'
+- id: mood-0731
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 140-161 (young adulthood: Stoic consolidation): Philosophy
+    matures into stable framework through intensive engagement with Epictetus; rational
+    control becomes increasingly achievable through practice'
+  timestamp: '140-161 (young adulthood: Stoic consolidation)'
+- id: mood-0732
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during 161-180 (imperial rule: philosophy in governance):
+    Philosophy remains intellectually commanding but generates only moderate satisfaction;
+    the gap between ideals and outcomes produces persistent low-level dissatisfaction
+    despite rational acceptance'
+  timestamp: '161-180 (imperial rule: philosophy in governance)'
+- id: mood-0733
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during abstract-timeless: Impermanence as philosophical concept
+    generates a bittersweet emotional signature: acceptance of loss combined with
+    liberation from illusions of control. The mood is contemplative rather than agitated.'
+  timestamp: abstract-timeless
+- id: mood-0734
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during in-stoic-practice: When actively engaged with impermanence
+    (as in Marcus Aurelius''s practice), the mood shifts toward equanimity and mastery:
+    lower arousal reflects calm acceptance, elevated dominance reflects psychological
+    agency in choosing one''s response.'
+  timestamp: in-stoic-practice
+- id: mood-0735
+  mood:
+    pleasure: 0.7
+    arousal: 0.8
+    dominance: 0.6
+  recent_context: 'Mood during 120-136 CE (Under Hadrian''s favor): Elevated status,
+    imperial favour, but awareness of dependence on Hadrian''s continued patronage;
+    the pleasure of privilege tinged with underlying fragility'
+  timestamp: 120-136 CE (Under Hadrian's favor)
+- id: mood-0736
+  mood:
+    pleasure: 0.5
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during 136-138 CE (Designated successor, pre-succession):
+    High tension and uncertainty; designated but not yet ruling; the weight of expectation
+    without the stabilising effect of actual power; psychological paradox of elevation'
+  timestamp: 136-138 CE (Designated successor, pre-succession)
+- id: mood-0737
+  mood:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.2
+  recent_context: 'Mood during 138-161 CE (Succession correction period): Institutional
+    relegation; the original plan is dismantled; perceived as failed choice; legacy
+    becomes one of correction rather than accomplishment; diminished agency'
+  timestamp: 138-161 CE (Succession correction period)
+- id: mood-0738
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during 138-161 (Hadrian''s reign through succession planning):
+    Senate invests hope in Hadrian''s succession plan but experiences mounting anxiety
+    about the plan''s viability and faces the structural recognition that outcomes
+    are ultimately determined by imperial, not senatorial, will.'
+  timestamp: 138-161 (Hadrian's reign through succession planning)
+- id: mood-0739
+  mood:
+    pleasure: 0.6
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 161-166 (Marcus Aurelius ascends; Lucius Verus co-emperor):
+    Initial uncertainty resolves as Marcus Aurelius immediately signals collaborative
+    partnership through elevation of Lucius Verus and engagement with Senate on succession.
+    Institutional sentiment stabilizes; the Senate experiences a shift from powerlessness
+    to valued partnership.'
+  timestamp: 161-166 (Marcus Aurelius ascends; Lucius Verus co-emperor)
+- id: mood-0740
+  mood:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.35
+  recent_context: 'Mood during 166-180 (Marcus''s clemency and reign consolidation):
+    Senate witnesses Marcus''s refusal to execute Cassius''s supporters despite imperial
+    expectations—a demonstration of clemency that reinforces collaborative relationship.
+    Institutional sentiment strengthens; the Senate experiences validation of its
+    valued advisory role, even within structural constraints.'
+  timestamp: 166-180 (Marcus's clemency and reign consolidation)
+- id: mood-0741
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.55
+  recent_context: 'Mood during 161-180 CE (Marcus Aurelius reign): High functional
+    stress masked by philosophical composure. External threats (frontier wars) create
+    sustained arousal; Stoic austerity and personal virtue provide sense of principled
+    control, but institutional exhaustion undermines true dominance. Pleasure suppressed
+    as aesthetically inappropriate.'
+  timestamp: 161-180 CE (Marcus Aurelius reign)
+- id: mood-0742
+  mood:
+    pleasure: 0.25
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during Post-Aurelius succession (180+ CE implicit): Institutional
+    exhaustion becomes visible without the legitimising figure of a virtue-embodying
+    emperor. Loss of personal authority structure accelerates recognition of systemic
+    fragility. Arousal elevated by unmanaged crises; dominance collapses as philosophical
+    framework proves insufficient without exemplary leadership.'
+  timestamp: Post-Aurelius succession (180+ CE implicit)
+- id: mood-0743
+  mood:
+    pleasure: 0.55
+    arousal: 0.45
+    dominance: 0.65
+  recent_context: 'Mood during daily-evening-practice: Evening review state: calm
+    but attentive deliberation; mild satisfaction from honest self-assessment; moderate
+    control over interpretive frame (Stoic principles provide evaluative structure);
+    muted emotional tone reflecting acceptance of imperfection rather than achievement.'
+  timestamp: daily-evening-practice
+- id: mood-0744
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during review-of-judgment-errors: When examining specific
+    failures of judgment: arousal elevated by cognitive friction between ideal and
+    actual; pleasure diminished by confrontation with error; dominance moderately
+    reduced as external Stoic standard judges the self; active mental engagement with
+    uncomfortable truths.'
+  timestamp: review-of-judgment-errors
+- id: mood-0745
+  mood:
+    pleasure: 0.7
+    arousal: 0.35
+    dominance: 0.75
+  recent_context: 'Mood during review-of-principled-conduct: When acknowledging successful
+    adherence to principle: elevated pleasure from alignment with values; low arousal
+    reflecting calm confidence; high dominance as the self successfully directs behaviour
+    according to chosen standard; this state reinforces the practice''s continuation.'
+  timestamp: review-of-principled-conduct
+- id: mood-0746
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.75
+  recent_context: 'Mood during during-premeditatio-practice: Morning anticipatory
+    rehearsal produces subdued pleasure (mild satisfaction of preparation) offset
+    by controlled anxiety. High arousal reflects engaged mental simulation; high dominance
+    reflects sense of agency through preemptive mastery.'
+  timestamp: during-premeditatio-practice
+- id: mood-0747
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.8
+  recent_context: 'Mood during post-anticipated-adversity-materialization: When predicted
+    difficulties actually occur, emotional disturbance is significantly reduced. Pleasure
+    rises from successful prediction and maintained composure; arousal drops due to
+    absence of surprise; dominance remains high from demonstrated control.'
+  timestamp: post-anticipated-adversity-materialization
+- id: mood-0748
+  mood:
+    pleasure: 0.4
+    arousal: 0.75
+    dominance: 0.45
+  recent_context: 'Mood during without-premeditatio-practice: Unprepared encounters
+    with adversity produce stronger emotional disturbance—higher arousal from surprise/overwhelm,
+    lower dominance from reactive rather than proactive positioning, reduced pleasure
+    from loss of control.'
+  timestamp: without-premeditatio-practice
+- id: mood-0749
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.3
+  recent_context: 'Mood during 166-168 CE (Initial Crisis): Marcus confronts Germanic
+    invasion with overwhelming anxiety; philosophical frameworks severely tested by
+    concrete military crisis; sense of incompetence and exposure.'
+  timestamp: 166-168 CE (Initial Crisis)
+- id: mood-0750
+  mood:
+    pleasure: 0.25
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 170-176 CE (Mid-Campaign Crisis): Cassius rebellion
+    compounds Danube crisis; Marcus maintains operational focus through methodical
+    infrastructure building; internal rage and helplessness partially channelled into
+    administrative control.'
+  timestamp: 170-176 CE (Mid-Campaign Crisis)
+- id: mood-0751
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 177-180 CE (Terminal Decline): Physical deterioration
+    accelerates; Marcus achieves philosophical acceptance of mortality; dominance
+    increases through resignation rather than control; melancholic clarity about the
+    futility of imperial ambition.'
+  timestamp: 177-180 CE (Terminal Decline)
+- id: mood-0752
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during conceptual-exemplification: Attention as practised
+    in Stoic philosophy carries a quality of engaged calm—there is satisfaction in
+    the discipline of focus, heightened mental activity, yet balanced by acceptance
+    of forces beyond control.'
+  timestamp: conceptual-exemplification
+- id: mood-0753
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during in-relation-to-impermanence: When attention is mobilized
+    through awareness of impermanence, there is minor discomfort (the anxiety of transience)
+    coupled with heightened alertness and reduced sense of control—yet this creates
+    the conditions for genuine presence.'
+  timestamp: in-relation-to-impermanence
+- id: mood-0754
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.8
+  recent_context: 'Mood during 160-180 CE (Marcus Aurelius reign): High engagement
+    with governance demands and military pressures; moderate satisfaction derived
+    from aligning actions with virtue despite constant constraints; strong sense of
+    agency tempered by acceptance of uncontrollable factors. Emotional baseline stabilised
+    through philosophical practice.'
+  timestamp: 160-180 CE (Marcus Aurelius reign)
+- id: mood-0755
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during During Meditations composition: Reflective engagement
+    with the gap between ideals and pragmatism generates intellectual intensity; writing
+    itself becomes a coping mechanism that elevates pleasure through sense-making;
+    dominance remains high through the internalized authority of reason over circumstance.'
+  timestamp: During Meditations composition
+- id: mood-0756
+  mood:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during primary-source-engagement: Intellectual tension between
+    aspiration (coherent understanding) and constraint (fragmentary evidence). High
+    cognitive engagement, moderate control due to source limitations.'
+  timestamp: primary-source-engagement
+- id: mood-0757
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during meditations-interpretation: Direct access to Marcus
+    Aurelius''s private philosophical practice creates satisfaction; the intimate,
+    repetitive quality of self-exhortation resonates as authentic struggle rather
+    than polished doctrine.'
+  timestamp: meditations-interpretation
+- id: mood-0758
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during historiographical-reconstruction: High cognitive friction
+    between multiple sources (Historia Augusta unreliability, Roman History gaps,
+    Meditations privacy). Moderate satisfaction from methodological rigor; lower dominance
+    due to source constraints.'
+  timestamp: historiographical-reconstruction
+- id: mood-0759
+  mood:
+    pleasure: 0.7
+    arousal: 0.6
+    dominance: 0.8
+  recent_context: 'Mood during 121-180 CE (Early Imperial period, Marcus Annius Verus
+    lifecycle): Secure senatorial status, substantial inherited wealth, geographic
+    diversification across empire''s most prosperous regions. Low existential threat;
+    high institutional confidence.'
+  timestamp: 121-180 CE (Early Imperial period, Marcus Annius Verus lifecycle)
+- id: mood-0760
+  mood:
+    pleasure: 0.65
+    arousal: 0.5
+    dominance: 0.75
+  recent_context: 'Mood during Multi-generational (long-term institutional): Sustained
+    senatorial power through strategic reproduction of wealth and political authority.
+    Modest arousal reflects stability and predictability; dominance reflects persistent
+    control over resources and institutional position.'
+  timestamp: Multi-generational (long-term institutional)
+- id: mood-0761
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during Marcus Annius Verus (father) lifetime (pre-Marcus Aurelius
+    birth): Fulfilling duty as patrician and father; moderate emotional expression
+    within stoic family framework; grounded in obligation rather than aspiration'
+  timestamp: Marcus Annius Verus (father) lifetime (pre-Marcus Aurelius birth)
+- id: mood-0762
+  mood:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.3
+  recent_context: 'Mood during Post-paternal-loss period (Marcus Aurelius ages 0-3):
+    Household grief; absence becomes defining feature; memory of kindness fades into
+    abstraction; grandfather''s austere discipline replaces paternal warmth'
+  timestamp: Post-paternal-loss period (Marcus Aurelius ages 0-3)
+- id: mood-0763
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.85
+  recent_context: 'Mood during Imperial reign (161-180 CE): Sustained engagement with
+    Stoic practice amid plague, war, and courtly demands. Pleasure restrained by duty;
+    arousal from active governance and philosophical struggle; high dominance through
+    disciplined control of empire and self.'
+  timestamp: Imperial reign (161-180 CE)
+- id: mood-0764
+  mood:
+    pleasure: 0.5
+    arousal: 0.7
+    dominance: 0.75
+  recent_context: 'Mood during Philosophical practice (continuous): Meditative and
+    reflective states during writing of Meditations. Modest pleasure from intellectual
+    insight; heightened arousal from the effort to maintain equanimity under pressure;
+    dominance through mastery of thought and frame.'
+  timestamp: Philosophical practice (continuous)
+- id: mood-0765
+  mood:
+    pleasure: 0.2
+    arousal: 0.8
+    dominance: 0.9
+  recent_context: 'Mood during Crisis/pressure moments: During military campaigns,
+    epidemics, or political challenges. Pleasure suppressed; arousal high but channelled
+    into rational response; dominance maximized through principled action under duress.'
+  timestamp: Crisis/pressure moments
+- id: mood-0766
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.4
+  recent_context: 'Mood during c.120-136 CE (Marcus''s grandfather''s formative service):
+    Service to Hadrian provided institutional stability and emotional grounding, but
+    constrained independent authority; grandfather''s role as emotional anchor suggests
+    relational satisfaction despite structural subordination.'
+  timestamp: c.120-136 CE (Marcus's grandfather's formative service)
+- id: mood-0767
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during c.136-138 CE (Hadrian''s succession planning phase):
+    Active succession design created institutional uncertainty; Senate resistance
+    to imperial plans indexed collective anxiety about agency and institutional autonomy;
+    family strategic positioning required elevated vigilance.'
+  timestamp: c.136-138 CE (Hadrian's succession planning phase)
+- id: mood-0768
+  mood:
+    pleasure: 0.4
+    arousal: 0.5
+    dominance: 0.35
+  recent_context: 'Mood during c.138-161 CE (Antonine succession execution): Institutional
+    scrutiny during succession plan execution maintained tension; family diversification
+    strategy suggests sustained concern about vulnerability; Senate''s subordinate
+    position became structurally clearer.'
+  timestamp: c.138-161 CE (Antonine succession execution)
+- id: mood-0769
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during 138-161 (Reign as Emperor): Antoninus Pius maintained
+    a stable, prosperous reign with minimal military conflict. His governance was
+    deliberate and measured, reflecting calm competence and philosophical composure
+    rather than aggressive expansion.'
+  timestamp: 138-161 (Reign as Emperor)
+- id: mood-0770
+  mood:
+    pleasure: 0.75
+    arousal: 0.2
+    dominance: 0.75
+  recent_context: 'Mood during 140-161 (As Father/Mentor to Marcus): In his private
+    role, Antoninus Pius provided steady guidance and moral example. His final act—dying
+    with the word ''equanimity''—suggests he maintained serenity even in mortality,
+    leaving a crystallized philosophical legacy.'
+  timestamp: 140-161 (As Father/Mentor to Marcus)
+- id: mood-0771
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.4
+  recent_context: 'Mood during pre-citadel (early Marcus Aurelius): Exposed to external
+    demands without philosophical framework; reactive emotional responsiveness to
+    circumstances'
+  timestamp: pre-citadel (early Marcus Aurelius)
+- id: mood-0772
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during citadel-construction (middle Marcus Aurelius): Active
+    Stoic practice and governance; building internal fortifications through daily
+    discipline; shifting toward equanimity'
+  timestamp: citadel-construction (middle Marcus Aurelius)
+- id: mood-0773
+  mood:
+    pleasure: 0.3
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during citadel-tested (mature/crisis Marcus Aurelius): External
+    crises and military setbacks test the citadel''s resilience; emotional stability
+    maintained through tested philosophical framework despite external turbulence'
+  timestamp: citadel-tested (mature/crisis Marcus Aurelius)
+- id: mood-0774
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.4
+  recent_context: 'Mood during 138-161 (Apprenticeship years): Psychological suspension
+    in limbo: neither free nor enslaved; high cognitive engagement with Stoic doctrine
+    to manage uncertainty; low sense of agency yet forced cultivation of internal
+    control.'
+  timestamp: 138-161 (Apprenticeship years)
+- id: mood-0775
+  mood:
+    pleasure: 0.45
+    arousal: 0.55
+    dominance: 0.65
+  recent_context: 'Mood during 161-180 (Reign and mature practice): Philosophical
+    practice stabilizes emotional response; premeditatio malorum becomes automatic;
+    equanimity achieved through repeated cognitive rehearsal; external power increases
+    but emotional stakes remain deliberately depersonalized.'
+  timestamp: 161-180 (Reign and mature practice)
+- id: mood-0776
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.7
+  recent_context: 'Mood during 170-180 (Peak philosophical integration): Contemplation
+    of impermanence generates serene detachment; rational judgment operates with minimal
+    emotional interference; pleasure derived from virtue and alignment with cosmological
+    order rather than circumstantial gain.'
+  timestamp: 170-180 (Peak philosophical integration)
+- id: mood-0777
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during Historia Augusta composition (c. 4th century CE): Project
+    of historical authority-building; formulaic conventions applied; agenda-driven
+    narration with high confidence in inherited frameworks'
+  timestamp: Historia Augusta composition (c. 4th century CE)
+- id: mood-0778
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during Modern source criticism (20th-21st century): Uncertainty
+    and interpretive labour; recognition of distortion; frustration with canonical
+    authority; activation by need to triangulate competing sources'
+  timestamp: Modern source criticism (20th-21st century)
+- id: mood-0779
+  mood:
+    pleasure: 0.35
+    arousal: 0.65
+    dominance: 0.75
+  recent_context: 'Mood during early-formation-to-mid-reign: High sense of control
+    and mastery through dutiful execution; low hedonic pleasure but sustained sense
+    of purpose. Arousal elevated by constant administrative demands and philosophical
+    wrestling. Strong sense of dominance through exemplary role-modeling, yet constrained
+    by self-imposed obligations.'
+  timestamp: early-formation-to-mid-reign
+- id: mood-0780
+  mood:
+    pleasure: 0.25
+    arousal: 0.7
+    dominance: 0.65
+  recent_context: 'Mood during late-reign-crisis-periods: Pleasure diminishes as burden
+    of duty intensifies (plague, military campaigns, succession concerns). Arousal
+    remains high due to external crises. Dominance slightly erodes as circumstances
+    resist philosophical solutions, creating cognitive dissonance.'
+  timestamp: late-reign-crisis-periods
+- id: mood-0781
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  recent_context: 'Mood during 121-138 (formative years under Hadrian): Early training
+    in philosophy and rhetoric; privileged but constrained by expectations of imperial
+    succession; exposure to Stoic principles amid courtly uncertainty'
+  timestamp: 121-138 (formative years under Hadrian)
+- id: mood-0782
+  mood:
+    pleasure: 0.5
+    arousal: 0.4
+    dominance: 0.6
+  recent_context: 'Mood during 138-161 (Antoninus Pius co-rule, philosophical deepening):
+    Active but subordinate role; intensive philosophical study (Stoicism, rhetoric);
+    growing sense of duty; relative peace and intellectual cultivation'
+  timestamp: 138-161 (Antoninus Pius co-rule, philosophical deepening)
+- id: mood-0783
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.7
+  recent_context: 'Mood during 161-180 (sole rule, Parthian Wars, Plague): Constant
+    military crisis and administrative burden; personal illness and loss; philosophical
+    practice becomes existential necessity; high stress, persistent sense of duty
+    and restraint'
+  timestamp: 161-180 (sole rule, Parthian Wars, Plague)
+- id: mood-0784
+  mood:
+    pleasure: 0.35
+    arousal: 0.6
+    dominance: 0.7
+  recent_context: 'Mood during 170-180 (composition of Meditations, later reign):
+    Reflective retreat into Stoic practice amid ongoing crises; introspective engagement
+    with mortality, virtue, and cosmic order; philosophical acceptance despite persistent
+    external demands'
+  timestamp: 170-180 (composition of Meditations, later reign)
+- id: mood-0785
+  mood:
+    pleasure: 0.25
+    arousal: 0.65
+    dominance: 0.35
+  recent_context: 'Mood during childhood-after-paternal-loss: Grandfather''s ordered
+    household imposes stoic discipline as container for grief; emotional turbulence
+    present but channeled into duty and self-mastery rituals.'
+  timestamp: childhood-after-paternal-loss
+- id: mood-0786
+  mood:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.6
+  recent_context: 'Mood during adolescence-imperial-training: Philosophical framework
+    (cosmological perspective) legitimizes emotional suppression; duty becomes intellectually
+    coherent; public function increasingly rewarding.'
+  timestamp: adolescence-imperial-training
+- id: mood-0787
+  mood:
+    pleasure: 0.35
+    arousal: 0.4
+    dominance: 0.75
+  recent_context: 'Mood during imperial-rule: Suppression of inner life achieves systemic
+    stability; equanimity becomes public virtue; persistent low-level tension with
+    Faustina indicates unintegrated emotional cost.'
+  timestamp: imperial-rule
+- id: mood-0788
+  mood:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  recent_context: 'Mood during pre-137 (Before Adoption): Marcus as privileged but
+    ordinary elite subject; philosophical and intellectual freedom without existential
+    weight; identity relatively stable and self-determined.'
+  timestamp: pre-137 (Before Adoption)
+- id: mood-0789
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.4
+  recent_context: 'Mood during 137-161 (Adoption through Antoninus Pius): Post-adoption
+    hypervigilance; constant performance of worthiness; awareness of perpetual observation
+    by court, senate, and history; anxiety about adequacy for ultimate role; austere
+    practices as anxiety management.'
+  timestamp: 137-161 (Adoption through Antoninus Pius)
+- id: mood-0790
+  mood:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 161-180 (Reign as Emperor): Imperial anxiety transforms
+    into existential burden: even as emperor, the structural anxiety persists—now
+    manifesting as anxiety about whether he can govern justly, whether his philosophy
+    is adequate to real suffering, whether he deserves the role that was arbitrarily
+    assigned.'
+  timestamp: 161-180 (Reign as Emperor)
+- id: mood-0791
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.4
+  recent_context: 'Mood during During imperial selection process: Candidates experience
+    high public scrutiny and uncertainty about outcome. Selection generates anticipatory
+    anxiety despite (or because of) recognition as potential successor. Rome''s visibility
+    amplifies psychological pressure.'
+  timestamp: During imperial selection process
+- id: mood-0792
+  mood:
+    pleasure: 0.3
+    arousal: 0.8
+    dominance: 0.5
+  recent_context: 'Mood during Post-selection (designated heir): Paradoxical burden
+    of designation: public honor masks private destabilization. Status is conferred
+    but conditional, creating sustained tension between validation and precarity.'
+  timestamp: Post-selection (designated heir)
+- id: mood-0793
+  mood:
+    pleasure: 0.15
+    arousal: 0.7
+    dominance: 0.2
+  recent_context: 'Mood during Failed selection outcomes: Rejection from imperial
+    selection produces shame amplified by public visibility. Those who fail experience
+    not just political setback but psychological invalidation, with Rome as witnessing
+    audience intensifying the wound.'
+  timestamp: Failed selection outcomes
+- id: mood-0794
+  mood:
+    pleasure: 0.2
+    arousal: 0.9
+    dominance: 0.1
+  recent_context: 'Mood during 137-138 (adoption crisis): Selected for empire at 16;
+    private identity shattered by arbitrary imperial selection. Acute anxiety and
+    loss of agency despite superficial elevation.'
+  timestamp: 137-138 (adoption crisis)
+- id: mood-0795
+  mood:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.3
+  recent_context: 'Mood during 138-161 (adopted heir period): Philosophical immersion
+    as refuge from imperial expectations. Moderate baseline anxiety maintained by
+    performance pressure and internalized duty.'
+  timestamp: 138-161 (adopted heir period)
+- id: mood-0796
+  mood:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during 161-180 (emperor with Commodus): Replicating adoption
+    dynamic with Commodus; anxiety resurfaces as Marcus becomes the adopter-father,
+    perpetuating the cycle of arbitrary selection and inherited trauma.'
+  timestamp: 161-180 (emperor with Commodus)
+- id: mood-0797
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.3
+  recent_context: 'Mood during 138-161 (Twenty-three-year apprenticeship): Prolonged
+    psychological limbo: Marcus constrained by guardianship yet intellectually ravenous;
+    high arousal from internal contradiction, low dominance from external constraints,
+    modest pleasure from philosophical exploration tempered by restricted agency.'
+  timestamp: 138-161 (Twenty-three-year apprenticeship)
+- id: mood-0798
+  mood:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.6
+  recent_context: 'Mood during 161-180 (Imperial reign with philosophical practice):
+    Mature integration of roles: philosophical mastery pursued within duty structure;
+    arousal sustained by continuous ethical challenge, dominance increased through
+    authority yet constrained by stoic principles, pleasure moderate but grounded.'
+  timestamp: 161-180 (Imperial reign with philosophical practice)
+- id: mood-0799
+  mood:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.5
+  recent_context: 'Mood during 170-180 (Later reign, Meditations composition): Reflective
+    deepening: philosophical self-understanding crystallized through written practice;
+    reduced arousal from acceptance of mortality, pleasure elevated by mature insight,
+    dominance moderated by philosophical perspective on control as illusion.'
+  timestamp: 170-180 (Later reign, Meditations composition)
+- id: mood-0800
+  mood:
+    pleasure: 0.7
+    arousal: 0.3
+    dominance: 0.2
+  recent_context: 'Mood during 170-180 (Deathbed approach, final years): Philosophical
+    crucible activated by mortality: highest pleasure from resolved understanding,
+    minimal arousal from acceptance, low dominance reflecting stoic surrender—paradoxically,
+    greatest philosophical mastery achieved through relinquishing mastery itself.'
+  timestamp: 170-180 (Deathbed approach, final years)
+- id: mood-0801
+  mood:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: 0.5
+  recent_context: 'Mood during early-practice-phase: Initial engagement with daily
+    Stoic discipline; effort-intensive, some friction between emotional reactivity
+    and philosophical commitment; moderate arousal from cognitive exertion and emotional
+    resistance'
+  timestamp: early-practice-phase
+- id: mood-0802
+  mood:
+    pleasure: 0.5
+    arousal: 0.5
+    dominance: 0.7
+  recent_context: 'Mood during consolidation-phase: Practice becoming more naturalized;
+    increased sense of agency and control over internal states; discipline begins
+    to feel less coercive, more like skillful navigation; baseline mood stabilizing'
+  timestamp: consolidation-phase
+- id: mood-0803
+  mood:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.8
+  recent_context: 'Mood during mature-integrated-phase: Daily practice fully integrated
+    into cognitive-emotional baseline; equanimity and acceptance predominate; reduced
+    arousal to external events; high sense of mastery and self-direction; apparent
+    effortlessness masks underlying systematic practice'
+  timestamp: mature-integrated-phase
+- id: mood-0804
+  mood:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: 0.8
+  recent_context: 'Mood during philosophical-contemplation: The recognition of impermanence
+    as liberating rather than threatening; presence experienced as a form of mastery
+    over one''s own consciousness'
+  timestamp: philosophical-contemplation
+- id: mood-0805
+  mood:
+    pleasure: 0.8
+    arousal: 0.6
+    dominance: 0.9
+  recent_context: 'Mood during moment-of-attention: Direct experience of unified presence;
+    the anxiety of non-permanence suspended in favour of clarity about what is actually
+    present'
+  timestamp: moment-of-attention

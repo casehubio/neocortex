@@ -1,0 +1,1499 @@
+type: relationship
+entries:
+- id: person-napoleon-bonaparte
+  name: Napoleon Bonaparte
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.95
+    dominance: 0.95
+  valid_from: 1769~
+  traits:
+  - Personable
+  properties:
+    birth_place: Corsica
+    nationality: Corsican
+    age_in_1793: '24'
+    role: Artillery Captain, later Brigadier General
+    occupation: Military officer
+    lifecycle.born: 1769~ (Corsica)
+    lifecycle.conceived: 1812-06 (Russian invasion planned with Grande Armée)
+    lifecycle.nonstandard.promoted: 1793-09 (Siege of Toulon, promoted to brigadier
+      general)
+    lifecycle.nonstandard.arrived: 1796-03 (Italy, to take command of army)
+    lifecycle.nonstandard.battle-command: 1796 (Montenotte, Lodi, Arcole, Rivoli campaigns)
+    lifecycle.nonstandard.abandoned-army: 1799-08 (Egypt)
+    lifecycle.nonstandard.coup-attempt: 1799-11-09 (Council of Five Hundred, Paris)
+    lifecycle.nonstandard.appointed: 1799-11-09 (First Consul of France)
+  associations:
+  - entity_ref: Letizia
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Carlo Buonaparte
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Ajaccio
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Pasquale Paoli
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Achieve mastery through strength and competence
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seize political power before others could
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Liberate and rule Corsica
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish authoritarian order and impose will-driven governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Obtain military education and advancement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: French military academies
+    edge_type: attended
+    confidence: null
+  - entity_ref: Surpass those who rejected him
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual mastery through voracious reading and political
+      philosophy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Learn how great men acquire and hold power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional distance in close relationships to preserve leverage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Refuse assimilation and preserve Corsican identity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Become head of family and command rather than accommodate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert weakness and poverty into strategic advantage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and exploit the weaknesses and usefulness of others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Joseph Bonaparte
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Carlo Buonaparte
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Louis Antoine Fauvelet de Bourrienne
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Collège d'Autun
+    edge_type: at
+    confidence: null
+  - entity_ref: French military academies
+    edge_type: at
+    confidence: null
+  - entity_ref: Royal Military School at Brienne
+    edge_type: at
+    confidence: null
+  - entity_ref: Refuse assimilation and preserve Corsican identity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Prove superiority of personal vision over collective judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the constraints of birth and establish merit-based advancement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop intellectual mastery through voracious reading and political
+      philosophy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish authoritarian order and impose will-driven governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure influence in Corsican affairs and politics
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish literary reputation through writing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance within military hierarchy and establish military authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Paris
+    edge_type: at
+    confidence: null
+  - entity_ref: École Militaire in Paris
+    edge_type: at
+    confidence: null
+  - entity_ref: Jean-Jacques Rousseau
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Voltaire
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Montesquieu
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Raynal
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Establish rational, orderly legal system based on meritocracy
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Siege of Toulon
+    edge_type: participated
+    confidence: null
+  - entity_ref: L'Éguillette
+    edge_type: identified-and-exploited
+    confidence: null
+  - entity_ref: Advance within military hierarchy and establish military authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Validate personal judgment through decisive action and tangible victory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and exploit critical strategic advantages over competitors
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove superiority of personal vision over collective judgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain escalating risk-taking through repeated successful gambles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: conviction of superior vision
+    edge_type: embodies
+    confidence: null
+  - entity_ref: feedback loop between risk, action, and validation
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Secure romantic love and intimate connection with Joséphine
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure romantic love and intimate connection with Joséphine
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Make Joséphine a devoted audience for his military greatness
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional self-sufficiency and control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve mastery and control in personal relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Italian campaign
+    edge_type: participated
+    confidence: null
+  - entity_ref: Transform demoralised troops into an effective fighting force
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure material rewards and enrichment for troops
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Gain affection and loyalty from subordinate troops
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish personal authority independent of Paris and the Directory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish personal authority independent of Paris and the Directory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Validate personal superiority and have world recognition align with
+      self-perception
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate or marginalise potential rivals and threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accumulate and control territory and resources in Italy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Corsican identity
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Le Petit Caporal
+    edge_type: created-by
+    confidence: null
+  - entity_ref: looted art
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Italian states
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jean-Baptiste Bernadotte
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Emulate Alexander the Great as a conqueror
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish French influence in the eastern Mediterranean
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conquer and intellectually possess Egypt through scholarship
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conceal military stalemate through scientific and cultural achievement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Identify and exploit the weaknesses and usefulness of others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain unilateral control over fidelity within intimate relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional distance in close relationships to preserve leverage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Egypt
+    edge_type: at
+    confidence: null
+  - entity_ref: France
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Egypt
+    edge_type: at
+    confidence: null
+  - entity_ref: Egyptian Campaign
+    edge_type: created-by
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Return to France to restore order
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seize political power before others could
+    edge_type: pursues
+    confidence: null
+  - entity_ref: First Consul of France
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create and propagate an idealized personal narrative
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create and propagate an idealized personal narrative
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Coup of 18 Brumaire
+    edge_type: participated
+    confidence: null
+  - entity_ref: Council of Five Hundred
+    edge_type: at
+    confidence: null
+  - entity_ref: Lucien Bonaparte
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Self-mythologising
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Narcissism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Establish rational, orderly legal system based on meritocracy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish rational, orderly legal system based on meritocracy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Consolidate patriarchal authority within legal framework
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize colonial economic productivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Suppress Haitian independence movement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure spiritual legitimacy for political control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop infrastructure supporting national modernization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise absolute personal authority over national governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alleviate suffering of the poor through centralized governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: France
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Toussaint Louverture
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Maximize personal productivity and administrative efficiency
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain absolute operational control through comprehensive knowledge
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid idleness and emotional vulnerability through constant activity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transcend physical limitations and bodily needs
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish clear, unambiguous administrative systems
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish emotionally safe relationships with non-competitive subordinates
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emperor of the French
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Pope Pius VII
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Cathedral of Notre-Dame
+    edge_type: at
+    confidence: null
+  - entity_ref: Battle of Austerlitz
+    edge_type: participated
+    confidence: null
+  - entity_ref: Win decisive military victories to validate self-mythology and destiny
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Execute perfect military strategy and tactical deception
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Exercise absolute personal authority over national governance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist external validation and maintain self-determination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: self-mythologizing
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: destiny's instrument
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Secure an heir to establish dynastic legitimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional connection with Joséphine despite dynastic pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the poverty and precarity of Corsican origins
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unwavering loyalty without independent ambition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Eliminate or marginalise potential rivals and threats
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure unwavering loyalty without independent ambition
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Suppress dissent and maintain intellectual authority by silencing
+      contrary views
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape personal accountability for the invasion's catastrophic outcome
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jean Lannes
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Jean-Baptiste Bernadotte
+    edge_type: championed
+    confidence: null
+  - entity_ref: Michel Ney
+    edge_type: championed
+    confidence: null
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Armor against romantic vulnerability after betrayal
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Control diplomatic and intelligence operations through trusted agents
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish brother-kings as extensions of own authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate own judgment over advisers' counsel
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain public myth-making and infallibility narrative
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and model others' behavior through self-projection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: divorced-from
+    confidence: null
+  - entity_ref: Divorce from Joséphine
+    edge_type: participated
+    confidence: null
+  - entity_ref: French Empire succession
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure an heir to establish dynastic legitimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve emotional control and stoicism in public
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain power and political authority through ceremonial control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Contain and structure overwhelming grief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve connection to past emotional authenticity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emotional life
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Italy
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Marie Louise of Austria
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Château de Malmaison
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Napoleon II
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: marriage of Napoleon and Marie Louise
+    edge_type: participated
+    confidence: null
+  - entity_ref: Produce Habsburg heir through political marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure an heir to establish dynastic legitimacy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain emotional connection with Joséphine despite dynastic pressure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be perceived as less monstrous and more civilized
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master diplomatic protocols and courtship through rational preparation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconnect with and raise his son as heir and successor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: empire-building
+    edge_type: participated
+    confidence: null
+  - entity_ref: Austrian court protocols
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Grande Armée
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Force Tsar Alexander I to re-enter the Continental System
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove exceptional destiny through military victory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Execute a quick decisive military campaign
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Return to Paris before winter
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Moscow
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Secure Tsar's negotiation and surrender through Moscow occupation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Apply proven military strategies from past victories
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Anchoring bias
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Grande Armée
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: character complexity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Maintain military cohesion during catastrophic retreat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve soldier lives through direct intervention at critical junctures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape personal accountability for the invasion's catastrophic outcome
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve France's military capacity through rapid reorganization
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Be remembered as a compassionate leader who suffered with his soldiers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve posthumous moral redemption through selective memory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: St Helena
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: retrospective grief
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Maintain absolute power and imperial dominion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prove exceptional destiny through military victory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek decisive military confrontation with coalition forces
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reorganize and sustain military forces despite losses
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve identity and legacy as an infallible military genius
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain absolute power and imperial dominion
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape exile and return to power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid idleness through action and productive work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain personal indifference to soldier casualties as strategic
+      necessity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain dignity and theatrical presence in humiliation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Find meaning or divine purpose after catastrophic loss
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop fatalistic acceptance of circumstances
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Improve and govern Elba efficiently
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Elba
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Maintain power and political authority through ceremonial control
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure soldier loyalty through personal charisma and narrative power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Govern as a constitutional monarch with liberal reforms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve peace with European powers
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain momentum and adventure as the protagonist of history
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain momentum and adventure as the protagonist of history
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Golfe-Juan
+    edge_type: at
+    confidence: null
+  - entity_ref: Moscow
+    edge_type: at
+    confidence: null
+  - entity_ref: Maintain strategic superiority by defeating Wellington before Prussian
+      reinforcements arrive
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain strategic superiority by defeating Wellington before Prussian
+      reinforcements arrive
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve identity and legacy as an infallible military genius
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Force physical body to obey mental will through sheer determination
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure favorable political settlement and refuge after military defeat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve mental and emotional dignity during exile through retreat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve posthumous moral redemption through selective memory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Resist and antagonise Hudson Lowe's authority
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape or minimize the psychological burden of guilt
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve posthumous moral redemption through selective memory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain and project image as savior of order and French Revolution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconnect with and raise his son as heir and successor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve spiritual reconciliation before death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve mental and emotional dignity during exile through retreat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain belief in providential destiny and chosen status
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reflect on and justify life's moral and political choices
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Talleyrand
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Russia
+    edge_type: at
+    confidence: null
+  - entity_ref: Corsica
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Toulon
+    edge_type: at
+    confidence: null
+  - entity_ref: Italy
+    edge_type: at
+    confidence: null
+  - entity_ref: Napoleonic Code
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Spain
+    edge_type: at
+    confidence: null
+  - entity_ref: Tuileries Palace
+    edge_type: at
+    confidence: null
+  - entity_ref: Tsar Alexander I
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Imperial Guard
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Hudson Lowe
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Tuileries Palace
+    edge_type: at
+    confidence: null
+  - entity_ref: L'Éguillette
+    edge_type: at
+    confidence: null
+  - entity_ref: Siege of Toulon
+    edge_type: participated
+    confidence: null
+  - entity_ref: Italy
+    edge_type: at
+    confidence: null
+  - entity_ref: Lodi
+    edge_type: participated
+    confidence: null
+  - entity_ref: French Directory
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Hippolyte Charles
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Leclerc
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Suppress Haitian independence movement
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Achieve mutual emotional matching and intellectual companionship in
+      relationship
+    edge_type: pursues
+    confidence: null
+- id: person-jean-baptiste-bernadotte
+  name: Jean-Baptiste Bernadotte
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.7
+    dominance: -0.9
+  valid_from: '1796'
+  traits:
+  - Personable
+  properties:
+    nationality: French
+    role: military general
+    occupation: general
+    rank: general
+    lifecycle.nonstandard.first-mentioned: 1796 (Sent to Italy, displayed independent
+      ambition)
+    lifecycle.nonstandard.military-engagement: 1796~ (Won minor engagement without
+      orders)
+    lifecycle.nonstandard.reassigned: 1796~ (By Napoleon, after displaying success)
+  associations:
+  - entity_ref: Italian campaign
+    edge_type: participated
+    confidence: null
+  - entity_ref: Constrain Bernadotte's military success and influence
+    edge_type: causes
+    confidence: null
+  - entity_ref: Sweden
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: coalition powers
+    edge_type: participated
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: motivated-by
+    confidence: null
+- id: person-lucien-bonaparte
+  name: Lucien Bonaparte
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1775~
+  traits:
+  - Personable
+  properties:
+    role: president of the Council of Five Hundred, Napoleon's brother
+    occupation: politician
+    relationship: brother of Napoleon
+    lifecycle.nonstandard.rallied-grenadiers: 1799-11-09 (Council of Five Hundred,
+      coup d'état)
+  associations:
+  - entity_ref: Coup of 18 Brumaire
+    edge_type: participated
+    confidence: null
+  - entity_ref: Council of Five Hundred
+    edge_type: at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: championed
+    confidence: null
+- id: person-letizia
+  name: Letizia
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.3
+    arousal: 0.2
+    dominance: 0.6
+  valid_from: 1750~
+  valid_until: '1836'
+  traits:
+  - Personable
+  properties:
+    role: Mother of Napoleon
+    occupation: nobility
+    nationality: Corsican
+    lifecycle.born: 1750~ (Corsica)
+    lifecycle.died: 1836 (France)
+  associations:
+  - entity_ref: Carlo Buonaparte
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Achieve mastery through strength and competence
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: child-of
+    confidence: null
+  - entity_ref: self-mythologizing
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: destiny's instrument
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Preserve family bonds as moral anchor above imperial logic
+    edge_type: pursues
+    confidence: null
+  - entity_ref: bonds of blood
+    edge_type: embodies
+    confidence: null
+  - entity_ref: logic of empire
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Sustain financial security against future collapse
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape the poverty and precarity of Corsican origins
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Corsica
+    edge_type: lives-at
+    confidence: null
+- id: person-jos-phine
+  name: Joséphine
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: -0.2
+  valid_from: 1763~
+  valid_until: 1814~
+  traits:
+  - Personable
+  properties:
+    role: Empress of the French
+    occupation: nobility, consort
+    relationship: wife of Napoleon
+    lifecycle.nonstandard.crowned: 1804-12-02 (Cathedral of Notre-Dame, Paris)
+    lifecycle.nonstandard.divorced: 1809-12-15 (Tuileries Palace, formal dissolution
+      ceremony where her voice broke)
+    lifecycle.nonstandard.informed_of_separation: 1809-11-30 (fainted or appeared
+      to faint when Napoleon told her marriage was over)
+    lifecycle.nonstandard.granted-settlement: 1810 (Château de Malmaison, five million
+      francs annual income, title of Empress)
+- id: person-pope-pius-vii
+  name: Pope Pius VII
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.1
+    arousal: 0.3
+    dominance: -0.5
+  valid_from: 1740~
+  valid_until: '1823'
+  traits:
+  - Personable
+  properties:
+    role: Pope
+    occupation: religious leader
+    nationality: Italian
+    lifecycle.nonstandard.attended: 1804-12-02 (Coronation ceremony at Cathedral of
+      Notre-Dame)
+- id: person-hortense
+  name: Hortense
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: 1783~
+  traits:
+  - Personable
+  properties:
+    role: daughter of Joséphine
+    relationship: stepdaughter of Napoleon
+    mother: Joséphine
+    lifecycle.nonstandard.witnessed_divorce: 1809-12-15 (Tuileries Palace, sobbed
+      openly during the dissolution ceremony)
+  associations:
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: child-of
+    confidence: null
+- id: person-eug-ne
+  name: Eugène
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1781~
+  traits:
+  - Personable
+  properties:
+    role: son of Joséphine, adopted heir of Napoleon
+    relationship: stepson and adopted heir of Napoleon
+    mother: Joséphine
+    status: adopted heir to Napoleon
+    lifecycle.nonstandard.witnessed_divorce: 1809-12-15 (Tuileries Palace, stood at
+      attention and said nothing during ceremony)
+  associations:
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: child-of
+    confidence: null
+- id: person-marie-louise-of-austria
+  name: Marie Louise of Austria
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.4
+    dominance: -0.6
+  valid_from: '1792'
+  traits:
+  - Personable
+  properties:
+    role: Empress of France
+    title: Empress
+    age_at_marriage: '18'
+    nationality: Austrian
+    relationship: second wife of Napoleon
+    lifecycle.nonstandard.married: 1810-04 (Napoleon, political alliance with Austria)
+    lifecycle.nonstandard.gave-birth: 1811-03 (son Napoleon II, King of Rome)
+    lifecycle.nonstandard.left-empire: 1814~ (returned to Austria with son after empire's
+      collapse)
+  associations:
+  - entity_ref: Austria
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Napoleon II
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: marriage of Napoleon and Marie Louise
+    edge_type: participated
+    confidence: null
+  - entity_ref: Be perceived as less monstrous and more civilized
+    edge_type: enables
+    confidence: null
+  - entity_ref: Achieve mutual emotional matching and intellectual companionship in
+      relationship
+    edge_type: blocks
+    confidence: null
+- id: person-napoleon-ii
+  name: Napoleon II
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 0.0
+  valid_from: 1811-03
+  traits:
+  - Personable
+  properties:
+    title: King of Rome
+    role: heir to French Empire
+    parents: Napoleon and Marie Louise of Austria
+    birth_date: 1811-03
+    lifecycle.born: 1811-03 (King of Rome, son of Napoleon and Marie Louise)
+    lifecycle.nonstandard.left-France: 1814~ (returned to Austria with mother after
+      empire's collapse)
+  associations:
+  - entity_ref: Rome
+    edge_type: at
+    confidence: null
+  - entity_ref: French Empire succession
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Vienna
+    edge_type: lives-at
+    confidence: null
+- id: person-tsar-alexander-i
+  name: Tsar Alexander I
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: '1777-12-23'
+  traits:
+  - Personable
+  properties:
+    role: Ruler of Russia
+    occupation: Monarch
+    nationality: Russian
+    lifecycle.occurred: 1812-06 (Refused to re-enter Continental System)
+  associations:
+  - entity_ref: Continental System
+    edge_type: influenced-by
+    confidence: null
+- id: person-carlo-buonaparte
+  name: Carlo Buonaparte
+  properties:
+    relationship: father of Napoleon
+    origin: Corsican nobleman
+    political_history: fought for Corsican independence under Pasquale Paoli, then
+      switched allegiance to France
+    role_in_narrative: pragmatic accommodationist who secured French military academy
+      scholarships for his sons
+  associations:
+  - entity_ref: Pasquale Paoli
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: French Directory
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+- id: person-pasquale-paoli
+  name: Pasquale Paoli
+  properties:
+    role: Corsican patriot and independence leader
+    relationship_to_Napoleon: revered figure; led Corsican independence movement that
+      Carlo Buonaparte abandoned
+    significance: embodied the Corsican resistance Napoleon fantasized about emulating
+- id: person-carlo-buonaparte-2
+  name: Carlo Buonaparte
+  properties:
+    relationship: father of Napoleon
+    death_year: '1785'
+    significance: death triggered Napoleon's assumption of family leadership
+  associations:
+  - entity_ref: Pasquale Paoli
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: French Directory
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+- id: person-joseph-bonaparte
+  name: Joseph Bonaparte
+  properties:
+    relationship: elder brother of Napoleon
+    significance: contrasted with Napoleon by adapting to French assimilation while
+      Napoleon refused
+  associations:
+  - entity_ref: Collège d'Autun
+    edge_type: at
+    confidence: null
+  - entity_ref: Establish brother-kings as extensions of own authority
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Spain
+    edge_type: at
+    confidence: null
+  - entity_ref: Jérôme Bonaparte
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Louis XVIII
+    edge_type: sibling-of
+    confidence: null
+- id: person-louis-antoine-fauvelet-de-bourrienne
+  name: Louis Antoine Fauvelet de Bourrienne
+  properties:
+    relationship: close friend of Napoleon at Brienne
+    significance: one of few boys who approached Napoleon; noted his emotional inaccessibility
+      and interior distance
+- id: person-jean-jacques-rousseau
+  name: Jean-Jacques Rousseau
+  properties:
+    description: Political and philosophical writer whose works Napoleon read voraciously
+      during his formative years
+    significance: Influenced Napoleon's political philosophy combining Enlightenment
+      rationalism with authoritarian control
+- id: person-voltaire
+  name: Voltaire
+  properties:
+    description: Enlightenment philosopher and writer whose works Napoleon read during
+      his period of intellectual development
+    significance: Contributed to Napoleon's political philosophy and intellectual
+      formation
+- id: person-montesquieu
+  name: Montesquieu
+  properties:
+    description: Political theorist whose works Napoleon read voraciously during his
+      formative years
+    significance: Influenced Napoleon's understanding of governance and political
+      philosophy
+- id: person-raynal
+  name: Raynal
+  properties:
+    description: Enlightenment writer and philosopher whose works Napoleon read during
+      his period of intellectual development
+    significance: Contributed to Napoleon's formative political and philosophical
+      education
+- id: person-hippolyte-charles
+  name: Hippolyte Charles
+  properties:
+    role: Joséphine's lover during Egyptian Campaign
+    historical_significance: His affair with Joséphine triggered Napoleon's retaliation
+      and reinforced his doctrine of unilateral control over fidelity
+  associations:
+  - entity_ref: Joséphine de Beauharnais
+    edge_type: affair-with
+    confidence: null
+- id: person-pauline-four-s
+  name: Pauline Fourès
+  properties:
+    role: Napoleon's mistress in Egypt; wife of a junior officer
+    historical_significance: Her affair with Napoleon was used as retaliation against
+      Joséphine and to establish the principle of unilateral control over fidelity
+      within intimate relationships
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: affair-with
+    confidence: null
+- id: person-leclerc
+  name: Leclerc
+  properties:
+    role: Napoleon's brother-in-law and military commander
+    description: Dispatched by Napoleon in 1802 with 20,000 troops to crush the Haitian
+      independence movement; campaign ended in catastrophic defeat and total loss
+      of forces to yellow fever and Haitian resistance
+  associations:
+  - entity_ref: Suppress Haitian independence movement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Suppress Haitian independence movement
+    edge_type: participated
+    confidence: null
+- id: person-toussaint-louverture
+  name: Toussaint Louverture
+  properties:
+    role: leader of the Haitian independence movement
+    description: Led the Haitian revolution against French colonial rule and slavery,
+      resulting in the catastrophic defeat of Leclerc's expedition of 20,000 troops
+  associations:
+  - entity_ref: Suppress Haitian independence movement
+    edge_type: pursues
+    confidence: null
+- id: person-constant
+  name: Constant
+  properties:
+    role: valet to Napoleon
+    relationship_type: trusted subordinate
+    significance: provided emotional safety through non-competitive service
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-m-neval
+  name: Méneval
+  properties:
+    role: secretary to Napoleon
+    relationship_type: trusted subordinate
+    significance: provided emotional safety through non-competitive service
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-michel-ney
+  name: Michel Ney
+  properties:
+    role: Marshal of France
+    epithet: the bravest of the brave
+    relationship_to_napoleon: loyal subordinate consumed by demands for loyalty
+    fate: executed by firing squad after Waterloo under Bourbon restoration
+  associations:
+  - entity_ref: Secure Ney's undying loyalty despite competing loyalties
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hundred Days
+    edge_type: participated
+    confidence: null
+  - entity_ref: Waterloo
+    edge_type: participated
+    confidence: null
+  - entity_ref: Bourbons
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Maintain strategic superiority by defeating Wellington before Prussian
+      reinforcements arrive
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-jean-lannes
+  name: Jean Lannes
+  properties:
+    role: Marshal of France
+    origin: Gascon
+    temperament: volcanic, extraordinarily physically courageous
+    relationship_to_napoleon: only genuine friend among marshals
+    distinguishing_characteristic: used informal 'tu', argued with Napoleon publicly,
+      provided honest counsel without competitive threat
+    death: mortally wounded at Battle of Aspern-Essling in 1809
+    significance: only relationship in Napoleon's military life free from calculation
+      of advantage
+  associations:
+  - entity_ref: Nurture personal friendship and honest counsel with Lannes
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Battle of Aspern-Essling
+    edge_type: participated
+    confidence: null
+- id: person-louis-xviii
+  name: Louis XVIII
+  properties:
+    role: King of France after Bourbon restoration
+    relationship_to_napoleon: successor who condemned Ney for treason
+    relevance: received Ney's promise to capture Napoleon during Hundred Days
+  associations:
+  - entity_ref: Michel Ney
+    edge_type: championed
+    confidence: null
+  - entity_ref: Establish brother-kings as extensions of own authority
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Holland
+    edge_type: at
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: sibling-of
+    confidence: null
+- id: person-d-sir-e-clary
+  name: Désirée Clary
+  properties:
+    relationship_to_napoleon: first fiancée
+    relationship_to_bernadotte: married to Bernadotte
+    significance: source of personal resentment between Napoleon and Bernadotte
+  associations:
+  - entity_ref: Jean-Baptiste Bernadotte
+    edge_type: married-to
+    confidence: null
+- id: person-j-r-me-bonaparte
+  name: Jérôme Bonaparte
+  properties:
+    role: King of Westphalia
+    relationship_to_napoleon: brother
+    notable_characteristic: spent kingdom's money recklessly
+  associations:
+  - entity_ref: Establish brother-kings as extensions of own authority
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Westphalia
+    edge_type: at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Louis XVIII
+    edge_type: sibling-of
+    confidence: null
+- id: person-talleyrand
+  name: Talleyrand
+  properties:
+    role: diplomat and foreign minister
+    relationship_to_napoleon: trusted adviser, later betrayer
+    notable_actions: handled diplomacy, secretly negotiated with enemies, publicly
+      humiliated by Napoleon
+  associations:
+  - entity_ref: Control diplomatic and intelligence operations through trusted agents
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: affair-with
+    confidence: null
+- id: person-armand-de-caulaincourt
+  name: Armand de Caulaincourt
+  properties:
+    role: ambassador to Russia
+    relationship_to_napoleon: trusted companion and adviser
+    notable_characteristic: warned Napoleon against Russian invasion; shared sleigh
+      retreat; recorded honest memoirs
+  associations:
+  - entity_ref: Vindicate own judgment over advisers' counsel
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Execute successful invasion of Russia
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-louis-xviii-2
+  name: Louis XVIII
+  properties:
+    role: King of France
+    relationship_to_napoleon: Political opponent and successor
+    historical_period: Bourbon Restoration
+  associations:
+  - entity_ref: Michel Ney
+    edge_type: championed
+    confidence: null
+  - entity_ref: Establish brother-kings as extensions of own authority
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Holland
+    edge_type: at
+    confidence: null
+  - entity_ref: Paris
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: sibling-of
+    confidence: null
+- id: person-michel-ney-2
+  name: Michel Ney
+  properties:
+    role: French Marshal
+    context: Commanded cavalry charges at Waterloo; charged British squares prematurely,
+      contributing to tactical failure
+  associations:
+  - entity_ref: Secure Ney's undying loyalty despite competing loyalties
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Hundred Days
+    edge_type: participated
+    confidence: null
+  - entity_ref: Waterloo
+    edge_type: participated
+    confidence: null
+  - entity_ref: Bourbons
+    edge_type: opposes
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Maintain strategic superiority by defeating Wellington before Prussian
+      reinforcements arrive
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-emmanuel-de-grouchy
+  name: Emmanuel de Grouchy
+  properties:
+    role: French Marshal
+    context: Failed to prevent Blücher's Prussian reinforcements from reaching Waterloo,
+      critical tactical failure
+  associations:
+  - entity_ref: Maintain strategic superiority by defeating Wellington before Prussian
+      reinforcements arrive
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Michel Ney
+    edge_type: collaborated-with
+    confidence: null
+- id: person-gaspard-gourgaud
+  name: Gaspard Gourgaud
+  properties:
+    role: military officer and companion during St Helena exile
+    relationship_to_napoleon: loyal soldier who adored Napoleon but also resented
+      him; volatile, intimate, suffocating relationship
+    function_in_exile: contributed to Napoleon's memoirs and mythmaking construction
+  associations:
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-henri-gratien-bertrand
+  name: Henri Gratien Bertrand
+  properties:
+    role: military officer and administrator during St Helena exile
+    relationship_to_napoleon: dependable administrator who stayed out of loyalty and
+      suffered in silence
+    function_in_exile: contributed to Napoleon's memoirs and mythmaking construction
+  associations:
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+- id: person-hudson-lowe
+  name: Hudson Lowe
+  properties:
+    role: British custodian and governor of St Helena
+    character: meticulous, suspicious, humourless
+    relationship_to_napoleon: despised and tormented by Napoleon in equal measure;
+      adversary in petty disputes over garden size, wine quality, guards, and titles
+  associations:
+  - entity_ref: Resist and antagonise Hudson Lowe's authority
+    edge_type: enables
+    confidence: null
+- id: person-emmanuel-de-las-cases
+  name: Emmanuel de Las Cases
+  properties:
+    role: literary collaborator and companion during St Helena exile
+    relationship_to_napoleon: devoted amanuensis for dictated memoirs
+    function_in_exile: published the Mémorial de Sainte-Hélène and established the
+      romantic legend of Napoleon
+  associations:
+  - entity_ref: Achieve posthumous moral redemption through selective memory
+    edge_type: collaborated-with
+    confidence: null
+- id: person-charles-tristan-de-montholon
+  name: Charles Tristan de Montholon
+  properties:
+    role: courtier and companion during St Helena exile
+    relationship_to_napoleon: smooth courtier whose motivations were never entirely
+      clear
+    function_in_exile: contributed to Napoleon's memoirs and mythmaking construction;
+      subject of court political dynamics
+  associations:
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: enabled
+    confidence: null
+- id: person-auguste-fr-d-ric-louis-viesse-de-marmont
+  name: Auguste Frédéric Louis Viesse de Marmont
+  properties:
+    role: French military commander and marshal
+    relationship_to_napoleon: trusted general and marshal of France
+    significance: key figure in military campaigns and later political conflicts
+  associations:
+  - entity_ref: Napoleon Bonaparte
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Michel Ney
+    edge_type: concurrent-with
+    confidence: null

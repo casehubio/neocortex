@@ -97,3 +97,7 @@ entries:
   valid_from: 1925~
   activity_type: medical, psychological recovery
   date: 1925~
+- id: historical_event-mexican-revolution
+  name: Mexican Revolution
+- id: event-guatemala-coup
+  name: Guatemala coup

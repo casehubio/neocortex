@@ -1,0 +1,290 @@
+type: activity
+entries:
+- id: activity-cognitive-extraction-pipeline
+  name: cognitive extraction pipeline
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.5
+    arousal: 0.6
+    dominance: 0.3
+  valid_from: '2024'
+  date: contemporary
+  place_ref: Go Set a Watchman
+- id: activity-robinson-case
+  name: Robinson case
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.9
+    dominance: 0.1
+  valid_from: 1935~
+  valid_until: 1935~
+  date: 1935~
+  place_ref: the jail
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: located-in
+    confidence: null
+  - entity_ref: loss of faith in legal system
+    edge_type: precipitates
+    confidence: null
+  - entity_ref: gap between private belief and public action
+    edge_type: exposes
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: catalyzes-moral-awakening-in
+    confidence: null
+  - entity_ref: systemic racism through law
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: unresolved moral tension
+    edge_type: generates
+    confidence: null
+  - entity_ref: Robert E. Lee Ewell
+    edge_type: triggers-escalation
+    confidence: null
+  - entity_ref: moral-social collision
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: melancholic wisdom
+    edge_type: generates
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: causes-maturation-of
+    confidence: null
+  - entity_ref: moral dissonance
+    edge_type: triggers
+    confidence: null
+  - entity_ref: moral disillusionment
+    edge_type: triggers
+    confidence: null
+  - entity_ref: crisis-forged ethical framework
+    edge_type: generates
+    confidence: null
+  - entity_ref: systemic injustice
+    edge_type: exposes
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: transforms-moral-identity-of
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: reveals-racial-hierarchies-in
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: tests
+    confidence: null
+  - entity_ref: emotional restraint
+    edge_type: blocks
+    confidence: null
+  - entity_ref: moral isolation
+    edge_type: resulted-in
+    confidence: null
+- id: activity-trial
+  name: trial
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 1
+    dominance: -0.3
+  valid_from: 1935~
+  date: 1935~
+- id: activity-appeal
+  name: appeal
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.2
+  valid_from: 1935~
+  date: 1935~
+  associations:
+  - entity_ref: actual justice
+    edge_type: pursues
+    confidence: null
+- id: activity-jem-s-destruction-of-mrs-dubose-s-camellias
+  name: Jem's destruction of Mrs Dubose's camellias
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: 1930s
+  date: 1930s~
+  associations:
+  - entity_ref: Jem's reading sessions with Mrs Dubose
+    edge_type: resulted-in
+    confidence: null
+- id: activity-jem-s-reading-sessions-with-mrs-dubose
+  name: Jem's reading sessions with Mrs Dubose
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.3
+  valid_from: 1930s
+  valid_until: 1930s~
+  date: 1930s~
+  participants:
+  - entity_ref: Mrs Dubose
+  associations:
+  - entity_ref: Teach empathy through lived experience rather than abstract instruction
+    edge_type: contributed-to
+    confidence: null
+  - entity_ref: morphine addiction
+    edge_type: enables
+    confidence: null
+- id: activity-scout-s-physical-confrontations-over-insults-to-atticus
+  name: Scout's physical confrontations over insults to Atticus
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.9
+    dominance: 0.1
+  valid_from: 1930s
+  date: 1930s~
+- id: activity-reading-ritual-atticus-and-scout
+  name: reading ritual (Atticus and Scout)
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.1
+    dominance: 0.0
+  valid_from: 1930~
+- id: activity-the-robinson-case
+  name: The Robinson case
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: 1935~
+  date: 1935~
+  place_ref: Maycomb White Neighborhood
+  associations:
+  - entity_ref: The trial
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Maycomb's Racial Order
+    edge_type: revealed-by
+    confidence: null
+- id: activity-the-trial
+  name: The trial
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.85
+  valid_from: 1935~
+  date: 1935~
+  associations:
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: causes
+    confidence: null
+  - entity_ref: Understand the nature and sources of injustice
+    edge_type: enables
+    confidence: null
+  - entity_ref: moral disillusionment
+    edge_type: catalyzes
+    confidence: null
+  - entity_ref: systemic injustice
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: involves
+    confidence: null
+- id: activity-rabid-dog
+  name: rabid dog
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.8
+    arousal: 0.9
+    dominance: -0.7
+  valid_from: YYYY-02
+  activity_type: threat, danger
+  date: YYYY-02
+  place_ref: Maycomb White Neighborhood
+- id: activity-civil-rights-movement
+  name: Civil Rights movement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.7
+    dominance: -0.1
+  associations:
+  - entity_ref: procedural gradualism
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: The South
+    edge_type: concurrent-with
+    confidence: null
+- id: event-ewell-s-attack
+  name: Ewell's attack
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.5
+    dominance: 0.05
+  associations:
+  - entity_ref: vulnerability-empathy paradox
+    edge_type: exemplifies
+    confidence: null
+- id: activity-tree-knothole-gift-exchange
+  name: tree knothole gift exchange
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.15
+    arousal: 0.5
+    dominance: -0.28
+- id: activity-attack-intervention-and-rescue
+  name: attack intervention and rescue
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+- id: event-trial-verdict
+  name: trial verdict
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.5
+    arousal: 0.65
+    dominance: -0.5
+  associations:
+  - entity_ref: Advocate for Tom Robinson's appeal and trust in legal remedy
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: generates-moral-clarity-without-practical-power-for
+    confidence: null
+- id: event-sudden-heart-attack
+  name: sudden heart attack
+  confidence_origin: INFERRED
+- id: activity-jail-vigil-confrontation
+  name: jail-vigil confrontation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.39
+    arousal: 0.62
+    dominance: 0.6
+  associations:
+  - entity_ref: Tom Robinson
+    edge_type: protects
+    confidence: null
+  - entity_ref: Atticus Finch
+    edge_type: features
+    confidence: null
+  - entity_ref: Jem Finch
+    edge_type: features
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: features
+    confidence: null
+- id: activity-atticus-s-closing-argument-at-robinson-trial
+  name: Atticus's closing argument at Robinson trial
+  associations:
+  - entity_ref: Overcome systemic racial prejudice through reason and evidence
+    edge_type: contributed-by
+    confidence: null
+- id: activity-halloween-pageant
+  name: Halloween pageant
+  place_ref: Maycomb White School

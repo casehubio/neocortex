@@ -1,0 +1,514 @@
+type: personality-profile
+entries:
+- id: personality-hermione-granger
+  entity_ref: Hermione Granger
+  frameworks:
+    ocean:
+      openness: 0.85
+      conscientiousness: 0.92
+      extraversion: 0.58
+      agreeableness: 0.72
+      neuroticism: 0.68
+      evidence: 'Openness (0.85): Hermione demonstrates high intellectual curiosity
+        and creative problem-solving (''used knowledge strategically as a weapon,
+        shield, and bridge''; pursues ''experiential-wisdom'' alongside academic learning;
+        founded S.P.E.W., showing willingness to challenge established norms). However,
+        she initially relies heavily on proven methods and established curriculum
+        before transcending them. Conscientiousness (0.92): Extreme conscientiousness
+        evidenced by ''relentless effort and intellectual superiority,'' ''lifelong
+        defense mechanism of converting the unbearable into the manageable through
+        task structure and planning,'' secretly practicing defensive spells beyond
+        curriculum, meticulous preparation for war. This is her dominant trait. Extraversion
+        (0.58): Mixed profile—socially engaged with Harry and Ron, advocates publicly
+        for elf welfare (S.P.E.W.), but also introspective, finds sanctuary in knowledge
+        and books. ''Emotional vulnerability'' edge suggests capacity for deeper connection
+        tempered by defensive patterns. Agreeableness (0.72): Strong moral conviction
+        (''embodies moral power and justice,'' ''fights for social justice''), but
+        also competitive (''contradicts pure-blood hierarchy,'' intellectually superior
+        positioning). Shows genuine care for house-elves despite paternalistic approach
+        (''exemplifies paternalism in activism''). Neuroticism (0.68): Moderate-to-high
+        emotional reactivity evidenced by uncontrollable jealousy when Ron dated Lavender
+        (''could not control intellectually''), ''controlled anxiety as war approached,''
+        deep fears of inadequacy beneath competence, difficulty with emotional vulnerability.
+        However, achieves ''emotional integration'' by series end, suggesting resilience
+        capacity.'
+      confidence: 0.85
+      source: extracted
+    mbti:
+      type: intj
+      evidence: 'INTJ — Architect (Ni-Te dominant structure): Hermione demonstrates
+        classic INTJ architecture. Dominant Ni: synthesizes complex magical theory
+        into strategic frameworks (''used knowledge strategically as a weapon, shield,
+        and bridge''), pursues overarching vision of defeating Horcruxes and preventing
+        war, ''manages emotional pain through task structure and planning'' by converting
+        abstract threats into concrete projects. Auxiliary Te: ''relentless effort,''
+        systematic preparation, efficiency-oriented organization, ''achieves intellectual
+        mastery and strategic knowledge acquisition,'' leads S.P.E.W. with organizational
+        clarity. Tertiary Fi: deep personal values aligned with justice (''embodies
+        moral power and justice,'' ''fight for social justice''), internal conflict
+        between head and heart (Ron jealousy edge), romantic commitment despite rational
+        reservations. Inferior Se: discomfort with present-moment awareness, avoids
+        emotional processing, relies on future-planning rather than sensory/emotional
+        experience. The ''private cost of achievement'' and tension between intellectual
+        competence and emotional inadequacy are archetypal INTJ struggles. Her eventual
+        ''emotional integration'' and learning ''from intuitive-knowledge-embodiment''
+        suggest Si-developing grip work. Alternative (INTP): Less likely—Hermione''s
+        strategic goal-orientation and moral conviction are more INTJ than INTP''s
+        exploratory openness.'
+      confidence: 0.88
+      source: extracted
+    jungian_stack:
+    - function: ni
+      weight: 0.35
+      evidence: 'Dominant introverted intuition: Hermione synthesizes disparate magical
+        knowledge into unified strategic visions (''Horcrux hunt,'' ''prepare for
+        approaching war''). She operates from internal patterns and future implications
+        rather than immediate data (''manages existential fears through preparation,''
+        ''task structure and planning''). Creates comprehensive mental models of threats
+        and solutions. Pursues ''knowledge as sanctuary'' and ''knowledge-as-currency''—both
+        reflect Ni''s inward synthesis and meaning-making.'
+    - function: te
+      weight: 0.22
+      evidence: 'Auxiliary extraverted thinking: Hermione organizes knowledge and
+        action externally with systematic efficiency. ''Relentless effort,'' ''intellectual
+        mastery and strategic knowledge acquisition,'' founding and leading S.P.E.W.
+        with clarity, secretly practicing spells ''beyond curriculum'' in disciplined
+        fashion. Te-auxiliary explains her comfort with hierarchies, rules, and objective
+        frameworks—until Fi values override them. She converts abstract fears into
+        managed projects (Te-Ni loop of planning and execution).'
+    - function: fi
+      weight: 0.18
+      evidence: 'Tertiary introverted feeling: Hermione''s deeply held personal values
+        drive her moral convictions (''embodies moral power,'' ''contradicts pure-blood
+        hierarchy,'' ''fight for social justice''). Fi manifests as authentic commitment
+        to elf welfare and challenging injustice, though expressed paternalistically.
+        The Ron jealousy (''intense jealousy in Hermione that she could not control
+        intellectually'') is classic Fi-triggered emotional response. ''Understand
+        and control emotional responses to Ron'' reflects Fi vulnerability—emotions
+        operate independently of Te logic. Fi-development is key to ''emotional integration''
+        and transcending ''defensive superiority.'''
+    - function: se
+      weight: 0.12
+      evidence: 'Inferior extraverted sensation: Hermione''s underdeveloped Se appears
+        in avoidance of present-moment emotional experience, reliance on planning
+        rather than adaptation, difficulty with intuitive/sensory knowledge initially
+        (''learns from intuitive-knowledge-embodiment'' as growth). Se-grip stress
+        manifests as over-control, anxiety about uncertain futures, and task-conversion
+        defense. Her eventual openness to ''emotional transparency'' and embodied
+        wisdom suggests Se-integration development.'
+    enneagram:
+      type: type-5
+      wing: '4'
+      evidence: 'Type 5w4 (Iconoclast/Individualist Wing): Hermione embodies core
+        Type-5 motivation: ''desire to understand and be competent.'' Her entire arc
+        is ''achieve intellectual mastery and strategic knowledge acquisition,'' ''prove
+        competence and legitimacy despite Muggle-born status.'' She uses ''knowledge
+        as a weapon and shield,'' accumulates information compulsively (''exemplifies''
+        knowledge-currency and knowledge-sanctuary), and operates from internal logical
+        frameworks. The 5w4 wing manifests as: (a) individualism—''contradicts pure-blood
+        hierarchy,'' ''overcome gender and social stereotypes''; (b) emotional intensity—her
+        jealousy and romantic feelings are more dramatic than typical 5; (c) moral
+        idealism—''embodies moral power and justice'' reflects 4-wing values; (d)
+        creative innovation—S.P.E.W. founding, strategic problem-solving. The ''private
+        cost of achievement'' and discomfort receiving the ''brightest witch'' compliment
+        (''reduced her to a single dimension'') are typical 5w4 patterns: competence
+        acknowledged but identity constrained. Type 9 and Type 1 were considered:
+        Type 1 (perfectionism, justice focus) fits some traits but lacks the 5''s
+        knowledge-centricity and withdrawn anxiety. Type 9 (conflict-avoidance) contradicts
+        her assertiveness. Type 5w4 is highest confidence.'
+      confidence: 0.82
+      source: extracted
+    disc:
+      primary: conscientiousness-disc
+      secondary: dominance
+      evidence: 'Primary: Conscientiousness (Analytical/DISC-C): Hermione''s profile
+        is dominated by systematic analysis, quality-focus, and accuracy-emphasis.
+        ''Intellectual mastery and strategic knowledge acquisition,'' preparation
+        for war with detailed spell practice, meticulous planning for Horcrux hunt
+        all reflect C quadrant: systematic, detail-oriented, accuracy-driven. She
+        ''pursues knowledge as a weapon''—analytical tool deployment. DISC-C explains
+        her discomfort with ambiguity and preference for structured preparation. Secondary:
+        Dominance: Hermione shows results-driven decisiveness, competitive positioning
+        (''make it her life''s work to prove...through superior effort''), and challenging
+        of hierarchies (''contradicts pure-blood hierarchy''). She takes command of
+        S.P.E.W. and strategic planning. However, her dominance is modulated by conscientiousness
+        (planning over recklessness) and moral conviction (not purely outcomes-focused).
+        Influence is secondary (less optimistic/people-focused than D or C), Steadiness
+        is tertiary (restless energy, not patient passivity). The C-D combination
+        creates the ''high-standards, high-control'' profile with competitive idealism.'
+      confidence: 0.8
+      source: extracted
+    belbin:
+      primary: monitor-evaluator
+      secondary: plant
+      evidence: 'Primary: Monitor-Evaluator: Hermione exemplifies this role: ''sober,
+        strategic, discerning; sees all options and judges accurately.'' She assesses
+        magical threats methodically, evaluates strategic options (Horcrux hunt planning),
+        judges others'' capabilities (often critically), and provides reality-testing
+        to Harry''s optimism. ''Pursues knowledge-as-currency'' reflects evaluator
+        mindset—knowledge as assessment tool. Her ''lacks epistemic humility'' edge
+        suggests over-confident judging. Secondary: Plant: Hermione demonstrates creative,
+        unorthodox problem-solving (''used knowledge strategically as a weapon, shield,
+        and bridge''), founding S.P.E.W. (novel social justice initiative), and generating
+        non-standard solutions to magical problems (e.g., Polyjuice Potion preparation
+        in second year, though not shown in edges). However, Plant is secondary because
+        she implements systematically (implementer elements) rather than leaving ideas
+        unfinished. Alternative (Shaper or Co-ordinator): Shaper fits her challenging
+        energy (''contradicts hierarchies,'' ''driven under pressure''), but her approach
+        is more analytical than emotionally dynamic. Co-ordinator fits some delegation
+        patterns, but she''s more individual-contributor than delegator. Monitor-Evaluator
+        + Plant is highest confidence.'
+      confidence: 0.79
+      source: extracted
+    thomas_kilmann:
+      primary: competing
+      evidence: 'Competing (High Assertiveness, Low Cooperativeness): Hermione''s
+        primary conflict mode is competitive. Evidence: (1) Intellectual competition
+        (''prove competence through superior effort,'' ''stand as equal through achieved
+        mastery''); (2) Confrontational moral stance (''contradicts pure-blood hierarchy,''
+        challenges systemic injustice rather than accommodating); (3) Ron jealousy
+        (''intense jealousy that she could not control'') reflects competitive possessiveness;
+        (4) Low cooperativeness in ideological conflicts—insists on her moral framework
+        rather than compromising (e.g., S.P.E.W., though paternalistic, is unilateral
+        rather than collaborative). Secondary mode: Collaborating emerges in her triadic
+        partnership with Harry and Ron when stakes are existential (Horcrux hunt),
+        suggesting situational flexibility. Collaborating is not primary because she
+        drives from personal conviction rather than joint problem-solving orientation.
+        Avoiding is minimal (she confronts injustice). Accommodating contradicts her
+        competitive positioning. Compromising is tertiary (her intellectual certainty
+        limits middle-ground seeking). The competing mode reflects her Ni-Te architecture
+        (strategic conviction + systematic execution) and 5w4 enneagram (knowledge
+        as individual mastery, not negotiation).'
+      confidence: 0.81
+      source: extracted
+    sdi:
+      primary: green
+      evidence: 'Green / Analytic-Autonomizing: Hermione''s primary SDI motivational
+        value is green—establishing order, making sense of things, methodical self-reliance.
+        Evidence: (1) ''Achieve intellectual mastery and strategic knowledge acquisition''—organizing
+        knowledge into coherent frameworks; (2) ''pursues knowledge-as-sanctuary''—green''s
+        comfort with internal order and autonomy; (3) founding S.P.E.W. reflects desire
+        for systematic justice rather than emotional nurturing (blue alternative)
+        or competitive dominance (red); (4) ''manages emotional pain through task
+        structure and planning''—converting chaos into order, the essence of green;
+        (5) ''lifelong defense mechanism'' of task conversion shows green''s comfort
+        with process and structure as emotional regulation. Secondary consideration:
+        Blue (Altruistic-Nurturing) appears in her moral conviction for elf welfare
+        and social justice, but her approach is paternalistic and systematic rather
+        than emotionally warm (lacks ''concerned with others'' welfare'' emotional
+        tone). Red (Assertive-Directing) appears in competitive achievement but is
+        subordinate to green''s systematic framework. Hub (Flexible-Cohering) is minimal—her
+        rigid intellectual certainty (''lacks epistemic humility'') works against
+        flexibility. Green is highest confidence.'
+      confidence: 0.8
+      source: extracted
+    ampd:
+      callousness: 25
+      manipulativeness: 20
+      grandiosity: 35
+      deceitfulness: 30
+      attention_seeking: 40
+      hostility: 48
+      suspiciousness: 55
+      intimacy_avoidance: 62
+      emotional_lability: 65
+      anxiousness: 72
+      risk_taking: 35
+      impulsivity: 42
+      withdrawal: 48
+      evidence: 'Callousness (25, low): Hermione shows genuine moral concern for elf
+        welfare and justice. No evidence of lacking empathy or remorse. Manipulativeness
+        (20, low): Strategic but not deceptive in intent; she doesn''t exploit others''
+        vulnerabilities for personal gain. Grandiosity (35, mild): ''Prove competence
+        through superior effort'' and ''stand as equal'' contain narcissistic defensiveness,
+        but grounded in actual achievement rather than fantasy. The discomfort with
+        ''brightest witch'' compliment suggests grandiosity is compensatory, not primary.
+        Deceitfulness (30, low-moderate): She engages in some deception for good (e.g.,
+        Polyjuice Potion preparation) but no evidence of chronic dishonesty. Some
+        intellectual rationalization of her own certainty (''lacks epistemic humility'').
+        Attention-Seeking (40, moderate): ''Bright witch'' compliment reception discomfort
+        + public S.P.E.W. activism suggest some attention-awareness, but not primary
+        motivator. Hostility (48, average): ''Ron defensive hostility masking investment''
+        and competitive stance suggest latent hostility, but not predominantly hostile.
+        Suspiciousness (55, moderate-elevated): ''Influenced by fear of inadequacy,''
+        anxiety about war, vigilance about pure-blood prejudice. Healthy wariness,
+        not paranoia. Intimacy-Avoidance (62, elevated): ''Understand and control
+        emotional responses to Ron'' and ''avoid psychological processing and emotional
+        vulnerability'' are core pattern. Defensive distancing from emotional exposure.
+        ''Confronts emotional vulnerability'' as growth work suggests this was maladaptive
+        defense. Emotional-Lability (65, elevated): Uncontrollable jealousy regarding
+        Ron, ''emotional pain,'' anxiety management difficulties. Emotions operate
+        independently of intellectual control. Anxiousness (72, high): ''Controlled
+        anxiety as war approached,'' ''deep fears of failure and inadequacy beneath
+        competence,'' existential fears, over-preparation suggests chronic anxiety.
+        This is her most elevated pathology-adjacent trait. Risk-Taking (35, low):
+        Avoids recklessness; prefers preparation and planning. Impulsivity (42, low-moderate):
+        Generally controlled, but emotional outbursts (Ron jealousy) show some dyscontrol.
+        Withdrawal (48, average): Socially engaged but also introspective; no evidence
+        of pervasive withdrawal, though uses work as isolation mechanism. Summary:
+        Hermione''s AMPD profile shows elevated anxiousness (trait anxiety), emotional
+        lability (difficulty regulating emotion despite intellectual capacity), and
+        intimacy-avoidance (defensive withdrawal from emotional vulnerability). These
+        form a coherent ''anxious-avoidant'' pattern where high anxiety drives avoidant
+        coping (task focus). Low callousness and manipulativeness indicate intact
+        moral functioning. This is not a personality disorder profile but rather anxious-defended
+        neuroticism with some compulsive-obsessive features (task conversion as anxiety
+        management).'
+      confidence: 0.75
+      source: extracted
+    attachment:
+      style: anxious-preoccupied
+      anxiety: 0.72
+      avoidance: 0.65
+      evidence: 'Anxious-Preoccupied with Avoidant Secondary Features (Fearful-Avoidant
+        spectrum): Hermione''s attachment profile is primarily anxious-preoccupied
+        with significant avoidant dimensions, creating internal conflict. Anxiety
+        (0.72, high): (1) Ron preoccupation—''Hermione''s relationship with Ron dominated
+        her emotional landscape,'' ''secure Ron''s romantic attention and reciprocation''
+        are core anxious pursuits; (2) ''Understand and control emotional responses
+        to Ron'' reflects hypervigilance to relationship status; (3) Uncontrollable
+        jealousy when Ron dated Lavender suggests protest behavior (anxious protest
+        to perceived abandonment); (4) Core anxiety visible in ''fears of inadequacy
+        and failure'' and over-preparation (anxious seeking of security through mastery).
+        Avoidance (0.65, elevated): (1) ''Avoid psychological processing and emotional
+        vulnerability''—classic avoidant defense; (2) ''Manage emotional pain through
+        task structure''—emotional avoidance via sublimation; (3) Discomfort receiving
+        affirmation (''brightest witch'' compliment) reflects avoidant difficulty
+        accepting closeness/valuation; (4) ''Intimacy-avoidance'' AMPD elevation (0.62)
+        aligns with attachment avoidance. The combination creates fearful-avoidant
+        pattern: high anxiety about relationships (wants Ron connection) + high avoidance
+        of vulnerability (converts emotion to task). This is reflected in edges: ''draws
+        back into vulnerability'' with Ron suggests she oscillates between pursuit
+        (anxiety) and withdrawal (avoidance). By series end, ''emotional integration''
+        and ''navigates emotional transparency'' suggest earned security development.
+        Secure characteristics are emerging (can tolerate vulnerability with Ron),
+        but baseline is anxious-preoccupied with avoidant coping.'
+      confidence: 0.8
+      source: extracted
+    locus_of_control:
+      general: internal
+      domains:
+        academic_achievement: internal
+        magical_mastery: internal
+        systemic_injustice: external
+        romantic_outcomes: external
+        emotional_regulation: mixed
+        war_prevention: internal
+      evidence: 'General: Internal Locus of Control—Hermione believes outcomes are
+        primarily within her control through effort and knowledge. ''Make it her life''s
+        work to prove through relentless effort,'' ''achieve intellectual mastery
+        through strategic knowledge acquisition,'' ''secret preparation for war''
+        all reflect internal LOC. Academic/Magical (Internal, 0.85): ''Intellectual
+        mastery and strategic knowledge acquisition,'' ''practice defensive spells
+        beyond curriculum''—she controls these through effort. Systemic Injustice
+        (External, 0.70): ''Systemic injustice shapes moral conviction'' (acknowledges
+        external oppression), ''contradicts pure-blood hierarchy'' (challenges external
+        system). However, her S.P.E.W. activism reflects belief she can change systems
+        (mixed). Romantic Outcomes (External, 0.80): ''Secure Ron''s romantic attention
+        and reciprocation'' frames his feelings as his choice; she pursues but cannot
+        control. ''Intense jealousy she could not control intellectually'' reflects
+        external attribution of emotional response. Emotional Regulation (Mixed, 0.50):
+        ''Manage and mitigate existential fears through preparation'' suggests internal
+        control attempt, but ''could not control jealousy intellectually'' and ''avoid
+        psychological processing'' suggest perceived uncontrollability of emotions.
+        By end, ''emotional integration'' suggests shift toward internal emotional
+        LOC. War Prevention (Internal, 0.75): ''Manage existential fears through preparation,''
+        Horcrux hunt planning—she believes her actions matter. However, awareness
+        that ''knowledge was not enough to prevent harm'' shows some external attribution.
+        Summary: Hermione has strong internal LOC in domains she can intellectually
+        master (academics, planning, information-gathering) and external LOC in domains
+        involving other people''s emotions or systemic forces beyond individual control.
+        Her growth involves moving from external LOC regarding emotions toward internal
+        LOC (emotional responsibility, integration).'
+      confidence: 0.78
+      source: extracted
+  archetypes:
+  - rank: 1
+    family: sage
+    sub_archetype: scientist
+    adjectives:
+    - empirical
+    - hypothesis-driven
+    - rigorous
+    - methodical
+    - objective
+    - thorough
+    - precise
+    evidence: Hermione's defining characteristic is knowledge acquisition through
+      systematic study. She masters magical theory beyond her peers, practices defensive
+      spells methodically beyond curriculum, and approaches problems through evidence
+      and logical analysis. Her 'brightest witch of her age' reputation is built on
+      rigorous intellectual mastery rather than intuition.
+    confidence: 0.95
+  - rank: 2
+    family: hero
+    sub_archetype: liberator
+    adjectives:
+    - justice-driven
+    - courageous
+    - systemic
+    - emancipating
+    - principled
+    - bold
+    evidence: Hermione embodies moral power through fighting systemic injustice. She
+      founded S.P.E.W. to challenge house-elf slavery, contradicts pure-blood hierarchy
+      and gender disparity, and fights for social justice despite systemic disadvantages.
+      Her activism addresses structural oppression rather than individual cases.
+    confidence: 0.92
+  - rank: 3
+    family: everyman
+    sub_archetype: advocate
+    adjectives:
+    - principled
+    - passionate
+    - persistent
+    - courageous
+    - empathic
+    - articulate
+    - just
+    evidence: Hermione speaks for those without voice (house-elves, Muggle-borns)
+      and bridges power gaps within the wizarding world. She persistently argues for
+      justice despite peer indifference, channels her convictions into organized campaigns,
+      and articulates moral positions that challenge established hierarchies.
+    confidence: 0.88
+  - rank: 4
+    family: hero
+    sub_archetype: warrior
+    adjectives:
+    - strategic
+    - courageous
+    - mission-focused
+    - disciplined
+    - tenacious
+    - honorable
+    evidence: Hermione prepares systematically for war through mastery of defensive
+      magic, acquires supplies for uncertain journey, and executes multi-year Horcrux
+      hunt with strategic discipline. She converts existential fear into mission focus
+      and maintains commitment to the fight despite personal cost.
+    confidence: 0.85
+  - rank: 5
+    family: magician
+    sub_archetype: engineer
+    adjectives:
+    - systematic
+    - building
+    - precise
+    - methodical
+    - architectural
+    - elegant
+    - rigorous
+    evidence: 'Hermione designs systems and solutions: expanding her tent with architectural
+      charms, organizing the Horcrux hunt strategy, structuring defensive preparation.
+      She builds frameworks that make survival and success possible, treating problems
+      as engineerable challenges requiring elegant systematic solutions.'
+    confidence: 0.8
+  disposition:
+    socialOrient:
+      score: 0.5
+      term: independent
+      justification: Consensus from 6 framework(s)
+    ruleFollowing:
+      score: 0.5
+      term: strict
+      justification: Consensus from 6 framework(s)
+    riskAppetite:
+      score: 0.5
+      term: conservative
+      justification: Consensus from 6 framework(s)
+    autonomy:
+      score: 0.5
+      term: autonomous
+      justification: Consensus from 5 framework(s)
+    conflictMode:
+      score: 0.5
+      term: avoiding
+      justification: Consensus from 6 framework(s)
+  reconciliation:
+    published_sources:
+    - INTJ, INTP, or ISTJ (community consensus varies) (Harry Potter fan typing communities
+      show significant debate. INTJ is most common (aligns with presented assessment),
+      but INTP is frequently suggested due to pattern-exploration tendencies, and
+      ISTJ appears in some conservative typings emphasizing rule-following. No single
+      published academic source identified.)
+    - Type 5 or Type 1 (community consensus centers on 5) (Enneagram fan communities
+      predominantly type Hermione as Type 5 (the Investigator), with some secondary
+      suggestions of 1w9 (Reformer) due to justice orientation. The presented 5w4
+      assessment aligns with majority community consensus. No single published academic
+      source identified.)
+    disagreements: []
+  situational_profiles:
+  - mode: stress
+    facet_deltas:
+      anxiousness: 25
+      emotional-lability: 20
+      impulsivity: 15
+      risk-taking: 12
+    evidence: 'During sixth year as war approached (Memory [7]), Hermione experienced
+      ''controlled anxiety'' with Dumbledore frequently absent and Death Eater attacks
+      escalating. When Ron began dating Lavender Brown (Memory [0]), she experienced
+      ''intense jealousy in Hermione that she could not control intellectually''—a
+      direct contradiction of her baseline emotional regulation. Her response pattern
+      shifted from intellectual mastery to task-driven action: she secretly began
+      practicing defensive spells beyond curriculum and studying survival magic (Memory
+      [14]), demonstrating increased risk-taking and impulsivity under threat.'
+  - mode: flow
+    facet_deltas:
+      anxiousness: -18
+      emotional-lability: -15
+      withdrawal: -12
+    evidence: Throughout the series, Hermione demonstrates peak functioning during
+      knowledge acquisition and intellectual mastery—her baseline flow state. Memory
+      [3] documents her using 'knowledge strategically as a weapon, shield, and bridge,
+      while exercising moral power.' When engaged in research, planning, and intellectual
+      problem-solving (the Horcrux hunt preparation, S.P.E.W. organization), she exhibits
+      reduced anxiety, emotional volatility, and social withdrawal. Memory [9] notes
+      she 'employed a lifelong defense mechanism of converting the unbearable into
+      the manageable through task structure and planning'—suggesting flow states actively
+      suppress her baseline anxiousness and emotional-lability.
+  - mode: social_collaborative
+    facet_deltas:
+      anxiousness: -12
+      withdrawal: -15
+      intimacy-avoidance: -20
+    evidence: Memory [25] indicates Hermione 'collaborated-with Harry' as a core relationship
+      pattern. During collaborative work on Horcrux research and war preparation,
+      she demonstrates reduced withdrawal and engagement in joint mission. Memory
+      [38] documents her 'navigating emotional transparency' as she works through
+      her defenses with Ron. The founding of S.P.E.W. (Memory [39]) and her activism
+      represent sustained collaborative engagement, showing decreased social withdrawal
+      from baseline. However, Memory [24] indicates she typically 'avoids psychological
+      processing and emotional vulnerability,' suggesting collaborative modes temporarily
+      reduce her intimacy-avoidance as trust deepens.
+  - mode: social_competitive
+    facet_deltas:
+      attention-seeking: 18
+      grandiosity: 12
+      hostility: 10
+      impulsivity: 14
+    evidence: 'Memory [0] shows competitive-social context triggering emotional dysregulation:
+      when Viktor Krum pursues her (Memory [44]) and Ron responds with jealousy, Hermione''s
+      attention-seeking behavior increases (accepting Krum''s invitation to the Yule
+      Ball). Memory [1] documents ''Hermione''s relationship with Ron dominated her
+      emotional landscape in sixth year''—the competitive dynamic with Lavender Brown
+      activated previously-controlled emotions. Memory [5] reveals baseline drive
+      to prove competence: she ''made it her life''s work to prove through relentless
+      effort and intellectual superiority that she deserved to stand equal''—this
+      competitive self-positioning elevates grandiosity, hostility (sarcasm and cutting
+      remarks in competitive contexts), and impulsive responses when status is threatened.'
+  - mode: social_hierarchical
+    facet_deltas:
+      suspiciousness: 14
+      hostility: 12
+      attention-seeking: -8
+    evidence: 'Memory [12] establishes Hermione''s foundational position: ''Muggle-born
+      in a pure-blood hierarchy that devalued her origins, female in a world that
+      valued male courage, and bookish in a world that valued physical prowess.''
+      Under hierarchical institutional contexts (Hogwarts authority structures, pure-blood
+      establishment), her suspiciousness increases toward authority figures not demonstrating
+      moral alignment (Memory [3] notes Dumbledore ''influenced'' her but she maintains
+      critical distance). Memory [20] shows she ''fights for social justice and challenges
+      unjust hierarchies''—demonstrating elevated hostility toward hierarchical power.
+      However, her attention-seeking decreases in pure hierarchical submission; she
+      competes laterally rather than seeking approval from authority structures she
+      perceives as unjust. Memory [37] indicates Dumbledore''s moral framework influenced
+      her, suggesting hierarchical relationships with aligned values reduce suspiciousness.'

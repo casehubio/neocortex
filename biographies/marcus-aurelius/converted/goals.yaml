@@ -1,0 +1,1234 @@
+type: goal
+entries:
+- id: goal-reconstruct-marcus-aurelius-s-biography-through-chronologica
+  name: Reconstruct Marcus Aurelius's biography through chronological analysis
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.24
+    arousal: 0.52
+    dominance: 0.36
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The passage explicitly describes 'Historical reconstruction' and
+    notes the material is 'Structured as chronological passages for chunking,' indicating
+    a specific tactical objective to organize biographical data chronologically.
+  dependencies:
+  - ref: Meditations
+    edge_type: requires
+  - ref: Ta eis heauton
+    edge_type: requires
+  - ref: Roman History
+    edge_type: requires
+  - ref: Historia Augusta
+    edge_type: requires
+  - ref: Birley 1987
+    edge_type: requires
+  - ref: McLynn 2009
+    edge_type: requires
+  - ref: Hadot 1998
+    edge_type: requires
+  - ref: Reconstruct Marcus Aurelius's biography through chronological analysis
+    edge_type: requires
+  - ref: Reconstruct Marcus Aurelius's biography through chronological analysis
+    edge_type: requires
+  - ref: source reliability assessment
+    edge_type: requires
+  associations:
+  - entity_ref: self-perception versus external legacy gap
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: historical record incompleteness
+    edge_type: constrained-by
+    confidence: null
+  - entity_ref: Meditations as private philosophical notebook
+    edge_type: requires-understanding-of
+    confidence: null
+- id: goal-achieve-mastery-of-duty-and-stoic-obligation
+  name: Achieve mastery of duty and stoic obligation
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.16
+    arousal: 0.4
+    dominance: 0.46
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: The grandfather 'taught him that a man's worth was measured not
+    by what he felt but by what he did with what he felt. Marcus absorbed this lesson
+    completely.' The pattern of 'duty as both anchor and cage' defines his life.
+- id: goal-suppress-inner-emotional-life-in-service-of-public-function
+  name: Suppress inner emotional life in service of public function
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.03
+    arousal: 0.29
+    dominance: 0.37
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: The grandfather's teaching that 'desire must always yield to obligation'
+    and the conviction that 'his inner life was secondary to his public function.'
+    Marcus absorbed this completely as a defining pattern.
+  dependencies:
+  - ref: Achieve mastery of duty and stoic obligation
+    edge_type: decomposes-into
+- id: goal-maintain-political-caution-and-power-management
+  name: Maintain political caution and power management
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Family understood 'power as something to be managed rather than
+    seized.' Marcus was 'being watched, measured, considered for a role he had not
+    chosen and could not refuse' — suggesting awareness that visibility required careful
+    management.
+- id: goal-embody-truthfulness-and-gravity-as-personal-identity
+  name: Embody truthfulness and gravity as personal identity
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.2
+    dominance: 0.7
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Marcus 'was a serious child,' slept on the ground by choice, wore
+    rough cloaks. Hadrian nicknamed him 'Verissimus' — the most truthful — recognizing
+    his inherent gravity and truthfulness.
+- id: goal-navigate-imperial-favor-with-caution-and-awareness
+  name: Navigate imperial favor with caution and awareness
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Marcus 'understood even as a child that being noticed by an emperor
+    was dangerous. Attention from Hadrian was not affection. It was selection.' He
+    recognized the existential threat of imperial scrutiny.
+- id: goal-practice-austerity-and-reject-luxury
+  name: Practice austerity and reject luxury
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.4
+    dominance: 0.75
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: Marcus 'slept on the ground by choice, wore rough cloaks, and had
+    to be persuaded by his mother to use a bed with a covering.' The grandfather was
+    'contemptuous of luxury' and Marcus absorbed this value.
+- id: goal-honor-paternal-legacy-through-virtuous-conduct
+  name: Honor paternal legacy through virtuous conduct
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Marcus recorded his father's qualities—'modesty and manliness'—in
+    the Meditations with 'honesty that reveals how much the absence cost him.' He
+    internalized paternal virtues to compensate for lost relationship.
+  associations:
+  - entity_ref: Cognitive bifurcation in imperial philosophy
+    edge_type: generates
+    confidence: null
+- id: goal-avoid-moral-corruption-and-cruelty-through-self-mastery
+  name: Avoid moral corruption and cruelty through self-mastery
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'After witnessing Hadrian''s cruelty during his final illness, Marcus
+    ''resolved—privately, never publicly—that he would not become that. The resolution
+    was both a moral commitment and a form of preemptive self-protection: if he could
+    master his own responses, no amount of external chaos could make him cruel.'''
+  dependencies:
+  - ref: Virtue recursion
+    edge_type: enables
+  associations:
+  - entity_ref: Hadrian
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Cognitive reframing of transience
+    edge_type: supported-by
+    confidence: null
+- id: goal-continue-philosophical-studies-despite-imperial-obligations
+  name: Continue philosophical studies despite imperial obligations
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: exploration-and-passions
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Upon adoption, 'He moved into Hadrian's palace on the Palatine Hill.
+    He continued his studies.' This demonstrates deliberate persistence in philosophical
+    pursuit despite transformative change in circumstance.
+  associations:
+  - entity_ref: Achieve mastery of duty and stoic obligation
+    edge_type: opposes
+    confidence: null
+- id: goal-resist-unwanted-imperial-power-and-succession
+  name: Resist unwanted imperial power and succession
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Marcus 'learned of his adoption...with what every source describes
+    as reluctance. He was not performing modesty. He was sixteen, consumed by philosophy,
+    and the prospect of imperial power struck him as an interruption of the life he
+    actually wanted.' The passage notes 'the Stoic question that would haunt him for
+    forty years presented itself.'
+- id: goal-maintain-emotional-control-and-rational-judgment-under-press
+  name: Maintain emotional control and rational judgment under pressure
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.28
+    arousal: 0.27
+    dominance: 0.5
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Marcus witnessed how 'pain stripped away self-control' in Hadrian,
+    leading to cruelty. He resolved 'if he could master his own responses, no amount
+    of external chaos could make him cruel.' This reflects the core Stoic goal of
+    inner mastery.
+  dependencies:
+  - ref: Prepare for disappointment by managing expectations of others
+    edge_type: decomposes-into
+  - ref: Practice virtue through wise use of power
+    edge_type: enables
+- id: goal-navigate-twenty-three-year-apprenticeship-to-emperorship
+  name: Navigate twenty-three-year apprenticeship to emperorship
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: Upon Hadrian's death, 'Marcus, now seventeen, began the long apprenticeship
+    that would last twenty-three years.' This describes an enforced institutional
+    goal shaped by dynastic obligation rather than personal desire.
+  dependencies:
+  - ref: Continue philosophical studies despite imperial obligations
+    edge_type: decomposes-into
+- id: goal-develop-virtuous-character-through-disciplined-self-work
+  name: Develop virtuous character through disciplined self-work
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marcus credited Rusticus with teaching 'the awareness that my character
+    needed work and training' — the acknowledgment that virtue was not a natural state
+    but an ongoing project, always incomplete, always requiring effort.
+- id: goal-achieve-philosophical-wisdom-over-rhetorical-beauty
+  name: Achieve philosophical wisdom over rhetorical beauty
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Epictetus taught Marcus 'that beauty of argument was worthless if
+    the argument was not true.' Marcus 'would eventually write to Fronto, with evident
+    discomfort, that he was moving away from rhetoric toward philosophy.' He could
+    not pretend 'that rhetorical skill was the same as wisdom.'
+  dependencies:
+  - ref: Develop virtuous character through disciplined self-work
+    edge_type: requires
+- id: goal-attain-radical-inner-freedom-through-mastery-of-judgment
+  name: Attain radical inner freedom through mastery of judgment
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Epictetus's philosophy emphasized 'freedom from one's own disordered
+    judgments' as 'the only freedom worth having.' This became 'the foundation of
+    Marcus's thought' and was 'transformative' in effect.
+  dependencies:
+  - ref: Achieve philosophical wisdom over rhetorical beauty
+    edge_type: contributes-to
+  - ref: Develop virtuous character through disciplined self-work
+    edge_type: contributes-to
+- id: goal-cultivate-patient-thoughtful-and-modest-character
+  name: Cultivate patient, thoughtful, and modest character
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Marcus 'found deeply admirable' in Antoninus Pius 'mildness, and
+    an unshakeable adherence to decisions made after full consideration; no vainglory
+    about so-called honours; love of work and perseverance.' 'The list reads like
+    a character sketch of the man Marcus wanted to become — patient, thoughtful, immune
+    to flattery.'
+- id: goal-seek-genuine-intellectual-companionship-and-mentorship
+  name: Seek genuine intellectual companionship and mentorship
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Marcus 'entrusted' his education to 'the finest teachers available.'
+    Fronto 'became his tutor in rhetoric and, more importantly, his first significant
+    intellectual companion outside the family.' Their correspondence 'reveals a relationship
+    of genuine warmth and mutual dependence.' Marcus 'confiding anxieties, physical
+    ailments, and moments of self-doubt that he shared with no one else.'
+  dependencies:
+  - ref: Develop virtuous character through disciplined self-work
+    edge_type: enables
+  - ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: contributes-to
+- id: goal-master-precise-language-and-expression
+  name: Master precise language and expression
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Alexander of Cotiaeum 'taught him grammar and instilled the habit
+    of precise expression.'
+- id: goal-synthesize-diverse-philosophical-teachings-into-integrated-w
+  name: Synthesize diverse philosophical teachings into integrated wisdom
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Multiple teachers 'each contributed a strand to the intellectual
+    fabric Marcus would later weave into the Meditations,' suggesting an integrative
+    goal of synthesizing diverse philosophical strands into a coherent personal philosophy.
+  dependencies:
+  - ref: Stoicism
+    edge_type: requires
+  - ref: Master precise language and expression
+    edge_type: requires
+  - ref: Cultivate patient, thoughtful, and modest character
+    edge_type: requires
+  associations:
+  - entity_ref: Gap between philosophical ideals and governing pragmatism
+    edge_type: confronts
+    confidence: null
+  - entity_ref: Virtue recursion
+    edge_type: depends-on
+    confidence: null
+  - entity_ref: Virtue and reason as the enduring
+    edge_type: clarifies
+    confidence: null
+- id: goal-achieve-dynastic-continuity-through-marriage-and-heirs
+  name: Achieve dynastic continuity through marriage and heirs
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: In 145, Marcus married Faustina the Younger... imperial succession
+    required dynastic continuity. She bore him at least fourteen children.
+  associations:
+  - entity_ref: Marcus Aurelius
+    edge_type: pursues
+    confidence: null
+- id: goal-develop-genuine-emotional-bond-with-faustina-despite-arrange
+  name: Develop genuine emotional bond with Faustina despite arranged marriage
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The marriage was politically arranged... but the evidence suggests
+    that Marcus's feelings for Faustina were genuine, complex, and enduring.
+- id: goal-process-and-endure-repeated-loss-of-children
+  name: Process and endure repeated loss of children
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Only six of fourteen children survived to adulthood... Each loss
+    was recorded in public record... he wrote about impermanence with an intensity
+    that reads not as philosophical abstraction but as lived grief.
+- id: goal-maintain-philosophical-integrity-while-fulfilling-imperial-d
+  name: Maintain philosophical integrity while fulfilling imperial duties
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'The tension between his private revulsion and his public compliance
+    was the first major instance of a pattern that would recur throughout his reign:
+    the philosopher who knew what was right and the emperor who knew what was possible,
+    coexisting uneasily in the same body.'
+  dependencies:
+  - ref: Establish a precedent of senatorial immunity from execution
+    edge_type: decomposes-into
+  - ref: Establish charitable foundation supporting girls (Puellae Faustinianae)
+    edge_type: decomposes-into
+  - ref: Refuse remarriage to honor Faustina's irreplaceability
+    edge_type: decomposes-into
+- id: goal-prepare-for-primary-ruling-responsibility
+  name: Prepare for primary ruling responsibility
+  confidence_origin: SPECULATED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: Marcus may have sensed, though he never wrote explicitly, that the
+    burden of ruling would fall primarily on him — that Verus would be a nominal partner,
+    not a true collaborator.
+- id: goal-maintain-cordial-but-bounded-relationship-with-lucius-verus
+  name: Maintain cordial but bounded relationship with Lucius Verus
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: His relationship with Lucius Verus — his adoptive brother and designated
+    co-heir — was cordial, distant, and subtly hierarchical... united by legal fiction
+    and separated by temperament.
+- id: goal-manage-empire-with-composure-and-equanimity
+  name: Manage empire with composure and equanimity
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Antoninus Pius's deathbed word 'equanimity' crystallized for Marcus
+    that 'a good death was the final expression of a good life, and that the transition
+    from living to not-living should be managed with the same composure one brought
+    to any other duty.'
+  dependencies:
+  - ref: Maintain political stability and secure imperial succession
+    edge_type: enables
+- id: goal-share-power-equitably-rather-than-concentrate-authority
+  name: Share power equitably rather than concentrate authority
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Marcus 'insisted that Lucius Verus be elevated to co-emperor' and
+    refused to 'claim more power than he believed he was entitled to, even when the
+    power was manifestly his.' His decision to share command was 'more prudent than
+    concentrating it.'
+  dependencies:
+  - ref: Maintain political stability and secure imperial succession
+    edge_type: enables
+- id: goal-honor-predecessor-s-adoption-arrangement
+  name: Honor predecessor's adoption arrangement
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Marcus elevated Verus to co-emperor partly 'as a matter of honour
+    — Hadrian's adoption arrangement had specified Verus as co-heir, and Marcus felt
+    bound by the arrangement.'
+  associations:
+  - entity_ref: Share power equitably rather than concentrate authority
+    edge_type: motivates
+    confidence: null
+- id: goal-secure-military-frontiers-against-multiple-simultaneous-thre
+  name: Secure military frontiers against multiple simultaneous threats
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: Marcus recognized that 'the empire's military frontier was overstretched,
+    that simultaneous threats from Parthia in the east and the Germanic tribes on
+    the Danube could not be managed by one man.'
+  dependencies:
+  - ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Danube Frontier
+    edge_type: at
+    confidence: null
+- id: goal-fund-plague-relief-without-burdening-taxpayers
+  name: Fund plague relief without burdening taxpayers
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: In response to the Antonine Plague, 'He sold imperial furniture
+    and artworks to fund plague relief rather than raising taxes.'
+  associations:
+  - entity_ref: Manage empire with composure and equanimity
+    edge_type: exemplifies
+    confidence: null
+- id: goal-practice-stoic-acceptance-of-death-and-grief
+  name: Practice Stoic acceptance of death and grief
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Marcus 'endured the plague's effects on his own household without
+    public complaint' and the 'deaths of household members and friends during this
+    period are obliquely referenced in the Meditations as occasions for the practice
+    of acceptance.' He practiced 'the insistence that grief was a judgment to be corrected,
+    not a feeling to be honoured.'
+  associations:
+  - entity_ref: Manage empire with composure and equanimity
+    edge_type: exemplifies
+    confidence: null
+- id: goal-maintain-rational-stoic-theology-despite-public-religious-ex
+  name: Maintain rational Stoic theology despite public religious expectations
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Marcus 'ordered public purification rituals to satisfy popular demand
+    for divine intervention, though his private opinion of such rituals — informed
+    by Stoic theology, which held that the gods did not intervene in human affairs
+    in response to prayer — was sceptical.'
+  associations:
+  - entity_ref: Practice Stoic acceptance of death and grief
+    edge_type: influenced-by
+    confidence: null
+- id: goal-master-military-command-despite-lack-of-training
+  name: Master military command despite lack of training
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marcus 'had never commanded an army' but was 'required to become
+    a general' at forty-five. He approached warfare 'as a problem to be analysed,
+    decomposed into principles, and addressed systematically' and 'found, to his own
+    surprise, that he was competent.'
+- id: goal-manage-chronic-pain-and-illness-to-maintain-function
+  name: Manage chronic pain and illness to maintain function
+  confidence_origin: STATED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Marcus 'suffered from chronic stomach ailments, chest pains, and
+    an undiagnosed condition.' He 'ate sparingly' and 'took theriac, a compound containing
+    opium, both as medicine and, increasingly, as the only means of managing chronic
+    pain.'
+  dependencies:
+  - ref: Secure military frontiers against multiple simultaneous threats
+    edge_type: enables
+  - ref: Govern the Roman empire justly and competently
+    edge_type: enables
+- id: goal-share-the-burden-of-imperial-rule-with-an-equal
+  name: Share the burden of imperial rule with an equal
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: After Verus's death, Marcus felt 'entirely alone at the summit of
+    power. There was no one left to share the weight, no one who understood the specific
+    loneliness of the position, no one to whom he could speak without the consciousness
+    that the other person was also a subject. The solitude of command...was now absolute.'
+  associations:
+  - entity_ref: Manage chronic pain and illness to maintain function
+    edge_type: preceded-by
+    confidence: null
+- id: goal-lead-through-moral-example-and-honesty-rather-than-charisma
+  name: Lead through moral example and honesty rather than charisma
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Marcus approached leadership authentically: ''When he rode along
+    the lines before an engagement, he looked what he was: a tired, sick, middle-aged
+    scholar who had not chosen to be there and was doing his best. The soldiers found
+    this more reassuring than bravado.'' He was ''generous in crediting his officers''
+    and ''not pretending that war was glorious.'''
+  dependencies:
+  - ref: Master military command despite lack of training
+    edge_type: enables
+- id: goal-apply-philosophical-method-to-practical-military-problems
+  name: Apply philosophical method to practical military problems
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Marcus ''approached warfare as he approached philosophy: as a problem
+    to be analysed, decomposed into principles, and addressed systematically.'''
+  dependencies:
+  - ref: Master military command despite lack of training
+    edge_type: enables
+- id: goal-accept-and-internalize-the-impermanence-of-all-things
+  name: Accept and internalize the impermanence of all things
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Second core conviction: ''everything that exists is impermanent,
+    including you, including Rome, including the people you love. This is not a catastrophe
+    but a fact, and accepting it is not resignation but clear sight.'' Entries return
+    obsessively to this theme.'
+  dependencies:
+  - ref: Accept and internalize the impermanence of all things
+    edge_type: requires
+  - ref: Maintain emotional control and rational judgment under pressure
+    edge_type: enables
+- id: goal-act-in-accordance-with-the-common-good-and-cosmic-reason-log
+  name: Act in accordance with the common good and cosmic reason (logos)
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Third core conviction: ''you are part of a larger rational order
+    — the cosmos is governed by logos, a providential reason that connects all things.
+    Your duty is to act in accordance with this reason, which means acting for the
+    common good, even when it costs you.'''
+  dependencies:
+  - ref: Accept and internalize the impermanence of all things
+    edge_type: requires
+- id: goal-prepare-for-disappointment-by-managing-expectations-of-other
+  name: Prepare for disappointment by managing expectations of others
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Marcus''s morning exercise: ''tell yourself: the people I deal
+    with today will be meddling, ungrateful, arrogant, dishonest, jealous, and surly''
+    — described as ''preparation, an inoculation against the disappointment that comes
+    from expecting others to be better than they are.'''
+- id: goal-distinguish-between-body-and-rational-self-to-transcend-phys
+  name: Distinguish between body and rational self to transcend physical deterioration
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'In response to bodily deterioration: ''he reminded himself that
+    the body was not him — that the essential self was the capacity for rational judgment,
+    and that capacity remained intact as long as he exercised it.'''
+- id: goal-practice-daily-philosophical-exercises-to-maintain-convictio
+  name: Practice daily philosophical exercises to maintain conviction
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: The Meditations was 'a private journal' whose 'purpose was not literature
+    but practice — the daily exercise of philosophical principles.' The repetitive
+    entries suggest ongoing daily practice to reinforce conviction.
+  dependencies:
+  - ref: Practice daily philosophical exercises to maintain conviction
+    edge_type: decomposes-into
+  - ref: Convince himself repeatedly of philosophical truths to maintain certainty
+    edge_type: decomposes-into
+- id: goal-convince-himself-repeatedly-of-philosophical-truths-to-maint
+  name: Convince himself repeatedly of philosophical truths to maintain certainty
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The 'repetitions — the same injunctions recurring in slightly different
+    forms, page after page — suggest a man who needed to convince himself repeatedly,
+    which is not the mark of someone who has arrived at certainty but of someone who
+    is fighting to maintain it.'
+- id: goal-transcend-suffering-through-philosophical-construction-or-ac
+  name: Transcend suffering through philosophical construction or accept suffering
+    without feeling it
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: 'The passage identifies an unresolved tension: ''whether Marcus
+    had genuinely transcended suffering or had constructed an elaborate philosophical
+    apparatus for not feeling it. The text does not resolve this question, because
+    Marcus himself did not resolve it.'''
+  dependencies:
+  - ref: Distinguish between body and rational self to transcend physical deterioration
+    edge_type: decomposes-into
+  - ref: Accept and internalize the impermanence of all things
+    edge_type: decomposes-into
+- id: goal-establish-a-precedent-of-senatorial-immunity-from-execution
+  name: Establish a precedent of senatorial immunity from execution
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He wrote to the Senate requesting that 'no senator be put to death
+    during my reign' — a commitment he kept, at some political cost, for the rest
+    of his life.
+  dependencies:
+  - ref: Establish a precedent of senatorial immunity from execution
+    edge_type: decomposes-into
+- id: goal-respond-militarily-to-cassius-s-rebellion
+  name: Respond militarily to Cassius's rebellion
+  confidence_origin: STATED
+  content_subdomain: leadership
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: Marcus 'immediately began preparing a military response' upon learning
+    of the revolt while on the Danube frontier.
+  associations:
+  - entity_ref: Restore stability to eastern provinces following rebellion
+    edge_type: resulted-in
+    confidence: null
+- id: goal-restore-stability-to-eastern-provinces-following-rebellion
+  name: Restore stability to eastern provinces following rebellion
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He travelled east with Faustina to settle the provinces that Cassius
+    had controlled, demonstrating active governance of the destabilized region.
+- id: goal-establish-charitable-foundation-supporting-girls-puellae-fau
+  name: Establish charitable foundation supporting girls (Puellae Faustinianae)
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Marcus 'established a charitable foundation for girls called the
+    Puellae Faustinianae' in honor of Faustina following her death.
+- id: goal-maintain-internal-consistency-between-competing-truths-about
+  name: Maintain internal consistency between competing truths about Faustina
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage notes that 'Marcus could hold competing truths — the
+    rumours and the love — without resolving them, because resolution would require
+    him to condemn her or lie about her, and he was willing to do neither.' This reflects
+    a goal of intellectual and moral integrity.
+  associations:
+  - entity_ref: Refuse remarriage to honor Faustina's irreplaceability
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-demonstrate-philosophical-magnanimity-in-response-to-rebelli
+  name: Demonstrate philosophical magnanimity in response to rebellion
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Upon learning of the revolt, Marcus expressed sorrow for Cassius
+    rather than rage. His reaction was 'either genuine philosophical magnanimity or
+    carefully calculated political messaging, and was probably both,' suggesting a
+    goal of embodying Stoic virtue through his leadership.
+  dependencies:
+  - ref: Establish a precedent of senatorial immunity from execution
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Establish charitable foundation supporting girls (Puellae Faustinianae)
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-protect-children-from-experiencing-a-stepmother
+  name: Protect children from experiencing a stepmother
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: When advisors urged him to remarry after Faustina died — producing
+    a new heir would have been politically prudent — he refused, saying he would not
+    inflict a stepmother on his children.
+  dependencies:
+  - ref: imperial succession
+    edge_type: contributes-to
+- id: goal-refuse-remarriage-to-honor-faustina-s-irreplaceability
+  name: Refuse remarriage to honor Faustina's irreplaceability
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'The unstated reason may have been simpler: he could not replace
+    her.'
+  associations:
+  - entity_ref: Protect children from experiencing a stepmother
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-manage-grief-through-philosophical-discipline-and-reframing-
+  name: Manage grief through philosophical discipline and reframing loss
+  confidence_origin: INFERRED
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Marcus processed these losses through his philosophy, insisting
+    that grief was a judgment about natural events that the wise person could learn
+    to set aside.
+- id: goal-maintain-presence-and-partnership-with-marcus-despite-hardsh
+  name: Maintain presence and partnership with Marcus despite hardship and danger
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: She accompanied him on campaign — not because custom required it,
+    but because she chose to. She died on the road, in a provincial town, far from
+    Rome, following her husband into a theatre of operations that was not her obligation.
+- id: goal-process-and-express-grief-authentically-without-philosophica
+  name: Process and express grief authentically without philosophical reframing (Faustina)
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Faustina had no such framework. She grieved as most people grieve
+    — without a system, without a technique for reframing loss as acceptance.
+- id: goal-maintain-political-stability-and-secure-imperial-succession
+  name: Maintain political stability and secure imperial succession
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: external
+  clarity: '0.7'
+  evidence_basis: When advisors urged him to remarry after Faustina died — producing
+    a new heir would have been politically prudent — he refused
+  associations:
+  - entity_ref: imperial succession
+    edge_type: exemplifies
+    confidence: null
+- id: goal-instill-philosophical-discipline-and-administrative-competen
+  name: Instill philosophical discipline and administrative competence in Commodus
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marcus kept Commodus close, brought him on campaign to the Danube,
+    introduced him to military commanders, and attempted to instill in him habits
+    of discipline, consultation, and philosophical reflection. The attempt failed
+  dependencies:
+  - ref: Instill philosophical discipline and administrative competence in Commodus
+    edge_type: decomposes-into
+  - ref: Maintain political stability and secure imperial succession
+    edge_type: contributes-to
+  - ref: Maintain political stability and secure imperial succession
+    edge_type: contributes-to
+  - ref: Reconcile philosophical duty with paternal responsibility
+    edge_type: requires
+  associations:
+  - entity_ref: Complete military campaign regardless of personal cost
+    edge_type: opposes
+    confidence: null
+- id: goal-reconcile-philosophical-duty-with-paternal-responsibility
+  name: Reconcile philosophical duty with paternal responsibility
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Marcus's philosophy told him he was responsible only for his own
+    actions, but his position told him the welfare of millions across the empire was
+    his responsibility. The two frameworks collided; Marcus resolved the collision
+    by acting as a father rather than as a philosopher
+- id: goal-uphold-the-principle-of-philosophical-responsibility-for-out
+  name: Uphold the principle of philosophical responsibility for outcomes
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The passage indicates Marcus knew the outcome of designating Commodus
+    would be consequential and possibly wrong, suggesting tension between his stoic
+    philosophy of personal responsibility and the competing demand to manage empire-wide
+    consequences
+  associations:
+  - entity_ref: Reconcile philosophical duty with paternal responsibility
+    edge_type: contradicts
+    confidence: null
+- id: goal-master-stoic-philosophical-principles-through-daily-practice
+  name: Master Stoic philosophical principles through daily practice
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: His philosophy was a daily discipline — a set of exercises performed
+    with the regularity and intentionality of physical training. A philosopher who
+    had mastered his teachings would not need to repeat them. Marcus repeated them
+    because he had not mastered them.
+  dependencies:
+  - ref: Close the gap between ethical knowledge and virtuous action
+    edge_type: contributes-to
+  - ref: Uphold truthfulness and virtue as supreme values
+    edge_type: decomposes-into
+- id: goal-close-the-gap-between-ethical-knowledge-and-virtuous-action
+  name: Close the gap between ethical knowledge and virtuous action
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: the gap between knowing what was right and doing what was right
+    was the central problem of his life.
+- id: goal-conduct-evening-self-examination-against-stoic-principles
+  name: Conduct evening self-examination against Stoic principles
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: His evening exercise was review. Before sleeping, he would examine
+    the day's events and his responses to them, testing each response against Stoic
+    principles.
+  associations:
+  - entity_ref: evening review
+    edge_type: exemplifies
+    confidence: null
+- id: goal-anticipate-daily-difficulties-through-premeditatio-malorum
+  name: Anticipate daily difficulties through premeditatio malorum
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: His morning exercise was anticipation. Before rising, he would rehearse
+    the difficulties he expected to face — the ungrateful officials, the flattering
+    courtiers, the military dispatches carrying news of defeat or betrayal. This was
+    premeditatio malorum, the Stoic practice of preparing for adversity by imagining
+    it in advance.
+  associations:
+  - entity_ref: morning exercise
+    edge_type: exemplifies
+    confidence: null
+- id: goal-govern-the-roman-empire-justly-and-competently
+  name: Govern the Roman empire justly and competently
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Between the morning anticipation and the evening review, he governed
+    an empire. He heard judicial cases personally — Roman emperors served as the final
+    court of appeal, and Marcus took this role seriously, sometimes spending two or
+    three days on a single case.
+- id: goal-project-authentic-philosophical-simplicity-despite-imperial-
+  name: Project authentic philosophical simplicity despite imperial pressures
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The discipline of his daily practice extended to his self-presentation.
+    He dressed simply, spoke without rhetorical flourish, and avoided the ceremonial
+    grandeur that most emperors cultivated. The simplicity was deliberate, chosen,
+    maintained against the constant pressure of a court that expected imperial magnificence.
+- id: goal-appear-outwardly-calm-and-composed-as-the-philosopher-empero
+  name: Appear outwardly calm and composed as the philosopher-emperor
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He was not naturally calm. He was trained to appear calm, which
+    is a different and in some ways more admirable thing. The philosopher-emperor
+    was a role, and Marcus played it with a consistency that obscured the effort it
+    required.
+- id: goal-achieve-emotional-equanimity-through-cosmological-perspectiv
+  name: Achieve emotional equanimity through cosmological perspective
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.26
+    arousal: 0.37
+    dominance: 0.54
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Marcus repeatedly uses 'the view from above' to see human affairs
+    from cosmic height, making personal suffering 'bearable' by contextualizing it
+    within infinite time and space. The technique is a 'corrective to the tunnel vision
+    that intense engagement produces.'
+  dependencies:
+  - ref: Appear outwardly calm and composed as the philosopher-emperor
+    edge_type: enables
+  - ref: Cultivate right action as the ultimate moral imperative
+    edge_type: contributes-to
+  - ref: Govern the Roman empire justly and competently
+    edge_type: enables
+  - ref: Synthesize diverse philosophical teachings into integrated wisdom
+    edge_type: decomposes-into
+  - ref: Maintain emotional control and rational judgment under pressure
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Suppress inner emotional life in service of public function
+    edge_type: operationalizes
+    confidence: null
+  - entity_ref: Marcus Aurelius
+    edge_type: pursues
+    confidence: null
+- id: goal-cultivate-right-action-as-the-ultimate-moral-imperative
+  name: Cultivate right action as the ultimate moral imperative
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''The only thing that mattered, in any framework that survived
+    the expansion of perspective, was whether he had acted rightly. Right action was
+    the one thing that did not shrink with distance.'''
+  dependencies:
+  - ref: Expand moral treatment to all rational beings across boundaries
+    edge_type: decomposes-into
+  - ref: Practice virtue through wise use of power
+    edge_type: contributes-to
+- id: goal-expand-moral-treatment-to-all-rational-beings-across-boundar
+  name: Expand moral treatment to all rational beings across boundaries
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Marcus's cosmopolitanism followed from recognizing that 'all rational
+    beings shared in the logos — the universal reason that governed the cosmos' —
+    making distinctions between 'Roman and barbarian, slave and emperor' mere conventions.
+    This 'moral commitment influenced his conduct.'
+  dependencies:
+  - ref: Expand moral treatment to all rational beings across boundaries
+    edge_type: decomposes-into
+  - ref: Implement legal reforms improving status of vulnerable populations
+    edge_type: decomposes-into
+- id: goal-implement-legal-reforms-improving-status-of-vulnerable-popul
+  name: Implement legal reforms improving status of vulnerable populations
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '''He issued legal reforms that improved the status of slaves, women,
+    and orphans — incremental changes that reflected a genuinely cosmopolitan moral
+    vision.'''
+- id: goal-reconcile-philosophical-understanding-with-emotional-reality
+  name: Reconcile philosophical understanding with emotional reality
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Marcus could intellectually tell himself that grief was a 'judgment'
+    to be corrected, but 'the frequency with which he returned to these themes in
+    the Meditations — the repetitive insistence that loss was not real loss — suggests
+    that the philosophical technique was not fully successful.' The Meditations exist
+    'to close' the gap between philosophy and experience.
+  dependencies:
+  - ref: Manage grief through philosophical discipline and reframing loss
+    edge_type: requires
+- id: goal-create-permanent-roman-provinces-in-germanic-tribal-territor
+  name: Create permanent Roman provinces in Germanic tribal territories
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: By 180, the military situation had turned decisively in Rome's favour.
+    The major tribal confederations had been defeated or submitted, and the construction
+    of the new provinces was underway.
+  dependencies:
+  - ref: Achieve most significant Roman territorial expansion since Trajan
+    edge_type: contributes-to
+- id: goal-complete-military-campaign-regardless-of-personal-cost
+  name: Complete military campaign regardless of personal cost
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: he could not indulge it, because the work was not finished, and
+    leaving before it was finished was a betrayal of the soldiers who had fought and
+    died for the advance... Marcus believed you finished what you started.
+- id: goal-maintain-personal-discipline-and-endurance-on-the-frontier
+  name: Maintain personal discipline and endurance on the frontier
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Marcus, who had spent twelve of the last fourteen years on the frontier,
+    understood the desire for comfort better than Commodus suspected — but he could
+    not indulge it... Marcus believed you finished what you started.
+  dependencies:
+  - ref: Complete military campaign regardless of personal cost
+    edge_type: contributes-to
+  - ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: enables
+- id: goal-achieve-most-significant-roman-territorial-expansion-since-t
+  name: Achieve most significant Roman territorial expansion since Trajan
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: If completed, it would have been the most significant Roman territorial
+    expansion since Trajan's conquest of Dacia seventy years earlier.
+  dependencies:
+  - ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: contributes-to
+- id: goal-resolve-the-empire-s-crisis-and-stabilize-state-security
+  name: Resolve the empire's crisis and stabilize state security
+  confidence_origin: INFERRED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: the empire's crisis unresolved. The emperor could not accept failure
+    as tolerable.
+- id: goal-maintain-public-confidence-in-succession-despite-private-dou
+  name: Maintain public confidence in succession despite private doubts
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: public confidence in the successor was a duty the dying emperor
+    owed to the state, regardless of his private judgment. He expressed confidence
+    in his son that he almost certainly did not feel.
+  dependencies:
+  - ref: Form his son to inherit philosophical values
+    edge_type: enables
+- id: goal-uphold-truthfulness-and-virtue-as-supreme-values
+  name: Uphold truthfulness and virtue as supreme values
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: subordinating truthfulness — a virtue he valued above almost all
+    others — to prudence.
+  associations:
+  - entity_ref: Maintain public confidence in succession despite private doubts
+    edge_type: contradicts
+    confidence: null
+- id: goal-lead-soldiers-through-personal-example-and-shared-sacrifice
+  name: Lead soldiers through personal example and shared sacrifice
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He had been with them for twelve years, sharing their camps, eating
+    their food, attending their wounded, and asking them to die for a cause they could
+    see him believing in... a commander whose soldiers trusted him because he was
+    visibly trying his best.
+  dependencies:
+  - ref: Create permanent Roman provinces in Germanic tribal territories
+    edge_type: enables
+- id: goal-convert-personal-suffering-into-universal-teaching
+  name: Convert personal suffering into universal teaching
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: the philosopher managing his own dying the way he had managed his
+    living, converting personal experience into teachable principle... a man who spent
+    his life fighting for things he was not sure mattered, losing things he could
+    not replace, and trying, every morning, to begin again.
+  dependencies:
+  - ref: Master Stoic philosophical principles through daily practice
+    edge_type: contributes-to
+- id: goal-maintain-inner-rational-self-governance
+  name: Maintain inner rational self-governance
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The practice of philosophy was the practice of strengthening the
+    citadel's walls... to ensure that the world's chaos could not penetrate the core
+    of rational self-governance that made him, in his own estimation, human.
+  dependencies:
+  - ref: Achieve emotional equanimity through cosmological perspective
+    edge_type: enables
+- id: goal-practice-virtue-through-wise-use-of-power
+  name: Practice virtue through wise use of power
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: An emperor who used his power wisely was exercising virtue. An emperor
+    who used it badly was not. The power itself was neutral.
+  dependencies:
+  - ref: Adopt a cosmopolitan perspective in governance
+    edge_type: contributes-to
+- id: goal-recognize-and-internalize-impermanence
+  name: Recognize and internalize impermanence
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Marcus believed that recognising impermanence was the precondition
+    for valuing the present — that you could not fully inhabit a moment if you believed
+    it would last forever.
+  dependencies:
+  - ref: Maintain inner rational self-governance
+    edge_type: enables
+- id: goal-adopt-a-cosmopolitan-perspective-in-governance
+  name: Adopt a cosmopolitan perspective in governance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: '''The cosmopolitan perspective enabled policies — like the settlement
+    of Germanic tribes within the empire — that a less philosophically informed ruler
+    might have rejected on grounds of prejudice.'''
+  dependencies:
+  - ref: Adopt a cosmopolitan perspective in governance
+    edge_type: contributes-to
+- id: goal-pay-daily-attention-to-what-matters
+  name: Pay daily attention to what matters
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Marcus left 'a practice — the daily, effortful, never-completed
+    practice of paying attention to what matters and letting go of what does not.'
+    This reflects his philosophy of accepting impermanence while continuing to act
+    rightly.
+  dependencies:
+  - ref: Practice virtue through wise use of power
+    edge_type: contributes-to
+- id: goal-form-his-son-to-inherit-philosophical-values
+  name: Form his son to inherit philosophical values
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: '''The provinces he tried to create, the son he failed to form —
+    all of it was temporary.'' Commodus ''dismantled much of what his father had built,
+    not through ideological opposition but through disinterest,'' indicating the father''s
+    goal to instill philosophical principles was unsuccessful.'
+  dependencies:
+  - ref: Resolve the empire's crisis and stabilize state security
+    edge_type: contributes-to
+  - ref: Create enduring institutional structures for virtue
+    edge_type: contributes-to
+- id: goal-create-enduring-institutional-structures-for-virtue
+  name: Create enduring institutional structures for virtue
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'The passage indicates Marcus failed to encode his values into institutional
+    structures: ''the qualities that made him effective — patience, self-discipline,
+    philosophical commitment — were personal achievements, not institutional structures.
+    They could not be inherited, legislated, or encoded into the machinery of the
+    state.'''
+  dependencies:
+  - ref: Adopt a cosmopolitan perspective in governance
+    edge_type: enables

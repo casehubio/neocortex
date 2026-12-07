@@ -1,14 +1,9 @@
 {
-  "nodes_mapped": 211,
-  "edges_mapped": 520,
+  "nodes_mapped": 215,
+  "edges_mapped": 522,
   "edges_specific": 90,
-  "edges_association": 430,
-  "edges_unattributable": 15,
+  "edges_association": 432,
+  "edges_unattributable": 13,
   "memories_mapped": 392,
-  "warnings": [
-    "Unknown subgraph_type: historical_event for node Mexican Revolution",
-    "Unknown subgraph_type: place/gathering space for node Tina Modotti's salon",
-    "Unknown subgraph_type: artwork for node Self-portrait for Leon Trotsky",
-    "Unknown subgraph_type: event for node Guatemala coup"
-  ]
+  "warnings": []
 }

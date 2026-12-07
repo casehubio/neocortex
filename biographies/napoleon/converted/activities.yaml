@@ -1,0 +1,200 @@
+type: activity
+entries:
+- id: activity-siege-of-toulon
+  name: Siege of Toulon
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.85
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: 1793-09
+  valid_until: 1793-09
+  date: 1793-09
+  place_ref: Toulon
+  associations:
+  - entity_ref: Advance within military hierarchy and establish military authority
+    edge_type: enables
+    confidence: null
+  - entity_ref: conviction of superior vision
+    edge_type: caused-by
+    confidence: null
+- id: activity-italian-campaign
+  name: Italian campaign
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.85
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: 1796-03
+  activity_type: military campaign
+  date: '1796'
+  place_ref: Rivoli
+- id: activity-coup-of-18-brumaire
+  name: Coup of 18 Brumaire
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.9
+    dominance: 0.8
+  valid_from: '1799-11-09'
+  date: '1799-11-09'
+  place_ref: France
+  associations:
+  - entity_ref: First Consul of France
+    edge_type: resulted-in
+    confidence: null
+- id: activity-battle-of-austerlitz
+  name: Battle of Austerlitz
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 1.0
+    dominance: 1.0
+  valid_from: '1805-12-02'
+  activity_type: military engagement
+  date: '1805-12-02'
+  place_ref: Russia
+- id: activity-divorce-from-jos-phine
+  name: Divorce from Joséphine
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: 0.3
+  valid_from: '1809-11-30'
+  valid_until: '1809-12-15'
+  date: '1809-12-15'
+  place_ref: Tuileries Palace
+  associations:
+  - entity_ref: Contain and structure overwhelming grief
+    edge_type: causes
+    confidence: null
+- id: activity-empire-building
+  name: empire-building
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: '1799'
+  valid_until: '1814'
+  date: 1799-1814
+  associations:
+  - entity_ref: dynasty
+    edge_type: contributes-to
+    confidence: null
+- id: activity-marriage-of-napoleon-and-marie-louise
+  name: marriage of Napoleon and Marie Louise
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1810-04
+  activity_type: state marriage
+  date: 1810-04
+  place_ref: Austria
+- id: activity-battle-of-borodino
+  name: Battle of Borodino
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.95
+    arousal: 1.0
+    dominance: 0.3
+  valid_from: '1812-09-07'
+  valid_until: '1812-09-07'
+  activity_type: Military engagement
+  date: '1812-09-07'
+  place_ref: Russia
+  associations:
+  - entity_ref: Pyrrhic victory
+    edge_type: resulted-in
+    confidence: null
+- id: activity-russian-scorched-earth-strategy
+  name: Russian scorched earth strategy
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.85
+    dominance: -0.3
+  valid_from: 1812-06
+  valid_until: 1812-09
+  place_ref: Russia
+  associations:
+  - entity_ref: Execute a quick decisive military campaign
+    edge_type: blocks
+    confidence: null
+- id: activity-napoleonic-wars
+  name: Napoleonic Wars
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.8
+    arousal: 0.95
+    dominance: 0.5
+  valid_from: '1803'
+  associations:
+  - entity_ref: Battle of Borodino
+    edge_type: decomposes-into
+    confidence: null
+- id: activity-austerlitz
+  name: Austerlitz
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.8
+    arousal: 0.9
+    dominance: 0.9
+  valid_from: '1805-12-02'
+  date: '1805-12-02'
+  associations:
+  - entity_ref: Achieve total European dominance
+    edge_type: enabled
+    confidence: null
+  - entity_ref: Apply proven military strategies from past victories
+    edge_type: exemplifies
+    confidence: null
+- id: activity-retreat-from-russia
+  name: Retreat from Russia
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.95
+    dominance: -0.8
+  valid_from: '1812-10-19'
+  valid_until: 1812-12
+  date: 1812-10-19 to 1812-12
+  place_ref: Russia
+  associations:
+  - entity_ref: military catastrophe
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: France
+    edge_type: affected
+    confidence: null
+- id: activity-obtain-military-education-and-advancement
+  name: Obtain military education and advancement
+  associations:
+  - entity_ref: Achieve mastery through strength and competence
+    edge_type: contributes-to
+    confidence: null
+- id: event-french-revolution-of-1789
+  name: French Revolution of 1789
+  associations:
+  - entity_ref: Escape the constraints of birth and establish merit-based advancement
+    edge_type: exemplifies
+    confidence: null
+- id: event-the-reign-of-terror
+  name: The Reign of Terror
+  associations:
+  - entity_ref: Establish authoritarian order and impose will-driven governance
+    edge_type: motivated-by
+    confidence: null
+- id: activity-hundred-days
+  name: Hundred Days
+- id: activity-battle-of-aspern-essling
+  name: Battle of Aspern-Essling
+- id: activity-peninsular-war
+  name: Peninsular War
+  associations:
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: contributed-to
+    confidence: null

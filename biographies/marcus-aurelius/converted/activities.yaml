@@ -1,0 +1,239 @@
+type: activity
+entries:
+- id: activity-imperial-selection
+  name: imperial selection
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.5
+  valid_from: 0130~
+  activity_type: observation and assessment
+  date: 0130~
+  place_ref: Rome
+  associations:
+  - entity_ref: Imperial anxiety
+    edge_type: generates
+    confidence: null
+- id: activity-adoption-of-marcus
+  name: Adoption of Marcus
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.8
+    dominance: -0.4
+  valid_from: '0136'
+  date: '0136'
+  associations:
+  - entity_ref: Imperial Succession Plan
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Imperial anxiety
+    edge_type: triggers
+    confidence: null
+  - entity_ref: Philosophical succession
+    edge_type: exemplifies
+    confidence: null
+- id: activity-apprenticeship-of-marcus
+  name: Apprenticeship of Marcus
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.5
+    dominance: 0.0
+  valid_from: 0138
+  valid_until: '0161'
+  associations:
+  - entity_ref: Psychological partitioning
+    edge_type: forces-development-of
+    confidence: null
+- id: activity-marcomannic-wars
+  name: Marcomannic Wars
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.8
+    dominance: 0.2
+  valid_from: 0169
+  valid_until: 0180~
+  activity_type: military conflict
+  date: 0169~
+  place_ref: Danube Frontier
+  participants:
+  - entity_ref: Roman Empire
+- id: activity-gladiatorial-games
+  name: gladiatorial games
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.7
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: '0145'
+  activity_type: public entertainment
+  date: 0145~0161
+- id: activity-chariot-races
+  name: chariot races
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.4
+    dominance: 0.0
+  valid_from: '0145'
+  activity_type: public entertainment
+  date: 0145~0161
+- id: activity-marcus-s-reign
+  name: Marcus's reign
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.7
+    dominance: 0.6
+  valid_from: '0161'
+  valid_until: 0180
+  activity_type: Political period
+  date: 0161-0180
+- id: activity-military-campaign
+  name: Military campaign
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: 0.8
+    dominance: 0.5
+  valid_from: 0170~
+  valid_until: 0175~
+  activity_type: Military operation
+- id: activity-marriage-of-marcus-aurelius-and-faustina-the-younger
+  name: Marriage of Marcus Aurelius and Faustina the Younger
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 0145~
+  valid_until: 0175~
+  activity_type: Marital union
+  participants:
+  - entity_ref: Marcus Aurelius
+  - entity_ref: Faustina the Younger
+- id: activity-morning-exercise
+  name: morning exercise
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: 0170~
+  date: daily
+  associations:
+  - entity_ref: premeditatio malorum
+    edge_type: exemplifies
+    confidence: null
+- id: activity-evening-review
+  name: evening review
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: -0.1
+    dominance: 0.4
+  valid_from: 0170~
+  date: daily
+  associations:
+  - entity_ref: judgment error
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: metacognitive anchoring
+    edge_type: instantiates
+    confidence: null
+  - entity_ref: judgment error scrutiny
+    edge_type: enables
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: operationalizes
+    confidence: null
+  - entity_ref: disciplinary mastery
+    edge_type: generates
+    confidence: null
+  - entity_ref: Philosophy
+    edge_type: contributes-to
+    confidence: null
+- id: activity-theriac-use
+  name: theriac use
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.65
+    dominance: 0.4
+- id: event-deathbed-philosophical-crucible
+  name: Deathbed philosophical crucible
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.85
+    arousal: 0.95
+    dominance: -0.8
+  associations:
+  - entity_ref: Continue philosophical studies despite imperial obligations
+    edge_type: reinforces
+    confidence: null
+- id: activity-parthian-wars-and-plague-period
+  name: Parthian Wars and Plague period
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.5
+    dominance: 0.6
+  associations:
+  - entity_ref: Lucius Verus
+    edge_type: provided-existential-test-for
+    confidence: null
+- id: event-plague-of-165-169
+  name: Plague of 165-169
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.6
+    arousal: 0.7
+    dominance: -0.5
+  associations:
+  - entity_ref: Rome
+    edge_type: exposed-vulnerability-of
+    confidence: null
+  - entity_ref: Lucius Verus
+    edge_type: caused-death-of
+    confidence: null
+- id: activity-succession-correction-mechanism
+  name: Succession correction mechanism
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.7
+- id: activity-senate-validation-process
+  name: Senate validation process
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.2
+- id: event-germanic-invasion-crisis
+  name: Germanic Invasion Crisis
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.45
+    arousal: 0.7
+    dominance: -0.15
+- id: activity-dispersed-power-network-strategy
+  name: Dispersed power network strategy
+  confidence_origin: INFERRED
+- id: activity-northern-frontier-conflicts
+  name: Northern frontier conflicts
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.45
+    arousal: 0.45
+    dominance: 0.05
+  associations:
+  - entity_ref: Roman Empire
+    edge_type: threatens-sustainability
+    confidence: null

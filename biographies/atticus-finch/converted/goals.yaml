@@ -1,0 +1,1187 @@
+type: goal
+entries:
+- id: goal-escape-religious-persecution-and-establish-religious-freedom
+  name: Escape religious persecution and establish religious freedom
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Simon Finch 'fled England to escape religious persecution and established
+    a homestead on the banks of the Alabama River'
+  dependencies:
+  - ref: Build self-sustaining economic security and establish landed wealth
+    edge_type: enables
+  associations:
+  - entity_ref: systemic racism through law
+    edge_type: paradoxically-replaced-by
+    confidence: null
+- id: goal-build-self-sustaining-economic-security-and-establish-landed
+  name: Build self-sustaining economic security and establish landed wealth
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Simon's Landing 'became a self-sustaining cotton plantation, and
+    the family settled into the landed gentry of rural Alabama'
+  dependencies:
+  - ref: Establish social respectability and maintain family standing
+    edge_type: enables
+- id: goal-achieve-intellectual-achievement-and-education-within-family
+  name: Achieve intellectual achievement and education within family
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The family 'was educated, literate, and Protestant' and 'Atticus's
+    older brother, John Hale Finch, went to Boston to study medicine, suggesting a
+    household that valued intellectual achievement and had the resources to support
+    it'
+  dependencies:
+  - ref: Pursue legal education and professional mastery
+    edge_type: contributes-to
+- id: goal-pursue-legal-education-and-professional-mastery
+  name: Pursue legal education and professional mastery
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.8
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Atticus 'chose law, attending and graduating from law school before
+    returning to Maycomb to practice'
+  dependencies:
+  - ref: Serve and maintain obligation to one's community of origin
+    edge_type: contributes-to
+- id: goal-serve-and-maintain-obligation-to-one-s-community-of-origin
+  name: Serve and maintain obligation to one's community of origin
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Atticus 'chose Maycomb deliberately' to return and practice law
+    despite opportunities elsewhere; 'the inference — supported by his later behavior
+    — is that he felt an obligation to the place that made him, a belief that one
+    serves the community one belongs to rather than seeking a more comfortable one'
+- id: goal-challenge-and-transcend-deterministic-family-based-social-hi
+  name: Challenge and transcend deterministic family-based social hierarchy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Atticus 'absorbed this framework as a child but would spend his
+    adult life testing its limits — accepting its structure while rejecting its determinism'
+  associations:
+  - entity_ref: Serve and maintain obligation to one's community of origin
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-establish-social-respectability-and-maintain-family-standing
+  name: Establish social respectability and maintain family standing
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: The Finches 'were old enough and landed enough to be considered
+    quality people — a distinction that mattered in Maycomb, where family name determined
+    social position with an almost feudal precision'
+  associations:
+  - entity_ref: Serve and maintain obligation to one's community of origin
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-raise-children-alone-as-a-single-parent
+  name: Raise children alone as a single parent
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Atticus 'did not remarry, a choice that in 1930s Alabama was both
+    unusual and socially conspicuous.' He 'simply continued, absorbing the roles of
+    both parents with a quiet competence.' The passage states 'Atticus was left to
+    raise two young children alone' and that 'The children grew up with a parent who
+    was present, attentive, and loving.'
+  associations:
+  - entity_ref: single parenthood
+    edge_type: exemplifies
+    confidence: null
+- id: goal-resist-social-pressure-to-remarry-or-accept-feminine-influen
+  name: Resist social pressure to remarry or accept feminine influence in household
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The passage notes 'The absence of a mother in the Finch household
+    was a source of periodic concern among Maycomb's women, particularly Atticus's
+    sister Alexandra, who believed the children — especially Scout — needed a feminine
+    influence. Atticus resisted this pressure, though he never articulated a philosophy
+    of single parenthood.'
+- id: goal-maintain-parental-presence-attentiveness-and-love-despite-gr
+  name: Maintain parental presence, attentiveness, and love despite grief
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The passage states 'The children grew up with a parent who was present,
+    attentive, and loving' and that Atticus 'continued, absorbing the roles of both
+    parents with a quiet competence.' This demonstrates his goal to provide consistent
+    parental support despite personal loss.
+- id: goal-respect-children-s-autonomy-in-processing-grief
+  name: Respect children's autonomy in processing grief
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Regarding Jem: ''Atticus allowed this grief its space without probing
+    it, a parenting decision that reflected both his respect for his son''s autonomy
+    and, perhaps, his own unwillingness to revisit the wound.'''
+- id: goal-provide-maternal-care-and-structure-to-finch-children
+  name: Provide maternal care and structure to Finch children
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'After their mother''s death, her role expanded from cook to something
+    that defied Maycomb''s racial categories: she was surrogate mother, disciplinarian,
+    moral authority, and the person who imposed structure on the children''s daily
+    lives.'
+  dependencies:
+  - ref: 'Scout: Develop awareness of social code-switching and identity complexity'
+    edge_type: contributes-to
+- id: goal-educate-scout-in-literacy-and-moral-development
+  name: Educate Scout in literacy and moral development
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: She taught Scout to write by making her copy passages from the Bible
+    onto a tablet on rainy days. She enforced manners at the table, corrected grammar,
+    and punished misbehavior with an authority that Scout both resented and depended
+    on.
+  dependencies:
+  - ref: 'Scout: Develop awareness of social code-switching and identity complexity'
+    edge_type: contributes-to
+- id: goal-secure-permanent-place-within-finch-family-household
+  name: Secure permanent place within Finch family household
+  confidence_origin: INFERRED
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'When his sister Alexandra arrived and suggested that Calpurnia
+    was no longer needed, Atticus refused in terms that were unusually direct for
+    a man who preferred indirection: ''Alexandra, Calpurnia''s not leaving this house
+    until she wants to. She''s a faithful member of this family and you''ll simply
+    have to accept things the way they are.'''
+- id: goal-maintain-connection-to-black-community-while-serving-finch-f
+  name: Maintain connection to Black community while serving Finch family
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Calpurnia's influence on the children was formative. Through her,
+    Scout and Jem encountered the Black community of Maycomb — its church, its customs,
+    its language... she adapted her speech to avoid alienating her community.
+  dependencies:
+  - ref: Practice code-switching to navigate racial and social boundaries
+    edge_type: enables
+- id: goal-practice-code-switching-to-navigate-racial-and-social-bounda
+  name: Practice code-switching to navigate racial and social boundaries
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: When Calpurnia took the children to First Purchase African M.E.
+    Church, Scout observed that Calpurnia spoke differently among her own people,
+    switching between the standard English she used at the Finch house and the dialect
+    of the Black community... she adapted her speech to avoid alienating her community.
+  dependencies:
+  - ref: 'Scout: Develop awareness of social code-switching and identity complexity'
+    edge_type: contributes-to
+- id: goal-atticus-treat-calpurnia-with-genuine-respect-and-dignity
+  name: 'Atticus: Treat Calpurnia with genuine respect and dignity'
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He treated her as a member of the family — not in the sentimental
+    way that some white Southerners claimed affection for their Black servants, but
+    with a genuine respect for her judgment.
+  dependencies:
+  - ref: Maintain personal integrity within moral constraints
+    edge_type: contributes-to
+  - ref: Secure permanent place within Finch family household
+    edge_type: enables
+  associations:
+  - entity_ref: systemic racial prejudice
+    edge_type: contradicts
+    confidence: null
+- id: goal-atticus-defend-black-man-s-right-to-justice-in-legal-system
+  name: 'Atticus: Defend Black man''s right to justice in legal system'
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: This tension would surface most sharply during the Robinson trial,
+    when Atticus defended a Black man's right to justice without questioning the system
+    that required a white man to do the defending.
+  associations:
+  - entity_ref: 'Atticus: Treat Calpurnia with genuine respect and dignity'
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-scout-develop-awareness-of-social-code-switching-and-identit
+  name: 'Scout: Develop awareness of social code-switching and identity complexity'
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.5
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: This was a lesson in code-switching that Scout did not fully understand
+    but that planted an early awareness of the gap between how people presented themselves
+    and who they were.
+- id: goal-maintain-personal-moral-integrity-and-consistency
+  name: Maintain personal moral integrity and consistency
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.4
+    arousal: 0.3
+    dominance: 0.7
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'Atticus''s moral system was built for consistency, not compromise.
+    He articulated to Jem: ''Before I can live with other folks I''ve got to live
+    with myself.'' He was unwilling to take cases he could not defend with integrity.'
+  dependencies:
+  - ref: Influence others through personal example rather than confrontation
+    edge_type: enables
+  associations:
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Preserve integrity in relationships despite social pressure
+    edge_type: exemplifies
+    confidence: null
+- id: goal-act-according-to-conscience-even-when-it-conflicts-with-majo
+  name: Act according to conscience even when it conflicts with majority rule
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Atticus articulated: ''The one thing that doesn''t abide by majority
+    rule is a person''s conscience.'' He believed humans had ''an obligation to act
+    according to their own moral understanding, even when that understanding conflicted
+    with community norms.'''
+  dependencies:
+  - ref: conscience
+    edge_type: requires
+- id: goal-serve-the-courts-as-an-equalizer-for-all-people
+  name: Serve the courts as an equalizer for all people
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus believed in 'the institution of the courts as the great
+    equalizer — the one place where all people were supposed to be treated equally,
+    regardless of family name, skin color, or economic status.' He believed in this
+    ideal 'as an aspiration worth serving.'
+- id: goal-accept-social-consequences-for-defending-tom-robinson
+  name: Accept social consequences for defending Tom Robinson
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Atticus 'knew that defending a Black man accused of raping a white
+    woman would bring social consequences upon his family. He assessed this cost and
+    accepted it.'
+- id: goal-construct-an-evidentially-rigorous-legal-defense
+  name: Construct an evidentially rigorous legal defense
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'The passage details Atticus''s meticulous preparation: ''The preparation
+    was meticulous. Atticus investigated the Ewell property, examined the medical
+    evidence, and constructed a defense based on physical impossibility.'' He identified
+    that ''Mayella''s injuries were on the right side of her face, consistent with
+    a left-handed assailant, and Tom Robinson''s left arm was useless.'''
+- id: goal-prevent-tom-robinson-s-lynching
+  name: Prevent Tom Robinson's lynching
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Atticus went to the Maycomb jail alone the night before the trial,
+    having been warned of a mob and lynching. He physically positioned himself between
+    the mob and Tom Robinson's cell, using his presence as a barrier.
+- id: goal-uphold-moral-authority-through-non-violent-presence
+  name: Uphold moral authority through non-violent presence
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus 'did not raise his voice. He did not threaten. He simply
+    refused to move. His body was the only barrier... and his weapon was not force
+    but presence — the moral authority of a man who was willing to absorb the consequences
+    of his position.'
+  dependencies:
+  - ref: Prevent Tom Robinson's lynching
+    edge_type: enables
+- id: goal-appeal-to-individual-decency-over-collective-malice
+  name: Appeal to individual decency over collective malice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Atticus believed that 'most people were reasonable and that confrontation
+    could be defused through appeal to their better nature.' This represents a theory
+    of human conduct—that individual decency could override collective malice.
+  dependencies:
+  - ref: Prevent Tom Robinson's lynching
+    edge_type: enables
+- id: goal-overcome-systemic-racial-prejudice-through-reason-and-eviden
+  name: Overcome systemic racial prejudice through reason and evidence
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Atticus explicitly acknowledged 'the evil assumption that all Negroes
+    lie, that all Negroes are basically immoral beings' and asked the jury to rise
+    above it. His entire defense strategy centered on presenting factual evidence
+    to counter prejudicial assumptions.
+  dependencies:
+  - ref: Ensure the law is applied fairly and transparently
+    edge_type: contributes-to
+- id: goal-maintain-moral-composure-in-the-face-of-defeat
+  name: Maintain moral composure in the face of defeat
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: After the guilty verdict, 'Atticus gathered his papers with his
+    usual deliberateness, placed them in his briefcase, and walked toward the exit.'
+    The text notes his emotional restraint throughout, suggesting a commitment to
+    composure 'whether this was composure, humility, or the effort of containing an
+    emotion he could not afford to show.'
+- id: goal-demonstrate-competent-legal-advocacy-for-the-defenseless
+  name: Demonstrate competent legal advocacy for the defenseless
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus's cross-examination of Mayella Ewell was 'careful, almost
+    gentle — and devastating.' He methodically established facts (her isolation, her
+    invitation of Tom Robinson, the kiss, her father's presence at the window) to
+    deconstruct the rape accusation. His closing argument was emotionally restrained
+    yet powerful in its appeal to reason and evidence.
+  dependencies:
+  - ref: Advocate for Tom Robinson's appeal and trust in legal remedy
+    edge_type: contributes-to
+- id: goal-uphold-faith-in-the-legal-system-despite-systemic-failures
+  name: Uphold faith in the legal system despite systemic failures
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Atticus's response to Robinson's death 'was not to abandon his belief
+    in the system but to grieve the particular failure while maintaining faith in
+    the principle.' He continues to believe in institutions despite their demonstrated
+    failure.
+  dependencies:
+  - ref: Process and rationalize systemic failure through intellectual framing
+    edge_type: decomposes-into
+- id: goal-fulfill-personal-duty-by-delivering-difficult-news-directly
+  name: Fulfill personal duty by delivering difficult news directly
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Atticus delivered the news to Robinson's wife himself. 'The visit
+    was an act of personal duty — he had defended the man, and he would not delegate
+    the delivery of his death.'
+  dependencies:
+  - ref: Maintain engagement with unjust systems while resisting them
+    edge_type: contributes-to
+- id: goal-maintain-emotional-composure-and-restraint-in-face-of-person
+  name: Maintain emotional composure and restraint in face of personal humiliation
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: When Bob Ewell spat in his face, 'Atticus — who had never been known
+    to respond to provocation with anger — simply wiped his face and walked away.'
+    This demonstrates a consistent pattern of emotional restraint.
+  dependencies:
+  - ref: Ensure Jem faces justice without special paternal protection
+    edge_type: enables
+- id: goal-advocate-for-tom-robinson-s-appeal-and-trust-in-legal-remedy
+  name: Advocate for Tom Robinson's appeal and trust in legal remedy
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus 'had believed was winnable' regarding Robinson's appeal
+    and 'his assurance to Robinson that the appeal had a real chance.' Tom's death
+    by execution during escape attempt prevented this goal's completion.
+  dependencies:
+  - ref: appeal
+    edge_type: requires
+- id: goal-process-and-rationalize-systemic-failure-through-intellectua
+  name: Process and rationalize systemic failure through intellectual framing
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Atticus's response 'combined grief, guilt, and a characteristic
+    effort at rational framing.' He intellectualized Robinson's loss to manage 'cognitive
+    dissonance' and 'the gap between procedural justice and actual justice.'
+  associations:
+  - entity_ref: emotional containment
+    edge_type: exemplifies
+    confidence: null
+- id: goal-minimize-or-reframe-threats-through-deflection-and-humor
+  name: Minimize or reframe threats through deflection and humor
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: When asked about Ewell spitting on him, 'he said he wished Bob Ewell
+    didn't chew tobacco, a deflection that reframed a threatening encounter as a minor
+    inconvenience.'
+- id: goal-raise-children-through-reasoned-dialogue-and-honest-communic
+  name: Raise children through reasoned dialogue and honest communication
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He spoke to his children as if they were adults capable of reasoning.
+    He answered their questions honestly, even when the questions were uncomfortable.
+  dependencies:
+  - ref: Cultivate cognitive empathy as a moral discipline and decision-making tool
+    edge_type: contributes-to
+  - ref: Maintain human connection despite social isolation
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: influenced-by
+    confidence: null
+- id: goal-cultivate-cognitive-empathy-as-a-moral-discipline-and-decisi
+  name: Cultivate cognitive empathy as a moral discipline and decision-making tool
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'His central pedagogical principle was empathy, articulated as a
+    homely metaphor: ''You never really understand a person until you consider things
+    from his point of view — until you climb into his skin and walk around in it.''
+    This was not sentimental empathy but cognitive empathy, the disciplined effort
+    to understand another person''s perspective before judging their behavior.'
+  associations:
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: preceded-by
+    confidence: null
+- id: goal-teach-empathy-through-lived-experience-rather-than-abstract-
+  name: Teach empathy through lived experience rather than abstract instruction
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: The empathy instruction was embedded in specific encounters rather
+    than delivered as abstract lectures. When Jem destroyed Mrs Dubose's camellias
+    in a rage... Atticus required Jem to read to her every afternoon as restitution.
+- id: goal-shield-children-from-social-violence-and-hatred-through-rati
+  name: Shield children from social violence and hatred through rational explanation
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He underestimated how directly the Robinson case would expose his
+    children to violence and hatred. He assumed that reason and explanation would
+    be sufficient armor, but Scout experienced the social fallout as physical confrontation.
+  dependencies:
+  - ref: Scout's physical confrontations over insults to Atticus
+    edge_type: blocks
+- id: goal-model-moral-courage-by-defending-racial-equality-despite-soc
+  name: Model moral courage by defending racial equality despite social opposition
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: When Scout asked what a 'nigger-lover' was — a term that had been
+    hurled at Atticus — he explained it calmly. His parenting approach was radically
+    egalitarian for 1930s Alabama.
+  dependencies:
+  - ref: moral courage
+    edge_type: requires
+- id: goal-maintain-authentic-self-expression
+  name: Maintain authentic self-expression
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Scout wore overalls, fought boys, and said exactly what she thought
+    — behaviors that placed her outside the norms of Southern femininity with a consistency
+    that suggested not rebellion but genuine incomprehension of what was expected.
+- id: goal-build-emotional-intimacy-with-father-through-shared-reading
+  name: Build emotional intimacy with father through shared reading
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: 'He read to her every evening — sitting in his chair with Scout
+    on his lap, reading the Maycomb Tribune and whatever book she chose. This ritual
+    was the emotional core of their relationship: a daily enactment of closeness that
+    required no declaration, no negotiation, no departure from his natural temperament.'
+  associations:
+  - entity_ref: Maintain authentic self-expression
+    edge_type: contributed-to
+    confidence: null
+- id: goal-be-accepted-by-father-as-she-naturally-is
+  name: Be accepted by father as she naturally is
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He allowed Scout to be Scout. Where Aunt Alexandra saw a girl in
+    need of correction... Atticus saw a child whose nature was not defective but different.
+    He did not force Scout to conform, nor did he explicitly endorse her nonconformity.
+- id: goal-fight-injustice-and-defend-father-s-honor
+  name: Fight injustice and defend father's honor
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: She heard her father called a 'nigger-lover' and wanted to fight
+    everyone who said it.
+- id: goal-uphold-faith-in-justice-and-moral-absolutism
+  name: Uphold faith in justice and moral absolutism
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Jem 'had believed, with a child's absolutism, that the evidence
+    would prevail — that because Tom Robinson was innocent and his father had proven
+    it, the jury would acquit.' This belief structure collapsed when the jury convicted
+    despite evidence.
+  associations:
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: preceded-by
+    confidence: null
+- id: goal-understand-the-nature-and-sources-of-injustice
+  name: Understand the nature and sources of injustice
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Jem's shift from 'easy hero worship' to 'a recognition that his
+    father was not all-powerful, that goodness did not guarantee victory, and that
+    the world was structured against the principles Atticus had taught him' reflects
+    emerging goal to understand systemic injustice.
+- id: goal-maintain-emotional-autonomy-and-process-trauma-independently
+  name: Maintain emotional autonomy and process trauma independently
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: Atticus's handling reflected 'his respect for autonomy,' instructing
+    Scout to 'leave Jem alone when he retreated and trusting that the boy would process
+    his disillusionment in his own time.' Jem's withdrawal and moodiness suggest he
+    is pursuing independent processing.
+- id: goal-transition-from-childlike-moral-certainty-to-adult-moral-com
+  name: Transition from childlike moral certainty to adult moral complexity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: The passage describes Jem's 'developmental upheaval' and shift from
+    belief in absolute justice to understanding 'that the world was structured against
+    the principles Atticus had taught him,' marking a developmental transition from
+    childhood to mature moral reasoning.
+  dependencies:
+  - ref: Cynicism
+    edge_type: blocks
+  - ref: Moral framework
+    edge_type: contributes-to
+- id: goal-maintain-human-connection-despite-social-isolation
+  name: Maintain human connection despite social isolation
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: Boo leaves anonymous gifts in the tree knothole—carved soap figures,
+    pocket watch, chewing gum, twine—despite being unable to participate in ordinary
+    social life due to family damage. These are 'fragile communication' gestures from
+    a man too damaged by his own family's cruelty.
+  dependencies:
+  - ref: Rescue and protect the Finch children from danger
+    edge_type: enables
+- id: goal-uphold-transparency-and-truth-in-moral-and-legal-matters
+  name: Uphold transparency and truth in moral and legal matters
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Atticus''s entire moral framework is built on transparency: ''His
+    entire moral framework was built on transparency, on the principle that the truth
+    should be known and consequences accepted.'' He initially insists Jem face a public
+    hearing consistent with this principle.'
+  associations:
+  - entity_ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: contradicts
+    confidence: null
+- id: goal-protect-innocent-vulnerable-persons-from-destructive-exposur
+  name: Protect innocent vulnerable persons from destructive exposure
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'Sheriff Tate lies to protect Boo from public exposure: ''Tate''s
+    purpose was to protect Boo from the public exposure that an investigation would
+    bring.'' Scout frames this as the mockingbird principle—it would be ''a sin to
+    destroy an innocent creature by exposing it to a world it could not survive.'''
+  dependencies:
+  - ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: contributes-to
+- id: goal-rescue-and-protect-the-finch-children-from-danger
+  name: Rescue and protect the Finch children from danger
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: When Bob Ewell attacked Scout and Jem on their way home from a pageant,
+    'Boo Radley emerged from his house, intervened, and killed Ewell with a kitchen
+    knife. It was Boo who carried the unconscious Jem home.'
+  associations:
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-avoid-public-exposure-and-social-judgment
+  name: Avoid public exposure and social judgment
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Boo has not left his house in decades and is 'too damaged by his
+    own family's cruelty to participate in ordinary social life.' He stood silently
+    in Jem's bedroom corner, 'too shy to speak, too gentle to leave,' indicating extreme
+    discomfort with public exposure.
+  associations:
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: exemplifies
+    confidence: null
+- id: goal-ensure-the-law-is-applied-fairly-and-transparently
+  name: Ensure the law is applied fairly and transparently
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus initially insists Jem face a public hearing 'consistent
+    with his principle that his children must abide by the law.' He opposed 'selective
+    justice' throughout his career. This goal is blocked when he accepts Tate's lie.
+  associations:
+  - entity_ref: Uphold transparency and truth in moral and legal matters
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: contradicts
+    confidence: null
+- id: goal-challenge-and-subvert-maycomb-s-racial-hierarchy-and-social-
+  name: Challenge and subvert Maycomb's racial hierarchy and social values
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus 'had spent his life quietly subverting' the Maycomb value
+    system that embodied 'family name, social propriety, racial hierarchy, gender
+    conformity.' His defense of Tom Robinson and endurance of public contempt reflect
+    this sustained directional goal.
+  associations:
+  - entity_ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: exemplifies
+    confidence: null
+- id: goal-defend-tom-robinson-and-demonstrate-moral-integrity-in-legal
+  name: Defend Tom Robinson and demonstrate moral integrity in legal practice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: Atticus took the Robinson case and 'could face a mob, endure public
+    contempt, and lose a case he knew he should have won,' demonstrating commitment
+    to principle over outcome.
+  dependencies:
+  - ref: Robinson case
+    edge_type: decomposes-into
+  - ref: Construct an evidentially rigorous legal defense
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Transition from childlike moral certainty to adult moral complexity
+    edge_type: exemplifies
+    confidence: null
+- id: goal-preserve-integrity-in-relationships-despite-social-pressure
+  name: Preserve integrity in relationships despite social pressure
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Atticus 'accommodated Alexandra up to a point' but would not compromise
+    his authenticity. He tolerated her influence on the children and household but
+    abandoned the noblesse oblige speech when it required inauthenticity.
+- id: goal-find-and-nurture-intellectual-peers-who-share-moral-values
+  name: Find and nurture intellectual peers who share moral values
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: Miss Maudie was 'his closest intellectual peer among Maycomb's women.'
+    Her support was important to Atticus 'not because he needed validation but because
+    she represented evidence that Maycomb's moral landscape was not uniformly hostile.'
+  dependencies:
+  - ref: Challenge and subvert Maycomb's racial hierarchy and social values
+    edge_type: contributes-to
+- id: goal-acknowledge-shared-moral-responsibility-for-systemic-injusti
+  name: Acknowledge shared moral responsibility for systemic injustice
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: When Atticus informed Alexandra and Calpurnia of Tom Robinson's
+    death, 'For the first time, the siblings shared a moment of unguarded emotional
+    connection — a recognition that the system they lived in had produced a death,
+    and that neither of them could claim innocence.'
+  associations:
+  - entity_ref: Challenge and subvert Maycomb's racial hierarchy and social values
+    edge_type: motivated-by
+    confidence: null
+- id: goal-influence-others-through-personal-example-rather-than-confro
+  name: Influence others through personal example rather than confrontation
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: His response to the town's disapproval was not confrontation but
+    continued presence... he lived according to his principles and hoped that his
+    example would influence others.
+  dependencies:
+  - ref: Maintain moral composure in the face of defeat
+    edge_type: requires
+- id: goal-defend-individual-clients-with-legal-integrity
+  name: Defend individual clients with legal integrity
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The town trusted him with their wills, their property disputes...
+    The Robinson case exposed his commitment to defending clients regardless of racial
+    consequences.
+  dependencies:
+  - ref: Operate within existing legal and social systems
+    edge_type: decomposes-into
+  - ref: Effect change through individual conscience and moral persuasion
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Uphold transparency and truth in moral and legal matters
+    edge_type: exemplifies
+    confidence: null
+- id: goal-raise-children-with-moral-character
+  name: Raise children with moral character
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He raised his children according to his principles, though the children
+    bore the social cost of his convictions more visibly than Atticus himself.
+- id: goal-understand-the-experience-of-black-people-in-maycomb
+  name: Understand the experience of Black people in Maycomb
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'His empathy was genuine: he could understand the experience of
+    Black people in Maycomb without sharing it.'
+  dependencies:
+  - ref: Challenge structural racial injustice through systemic action
+    edge_type: requires
+- id: goal-challenge-structural-racial-injustice-through-systemic-actio
+  name: Challenge structural racial injustice through systemic action
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: He did not give speeches about racial justice. He did not organize.
+    He did not challenge the social order through political action... His revolution
+    was personal rather than structural... It produced individual acts of courage
+    without challenging the system that made those acts necessary.
+- id: goal-deploy-power-only-when-necessity-demands-not-when-merely-pos
+  name: Deploy power only when necessity demands, not when merely possible
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '''His willingness to act decisively when necessary, combined with
+    his refusal to act when it was merely possible, was the behavioral expression
+    of his moral system. Power was not something you displayed; it was something you
+    held in reserve, deployed only when the alternative was worse.'''
+  dependencies:
+  - ref: Deploy power only when necessity demands, not when merely possible
+    edge_type: decomposes-into
+- id: goal-teach-children-to-understand-that-gentleness-is-chosen-not-i
+  name: Teach children to understand that gentleness is chosen, not imposed
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The passage notes that through this incident, Jem learned 'his father
+    was not merely good; he was dangerous and had chosen not to be. This reframing
+    elevated Atticus from a principled man to something approaching a heroic figure
+    — someone whose gentleness was a choice, not a limitation.'
+- id: goal-preserve-discretion-about-personal-capabilities-within-famil
+  name: Preserve discretion about personal capabilities within family
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: 'When Scout wants to tell everyone at school her father is ''One-Shot
+    Finch,'' Jem advises against it: ''I reckon if he''d wanted us to know it, he''d
+    have told us.'' This reflects Atticus''s implicit expectation of discretion.'
+  associations:
+  - entity_ref: Jem Finch
+    edge_type: influences
+    confidence: null
+  - entity_ref: Scout Finch
+    edge_type: influences
+    confidence: null
+- id: goal-teach-children-that-the-law-cannot-be-bent-without-moral-dec
+  name: Teach children that the law cannot be bent without moral decay
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: A child who learned that his father would bend the law to protect
+    him would learn that the law was bendable — and Atticus's entire moral project
+    depended on the law being something better than the people who administered it.
+  dependencies:
+  - ref: Teach children that the law cannot be bent without moral decay
+    edge_type: contributes-to
+- id: goal-ensure-jem-faces-justice-without-special-paternal-protection
+  name: Ensure Jem faces justice without special paternal protection
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'Atticus''s initial assumption — that Jem had killed Ewell — triggered
+    his judicial reflex: his son would face a public hearing, the law would take its
+    course, there would be no special treatment because the defendant was Atticus
+    Finch''s child.'
+  dependencies:
+  - ref: Teach children that the law cannot be bent without moral decay
+    edge_type: contributes-to
+- id: goal-balance-moral-rigidity-with-compassion-for-the-vulnerable
+  name: Balance moral rigidity with compassion for the vulnerable
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He chose compassion over transparency, and in doing so, he demonstrated
+    that his moral system was not rigid dogma but a framework capable of accommodating
+    competing values when the stakes were high enough.
+  dependencies:
+  - ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: enables
+- id: goal-protect-boo-radley-from-public-scrutiny-and-harm
+  name: Protect Boo Radley from public scrutiny and harm
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: Atticus could have insisted on the truth, but doing so would have
+    destroyed Boo, a man so fragile that public attention would constitute a form
+    of violence. Scout's application of the mockingbird principle — it would be a
+    sin to expose Boo to the world's scrutiny — was the argument that unlocked Atticus's
+    flexibility.
+  associations:
+  - entity_ref: Protect innocent vulnerable persons from destructive exposure
+    edge_type: exemplifies
+    confidence: null
+- id: goal-ensure-jem-s-physical-and-emotional-recovery
+  name: Ensure Jem's physical and emotional recovery
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: family
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: Atticus was at home when Jem was carried in. His reaction was immediate
+    and physical — he reached for his son, checked his breathing, called the doctor.
+    When the doctor confirmed that Jem would recover, the control reasserted itself.
+  associations:
+  - entity_ref: Maintain emotional composure and restraint in face of personal humiliation
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Ensure Jem faces justice without special paternal protection
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-recognize-and-affirm-human-innocence-and-goodness
+  name: Recognize and affirm human innocence and goodness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The principle carried an implicit theory of human nature that was
+    both hopeful and tragic. Hopeful, because it assumed that innocence existed and
+    could be identified — that some people were genuinely good, not as an abstract
+    category but as a recognizable quality.
+  dependencies:
+  - ref: Protect Boo Radley from public scrutiny and harm
+    edge_type: contributes-to
+- id: goal-practice-moral-humility-and-self-awareness
+  name: Practice moral humility and self-awareness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Atticus did not consider himself innocent — he was too aware of
+    his compromises, his limitations, his participation in a social order he knew
+    to be unjust. The mockingbird principle was about protecting others, not himself.
+- id: goal-absorb-harm-and-suffering-to-shield-others
+  name: Absorb harm and suffering to shield others
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The man who stayed up all night at the jail, who endured being spat
+    on, who watched his client die and went back to work the next day, did not apply
+    the compassion he preached to his own experience of suffering. This asymmetry
+    may have been a willingness to absorb harm without acknowledging the cost.
+  dependencies:
+  - ref: Stand against unjust mob pressure as an individual
+    edge_type: contributes-to
+- id: goal-maintain-engagement-with-unjust-systems-while-resisting-them
+  name: Maintain engagement with unjust systems while resisting them
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: He was too aware of his compromises, his limitations, his participation
+    in a social order he knew to be unjust. Yet he continued his work, staying at
+    the jail and returning to work after his client's death.
+- id: goal-racial-integration
+  name: racial integration
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.4
+    arousal: 0.7
+    dominance: -0.2
+- id: goal-preserve-moral-idealism-while-accepting-parental-fallibility
+  name: Preserve moral idealism while accepting parental fallibility
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: Jean Louise's disillusionment 'was the final test of the empathy
+    principle Atticus had taught her.' The passage notes she must 'let go of the idealized
+    father and see the complicated human being,' suggesting a goal to integrate moral
+    principles with realistic human understanding.
+  dependencies:
+  - ref: empathy principle
+    edge_type: requires
+  - ref: See father as complicated human rather than idealized figure
+    edge_type: decomposes-into
+- id: goal-apply-empathy-principle-to-those-who-disappoint-her
+  name: Apply empathy principle to those who disappoint her
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The passage states: ''Jean Louise''s disillusionment was the final
+    test of the empathy principle Atticus had taught her. Could she climb into her
+    father''s skin and understand why a good man might make choices that looked like
+    betrayal? Could she distinguish between the person and the position, as Atticus
+    had taught her to do with Bob Ewell, with Mrs Dubose, with the men at the jail?'''
+  dependencies:
+  - ref: empathy principle
+    edge_type: requires
+- id: goal-distinguish-between-person-and-position-in-moral-judgment
+  name: Distinguish between person and position in moral judgment
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Atticus taught Jean Louise to 'distinguish between the person and
+    the position, as Atticus had taught her to do with Bob Ewell, with Mrs Dubose,
+    with the men at the jail.' This principle becomes a goal she must apply to her
+    father himself.
+  dependencies:
+  - ref: empathy principle
+    edge_type: requires
+- id: goal-achieve-mature-moral-vision-through-disillusionment
+  name: Achieve mature moral vision through disillusionment
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: The passage suggests Jean Louise's maturation involves accepting
+    that 'what you find there is not what you expected' when you truly understand
+    someone. The discovery is 'painful, but it was also the final application of his
+    own teaching.'
+- id: goal-see-father-as-complicated-human-rather-than-idealized-figure
+  name: See father as complicated human rather than idealized figure
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: relate-and-belong
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'The passage explicitly states: ''the process of doing so required
+    her to let go of the idealized father and see the complicated human being.'''
+  dependencies:
+  - ref: See father as complicated human rather than idealized figure
+    edge_type: decomposes-into
+- id: goal-operate-within-existing-legal-and-social-systems
+  name: Operate within existing legal and social systems
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He chose to operate within the system rather than against it
+  dependencies:
+  - ref: Effect change through individual conscience and moral persuasion
+    edge_type: enables
+- id: goal-effect-change-through-individual-conscience-and-moral-persua
+  name: Effect change through individual conscience and moral persuasion
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He believed that change came through individual conscience, through
+    each person deciding to do right within their sphere of influence
+  dependencies:
+  - ref: Stand against unjust mob pressure as an individual
+    edge_type: decomposes-into
+  - ref: Maintain personal integrity within moral constraints
+    edge_type: contributes-to
+- id: goal-maintain-personal-integrity-within-moral-constraints
+  name: Maintain personal integrity within moral constraints
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Atticus's integrity was genuine; he was a good man in a bad system;
+    the willingness to do right when doing right brings no reward and significant
+    cost
+  dependencies:
+  - ref: Defend Tom Robinson and demonstrate moral integrity in legal practice
+    edge_type: requires
+  - ref: Fulfill personal duty by delivering difficult news directly
+    edge_type: decomposes-into
+- id: goal-stand-against-unjust-mob-pressure-as-an-individual
+  name: Stand against unjust mob pressure as an individual
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His model was the righteous individual standing against the mob
+    — a powerful image, but one that depended on the individual's willingness to stand
+    alone
+  dependencies:
+  - ref: Maintain personal integrity within moral constraints
+    edge_type: contributes-to
+- id: goal-develop-moral-education-grounded-in-empathy-and-conscience
+  name: Develop moral education grounded in empathy and conscience
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The teaching. Empathy as discipline. Conscience as the one thing
+    that does not abide by majority rule. These principles constituted a moral education
+    that shaped two children and, through them, generations of readers
+  dependencies:
+  - ref: Develop moral education grounded in empathy and conscience
+    edge_type: decomposes-into
+  - ref: Effect change through individual conscience and moral persuasion
+    edge_type: contributes-to

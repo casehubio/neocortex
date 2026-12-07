@@ -1,0 +1,1771 @@
+type: goal
+entries:
+- id: goal-liberate-and-rule-corsica
+  name: Liberate and rule Corsica
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: He revered Paoli, the Corsican patriot his father had abandoned,
+    and fantasised about liberating Corsica himself. At nine years old, he already
+    understood power as something to be seized.
+  associations:
+  - entity_ref: Exercise absolute personal authority over national governance
+    edge_type: pursues
+    confidence: null
+- id: goal-achieve-mastery-through-strength-and-competence
+  name: Achieve mastery through strength and competence
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: affection must be earned through competence and dominance, not expected
+    through sentiment. He carried this conviction into every relationship of his adult
+    life.
+  dependencies:
+  - ref: Seize political power before others could
+    edge_type: contributes-to
+  - ref: Exercise absolute personal authority over national governance
+    edge_type: enables
+  - ref: Establish authoritarian order and impose will-driven governance
+    edge_type: enables
+- id: goal-surpass-those-who-rejected-him
+  name: Surpass those who rejected him
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: If they would not accept him, he would surpass them. He converted
+    his isolation into a fortress of contempt.
+- id: goal-learn-how-great-men-acquire-and-hold-power
+  name: Learn how great men acquire and hold power
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: 'He devoured Plutarch''s Lives, Caesar''s commentaries, and histories
+    of Alexander the Great. He did not read for pleasure. He read for strategy: how
+    had great men acquired and held power?'
+  dependencies:
+  - ref: Become head of family and command rather than accommodate
+    edge_type: enables
+- id: goal-refuse-assimilation-and-preserve-corsican-identity
+  name: Refuse assimilation and preserve Corsican identity
+  confidence_origin: STATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Napoleon did not. He refused to assimilate, refused to soften his
+    Corsican identity, refused to pretend he belonged.
+  dependencies:
+  - ref: Convert weakness and poverty into strategic advantage
+    edge_type: contributes-to
+- id: goal-become-head-of-family-and-command-rather-than-accommodate
+  name: Become head of family and command rather than accommodate
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: 'He was now, by his own reckoning, the head of the family. He channelled
+    the loss into a fiercer sense of responsibility: if Carlo''s death proved anything,
+    it was that the family needed someone stronger, someone who would not accommodate
+    but would command. He appointed himself that person.'
+  dependencies:
+  - ref: Convert weakness and poverty into strategic advantage
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Carlo Buonaparte
+    edge_type: motivated-by
+    confidence: null
+- id: goal-convert-weakness-and-poverty-into-strategic-advantage
+  name: Convert weakness and poverty into strategic advantage
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Excellence was the only weapon available to him. He converted his
+    isolation into a fortress of contempt.
+  dependencies:
+  - ref: Surpass those who rejected him
+    edge_type: enables
+  - ref: Identify and exploit the weaknesses and usefulness of others
+    edge_type: enables
+- id: goal-identify-and-exploit-the-weaknesses-and-usefulness-of-others
+  name: Identify and exploit the weaknesses and usefulness of others
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Classifying people by their usefulness, their competence, their
+    weakness. By studying others without revealing himself, he maintained the illusion
+    of superiority.
+  dependencies:
+  - ref: Maintain emotional distance in close relationships to preserve leverage
+    edge_type: contributes-to
+  - ref: Conceal military stalemate through scientific and cultural achievement
+    edge_type: enables
+  associations:
+  - entity_ref: Maintain unilateral control over fidelity within intimate relationships
+    edge_type: contradicts
+    confidence: null
+- id: goal-escape-the-constraints-of-birth-and-establish-merit-based-ad
+  name: Escape the constraints of birth and establish merit-based advancement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He attributed his mediocre result to examiners' prejudice against
+    Corsicans / chose artillery where mathematics mattered more than birth / believed
+    in meritocracy passionately / the promise that talent could rise without permission
+    from birth
+- id: goal-develop-intellectual-mastery-through-voracious-reading-and-p
+  name: Develop intellectual mastery through voracious reading and political philosophy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He read voraciously — Rousseau, Voltaire, Montesquieu, Raynal —
+    and developed a political philosophy that combined Enlightenment rationalism with
+    an instinct for authoritarian control
+  dependencies:
+  - ref: Learn how great men acquire and hold power
+    edge_type: contributes-to
+  - ref: Escape the constraints of birth and establish merit-based advancement
+    edge_type: enables
+  - ref: Establish authoritarian order and impose will-driven governance
+    edge_type: enables
+- id: goal-establish-authoritarian-order-and-impose-will-driven-governa
+  name: Establish authoritarian order and impose will-driven governance
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: developed a political philosophy that combined Enlightenment rationalism
+    with an instinct for authoritarian control / If I had been king, the rabble would
+    never have entered / The world required men of will to shape it / This belief
+    was not cynicism — he genuinely felt it as moral clarity
+  dependencies:
+  - ref: Prove superiority of personal vision over collective judgment
+    edge_type: contributes-to
+- id: goal-secure-influence-in-corsican-affairs-and-politics
+  name: Secure influence in Corsican affairs and politics
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: took extended leaves to Corsica, involved himself in Corsican politics
+  associations:
+  - entity_ref: Advance within military hierarchy and establish military authority
+    edge_type: associated-with
+    confidence: null
+- id: goal-establish-literary-reputation-through-writing
+  name: Establish literary reputation through writing
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: appreciating-beauty
+  motivation_origin: identified
+  clarity: '0.6'
+  evidence_basis: wrote mediocre novellas and political essays
+  associations:
+  - entity_ref: Develop intellectual mastery through voracious reading and political
+      philosophy
+    edge_type: associated-with
+    confidence: null
+- id: goal-advance-within-military-hierarchy-and-establish-military-aut
+  name: Advance within military hierarchy and establish military authority
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: commissioned as second lieutenant in artillery / shorter than most
+    of the men he would command / chose least fashionable branch where mathematics
+    mattered more than birth
+  dependencies:
+  - ref: Escape the constraints of birth and establish merit-based advancement
+    edge_type: contributes-to
+- id: goal-validate-personal-judgment-through-decisive-action-and-tangi
+  name: Validate personal judgment through decisive action and tangible victory
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: The taste of being right — of having his judgment validated by the
+    falling of a city — was addictive... it confirmed everything he believed about
+    himself.
+  dependencies:
+  - ref: feedback loop between risk, action, and validation
+    edge_type: enables
+- id: goal-identify-and-exploit-critical-strategic-advantages-over-comp
+  name: Identify and exploit critical strategic advantages over competitors
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He surveyed the defences, identified the key position — a promontory
+    called L'Éguillette that commanded the harbour entrance — and presented a plan
+    so clear and audacious that the senior officers... adopted it almost immediately.
+- id: goal-maintain-escalating-risk-taking-through-repeated-successful-
+  name: Maintain escalating risk-taking through repeated successful gambles
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: Toulon established a feedback loop between risk, action, and validation
+    that would govern his decision-making for two decades. Each subsequent victory
+    reinforced the loop. Each gamble that paid off made the next gamble feel safer...
+    He kept betting because betting had always worked.
+- id: goal-prove-superiority-of-personal-vision-over-collective-judgmen
+  name: Prove superiority of personal vision over collective judgment
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: the conviction that his vision was superior to other men's, and
+    that the world existed to prove it... He had seen what others could not see. He
+    had acted while others hesitated.
+- id: goal-secure-romantic-love-and-intimate-connection-with-jos-phine
+  name: Secure romantic love and intimate connection with Joséphine
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Napoleon fell in love with an intensity that astonished everyone;
+    his letters during the Italian campaign were 'among the most passionate in any
+    language'; he wrote daily, sometimes twice, and was 'abject, desperate, jealous'
+  dependencies:
+  - ref: Secure romantic love and intimate connection with Joséphine
+    edge_type: requires
+  associations:
+  - entity_ref: Make Joséphine a devoted audience for his military greatness
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Maintain emotional self-sufficiency and control
+    edge_type: contradicts
+    confidence: null
+- id: goal-make-jos-phine-a-devoted-audience-for-his-military-greatness
+  name: Make Joséphine a devoted audience for his military greatness
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Napoleon 'wanted Joséphine not as a partner but as an audience for
+    his greatness, a mirror that would reflect back his importance'; he was enraged
+    'when she failed to perform this function'
+- id: goal-maintain-emotional-self-sufficiency-and-control
+  name: Maintain emotional self-sufficiency and control
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: His love 'directly contradicted everything he believed about self-sufficiency';
+    he 'armoured himself against' vulnerability and eventually made himself 'impervious
+    to the kind of feeling that had once reduced him to begging'; he 'considered this
+    an achievement'
+- id: goal-achieve-mastery-and-control-in-personal-relationships
+  name: Achieve mastery and control in personal relationships
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: His love was 'possessive and controlling'; he 'could not understand
+    why someone would not want to be consumed by him'; he attempted to protect himself
+    through emotional armoring after the relationship ended
+  associations:
+  - entity_ref: Make Joséphine a devoted audience for his military greatness
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: associated-with
+    confidence: null
+  - entity_ref: Maintain emotional self-sufficiency and control
+    edge_type: associated-with
+    confidence: null
+- id: goal-transform-demoralised-troops-into-an-effective-fighting-forc
+  name: Transform demoralised troops into an effective fighting force
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: An army that was starving, unpaid, and demoralised... Within weeks,
+    he had transformed them. Not through kindness but through a combination of tactical
+    brilliance, relentless energy, and a gift for inspirational rhetoric.
+  dependencies:
+  - ref: Gain affection and loyalty from subordinate troops
+    edge_type: decomposes-into
+- id: goal-secure-material-rewards-and-enrichment-for-troops
+  name: Secure material rewards and enrichment for troops
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: I will lead you into the most fertile plains in the world. Rich
+    provinces, great cities will be in your power. It was a promise of loot dressed
+    as liberation, and the army loved him for it.
+  dependencies:
+  - ref: Gain affection and loyalty from subordinate troops
+    edge_type: contributes-to
+- id: goal-establish-personal-authority-independent-of-paris-and-the-di
+  name: Establish personal authority independent of Paris and the Directory
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The Italian campaign also revealed his contempt for authority. The
+    Directory in Paris sent him orders; he ignored them. He negotiated treaties without
+    authorisation, reorganised Italian states without permission... When the Directory
+    protested, he threatened to resign — knowing they could not replace him.
+  dependencies:
+  - ref: Establish personal authority independent of Paris and the Directory
+    edge_type: decomposes-into
+- id: goal-validate-personal-superiority-and-have-world-recognition-ali
+  name: Validate personal superiority and have world recognition align with self-perception
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Each battle confirmed his superiority. Each defeated general was
+    evidence that the world's estimation of talent was finally, belatedly, aligning
+    with his own.
+- id: goal-eliminate-or-marginalise-potential-rivals-and-threats
+  name: Eliminate or marginalise potential rivals and threats
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: When General Jean-Baptiste Bernadotte was sent to Italy and displayed
+    independent ambition, Napoleon froze him out. When Bernadotte won a minor engagement
+    without orders, Napoleon did not congratulate him — he reassigned him. Subordinates
+    who succeeded too visibly were threats, not allies.
+  dependencies:
+  - ref: Secure unwavering loyalty without independent ambition
+    edge_type: decomposes-into
+  - ref: Constrain Bernadotte's military success and influence
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Jean-Baptiste Bernadotte
+    edge_type: pursues
+    confidence: null
+- id: goal-accumulate-and-control-territory-and-resources-in-italy
+  name: Accumulate and control territory and resources in Italy
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He negotiated treaties without authorisation, reorganised Italian
+    states without permission, and sent back looted art as fait accompli.
+- id: goal-gain-affection-and-loyalty-from-subordinate-troops
+  name: Gain affection and loyalty from subordinate troops
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: His soldiers began calling him le petit caporal — the Little Corporal
+    — with affection and awe. He was happy in a way that only victory made possible.
+- id: goal-emulate-alexander-the-great-as-a-conqueror
+  name: Emulate Alexander the Great as a conqueror
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: highly-regarded
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Napoleon wanted to follow in Alexander's footsteps. He wanted to
+    add 'conqueror of the East' to his identity.
+  dependencies:
+  - ref: Conquer and intellectually possess Egypt through scholarship
+    edge_type: enables
+  associations:
+  - entity_ref: Emulate Alexander the Great as a conqueror
+    edge_type: inspired-by
+    confidence: null
+- id: goal-establish-french-influence-in-the-eastern-mediterranean
+  name: Establish French influence in the eastern Mediterranean
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The expedition was ostensibly strategic — to threaten British India
+    and establish French influence in the eastern Mediterranean
+  associations:
+  - entity_ref: Egypt
+    edge_type: at
+    confidence: null
+- id: goal-conquer-and-intellectually-possess-egypt-through-scholarship
+  name: Conquer and intellectually possess Egypt through scholarship
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He intended not merely to conquer but to understand, to catalogue,
+    to possess intellectually as well as militarily. He took a library of books on
+    Egypt, Islam, and ancient history.
+  dependencies:
+  - ref: Establish French influence in the eastern Mediterranean
+    edge_type: contributes-to
+- id: goal-conceal-military-stalemate-through-scientific-and-cultural-a
+  name: Conceal military stalemate through scientific and cultural achievement
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: 'Napoleon managed these setbacks with a combination of genuine tactical
+    adaptation and shameless propaganda: the scientific expedition, the Description
+    de l''Égypte, the founding of the Institut d''Égypte — all were real achievements
+    designed to conceal a military stalemate.'
+  dependencies:
+  - ref: Establish French influence in the eastern Mediterranean
+    edge_type: contributes-to
+- id: goal-maintain-unilateral-control-over-fidelity-within-intimate-re
+  name: Maintain unilateral control over fidelity within intimate relationships
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: 'His response was not introspection but retaliation: he took a mistress,
+    Pauline Fourès, the wife of a junior officer, with a brazenness that humiliated
+    the husband and established a principle Napoleon would maintain for life — that
+    fidelity was an obligation he imposed on others, not one he accepted for himself.'
+- id: goal-maintain-emotional-distance-in-close-relationships-to-preser
+  name: Maintain emotional distance in close relationships to preserve leverage
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: He became a man who could use people brilliantly but love them only
+    at a safe distance.
+  dependencies:
+  - ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: decomposes-into
+- id: goal-first-consul-of-france
+  name: First Consul of France
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.9
+    arousal: 0.9
+    dominance: 1.0
+  valid_from: '1799-11-09'
+- id: goal-return-to-france-to-restore-order
+  name: Return to France to restore order
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Napoleon abandoned Egypt because 'France needed him more than Egypt
+    did. The Directory was weak, corrupt, and militarily failing. He was certain he
+    could do better.'
+  dependencies:
+  - ref: French Directory
+    edge_type: blocks
+- id: goal-seize-political-power-before-others-could
+  name: Seize political power before others could
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He was 'certain that if he waited, someone else would seize the
+    opportunity.' He orchestrated the coup of 18 Brumaire to become First Consul.
+  dependencies:
+  - ref: Liberate and rule Corsica
+    edge_type: enables
+  - ref: Establish authoritarian order and impose will-driven governance
+    edge_type: enables
+  associations:
+  - entity_ref: Return to France to restore order
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-create-and-propagate-an-idealized-personal-narrative
+  name: Create and propagate an idealized personal narrative
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: The passage describes Napoleon's 'capacity for self-mythologising
+    — for believing his own propaganda.' He retold the Brumaire coup 'often' with
+    himself as 'calm, commanding, decisive,' making him 'an extraordinarily effective
+    propagandist.'
+- id: goal-establish-rational-orderly-legal-system-based-on-meritocracy
+  name: Establish rational, orderly legal system based on meritocracy
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '"The Code was an expression of his deepest values: rationality,
+    order, clarity, meritocracy." He codified French law into the Civil Code guaranteeing
+    equality before the law and property rights.'
+  dependencies:
+  - ref: Establish rational, orderly legal system based on meritocracy
+    edge_type: contributes-to
+- id: goal-consolidate-patriarchal-authority-within-legal-framework
+  name: Consolidate patriarchal authority within legal framework
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: The Civil Code "stripped women of legal autonomy, subordinated wives
+    to husbands, and made divorce difficult for women and easy for men." His belief
+    that "Women belonged in the domestic sphere; men in the public one" shaped legal
+    provisions.
+  dependencies:
+  - ref: Establish rational, orderly legal system based on meritocracy
+    edge_type: contributes-to
+- id: goal-maximize-colonial-economic-productivity
+  name: Maximize colonial economic productivity
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: '"The decision was economic: Saint-Domingue''s sugar revenue required
+    enslaved labor, and Napoleon calculated that the colonial economy mattered more
+    than Revolutionary principles." He reinstated slavery in 1802 to restore revenue.'
+  associations:
+  - entity_ref: Alleviate suffering of the poor through centralized governance
+    edge_type: contradicts
+    confidence: null
+- id: goal-suppress-haitian-independence-movement
+  name: Suppress Haitian independence movement
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: '"He dispatched his brother-in-law Leclerc with 20,000 troops to
+    crush the Haitian revolution led by Toussaint Louverture, a campaign that ended
+    in catastrophic defeat and the loss of the entire army."'
+  dependencies:
+  - ref: Maximize colonial economic productivity
+    edge_type: enables
+- id: goal-secure-spiritual-legitimacy-for-political-control
+  name: Secure spiritual legitimacy for political control
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: '"He reconciled with the Catholic Church through the Concordat of
+    1801, not because he was religious — he was at best a deist, at worst a cynic
+    — but because he understood that social control required spiritual legitimacy."'
+  dependencies:
+  - ref: Exercise absolute personal authority over national governance
+    edge_type: enables
+- id: goal-develop-infrastructure-supporting-national-modernization
+  name: Develop infrastructure supporting national modernization
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: '"He reorganised the tax system, established the Bank of France,
+    built roads and canals, created the lycée system of secondary education." These
+    sustained, coordinated infrastructure projects reflect modernization ambitions.'
+  dependencies:
+  - ref: Exercise absolute personal authority over national governance
+    edge_type: contributes-to
+- id: goal-exercise-absolute-personal-authority-over-national-governanc
+  name: Exercise absolute personal authority over national governance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: '"his empathy was always channelled through the conviction that
+    he, and only he, knew how to fix it." "Power without sympathy was tyranny. He
+    believed he had both, and that this combination made him unique in history."'
+  dependencies:
+  - ref: Emperor of the French
+    edge_type: contributes-to
+- id: goal-alleviate-suffering-of-the-poor-through-centralized-governan
+  name: Alleviate suffering of the poor through centralized governance
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: '"He was sorry for the poverty of the people — genuinely moved by
+    the suffering he saw in the provinces — but his empathy was always channelled
+    through the conviction that he, and only he, knew how to fix it."'
+- id: goal-maintain-absolute-operational-control-through-comprehensive-
+  name: Maintain absolute operational control through comprehensive knowledge
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He knew the strength of individual regiments, tax revenues of specific
+    departments, names of prefects in provincial towns. 'If he knew everything, no
+    one could deceive him. If he decided everything, no one could betray him.' This
+    micro-management pattern is explicitly framed as a form of control.
+  dependencies:
+  - ref: Establish clear, unambiguous administrative systems
+    edge_type: requires
+- id: goal-maximize-personal-productivity-and-administrative-efficiency
+  name: Maximize personal productivity and administrative efficiency
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He rose between 7-8 AM, was at desk within minutes, dictated three
+    separate letters simultaneously, could switch between correspondents without losing
+    thread. 'The speed was not merely efficiency; it was compulsion.' His entire daily
+    schedule is described as 'a machine' expressing his personality.
+  dependencies:
+  - ref: Avoid idleness and emotional vulnerability through constant activity
+    edge_type: contributes-to
+- id: goal-avoid-idleness-and-emotional-vulnerability-through-constant-
+  name: Avoid idleness and emotional vulnerability through constant activity
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''Idleness terrified him. When there was nothing to do — a rare
+    occurrence — he became irritable, restless, and emotionally volatile. Activity
+    was his primary defense against feelings he did not want to examine.'''
+  dependencies:
+  - ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Create and propagate an idealized personal narrative
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-transcend-physical-limitations-and-bodily-needs
+  name: Transcend physical limitations and bodily needs
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He 'required less sleep and less emotional sustenance than other
+    men. He napped in his chair, ate standing up, and treated physical comfort as
+    a weakness to be overcome.' Daily bathing was an unusual habit, suggesting deliberate
+    bodily control.
+  dependencies:
+  - ref: Maximize personal productivity and administrative efficiency
+    edge_type: enables
+- id: goal-establish-emotionally-safe-relationships-with-non-competitiv
+  name: Establish emotionally safe relationships with non-competitive subordinates
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: '''He needed people who served without ambition, admired without
+    rivalry, and reflected his importance without distorting it.'' His relationships
+    with Constant and Méneval ''were the closest thing Napoleon had to friendships
+    that were not contaminated by competition.'' He was ''warm, generous, and unexpectedly
+    thoughtful'' with them.'
+  dependencies:
+  - ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: enables
+- id: goal-avoid-acknowledgment-of-personal-loneliness-and-vulnerabilit
+  name: Avoid acknowledgment of personal loneliness and vulnerability
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: '''Loneliness was an admission his pride could not make.'' He maintained
+    emotional management rather than genuine intimacy. The passage notes ''recognising
+    it would have required acknowledging that he was lonely — and loneliness was an
+    admission his pride could not make.'''
+  dependencies:
+  - ref: Secure romantic love and intimate connection with Joséphine
+    edge_type: blocks
+  - ref: Maintain absolute power and imperial dominion
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Hippolyte Charles
+    edge_type: caused-by
+    confidence: null
+- id: goal-establish-clear-unambiguous-administrative-systems
+  name: Establish clear, unambiguous administrative systems
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He 'spoke in short, declarative sentences that became the administrative
+    style of the empire — clear, commanding, intolerant of ambiguity.' His dictation
+    style directly shaped empire-wide administrative practice.
+  dependencies:
+  - ref: Maximize personal productivity and administrative efficiency
+    edge_type: contributes-to
+- id: goal-emperor-of-the-french
+  name: Emperor of the French
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.9
+    arousal: 0.8
+    dominance: 1.0
+  valid_from: '1804-12-02'
+  associations:
+  - entity_ref: Cathedral of Notre-Dame
+    edge_type: at
+    confidence: null
+  - entity_ref: France
+    edge_type: located-in
+    confidence: null
+- id: goal-win-decisive-military-victories-to-validate-self-mythology-a
+  name: Win decisive military victories to validate self-mythology and destiny
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Austerlitz was not just a victory. It was proof. He was happy with
+    a deep, settled satisfaction that came from the confirmation of everything he
+    believed about himself.
+- id: goal-secure-an-heir-to-establish-dynastic-legitimacy
+  name: Secure an heir to establish dynastic legitimacy
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He had almost divorced her the year before — she had not given him
+    an heir — but relented at the last moment.
+  associations:
+  - entity_ref: dynasty
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-emotional-connection-with-jos-phine-despite-dynasti
+  name: Maintain emotional connection with Joséphine despite dynastic pressure
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: His tenderness toward her at the coronation was genuine, and observers
+    who had seen him humiliate her in private were startled by the gentleness with
+    which he placed the diadem on her head.
+- id: goal-escape-the-poverty-and-precarity-of-corsican-origins
+  name: Escape the poverty and precarity of Corsican origins
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: She remembered the poverty, the accommodation, the threadbare years,
+    and no amount of conquered territory could make her forget.
+- id: goal-execute-perfect-military-strategy-and-tactical-deception
+  name: Execute perfect military strategy and tactical deception
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: intellectual-competence
+  motivation_origin: intrinsic
+  clarity: '0.95'
+  evidence_basis: He had lured the combined armies of Austria and Russia into attacking
+    his deliberately weakened right flank, then struck with his main force at the
+    centre, splitting the allied army in two. The timing was perfect. The deception
+    was perfect.
+  dependencies:
+  - ref: Battle of Austerlitz
+    edge_type: contributes-to
+- id: goal-resist-external-validation-and-maintain-self-determination
+  name: Resist external validation and maintain self-determination
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: 'He could not impress her, could not intimidate her, could not rewrite
+    their shared history to cast himself as destiny''s instrument. The gesture was
+    deliberate: he owed his throne to no one, not even God.'
+- id: goal-sustain-financial-security-against-future-collapse
+  name: Sustain financial security against future collapse
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: finances
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: She attended court functions when required but continued to economize
+    obsessively, hoarding money against the collapse she was certain was coming, refusing
+    to redecorate her apartments.
+- id: goal-preserve-family-bonds-as-moral-anchor-above-imperial-logic
+  name: Preserve family bonds as moral anchor above imperial logic
+  confidence_origin: INFERRED
+  content_domain: family
+  content_subdomain: stability
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: She was the last Corsican in his life — the last person for whom
+    the bonds of blood outweighed the logic of empire. When Napoleon raged about their
+    incompetence, she reminded him that they were family and family was owed patience.
+- id: goal-secure-unwavering-loyalty-without-independent-ambition
+  name: Secure unwavering loyalty without independent ambition
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He rewarded their loyalty but punished their initiative. Lannes's
+    honesty came packaged with an unshakeable loyalty that posed no competitive threat.
+    Lannes fought for Napoleon, never for himself.
+  dependencies:
+  - ref: Secure Ney's undying loyalty despite competing loyalties
+    edge_type: decomposes-into
+  - ref: Maintain strategic superiority by defeating Wellington before Prussian reinforcements
+      arrive
+    edge_type: enables
+  - ref: Force physical body to obey mental will through sheer determination
+    edge_type: contributes-to
+- id: goal-nurture-personal-friendship-and-honest-counsel-with-lannes
+  name: Nurture personal friendship and honest counsel with Lannes
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: Jean Lannes was the exception, and therefore the most revealing.
+    Lannes was perhaps the only marshal Napoleon regarded as a genuine friend. He
+    used the informal 'tu' rather than 'vous.' He argued with Napoleon in front of
+    other officers. He told him when he was wrong. Napoleon tolerated it.
+  dependencies:
+  - ref: Secure unwavering loyalty without independent ambition
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Suppress dissent and maintain intellectual authority by silencing
+      contrary views
+    edge_type: opposes
+    confidence: null
+- id: goal-constrain-bernadotte-s-military-success-and-influence
+  name: Constrain Bernadotte's military success and influence
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Napoleon gave Bernadotte commands but always with constraints designed
+    to prevent him from achieving too much. Bernadotte was the opposite case — a man
+    of genuine military talent who also possessed ambition independent of Napoleon's,
+    and who was therefore experienced as an existential threat.
+- id: goal-secure-ney-s-undying-loyalty-despite-competing-loyalties
+  name: Secure Ney's undying loyalty despite competing loyalties
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: relate-and-belong
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: Michel Ney, the 'bravest of the brave,' illustrated the tragic end
+    of the loyalty Napoleon demanded. Ney had been among the marshals who urged abdication
+    in 1814. Then, face to face with Napoleon at Auxerre, Ney defected back to him
+    — unable to resist the pull of the man who had made him.
+- id: goal-armor-against-romantic-vulnerability-after-betrayal
+  name: Armor against romantic vulnerability after betrayal
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: After Joséphine's infidelity in Egypt, he had armored himself against
+    romantic vulnerability.
+  associations:
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: influences
+    confidence: null
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: influences
+    confidence: null
+- id: goal-execute-successful-invasion-of-russia
+  name: Execute successful invasion of Russia
+  confidence_origin: INFERRED
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Caulaincourt warned him explicitly that the invasion of Russia would
+    fail — that the distances were too great, the supply lines too long, the Russian
+    willingness to trade space for time too deep. Napoleon dismissed the warning and
+    proceeded with the invasion, which ultimately failed during the retreat.
+  dependencies:
+  - ref: Vindicate own judgment over advisers' counsel
+    edge_type: decomposes-into
+  associations:
+  - entity_ref: Minimize perception of military disaster in official narratives
+    edge_type: contributed-to
+    confidence: null
+- id: goal-vindicate-own-judgment-over-advisers-counsel
+  name: Vindicate own judgment over advisers' counsel
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: In any contest between his judgment and another's, his judgment
+    won automatically. He dismissed Caulaincourt's explicit warning about Russia because
+    it contradicted his own model.
+- id: goal-establish-brother-kings-as-extensions-of-own-authority
+  name: Establish brother-kings as extensions of own authority
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.25
+    arousal: 0.61
+    dominance: 0.74
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Each brother was given a kingdom and each was found wanting. Napoleon
+    expected them to govern as instruments of his will rather than as independent
+    rulers. Joseph governed Spain seeking consent; Louis served his Dutch subjects;
+    both earned Napoleon's contempt.
+  dependencies:
+  - ref: Understand and model others' behavior through self-projection
+    edge_type: requires
+- id: goal-control-diplomatic-and-intelligence-operations-through-trust
+  name: Control diplomatic and intelligence operations through trusted agents
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He trusted Talleyrand to handle diplomacy, Fouché to manage intelligence,
+    expecting their interests were aligned with his. When Talleyrand secretly negotiated
+    with enemies, it produced rage and tighter control.
+  dependencies:
+  - ref: Develop anticipatory vigilance against future betrayals
+    edge_type: contributes-to
+  - ref: Understand and model others' behavior through self-projection
+    edge_type: requires
+- id: goal-maintain-public-myth-making-and-infallibility-narrative
+  name: Maintain public myth-making and infallibility narrative
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: The capacity for private honesty coexisted with the compulsion for
+    public myth-making. He could acknowledge errors to Caulaincourt in private but
+    could never acknowledge them in a bulletin or memoir. Failure was always someone
+    else's fault in his public narratives.
+  dependencies:
+  - ref: Develop anticipatory vigilance against future betrayals
+    edge_type: enables
+- id: goal-understand-and-model-others-behavior-through-self-projection
+  name: Understand and model others' behavior through self-projection
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: His theory of mind about his brothers was distorted by the assumption
+    that sharing his blood meant sharing his capacity. He modeled others as variations
+    of himself rather than as independent beings with their own structures of motivation.
+  dependencies:
+  - ref: Develop anticipatory vigilance against future betrayals
+    edge_type: blocks
+- id: goal-develop-anticipatory-vigilance-against-future-betrayals
+  name: Develop anticipatory vigilance against future betrayals
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'The habituation was toward a particular kind of sensitized vigilance:
+    each betrayal made the next more expected and no less painful. By late betrayals,
+    he expected betrayal, predicted it, and was still wounded when it arrived.'
+  associations:
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-achieve-total-european-dominance
+  name: Achieve total European dominance
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Austerlitz made Napoleon the master of Europe; he redrew the map
+    with casual authority, abolished the Holy Roman Empire, created the Confederation
+    of the Rhine, and installed his brothers on thrones across the continent
+  dependencies:
+  - ref: Enforce economic isolation of Britain through the Continental System
+    edge_type: decomposes-into
+  - ref: Reshape European political geography according to personal vision
+    edge_type: decomposes-into
+  - ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: decomposes-into
+- id: goal-enforce-economic-isolation-of-britain-through-the-continenta
+  name: Enforce economic isolation of Britain through the Continental System
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He imposed the Continental System — a trade blockade against Britain
+    that required every European nation to close its ports to British goods
+  associations:
+  - entity_ref: Continental System
+    edge_type: pursues
+    confidence: null
+  - entity_ref: British Empire
+    edge_type: pursues
+    confidence: null
+- id: goal-maintain-absolute-control-and-obedience-from-family-members-
+  name: Maintain absolute control and obedience from family members in positions of
+    power
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: He installed his brothers on thrones across the continent; when
+    they proved incompetent or disloyal, he berated them with fury, writing to Louis
+    'You are a king and you forget that you are a French prince' and to Jérôme 'You
+    give up the substance for the shadow. Your conduct disgusts me.'
+  dependencies:
+  - ref: Understand and model others' behavior through self-projection
+    edge_type: requires
+  - ref: Preserve mental and emotional dignity during exile through retreat
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Develop anticipatory vigilance against future betrayals
+    edge_type: causes
+    confidence: null
+  - entity_ref: Joseph Bonaparte
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Louis XVIII
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Jérôme Bonaparte
+    edge_type: pursues
+    confidence: null
+- id: goal-reshape-european-political-geography-according-to-personal-v
+  name: Reshape European political geography according to personal vision
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: He redrew the map of Europe with the casual authority of a man rearranging
+    furniture. He abolished the Holy Roman Empire, created the Confederation of the
+    Rhine
+  associations:
+  - entity_ref: Holy Roman Empire
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Confederation of the Rhine
+    edge_type: resulted-in
+    confidence: null
+- id: goal-avoid-confronting-contradictions-between-desired-reality-and
+  name: Avoid confronting contradictions between desired reality and actual conditions
+  confidence_origin: INFERRED
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: Napoleon could not distinguish between what he wanted to be true
+    and what was true. He dismissed bad news, punished advisers who delivered it,
+    and surrounded himself with men who told him what he wanted to hear
+  dependencies:
+  - ref: Suppress dissent and maintain intellectual authority by silencing contrary
+      views
+    edge_type: enables
+  associations:
+  - entity_ref: Spain
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Russia
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Austria
+    edge_type: resulted-in
+    confidence: null
+- id: goal-suppress-dissent-and-maintain-intellectual-authority-by-sile
+  name: Suppress dissent and maintain intellectual authority by silencing contrary
+    views
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: Talleyrand warned him that the Continental System was unsustainable.
+    Napoleon's response was to humiliate Talleyrand publicly, calling him 'a silk
+    stocking full of excrement' at a formal reception. He could not accept that someone
+    he considered inferior might see more clearly than he did
+  dependencies:
+  - ref: Eliminate or marginalise potential rivals and threats
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Talleyrand
+    edge_type: pursues
+    confidence: null
+- id: goal-believe-that-personal-willpower-can-overcome-all-obstacles-a
+  name: Believe that personal willpower can overcome all obstacles and constraints
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He believed there was no problem his will could not solve. He believed
+    he could control the entire European coastline
+  dependencies:
+  - ref: Achieve total European dominance
+    edge_type: enables
+  - ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: enables
+  - ref: Suppress dissent and maintain intellectual authority by silencing contrary
+      views
+    edge_type: enables
+  associations:
+  - entity_ref: Avoid confronting contradictions between desired reality and actual
+      conditions
+    edge_type: motivated-by
+    confidence: null
+- id: goal-french-empire-succession
+  name: French Empire succession
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.8
+    dominance: 0.9
+  valid_from: '1809-11-30'
+  dependencies:
+  - ref: Secure an heir to establish dynastic legitimacy
+    edge_type: decomposes-into
+- id: goal-preserve-emotional-control-and-stoicism-in-public
+  name: Preserve emotional control and stoicism in public
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: introjected
+  clarity: '0.85'
+  evidence_basis: 'Napoleon''s hand trembled as he held his paper... The choreography
+    was a form of emotional management: by turning private grief into public ceremony,
+    he could contain the feeling within a structure he controlled.'
+- id: goal-maintain-power-and-political-authority-through-ceremonial-co
+  name: Maintain power and political authority through ceremonial control
+  confidence_origin: STATED
+  content_domain: financial-and-occupational
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: The scene had been choreographed by Napoleon himself — he wanted
+    it to feel solemn and final, like a state funeral rather than a domestic collapse.
+  dependencies:
+  - ref: Secure soldier loyalty through personal charisma and narrative power
+    edge_type: requires
+  - ref: Govern as a constitutional monarch with liberal reforms
+    edge_type: decomposes-into
+  - ref: Achieve peace with European powers
+    edge_type: requires
+- id: goal-contain-and-structure-overwhelming-grief
+  name: Contain and structure overwhelming grief
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: By turning private grief into public ceremony, he could contain
+    the feeling within a structure he controlled. The ceremony ended. The marriage
+    did not, in any emotional sense, end at all.
+- id: goal-preserve-connection-to-past-emotional-authenticity
+  name: Preserve connection to past emotional authenticity
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.6'
+  evidence_basis: Joséphine represented the emotional life he had sacrificed for the
+    political one... closing a door on a version of himself that had been capable
+    of unguarded feeling.
+- id: goal-produce-habsburg-heir-through-political-marriage
+  name: Produce Habsburg heir through political marriage
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.3
+    arousal: 0.4
+    dominance: 0.8
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.95'
+  evidence_basis: When he married Marie Louise of Austria in April 1810 — a political
+    alliance designed to produce a Habsburg heir
+  dependencies:
+  - ref: Secure an heir to establish dynastic legitimacy
+    edge_type: contributes-to
+- id: goal-be-perceived-as-less-monstrous-and-more-civilized
+  name: Be perceived as less monstrous and more civilized
+  confidence_origin: INFERRED
+  content_domain: social-relating
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: He was pleased by this — pleased to be found less monstrous than
+    expected, which is a particular kind of compliment.
+- id: goal-master-diplomatic-protocols-and-courtship-through-rational-p
+  name: Master diplomatic protocols and courtship through rational preparation
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Napoleon approached the marriage with characteristic efficiency
+    — he studied the Austrian court protocols, prepared a lavish welcome, and was
+    physically attentive
+  dependencies:
+  - ref: Produce Habsburg heir through political marriage
+    edge_type: enables
+- id: goal-achieve-mutual-emotional-matching-and-intellectual-companion
+  name: Achieve mutual emotional matching and intellectual companionship in relationship
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: 0.2
+    dominance: 0.7
+  content_domain: social-relating
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: She gave him what Joséphine could not — an heir — but she could
+    not give him what Joséphine had — the feeling of being matched.
+- id: goal-force-tsar-alexander-i-to-re-enter-the-continental-system
+  name: Force Tsar Alexander I to re-enter the Continental System
+  confidence_origin: STATED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: His strategic objective was to force Tsar Alexander I to re-enter
+    the Continental System.
+- id: goal-execute-a-quick-decisive-military-campaign
+  name: Execute a quick decisive military campaign
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.25
+    arousal: 0.68
+    dominance: 0.45
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: 'He predicted a quick campaign: one or two decisive battles, a humbled
+    Tsar, a return to Paris before winter.'
+  dependencies:
+  - ref: Return to Paris before winter
+    edge_type: decomposes-into
+  - ref: Secure Russian military defeat through decisive battle
+    edge_type: decomposes-into
+- id: goal-return-to-paris-before-winter
+  name: Return to Paris before winter
+  confidence_origin: STATED
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: a return to Paris before winter
+- id: goal-secure-russian-military-defeat-through-decisive-battle
+  name: Secure Russian military defeat through decisive battle
+  confidence_origin: INFERRED
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: Napoleon advanced, waiting for the decisive battle that never came.
+- id: goal-secure-tsar-s-negotiation-and-surrender-through-moscow-occup
+  name: Secure Tsar's negotiation and surrender through Moscow occupation
+  confidence_origin: INFERRED
+  content_subdomain: power
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: Napoleon waited five weeks in Moscow, convinced the Tsar would come
+    to terms. He could not accept that his presence in Moscow was not, by itself,
+    sufficient to compel surrender.
+  associations:
+  - entity_ref: Moscow
+    edge_type: at
+    confidence: null
+- id: goal-apply-proven-military-strategies-from-past-victories
+  name: Apply proven military strategies from past victories
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: He was applying the logic of Austerlitz to a situation that was
+    not Austerlitz, and his certainty that the past predicted the future was the precise
+    cognitive error that destroyed him.
+- id: goal-maintain-military-cohesion-during-catastrophic-retreat
+  name: Maintain military cohesion during catastrophic retreat
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: He organised the rearguard with genuine tactical skill, maintaining
+    enough cohesion to prevent total disintegration.
+  associations:
+  - entity_ref: Preserve soldier lives through direct intervention at critical junctures
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-preserve-soldier-lives-through-direct-intervention-at-critic
+  name: Preserve soldier lives through direct intervention at critical junctures
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: help-others
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: He walked among the soldiers, shared their cold, and made decisions
+    that saved thousands who would otherwise have died at the river crossings.
+- id: goal-minimize-perception-of-military-disaster-in-official-narrati
+  name: Minimize perception of military disaster in official narratives
+  confidence_origin: STATED
+  content_domain: social-relating
+  content_subdomain: power
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: He dictated bulletins to Paris that minimised the disaster, blamed
+    the weather, blamed the Russians, blamed everything except his own decision to
+    invade.
+  dependencies:
+  - ref: Escape or minimize the psychological burden of guilt
+    edge_type: contributes-to
+- id: goal-escape-personal-accountability-for-the-invasion-s-catastroph
+  name: Escape personal accountability for the invasion's catastrophic outcome
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.9'
+  evidence_basis: He refused to acknowledge the scale of what was happening... blamed
+    the weather, blamed the Russians, blamed everything except his own decision to
+    invade.
+  dependencies:
+  - ref: Suppress dissent and maintain intellectual authority by silencing contrary
+      views
+    edge_type: contributes-to
+- id: goal-preserve-france-s-military-capacity-through-rapid-reorganiza
+  name: Preserve France's military capacity through rapid reorganization
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: identified
+  clarity: '0.85'
+  evidence_basis: France needed him more than the army did... he needed to raise a
+    new army before the coalition powers exploited his weakness.
+- id: goal-maintain-personal-indifference-to-soldier-casualties-as-stra
+  name: Maintain personal indifference to soldier casualties as strategic necessity
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: introjected
+  clarity: '0.9'
+  evidence_basis: The dead were a cost, not a moral problem. Napoleon's reaction to
+    this arithmetic was not guilt but calculation.
+- id: goal-be-remembered-as-a-compassionate-leader-who-suffered-with-hi
+  name: Be remembered as a compassionate leader who suffered with his soldiers
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: highly-regarded
+  motivation_origin: introjected
+  clarity: '0.75'
+  evidence_basis: At St Helena, he would weep when he spoke of the retreat... The
+    gap between his retrospective grief and his real-time indifference was the gap
+    between the man he wanted to be remembered as and the man he had actually been.
+- id: goal-achieve-posthumous-moral-redemption-through-selective-memory
+  name: Achieve posthumous moral redemption through selective memory
+  confidence_origin: SPECULATED
+  content_domain: morality-and-virtue
+  content_subdomain: personal-morals
+  motivation_origin: introjected
+  clarity: '0.7'
+  evidence_basis: At St Helena, he would weep when he spoke of the retreat... Whether
+    he had been sorry for them while they were freezing is a question his own memoirs
+    cannot answer honestly.
+- id: goal-maintain-absolute-power-and-imperial-dominion
+  name: Maintain absolute power and imperial dominion
+  confidence_origin: STATED
+  content_domain: self-actualisation
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: 'Napoleon refuses peace terms that would preserve his throne and
+    France''s natural borders, unable to accept ''limitations.'' He explicitly states:
+    ''I cannot. I was not raised to such a throne to accept limitations.'' His identity
+    is inseparable from unlimited imperial power.'
+  dependencies:
+  - ref: Escape exile and return to power
+    edge_type: requires
+  - ref: Preserve France's territorial integrity at natural borders
+    edge_type: requires
+- id: goal-prove-exceptional-destiny-through-military-victory
+  name: Prove exceptional destiny through military victory
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: Napoleon's refusal to accept limits stems from belief that he is
+    not ordinary—that his victories reflect destiny rather than circumstance. The
+    passage states he 'genuinely could not see that a smaller empire voluntarily accepted
+    was preferable to a larger empire violently lost,' suggesting his victories must
+    validate his exceptional nature.
+  dependencies:
+  - ref: Preserve identity and legacy as an infallible military genius
+    edge_type: contributes-to
+- id: goal-seek-decisive-military-confrontation-with-coalition-forces
+  name: Seek decisive military confrontation with coalition forces
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: The Battle of Leipzig in October 1813 is described as 'the decisive
+    battle he had always sought,' indicating this was a sustained strategic objective
+    throughout the campaign. Napoleon achieved his tactical goal of forcing confrontation,
+    though with negative outcome.
+  dependencies:
+  - ref: Prove exceptional destiny through military victory
+    edge_type: contributes-to
+  - ref: Avoid acknowledgment of personal loneliness and vulnerability
+    edge_type: blocks
+  associations:
+  - entity_ref: Leipzig
+    edge_type: occasion
+    confidence: null
+- id: goal-preserve-france-s-territorial-integrity-at-natural-borders
+  name: Preserve France's territorial integrity at natural borders
+  confidence_origin: INFERRED
+  content_domain: financial-and-occupational
+  content_subdomain: occupational-success
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Napoleon's advisers urged 'a peace that would preserve France's
+    natural borders — the Rhine, the Alps, the Pyrenees — and his own throne,' suggesting
+    this was a rational, achievable goal. However, Napoleon rejected it, indicating
+    this was deprioritized relative to his power goals.
+  dependencies:
+  - ref: Maintain absolute power and imperial dominion
+    edge_type: contributes-to
+- id: goal-reorganize-and-sustain-military-forces-despite-losses
+  name: Reorganize and sustain military forces despite losses
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: external
+  clarity: '0.85'
+  evidence_basis: Post-Leipzig, 'He planned counterattacks, dictated orders, reorganised
+    what remained of his forces,' indicating sustained tactical objectives despite
+    catastrophic defeat.
+  dependencies:
+  - ref: Seek decisive military confrontation with coalition forces
+    edge_type: enables
+- id: goal-escape-exile-and-return-to-power
+  name: Escape exile and return to power
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: power
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'Within months, he was planning his return. The energy that had
+    nearly destroyed itself found its old channel: not reflection, not acceptance,
+    but action.'
+- id: goal-avoid-idleness-through-action-and-productive-work
+  name: Avoid idleness through action and productive work
+  confidence_origin: INFERRED
+  content_domain: mastery-and-competence
+  content_subdomain: self-efficacy
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: 'He was a man who could not be idle. He reorganised the island''s
+    finances, built roads, improved the iron mines, and drilled his small garrison.
+    The energy that had nearly destroyed itself found its old channel: not reflection,
+    not acceptance, but action.'
+  associations:
+  - entity_ref: Maintain personal indifference to soldier casualties as strategic
+      necessity
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-maintain-dignity-and-theatrical-presence-in-humiliation
+  name: Maintain dignity and theatrical presence in humiliation
+  confidence_origin: INFERRED
+  content_domain: morality-and-virtue
+  content_subdomain: social-values
+  motivation_origin: intrinsic
+  clarity: '0.8'
+  evidence_basis: The scene at Fontainebleau was a study in controlled disintegration.
+    He addressed his Old Guard in a farewell ceremony that reduced hardened soldiers
+    to tears. The gesture was theatrical and sincere simultaneously.
+  dependencies:
+  - ref: Find meaning or divine purpose after catastrophic loss
+    edge_type: contributes-to
+  - ref: Escape exile and return to power
+    edge_type: enables
+- id: goal-find-meaning-or-divine-purpose-after-catastrophic-loss
+  name: Find meaning or divine purpose after catastrophic loss
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.65'
+  evidence_basis: 'He told his valet Constant: ''God has decided I must continue to
+    suffer.'' If death would not have him, then life must still require something
+    of him.'
+  dependencies:
+  - ref: Develop fatalistic acceptance of circumstances
+    edge_type: contributes-to
+- id: goal-develop-fatalistic-acceptance-of-circumstances
+  name: Develop fatalistic acceptance of circumstances
+  confidence_origin: INFERRED
+  content_domain: religion-and-spirituality
+  content_subdomain: wisdom-and-serenity
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: The survival of the suicide attempt had a paradoxical effect. Napoleon
+    experienced something that resembled clarity. Not wisdom, exactly, but a kind
+    of fatalistic calm.
+  dependencies:
+  - ref: Avoid idleness through action and productive work
+    edge_type: enables
+- id: goal-improve-and-govern-elba-efficiently
+  name: Improve and govern Elba efficiently
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: practical-competence
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: He reorganised the island's finances, built roads, improved the
+    iron mines, and drilled his small garrison.
+  associations:
+  - entity_ref: Avoid idleness through action and productive work
+    edge_type: exemplifies
+    confidence: null
+- id: goal-secure-soldier-loyalty-through-personal-charisma-and-narrati
+  name: Secure soldier loyalty through personal charisma and narrative power
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: At Laffrey, he opened his coat to muskets saying 'Soldiers, if there
+    is one among you who would kill his Emperor, here I am.' The regiment rushed forward
+    shouting 'Vive l'Empereur!' The passage states he 'understood something about
+    loyalty and spectacle that no other leader of his era grasped — that men will
+    follow a story they believe in, even against their orders.'
+- id: goal-govern-as-a-constitutional-monarch-with-liberal-reforms
+  name: Govern as a constitutional monarch with liberal reforms
+  confidence_origin: STATED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: Upon entering Paris, 'He promised liberal reforms, a new constitution,
+    peace with Europe.' The passage notes 'He genuinely wanted to govern as a constitutional
+    monarch.' However, 'None of it was credible' and Europe would not tolerate his
+    return 'regardless of what he promised.'
+  dependencies:
+  - ref: Achieve peace with European powers
+    edge_type: requires
+- id: goal-achieve-peace-with-european-powers
+  name: Achieve peace with European powers
+  confidence_origin: INFERRED
+  content_subdomain: leadership
+  motivation_origin: identified
+  clarity: '0.7'
+  evidence_basis: He promised 'peace with Europe' and 'genuinely believed the allies
+    would accept his return.' However, 'He was wrong on both counts, and his inability
+    to see this — to recognise that the Europe of 1815 would not tolerate him regardless
+    of what he promised — was the same cognitive failure that had sent him to Moscow.'
+- id: goal-sustain-momentum-and-adventure-as-the-protagonist-of-history
+  name: Sustain momentum and adventure as the protagonist of history
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: The passage states 'The adventure itself was the drug — the risk,
+    the drama, the confirmation that he was the protagonist of history.' He moved
+    'with an urgency that was both inspiring and unsettling, as though he knew that
+    the momentum that had carried him from Golfe-Juan to Paris could not carry him
+    much further.'
+  associations:
+  - entity_ref: Sustain momentum and adventure as the protagonist of history
+    edge_type: opposes
+    confidence: null
+- id: goal-preserve-identity-and-legacy-as-an-infallible-military-geniu
+  name: Preserve identity and legacy as an infallible military genius
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.8'
+  evidence_basis: He still believed he was the most important person in any room,
+    any country, any century... For a man whose entire identity was built on the premise
+    that willpower could overcome any obstacle.
+- id: goal-force-physical-body-to-obey-mental-will-through-sheer-determ
+  name: Force physical body to obey mental will through sheer determination
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: health
+  motivation_origin: intrinsic
+  clarity: '0.7'
+  evidence_basis: The body was betraying the will, and the will — which had always
+    defined him — could not force the body to obey. For a man whose entire identity
+    was built on the premise that willpower could overcome any obstacle, this biological
+    rebellion was more terrifying than any battlefield defeat.
+  dependencies:
+  - ref: Maintain strategic superiority by defeating Wellington before Prussian reinforcements
+      arrive
+    edge_type: enables
+- id: goal-secure-favorable-political-settlement-and-refuge-after-milit
+  name: Secure favorable political settlement and refuge after military defeat
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: external
+  clarity: '0.75'
+  evidence_basis: He fled to Paris, abdicated for the second time on 22 June, and
+    surrendered to the British on 15 July, boarding HMS Bellerophon with a letter
+    to the Prince Regent in which he compared himself to Themistocles — the Athenian
+    general who had sought asylum from his former enemy.
+- id: goal-maintain-strategic-superiority-by-defeating-wellington-befor
+  name: Maintain strategic superiority by defeating Wellington before Prussian reinforcements
+    arrive
+  confidence_origin: STATED
+  content_domain: mastery-and-competence
+  content_subdomain: achievement
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: 'His plan was sound: fix Wellington in place, then crush him with
+    the Imperial Guard before Blücher''s Prussians could arrive.'
+  dependencies:
+  - ref: Preserve identity and legacy as an infallible military genius
+    edge_type: contributes-to
+  associations:
+  - entity_ref: Secure favorable political settlement and refuge after military defeat
+    edge_type: preceded-by
+    confidence: null
+- id: goal-resist-and-antagonise-hudson-lowe-s-authority
+  name: Resist and antagonise Hudson Lowe's authority
+  confidence_origin: STATED
+  content_domain: avoidance
+  content_subdomain: avoid-hassles
+  motivation_origin: intrinsic
+  clarity: '0.9'
+  evidence_basis: The passage states 'They fought over everything — the size of the
+    garden, the quality of the wine, the number of guards, whether Napoleon should
+    be addressed as "Emperor" or "General Bonaparte."' and 'Napoleon was fighting
+    the only battles still available to him.'
+  associations:
+  - entity_ref: Maintain absolute control and obedience from family members in positions
+      of power
+    edge_type: associated-with
+    confidence: null
+- id: goal-escape-or-minimize-the-psychological-burden-of-guilt
+  name: Escape or minimize the psychological burden of guilt
+  confidence_origin: INFERRED
+  content_domain: avoidance
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.85'
+  evidence_basis: 'The passage explains: ''If Napoleon admitted that Russia was a
+    mistake, then everything that followed — Leipzig, abdication, Elba, Waterloo,
+    St Helena — was a consequence of his own error. The weight of that admission would
+    have been unbearable.'''
+- id: goal-maintain-and-project-image-as-savior-of-order-and-french-rev
+  name: Maintain and project image as savior of order and French Revolution
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: highly-regarded
+  motivation_origin: identified
+  clarity: '0.8'
+  evidence_basis: I closed the gulf of anarchy and brought order out of chaos. I am
+    the French Revolution. He preserved the Revolution's legal and administrative
+    achievements while extinguishing its democratic aspirations. Whether this was
+    a rescue or a betrayal depended on whether you valued order or liberty — and Napoleon,
+    to the end, valued order.
+  dependencies:
+  - ref: Achieve posthumous moral redemption through selective memory
+    edge_type: contributes-to
+- id: goal-reconnect-with-and-raise-his-son-as-heir-and-successor
+  name: Reconnect with and raise his son as heir and successor
+  confidence_origin: STATED
+  content_domain: family
+  content_subdomain: intimacy
+  motivation_origin: intrinsic
+  clarity: '0.75'
+  evidence_basis: He spoke often of his son, whom he had not seen since 1814. Napoleon's
+    grief over this separation was the most unguarded emotion of his exile. I would
+    have loved him. I would have made him a man. The boy he imagined raising was a
+    fantasy — a son who would have been strong where Napoleon was strong and wise
+    where Napoleon was not, who would have justified the empire by inheriting it.
+  dependencies:
+  - ref: Achieve posthumous moral redemption through selective memory
+    edge_type: contributes-to
+- id: goal-achieve-spiritual-reconciliation-before-death
+  name: Achieve spiritual reconciliation before death
+  confidence_origin: STATED
+  content_domain: religion-and-spirituality
+  content_subdomain: religion-and-spirituality
+  motivation_origin: identified
+  clarity: '0.9'
+  evidence_basis: He reconciled with the Church, receiving last rites from a priest.
+  associations:
+  - entity_ref: Preserve mental and emotional dignity during exile through retreat
+    edge_type: concurrent-with
+    confidence: null
+- id: goal-preserve-mental-and-emotional-dignity-during-exile-through-r
+  name: Preserve mental and emotional dignity during exile through retreat
+  confidence_origin: INFERRED
+  content_domain: health
+  content_subdomain: avoid-stress-harm-rejection-conflict
+  motivation_origin: intrinsic
+  clarity: '0.65'
+  evidence_basis: He spent hours in the garden, tending plants. He read novels. He
+    played cards. The restless energy that had defined him was gone.
+  dependencies:
+  - ref: Achieve posthumous moral redemption through selective memory
+    edge_type: requires
+- id: goal-sustain-belief-in-providential-destiny-and-chosen-status
+  name: Sustain belief in providential destiny and chosen status
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: introjected
+  clarity: '0.6'
+  evidence_basis: 'It continues to shape how we think about ambition, genius, and
+    the cost of believing you are chosen by destiny. His greatest victory was posthumous:
+    he conquered not a country but a narrative.'
+  dependencies:
+  - ref: Achieve posthumous moral redemption through selective memory
+    edge_type: contributes-to
+- id: goal-reflect-on-and-justify-life-s-moral-and-political-choices
+  name: Reflect on and justify life's moral and political choices
+  confidence_origin: INFERRED
+  content_domain: self-actualisation
+  content_subdomain: self-knowledge-and-happiness
+  motivation_origin: identified
+  clarity: '0.75'
+  evidence_basis: He also reflected on what he had built and what it had cost. I closed
+    the gulf of anarchy and brought order out of chaos. Whether this was a rescue
+    or a betrayal depended on whether you valued order or liberty — and Napoleon,
+    to the end, valued order.
+  dependencies:
+  - ref: Maintain and project image as savior of order and French Revolution
+    edge_type: contributes-to
+  - ref: Achieve spiritual reconciliation before death
+    edge_type: contributes-to

@@ -1,0 +1,1578 @@
+type: relationship
+entries:
+- id: person-charles-darwin
+  name: Charles Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.6
+    dominance: -0.3
+  valid_from: '1809'
+  valid_until: 1882~
+  traits:
+  - Personable
+  properties:
+    role: naturalist, scientist
+    occupation: naturalist
+    social_class: gentleman
+    lifecycle.born: '1809-02-12'
+    lifecycle.conceived: 1844~ (began writing Natural Selection treatise)
+    lifecycle.published: 1859 (Origin of Species)
+    lifecycle.died: 1882 (Down House)
+    lifecycle.nonstandard.embarked: 1831 (HMS Beagle voyage)
+    lifecycle.nonstandard.developed theory: 1859 (publication of Origin of Species)
+    lifecycle.nonstandard.returned: 1836 (returned from HMS Beagle voyage)
+    lifecycle.nonstandard.elected: 1837~ (Geological Society membership)
+    lifecycle.nonstandard.activity: 1850~ (breeding pigeons and conducting domestic
+      selection studies at Down House)
+    lifecycle.nonstandard.experienced-loss: 1851-04-23 (death of eldest daughter Annie
+      at Malvern)
+    lifecycle.nonstandard.lost-faith: 1851-04-23~ (Annie's death destroyed his religious
+      faith)
+    lifecycle.nonstandard.wrote-memorial: 1851-04-30~ (private memorial of Annie written
+      one week after her death)
+    lifecycle.nonstandard.established-routine: 1842~ (Down House)
+    lifecycle.nonstandard.habituation-complete: 1870~ (sixties, Down House)
+    lifecycle.nonstandard.conceived theory of natural selection: 1838~ (in secret,
+      based on observations)
+    lifecycle.nonstandard.manuscript sketch written: 1842 (early formulation of natural
+      selection theory)
+    lifecycle.nonstandard.received Wallace's essay: 1858-06 (letter from Alfred Russel
+      Wallace containing independent discovery of natural selection)
+    lifecycle.nonstandard.joint presentation arranged: 1858-07-01 (Linnean Society,
+      did not attend due to son's death)
+    lifecycle.nonstandard.major_relief: 1860-06-30 (Oxford debate vindicated his theories)
+    lifecycle.nonstandard.wrote: 1870s~ (autobiography, decades after Owen conflict)
+    lifecycle.nonstandard.experienced-crisis-of-faith: 1851 (Following Annie's death;
+      described self as agnostic)
+    lifecycle.nonstandard.witnessed-slavery: 1833 (Brazil, during HMS Beagle voyage)
+    lifecycle.nonstandard.confronted-FitzRoy: 1833 (Argument over slavery and moral
+      treatment of enslaved people)
+  associations:
+  - entity_ref: Master natural history through systematic collection and classification
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recover the physical freedom and intellectual stimulation of field
+      exploration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure validation and approval from trusted authority figures
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and examine his own emotional responses with clinical objectivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape emotional constraint and respectability through solitary natural
+      world engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and integrate grief-related memories through emotional suppression
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome internal paternal judgment voice and prove parental criticism
+      unfounded
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robert Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Susannah Wedgwood Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Erasmus Darwin
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Marianne Darwin
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Susan Darwin
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: Emily Catherine Darwin
+    edge_type: sibling-of
+    confidence: null
+  - entity_ref: The Mount
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Robert FitzRoy
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: at
+    confidence: null
+  - entity_ref: captain's cabin
+    edge_type: at
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: hypervigilance
+    edge_type: embodies
+    confidence: null
+  - entity_ref: theory of mind
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Understand and manage others' emotional states through behavioral
+      cues
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Embark on HMS Beagle voyage as gentleman naturalist
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance geological and evolutionary understanding through careful
+      observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and publish revolutionary ideas about species and evolution
+      privately until evidence is overwhelming
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety about intellectual work reception and criticism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Seek mentorship and intellectual guidance from respected naturalists
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Richard Owen
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Achieve intellectual understanding of biological life through rigorous
+      analytical method
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Collect and document biological specimens systematically during voyage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and publish revolutionary ideas about species and evolution
+      privately until evidence is overwhelming
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid ridicule and professional ruin through strategic disclosure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Advance geological and evolutionary understanding through careful
+      observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Robert FitzRoy
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: John Gould
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: participated
+    confidence: null
+  - entity_ref: South America
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: England
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Establish credentials as meticulous systematist
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and publish revolutionary ideas about species and evolution
+      privately until evidence is overwhelming
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve emotional intimacy with Emma despite fundamental religious
+      disagreement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recover the physical freedom and intellectual stimulation of field
+      exploration
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome social anxiety and perform scientific respectability
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate himself against family expectations of failure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: London
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Geological Society
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Richard Owen
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Seek mentorship and intellectual guidance from respected naturalists
+    edge_type: championed
+    confidence: null
+  - entity_ref: Robert Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: participated
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Geological Society
+    edge_type: at
+    confidence: null
+  - entity_ref: Down House
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Joseph Dalton Hooker
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: father-son wound
+    edge_type: embodies
+    confidence: null
+  - entity_ref: psychosomatic illness pattern
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: Build adult relationship with father based on mutual respect
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome internal paternal judgment voice and prove parental criticism
+      unfounded
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish financial independence and secure household
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build adult relationship with father based on mutual respect
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Vindicate himself against family expectations of failure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Shrewsbury
+    edge_type: at
+    confidence: null
+  - entity_ref: Secure companionship and domestic comfort through marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intellectual partnership and scholarly rigor in marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Create an intellectual and scientific sanctuary at Down House
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve emotional intimacy with Emma despite fundamental religious
+      disagreement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Navigate publication of materialist theory while managing spiritual
+      and social consequences
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual understanding of biological life through rigorous
+      analytical method
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Emma Darwin
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Down House
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and publish revolutionary ideas about species and evolution
+      privately until evidence is overwhelming
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect scientific reputation built since the Beagle
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Protect scientific reputation built since the Beagle
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome internal paternal judgment voice and prove parental criticism
+      unfounded
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety and psychosomatic illness through coping mechanisms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build evidential authority through meticulous observation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure legacy by ensuring theory survives after death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid ridicule and professional ruin through strategic disclosure
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Master barnacle taxonomy through sustained disciplined work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand variation within species as foundation for theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Establish credentials as meticulous systematist
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Delay publishing theory through sustained alternative work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain psychological distance through intellectualization and humor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Convert emotional experience into scientific data and measurement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety and psychosomatic illness through coping mechanisms
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Examine own psychological architecture through comparative study
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sustain daily disciplined work despite loss of intrinsic engagement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Joseph Dalton Hooker
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Emma Darwin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Robert FitzRoy
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Alfred Russel Wallace
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Thomas Henry Huxley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Josiah Wedgwood
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Annie Darwin
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Malvern
+    edge_type: at
+    confidence: null
+  - entity_ref: The Expression of the Emotions in Man and Animals
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Natural Selection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Natural Selection
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Secure legacy by ensuring theory survives after death
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Collect and document biological specimens systematically during voyage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Monitor scientific developments and establish priority claims
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Monitor scientific developments and establish priority claims
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Delay publishing theory through sustained alternative work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety about intellectual work reception and criticism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: priority anxiety
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: pigeons (domestic selection breeding)
+    edge_type: participated
+    confidence: null
+  - entity_ref: pigeon fancy (hobby culture)
+    edge_type: participated
+    confidence: null
+  - entity_ref: The Sandwalk
+    edge_type: at
+    confidence: null
+  - entity_ref: Anne Elizabeth Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Emma Darwin
+    edge_type: married-to
+    confidence: null
+  - entity_ref: Understand and examine his own emotional responses with clinical objectivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain psychological distance through intellectualization and humor
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve Annie's memory and character
+    edge_type: pursues
+    confidence: null
+  - entity_ref: religious faith
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Reconcile faith with the suffering and death of an innocent child
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process grief without returning to religious belief
+    edge_type: pursues
+    confidence: null
+  - entity_ref: parish church
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: heaven
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Navigate marital intimacy despite irreconcilable difference on afterlife
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain financial support of parish and family structure despite
+      loss of faith
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The Sandwalk
+    edge_type: at
+    confidence: null
+  - entity_ref: Darwin's daily routine
+    edge_type: participated
+    confidence: null
+  - entity_ref: Cold-water treatments
+    edge_type: participated
+    confidence: null
+  - entity_ref: Social engagements and dinner parties
+    edge_type: participated
+    confidence: null
+  - entity_ref: Intellectual work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Chronic illness
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Anxiety
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Maintain warm intellectual partnership with Wallace
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate evolutionary theory through trusted collaborator
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Celebrate friends' independent achievements without competitive threat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Support Hooker's advancement to leadership at Kew Gardens
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain mentoring relationship with Henslow despite geographical
+      distance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve personal security of attachment enabling non-competitive relationships
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve personal security of attachment enabling non-competitive relationships
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Achieve personal security of attachment enabling non-competitive relationships
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Darwin's MS sketch
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Natural Selection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate evolutionary theory through trusted collaborator
+    edge_type: pursues
+    confidence: null
+  - entity_ref: joint presentation at the Linnean Society
+    edge_type: participated
+    confidence: null
+  - entity_ref: Maintain intellectual integrity and recognize merit in others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Demonstrate generosity and grace under existential threat
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Publish comprehensive evidence for evolutionary theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety and emotional distress through intellectual reframing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid direct confrontation with father; secure parental approval indirectly
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Thomas Henry Huxley
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: water cure
+    edge_type: participated
+    confidence: null
+  - entity_ref: Manage interpersonal conflict through compliance rather than confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intellectual integrity and recognize merit in others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend natural selection theory into new domains
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conduct meticulous observational research on earthworms and soil processes
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual satisfaction through non-controversial scientific
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intellectual respect and friendship with serious Christian
+      scientists
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Reconcile wife's religious faith with scientific understanding
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage dissemination and control distortions of evolutionary theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Asa Gray
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Robert FitzRoy
+    edge_type: preceded-by
+    confidence: null
+  - entity_ref: On the Origin of Species
+    edge_type: created-by
+    confidence: null
+  - entity_ref: theory of natural selection
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Darwin's Autobiography
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional self-understanding through scientific study
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Process and emotionally resolve the Owen conflict
+    edge_type: pursues
+    confidence: null
+  - entity_ref: England
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Maintain intellectual integrity and recognize merit in others
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Alfred Russel Wallace
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Darwin-Wallace correspondence
+    edge_type: participated
+    confidence: null
+  - entity_ref: evolution of the human mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage intellectual disagreements through diplomatic language and
+      respect
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain warm intellectual partnership with Wallace
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure financial stability for Wallace through institutional support
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Deliver practical generosity through indirect institutional channels
+    edge_type: pursues
+    confidence: null
+  - entity_ref: government pension for Wallace
+    edge_type: participated
+    confidence: null
+  - entity_ref: religious faith
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Christianity
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: agnosticism
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Thomas Henry Huxley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Emma's letter about the afterlife
+    edge_type: inspired-by
+    confidence: null
+  - entity_ref: Reconcile observed cruelty in nature with belief in a benevolent God
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual honesty about matters of faith
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intimate relationship with Emma despite theological disagreement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Accept agnostic uncertainty rather than assert atheism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain intellectual respect and friendship with serious Christian
+      scientists
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Brazil
+    edge_type: at
+    confidence: null
+  - entity_ref: slavery
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Darwin's moral conviction regarding suffering
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Prioritize reduction of suffering as the primary moral lens
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize reduction of suffering as the primary moral lens
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain moral consistency between convictions and practice
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Prioritize reduction of suffering as the primary moral lens
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Darwin's family expectation to become a clergyman
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Practice equitable treatment regardless of social hierarchy
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the Linnean Society
+    edge_type: at
+    confidence: null
+  - entity_ref: The Variation of Animals and Plants under Domestication
+    edge_type: created-by
+    confidence: null
+  - entity_ref: The Descent of Man
+    edge_type: created-by
+    confidence: null
+  - entity_ref: The Expression of the Emotions in Man and Animals
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Publish comprehensive evidence for evolutionary theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Extend natural selection theory into new domains
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety about intellectual work reception and criticism
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve emotional self-understanding through scientific study
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage anxiety and emotional distress through intellectual reframing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Overcome chronic illness to maintain scholarly productivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Calibrate emotional responses to realistic threat levels
+    edge_type: pursues
+    confidence: null
+  - entity_ref: The Formation of Vegetable Mould through the Action of Worms
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Earthworm experiments
+    edge_type: participated
+    confidence: null
+  - entity_ref: Childhood beetle collection
+    edge_type: participated
+    confidence: null
+  - entity_ref: Barnacle research period
+    edge_type: participated
+    confidence: null
+  - entity_ref: Fear of scandal and atheism accusations
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Existential terror
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Darwin's family
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Achieve intellectual satisfaction through non-controversial scientific
+      work
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Escape from the existential terror and scandal associated with evolutionary
+      theory
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Conduct meticulous observational research on earthworms and soil processes
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Recapture the pure joy of childhood natural observation stripped of
+      philosophical burden
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Avoid direct confrontation with father; secure parental approval indirectly
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express gratitude and affirm familial bonds at life's end
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maximize intellectual productivity through efficient working methods
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Transmit scientific method to the next generation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express gratitude and affirm familial bonds at life's end
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Understand and accept diverse child temperaments
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage chronic illness without full public acknowledgment
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Francis
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: William Ewart Gladstone
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Henrietta Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: On the Various Contrivances by Which Orchids Are Fertilised
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Formation of Vegetable Mould through the Action of Worms
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Overcome chronic illness to maintain scholarly productivity
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Habituate anxiety responses to minimize emotional reactivity over
+      time
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and demonstrate intellectual courage in scientific inference
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Manage impressions and control narrative through careful documentation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Express gratitude and affirm familial bonds at life's end
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Face death without fear, rooted in accumulated resilience
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Westminster Abbey
+    edge_type: at
+    confidence: null
+  - entity_ref: Downe churchyard
+    edge_type: at
+    confidence: null
+  - entity_ref: Build evidential authority through meticulous observation
+    edge_type: created-by
+    confidence: null
+  - entity_ref: John Gould
+    edge_type: taught-by
+    confidence: null
+  - entity_ref: John Gould
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Adam Sedgwick
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Oxford
+    edge_type: at
+    confidence: null
+  - entity_ref: Shrewsbury
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: The Mount
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Cambridge
+    edge_type: at
+    confidence: null
+  - entity_ref: Robert Darwin
+    edge_type: parent-of
+    confidence: null
+  - entity_ref: Samuel Wilberforce
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Samuel Wilberforce
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: John Lubbock
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: vivisection
+    edge_type: opposed
+    confidence: null
+  - entity_ref: human evolution
+    edge_type: pursues
+    confidence: null
+  - entity_ref: abolition
+    edge_type: pursues
+    confidence: null
+- id: person-robert-fitzroy
+  name: Robert FitzRoy
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.4
+    arousal: 0.7
+    dominance: 0.5
+  valid_from: 1805~
+  valid_until: '1865'
+  traits:
+  - Personable
+  properties:
+    role: captain of HMS Beagle
+    occupation: naval officer
+    social_class: aristocratic
+    religious_conviction: literal Genesis believer
+    temperament: moody, brilliant, volatile
+    lifecycle.born: 1805~
+    lifecycle.died: 1865 (suicide, following lifelong depression and suicidal tendencies)
+    lifecycle.occurred: 1831~ (HMS Beagle voyage commanding officer)
+    lifecycle.nonstandard.invited Darwin aboard: 1831 (HMS Beagle as captain)
+    lifecycle.nonstandard.commanded: 1831-1836 (HMS Beagle voyage with Darwin)
+    lifecycle.nonstandard.confronted-Darwin: 1833 (Defended slavery during argument
+      on HMS Beagle; subsequently apologised)
+  associations:
+  - entity_ref: HMS Beagle
+    edge_type: at
+    confidence: null
+  - entity_ref: captain's cabin
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Genesis
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: depression and suicidal tendencies
+    edge_type: embodies
+    confidence: null
+  - entity_ref: naval protocol
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: slavery
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: participated
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: collaborated-with
+    confidence: null
+- id: person-charles-lyell
+  name: Charles Lyell
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: 1797~
+  traits:
+  - Personable
+  properties:
+    role: geologist
+    occupation: geologist, writer
+    influence: influenced Darwin's geological thinking
+    lifecycle.born: 1797~
+    lifecycle.published: 1830~ (geological works studied by Darwin)
+    lifecycle.occurred: 1837~ (hosted Charles Darwin to dinner)
+    lifecycle.nonstandard.activity: 1850~ (intensive correspondence with Darwin on
+      natural selection theory)
+    lifecycle.nonstandard.arranged joint presentation: 1858-06-07~ (with Hooker, in
+      response to Wallace's essay)
+  associations:
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: joint presentation at the Linnean Society
+    edge_type: participated
+    confidence: null
+  - entity_ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Robert FitzRoy
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: The Geological Society
+    edge_type: at
+    confidence: null
+- id: person-richard-owen
+  name: Richard Owen
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.0
+  valid_from: 1804~
+  traits:
+  - Personable
+  properties:
+    role: colleague of Darwin
+    occupation: naturalist, paleontologist
+    relationship_to_darwin: figure in Darwin's life involving misreading of emotional
+      state
+    lifecycle.born: 1804~
+    lifecycle.coined: 1842~ (the word 'dinosaur')
+    lifecycle.published: 1859~ (anonymous hostile reviews of Origin)
+    lifecycle.nonstandard.relationship: 1840~ (collision with Darwin's evolutionary
+      theory)
+    lifecycle.nonstandard.coached: 1860-06-30 (prepared Bishop Wilberforce for Oxford
+      debate)
+    lifecycle.nonstandard.dissected: 1830s~ (Darwin's Beagle specimens with generous
+      expertise)
+  associations:
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: England
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Samuel Wilberforce
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: championed
+    confidence: null
+  - entity_ref: On the Origin of Species
+    edge_type: blocks
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: anonymous reviews attack
+    edge_type: created-by
+    confidence: null
+  - entity_ref: dinosaur concept
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Build rigorous scientific case for evolution over decades
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: pursues
+    confidence: null
+  - entity_ref: British natural history establishment
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: contradicts
+    confidence: null
+- id: person-robert-darwin
+  name: Robert Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.5
+  valid_from: 1766~
+  valid_until: '1848-11-13'
+  traits:
+  - Personable
+  properties:
+    role: physician, father
+    occupation: doctor
+    son: Charles Darwin
+    residence: The Mount, Shrewsbury
+    lifecycle.born: 1766~
+    lifecycle.died: 1848-11-13 (Shrewsbury)
+  associations:
+  - entity_ref: Secure validation and approval from trusted authority figures
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Overcome internal paternal judgment voice and prove parental criticism
+      unfounded
+    edge_type: causes
+    confidence: null
+  - entity_ref: The Mount
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Robert Darwin's death
+    edge_type: occasion
+    confidence: null
+  - entity_ref: HMS Beagle
+    edge_type: blocks
+    confidence: null
+- id: person-joseph-dalton-hooker
+  name: Joseph Dalton Hooker
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.5
+    arousal: 0.2
+    dominance: -0.1
+  valid_from: 1817~
+  traits:
+  - Personable
+  properties:
+    role: botanist, correspondent
+    occupation: botanist
+    lifecycle.occurred: 1848-11 (received Darwin's letter about father's death)
+    lifecycle.nonstandard.activity: 1850~ (intensive correspondence with Darwin testing
+      arguments and refining theory)
+    lifecycle.nonstandard.arranged joint presentation: 1858-06-07~ (with Lyell, in
+      response to Wallace's essay)
+    lifecycle.nonstandard.began_correspondence: 1843~ (with Darwin regarding Owen
+      conflict)
+  associations:
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: joint presentation at the Linnean Society
+    edge_type: participated
+    confidence: null
+  - entity_ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: championed
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Thomas Henry Huxley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: priority anxiety
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: John Lubbock
+    edge_type: collaborated-with
+    confidence: null
+- id: person-anne-elizabeth-darwin
+  name: Anne Elizabeth Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.5
+    dominance: -0.8
+  valid_from: '1841'
+  valid_until: '1851-04-23'
+  traits:
+  - Personable
+  properties:
+    role: daughter
+    occupation: child
+    nickname: Annie
+    age-at-death: '10'
+    lifecycle.born: 1841~ (Darwin's eldest daughter)
+    lifecycle.died: 1851-04-23 (died at Malvern after three weeks of illness, age
+      10)
+    lifecycle.nonstandard.taken-for-treatment: 1851-04~ (taken to Malvern for water
+      cure)
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Malvern
+    edge_type: at
+    confidence: null
+  - entity_ref: water cure
+    edge_type: participated
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: resulted-in
+    confidence: null
+  - entity_ref: Emma Darwin
+    edge_type: child-of
+    confidence: null
+  - entity_ref: religious faith
+    edge_type: caused-by
+    confidence: null
+- id: person-emma-darwin
+  name: Emma Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.6
+    arousal: 0.6
+    dominance: -0.5
+  valid_from: '1808'
+  traits:
+  - Personable
+  properties:
+    role: wife, mother
+    occupation: none
+    religious-belief: Christian, believes in heavenly reunion
+    lifecycle.nonstandard.pregnant: 1851-04-23~ (was pregnant during Annie's final
+      illness)
+    lifecycle.nonstandard.married: 1839 (to Charles Darwin)
+    lifecycle.nonstandard.married-to-Darwin: 1839 (Shortly after marriage, wrote letter
+      about afterlife)
+  associations:
+  - entity_ref: Maintain intellectual partnership and scholarly rigor in marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Secure companionship and domestic comfort through marriage
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Preserve emotional intimacy with Emma despite fundamental religious
+      disagreement
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Secure legacy by ensuring theory survives after death
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: parish church
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: heaven
+    edge_type: influenced-by
+    confidence: null
+  - entity_ref: Reconcile wife's religious faith with scientific understanding
+    edge_type: contributes-to
+    confidence: null
+  - entity_ref: Christianity
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Emma's letter about the afterlife
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Express gratitude and affirm familial bonds at life's end
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Build and sustain an intimate marriage founded on kindness and honesty
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Down House
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: religious faith
+    edge_type: embodies
+    confidence: null
+- id: person-alfred-russel-wallace
+  name: Alfred Russel Wallace
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.5
+    dominance: 0.3
+  valid_from: '1823'
+  traits:
+  - Personable
+  properties:
+    role: naturalist, specimen collector
+    occupation: scientist
+    nationality: British
+    lifecycle.nonstandard.collecting specimens: 1858-06~ (in the Malay Archipelago)
+    lifecycle.nonstandard.published essay on natural selection: 1858-06 (On the Tendency
+      of Varieties to Depart Indefinitely from the Original Type)
+    lifecycle.nonstandard.joint presentation: 1858-07-01 (Linnean Society, treated
+      as equal contributor to Darwin)
+    lifecycle.nonstandard.fieldwork-in-malay-archipelago: 1854-1862~ (Malay Archipelago)
+    lifecycle.nonstandard.collaborated-on-natural-selection: 1858 (Arrangement with
+      Darwin at the Linnean Society; jointly presented theory)
+    lifecycle.nonstandard.correspondence: 1871 (Darwin wrote to Wallace about The
+      Descent of Man)
+  associations:
+  - entity_ref: On the Tendency of Varieties to Depart Indefinitely from the Original
+      Type
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Natural Selection
+    edge_type: pursues
+    confidence: null
+  - entity_ref: the Malay Archipelago
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: joint presentation at the Linnean Society
+    edge_type: participated
+    confidence: null
+  - entity_ref: Develop and publish revolutionary ideas about species and evolution
+      privately until evidence is overwhelming
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Darwin-Wallace correspondence
+    edge_type: participated
+    confidence: null
+  - entity_ref: the Malay Archipelago
+    edge_type: at
+    confidence: null
+  - entity_ref: the Malay Archipelago
+    edge_type: created-by
+    confidence: null
+  - entity_ref: The Geographical Distribution of Animals
+    edge_type: created-by
+    confidence: null
+  - entity_ref: evolution of the human mind
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maintain warm intellectual partnership with Wallace
+    edge_type: goal
+    confidence: null
+  - entity_ref: the Linnean Society
+    edge_type: at
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Lyell
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Joseph Dalton Hooker
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: John Lubbock
+    edge_type: collaborated-with
+    confidence: null
+- id: person-charles-waring-darwin
+  name: Charles Waring Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.9
+    dominance: -0.8
+  valid_from: 1858-07-01~
+  valid_until: 1858-07-01~
+  traits:
+  - Personable
+  properties:
+    role: Darwin's infant son
+    relationship: child of Charles Darwin
+    lifecycle.died: 1858-07-01~ (of scarlet fever, shortly before Linnean Society
+      presentation)
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: child-of
+    confidence: null
+- id: person-thomas-henry-huxley
+  name: Thomas Henry Huxley
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.6
+    arousal: 0.8
+    dominance: 0.7
+  valid_from: '1825'
+  traits:
+  - Personable
+  properties:
+    role: biologist, public defender of evolution
+    occupation: scientist, rhetorical speaker
+    character: combative, rhetorical, theatrical, courageous
+    lifecycle.nonstandard.public_defense: 1860-06-30 (Oxford meeting, defended evolution
+      against Bishop Wilberforce)
+    lifecycle.nonstandard.coined-term-agnostic: 1869~ (Provided philosophical framework
+      Darwin adopted for his religious doubt)
+  associations:
+  - entity_ref: Develop and validate a comprehensive theory of species change
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: championed
+    confidence: null
+  - entity_ref: Oxford debate
+    edge_type: participated
+    confidence: null
+  - entity_ref: public confrontation
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: pursues
+    confidence: null
+  - entity_ref: agnosticism
+    edge_type: created-by
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: championed
+    confidence: null
+  - entity_ref: Alfred Russel Wallace
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Joseph Dalton Hooker
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Samuel Wilberforce
+    edge_type: contradicts
+    confidence: null
+  - entity_ref: Oxford
+    edge_type: at
+    confidence: null
+  - entity_ref: John Lubbock
+    edge_type: collaborated-with
+    confidence: null
+- id: person-samuel-wilberforce
+  name: Samuel Wilberforce
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: 0.4
+  valid_from: '1805'
+  traits:
+  - Personable
+  properties:
+    role: Bishop
+    title: Bishop
+    position: religious authority
+    lifecycle.nonstandard.public_attack: 1860-06-30 (Oxford meeting, attacked Origin
+      of Species)
+  associations:
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Oxford
+    edge_type: at
+    confidence: null
+  - entity_ref: On the Origin of Species
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Thomas Henry Huxley
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Oxford debate
+    edge_type: participated
+    confidence: null
+- id: person-william-ewart-gladstone
+  name: William Ewart Gladstone
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.2
+    arousal: 0.1
+    dominance: 0.5
+  valid_from: '1809'
+  traits:
+  - Personable
+  properties:
+    role: Prime Minister
+    occupation: politician
+    lifecycle.nonstandard.served-as-prime-minister: 1868-1894 (United Kingdom)
+- id: person-annie-darwin
+  name: Annie Darwin
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.9
+    arousal: 0.8
+    dominance: -0.7
+  valid_from: '1841'
+  valid_until: '1851'
+  traits:
+  - Personable
+  properties:
+    role: daughter
+    relationship: daughter of Charles and Emma Darwin
+    lifecycle.died: 1851 (Death marked breaking point in Darwin's religious faith)
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: child-of
+    confidence: null
+  - entity_ref: Recapture the pure joy of childhood natural observation stripped of
+      philosophical burden
+    edge_type: motivated-by
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: child-of
+    confidence: null
+- id: person-darwin-s-family
+  name: Darwin's family
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.7
+    arousal: 0.4
+    dominance: 0.3
+  valid_from: '1839'
+  traits:
+  - Personable
+  properties:
+    role: family members
+    relationship: spouse and children
+    lifecycle.founded: 1839 (Darwin's marriage to Emma Wedgwood)
+- id: person-susannah-wedgwood-darwin
+  name: Susannah Wedgwood Darwin
+  properties:
+    relationship: Charles Darwin's mother
+    maiden_name: Wedgwood
+    father: Josiah Wedgwood
+    death_age_of_charles: 8 years old
+    significance: Early loss shaped Darwin's sensitivity to attachment fragility and
+      grief processing mechanisms
+  associations:
+  - entity_ref: Josiah Wedgwood
+    edge_type: child-of
+    confidence: null
+- id: person-erasmus-darwin
+  name: Erasmus Darwin
+  properties:
+    relationship: Charles Darwin's older brother
+    characteristics: clever, languid, unambitious
+    significance: Provided non-competitive sibling relationship during childhood
+- id: person-marianne-darwin
+  name: Marianne Darwin
+  properties:
+    relationship: Charles Darwin's sister
+    role_after_mother's_death: collective caregiver
+- id: person-susan-darwin
+  name: Susan Darwin
+  properties:
+    relationship: Charles Darwin's sister
+    role_after_mother's_death: collective caregiver
+- id: person-emily-catherine-darwin
+  name: Emily Catherine Darwin
+  properties:
+    relationship: Charles Darwin's sister
+    role_after_mother's_death: collective caregiver
+- id: person-josiah-wedgwood
+  name: Josiah Wedgwood
+  properties:
+    profession: pottery industrialist
+    relationship: Charles Darwin's maternal grandfather
+    significance: Founded Wedgwood pottery business; linked Darwin to industrial and
+      intellectual family networks
+- id: person-john-gould
+  name: John Gould
+  properties:
+    role: Ornithologist
+    significance: Examined Darwin's bird collections from the Galápagos and identified
+      thirteen distinct species of finch, providing crucial evidence for species divergence
+  associations:
+  - entity_ref: Charles Darwin
+    edge_type: championed
+    confidence: null
+- id: person-asa-gray
+  name: Asa Gray
+  properties:
+    role: American botanist and champion of evolutionary theory
+    relationship_to_darwin: scientific ally and advocate
+  associations:
+  - entity_ref: Secure intermediaries to fight unavoidable public battles
+    edge_type: pursues
+    confidence: null
+  - entity_ref: South America
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Sharpen and refine arguments about evolution through rigorous debate
+    edge_type: enables
+    confidence: null
+  - entity_ref: Maintain intellectual respect and friendship with serious Christian
+      scientists
+    edge_type: enables
+    confidence: null
+- id: person-adam-sedgwick
+  name: Adam Sedgwick
+  properties:
+    role: geology professor at Cambridge
+    relationship_to_darwin: former mentor and critic of Origin of Species
+  associations:
+  - entity_ref: Achieve scientific legitimacy and acceptance
+    edge_type: blocks
+    confidence: null
+  - entity_ref: Cambridge
+    edge_type: at
+    confidence: null
+  - entity_ref: Richard Owen
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Samuel Wilberforce
+    edge_type: collaborated-with
+    confidence: null
+  - entity_ref: Charles Darwin
+    edge_type: influenced-by
+    confidence: null
+- id: person-henrietta-darwin
+  name: Henrietta Darwin
+  properties:
+    relationship: daughter of Charles Darwin
+    role: editor and domestic critic
+    known_for: editing Descent of Man with editorial authority over manuscript content
+  associations:
+  - entity_ref: The Descent of Man
+    edge_type: contributed-to
+    confidence: null
+- id: person-isaac-newton
+  name: Isaac Newton
+  properties:
+    description: English mathematician and physicist buried in Westminster Abbey
+    significance: Darwin buried near Newton in Westminster Abbey, symbolic juxtaposition
+      of scientific legacies
+  associations:
+  - entity_ref: Westminster Abbey
+    edge_type: at
+    confidence: null
+- id: person-john-lubbock
+  name: John Lubbock
+  properties:
+    role: British naturalist, banker, and politician
+    relationship_to_darwin: Contemporary naturalist and social contact
+- id: person-john-stevens-henslow
+  name: John Stevens Henslow
+  properties:
+    role: Botanist and geologist, Cambridge professor
+    relationship_to_darwin: Darwin's mentor and lifelong correspondent from Cambridge
+  associations:
+  - entity_ref: Joseph Dalton Hooker
+    edge_type: collaborated-with
+    confidence: null

@@ -1,0 +1,170 @@
+type: place
+entries:
+- id: place-rome
+  name: Rome
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.3
+    dominance: 0.4
+  valid_from: '0121-04-26'
+  properties:
+    city: Rome
+    country: Roman Empire
+    type: capital city
+  associations:
+  - entity_ref: Imperial absence from Rome
+    edge_type: subjected-to
+    confidence: null
+  - entity_ref: Titus Aurelius Antoninus
+    edge_type: lives-at
+    confidence: null
+- id: place-baetica
+  name: Baetica
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: -0.2
+    dominance: 0.0
+  valid_from: '0001'
+  properties:
+    city: Baetica
+    country: Spain
+    type: Roman province
+    region: southern Spain
+  associations:
+  - entity_ref: Spain
+    edge_type: located-in
+    confidence: null
+- id: place-spain
+  name: Spain
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: -0.1
+    dominance: 0.0
+  valid_from: '0001'
+  properties:
+    city: Spain
+    country: Spain
+    type: region
+- id: place-palatine-hill
+  name: Palatine Hill
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.4
+    dominance: -0.2
+  valid_from: 0138
+  properties:
+    location: Rome
+    feature: Hadrian's palace
+    significance: residence of Marcus after adoption
+- id: place-antoninus-s-court
+  name: Antoninus's court
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: -0.4
+    dominance: 0.5
+  valid_from: 0138
+  properties:
+    type: imperial palace complex
+    location: Rome
+    function: seat of imperial power
+    character: comfortable and slow
+- id: place-imperial-court-of-antoninus
+  name: Imperial court of Antoninus
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.7
+    arousal: 0.2
+    dominance: 0.6
+  valid_from: 0138
+  valid_until: '0161'
+  properties:
+    type: Royal residence
+    ruler: Antoninus Pius
+    character: Quiet comfort
+- id: place-danube-frontier
+  name: Danube Frontier
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.09
+    arousal: 0.55
+    dominance: 0.21
+  properties:
+    region: northern frontier of Roman Empire
+    time_period: 166-180 CE
+    strategic_significance: defense against Germanic invasion
+  associations:
+  - entity_ref: Germanic Invasion Crisis
+    edge_type: site-of
+    confidence: null
+  - entity_ref: Meditations
+    edge_type: setting-for-composition
+    confidence: null
+  - entity_ref: Stoicism
+    edge_type: tested
+    confidence: null
+- id: place-italy
+  name: Italy
+  properties:
+    description: Geographic region where Antoninus Pius rarely left during his reign
+    historical_context: Roman homeland and center of imperial administration
+- id: place-chaeronea
+  name: Chaeronea
+  properties:
+    description: Ancient Greek city, homeland of Sextus (grandson of Plutarch) who
+      was Marcus Aurelius's teacher
+    historical_context: Associated with Plutarch and Stoic philosophical tradition
+- id: place-antioch
+  name: Antioch
+  properties:
+    location: Eastern Roman Empire
+    period: 2nd century CE
+    significance: Lucius Verus's headquarters during Parthian campaign; center of
+      pleasure and leisure activities
+- id: place-lorium
+  name: Lorium
+  properties:
+    location: North of Rome
+    significance: Estate where Antoninus Pius died on 7 March 161
+- id: place-armenia
+  name: Armenia
+  properties:
+    status: Roman client state in 2nd century CE
+    significance: Site of conflict between Roman and Parthian forces; invaded by Parthians;
+      recovered by Roman forces under Lucius Verus
+  associations:
+  - entity_ref: Parthian Empire
+    edge_type: located-in
+    confidence: null
+- id: place-halala
+  name: Halala
+  properties:
+    region: Cappadocia
+    historical_significance: Location where Faustina the Younger died in winter 175-176
+    renamed_to: Faustinopolis by Marcus Aurelius in her honour
+  associations:
+  - entity_ref: Cappadocia
+    edge_type: located-in
+    confidence: null
+- id: place-syria
+  name: Syria
+  properties:
+    role: Roman province
+    governance: Governed by Avidius Cassius during Marcus Aurelius's reign
+    significance: Centre of Cassius's rebellion in 175 CE
+- id: place-cappadocia
+  name: Cappadocia
+  properties:
+    region: Central Anatolia
+    historical_significance: Location of Halala, where Faustina the Younger died
+    context: Part of Roman territories during Marcus Aurelius's reign
+- id: place-vindobona
+  name: Vindobona
+  properties:
+    modern_name: Vienna
+    significance: Military camp where Marcus Aurelius died on 17 March 180
+    location: Danube Frontier

@@ -1,0 +1,274 @@
+type: place
+entries:
+- id: place-mobile
+  name: Mobile
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.0
+    arousal: 0.0
+    dominance: 0.0
+  valid_from: '1813'
+  properties:
+    country: United States
+    state: Alabama
+    significance: birthplace of Atticus's wife's prominent family
+- id: place-alabama
+  name: Alabama
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.2
+    arousal: 0.1
+    dominance: -0.2
+  valid_from: '1819'
+  properties:
+    country: United States
+    region: American South
+    time_period: 1930s
+    social_norm: single parenthood was unusual and socially conspicuous
+  associations:
+  - entity_ref: social conformity pressure
+    edge_type: generates
+    confidence: null
+  - entity_ref: frontier opportunity and uncertainty
+    edge_type: characterized-by
+    confidence: null
+  - entity_ref: post-Depression rigid hierarchy
+    edge_type: characterized-by
+    confidence: null
+  - entity_ref: tradition versus conscience tension
+    edge_type: contains
+    confidence: null
+- id: place-finch-household
+  name: Finch household
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.1
+    arousal: -0.2
+    dominance: 0.4
+  valid_from: 1930~
+  properties:
+    composition: Atticus, Jem, Scout, Calpurnia
+    significance: domestic space shaped by maternal loss
+    configuration: father-led household with domestic worker
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: lives-at
+    confidence: null
+  - entity_ref: Establish social respectability and maintain family standing
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Achieve intellectual achievement and education within family
+    edge_type: pursues
+    confidence: null
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Robinson case
+    edge_type: affected-by
+    confidence: null
+  - entity_ref: household moral equilibrium
+    edge_type: maintains
+    confidence: null
+  - entity_ref: crisis-forged ethical framework
+    edge_type: consolidates
+    confidence: null
+- id: place-the-courts
+  name: the courts
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.6
+    arousal: 0.4
+    dominance: 0.5
+  valid_from: 1800~
+  properties:
+    institutional_role: great equalizer
+    philosophy: equal treatment regardless of status
+- id: place-enfield-prison-farm
+  name: Enfield Prison Farm
+  confidence_origin: STATED
+  pad:
+    pleasure: -1
+    arousal: 1
+    dominance: -1
+  valid_from: UNKNOWN
+  properties:
+    facility_type: prison
+- id: place-robinson-home
+  name: Robinson home
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 1
+    dominance: -1
+  valid_from: UNKNOWN
+  properties:
+    owner: Tom Robinson / Helen Robinson
+- id: place-maycomb-white-neighborhood
+  name: Maycomb White Neighborhood
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.3
+    arousal: -0.1
+    dominance: 0.2
+  valid_from: 1930~
+  properties:
+    location: Maycomb
+    demographic: white residents
+    character: segregated residential area
+    significance: Atticus's return home after trial, boundary of his social world
+  associations:
+  - entity_ref: Alabama
+    edge_type: located-in
+    confidence: null
+  - entity_ref: systemic resistance to equality
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: nested hierarchies of intimacy
+    edge_type: operates-through
+    confidence: null
+  - entity_ref: unresolved moral tension
+    edge_type: contains
+    confidence: null
+  - entity_ref: systemic racism through law
+    edge_type: embodies
+    confidence: null
+  - entity_ref: Escape religious persecution and establish religious freedom
+    edge_type: embodies
+    confidence: null
+  - entity_ref: moral isolation
+    edge_type: causes
+    confidence: null
+- id: place-school
+  name: school
+  confidence_origin: INFERRED
+  pad:
+    pleasure: 0.2
+    arousal: 0.3
+    dominance: 0.0
+  valid_from: YYYY
+  properties:
+    type: educational institution
+    location: Maycomb
+- id: place-the-jail
+  name: the jail
+  confidence_origin: STATED
+  pad:
+    pleasure: -0.5
+    arousal: 0.6
+    dominance: -0.3
+  properties:
+    significance: location of Atticus's moral stand and sacrifice
+  associations:
+  - entity_ref: Walter Cunningham Sr.
+    edge_type: at
+    confidence: null
+  - entity_ref: moral courage
+    edge_type: tests
+    confidence: null
+  - entity_ref: ideological imprisonment
+    edge_type: exemplifies
+    confidence: null
+  - entity_ref: moral reckoning
+    edge_type: occasions
+    confidence: null
+  - entity_ref: mob mentality
+    edge_type: concurrent-with
+    confidence: null
+  - entity_ref: Tom Robinson
+    edge_type: located-in
+    confidence: null
+- id: place-new-york
+  name: New York
+  confidence_origin: STATED
+  pad:
+    pleasure: 0.1
+    arousal: 0.0
+    dominance: 0.0
+  properties:
+    type: city/state
+    significance: residence of Jean Louise
+  associations:
+  - entity_ref: Jean Louise Finch (Scout)
+    edge_type: enables-autonomous-identity-formation
+    confidence: null
+- id: place-the-south
+  name: The South
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.6
+    dominance: -0.2
+  properties:
+    type: region
+    significance: context of historical change and racial integration
+- id: place-simon-finch-s-settlement
+  name: Simon Finch's settlement
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.3
+    arousal: 0.4
+    dominance: -0.5
+  properties:
+    time_period: 1740s-1750s
+    character: new settlement
+    conditions: precarious frontier
+    purpose: religious refuge and opportunity
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: evolved-into
+    confidence: null
+- id: place-colored-balcony
+  name: colored balcony
+  confidence_origin: INFERRED
+  pad:
+    pleasure: -0.65
+    arousal: 0.35
+    dominance: -0.75
+  properties:
+    location: courthouse
+    purpose: segregated seating for Black spectators during trial
+    significance: literal and metaphorical embodiment of social hierarchy
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: physical-manifestation-of
+    confidence: null
+  - entity_ref: systemic racism through law
+    edge_type: symbolizes
+    confidence: null
+- id: place-simon-s-landing
+  name: Simon's Landing
+  properties:
+    original_name: Simon's Landing
+    location: banks of the Alabama River, Maycomb County, Alabama
+    founded_by: Simon Finch
+    type_of_settlement: cotton plantation
+    status: self-sustaining
+  associations:
+  - entity_ref: Maycomb White Neighborhood
+    edge_type: located-in
+    confidence: null
+  - entity_ref: Alabama River
+    edge_type: located-in
+    confidence: null
+- id: place-england
+  name: England
+  properties:
+    significance: origin of Simon Finch, represents religious persecution and refuge
+    historical_context: religious persecution during colonial era
+- id: place-alabama-river
+  name: Alabama River
+  properties:
+    location: Alabama
+    significance: geographic anchor for Simon's Landing and Finch family settlement
+- id: place-boston
+  name: Boston
+  properties:
+    significance: location where John Hale Finch studied medicine
+    represents: intellectual opportunity and geographic mobility away from the South
+- id: place-maycomb-county-courthouse
+  name: Maycomb County courthouse
+  properties:
+    location: Maycomb
+    function: venue for legal proceedings and trials
+    significance: site of Tom Robinson's trial, segregated seating arrangement physically
+      manifests social order
