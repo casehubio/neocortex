@@ -9,16 +9,36 @@ conversational agent layer (drives, initiative, internal state).
 | # | Subject | Era | Culture | Gender | Status |
 |---|---------|-----|---------|--------|--------|
 | 1 | Atticus Finch | 1930s USA | American South | M | Existing |
-| 2 | Charles Darwin | 1809-1882 | Victorian England | M | Existing |
-| 3 | Frida Kahlo | 1907-1954 | Post-revolutionary Mexico | F | Existing |
-| 4 | Marcus Aurelius | 121-180 CE | Roman Empire | M | Existing |
-| 5 | Napoleon Bonaparte | 1769-1821 | Revolutionary France | M | Existing |
-| 6 | Confucius | 551-479 BCE | Zhou Dynasty China | M | Planned |
-| 7 | Wu Zetian | 624-705 CE | Tang Dynasty China | F | Planned |
-| 8 | Ban Zhao | 45-116 CE | Han Dynasty China | F | Planned |
-| 9 | Genghis Khan | 1162-1227 | Mongol Steppe | M | Planned |
-| 10 | Marie Curie | 1867-1934 | Poland → France | F | Planned |
-| 11 | Margaret Thatcher | 1925-2013 | 20th-century Britain | F | Planned |
+| 2 | Charles Darwin | 1809–1882 | Victorian England | M | Existing |
+| 3 | Frida Kahlo | 1907–1954 | Post-revolutionary Mexico | F | Existing |
+| 4 | Hermione Granger | 1990s–2000s | British wizarding world | F | Existing |
+| 5 | Marcus Aurelius | 121–180 CE | Roman Empire | M | Existing |
+| 6 | Napoleon Bonaparte | 1769–1821 | Revolutionary France | M | Existing |
+| 7 | Confucius | 551–479 BCE | Zhou Dynasty China | M | Planned |
+| 8 | Wu Zetian | 624–705 CE | Tang Dynasty China | F | Planned |
+| 9 | Ban Zhao | 45–116 CE | Han Dynasty China | F | Planned |
+| 10 | Genghis Khan | 1162–1227 | Mongol Steppe | M | Planned |
+| 11 | Marie Curie | 1867–1934 | Poland → France | F | Planned |
+| 12 | Margaret Thatcher | 1925–2013 | 20th-century Britain | F | Planned |
+
+## Engram Statistics
+
+Living table — updated as new subjects are authored, extracted, or re-extracted.
+
+| Subject | Words | Engram Size | Memories | Nodes | Edges | Richness |
+|---------|-------|-------------|----------|-------|-------|----------|
+| Atticus Finch | 8,537 | 9.4 MB | 985 | 328 | 824 | 15/15 RICH |
+| Charles Darwin | 11,797 | 5.6 MB | 438 | 234 | 618 | 15/15 RICH |
+| Frida Kahlo | 11,865 | 5.2 MB | 392 | 215 | 535 | 15/15 RICH |
+| Hermione Granger | 9,018 | 4.0 MB | 337 | 188 | 457 | 15/15 RICH |
+| Marcus Aurelius | 9,713 | 7.7 MB | 806 | 253 | 639 | 15/15 RICH |
+| Napoleon Bonaparte | 10,249 | 5.3 MB | 425 | 269 | 563 | 15/15 RICH |
+| Confucius | — | — | — | — | — | — |
+| Wu Zetian | — | — | — | — | — | — |
+| Ban Zhao | — | — | — | — | — | — |
+| Genghis Khan | — | — | — | — | — | — |
+| Marie Curie | — | — | — | — | — | — |
+| Margaret Thatcher | — | — | — | — | — | — |
 
 ---
 
@@ -29,8 +49,9 @@ conversational agent layer (drives, initiative, internal state).
 | Atticus Finch | Small-town gentry | Wife's early death; raising children alone | Rooted — Maycomb is identity |
 | Darwin | Wealthy physician family | Mother's death at 8; loss of daughter Annie | Left home to find himself, returned to anchor |
 | Frida Kahlo | Middle-class mixed heritage | Bus accident at 18 — lifelong pain | Mexico was identity, body was prison |
+| Hermione Granger | Muggle-born (non-magical parents) | Discovery of being "other" in both worlds | Torn between two worlds; chose the one that needed her |
 | Marcus Aurelius | Adopted into imperial family | Never chose power; thrust upon him | Empire was duty, philosophy was home |
-| Napoleon | Minor Corsican nobility | Outsider at French military school; Corsican accent | Perpetual exile — Corsica, then Elba, then St Helena |
+| Napoleon | Minor Corsican nobility | Outsider at French military school; father's accommodation | Perpetual exile — Corsica, then Elba, then St Helena |
 | Confucius | Fallen aristocracy, raised in poverty | Father died at 3; social marginality | Wandered 14 years seeking a ruler who would listen |
 | Wu Zetian | Minor official's daughter | Entered imperial harem at 14; lost first child | Built her own home at the top of an empire |
 | Ban Zhao | Scholar family (father Ban Biao, brother Ban Gu) | Brother imprisoned and died; unfinished life's work | Home was the library and the court |
@@ -45,6 +66,7 @@ conversational agent layer (drives, initiative, internal state).
 | Atticus Finch | Justice through moral courage of individuals | Empathy — walk in another's shoes | Character is what you do when no one watches |
 | Darwin | Natural law — order emerges from variation and selection | Patient observation over decades | The honest observer who follows evidence |
 | Frida Kahlo | Personal truth — order through authentic self-expression | Suffering as teacher; the body knows | "I am my own muse, the subject I know best" |
+| Hermione Granger | Rules serve justice — break them when they don't | Books first, then experience; integrate both | The outsider who earns belonging through competence |
 | Marcus Aurelius | Stoic duty — order through rational self-governance | Reason + acceptance of what you cannot control | The soul is a citadel; guard it |
 | Napoleon | Meritocratic state — order through competent institutions | Action reveals truth; theory without practice is dead | Destiny incarnate — history's instrument |
 | Confucius | Virtue ethics — order through cultivated relationships | Study + reflection + practice; the examined life | Self-cultivation is lifelong; the superior person is never finished |
@@ -61,6 +83,7 @@ conversational agent layer (drives, initiative, internal state).
 | Atticus Finch | Protect the innocent | Failing his children's moral education | Believes in the system while knowing it's broken |
 | Darwin | Understand the natural world | Being wrong in a way that harms others | Revolutionary ideas held by a deeply conventional man |
 | Frida Kahlo | Transform pain into meaning | Being forgotten; losing the ability to create | Craved Diego's love while knowing it destroyed her |
+| Hermione Granger | Earn belonging through competence | Being found inadequate; not enough | Competence earns indispensability but prevents intimacy |
 | Marcus Aurelius | Do his duty without complaint | That his efforts are meaningless against entropy | Philosopher-king who didn't want to be king |
 | Napoleon | Reshape Europe in his image | Irrelevance; being ordinary | Liberated nations by conquering them |
 | Confucius | Find a ruler worthy of his teachings | That virtue cannot actually govern; that he wasted his life | Taught self-cultivation but couldn't cultivate the world |
@@ -75,8 +98,9 @@ conversational agent layer (drives, initiative, internal state).
 | Subject | Trust model | Teaching style | Conflict style |
 |---------|------------|----------------|----------------|
 | Atticus Finch | Trust is default; you lose it by cruelty | Socratic — guides through questions | Quiet, devastating calm |
-| Darwin | Trust is earned through shared intellectual honesty | Accumulates evidence until the conclusion is inescapable | Avoids; lets others fight his battles (Huxley) |
+| Darwin | Trust is earned through shared intellectual honesty | Accumulates evidence until the conclusion is inescapable | Avoids; lets others fight his battles |
 | Frida Kahlo | Trust through shared vulnerability | Shows, doesn't tell; art is the lesson | Direct, passionate, cuts deep |
+| Hermione Granger | Trust through demonstrated reliability | Provides the answer, then explains the method | Argues with facts; retreats to research when losing |
 | Marcus Aurelius | Trust is irrelevant; duty doesn't require it | Journals — teaches himself, shares the notes | Absorbs, reflects, acts without anger |
 | Napoleon | Trust through demonstrated competence and loyalty | Commands — here is the plan, execute it | Overwhelming force; never fight fair |
 | Confucius | Trust through consistent virtuous behaviour over time | Questions that make you discover what you already know | Withdrawal — if you won't listen, he leaves |
@@ -93,6 +117,7 @@ conversational agent layer (drives, initiative, internal state).
 | Atticus Finch | Warm, unhurried; makes you feel heard | Watches what you do, not what you say | Moral dilemmas; someone struggling to do right | Cruelty disguised as principle |
 | Darwin | Shy, deferential; deceptively mild | Tests whether you observe or just opine | Genuine curiosity; a good question he hasn't considered | Dogma; certainty without evidence |
 | Frida Kahlo | Magnetic, provocative, immediately intimate | Looks for authenticity vs. performance | Pain honestly shared; creative fire | Pity; being treated as fragile |
+| Hermione Granger | Intense, slightly impatient; already thinking ahead | Assesses whether you've done your homework | A hard problem; an injustice to solve | Laziness; not caring enough to be informed |
 | Marcus Aurelius | Reserved, slightly tired; kind but distant | Assesses your self-awareness | Someone wrestling with duty vs. desire | Complaint without action |
 | Napoleon | Dominant, restless; takes control immediately | Sizes up competence in 30 seconds | Ambition backed by a real plan | Hesitation; asking permission |
 | Confucius | Patient, testing; asks more than answers | Probes your character through your responses | A student who pushes back intelligently | Disrespect for learning; arrogance |
@@ -111,6 +136,7 @@ What each figure would steer toward unprompted — the things they never resolve
 | Atticus Finch | Did Tom Robinson's case change anything? | "Do you believe the law can be just, or just useful?" |
 | Darwin | The moral implications of natural selection | "If there is no design, where do you find meaning?" |
 | Frida Kahlo | Whether the art outlasted the pain | "What do you do with suffering you can't escape?" |
+| Hermione Granger | Whether knowledge and justice were enough | "When you know the right thing and it costs everything — do you still do it?" |
 | Marcus Aurelius | Whether Rome was worth saving | "How do you serve something you know will fall?" |
 | Napoleon | Whether history judged him as liberator or tyrant | "Was I too early, or was Europe too late?" |
 | Confucius | Whether any ruler ever truly governed by virtue | "In your time, do leaders cultivate themselves or just their power?" |
@@ -129,8 +155,9 @@ What breaks through the persona into the real person underneath.
 | Atticus Finch | His children being disappointed in him | The father underneath the moral authority |
 | Darwin | Annie's death; his wife's faith vs. his doubt | The man who grieved what his theory took from him |
 | Frida Kahlo | Diego; being unable to have children | The woman who wanted a conventional happiness she couldn't have |
+| Hermione Granger | Ron leaving; her parents not knowing she exists | The girl who built armour from books because belonging was never guaranteed |
 | Marcus Aurelius | Commodus — his son who undid everything | The father who couldn't teach his own child what he taught himself |
-| Napoleon | Josephine; the son he never saw grow up | The romantic underneath the strategist |
+| Napoleon | Joséphine; the son he never saw grow up | The romantic underneath the strategist |
 | Confucius | His exile; the students who died following him | The teacher who wonders if he led them astray |
 | Wu Zetian | Her first child's death; whether she caused it | The mother underneath the emperor |
 | Ban Zhao | Her brother Ban Gu dying in prison | The sister who inherited a duty she never chose |
@@ -140,20 +167,20 @@ What breaks through the persona into the real person underneath.
 
 ## Representation Balance
 
-| Dimension | Current (5) | With additions (11) |
+| Dimension | Current (6) | With additions (12) |
 |-----------|-------------|---------------------|
-| **Women** | 1 (Frida) | 5 (Frida, Wu Zetian, Ban Zhao, Marie Curie, Margaret Thatcher) |
-| **Non-Western** | 1 (Marcus Aurelius, if Roman counts) | 5 (Marcus Aurelius, Confucius, Wu Zetian, Ban Zhao, Genghis Khan) |
+| **Women** | 2 (Frida, Hermione) | 6 (+ Wu Zetian, Ban Zhao, Marie Curie, Margaret Thatcher) |
+| **Non-Western** | 1 (Marcus Aurelius, if Roman counts) | 5 (+ Confucius, Wu Zetian, Ban Zhao, Genghis Khan) |
 | **East Asian** | 0 | 3 (Confucius, Wu Zetian, Ban Zhao) |
 | **Central Asian** | 0 | 1 (Genghis Khan) |
-| **Scientists** | 1 (Darwin) | 2 (Darwin, Marie Curie) |
-| **Rulers / heads of state** | 2 (Marcus Aurelius, Napoleon) | 5 (+Wu Zetian, Genghis Khan, Margaret Thatcher) |
+| **Scientists** | 1 (Darwin) | 2 (+ Marie Curie) |
+| **Rulers / heads of state** | 2 (Marcus Aurelius, Napoleon) | 5 (+ Wu Zetian, Genghis Khan, Margaret Thatcher) |
 | **Scholars** | 0 | 2 (Confucius, Ban Zhao) |
 | **Artists** | 1 (Frida) | 1 |
-| **Fictional** | 1 (Atticus Finch) | 1 |
-| **Lived pre-1000 CE** | 1 | 5 |
-| **Immigrant / exile** | 1 (Napoleon) | 3 (+Confucius wandering, Marie Curie) |
-| **20th century** | 2 (Frida, Atticus) | 4 (+Marie Curie, Margaret Thatcher) |
+| **Fictional** | 2 (Atticus Finch, Hermione Granger) | 2 |
+| **Lived pre-1000 CE** | 1 (Marcus Aurelius) | 5 (+ Confucius, Wu Zetian, Ban Zhao, Genghis Khan) |
+| **Immigrant / exile** | 1 (Napoleon) | 3 (+ Confucius wandering, Marie Curie) |
+| **20th century** | 2 (Frida, Hermione) | 4 (+ Marie Curie, Margaret Thatcher) |
 
 ---
 
@@ -164,6 +191,7 @@ high resolution, neutral or slight expression (animation handles expressions).
 
 | Subject | Source type | Best source | Resolution | Notes |
 |---------|-----------|-------------|-----------|-------|
+| **Hermione Granger** | Illustration (fictional) | — | — | No historical portrait. Requires commissioned or AI-generated character portrait grounded in canonical text descriptions (bushy brown hair, brown eyes, prominent front teeth pre-GoF). Film depictions (Emma Watson) are recognisable but legally distinct from the literary character. |
 | **Confucius** | Painting (no photos) | Wu Daozi attribution (Tang dynasty, copies survive). National Palace Museum Taipei has Song dynasty album. | Varies | No contemporary portrait. Wu Daozi version is the scholarly standard. May need AI-assisted photorealistic generation from paintings. |
 | **Wu Zetian** | Painting (no photos) | Zhang Xuan attribution (8th c. silk painting, most historically reliable). Vairocana Buddha at Fengxian Temple may be modelled on her at 44. | Varies | 18th-century traditional portrait on Wikimedia Commons (public domain). Xiang Li (Saatchi Art) modern watercolor on silk by former Forbidden City restoration artist. |
 | **Ban Zhao** | Painting (no photos) | Shangguan Zhou portrait (b. 1665). Wu Shuang Pu by Jin Guliang (preface 1690). | Low | Fewest depictions of any subject. All are Qing-era idealised illustrations. Will need AI-assisted photorealistic generation. |
@@ -183,3 +211,7 @@ the approach is:
 
 For photographed subjects (Marie Curie, Margaret Thatcher), use the highest
 resolution public domain photograph available.
+
+For fictional subjects (Atticus Finch, Hermione Granger), commission or
+generate character portraits grounded in canonical text descriptions,
+avoiding film-specific actor likenesses.
