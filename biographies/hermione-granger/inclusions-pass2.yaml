@@ -1,0 +1,43 @@
+# inclusions-pass2.yaml — Judge decisions, second pass
+# Biography: Hermione Granger (revised — after first-pass incorporation)
+#
+# Quality gate: PASS — no finding scores >= 0.55 adjusted composite.
+# Highest: violence pattern at 0.50. The biography is ready for extraction.
+#
+# 0 INCLUDE, 4 DISCRETION, 1 OMIT
+
+decisions:
+  - topic: "Violence as intellectualisation failure"
+    composite: 0.40
+    corpus_boost: 0.10
+    adjusted_composite: 0.50
+    verdict: DISCRETION
+    reason: "Defense + habituation boost but instances already exist individually in §4, §7, §9 — connection is implicit"
+
+  - topic: "Snape as blood prejudice ToM"
+    composite: 0.36
+    corpus_boost: 0.10
+    adjusted_composite: 0.46
+    verdict: DISCRETION
+    reason: "ToM + relationships boost — worth one sentence but not mandatory"
+
+  - topic: "Ginny Weasley"
+    composite: 0.33
+    corpus_boost: 0.10
+    adjusted_composite: 0.43
+    verdict: DISCRETION
+    reason: "Low source reliability for specific confidante scenes — canonical material is thin"
+
+  - topic: "Draco Malfoy ToM"
+    composite: 0.30
+    corpus_boost: 0.05
+    adjusted_composite: 0.35
+    verdict: DISCRETION
+    reason: "Just at DISCRETION boundary — one sentence about sixth-year dismissal would serve ToM"
+
+  - topic: "The Boggart"
+    composite: 0.34
+    corpus_boost: 0.0
+    adjusted_composite: 0.34
+    verdict: OMIT
+    reason: "No corpus boost despite high source reliability — zero relationship_richness, temporal_coverage, network_density for a single-moment scene"

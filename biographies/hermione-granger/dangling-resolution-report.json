@@ -1,0 +1,370 @@
+{
+  "total_dangling": 36,
+  "passages_checked": 14,
+  "matched": 20,
+  "created": 19,
+  "dropped": 1,
+  "dropped_edges": 2,
+  "match_failed": 0,
+  "details": [
+    {
+      "passage_id": "p-003",
+      "dangling_names": [
+        "McGonagall"
+      ],
+      "resolutions": [
+        {
+          "name": "McGonagall",
+          "action": "matched",
+          "match_to": "Minerva McGonagall"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-005",
+      "dangling_names": [
+        "The Ministry of Magic",
+        "Habituation to rule-breaking (concept, 1 mentions, tier: gap-sweep)"
+      ],
+      "resolutions": [
+        {
+          "name": "The Ministry of Magic",
+          "action": "matched",
+          "match_to": "Ministry of Magic"
+        },
+        {
+          "name": "Habituation to rule-breaking",
+          "action": "created",
+          "created_as": "Habituation to rule-breaking",
+          "type": "concept"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-006",
+      "dangling_names": [
+        "Establish Society for the Promotion of Elfish Welfare"
+      ],
+      "resolutions": [
+        {
+          "name": "Establish Society for the Promotion of Elfish Welfare",
+          "action": "matched",
+          "match_to": "Society for the Promotion of Elfish Welfare (S.P.E.W.)"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-007",
+      "dangling_names": [
+        "The Ministry of Magic",
+        "Voldemort",
+        "Umbridge"
+      ],
+      "resolutions": [
+        {
+          "name": "The Ministry of Magic",
+          "action": "matched",
+          "match_to": "Ministry of Magic"
+        },
+        {
+          "name": "Voldemort",
+          "action": "created",
+          "created_as": "Voldemort",
+          "type": "person"
+        },
+        {
+          "name": "Umbridge",
+          "action": "created",
+          "created_as": "Dolores Umbridge",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-008",
+      "dangling_names": [
+        "Find and destroy Horcruxes",
+        "Lavender Brown",
+        "Snape",
+        "the Astronomy Tower"
+      ],
+      "resolutions": [
+        {
+          "name": "Find and destroy Horcruxes",
+          "action": "matched",
+          "match_to": "Successfully execute the Horcrux hunt"
+        },
+        {
+          "name": "Lavender Brown",
+          "action": "created",
+          "created_as": "Lavender Brown",
+          "type": "person"
+        },
+        {
+          "name": "Snape",
+          "action": "matched",
+          "match_to": "Process and reconcile betrayal by trusted authority figures"
+        },
+        {
+          "name": "the Astronomy Tower",
+          "action": "created",
+          "created_as": "the Astronomy Tower",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-009",
+      "dangling_names": [
+        "Voldemort"
+      ],
+      "resolutions": [
+        {
+          "name": "Voldemort",
+          "action": "matched",
+          "match_to": "Voldemort"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-010",
+      "dangling_names": [
+        "Maintain intellectual competence through research"
+      ],
+      "resolutions": [
+        {
+          "name": "Maintain intellectual competence through research",
+          "action": "matched",
+          "match_to": "Achieve intellectual mastery and strategic knowledge acquisition"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-011",
+      "dangling_names": [
+        "Dobby",
+        "Bellatrix Lestrange",
+        "Voldemort",
+        "Malfoy Manor",
+        "Shell Cottage"
+      ],
+      "resolutions": [
+        {
+          "name": "Dobby",
+          "action": "created",
+          "created_as": "Dobby",
+          "type": "person"
+        },
+        {
+          "name": "Bellatrix Lestrange",
+          "action": "created",
+          "created_as": "Bellatrix Lestrange",
+          "type": "person"
+        },
+        {
+          "name": "Voldemort",
+          "action": "matched",
+          "match_to": "Voldemort"
+        },
+        {
+          "name": "Malfoy Manor",
+          "action": "created",
+          "created_as": "Malfoy Manor",
+          "type": "place"
+        },
+        {
+          "name": "Shell Cottage",
+          "action": "created",
+          "created_as": "Shell Cottage",
+          "type": "place"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-012",
+      "dangling_names": [
+        "the Battle of Hogwarts",
+        "Fred Weasley",
+        "Lupin",
+        "Tonks",
+        "Colin Creevey"
+      ],
+      "resolutions": [
+        {
+          "name": "the Battle of Hogwarts",
+          "action": "created",
+          "created_as": "the Battle of Hogwarts",
+          "type": "activity"
+        },
+        {
+          "name": "Fred Weasley",
+          "action": "created",
+          "created_as": "Fred Weasley",
+          "type": "person"
+        },
+        {
+          "name": "Lupin",
+          "action": "created",
+          "created_as": "Remus Lupin",
+          "type": "person"
+        },
+        {
+          "name": "Tonks",
+          "action": "created",
+          "created_as": "Nymphadora Tonks",
+          "type": "person"
+        },
+        {
+          "name": "Colin Creevey",
+          "action": "created",
+          "created_as": "Colin Creevey",
+          "type": "person"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-013",
+      "dangling_names": [
+        "Secure Ron's reciprocal emotional acknowledgment"
+      ],
+      "resolutions": [
+        {
+          "name": "Secure Ron's reciprocal emotional acknowledgment",
+          "action": "dropped",
+          "edges_removed": 2,
+          "reason": "This is a transient relational state/outcome rather than a stable goal or commitment. The passage describes Hermione's desire for Ron's emotional articulation as an unresolved tension in their relationship dynamic, not as a persistent goal node comparable to other aspirations in the graph. The passage explicitly shows this was never 'secured' in the traditional sense \u2014 the relationship 'worked eventually' through accepting Ron's emotional inarticulation rather than changing it. This represents a moment of negotiation rather than a goal entity."
+        }
+      ]
+    },
+    {
+      "passage_id": "p-014",
+      "dangling_names": [
+        "Become indispensable through superior competence (goal, strategic, mastery-and-competence)"
+      ],
+      "resolutions": [
+        {
+          "name": "Become indispensable through superior competence",
+          "action": "matched",
+          "match_to": "Achieve mastery and prevent inadequacy"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-015",
+      "dangling_names": [
+        "house-elf liberation"
+      ],
+      "resolutions": [
+        {
+          "name": "house-elf liberation",
+          "action": "matched",
+          "match_to": "Free house-elves from bondage through direct intervention"
+        }
+      ]
+    },
+    {
+      "passage_id": "p-018",
+      "dangling_names": [
+        "The Ministry of Magic",
+        "Advance house-elf welfare and rights",
+        "Auror",
+        "Rose",
+        "Hugo",
+        "Rowling"
+      ],
+      "resolutions": [
+        {
+          "name": "The Ministry of Magic",
+          "action": "matched",
+          "match_to": "Ministry of Magic"
+        },
+        {
+          "name": "Advance house-elf welfare and rights",
+          "action": "matched",
+          "match_to": "Free house-elves from bondage through direct intervention"
+        },
+        {
+          "name": "Auror",
+          "action": "created",
+          "created_as": "Auror",
+          "type": "concept"
+        },
+        {
+          "name": "Rose",
+          "action": "created",
+          "created_as": "Rose Granger-Weasley",
+          "type": "person"
+        },
+        {
+          "name": "Hugo",
+          "action": "created",
+          "created_as": "Hugo Granger-Weasley",
+          "type": "person"
+        },
+        {
+          "name": "Rowling",
+          "action": "matched",
+          "match_to": "J.K. Rowling"
+        }
+      ]
+    },
+    {
+      "passage_id": "unknown",
+      "dangling_names": [
+        "Dumbledore's Army",
+        "Sirius Black",
+        "fred weasley",
+        "lupin",
+        "tonks",
+        "Muggle-born students",
+        "the Ministry of Magic",
+        "colin creevey"
+      ],
+      "resolutions": [
+        {
+          "name": "Dumbledore's Army",
+          "action": "created",
+          "created_as": "Dumbledore's Army",
+          "type": "organisation"
+        },
+        {
+          "name": "Sirius Black",
+          "action": "created",
+          "created_as": "Sirius Black",
+          "type": "person"
+        },
+        {
+          "name": "fred weasley",
+          "action": "matched",
+          "match_to": "Fred Weasley"
+        },
+        {
+          "name": "lupin",
+          "action": "matched",
+          "match_to": "Remus Lupin"
+        },
+        {
+          "name": "tonks",
+          "action": "matched",
+          "match_to": "Nymphadora Tonks"
+        },
+        {
+          "name": "Muggle-born students",
+          "action": "matched",
+          "match_to": "Protect Muggle-born students from persecution"
+        },
+        {
+          "name": "the Ministry of Magic",
+          "action": "matched",
+          "match_to": "Ministry of Magic"
+        },
+        {
+          "name": "colin creevey",
+          "action": "matched",
+          "match_to": "Colin Creevey"
+        }
+      ]
+    }
+  ],
+  "orphan_backfills_removed": 1
+}

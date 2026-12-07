@@ -1,0 +1,128 @@
+# inclusions.yaml — Judge decisions for Hermione Granger biography
+# Generated during first AAJ pass (#1294)
+#
+# Corpus boost: +0.05 per weak dimension (theory_of_mind, defense_mechanisms, habituation, relationships)
+# Max boost: +0.15. Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+
+decisions:
+
+  # === INCLUDE (5 items) ===
+
+  - topic: "Dobby's death and the house-elf who proved her wrong"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 1.0, pattern_contribution: 0.6, contradiction_depth: 0.5, source_reliability: 0.9, relationship_richness: 0.7, temporal_coverage: 0.3, emotional_diversity: 0.6, network_density: 0.4}
+    composite: 0.54
+    corpus_boost: 0.10
+    adjusted_composite: 0.64
+    verdict: INCLUDE
+    reason: "Highest adjusted composite — Dobby's death is a structural moral gap; the S.P.E.W. arc has no resolution without the elf who chose to serve and die for friends"
+
+  - topic: "Luna Lovegood as intellectual foil"
+    source: gaps.yaml
+    scores: {extraction_value: 0.20, uniqueness: 0.7, pattern_contribution: 0.6, contradiction_depth: 0.3, source_reliability: 0.7, relationship_richness: 0.5, temporal_coverage: 0.5, emotional_diversity: 0.4, network_density: 0.3}
+    composite: 0.47
+    corpus_boost: 0.10
+    adjusted_composite: 0.57
+    verdict: INCLUDE
+    reason: "Theory_of_mind + relationships boost — the contempt→respect arc is canonical and traces a genuine ToM evolution; Adversary correctly upgrades source reliability"
+
+  - topic: "The competence-vs-connection contradiction as central tension"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.5, pattern_contribution: 0.8, contradiction_depth: 0.8, source_reliability: 0.6, relationship_richness: 0.4, temporal_coverage: 0.6, emotional_diversity: 0.4, network_density: 0.2}
+    composite: 0.50
+    corpus_boost: 0.05
+    adjusted_composite: 0.55
+    verdict: INCLUDE
+    reason: "At threshold — highest pattern contribution (0.8) and contradiction depth (0.8); the unnamed central tension of her character"
+
+  - topic: "Authority/rule-breaking habituation trajectory"
+    source: gaps.yaml
+    scores: {extraction_value: 0.27, uniqueness: 0.7, pattern_contribution: 0.9, contradiction_depth: 0.3, source_reliability: 0.9, relationship_richness: 0.2, temporal_coverage: 0.8, emotional_diversity: 0.4, network_density: 0.1}
+    composite: 0.50
+    corpus_boost: 0.05
+    adjusted_composite: 0.55
+    verdict: INCLUDE
+    reason: "At threshold — highest pattern contribution (0.9) and strongest habituation trajectory available for this character; fully documented across 7 books"
+
+  - topic: "Relationship with Ginny Weasley"
+    source: gaps.yaml
+    scores: {extraction_value: 0.13, uniqueness: 0.7, pattern_contribution: 0.4, contradiction_depth: 0.2, source_reliability: 0.5, relationship_richness: 0.6, temporal_coverage: 0.5, emotional_diversity: 0.4, network_density: 0.3}
+    composite: 0.41
+    corpus_boost: 0.10
+    adjusted_composite: 0.51
+    verdict: DISCRETION
+    reason: "ToM + relationships boost not quite enough — worth a paragraph showing the female friendship dynamic if it fits naturally"
+
+  # === DISCRETION (8 items) ===
+
+  - topic: "The Boggart — deepest fear"
+    composite: 0.44
+    corpus_boost: 0.0
+    adjusted_composite: 0.44
+    verdict: DISCRETION
+    reason: "No corpus boost despite being the most direct fear evidence — worth one sentence in §4 or §13 naming the Boggart"
+
+  - topic: "Habituation to danger across seven years"
+    composite: 0.44
+    corpus_boost: 0.05
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "Partially served by the authority/rule-breaking INCLUDE; the danger habituation can be woven into existing passages"
+
+  - topic: "Theory of mind about Draco Malfoy"
+    composite: 0.39
+    corpus_boost: 0.10
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "ToM boost raises it but source reliability for her internal model of Malfoy is speculative"
+
+  - topic: "Violence as intellectualisation failure"
+    composite: 0.44
+    corpus_boost: 0.10
+    adjusted_composite: 0.54
+    verdict: DISCRETION
+    reason: "Close to threshold — the pattern is real but can be served by one sentence connecting the existing slap and canaries mentions"
+
+  - topic: "Dumbledore relationship and bequest"
+    composite: 0.39
+    corpus_boost: 0.10
+    adjusted_composite: 0.49
+    verdict: DISCRETION
+    reason: "§16 already covers the trust→disillusionment arc implicitly"
+
+  - topic: "Snape as blood prejudice ToM"
+    composite: 0.44
+    corpus_boost: 0.10
+    adjusted_composite: 0.54
+    verdict: DISCRETION
+    reason: "Close to threshold — worth one sentence about Snape's hostility and her post-revelation reassessment"
+
+  - topic: "Polyjuice trajectory"
+    composite: 0.41
+    corpus_boost: 0.05
+    adjusted_composite: 0.46
+    verdict: DISCRETION
+    reason: "Partially served by authority/rule-breaking INCLUDE — the Polyjuice incidents are the exemplar cases in that trajectory"
+
+  - topic: "Ginny Weasley relationship"
+    composite: 0.41
+    corpus_boost: 0.10
+    adjusted_composite: 0.51
+    verdict: DISCRETION
+    reason: "ToM + relationships boost not quite enough — worth a paragraph if natural"
+
+  # === OMIT (2 items) ===
+
+  - topic: "Sorting Hat near-hatstall"
+    composite: 0.33
+    corpus_boost: 0.0
+    adjusted_composite: 0.33
+    verdict: OMIT
+    reason: "Below threshold — single moment, low temporal/relationship coverage"
+
+  - topic: "Teeth incident"
+    composite: 0.28
+    corpus_boost: 0.05
+    adjusted_composite: 0.33
+    verdict: OMIT
+    reason: "Below threshold — micro-incident, one sentence at most"

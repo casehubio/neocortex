@@ -1,0 +1,881 @@
+{
+  "overall_coverage_pct": 40.4,
+  "covered": 20,
+  "fuzzy_matched": 16,
+  "noise_dismissed": 15,
+  "real_gaps": 53,
+  "total_nlp_entities": 104,
+  "classification": {
+    "covered": [
+      {
+        "entity": "Ron",
+        "nlp_type": "person",
+        "mentions": 188,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Harry",
+        "nlp_type": "person",
+        "mentions": 129,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hermione",
+        "nlp_type": "person",
+        "mentions": 87,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hogwarts",
+        "nlp_type": "person",
+        "mentions": 30,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Dumbledore",
+        "nlp_type": "person",
+        "mentions": 18,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hermione Granger",
+        "nlp_type": "person",
+        "mentions": 12,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Horcrux",
+        "nlp_type": "organisation",
+        "mentions": 8,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Mudblood",
+        "nlp_type": "place",
+        "mentions": 7,
+        "tier": "central",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hagrid",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Draco Malfoy",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Australia",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Harry Potter",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Hermione Jean Granger",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Diagon Alley",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Ron Weasley",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Viktor Krum",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Sleekeazy's Hair Potion",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Luna Lovegood",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Sandwalk",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      },
+      {
+        "entity": "Ginny",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "covered",
+        "noise_confidence": 0.0
+      }
+    ],
+    "fuzzy_matched": [
+      {
+        "entity": "McGonagall",
+        "nlp_type": "person",
+        "mentions": 6,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "minerva mcgonagall"
+      },
+      {
+        "entity": "Muggle",
+        "nlp_type": "project",
+        "mentions": 6,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "muggle world"
+      },
+      {
+        "entity": "Luna",
+        "nlp_type": "person",
+        "mentions": 6,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "luna lovegood"
+      },
+      {
+        "entity": "The Ministry of Magic",
+        "nlp_type": "organisation",
+        "mentions": 5,
+        "tier": "central",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "ministry of magic"
+      },
+      {
+        "entity": "the Chamber of Secrets",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "solve the chamber of secrets crisis"
+      },
+      {
+        "entity": "Horcruxes",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "horcrux"
+      },
+      {
+        "entity": "the Department of Magical Law Enforcement",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "department of magical law enforcement"
+      },
+      {
+        "entity": "Rowling",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "j.k. rowling"
+      },
+      {
+        "entity": "J.K. Rowling's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "j.k. rowling"
+      },
+      {
+        "entity": "Platform Nine",
+        "nlp_type": "activity",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "platform nine and three-quarters"
+      },
+      {
+        "entity": "The Chamber of Secrets crisis",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "solve the chamber of secrets crisis"
+      },
+      {
+        "entity": "Draco Malfoy's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "draco malfoy"
+      },
+      {
+        "entity": "the Great Hall",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "the deathly hallows"
+      },
+      {
+        "entity": "Triwizard",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "triwizard tournament"
+      },
+      {
+        "entity": "Dumbledore's Army",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "dumbledore"
+      },
+      {
+        "entity": "Luna Lovegood's",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "fuzzy-matched",
+        "noise_confidence": 0.8,
+        "matched_to": "luna lovegood"
+      }
+    ],
+    "noise_dismissed": [
+      {
+        "entity": "first",
+        "nlp_type": "unknown",
+        "mentions": 12,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "two",
+        "nlp_type": "unknown",
+        "mentions": 9,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "one",
+        "nlp_type": "unknown",
+        "mentions": 4,
+        "tier": "central",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "short unknown token"
+      },
+      {
+        "entity": "three",
+        "nlp_type": "unknown",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "eleven",
+        "nlp_type": "unknown",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "second",
+        "nlp_type": "unknown",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "1997\u20132007",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "seven",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "twelve-foot",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "approximately a dozen",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "five",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      },
+      {
+        "entity": "Bulgarian",
+        "nlp_type": "group",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.85,
+        "dismiss_reason": "nationality/group (NORP)"
+      },
+      {
+        "entity": "a hundred",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "dozens",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.7,
+        "dismiss_reason": "unclassified NLP entity"
+      },
+      {
+        "entity": "third",
+        "nlp_type": "unknown",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "dismissed-noise",
+        "noise_confidence": 0.95,
+        "dismiss_reason": "common word"
+      }
+    ],
+    "real_gaps": [
+      {
+        "entity": "Basilisk",
+        "nlp_type": "organisation",
+        "mentions": 4,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Voldemort",
+        "nlp_type": "person",
+        "mentions": 4,
+        "tier": "central",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Dobby",
+        "nlp_type": "place",
+        "mentions": 4,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Gringotts",
+        "nlp_type": "person",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Bellatrix",
+        "nlp_type": "place",
+        "mentions": 3,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.1
+      },
+      {
+        "entity": "Buckbeak",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Krum",
+        "nlp_type": "organisation",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Umbridge",
+        "nlp_type": "person",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Astronomy Tower",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Battle of Hogwarts",
+        "nlp_type": "place",
+        "mentions": 2,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Enemies of the Heir",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Chamber",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Hippogriff",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Sirius Black's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Peter Pettigrew",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "supporting",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Sirius",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Polyjuice Potion",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Time-Turner's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Azkaban",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Society for the Promotion of Elfish Welfare (S.P.E.W.",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Dolores Umbridge",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Ministry of Magic's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Defence Against the Dark Arts",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Room of Requirement",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Galleon",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Ravenclaw",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Nargles",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Sirius Black",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Death Eater",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Daily Prophet",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Lavender Brown",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Undetectable Extension Charm",
+        "nlp_type": "work-of-art",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Snape",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Monica",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Wendell Wilkins",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Death Eaters",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Malfoy Manor",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Bellatrix Lestrange",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Sword of Gryffindor",
+        "nlp_type": "place",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Apparated",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Shell Cottage",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Cruciatus",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Atticus Finch's",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Hufflepuff",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Fred Weasley",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Lupin",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Colin Creevey",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Fred",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Malfoy",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Auror",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "the Department for the Regulation and Control of Magical Creatures",
+        "nlp_type": "organisation",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Rose",
+        "nlp_type": "person",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      },
+      {
+        "entity": "Hugo",
+        "nlp_type": "activity",
+        "mentions": 1,
+        "tier": "peripheral",
+        "status": "real-gap",
+        "noise_confidence": 0.3
+      }
+    ]
+  }
+}

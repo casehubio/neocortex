@@ -1,0 +1,98 @@
+{
+  "total_orphans": 4,
+  "passages_checked": 10,
+  "gap_entities_found": 18,
+  "edges_added": 28,
+  "standalone": 0,
+  "failed_passages": 0,
+  "details": [
+    {
+      "passage_id": "p-004",
+      "total_entities": 6,
+      "gap_entities": [
+        "Protect Muggle-born students from persecution",
+        "Preserve relationships and trust with Harry and friends"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-005",
+      "total_entities": 7,
+      "gap_entities": [
+        "Maintain psychological equilibrium and sleep/health",
+        "Preserve relationships and trust with Harry and friends"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-006",
+      "total_entities": 22,
+      "gap_entities": [
+        "dungeon with fire"
+      ],
+      "edges_added": 1
+    },
+    {
+      "passage_id": "p-008",
+      "total_entities": 6,
+      "gap_entities": [
+        "Manage anxiety through structured inquiry and textual solutions"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-009",
+      "total_entities": 6,
+      "gap_entities": [
+        "Develop emotional self-sufficiency and internal processing",
+        "Reverse memory modification and reunite with parents"
+      ],
+      "edges_added": 3
+    },
+    {
+      "passage_id": "p-010",
+      "total_entities": 19,
+      "gap_entities": [
+        "the Deathly Hallows",
+        "the war"
+      ],
+      "edges_added": 5
+    },
+    {
+      "passage_id": "p-011",
+      "total_entities": 6,
+      "gap_entities": [
+        "Maintain cognitive function and resist interrogation under torture",
+        "Protect Harry and Ron by withholding information about Gringotts vault break-in",
+        "Bear witness to injustice through visible scarring",
+        "Survive torture and escape captivity"
+      ],
+      "edges_added": 4
+    },
+    {
+      "passage_id": "p-012",
+      "total_entities": 6,
+      "gap_entities": [
+        "Process and integrate grief without emotional disruption"
+      ],
+      "edges_added": 1
+    },
+    {
+      "passage_id": "p-014",
+      "total_entities": 20,
+      "gap_entities": [
+        "Sandwalk"
+      ],
+      "edges_added": 2
+    },
+    {
+      "passage_id": "p-018",
+      "total_entities": 7,
+      "gap_entities": [
+        "Build stable family and intimate partnership",
+        "Determine whether systemic reform is possible within institutional constraints"
+      ],
+      "edges_added": 3
+    }
+  ]
+}

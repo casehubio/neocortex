@@ -1,0 +1,53 @@
+Import Readiness: FAIL
+  Findings: 24 (critical=2, fixable=0, warning=21, info=1)
+
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Habituation to rule-breaking (concept, 1 mentions, tier: gap-sweep)' (x2)
+    Source: extraction -> Fix: extraction
+  [CRITICAL] dangling_edge: Edge references unknown entity: 'Become indispensable through superior competence (goal, strategic, mastery-and-competence)' (x2)
+    Source: extraction -> Fix: extraction
+  [INFO] volume_anomaly: 80 goal nodes (warn threshold: 60) (x80)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Hermione' not found in nodes (x118)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Harry' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'knowledge' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Find and destroy Horcruxes' not found in nodes (x6)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Find and destroy all Horcruxes' not found in nodes (x7)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'house-elf liberation' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] subject_alignment: Memory subject 'Establish underground magical resistance to Ministry authoritarianism' not found in nodes (x5)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'enabled' (x4)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'tortured' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'shares-trauma-with' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'serves' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'blocked-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'affected-by' (x3)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'motivates' (x2)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'causes' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'related-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'protected-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'conflicted-with' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'subjected-to' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'led-by' (x1)
+    Source: extraction -> Fix: extraction
+  [WARNING] edge_type_unknown: Unknown edge type: 'spatial' (x3)
+    Source: extraction -> Fix: extraction
+
+  Checks passed: enrichment_coverage, field_alignment_goal, memory_domain_validity, sub_thought_types, vocabulary_content_domain, vocabulary_content_subdomain, vocabulary_motivation_origin

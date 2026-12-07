@@ -1,0 +1,1730 @@
+{
+  "source": "LLM general knowledge (claude-haiku-4-5@20251001)",
+  "generated": "2026-12-07",
+  "version": "v1.0",
+  "subject": "Hermione Granger",
+  "total_entries": 370,
+  "entries": {
+    "Hermione Granger": {
+      "description": "A main character in the Harry Potter series, a brilliant and resourceful young witch known for her intelligence and dedication to her studies.",
+      "context": "The subject of this biography; a central protagonist throughout the Harry Potter narrative.",
+      "links": {
+        "wikipedia": "Hermione_Granger",
+        "wikidata": "Q3156577"
+      }
+    },
+    "J.K. Rowling": {
+      "description": "British author who created the Harry Potter literary universe and wrote the seven-book series.",
+      "context": "The creator and author of Hermione Granger and all canonical works depicting her character and story.",
+      "links": {
+        "wikipedia": "J._K._Rowling",
+        "wikidata": "Q34660"
+      }
+    },
+    "Harry Potter": {
+      "description": "The main protagonist of the Harry Potter series, a young wizard and central character who attends Hogwarts.",
+      "context": "Hermione's closest friend and fellow student at Hogwarts; central to her personal relationships and adventures throughout the series.",
+      "links": {
+        "wikipedia": "Harry_Potter",
+        "wikidata": "Q3156598"
+      }
+    },
+    "Harry Potter series": {
+      "description": "A seven-book fantasy series following young wizards at a magical school, published between 1997 and 2007.",
+      "context": "The canonical literary work in which Hermione Granger's character and story are established and developed.",
+      "links": {
+        "wikipedia": "Harry_Potter",
+        "wikidata": "Q3807741"
+      }
+    },
+    "fictional character": {
+      "description": "A person or being created by an author for a narrative work, existing within a fictional universe rather than reality.",
+      "context": "The ontological category to which Hermione Granger belongs as a creation within J.K. Rowling's fictional world."
+    },
+    "canonical text": {
+      "description": "An authoritative or official version of a work that is considered the definitive source for a fictional universe.",
+      "context": "The Harry Potter books serve as the canonical texts that define Hermione's character, background, and actions."
+    },
+    "cognitive extraction pipeline": {
+      "description": "A computational system designed to identify, extract, and organize information from text sources.",
+      "context": "The technical process used to extract and structure information about Hermione Granger from biographical source material."
+    },
+    "Hermione Jean Granger": {
+      "description": "The full formal name of the character Hermione Granger, as established in canonical sources.",
+      "context": "The complete legal name of the subject, specifying her middle name Jean as part of her full identity.",
+      "links": {
+        "wikipedia": "Hermione_Granger",
+        "wikidata": "Q3156577"
+      }
+    },
+    "Hogwarts": {
+      "description": "A fictional boarding school for young wizards located in Scotland, the primary setting of the Harry Potter series.",
+      "context": "Hermione's school and primary residence during her formative years, where she receives magical education and develops her core relationships.",
+      "links": {
+        "wikipedia": "Hogwarts",
+        "wikidata": "Q174546"
+      }
+    },
+    "Hermione's parents": {
+      "description": "Muggle dental professionals who are Hermione's mother and father, non-magical people who support their daughter's magical education.",
+      "context": "Her family members who raised her and enabled her attendance at Hogwarts; represent her connection to the non-magical world."
+    },
+    "Hogwarts letter": {
+      "description": "An official acceptance notice sent to young witches and wizards inviting them to attend Hogwarts School of Witchcraft and Wizardry.",
+      "context": "The formal notification that began Hermione's magical education and her transition from the Muggle world to the wizarding world."
+    },
+    "Diagon Alley": {
+      "description": "A hidden shopping street in London that serves as the primary commercial hub of the wizarding world, accessed through a magical entrance.",
+      "context": "The location where Hermione obtained her school supplies and books before attending Hogwarts.",
+      "links": {
+        "wikipedia": "Diagon_Alley",
+        "wikidata": "Q1185765"
+      }
+    },
+    "Platform Nine and Three-Quarters": {
+      "description": "A magical train platform hidden within London's King's Cross Station, the departure point for the Hogwarts Express.",
+      "context": "The location where Hermione began her journey to Hogwarts and where she first met Harry Potter.",
+      "links": {
+        "wikipedia": "Platform_Nine_and_Three-Quarters",
+        "wikidata": "Q1185765"
+      }
+    },
+    "Hogwarts professor": {
+      "description": "An instructor or faculty member at Hogwarts School of Witchcraft and Wizardry who teaches magical subjects to students.",
+      "context": "The professional category of educators who shaped Hermione's magical training and academic development throughout her school years."
+    },
+    "magic": {
+      "description": "In the Harry Potter universe, the supernatural ability to manipulate the world through spells, potions, and other mystical practices.",
+      "context": "The fundamental system of abilities and knowledge that Hermione learns, masters, and applies throughout her character arc.",
+      "links": {
+        "wikipedia": "Magic_in_Harry_Potter",
+        "wikidata": "Q3807741"
+      }
+    },
+    "Muggles": {
+      "description": "Non-magical people in the Harry Potter universe who lack magical abilities and are unaware of the hidden wizarding world.",
+      "context": "Hermione is Muggle-born, meaning her parents are Muggles, which makes her an outsider in the wizarding community and a source of her insecurity about belonging.",
+      "links": {
+        "wikipedia": "Muggle"
+      }
+    },
+    "witch": {
+      "description": "A female magical practitioner capable of performing magic and participating in the wizarding world.",
+      "context": "Hermione's identity as a witch is central to her character; she must learn to claim this identity despite being Muggle-born and prove her legitimacy to the wizarding community.",
+      "links": {
+        "wikipedia": "Witch"
+      }
+    },
+    "academic intensity / supplementary reading program": {
+      "description": "An educational approach involving rigorous study habits and self-directed learning beyond standard curriculum requirements.",
+      "context": "This describes Hermione's characteristic study methods and reading habits, which she uses as her primary tool for mastering magic and overcoming her Muggle background."
+    },
+    "magical parentage": {
+      "description": "The lineage and hereditary status of a person's magical ability, often used in wizarding society to categorize and rank individuals by blood purity.",
+      "context": "Hermione's Muggle parentage places her at the bottom of wizarding social hierarchies and creates her need to prove her worth through competence rather than birthright."
+    },
+    "the gap between two worlds": {
+      "description": "The fundamental separation and incompatibility between the hidden magical world and the Muggle world, with different rules, values, and ways of living.",
+      "context": "This gap defines Hermione's position as someone straddling both worlds, forcing her to navigate cultural differences and choose where she truly belongs."
+    },
+    "Achieve magical competence and mastery": {
+      "description": "A primary goal involving the acquisition of magical skills, knowledge, and practical ability to perform spells and magical tasks effectively.",
+      "context": "Hermione pursues this relentlessly through study and practice, using it as the foundation for all her other goals and as proof of her legitimacy as a witch."
+    },
+    "Belong to the magical world and escape wrongness": {
+      "description": "The aspiration to be fully accepted as part of the wizarding community and to overcome the sense of being out of place or fundamentally flawed.",
+      "context": "This reflects Hermione's deep-seated need to escape the feeling of being an outsider and to find a home where her magical identity is valued."
+    },
+    "Eliminate vulnerability through knowledge acquisition": {
+      "description": "A strategy of using learning and information gathering as a means to protect oneself from harm, rejection, or being taken advantage of.",
+      "context": "Hermione's obsessive studying and need to know everything serves as a defense mechanism against the vulnerability of her Muggle-born status."
+    },
+    "Understand and reframe her magical difference as gift": {
+      "description": "The goal of reconceptualizing one's outsider status or unique background as a strength or advantage rather than a liability.",
+      "context": "Hermione must learn to see her Muggle perspective not as a weakness but as something that gives her unique insights and capabilities within the wizarding world."
+    },
+    "Prove worthiness as a witch despite Muggle parentage": {
+      "description": "The aspiration to demonstrate legitimacy and deserve respect in the wizarding community through merit rather than inherited magical bloodline.",
+      "context": "This is Hermione's central motivating goal, driving her to become the brightest student and most capable witch despite lacking the pure-blood credentials valued by wizarding society."
+    },
+    "Maintain connection with Muggle parents despite worlds gap": {
+      "description": "The goal of preserving and nurturing a loving relationship with one's non-magical family despite the fundamental differences between their world and the magical world.",
+      "context": "Hermione seeks to balance her identity as a witch with her love for her Muggle parents, refusing to completely abandon her Muggle heritage despite the pressure to do so."
+    },
+    "Achieve intellectual mastery and competence": {
+      "description": "The aspiration to reach the highest levels of knowledge, understanding, and intellectual capability in one's field of study.",
+      "context": "Intellectual excellence is Hermione's primary identity and the tool through which she builds confidence, proves her worth, and gains social acceptance."
+    },
+    "Earn social belonging and acceptance through competence": {
+      "description": "The strategy of using demonstrated skill and mastery to gain peer recognition, respect, and social inclusion within a community.",
+      "context": "Hermione uses her academic achievements and magical competence as currency to earn friendships and acceptance from her wizarding peers, particularly from Harry and Ron."
+    },
+    "Avoid dismissal and rejection through intellectual superiority": {
+      "description": "A defensive strategy of preventing others from devaluing or excluding oneself by being so intellectually capable that one becomes indispensable.",
+      "context": "Hermione's need to be the best student stems partly from fear that if she isn't, she will be dismissed or rejected due to her Muggle-born status."
+    },
+    "Prioritize loyalty and friendship over rule-following": {
+      "description": "The goal of valuing personal relationships and showing commitment to friends even when doing so requires bending or breaking established rules and norms.",
+      "context": "Hermione's character arc involves learning to break rules for Harry and Ron, showing that friendship and loyalty matter more to her than perfect compliance with authority."
+    },
+    "Form deep, sustainable friendships based on mutual need and contribution": {
+      "description": "A relational goal emphasizing reciprocal emotional bonds and balanced interdependence.",
+      "context": "A core motivational drive for Hermione, shaping her commitment to Harry and Ron and her willingness to sacrifice for their collective welfare."
+    },
+    "Contribute meaningfully to collective success through intellectual problem-solving": {
+      "description": "A goal centered on using one's cognitive abilities to advance group objectives and shared missions.",
+      "context": "Defines Hermione's role within her friendship group, where her research and analytical skills become essential to solving crises and protecting her companions."
+    },
+    "Solve the Chamber of Secrets crisis": {
+      "description": "A specific objective to resolve the dangerous magical threat involving a hidden chamber and attacks on Muggle-born students.",
+      "context": "A pivotal early challenge in Hermione's story that demonstrates her commitment to protecting vulnerable students and using knowledge to combat institutional threats.",
+      "links": {
+        "wikipedia": "Harry_Potter_and_the_Chamber_of_Secrets"
+      }
+    },
+    "Protect Muggle-born students from persecution": {
+      "description": "A goal of defending students of non-magical heritage from discrimination and violence.",
+      "context": "A moral imperative for Hermione that reflects her own identity as a Muggle-born and drives her willingness to break rules and take personal risks for justice."
+    },
+    "Use knowledge and research to overcome challenges": {
+      "description": "A methodological approach relying on intellectual investigation and information gathering to solve problems.",
+      "context": "Hermione's signature strategy throughout her story, distinguishing her as the problem-solver who uncovers solutions through study, spell research, and logical deduction."
+    },
+    "Survive and mitigate risks from blood status discrimination": {
+      "description": "A goal of personal and community survival in the face of persecution based on magical or non-magical heritage.",
+      "context": "An existential concern for Hermione as a Muggle-born in a wizarding world where her status makes her a target for prejudice and violence."
+    },
+    "Belong in the wizarding community despite Muggle-born status": {
+      "description": "A goal of full integration and acceptance within a world that may view her as an outsider.",
+      "context": "An underlying tension in Hermione's character, as she seeks validation and legitimacy in a community that sometimes questions her right to belong."
+    },
+    "Maintain emotional connection to Harry and Ron": {
+      "description": "A goal of preserving meaningful relationships despite conflicts, challenges, or emotional distance.",
+      "context": "Reflects Hermione's deep attachment to her friends and her fear of losing them, motivating her loyalty even when their choices frustrate her."
+    },
+    "Acquire comprehensive knowledge across all subjects": {
+      "description": "A goal of achieving mastery and broad understanding across all areas of academic study.",
+      "context": "Drives Hermione's relentless pursuit of excellence and her resistance to limiting her education, reflecting her belief that knowledge eliminates vulnerability."
+    },
+    "Eliminate vulnerability through total knowledge and control": {
+      "description": "A goal of achieving security and power through complete understanding and command of one's circumstances.",
+      "context": "An underlying psychological motivation for Hermione's perfectionism, rooted in her need to minimize risk and prevent disasters through preparation and mastery."
+    },
+    "Achieve perfect academic mastery and never abandon a course": {
+      "description": "A goal of complete educational excellence and unwavering commitment to every undertaken subject.",
+      "context": "Exemplified by Hermione's initial resistance to dropping Divination and her commitment to multiple courses beyond normal capacity, showing her difficulty accepting limitation."
+    },
+    "Understand when rules serve justice versus when they obstruct it": {
+      "description": "A goal of developing moral discernment about the legitimacy and fairness of established rules and systems.",
+      "context": "A critical evolution in Hermione's thinking that allows her to justify rule-breaking when institutional justice fails, as demonstrated by her actions to save Buckbeak and Sirius."
+    },
+    "Act on moral conviction regardless of legal or institutional constraints": {
+      "description": "A goal of prioritizing ethical principles over compliance with formal rules or authority.",
+      "context": "Marks Hermione's maturation from a rule-follower to a moral agent willing to defy authority when justice demands it, fundamentally challenging her earlier worldview."
+    },
+    "Save Buckbeak and Sirius Black from unjust execution": {
+      "description": "A specific objective to prevent the wrongful death of an innocent man and an innocent creature.",
+      "context": "The pivotal moment where Hermione enacts her evolved moral philosophy, using time travel and rule-breaking to correct institutional injustice and demonstrate her willingness to act on conscience.",
+      "links": {
+        "wikipedia": "Harry_Potter_and_the_Prisoner_of_Azkaban"
+      }
+    },
+    "Maintain psychological equilibrium and sleep/health": {
+      "description": "A goal of preserving mental and physical well-being despite stress and competing demands.",
+      "context": "An increasingly difficult goal for Hermione as her responsibilities multiply, highlighting the psychological toll of her perfectionism and anxiety about control."
+    },
+    "Preserve relationships and trust with Harry and friends": {
+      "description": "A goal centered on maintaining emotional bonds and mutual reliance within a close social group.",
+      "context": "A core motivation for Hermione throughout her journey, driving her choices to support and protect those she cares about."
+    },
+    "Hermione": {
+      "description": "A young witch and one of the main characters in the Harry Potter series.",
+      "context": "The subject of this biography; a brilliant, principled student known for her intelligence, dedication to academic excellence, and moral convictions.",
+      "links": {
+        "wikipedia": "Hermione_Granger",
+        "wikidata": "Q3273041"
+      }
+    },
+    "Viktor Krum": {
+      "description": "A professional Quidditch player and student at Durmstrang Institute.",
+      "context": "A romantic interest of Hermione's during the Triwizard Tournament, creating tension in her relationships with Harry and Ron.",
+      "links": {
+        "wikipedia": "Viktor_Krum",
+        "wikidata": "Q3560769"
+      }
+    },
+    "Ron": {
+      "description": "A wizard and best friend of Hermione and Harry Potter.",
+      "context": "One of Hermione's closest companions throughout her life, with a complicated romantic relationship that affects her social dynamics.",
+      "links": {
+        "wikipedia": "Ron_Weasley",
+        "wikidata": "Q3273040"
+      }
+    },
+    "Harry": {
+      "description": "A wizard and the main protagonist of the Harry Potter series.",
+      "context": "Hermione's best friend and a central figure in her life, with whom she shares crucial experiences and personal struggles.",
+      "links": {
+        "wikipedia": "Harry_Potter",
+        "wikidata": "Q3273047"
+      }
+    },
+    "Triwizard Tournament": {
+      "description": "A magical competition between three wizarding schools involving dangerous tasks completed by selected champions.",
+      "context": "A major event in Hermione's fourth year that tests her loyalty to friends and reveals complexities in her relationships.",
+      "links": {
+        "wikipedia": "Triwizard_Tournament",
+        "wikidata": "Q3560825"
+      }
+    },
+    "Yule Ball": {
+      "description": "A formal dance event traditionally held during major wizarding celebrations.",
+      "context": "An occasion where Hermione experiences social vulnerability and self-consciousness about appearance and romantic desirability.",
+      "links": {
+        "wikipedia": "Yule_Ball",
+        "wikidata": "Q3272997"
+      }
+    },
+    "Society for the Promotion of Elfish Welfare": {
+      "description": "An activist organization advocating for the rights and fair treatment of house-elves.",
+      "context": "Hermione's pet cause demonstrating her commitment to social justice, though it sometimes alienates her from peers who don't share her concerns.",
+      "links": {
+        "wikipedia": "S.P.E.W.",
+        "wikidata": "Q3273051"
+      }
+    },
+    "house-elves": {
+      "description": "Magical creatures bound by magic to wizarding families, traditionally serving in servitude.",
+      "context": "The focus of Hermione's moral activism and a source of her ethical convictions about justice and exploitation.",
+      "links": {
+        "wikipedia": "House-elf",
+        "wikidata": "Q3273055"
+      }
+    },
+    "vulnerability": {
+      "description": "The state of being exposed to emotional, physical, or social risk or harm.",
+      "context": "A theme Hermione grapples with, particularly regarding her appearance, social acceptance, and the balance between strength and admitting weakness."
+    },
+    "library": {
+      "description": "A collection of books and information resources, often a physical space for study and research.",
+      "context": "Hermione's refuge and primary sanctuary where she pursues knowledge, finds comfort, and spends significant time away from social pressures."
+    },
+    "dungeon with fire": {
+      "description": "An underground chamber containing flames, implying danger and perhaps concealment or hidden magic.",
+      "context": "A specific setting relevant to a significant moment in Hermione's story involving risk, confrontation, or emotional intensity."
+    },
+    "Sleekeazy's Hair Potion": {
+      "description": "A magical beauty product designed to tame and straighten unruly hair.",
+      "context": "A symbol of Hermione's struggle with conforming to beauty standards and her feelings about her natural appearance."
+    },
+    "beauty as performance": {
+      "description": "The concept that beauty involves deliberate presentation and adherence to external standards of appearance.",
+      "context": "An idea Hermione confronts regarding societal expectations placed on women and the effort required to meet conventional attractiveness norms."
+    },
+    "paternalism": {
+      "description": "The practice of limiting individual autonomy in the belief that it is for someone's own good, often without their consent.",
+      "context": "A pattern Hermione observes and critiques in how powerful figures treat those with less power, particularly regarding house-elves and her own experiences."
+    },
+    "Quidditch": {
+      "description": "A popular wizarding sport played on broomsticks between two teams of seven players, with the objective of scoring points by throwing balls through elevated hoops.",
+      "context": "A sport that Hermione does not actively participate in, contrasting with her academic focus and intellectual pursuits at Hogwarts.",
+      "links": {
+        "wikipedia": "Quidditch"
+      }
+    },
+    "Achieve romantic acknowledgment from Ron": {
+      "description": "A personal emotional goal involving mutual recognition and reciprocation of romantic feelings.",
+      "context": "A significant personal objective for Hermione regarding her relationship with Ron Weasley, one of her closest friends."
+    },
+    "Avoid vulnerability and emotional exposure": {
+      "description": "A defensive psychological goal of maintaining emotional distance and protecting oneself from revealing intimate feelings or weaknesses.",
+      "context": "A recurring pattern in Hermione's character throughout her story, reflecting her tendency to prioritize intellectual control over emotional openness."
+    },
+    "End systemic slavery of house-elves": {
+      "description": "A broad social justice objective aimed at eliminating the institutional system of magical servitude.",
+      "context": "Hermione's overarching humanitarian cause that motivates her activism and moral convictions regarding magical creature rights."
+    },
+    "Establish Society for the Promotion of Elfish Welfare": {
+      "description": "An organizational initiative to create a formal institutional structure for advocating on behalf of house-elves.",
+      "context": "Hermione's concrete action toward advancing house-elf rights, demonstrating her commitment to systemic change through institutional means."
+    },
+    "Free house-elves from bondage through direct intervention": {
+      "description": "A direct-action goal of personally liberating individual house-elves from their magical servitude.",
+      "context": "Hermione's immediate, hands-on approach to house-elf liberation, reflecting her desire for tangible results beyond theoretical advocacy."
+    },
+    "Maintain cognitive superiority and intellectual competence": {
+      "description": "A goal of preserving one's standing as intellectually advanced and academically capable relative to peers.",
+      "context": "A core aspect of Hermione's self-concept and personal identity, deeply tied to her sense of worth and social positioning."
+    },
+    "Understand moral truth through logical certainty": {
+      "description": "An epistemological goal of achieving ethical understanding through rational analysis and empirical verification.",
+      "context": "Reflects Hermione's rationalist approach to morality, her belief that careful reasoning can reveal right action."
+    },
+    "Resist being defined by physical appearance": {
+      "description": "A goal of asserting one's identity and worth independent of physical or aesthetic characteristics.",
+      "context": "An important objective for Hermione in rejecting superficial judgments and societal expectations about how she should present herself."
+    },
+    "Establish underground magical resistance to Ministry authoritarianism": {
+      "description": "An organizational and tactical goal of creating covert opposition structures against government overreach and oppressive policies.",
+      "context": "Hermione's role in founding and coordinating Dumbledore's Army and later the broader magical resistance against the Ministry and Voldemort's regime."
+    },
+    "Support Harry Potter as leader despite not being in primary position": {
+      "description": "A goal of providing strategic and emotional backing to a leader while remaining in a secondary or advisory role.",
+      "context": "Hermione's fundamental commitment to Harry's leadership and their shared mission, accepting a supporting position in the broader struggle."
+    },
+    "Develop intellectual humility and recognize alternative ways of knowing": {
+      "description": "A goal of expanding one's epistemology to acknowledge the validity of non-rational, intuitive, or experiential forms of understanding.",
+      "context": "A key developmental arc for Hermione, moving beyond her initial rationalist worldview to appreciate instinct, emotion, and other perspectives."
+    },
+    "Prioritize loyalty and friendship over personal safety and rational judgment": {
+      "description": "A goal of placing bonds with close companions and commitment to allies above self-preservation or logical calculation.",
+      "context": "A defining characteristic of Hermione's choices, repeatedly demonstrated through her willingness to risk herself for Harry and Ron."
+    },
+    "Coordinate tactical resistance operations with sophisticated security protocols": {
+      "description": "A goal of organizing clandestine activities while implementing advanced protective measures and operational security.",
+      "context": "Hermione's practical leadership role in managing the logistical and security aspects of underground resistance efforts against oppressive authorities."
+    },
+    "Resist Ministry of Magic's suppression of truth about Voldemort": {
+      "description": "A goal of opposing governmental censorship and maintaining public awareness of dangerous realities despite official denials.",
+      "context": "Hermione's commitment to truth and transparency, particularly regarding the return of Voldemort and the Ministry's denial and misinformation."
+    },
+    "Build trust with Luna Lovegood through shared combat experience": {
+      "description": "A relational goal involving developing closer bonds with another person through mutual participation in dangerous or challenging activities.",
+      "context": "Hermione seeks to strengthen her friendship with Luna Lovegood, a fellow student and eventual ally, through the shared trials of magical combat during the wizarding war."
+    },
+    "Prepare for approaching war and magical conflict": {
+      "description": "A strategic objective to ready oneself mentally and practically for imminent armed conflict or large-scale confrontation.",
+      "context": "Hermione recognizes the inevitability of war against Voldemort and Death Eaters, driving her to take proactive measures to prepare herself and others."
+    },
+    "Master defensive and survival magic": {
+      "description": "A skill-development goal focused on acquiring and perfecting magical techniques designed to protect oneself and survive dangerous encounters.",
+      "context": "Essential to Hermione's preparation for the coming war, she commits to becoming proficient in protective spells and survival magic necessary for combat and evasion."
+    },
+    "Acquire and prepare supplies for uncertain journey": {
+      "description": "A practical objective to gather and organize necessary materials and resources for an expedition with unpredictable conditions and duration.",
+      "context": "Hermione anticipates the need for supplies during the Horcrux hunt and subsequent wartime activities, demonstrating her characteristic thoroughness in preparation."
+    },
+    "Find and destroy Horcruxes": {
+      "description": "A central quest objective involving locating and destroying magical objects containing fragments of a dark wizard's soul to prevent his resurrection.",
+      "context": "This becomes Hermione's primary mission alongside Harry Potter, requiring research, planning, and direct action to dismantle Voldemort's immortality."
+    },
+    "Manage emotional pain through task structure and planning": {
+      "description": "A coping strategy using organization, goal-setting, and focused work to process and compartmentalize emotional distress.",
+      "context": "Hermione uses her natural inclination toward planning and structure as a mechanism to handle the psychological toll of war, danger, and loss."
+    },
+    "Understand and control emotional responses to Ron": {
+      "description": "A personal development goal focused on managing and gaining clarity about one's own feelings toward another person.",
+      "context": "Hermione struggles with her developing romantic feelings for Ron Weasley and seeks to understand and regulate her emotional responses to him during wartime."
+    },
+    "Secure Ron's romantic attention and reciprocation": {
+      "description": "A relational goal seeking to establish or formalize romantic interest and affection from a specific person.",
+      "context": "Hermione desires reciprocal romantic feelings from Ron Weasley, though she pursues this alongside her larger war-related commitments."
+    },
+    "Protect parents from Death Eater retaliation": {
+      "description": "A defensive objective aimed at shielding family members from harm by hostile actors seeking revenge or leverage.",
+      "context": "Hermione is acutely aware that her prominent role in fighting Voldemort makes her parents targets for Death Eater violence, driving her to take protective action."
+    },
+    "Secure parental safety through memory modification": {
+      "description": "A specific protective strategy involving the alteration of someone's memories to remove identifying information or emotional connections.",
+      "context": "Hermione uses memory charms to modify her parents' recollections of her, making them forget her existence to protect them from becoming leverage against her."
+    },
+    "Maintain agency and control in wartime helplessness": {
+      "description": "A psychological goal of preserving personal autonomy and decision-making power during circumstances largely beyond one's control.",
+      "context": "Hermione resists the passivity forced upon young witches and wizards during wartime by taking direct action in the Horcrux hunt and war effort."
+    },
+    "Support Harry's war effort against Voldemort": {
+      "description": "A commitment to providing assistance, resources, and loyal partnership to another person's central mission or cause.",
+      "context": "Hermione dedicates herself to aiding Harry Potter's fight against Voldemort, serving as his primary intellectual and emotional support throughout the conflict."
+    },
+    "Develop emotional self-sufficiency and internal processing": {
+      "description": "A personal development goal focused on becoming capable of managing one's own emotional needs without external validation or support.",
+      "context": "Hermione works toward emotional independence and the ability to process her experiences internally, reducing dependence on others during the isolating war effort."
+    },
+    "Choose agency over personal safety in service of larger good": {
+      "description": "A values-based decision to prioritize meaningful action and personal autonomy over self-preservation for a cause greater than oneself.",
+      "context": "Hermione repeatedly chooses to participate in dangerous missions rather than accept safety, believing her contribution to defeating Voldemort justifies the personal risk."
+    },
+    "Reverse memory modification and reunite with parents": {
+      "description": "A restoration objective aimed at undoing prior magical changes to reconnect with family members whose memories have been altered.",
+      "context": "After the war, Hermione seeks to reverse the memory charms she placed on her parents and restore their memories of her and their relationship."
+    },
+    "Albus Dumbledore": {
+      "description": "Headmaster of Hogwarts School of Witchcraft and Wizardry and one of the most powerful wizards of his time.",
+      "context": "Dumbledore is a guiding authority figure whose teachings and legacy inform Hermione's understanding of the war and her mission to defeat Voldemort.",
+      "links": {
+        "wikipedia": "Albus_Dumbledore",
+        "wikidata": "Q717519"
+      }
+    },
+    "the tent": {
+      "description": "A portable magical shelter used as a temporary dwelling.",
+      "context": "The tent serves as Hermione's refuge and base of operations during the hiding period, where she and her companions survive while pursuing their mission."
+    },
+    "Horcrux": {
+      "description": "A magical object created by splitting one's soul to achieve immortality.",
+      "context": "Horcruxes are the central focus of Hermione's quest; understanding and destroying them is essential to defeating Voldemort."
+    },
+    "the locket Horcrux": {
+      "description": "A specific Horcrux in the form of an ornate locket containing part of Voldemort's soul.",
+      "context": "The locket is a concrete target in Hermione's mission to find and destroy all Horcruxes, representing the tangible work of her larger goal."
+    },
+    "the Deathly Hallows": {
+      "description": "Three legendary magical artifacts said to make a wizard master of death: the Elder Wand, the Resurrection Stone, and the Invisibility Cloak.",
+      "context": "Understanding the Deathly Hallows becomes crucial to Hermione's comprehension of the larger magical conflicts and Voldemort's true vulnerabilities."
+    },
+    "the war": {
+      "description": "The conflict between Voldemort and his Death Eaters against the wizarding community and those who oppose them.",
+      "context": "The war is the existential backdrop driving all of Hermione's actions, goals, and survival strategies during this period of her life."
+    },
+    "the hiding period": {
+      "description": "An extended time of concealment and evasion from enemy forces.",
+      "context": "The hiding period is the circumstance that shapes Hermione's daily life, forcing her to balance survival with her intellectual and emotional responsibilities."
+    },
+    "Survive the war in hiding": {
+      "description": "A primary objective focused on physical survival through concealment and evasion.",
+      "context": "This foundational goal underlies all of Hermione's actions during the hiding period, requiring constant vigilance and resource management."
+    },
+    "Find and destroy all Horcruxes": {
+      "description": "A mission-critical objective to systematically locate and eliminate Voldemort's soul-containers.",
+      "context": "This is Hermione's primary active goal, driving her research, planning, and the group's dangerous expeditions."
+    },
+    "Maintain intellectual competence through research": {
+      "description": "An objective to preserve mental capability and knowledge acquisition despite hardship.",
+      "context": "Hermione pursues this goal by studying Horcruxes and magical lore in the tent, using her intellect as both a survival tool and personal anchor."
+    },
+    "Hold the group together through practical and emotional support": {
+      "description": "An objective to serve as the stabilizing force maintaining group cohesion and morale.",
+      "context": "Hermione assumes responsibility for keeping her companions functional and united, managing both logistics and interpersonal tensions."
+    },
+    "Prioritize mission commitment over personal relationships": {
+      "description": "An objective to maintain focus on the larger goal despite personal attachments and emotional needs.",
+      "context": "Hermione struggles to balance her duty to the mission with her feelings, particularly regarding Ron, forcing difficult choices about what takes precedence."
+    },
+    "Understand Ron's psychology and motivations": {
+      "description": "An objective to comprehend the emotional and psychological state of a close companion.",
+      "context": "Hermione seeks to understand Ron's insecurities and fears as a way to support him and address tensions within the group."
+    },
+    "Maintain sense of self and identity amid chaos": {
+      "description": "An objective to preserve personal integrity and sense of who one is despite external pressures.",
+      "context": "Amid the war, hiding, and group dynamics, Hermione works to remain true to her values and identity rather than be consumed by circumstances."
+    },
+    "Understand the Deathly Hallows and their significance": {
+      "description": "An objective to gain knowledge about legendary magical artifacts and their role in the larger conflict.",
+      "context": "Hermione's research into the Deathly Hallows reveals crucial information that recontextualizes the war and Voldemort's true vulnerabilities."
+    },
+    "Maintain cognitive function and resist interrogation under torture": {
+      "description": "A mental resilience objective involving psychological fortitude against coercive interrogation and pain-based trauma.",
+      "context": "During her torture by Bellatrix Lestrange at Malfoy Manor, Hermione faced this critical challenge to protect her friends and mission."
+    },
+    "Protect Harry and Ron by withholding information about Gringotts vault break-in": {
+      "description": "A strategic security objective to maintain operational secrecy through resistance to coercion.",
+      "context": "Hermione's determination to keep the Gringotts heist confidential despite torture reflected her commitment to the broader mission against Voldemort."
+    },
+    "Advance house-elf welfare and liberation through S.P.E.W.": {
+      "description": "An activist goal to improve the legal status and autonomy of enslaved magical creatures through organized advocacy.",
+      "context": "Hermione's founding of S.P.E.W. (Society for the Promotion of Elfish Welfare) demonstrated her commitment to social justice throughout her Hogwarts years."
+    },
+    "Understand the nature of freedom and moral agency in house-elf context": {
+      "description": "A philosophical objective to comprehend the ethical dimensions of consent, autonomy, and personhood in magical beings.",
+      "context": "This intellectual pursuit underpinned Hermione's advocacy work and shaped her understanding of systemic oppression in the wizarding world."
+    },
+    "Bear witness to injustice through visible scarring": {
+      "description": "An act of documentation and accountability through bodily evidence of violence and wrongdoing.",
+      "context": "Hermione's scars from Bellatrix's torture served as physical testimony to Death Eater cruelty and became symbols of resistance."
+    },
+    "Survive torture and escape captivity": {
+      "description": "An immediate survival objective involving endurance and escape from physical confinement and abuse.",
+      "context": "During her imprisonment at Malfoy Manor, Hermione had to survive Bellatrix's torture while awaiting rescue, testing her physical and mental limits."
+    },
+    "Defeat Voldemort and restore peace to the wizarding world": {
+      "description": "The overarching strategic objective to eliminate a dark wizard-tyrant and restore normalcy to a magical society.",
+      "context": "This was Hermione's central purpose throughout the Second Wizarding War, motivating her participation in horcrux hunts and final battles."
+    },
+    "Advance elfish welfare and rights": {
+      "description": "A long-term social reform goal to improve legal protections and living conditions for a marginalized magical species.",
+      "context": "Post-war, Hermione pursued this objective as a Ministry employee, embodying her lifelong commitment to house-elf liberation."
+    },
+    "Develop romantic intimacy with Ron": {
+      "description": "A personal relational objective to deepen emotional and romantic connection with a long-term companion.",
+      "context": "Hermione's romantic relationship with Ron Weasley evolved from friendship through the war and into lasting partnership."
+    },
+    "Accumulate combat experience and tactical competence": {
+      "description": "A skill-development objective to gain practical magical ability and strategic acumen in conflict situations.",
+      "context": "Hermione's participation in D.A. training, horcrux hunts, and final battles progressively developed her as a capable combatant beyond academic excellence."
+    },
+    "Process and integrate grief from war losses": {
+      "description": "A psychological objective to work through trauma and bereavement resulting from wartime casualties.",
+      "context": "Hermione grieved losses including Fred Weasley and other fallen allies, requiring emotional processing alongside post-war recovery."
+    },
+    "Support Ron emotionally through collective trauma": {
+      "description": "A relational caregiving objective to provide emotional stability and validation to a partner experiencing shared trauma.",
+      "context": "Hermione became a stabilizing presence for Ron during and after the war, helping him process his experiences and losses."
+    },
+    "Ron's family": {
+      "description": "The Weasley family, a large wizarding household representing working-class magical society and familial loyalty.",
+      "context": "The Weasley family became Hermione's chosen family, providing belonging, support, and deep personal relationships that shaped her post-Hogwarts life.",
+      "links": {
+        "wikipedia": "Weasley",
+        "wikidata": "Q4051001"
+      }
+    },
+    "Ron's brothers": {
+      "description": "The male siblings of Ron Weasley, including Bill, Charlie, Percy, Fred, and George, each with distinct personalities and roles.",
+      "context": "Hermione developed familial bonds with these Weasley brothers, particularly mourning Fred's death and supporting the surviving siblings."
+    },
+    "Attachment theory": {
+      "description": "A psychological framework explaining how early relational bonds shape personality, emotional regulation, and interpersonal patterns throughout life.",
+      "context": "Attachment theory provides theoretical context for understanding Hermione's relational patterns, her need for belonging, and her loyalty bonds with Harry and Ron.",
+      "links": {
+        "wikipedia": "Attachment_theory",
+        "wikidata": "Q4809537"
+      }
+    },
+    "Justice": {
+      "description": "The principle of fairness, moral rightness, and equitable treatment under law or ethical standards.",
+      "context": "A core value that drives Hermione's character, motivating her advocacy for house-elf rights and her commitment to doing what is morally correct regardless of personal cost."
+    },
+    "Secure Ron's reciprocal emotional acknowledgment": {
+      "description": "A personal goal involving achieving mutual recognition and emotional reciprocation in a relationship.",
+      "context": "A central objective for Hermione regarding her relationship with Ron Weasley, reflecting her desire for acknowledged feelings and emotional parity between them."
+    },
+    "Develop emotional articulation and vulnerability": {
+      "description": "A personal development goal centered on expressing emotions openly and allowing oneself to be emotionally exposed.",
+      "context": "Part of Hermione's character arc involving learning to move beyond intellectual reserve and share her emotional inner life more freely."
+    },
+    "Achieve mutually complementary partnership with Ron": {
+      "description": "A relational goal of creating a balanced partnership where both parties enhance and support each other's strengths and weaknesses.",
+      "context": "Hermione's desired outcome with Ron Weasley, moving beyond their antagonistic dynamic toward genuine partnership and mutual support."
+    },
+    "Support Harry's mission unconditionally": {
+      "description": "A commitment to providing unwavering assistance and loyalty in pursuit of another's objectives.",
+      "context": "Hermione's dedication to helping Harry Potter accomplish his goals throughout the series, often at significant personal sacrifice."
+    },
+    "Embody loyalty as principle and practice": {
+      "description": "A commitment to making steadfast devotion and faithfulness both a guiding principle and demonstrated behavior.",
+      "context": "A fundamental character trait for Hermione, expressed through her unwavering commitment to her friends and causes she believes in."
+    },
+    "Transcend personal comfort for abstract principle": {
+      "description": "A goal of prioritizing ideological or moral commitments over one's own ease, safety, or emotional well-being.",
+      "context": "Hermione's repeated willingness to endure hardship, risk, and discomfort in service of larger principles like justice and the fight against Voldemort."
+    },
+    "Understand and correct Ron's emotional patterns": {
+      "description": "A goal involving comprehending and attempting to reform another person's habitual emotional responses or behaviors.",
+      "context": "Part of Hermione's complex dynamic with Ron, reflecting her tendency to analyze and attempt to improve those close to her."
+    },
+    "Avoid being wrong or incompetent": {
+      "description": "A personal goal centered on maintaining accuracy, capability, and mastery in one's pursuits.",
+      "context": "A driving force in Hermione's character, reflecting her perfectionism and deep anxiety about intellectual failure, which influences many of her decisions and relationships."
+    },
+    "Luna Lovegood": {
+      "description": "A Ravenclaw student in the Harry Potter series known for her eccentric personality, unconventional thinking, and genuine kindness.",
+      "context": "A friend and ally to Hermione, representing a different approach to intellect and belonging that challenges Hermione's more conventional worldview.",
+      "links": {
+        "wikipedia": "Luna_Lovegood",
+        "wikidata": "Q712300"
+      }
+    },
+    "Hagrid": {
+      "description": "The Keeper of Keys and Grounds at Hogwarts, a half-giant with a deep love for magical creatures despite their danger.",
+      "context": "A trusted adult figure in Hermione's life and an example of loyalty and care for creatures others disdain, influencing her advocacy for house-elf and creature rights.",
+      "links": {
+        "wikipedia": "Hagrid",
+        "wikidata": "Q712304"
+      }
+    },
+    "Muggle world": {
+      "description": "The realm of non-magical humans and their society in the Harry Potter universe.",
+      "context": "The world Hermione's parents inhabit as Muggles, grounding her in a broader perspective beyond the wizarding community and informing her values around equality.",
+      "links": {
+        "wikipedia": "Muggle",
+        "wikidata": "Q6927979"
+      }
+    },
+    "wizarding world": {
+      "description": "The hidden society of witches, wizards, and magical beings existing parallel to and hidden from the non-magical world.",
+      "context": "The primary setting and community Hermione enters as a witch, where she navigates social hierarchies, prejudices, and her role as a Muggle-born in a predominantly pure-blood culture.",
+      "links": {
+        "wikipedia": "Magical_world_(Harry_Potter)",
+        "wikidata": "Q32347127"
+      }
+    },
+    "bathroom": {
+      "description": "A private or enclosed room in a building, often serving as a place of solitude or retreat.",
+      "context": "Specifically the girls' bathroom at Hogwarts where Hermione encounters the Basilisk in Chamber of Secrets and where vulnerable moments of her character development occur."
+    },
+    "Sandwalk": {
+      "description": "A footpath and green space associated with the Muggle world, potentially a reference to the Sandwalk in Cambridge, England.",
+      "context": "A location representing connection to the Muggle world and providing physical and mental space for reflection or retreat from wizarding concerns."
+    },
+    "knowledge": {
+      "description": "The body of information, understanding, and facts that can be acquired, retained, and applied to solve problems or understand the world.",
+      "context": "Central to Hermione's character as she pursues intellectual mastery and relies heavily on textual and theoretical knowledge throughout her journey."
+    },
+    "intellectual maturity": {
+      "description": "The developmental capacity to integrate theoretical understanding with practical experience, nuance, and contextual wisdom.",
+      "context": "A core developmental goal for Hermione, representing her evolution from relying solely on book learning toward balanced judgment."
+    },
+    "competence-connection paradox": {
+      "description": "The psychological tension between using superior competence as a means of securing belonging and the risk that such competence creates emotional distance.",
+      "context": "Describes Hermione's central internal conflict: her tendency to demonstrate competence as proof of worth while struggling to maintain intimate connections with her peers."
+    },
+    "textual solution bias": {
+      "description": "A cognitive pattern of defaulting to book-based or documented solutions as the primary or only valid approach to problems.",
+      "context": "Hermione's characteristic tendency to seek answers in texts first, which serves her well academically but limits her in situations requiring emotional insight or practical improvisation."
+    },
+    "Achieve epistemic mastery as proof of belonging": {
+      "description": "A goal centered on obtaining comprehensive knowledge and demonstrating superior understanding as evidence of worthiness and group membership.",
+      "context": "One of Hermione's driving motivations, using academic achievement and knowledge to establish her place among her peers and prove her value."
+    },
+    "Manage anxiety through structured inquiry and textual solutions": {
+      "description": "A coping strategy that channels worry and uncertainty into systematic research, study, and reliance on documented knowledge.",
+      "context": "Hermione's primary anxiety management mechanism, turning fear and doubt into productive scholastic effort and textual research."
+    },
+    "Secure emotional intimacy and genuine connection": {
+      "description": "A relational goal focused on developing authentic bonds with others based on mutual understanding rather than performance.",
+      "context": "An aspiration that develops throughout Hermione's story, challenging her pattern of using competence as a substitute for vulnerability and authentic relating."
+    },
+    "Become indispensable through superior competence": {
+      "description": "A strategy for ensuring one's value and permanent place in a group by being the most capable and reliable member.",
+      "context": "Hermione's defensive goal of making herself essential to Harry and Ron through her intelligence and reliability, protecting against rejection or abandonment."
+    },
+    "Develop intellectual maturity integrating theory and experience": {
+      "description": "A growth objective combining academic knowledge with practical wisdom, emotional insight, and lived understanding.",
+      "context": "Hermione's aspirational developmental path, moving beyond textbook learning toward integrated, nuanced judgment informed by both study and experience."
+    },
+    "Transcend reliance on textual solutions for all problems": {
+      "description": "A goal of breaking dependency on documented answers and developing capacity for original thinking and situation-specific judgment.",
+      "context": "An important transformation goal for Hermione, learning that not every problem has a textual solution and that some situations require emotional or creative responses."
+    },
+    "Value and integrate non-textual forms of knowledge": {
+      "description": "A goal centered on recognizing and incorporating wisdom from practical experience, intuition, emotional understanding, and community knowledge.",
+      "context": "Hermione's developmental challenge to broaden her epistemology beyond books to include embodied, emotional, and relational ways of knowing."
+    },
+    "Lower defensive walls to reveal vulnerability to loved ones": {
+      "description": "A relational goal of moving from protective self-presentation toward authentic disclosure of fears, doubts, and limitations.",
+      "context": "Hermione's emotional growth objective, learning to show weakness and uncertainty to Harry and Ron as a path to genuine intimacy rather than viewing vulnerability as a threat to her belonging."
+    },
+    "S.P.E.W.": {
+      "description": "An organization dedicated to advocating for the rights, welfare, and fair treatment of enslaved or marginalized magical beings.",
+      "context": "Hermione's activist project through which she channels her moral convictions and attempts to create systemic change regarding house-elf rights, reflecting her care/harm moral foundation.",
+      "links": {
+        "wikipedia": "Harry_Potter_characters#Hermione_Granger"
+      }
+    },
+    "house-elf liberation": {
+      "description": "A cause seeking to end the system of magical servitude and grant agency, autonomy, and rights to enslaved magical creatures.",
+      "context": "Hermione's primary social justice cause and moral passion, driving her activism through S.P.E.W. and representing her deeply held values about fairness and suffering."
+    },
+    "care/harm foundation": {
+      "description": "A moral dimension prioritizing prevention of suffering, compassion, and wellbeing as central ethical concerns.",
+      "context": "The core moral values underlying Hermione's advocacy for house-elf rights and her commitment to justice and preventing harm to vulnerable beings."
+    },
+    "blood prejudice": {
+      "description": "Discrimination and bias based on a person's ancestry, particularly their magical or Muggle heritage.",
+      "context": "A central concern in Hermione's life as a Muggle-born witch who faces prejudice from pure-blood supremacists."
+    },
+    "blood purity": {
+      "description": "An ideology asserting that magical worth and status derive from having only magical ancestors, rejecting mixed or Muggle lineage.",
+      "context": "The discriminatory belief system that underpins attacks on Hermione and other Muggle-borns throughout her story."
+    },
+    "Mudblood": {
+      "description": "A derogatory slur used in the wizarding world to insult witches and wizards of Muggle descent.",
+      "context": "A term of abuse directly applied to Hermione by pure-blood supremacists, marking her as a target of blood-based discrimination."
+    },
+    "Ministry of Magic": {
+      "description": "The central governmental body governing the wizarding world in the Harry Potter universe.",
+      "context": "The institution Hermione seeks to reform and eventually work within to advance systemic change against discrimination.",
+      "links": {
+        "wikipedia": "Ministry_of_Magic",
+        "wikidata": "Q4053633"
+      }
+    },
+    "Department of Magical Law Enforcement": {
+      "description": "The Ministry of Magic's law enforcement and judicial division responsible for prosecuting magical crimes and enforcing wizarding law.",
+      "context": "The specific department Hermione targets as her career goal to implement systemic reforms protecting marginalized magical beings."
+    },
+    "Draco Malfoy": {
+      "description": "A pure-blood wizard and Hermione's peer and rival at Hogwarts School of Witchcraft and Wizardry.",
+      "context": "A primary personal embodiment of blood-purity ideology and pure-blood supremacy that Hermione confronts throughout her school years.",
+      "links": {
+        "wikipedia": "Draco_Malfoy",
+        "wikidata": "Q717545"
+      }
+    },
+    "theory-of-mind failure": {
+      "description": "A cognitive limitation in which individuals fail to accurately understand or empathize with others' internal mental states, beliefs, and perspectives.",
+      "context": "A problem Hermione grapples with when her well-intentioned activism (like freeing house-elves) proceeds without adequately considering what those affected actually want."
+    },
+    "individual excellence vs. systemic change": {
+      "description": "The tension between pursuing personal achievement and merit as a response to injustice versus reforming the institutional systems that enable discrimination.",
+      "context": "A core philosophical conflict in Hermione's character as she balances proving her worth through excellence with her desire to change the prejudicial system itself."
+    },
+    "Liberate house-elves from slavery": {
+      "description": "An activist goal to free enslaved magical creatures bound by magical contract to serve wizarding families.",
+      "context": "A cause Hermione champions through S.P.E.W., though she later learns this goal may not align with what house-elves themselves desire."
+    },
+    "Combat blood prejudice and discrimination against Muggle-borns": {
+      "description": "An objective to eliminate bias-based persecution and legal discrimination against wizards and witches of Muggle ancestry.",
+      "context": "Hermione's primary motivating cause, driven by her personal experience as a Muggle-born and her commitment to justice."
+    },
+    "Achieve personal excellence to prove worth against prejudicial assumptions": {
+      "description": "A strategy of using superior individual achievement and merit to demonstrate capability and worthiness in the face of discriminatory stereotypes.",
+      "context": "Hermione's initial approach to countering blood prejudice, exemplified by her academic excellence and professional ambitions."
+    },
+    "Advance systemic change for marginalized magical beings through law and policy": {
+      "description": "An objective to reform institutional structures and legal frameworks to protect and empower magical creatures and groups facing systemic oppression.",
+      "context": "Hermione's broader ambition to create lasting change by working within governmental institutions to rewrite discriminatory laws."
+    },
+    "Understand and respect the actual desires of those affected by injustice": {
+      "description": "A commitment to listening to and honoring the agency and preferences of oppressed groups rather than imposing external solutions.",
+      "context": "A lesson Hermione learns, recognizing that effective activism requires understanding what marginalized beings themselves want, not just what activists assume they need."
+    },
+    "Rise to senior leadership position in Department of Magical Law Enforcement": {
+      "description": "A career goal to attain an influential executive role within the Ministry of Magic's law enforcement division.",
+      "context": "Hermione's concrete professional aspiration that would enable her to implement systemic reforms from within positions of institutional power."
+    },
+    "Dumbledore": {
+      "description": "The elderly wizard headmaster of Hogwarts School of Witchcraft and Wizardry and the most powerful living sorcerer in the wizarding world.",
+      "context": "A mentor figure to Hermione who provides moral guidance and whose vision of systemic change through institutional and personal growth influences her own ambitions.",
+      "links": {
+        "wikipedia": "Albus_Dumbledore",
+        "wikidata": "Q717549"
+      }
+    },
+    "Ginny": {
+      "description": "A witch and student at Hogwarts School of Witchcraft and Wizardry, younger sister of Ron Weasley.",
+      "context": "Close friend of Hermione's and member of her inner circle during the fight against Voldemort.",
+      "links": {
+        "wikipedia": "Ginny_Weasley",
+        "wikidata": "Q712812"
+      }
+    },
+    "Horcrux hunt": {
+      "description": "The quest to locate and destroy objects containing fragments of a dark wizard's soul to defeat them permanently.",
+      "context": "Central mission that drives Hermione's actions and character development throughout her final year, requiring sacrifice and emotional resilience.",
+      "links": {
+        "wikipedia": "Horcrux",
+        "wikidata": "Q858529"
+      }
+    },
+    "intellectualisation": {
+      "description": "A psychological defense mechanism where emotional conflicts are managed through abstract thinking and analysis rather than direct emotional engagement.",
+      "context": "A key coping strategy Hermione employs to manage anxiety and trauma during the Horcrux hunt.",
+      "links": {
+        "wikipedia": "Intellectualization",
+        "wikidata": "Q2374309"
+      }
+    },
+    "sublimation": {
+      "description": "A psychological defense mechanism that channels emotional energy into socially acceptable and productive activities.",
+      "context": "Hermione's tendency to redirect emotional stress into academic achievement and organized activism rather than confronting underlying feelings.",
+      "links": {
+        "wikipedia": "Sublimation_(psychology)",
+        "wikidata": "Q2385605"
+      }
+    },
+    "reaction formation": {
+      "description": "A psychological defense mechanism where unconscious impulses are expressed as their opposite in conscious behavior.",
+      "context": "Pattern in Hermione's interactions, particularly around vulnerability and emotional needs that she masks with strict control.",
+      "links": {
+        "wikipedia": "Reaction_formation",
+        "wikidata": "Q2355507"
+      }
+    },
+    "parents' erasure": {
+      "description": "The act of magically removing memories from someone's mind, in this context applied to loved ones.",
+      "context": "Hermione's traumatic decision to erase her parents' memories to protect them, representing the ultimate sacrifice and emotional burden she carries."
+    },
+    "vulnerability and rejection cycle": {
+      "description": "A psychological pattern where fear of rejection leads to defensive emotional withdrawal, reinforcing isolation.",
+      "context": "Core emotional dynamic in Hermione's character, underlying her difficulty expressing needs and her perfectionism as protection against inadequacy."
+    },
+    "Achieve academic excellence": {
+      "description": "The pursuit of outstanding scholastic performance and mastery of knowledge.",
+      "context": "Hermione's primary goal and defining characteristic, serving both as genuine passion and as defense mechanism against feelings of inadequacy."
+    },
+    "Combat social injustice through organized activism": {
+      "description": "The coordinated effort to challenge and reform unjust social systems and practices.",
+      "context": "Hermione's moral mission reflected in her advocacy for house-elf rights and her leadership in organized resistance against tyranny."
+    },
+    "Maintain emotional composure under pressure": {
+      "description": "The effort to remain calm and controlled despite stress, fear, or difficult circumstances.",
+      "context": "Critical goal for Hermione, reflecting her need to control her environment and emotions as a survival strategy during the war."
+    },
+    "Secure Ron's romantic commitment": {
+      "description": "The objective of establishing a stable, committed romantic relationship with a specific partner.",
+      "context": "Underlying romantic goal that creates internal conflict for Hermione as she balances emotional vulnerability with her protective defenses."
+    },
+    "Successfully execute the Horcrux hunt": {
+      "description": "The goal of completing the dangerous mission to find and destroy all soul fragments.",
+      "context": "Hermione's primary external goal that shapes her actions, decisions, and emotional burden throughout her final year."
+    },
+    "Process and integrate grief without emotional disruption": {
+      "description": "The challenge of acknowledging and accepting loss while maintaining psychological stability.",
+      "context": "Difficult goal for Hermione, as her coping mechanisms (intellectualization, sublimation) make authentic grief processing challenging."
+    },
+    "Achieve mastery and prevent inadequacy": {
+      "description": "The pursuit of expertise and control to guard against feelings of incompetence or failure.",
+      "context": "Fundamental psychological goal underlying much of Hermione's driven behavior, rooted in deep fear of inadequacy."
+    },
+    "Ron Weasley": {
+      "description": "A wizard and Hermione's best friend throughout her years at Hogwarts, known for his loyalty, humor, and eventual romantic partnership with her.",
+      "context": "Ron is Hermione's closest companion and romantic interest, serving as a crucial emotional anchor and source of support through her struggles with perfectionism and isolation.",
+      "links": {
+        "wikipedia": "Ron_Weasley",
+        "wikidata": "Q717850"
+      }
+    },
+    "Minerva McGonagall": {
+      "description": "A highly skilled witch and Transfiguration professor at Hogwarts who serves as Deputy Headmistress, known for her stern demeanor and unwavering principles.",
+      "context": "A trusted authority figure and mentor to Hermione at Hogwarts, representing institutional competence and the values Hermione admires and relies upon.",
+      "links": {
+        "wikipedia": "Minerva_McGonagall",
+        "wikidata": "Q712157"
+      }
+    },
+    "Hogwarts School of Witchcraft and Wizardry": {
+      "description": "The premier magical school in Britain that trains young wizards and witches in spellcraft, magical theory, and practical applications.",
+      "context": "Hermione's educational institution and primary social environment where she develops her intellectual abilities, forms key relationships, and grapples with institutional systems.",
+      "links": {
+        "wikipedia": "Hogwarts",
+        "wikidata": "Q632356"
+      }
+    },
+    "theory of mind": {
+      "description": "The cognitive ability to attribute mental states\u2014beliefs, desires, intentions\u2014to oneself and others, and to understand that others' minds differ from one's own.",
+      "context": "A psychological framework relevant to Hermione's growth in understanding and predicting the emotional needs and behavioral patterns of those around her."
+    },
+    "emotional logic": {
+      "description": "A reasoning system based on emotional responses, values, and interpersonal dynamics rather than purely rational or factual analysis.",
+      "context": "A dimension of understanding Hermione must develop to better comprehend Ron's and Harry's motivations and emotional worlds beyond her natural logical approach."
+    },
+    "institutional behaviour": {
+      "description": "Patterns of action, decision-making, and culture that emerge from organizations and hierarchical systems rather than individual choice.",
+      "context": "A system Hermione seeks to understand to navigate Hogwarts' power structures and the broader wizarding world's institutional operations."
+    },
+    "competence insecurity": {
+      "description": "Psychological doubt about one's own abilities and mastery of tasks or skills.",
+      "context": "An internal challenge Hermione faces despite her exceptional academic performance, contributing to her perfectionistic approach and self-doubt."
+    },
+    "worth insecurity": {
+      "description": "Psychological uncertainty about one's inherent value and acceptability as a person.",
+      "context": "An underlying insecurity Hermione struggles with, particularly regarding her identity as a Muggle-born witch and her relationships with peers."
+    },
+    "manipulation by authority": {
+      "description": "The use of power and position by those in leadership to control or exploit others' behavior.",
+      "context": "A concern that becomes relevant to Hermione's understanding of institutional dynamics and her trust in authority figures like McGonagall."
+    },
+    "Understand institutional systems and power structures": {
+      "description": "A developmental goal focused on comprehending how organizations, hierarchies, and power function.",
+      "context": "An objective Hermione pursues to better navigate Hogwarts and the wizarding world's complexities."
+    },
+    "Understand and support Harry's emotional and behavioral patterns": {
+      "description": "A developmental goal centered on grasping Harry's psychological responses and providing meaningful support.",
+      "context": "A key objective reflecting Hermione's desire to be a better friend and ally to Harry beyond intellectual partnership."
+    },
+    "Understand Ron's emotional needs and inner world": {
+      "description": "A developmental goal focused on comprehending Ron's feelings, motivations, and psychological landscape.",
+      "context": "An important objective showing Hermione's growing awareness of emotional dimensions beyond surface behavior in her relationship with Ron."
+    },
+    "Overcome limitations in emotional understanding across different personality types": {
+      "description": "A developmental goal aimed at expanding capacity to relate to and comprehend people with different emotional styles and personalities.",
+      "context": "A core challenge for Hermione, whose logical, achievement-oriented nature sometimes limits her ability to connect with emotionally-driven or differently-wired individuals."
+    },
+    "Maintain faith in institutional authority and competence": {
+      "description": "A goal focused on preserving confidence in leadership, organizational systems, and the trustworthiness of those in power.",
+      "context": "A core value and goal Hermione holds, though increasingly tested by events and betrayals within Hogwarts' institutional framework."
+    },
+    "Accomplish the Horcrux hunt mission": {
+      "description": "An objective focused on locating and destroying the objects containing fragments of a dark wizard's soul.",
+      "context": "The central mission Hermione pursues alongside Harry and Ron, consuming her time, resources, and emotional energy during her later years."
+    },
+    "Process and reconcile betrayal by trusted authority figures": {
+      "description": "A developmental goal centered on making sense of and recovering from betrayal by those in positions of trust and power.",
+      "context": "A painful challenge Hermione must face when institutional authority figures fail her or prove untrustworthy during the wizarding war."
+    },
+    "Complete formal education with N.E.W.T.s": {
+      "description": "Advanced examinations in magical education that follow O.W.L.s and represent completion of Hogwarts training.",
+      "context": "An academic goal reflecting Hermione's commitment to educational excellence and magical knowledge."
+    },
+    "Restore order and predictability to life through rule-based systems": {
+      "description": "A systematic approach to achieving stability by establishing and following rules and protocols.",
+      "context": "A core motivational pattern in Hermione's character reflecting her need for structure and governance in chaos."
+    },
+    "Advance house-elf welfare and rights": {
+      "description": "A cause seeking to improve conditions and legal protections for house-elves in the wizarding world.",
+      "context": "Hermione's primary social justice cause, particularly manifested through her founding of S.P.E.W. (Society for the Promotion of Elfish Welfare)."
+    },
+    "Reform magical law and institutional structures from within": {
+      "description": "An approach to social change focused on improving systems through internal institutional mechanisms rather than external disruption.",
+      "context": "Hermione's strategic goal for creating lasting change in wizarding society through established governmental channels."
+    },
+    "Rise to senior position in Ministry of Magic": {
+      "description": "An ambition to achieve high-ranking office within the wizarding government.",
+      "context": "Hermione's professional aspiration that provides the institutional platform for her reform goals."
+    },
+    "Build stable family and intimate partnership": {
+      "description": "A personal goal of establishing a secure romantic relationship and family foundation.",
+      "context": "Hermione's desire for personal stability and emotional connection alongside her public ambitions."
+    },
+    "Determine whether systemic reform is possible within institutional constraints": {
+      "description": "A meta-goal of testing whether meaningful change can be achieved within existing power structures.",
+      "context": "A fundamental question driving Hermione's approach to change, reflecting her pragmatic assessment of institutional possibilities."
+    },
+    "memory modification of Hermione's parents": {
+      "description": "A magical spell cast to alter or erase someone's memories of specific events or people.",
+      "context": "A traumatic act Hermione performed to protect her parents from the dangers of the wizarding world's conflict."
+    },
+    "Australia": {
+      "description": "A large island continent and country in the Southern Hemisphere.",
+      "context": "The location where Hermione sent her modified parents to safety during the Second Wizarding War.",
+      "links": {
+        "wikipedia": "Australia",
+        "wikidata": "Q408"
+      }
+    },
+    "Second Wizarding War": {
+      "description": "The final conflict in the Harry Potter series between the dark wizard Voldemort and the wizarding community.",
+      "context": "The central crisis of Hermione's late adolescence that forced her into direct confrontation with dark forces and moral dilemmas.",
+      "links": {
+        "wikipedia": "Harry_Potter#The_Second_Wizarding_War",
+        "wikidata": "Q23041919"
+      }
+    },
+    "choice between worlds": {
+      "description": "A decision point regarding whether to live as a wizard or return to the Muggle world.",
+      "context": "A pivotal existential question Hermione faced regarding her fundamental identity and allegiance during the war."
+    },
+    "Choose and commit to the wizarding world": {
+      "description": "A decision to fully accept identity as a witch and remain within magical society.",
+      "context": "Hermione's ultimate resolution of her identity crisis, affirming her place despite the costs of that world."
+    },
+    "Protect loved ones from suffering by bearing burdens alone": {
+      "description": "A pattern of assuming personal responsibility for preventing others' pain through solitary sacrifice.",
+      "context": "A recurring emotional strategy in Hermione's approach to crisis, motivating her memory modification of her parents."
+    },
+    "Memory modification of parents to spare them knowledge of sacrifice": {
+      "description": "The specific act of using magic to erase her parents' memories to prevent them from suffering awareness of her choices.",
+      "context": "A defining moral action where Hermione sacrificed her connection to her parents to shield them from the burden of her war involvement."
+    },
+    "Restore parents' memories and reunite after the war": {
+      "description": "A goal to reverse memory modification and rebuild familial bonds following the conflict's resolution.",
+      "context": "Hermione's post-war priority reflecting her need to reconcile personal relationships severed by her protective sacrifice."
+    },
+    "Avoid vulnerability and maintain emotional self-sufficiency": {
+      "description": "A psychological defense strategy involving emotional restraint and independence to protect oneself from hurt or exposure.",
+      "context": "A core coping mechanism for Hermione, reflecting her need to control her environment and emotions as protection against her deep-seated fears and insecurities."
+    },
+    "Process and integrate the knowledge of personal moral capacity": {
+      "description": "The psychological work of understanding and accepting one's own ethical agency and ability to effect moral change.",
+      "context": "Central to Hermione's character arc as she learns to recognize her own capacity for moral action, particularly in advocating for house-elf rights and later in the resistance against tyranny."
+    },
+    "Knowledge as a weapon and shield": {
+      "description": "A metaphorical framework viewing information and education as tools for both offense and defense.",
+      "context": "Fundamental to Hermione's character philosophy; she uses learning and intellectual mastery to establish security, prove her worth, and protect herself and others from danger."
+    },
+    "Fear of inadequacy and failure": {
+      "description": "Anxiety rooted in self-doubt regarding one's ability to meet expectations or succeed at important tasks.",
+      "context": "An underlying motivator for much of Hermione's academic intensity and achievement-seeking behavior throughout her school years."
+    },
+    "Muggle-born status": {
+      "description": "In the Harry Potter universe, the classification of witches and wizards born to non-magical (Muggle) parents.",
+      "context": "A defining aspect of Hermione's identity that subjects her to discrimination and social stigma, particularly from pure-blood supremacists, driving her need to prove her magical legitimacy.",
+      "links": {
+        "wikipedia": "Muggle",
+        "wikidata": "Q4147936"
+      }
+    },
+    "Pure-blood hierarchy": {
+      "description": "A discriminatory social system in the wizarding world that ranks magical families by the purity of their bloodline, privileging those with exclusively magical ancestry.",
+      "context": "The systemic oppression Hermione encounters as a Muggle-born; she must navigate and resist this hierarchy throughout her story.",
+      "links": {
+        "wikipedia": "Harry_Potter_world#Blood_purity",
+        "wikidata": "Q3938570"
+      }
+    },
+    "Gender disparity (female devaluation)": {
+      "description": "Systematic undervaluation or underestimation of females in social, professional, or intellectual contexts.",
+      "context": "An intersecting oppression Hermione faces; as a woman in a magical world where male figures often dominate positions of power and credibility."
+    },
+    "Value of bookish knowledge vs. wand-work": {
+      "description": "A tension between theoretical, academic learning and practical magical skill or action-based problem-solving.",
+      "context": "A persistent theme in Hermione's journey as she navigates being valued for her scholarly knowledge while seeking validation for her practical magical competence and courage."
+    },
+    "Life's work of self-construction": {
+      "description": "The ongoing psychological and social project of building, refining, and presenting one's identity and capabilities.",
+      "context": "Describes Hermione's overall life trajectory as she deliberately constructs herself as a competent, morally grounded individual despite systemic barriers."
+    },
+    "Moral power and justice": {
+      "description": "The ethical agency and capacity to effect righteous change, intervene against wrongdoing, and establish fairness.",
+      "context": "A central value system driving Hermione's actions, from her house-elf advocacy to her role in the resistance against Voldemort."
+    },
+    "Private cost of achievement": {
+      "description": "The hidden personal, emotional, or psychological toll that accompanies public success and high achievement.",
+      "context": "Reflects the burden Hermione carries privately\u2014stress, isolation, self-doubt, and sacrifice\u2014behind her impressive academic and later activist accomplishments."
+    },
+    "Prove competence and legitimacy despite Muggle-born status": {
+      "description": "The goal of demonstrating one's capability and right to belong in a space where one's origins are stigmatized.",
+      "context": "A primary driving motivation for Hermione, pushing her to excel academically and prove wrong those who question her magical worth."
+    },
+    "Achieve intellectual mastery and strategic knowledge acquisition": {
+      "description": "The goal of acquiring comprehensive, deep, and strategically useful knowledge across domains.",
+      "context": "A consistent objective for Hermione, reflected in her voracious reading, careful study, and methodical preparation for challenges."
+    },
+    "Fight for social justice and challenge unjust hierarchies": {
+      "description": "The goal of opposing systemic oppression and working toward equitable social structures.",
+      "context": "Emerges prominently in Hermione's character as she advocates for house-elf rights and later resists Voldemort's pure-blood supremacist regime."
+    },
+    "Manage and mitigate existential fears through preparation": {
+      "description": "The strategy of reducing anxiety about danger or uncertainty by extensively planning and acquiring knowledge in advance.",
+      "context": "Hermione's primary coping mechanism; she responds to her deep fears of inadequacy and danger by over-preparing, studying extensively, and controlling what she can predict."
+    },
+    "Stand as equal to peers despite systemic disadvantages": {
+      "description": "A goal of achieving recognition and parity with others when facing structural barriers or inherent disadvantages.",
+      "context": "A core motivational drive for Hermione throughout her story, as she seeks to prove herself despite being Muggle-born in a wizarding world with blood-status prejudices."
+    },
+    "Overcome gender and social stereotypes in a male-dominated world": {
+      "description": "A goal of breaking free from restrictive social expectations based on gender and challenging male-centric power structures.",
+      "context": "Central to Hermione's character arc as she navigates the wizarding world's gender dynamics and asserts her intellectual and leadership capabilities."
+    },
+    "Avoid psychological processing and emotional vulnerability": {
+      "description": "A defensive goal of suppressing emotional processing and remaining guarded against exposing inner feelings or struggles.",
+      "context": "A maladaptive coping mechanism Hermione employs, particularly under stress, that conflicts with her growth toward emotional integration."
+    },
+    "defensive hostility masking emotional investment": {
+      "description": "A psychological pattern wherein apparent aggression or coldness conceals deep care and emotional stakes.",
+      "context": "Describes Hermione's tendency to respond with criticism or sharp words when emotionally vulnerable or when those she cares about are at risk."
+    },
+    "vulnerability integration": {
+      "description": "A psychological goal of accepting and incorporating one's vulnerabilities and emotions into a more authentic self-concept.",
+      "context": "Represents Hermione's developmental trajectory toward becoming emotionally integrated and accepting her emotional depth alongside her competence."
+    },
+    "locket Horcrux": {
+      "description": "A Horcrux in the form of an ornate locket containing a fragment of Voldemort's soul, a central artifact in the final book of the Harry Potter series.",
+      "context": "An object that becomes psychologically and physically consuming for Hermione, symbolizing her struggle with external darkness and internal vulnerability during the Deathly Hallows campaign.",
+      "links": {
+        "wikipedia": "Horcrux",
+        "wikidata": "Q3717173"
+      }
+    },
+    "material-to-relational goal reorientation": {
+      "description": "A psychological shift from prioritizing external achievements or possessions toward valuing relationships and interpersonal connection.",
+      "context": "Captures Hermione's evolution from focusing on grades and achievement to recognizing the primacy of loyalty, friendship, and emotional bonds."
+    },
+    "comparison-based inadequacy": {
+      "description": "A psychological state of feeling insufficient or deficient when measuring oneself against others' perceived capabilities or status.",
+      "context": "A recurring emotional state for Hermione, particularly when comparing herself to Harry's fame or when confronting her own limitations."
+    },
+    "Leadership through purpose": {
+      "description": "A leadership model wherein authority derives from commitment to a shared mission or higher purpose rather than formal rank.",
+      "context": "Describes how Hermione leads, particularly in the final campaign, by embodying dedication to defeating Voldemort rather than seeking titles or formal authority."
+    },
+    "Isolation of command": {
+      "description": "The psychological burden and loneliness that results from holding leadership responsibility, particularly when making difficult decisions.",
+      "context": "Relevant to Hermione's experience during Deathly Hallows, when she must balance supporting Harry with the isolation of being a decision-maker."
+    },
+    "Trust fracture through deprivation": {
+      "description": "A breakdown in trust relationships that occurs when individuals experience sustained loss, hardship, or emotional neglect.",
+      "context": "Describes the strain on Hermione's relationships during the Horcrux hunt, when physical hardship, the locket's influence, and Ron's absence create distance and tension."
+    },
+    "Mission consent versus obedience": {
+      "description": "A distinction between freely choosing to follow a course of action because one believes in it versus complying due to external authority.",
+      "context": "Central to Hermione's internal conflict: she chooses to pursue Harry's mission because she believes in it, but struggles when that choice involves vulnerability and uncertainty."
+    },
+    "Institutional shelter loss": {
+      "description": "The psychological effect of losing the structural support, protection, and identity provided by an institution when one leaves or it fails.",
+      "context": "Hermione experiences this when Hogwarts becomes unsafe and she must leave the institution that has defined her identity and provided psychological sanctuary."
+    },
+    "Survivor's complexity": {
+      "description": "A psychological state characterized by mixed emotions\u2014guilt, relief, trauma, and disorientation\u2014following survival of dangerous or traumatic events.",
+      "context": "Describes Hermione's emotional state after the Battle of Hogwarts, having survived war and profound loss while grappling with her experiences."
+    },
+    "Dobby": {
+      "description": "A house-elf bound to serve wizarding families, known for his loyalty and his eventual act of sacrifice during the Final Battle.",
+      "context": "An emotionally significant figure for Hermione, whose death during the escape from Malfoy Manor deeply affects her and becomes a marker of the war's human cost.",
+      "links": {
+        "wikipedia": "Dobby_(Harry_Potter)",
+        "wikidata": "Q1200611"
+      }
+    },
+    "Voldemort's soul fragments": {
+      "description": "Horcruxes created by the dark wizard Voldemort, objects containing pieces of his soul that make him immortal.",
+      "context": "The search for and destruction of these Horcruxes drives much of Hermione's narrative arc during her later years, shaping her sense of purpose and moral responsibility.",
+      "links": {
+        "wikipedia": "Horcrux",
+        "wikidata": "Q6914652"
+      }
+    },
+    "The tent (1996-1997)": {
+      "description": "A portable shelter used as a refuge during the final year of the wizarding war against Voldemort.",
+      "context": "The tent becomes a crucible for Hermione's emotional and relational development, where she confronts her vulnerabilities and the tension between her need for control and her growing emotional awareness."
+    },
+    "Dumbledore's death": {
+      "description": "The assassination of Albus Dumbledore, the greatest wizard of his age and Headmaster of Hogwarts, by Severus Snape.",
+      "context": "This event marks a turning point in Hermione's journey, eliminating her greatest institutional authority figure and forcing her to mature rapidly and rely on her own judgment.",
+      "links": {
+        "wikipedia": "Dumbledore",
+        "wikidata": "Q175047"
+      }
+    },
+    "emotional vulnerability": {
+      "description": "The capacity to experience and express deep feelings, needs, and fears without defensive armor.",
+      "context": "Hermione's journey involves gradually accepting her emotional vulnerability rather than suppressing it through academic achievement and control, a core arc of her character development."
+    },
+    "coping mechanism of task conversion": {
+      "description": "A psychological strategy of transforming emotional problems into intellectual or action-oriented tasks to avoid direct emotional processing.",
+      "context": "This is Hermione's primary defense mechanism throughout much of the series, wherein she converts anxiety and interpersonal conflict into research projects, planning, and knowledge acquisition."
+    },
+    "systemic injustice": {
+      "description": "Structural inequalities and unfair treatment embedded in social, legal, or institutional systems that disadvantage certain groups.",
+      "context": "Hermione's growing awareness of systemic injustice toward house-elves and other magical beings drives her activism and moral development, challenging her initial acceptance of institutional hierarchies."
+    },
+    "emotional integration": {
+      "description": "The psychological process of acknowledging, understanding, and incorporating emotional experiences into a coherent sense of self.",
+      "context": "Hermione's arc culminates in learning to integrate her emotional life with her intellectual capabilities, moving beyond compartmentalization toward wholeness."
+    },
+    "defensive superiority": {
+      "description": "A protective psychological stance that uses intellectual achievement and competence to maintain emotional distance and control.",
+      "context": "Hermione relies on her academic superiority as a shield against rejection, uncertainty, and the vulnerability of human connection, a pattern she must eventually deconstruct."
+    },
+    "the unbridgeable gap": {
+      "description": "A perceived fundamental difference or separation that feels impossible to overcome or reconcile.",
+      "context": "Hermione experiences this gap as the distance between her Muggle background and the wizarding world, as well as between her need for control and her inability to master all aspects of life."
+    },
+    "Australia relocation": {
+      "description": "The act of modifying her parents' memories and relocating them to Australia during the final wizarding war to protect them from Voldemort's regime.",
+      "context": "This event crystallizes Hermione's sacrifice, isolation, and willingness to bear tremendous emotional burden for the greater good, representing the cost of her growing maturity."
+    },
+    "involuntary magical phenomena": {
+      "description": "Magic that occurs spontaneously without deliberate casting, often triggered by intense emotion or psychological states.",
+      "context": "Hermione's involuntary magical outbursts reflect her emotional turmoil and the breakdown of her carefully maintained control, particularly during periods of high stress."
+    },
+    "shame-to-pride conversion mechanism": {
+      "description": "A psychological process that transforms feelings of shame, inadequacy, or failure into competitive drive and prideful achievement.",
+      "context": "This mechanism is central to Hermione's personality, allowing her to convert social rejection and feelings of being an outsider into relentless academic superiority and perfectionism."
+    },
+    "hypercompensatory knowledge-mastery strategy": {
+      "description": "An excessive drive to acquire information and demonstrate expertise in order to overcompensate for deeper insecurities or losses of control.",
+      "context": "Hermione's obsessive studying, research, and need to be the smartest person in the room represents a hypercompensatory strategy to manage anxiety and ensure her value and indispensability."
+    },
+    "Hogwarts letter arrival moment": {
+      "description": "The pivotal moment when Hermione receives her acceptance letter to Hogwarts School of Witchcraft and Wizardry, confirming her magical identity.",
+      "context": "This event marks Hermione's entry into the wizarding world and her discovery that she is not ordinary, initiating her entire character arc and her commitment to mastering this new domain."
+    },
+    "house-elf slavery": {
+      "description": "A system in the wizarding world in which house-elves are magically bound to serve wizarding families with no legal rights or compensation.",
+      "context": "The primary focus of Hermione's moral awakening and activism; she founds S.P.E.W. to fight for house-elf rights and liberation, making this her defining cause throughout the series.",
+      "links": {
+        "wikipedia": "Harry_Potter_world#House-elves"
+      }
+    },
+    "moral awakening": {
+      "description": "A psychological process in which a person develops increased awareness of ethical issues and social injustices previously unconsidered.",
+      "context": "Describes Hermione's journey from accepting wizarding society's norms to recognizing and actively opposing systemic inequalities like house-elf slavery."
+    },
+    "institutional corruption": {
+      "description": "The systemic abuse of power and perversion of an institution's stated values by those in authority within it.",
+      "context": "Relevant to Hermione's observations about the Ministry of Magic's failures and complicity in enabling Voldemort's rise, shaping her political consciousness."
+    },
+    "Dumbledore's Army": {
+      "description": "A secret student organization at Hogwarts founded to teach Defence Against the Dark Arts and prepare for resistance against Voldemort.",
+      "context": "Hermione serves as a core organizer and instructor alongside Harry, coordinating meetings, teaching advanced magical techniques, and demonstrating her leadership abilities.",
+      "links": {
+        "wikipedia": "Dumbledore%27s_Army",
+        "wikidata": "Q1256057"
+      }
+    },
+    "comfort vs. conscience choice": {
+      "description": "A moral dilemma between accepting ease and social acceptance versus acting on one's ethical convictions despite personal cost.",
+      "context": "Central to Hermione's character arc, particularly her willingness to sacrifice academic standing, friendships, and safety to pursue what she believes is right."
+    },
+    "crisis response pattern": {
+      "description": "A consistent behavioral tendency to become more focused, strategic, and action-oriented when facing emergency or high-stress situations.",
+      "context": "Demonstrates Hermione's strength under pressure, exemplified by her problem-solving during the Horcrux hunt and her composed leadership in dangerous circumstances."
+    },
+    "defensive mockery": {
+      "description": "A coping mechanism using humor, sarcasm, or ridicule to deflect from vulnerability, anxiety, or emotional discomfort.",
+      "context": "Hermione employs this when stressed or uncertain, using sharp wit and teasing to manage anxiety and maintain emotional distance during difficult periods."
+    },
+    "reliability through crisis": {
+      "description": "A character strength characterized by steadfast dependability, capability, and emotional support when situations become critical or others are vulnerable.",
+      "context": "One of Hermione's defining strengths; Harry and Ron depend on her level-headedness, knowledge, and unwavering presence during their most dangerous moments."
+    },
+    "reciprocal dialogue": {
+      "description": "Communication characterized by mutual respect, genuine exchange of perspectives, and willingness to listen and be persuaded by others.",
+      "context": "Represents Hermione's ideal form of engagement, though often frustrated when others dismiss her viewpoints; she values being heard and taken seriously."
+    },
+    "moral certainty without empathy": {
+      "description": "A pattern of holding firm ethical convictions while potentially lacking compassion or understanding for those who disagree or struggle with the same issues.",
+      "context": "A subtle tension in Hermione's character, evident when advocating for house-elf rights without fully considering their perspective or autonomy in resistance efforts."
+    },
+    "intention-liberation gap": {
+      "description": "The disconnect between one's good intentions to help or free others and the actual outcomes, which may perpetuate or ignore the agency of those being helped.",
+      "context": "Illustrated through Hermione's house-elf activism, where her well-intentioned liberation efforts are sometimes rejected by elves who value their servitude."
+    },
+    "autonomy recognition constraint": {
+      "description": "A limitation in acknowledging or respecting the self-determination and choices of others, particularly when those choices conflict with one's own values.",
+      "context": "Reflected in Hermione's struggle to accept that house-elves might choose their own path, even if that path contradicts her vision of their freedom."
+    },
+    "Snape": {
+      "description": "A Hogwarts Potions and Defence Against the Dark Arts professor with a complex allegiance and difficult personal history with Harry's parents.",
+      "context": "Represents authority that Hermione learns to navigate carefully; she maintains academic respect while remaining wary of his bias against Harry and his apparent Dark Arts sympathies.",
+      "links": {
+        "wikipedia": "Severus_Snape",
+        "wikidata": "Q717519"
+      }
+    },
+    "Horcrux mission": {
+      "description": "A dangerous quest to locate and destroy the objects containing fragments of Voldemort's soul, essential to defeating him permanently.",
+      "context": "The central purpose of Hermione's seventh year; she researches Horcruxes extensively, destroys the Hufflepuff cup, and remains strategically focused on this goal throughout the final battle.",
+      "links": {
+        "wikipedia": "Horcrux"
+      }
+    },
+    "Astronomy Tower": {
+      "description": "A tall tower at Hogwarts used for stargazing lessons and significant plot events involving encounters with danger and betrayal.",
+      "context": "Site of the climactic confrontation between Dumbledore and Draco Malfoy where Snape's true allegiance is revealed, deeply affecting the school community and the final battle's context.",
+      "links": {
+        "wikipedia": "Locations_in_Harry_Potter#Hogwarts_School_of_Witchcraft_and_Wizardry"
+      }
+    },
+    "cultural displacement": {
+      "description": "The psychological and social experience of feeling disconnected from one's cultural or social origins due to transition into a different environment.",
+      "context": "Hermione's experience as a Muggle-born witch entering the wizarding world, creating tension between her Muggle family identity and her magical identity."
+    },
+    "compensatory intellectual mastery": {
+      "description": "A psychological mechanism where individuals develop exceptional competence in intellectual pursuits to compensate for social marginalization or insecurity.",
+      "context": "Hermione's academic excellence and obsessive studying serve as her primary means of establishing value and security within Hogwarts society as a Muggle-born student."
+    },
+    "pre-Hogwarts period": {
+      "description": "The developmental life phase before a person enters their primary institution or transformative experience.",
+      "context": "Hermione's childhood with her Muggle dentist parents before receiving her Hogwarts letter, during which she discovers she is a witch."
+    },
+    "early-Hogwarts period": {
+      "description": "The initial phase of enrollment in a major institution, typically characterized by adjustment and establishment of identity.",
+      "context": "Hermione's first years at Hogwarts (Years 1-3) when she establishes herself as an exceptional student and forms friendships with Harry and Ron."
+    },
+    "mid-to-late-Hogwarts period": {
+      "description": "The intermediate to final phase of institutional attendance, often marked by deepening relationships and emerging complexity.",
+      "context": "Hermione's Years 4-7 at Hogwarts, encompassing her participation in the Triwizard Tournament, romantic development, and eventual leadership in the fight against Voldemort."
+    },
+    "parental visits as emotional strain": {
+      "description": "A relational event where family contact produces psychological tension rather than comfort, often due to separation or divergence.",
+      "context": "Hermione's encounters with her parents during Hogwarts holidays become strained by her deepening involvement in the wizarding world and eventual necessity to erase their memories for their protection."
+    },
+    "emotional transparency": {
+      "description": "A character trait characterized by open, honest expression of feelings and genuine emotional responsiveness to others.",
+      "context": "Hermione's tendency to openly express her emotions\u2014fear, anger, concern\u2014makes her emotionally accessible to Harry and Ron despite her intellectual dominance."
+    },
+    "peer-driven agency": {
+      "description": "A behavioral pattern where an individual's actions and decisions are substantially influenced by their relationships with peers and social groups.",
+      "context": "Hermione's choices and moral stances throughout the series are significantly motivated by her loyalty to Harry and Ron and her concern for student welfare at Hogwarts."
+    },
+    "institutional betrayal": {
+      "description": "An event or situation where an institution trusted to provide safety or justice instead perpetuates harm or fails to protect its members.",
+      "context": "Hermione experiences this through Hogwarts' failure to protect students (particularly regarding house-elf exploitation, Dolores Umbridge's tyranny, and institutional complicity with Voldemort's regime)."
+    },
+    "prophecy": {
+      "description": "A supernatural utterance or divine prediction believed to be predetermined or inevitable, often functioning as an external controlling force.",
+      "context": "While not directly about Hermione, the prophecy concerning Harry shapes the entire narrative trajectory of her life and the central conflict she must navigate.",
+      "links": {
+        "wikipedia": "Prophecy"
+      }
+    },
+    "grief sublimation into mission": {
+      "description": "A psychological mechanism where intense emotional pain is transformed into purposeful action toward a larger goal or cause.",
+      "context": "Hermione channels her grief over losses (particularly those during the Deathly Hallows events) into focused commitment to defeating Voldemort and rebuilding the wizarding world."
+    },
+    "trauma metabolisation through shared framework": {
+      "description": "A psychological mechanism where individuals process traumatic experiences by integrating them within a collective narrative or shared meaning system.",
+      "context": "Hermione processes the horrors of the wizarding war and her experiences (including the torture at Malfoy Manor) through her participation in the shared struggle against Voldemort with Harry and the resistance."
+    },
+    "reactive-to-proactive cognitive shift": {
+      "description": "A transformation in thought patterns from responding to external circumstances to initiating action based on independent judgment and planning.",
+      "context": "Hermione evolves from strictly following rules and authority to independently planning the Horcrux hunt and making autonomous moral decisions in defiance of institutional authority."
+    },
+    "post-loss acute grief phase": {
+      "description": "The immediate period following a significant loss characterized by intense emotional responses, disorientation, and acute psychological distress.",
+      "context": "Hermione experiences this during and after the Battle of Hogwarts, particularly following deaths of allies and the revelation of losses sustained in the war."
+    },
+    "active horcrux hunt tension phase": {
+      "description": "A prolonged period characterized by high-stakes pursuit of multiple dangerous objectives with uncertain outcomes and constant threat.",
+      "context": "The months when Hermione, Harry, and Ron actively search for and destroy Horcruxes (Year 7), marked by isolation, paranoia, psychological strain, and moral complexity."
+    },
+    "institutional separation": {
+      "description": "The process of dividing individuals or groups within formal organizational structures based on status, background, or classification.",
+      "context": "Hermione experiences separation as a Muggle-born student within Hogwarts' hierarchical magical society, creating barriers between her and pure-blood students."
+    },
+    "liminal space": {
+      "description": "A threshold or in-between location that exists in a state of transition, neither fully one place nor another.",
+      "context": "Throughout the Harry Potter series, liminal spaces like the Forbidden Forest, corridors, and the tent become significant settings where Hermione navigates danger and transformation outside institutional safety."
+    },
+    "structural tension in institutional care": {
+      "description": "The inherent conflict between an institution's protective functions and its potential to restrict, control, or fail individuals under its charge.",
+      "context": "Hogwarts provides Hermione refuge but also enables her exploitation through unpaid house-elf labor and places her in danger through inadequate safeguards."
+    },
+    "mixed-heritage student experience": {
+      "description": "The lived reality of students from non-traditional or marginalized backgrounds navigating predominantly exclusive institutional environments.",
+      "context": "As a Muggle-born in a wizard world, Hermione must constantly prove her worth and legitimacy while managing prejudice and social stigma from pure-blood supremacists."
+    },
+    "mentorship exploitation": {
+      "description": "The abuse of power dynamics in mentoring relationships where authority figures prioritize institutional or personal interests over mentee welfare.",
+      "context": "Dumbledore uses Hermione's loyalty and intelligence without adequate protection or transparency about the dangers she faces in his plans against Voldemort."
+    },
+    "benevolent authority figure archetype": {
+      "description": "A narrative trope depicting leaders or mentors whose seemingly protective actions mask deeper complicity or failure to prevent harm.",
+      "context": "Dumbledore exemplifies this in Hermione's experience\u2014appearing grandfatherly and wise while allowing her to be placed in harm's way and exploiting her labor through house-elves."
+    },
+    "cognitive dissonance management through reframing": {
+      "description": "The psychological process of reducing internal conflict between contradictory beliefs by reinterpreting facts or motives.",
+      "context": "Hermione rationalizes house-elf servitude as beneficial and institutional rules as protective despite evidence that both enable exploitation and danger."
+    },
+    "domestic labor as care": {
+      "description": "Unpaid work in household and familial contexts framed as expressions of affection or responsibility rather than exploitation.",
+      "context": "Hermione's efforts to free house-elves and her domestic contributions to the tent household become expressions of care, yet remain inherently unequal labor."
+    },
+    "Horcrux corruption": {
+      "description": "In Harry Potter lore, the progressive psychological and moral degradation caused by proximity to soul-fragment objects imbued with dark magic.",
+      "context": "While wearing Slytherin's locket as the group hides in the forest, Hermione experiences heightened anxiety, jealousy, and despair as the Horcrux amplifies her psychological vulnerabilities.",
+      "links": {
+        "wikipedia": "Horcrux",
+        "wikidata": "Q3789440"
+      }
+    },
+    "enforced togetherness": {
+      "description": "The condition of being confined with others without choice or adequate autonomy, intensifying both intimacy and conflict.",
+      "context": "The tent's confined space during the Horcrux hunt forces Hermione into constant proximity with Harry and Ron, magnifying interpersonal tensions and her emotional vulnerability."
+    },
+    "refuge-threat paradox": {
+      "description": "A situation where a space or relationship that provides safety simultaneously embodies danger or diminishes autonomy.",
+      "context": "The tent functions as both refuge from Death Eaters and a trap where Hermione is confined, emotionally strained, and exposed to Horcrux corruption without escape."
+    },
+    "tent-based confinement": {
+      "description": "The physical and psychological entrapment within a portable shelter during the Horcrux hunt sequence.",
+      "context": "Hermione spends months in a concealing tent with limited space, resources, and outside contact, amplifying her role as caretaker while experiencing isolation and Horcrux-induced distress."
+    },
+    "object of pursuit paradox": {
+      "description": "A psychological mechanism where being targeted creates a double bind of visibility and vulnerability.",
+      "context": "As a Muggle-born, Hermione is simultaneously a priority target for Death Eaters and the wizarding establishment's suspicion, making her safety contingent on others' protection rather than autonomy."
+    },
+    "domestic ritual under threat": {
+      "description": "The performance of ordinary household routines and ceremonies as psychological anchoring during conditions of danger or instability.",
+      "context": "Hermione's care work in the tent\u2014cooking, maintaining order, planning\u2014becomes a stabilizing ritual against external threat and internal Horcrux corruption."
+    },
+    "proximity corruption": {
+      "description": "Moral, psychological, or physical degradation resulting from close association with corrupting influences or harmful individuals.",
+      "context": "Hermione's prolonged exposure to Horcrux influence, Ron's jealousy, and her role as emotional caretaker in the tent gradually erodes her resilience and autonomy."
+    },
+    "emotional amplification mechanism": {
+      "description": "A psychological process whereby emotions intensify through repeated reinforcement or external validation.",
+      "context": "Relevant to Hermione's passionate advocacy for causes and her tendency to channel strong feelings into action, particularly regarding injustice."
+    },
+    "toxic attachment paradox": {
+      "description": "A psychological pattern where individuals maintain connection to harmful relationships or situations due to emotional investment despite recognizing the damage.",
+      "context": "Applies to Hermione's complex relationship dynamics, including her loyalty to friends even when relationships become strained."
+    },
+    "vulnerability exploitation": {
+      "description": "The deliberate manipulation of another person's emotional weaknesses or insecurities for gain.",
+      "context": "Relevant to threats Hermione faces throughout her story, including manipulative attacks targeting her insecurities and social standing."
+    },
+    "post-destruction psychological exposure": {
+      "description": "Psychological vulnerability that emerges after experiencing loss, trauma, or the destruction of previously secure structures.",
+      "context": "Applies to Hermione's emotional state following major conflicts and losses, particularly regarding destroyed relationships or failed endeavors."
+    },
+    "paternalism paradox": {
+      "description": "The contradiction in systems claiming to protect or benefit a group while simultaneously controlling or diminishing their autonomy.",
+      "context": "Central to Hermione's critique of how wizarding society treats house-elves under the guise of magical servitude."
+    },
+    "moral listening": {
+      "description": "The practice of genuine, empathetic attention to others' perspectives and experiences with intent to understand their moral viewpoint.",
+      "context": "Characteristic of Hermione's approach to persuasion and understanding others' positions, particularly in social campaigns."
+    },
+    "systemic normalisation": {
+      "description": "The social process by which unjust or harmful systems become accepted as natural, inevitable, or standard practice.",
+      "context": "Hermione's primary concern in her activism; she works to expose how injustice becomes normalized within wizarding institutions."
+    },
+    "reflective humility": {
+      "description": "The capacity to self-examine one's beliefs and actions with honest acknowledgment of one's limitations or errors.",
+      "context": "An evolving quality in Hermione's character development, particularly as she learns to question her own assumptions about social systems."
+    },
+    "systemic oppression": {
+      "description": "Institutionalized discrimination embedded in laws, norms, and structures that disadvantage particular groups systematically.",
+      "context": "The central focus of Hermione's moral concern throughout her story, particularly regarding house-elf servitude and blood purity discrimination.",
+      "links": {
+        "wikipedia": "Systemic_racism"
+      }
+    },
+    "magical binding": {
+      "description": "An enchantment that magically constrains or compels an individual to perform specific actions or obey particular rules.",
+      "context": "Relevant to house-elf magical contracts and enslavement that Hermione works to understand and oppose."
+    },
+    "internalized oppression": {
+      "description": "The process by which individuals belonging to oppressed groups absorb and accept negative beliefs about themselves and their group.",
+      "context": "Exemplified in Hermione's observations of house-elves' contentment with servitude and her efforts to raise consciousness about their situation.",
+      "links": {
+        "wikipedia": "Internalized_oppression"
+      }
+    },
+    "emancipation discourse": {
+      "description": "Political and philosophical language centered on liberation, freedom, and the dismantling of oppressive systems.",
+      "context": "The framework through which Hermione advocates for house-elf rights and social reform throughout her activism."
+    },
+    "cognitive dissonance (house-elf)": {
+      "description": "A psychological state of mental tension arising from holding contradictory beliefs or witnessing contradictions between beliefs and reality.",
+      "context": "Describes the house-elves' mental state regarding their servitude and contentment, which Hermione recognizes and seeks to address.",
+      "links": {
+        "wikipedia": "Cognitive_dissonance"
+      }
+    },
+    "enforced contentment": {
+      "description": "A psychological or magical state in which individuals are compelled or conditioned to express satisfaction despite deprivation or mistreatment.",
+      "context": "The mechanism by which house-elves appear happy in servitude according to wizarding society, which Hermione challenges as false consciousness."
+    },
+    "knowledge-as-sanctuary": {
+      "description": "The use of learning, education, and intellectual engagement as a refuge from emotional distress or hostile environments.",
+      "context": "A key coping mechanism and defining trait of Hermione, who finds safety and purpose in education and intellectual pursuit."
+    },
+    "knowledge-as-currency": {
+      "description": "The concept that information and intellectual understanding function as valuable resources for gaining power, influence, or advantage in a society or conflict.",
+      "context": "Central to Hermione's character, as her academic excellence and mastery of magical theory provide her practical advantage in the fight against Voldemort and establish her social standing among peers."
+    },
+    "intuitive knowledge-embodiment": {
+      "description": "The integration of learned knowledge into instinctive action and understanding, where intellectual understanding becomes second nature through experience.",
+      "context": "Hermione demonstrates this through her ability to apply theoretical magical knowledge instantly in combat and crisis situations, particularly during the Battle of Hogwarts."
+    },
+    "experiential wisdom": {
+      "description": "Understanding and insight gained through direct lived experience rather than merely theoretical study or instruction.",
+      "context": "Hermione develops this through her journey with Harry and Ron, learning that knowledge from books must be tempered by real-world encounters with danger, morality, and human complexity."
+    },
+    "epistemic control": {
+      "description": "The power to determine, regulate, or monopolize what knowledge is known, believed, or accepted within a system or community.",
+      "context": "Hermione seeks epistemic control through her studies and information-gathering, attempting to understand the threats she faces and control the narrative of events, particularly regarding Horcruxes and Deathly Hallows."
+    },
+    "existential threat": {
+      "description": "A danger or force that threatens the fundamental existence, survival, or way of life of an individual or community.",
+      "context": "Voldemort's rise and the ensuing war represent an existential threat to Hermione's world, her loved ones, and the entire wizarding community, driving the central conflicts of her later years."
+    },
+    "collective resistance": {
+      "description": "Coordinated opposition and defiance by a group of people against an oppressive force, authority, or threat.",
+      "context": "Hermione actively participates in and helps organize collective resistance against Voldemort and Death Eaters, including her role in Dumbledore's Army and the final Battle of Hogwarts."
+    },
+    "psychological structure through systematic planning": {
+      "description": "A coping mechanism that provides emotional stability and a sense of agency by organizing thoughts, actions, and goals into logical, methodical systems.",
+      "context": "Hermione relies on research, list-making, planning, and systematic problem-solving as her primary means of managing anxiety and maintaining psychological resilience during the Horcrux hunt and war."
+    },
+    "small victories during hardship": {
+      "description": "Minor achievements, successes, or moments of progress experienced while enduring sustained difficulty, suffering, or adversity.",
+      "context": "Throughout the Horcrux quest, Hermione finds psychological sustenance in small triumphs\u2014discovering information, destroying objects, protecting Harry and Ron\u2014that provide hope amid the overwhelming danger."
+    },
+    "Horcrux destruction quest": {
+      "description": "The central mission to locate and destroy Horcruxes, objects containing fragments of Voldemort's soul created to achieve immortality.",
+      "context": "This quest becomes Hermione's primary purpose during the final year, consuming her energy and focus as she researches, plans, and participates in the destruction of multiple Horcruxes with Harry and Ron.",
+      "links": {
+        "wikipedia": "Horcrux",
+        "wikidata": "Q1638331"
+      }
+    },
+    "Deathly Hallows knowledge": {
+      "description": "Understanding of the Deathly Hallows\u2014three legendary magical artifacts said to grant mastery over death\u2014including their history, properties, and significance.",
+      "context": "Hermione becomes the primary researcher into the Deathly Hallows mythology, providing crucial knowledge that shapes the final stages of the war and Harry's understanding of his destiny.",
+      "links": {
+        "wikipedia": "Deathly_Hallows",
+        "wikidata": "Q1159657"
+      }
+    },
+    "emotional exhaustion from hiding": {
+      "description": "Psychological and emotional depletion resulting from prolonged concealment, secrecy, fear of discovery, or inability to live openly.",
+      "context": "Hermione experiences severe emotional toll while on the run with Harry and Ron, hiding from Death Eaters, maintaining obliviousness with her parents, and living in constant danger without relief."
+    },
+    "hope-despair oscillation": {
+      "description": "A psychological pattern of alternating between optimism about future possibilities and overwhelming hopelessness about present circumstances.",
+      "context": "Hermione fluctuates between belief in their ability to succeed in the Horcrux quest and despair at the magnitude of the task, the losses of comrades, and the apparent inevitability of Voldemort's power."
+    },
+    "Muggle rationalism": {
+      "description": "An intellectual framework that prioritizes logic, empirical evidence, scientific method, and rational explanation over superstition or magical thinking.",
+      "context": "Hermione's Muggle heritage and rational worldview inform her approach to problem-solving and her skepticism toward magical superstition, creating tension between rational and magical epistemologies."
+    },
+    "external validation pressure": {
+      "description": "Psychological stress resulting from the need to meet others' expectations, gain approval, or prove one's worth through external measures of success and achievement.",
+      "context": "Hermione struggles with perfectionism and the pressure to prove herself as a capable wizard despite being Muggle-born, seeking constant external validation through academic achievement and usefulness."
+    },
+    "integrated identity": {
+      "description": "A unified sense of self that harmonizes previously conflicting aspects of personality, background, values, or social roles into a coherent whole.",
+      "context": "By the series' conclusion, Hermione develops an integrated identity that accepts her Muggle heritage, her role as a warrior against injustice, and her worth independent of academic achievement or external validation."
+    },
+    "rule of law": {
+      "description": "The principle that all individuals and institutions are accountable to and bound by the same legal framework rather than arbitrary authority.",
+      "context": "Hermione's advocacy for house-elf rights and her appeal to Hogwarts' institutional rules reflect her deep commitment to consistent, fair legal structures rather than tradition-based governance."
+    },
+    "information access": {
+      "description": "The ability to obtain, understand, and utilize knowledge and data necessary for informed decision-making.",
+      "context": "Central to Hermione's character is her relentless pursuit of information through reading, research, and study; she uses superior knowledge as her primary advantage throughout her journey."
+    },
+    "threshold object": {
+      "description": "An entity or concept that serves as a boundary or gateway between different domains, communities, or states of understanding.",
+      "context": "Hermione functions as a threshold between the Muggle and magical worlds, navigating both and helping others understand cross-cultural magical/non-magical dynamics."
+    },
+    "institutional validation": {
+      "description": "Recognition, approval, and legitimacy granted by established organizations or formal authorities.",
+      "context": "Hermione seeks and respects institutional approval\u2014academic achievement, prefect status, organizational positions\u2014as markers of legitimate authority and moral standing."
+    },
+    "magical identity": {
+      "description": "One's sense of self and belonging within the magical world, encompassing status, heritage, and place within magical society.",
+      "context": "Hermione's muggle-born status creates internal conflict about her legitimacy and belonging in the magical world, shaping her need to prove her worth."
+    },
+    "internalized compliance": {
+      "description": "The adoption and enforcement of external rules and expectations as internal values and self-imposed standards.",
+      "context": "Hermione internalizes authority and institutional rules to the point of enforcing them on others, valuing obedience and rule-following as moral goods."
+    },
+    "organized institutional power": {
+      "description": "Structured authority exercised through formal hierarchies, bureaucracies, and established organizations.",
+      "context": "Hermione consistently aligns herself with institutional structures\u2014Hogwarts, the Ministry, later formal Resistance organizations\u2014believing legitimate power flows through proper channels."
+    },
+    "righteous anger": {
+      "description": "Moral outrage and passionate indignation directed at perceived injustice, often expressed through intense emotional response.",
+      "context": "Hermione's anger at house-elf slavery, Death Eater cruelty, and institutional corruption drives her activism, though sometimes complicating her relationships with less morally certain peers."
+    },
+    "athletic excellence": {
+      "description": "Superior physical capability, skill, and competitive achievement in sports and physical activities.",
+      "context": "While not a central trait, Hermione's academic excellence parallels athletic ambition; she maintains physical discipline and competitive achievement in her pursuits."
+    },
+    "romantic pursuit confidence gap": {
+      "description": "A disparity between one's confidence in intellectual or social domains versus romantic or intimate relationship-building.",
+      "context": "Despite her exceptional competence in most areas, Hermione shows uncertainty and hesitation in romantic contexts, particularly with Ron, displaying uncharacteristic self-doubt."
+    },
+    "compartmentalisation": {
+      "description": "The psychological practice of separating different aspects of one's life, emotions, or identity to manage conflicting values or stressors.",
+      "context": "Hermione compartmentalizes her anger, fear, and personal needs, maintaining academic focus and institutional loyalty while suppressing emotional processing."
+    },
+    "interpersonal conflict catalysis": {
+      "description": "The role or behavior of an individual that initiates, escalates, or becomes the focal point of conflict between others.",
+      "context": "Hermione's moral absolutism and enforcement of rules often catalyzes conflict between Harry and Ron, complicating friendship dynamics throughout the series."
+    },
+    "paternalism in activism": {
+      "description": "Advocacy efforts characterized by a superior or protective attitude toward those being helped, making decisions for rather than with affected communities.",
+      "context": "Hermione's house-elf rights campaign, while well-intentioned, proceeds without consulting house-elves themselves, exemplifying paternalistic rather than collaborative activism."
+    },
+    "epistemic humility": {
+      "description": "The recognition of the limits of one's own knowledge and the acknowledgment of uncertainty and fallibility in understanding.",
+      "context": "Hermione struggles with epistemic humility; her conviction in her knowledge and moral correctness often prevents her from acknowledging what she doesn't understand or might be wrong about."
+    },
+    "moral certainty vs. lived reality": {
+      "description": "The tension between absolute ethical principles and the messy, complex compromises required by practical circumstances and human relationships.",
+      "context": "Hermione's journey involves learning that moral clarity is insufficient\u2014that survival, loyalty, and protecting loved ones sometimes requires compromising her principles about honesty, rules, and justice."
+    },
+    "house-elf agency and preference": {
+      "description": "Philosophical concept examining whether enslaved or subordinated beings possess genuine autonomy, choice, and preferences within coercive systems.",
+      "context": "Central to Hermione's moral awakening and S.P.E.W. activism; she grapples with whether house-elves truly prefer servitude or are conditioned to accept it."
+    },
+    "S.P.E.W. campaign": {
+      "description": "Society for the Promotion of Elfish Welfare, Hermione's organization advocating for house-elf rights and labor reform in the Harry Potter universe.",
+      "context": "Defining expression of Hermione's social justice commitment; often dismissed by peers, it represents her willingness to champion unpopular causes.",
+      "links": {
+        "wikipedia": "Hermione_Granger#Character_development"
+      }
+    },
+    "emotional autonomy versus external validation": {
+      "description": "Psychological tension between developing self-directed emotional agency and seeking approval or affirmation from external sources.",
+      "context": "Core conflict in Hermione's character arc; she must balance her need for recognition with developing genuine self-confidence independent of others' judgment."
+    },
+    "delayed emotional self-awareness": {
+      "description": "Psychological state in which intellectual development outpaces emotional maturity, creating gaps in self-understanding despite cognitive sophistication.",
+      "context": "Describes Hermione's tendency to excel academically while struggling to recognize or process her own emotional needs and motivations."
+    },
+    "defensive excellence": {
+      "description": "Strategy of using achievement, competence, and intellectual superiority as protective mechanisms against vulnerability or social rejection.",
+      "context": "Hermione's primary coping mechanism throughout her school years; academic success becomes both shield and identity."
+    },
+    "systemic futility recognition": {
+      "description": "Psychological state of acknowledging that individual effort cannot overcome structural problems or systemic injustice.",
+      "context": "Hermione's realization regarding house-elf liberation and broader institutional resistance; confronting limits of her influence despite her competence."
+    },
+    "structural resistance": {
+      "description": "Opposition and barriers embedded within institutions and systems that prevent or undermine change, independent of individual resistance.",
+      "context": "What Hermione encounters when advocating for house-elf rights; illustrates how systemic forces transcend individual agency."
+    },
+    "narrative closure": {
+      "description": "Literary and psychological concept of resolution or ending to a story, character arc, or psychological conflict.",
+      "context": "Relevant to how Hermione's character development concludes within the canonical series and how that affects interpretation of her story."
+    },
+    "dual ontological status": {
+      "description": "Philosophical concept of entities possessing two simultaneous modes of being or existence with different properties and implications.",
+      "context": "Applies to Hermione as both a canonical character within literary universe and a cultural figure interpreted across diverse fan communities."
+    },
+    "shared epistemic anchor": {
+      "description": "Common reference point or agreed-upon basis of knowledge that allows communication and mutual understanding between different parties.",
+      "context": "The original Harry Potter books serve as shared epistemic anchor for all Hermione interpretations, providing common textual foundation."
+    },
+    "narrative control diffusion": {
+      "description": "Process by which interpretation and meaning-making of a character or story disperses across multiple voices, reducing single-author authority.",
+      "context": "Post-publication, Hermione's character meaning fragments across fan interpretations, adaptations, and critical readings beyond Rowling's direct control."
+    },
+    "category confusion in knowledge extraction": {
+      "description": "Epistemological problem arising when attempting to derive one type of knowledge or meaning from a source not designed to provide it.",
+      "context": "Occurs when interpreters extract psychological or social realism from Hermione as though she were documentary rather than fictional character."
+    },
+    "1997-2007 canonical authority establishment phase": {
+      "description": "Historical period during which the original Harry Potter book series was published, establishing primary textual authority for the character.",
+      "context": "Decade when Hermione's character was actively defined by Rowling through seven novels; period of canonical formation and narrative control.",
+      "links": {
+        "wikipedia": "Harry_Potter#Publication_history"
+      }
+    },
+    "2007-2024 post-completion diffusion phase": {
+      "description": "Historical period following completion of the main Harry Potter series, characterized by dispersal of interpretive authority across adaptations and communities.",
+      "context": "Era in which Hermione's meaning fragments across films, stage plays, fan works, and critical interpretations; post-canonical proliferation."
+    },
+    "emotional regulation through intellectualization": {
+      "description": "Defense mechanism of processing emotional experiences by converting them into intellectual frameworks, analysis, or problem-solving rather than experiencing feelings directly.",
+      "context": "Hermione's characteristic coping pattern; she approaches emotional crises through research, planning, and logical analysis rather than emotional expression."
+    },
+    "library retreat pattern": {
+      "description": "A behavioral tendency to withdraw to libraries or private study spaces as a coping mechanism during stress or crisis.",
+      "context": "Hermione's repeated use of the Hogwarts library as a refuge for research, planning, and emotional processing throughout her school years and during the wizarding war."
+    },
+    "illusion of control through texts": {
+      "description": "A psychological mechanism wherein individuals gain a sense of agency and mastery by studying, organizing, or controlling informational resources.",
+      "context": "Hermione's reliance on books and research as a way to manage anxiety and exert control over unpredictable and dangerous situations she encountered."
+    },
+    "underground resistance leadership through enablement": {
+      "description": "A leadership approach that influences and coordinates resistance activities by empowering others rather than through direct authority or command.",
+      "context": "Hermione's role in Dumbledore's Army and the Order of the Phoenix, where she supported others' agency while strategically advancing resistance goals."
+    },
+    "truth-telling as defiant act": {
+      "description": "The use of honest speech or revelation as a form of political or personal resistance against oppressive systems.",
+      "context": "Hermione's public declarations against institutional injustice and her refusal to accept false narratives, particularly regarding blood purity and institutional corruption."
+    },
+    "information protection systems": {
+      "description": "Strategies and mechanisms designed to conceal, secure, or control access to sensitive knowledge and data.",
+      "context": "Hermione's creation and maintenance of protective enchantments, encrypted communication methods, and careful information management during the wizarding war."
+    },
+    "operational security anxiety management": {
+      "description": "Psychological strategies used to manage stress and fear arising from the need to maintain secrecy and security protocols in high-risk situations.",
+      "context": "Hermione's internal struggle to balance the demands of maintaining operational security in resistance activities while managing the anxiety these precautions generated."
+    },
+    "paradoxical resistance practice": {
+      "description": "Resistance strategies that employ contradictory methods or exist in tension with their stated goals, creating complexity in activist work.",
+      "context": "Hermione's simultaneous engagement with institutional systems (as a student, Ministry employee) while working against them, embodying the contradictions of resistance from within."
+    },
+    "Voldemort's return": {
+      "description": "The resurrection and re-emergence of Lord Voldemort as a active dark wizard threat in the Harry Potter narrative.",
+      "context": "The catalyzing event that transformed Hermione's academic concerns into urgent survival imperatives and activated her resistance work against dark forces.",
+      "links": {
+        "wikipedia": "Voldemort",
+        "wikidata": "Q712157"
+      }
+    },
+    "underground resistance network": {
+      "description": "A clandestine organizational structure coordinating opposition to an authoritarian or oppressive regime through cells, safe houses, and distributed leadership.",
+      "context": "The Order of the Phoenix and Dumbledore's Army, in which Hermione served as a core organizer, strategist, and participant in coordinated resistance against Voldemort and institutional corruption."
+    },
+    "naming the forbidden": {
+      "description": "The act of openly speaking about or acknowledging that which an oppressive system has declared unspeakable or taboo.",
+      "context": "Hermione's deliberate use of Voldemort's name despite widespread superstition and institutional prohibition, symbolizing her refusal to accept imposed silences."
+    },
+    "institutional silence": {
+      "description": "A system of suppression wherein institutions actively prevent, discourage, or deny the discussion of certain truths, harms, or realities.",
+      "context": "The Ministry of Magic and Hogwarts administration's deliberate concealment of Voldemort's return and institutional injustices, which Hermione actively fought to expose and dismantle."
+    }
+  }
+}

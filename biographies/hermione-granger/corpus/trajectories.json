@@ -1,0 +1,3682 @@
+{
+  "habituation": [
+    {
+      "stimulus": "hermione's parents",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "1979-1990 (early childhood)",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Hermione felt isolated and feared her magical abilities represented wrongness ra"
+        },
+        {
+          "period": "1991 (age 11)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "At age eleven, Hermione was too excited about entering the magical world to perc"
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione modified her parents' memories to protect them from the knowledge of he"
+        },
+        {
+          "period": "1998+ (post-Second Wizarding War)",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione chose Harry's mission and war over her safety and her parents' wellbein"
+        },
+        {
+          "period": "age 17",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1979-1990 (early childhood) \u2192 age 11-17 (Hogwarts years)"
+    },
+    {
+      "stimulus": "hogwarts",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1990 (age 11)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "A Hogwarts professor delivered the Hogwarts letter and explained that Hermione w"
+        },
+        {
+          "period": "1990-1991 (age 11-12)",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "1995",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Umbridge arrived at Hogwarts as the Ministry's enforcer against Dumbledore and s"
+        },
+        {
+          "period": "post-war (1998)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "age 11, September",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Hermione arrived at Hogwarts having extensively prepared through reading, using "
+        },
+        {
+          "period": "third year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione attempted to take every subject Hogwarts offered using a Time-Turner to"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "age 11, October",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Viktor Krum, a Bulgarian Quidditch star, asked Hermione to the Yule Ball after f"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1990 (age 11) \u2192 fourth year at Hogwarts"
+    },
+    {
+      "stimulus": "ron weasley",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 11, late 1991",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione demonstrated intellectual problem-solving by solving the logic puzzle g"
+        },
+        {
+          "period": "age 11, October 31st",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "novelty": "habituated",
+          "score": 0.15,
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "age 11, October",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "age 11, late 1991 \u2192 age 11, October"
+    },
+    {
+      "stimulus": "harry",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 11, late 1991",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione demonstrated intellectual problem-solving by solving the logic puzzle g"
+        },
+        {
+          "period": "1995",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "At the Ministry of Magic, Hermione followed Harry into a trap she had explicitly"
+        },
+        {
+          "period": "1995",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione voluntarily took a subordinate role in the DA, following Harry's instru"
+        },
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Hermione coordinated defenses and moved through Hogwarts castle with tactical aw"
+        },
+        {
+          "period": "1998",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione destroyed Hufflepuff's cup Horcrux in the Chamber of Secrets during the"
+        },
+        {
+          "period": "post-war (1998)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "fourth year at Hogwarts onwards",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Despite ridicule from peers, dismissal from Harry and Ron, and rejection from th"
+        },
+        {
+          "period": "age 11, October 31st",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        },
+        {
+          "period": "young adulthood to adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione Granger experienced moments when knowledge was not enough to prevent ha"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "habituated",
+          "score": 0.2,
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione chose Harry's mission and war over her safety and her parents' wellbein"
+        },
+        {
+          "period": "age 17",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Hermione chose to remain with Harry and continue the mission rather than pursue "
+        },
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Ron abandoned the group, driven by the locket Horcrux's influence combined with "
+        },
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ],
+      "direction": "habituating",
+      "span": "age 11, late 1991 \u2192 hiding period"
+    },
+    {
+      "stimulus": "the ministry of magic",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1995",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "At the Ministry of Magic, Hermione followed Harry into a trap she had explicitly"
+        },
+        {
+          "period": "1995",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Umbridge arrived at Hogwarts as the Ministry's enforcer against Dumbledore and s"
+        },
+        {
+          "period": "post-war (1998+)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione rose to a senior position in the Department of Magical Law Enforcement "
+        },
+        {
+          "period": "post-war (1998+)",
+          "novelty": "familiar",
+          "score": 0.35,
+          "text_preview": "Hermione worked in the Department for the Regulation and Control of Magical Crea"
+        },
+        {
+          "period": "third year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione attempted to take every subject Hogwarts offered using a Time-Turner to"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1995 \u2192 third year at Hogwarts"
+    },
+    {
+      "stimulus": "dumbledore",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1995",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Umbridge arrived at Hogwarts as the Ministry's enforcer against Dumbledore and s"
+        },
+        {
+          "period": "age 17",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1995 \u2192 end of sixth year at Hogwarts"
+    },
+    {
+      "stimulus": "ron",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.85,
+          "text_preview": "Hermione coordinated defenses and moved through Hogwarts castle with tactical aw"
+        },
+        {
+          "period": "1998",
+          "novelty": 0.3,
+          "score": 0.3,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione destroyed Hufflepuff's cup Horcrux in the Chamber of Secrets during the"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "post-war (1998)",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "fourth year at Hogwarts onwards",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Despite ridicule from peers, dismissal from Harry and Ron, and rejection from th"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "habituated",
+          "score": 0.2,
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.65,
+          "text_preview": "Hermione chose to remain with Harry and continue the mission rather than pursue "
+        },
+        {
+          "period": "adolescence-adulthood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "period": "adolescence",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Ron abandoned the group, driven by the locket Horcrux's influence combined with "
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        },
+        {
+          "period": "hiding period",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ],
+      "direction": "habituating",
+      "span": "1997-1998 \u2192 hiding period"
+    },
+    {
+      "stimulus": "bellatrix lestrange",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 1.0,
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1997-1998 onwards",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        },
+        {
+          "period": "1997-1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        }
+      ],
+      "direction": "fluctuating",
+      "span": "1997-1998 \u2192 1997-1998"
+    },
+    {
+      "stimulus": "tonks",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1998",
+          "novelty": 0.3,
+          "score": 0.3,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1998 \u2192 1998"
+    },
+    {
+      "stimulus": "fred weasley",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1998",
+          "novelty": 0.3,
+          "score": 0.3,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1998 \u2192 1998"
+    },
+    {
+      "stimulus": "colin creevey",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1998",
+          "novelty": 0.3,
+          "score": 0.3,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1998 \u2192 1998"
+    },
+    {
+      "stimulus": "lupin",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "1998",
+          "novelty": 0.3,
+          "score": 0.3,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "novelty": "novel",
+          "score": 0.95,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "1998 \u2192 1998"
+    },
+    {
+      "stimulus": "harry potter",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adolescence-adulthood",
+          "novelty": "familiar",
+          "score": 0.15,
+          "text_preview": "Hermione accurately read Harry's emotional transparency \u2014 his guilt, impulsivene"
+        },
+        {
+          "period": "adulthood",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Hermione discovered that Dumbledore had been manipulating her and Harry \u2014 treati"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "adolescence-adulthood \u2192 adulthood"
+    },
+    {
+      "stimulus": "albus dumbledore",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "adulthood",
+          "novelty": "novel",
+          "score": 0.8,
+          "text_preview": "Hermione discovered that Dumbledore had been manipulating her and Harry \u2014 treati"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "novelty": "habituated",
+          "score": 0.05,
+          "text_preview": "Hermione trusted Dumbledore and McGonagall implicitly for years, extending faith"
+        }
+      ],
+      "direction": "habituating",
+      "span": "adulthood \u2192 adolescence-adulthood"
+    },
+    {
+      "stimulus": "blood prejudice",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "Hogwarts years",
+          "novelty": "novel",
+          "score": 0.75,
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        },
+        {
+          "period": "Hogwarts years",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione responded to blood prejudice by pursuing individual excellence \u2014 becomi"
+        }
+      ],
+      "direction": "habituating",
+      "span": "Hogwarts years \u2192 Hogwarts years"
+    },
+    {
+      "stimulus": "horcrux hunt",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "age 17",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "age 17",
+          "novelty": "novel",
+          "score": 0.9,
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        }
+      ],
+      "direction": "sensitizing",
+      "span": "age 17 \u2192 age 17"
+    },
+    {
+      "stimulus": "hermione",
+      "trajectory_type": "habituation",
+      "points": [
+        {
+          "period": "hiding period",
+          "novelty": "novel",
+          "score": 0.7,
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "childhood",
+          "novelty": "familiar",
+          "score": 0.3,
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        }
+      ],
+      "direction": "habituating",
+      "span": "hiding period \u2192 childhood"
+    }
+  ],
+  "defense_patterns": [
+    {
+      "defense_type": "intellectualization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 46,
+      "triggers": [
+        "need to process wartime experience and institutional complexity",
+        "Trauma of petrification and violation of her body",
+        "Grief and loss of control",
+        "Gendered domestic labor, unequal emotional burden",
+        "emotional pain of irreversible sacrifice",
+        "emotional frustration with Ron",
+        "emotional pain of rejection",
+        "emotional blow of prejudice",
+        "Dobby's death; need to process loss",
+        "acute physical pain and threat of losing control",
+        "Moral conflict about abandoning parents",
+        "attack on identity and blood status",
+        "emotional misunderstandings with Ron that logic cannot solve",
+        "injustice and moral outrage",
+        "public humiliation and identity attack",
+        "Emotional pain of the act",
+        "Ron's emotional accusation and his failure to articulate his own feelings",
+        "emotional weight of the choice and its consequences",
+        "shame and fear arising from confrontation with her compulsive learning",
+        "Emotional pain from systemic marginalization and survival threats",
+        "Potential social isolation or ridicule for championing an unpopular cause",
+        "social rejection and feelings of unworthiness",
+        "impending war, uncontrollable fear",
+        "Psychological threat of not belonging; social anxiety about being found out",
+        "Dumbledore's murder; grief and shock",
+        "physical trauma",
+        "impending threat and uncertainty",
+        "emotional overwhelm",
+        "social rejection, emotional pain, fear of inadequacy",
+        "War-induced chaos and loss of control",
+        "acute emotional pain from loss",
+        "Dumbledore's death, overwhelming grief and fear",
+        "underlying fear of rejection and not belonging",
+        "fear of social exposure and belonging uncertainty",
+        "emotional mismatch with Ron; inability to predict or understand his behavior through her own verbal-emotional framework",
+        "Discomfort at subordinating herself to Harry's authority despite her superior theoretical knowledge",
+        "fear of being fundamentally broken and isolated",
+        "Ron's departure and her misreading of its causes",
+        "emotional distress from knowledge being insufficient",
+        "The need to frame the kiss as an inevitable response to extremity rather than a free choice",
+        "moral distress at systemic injustice",
+        "discomfort at being reduced and misnamed",
+        "need to process grief cognitively rather than emotionally",
+        "emotional threat to core identity",
+        "anxiety, confusion, emotional pain, questions about belonging"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.72,
+      "span": "1979-1990 (early childhood) \u2192 hiding period",
+      "instances": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "strength": 0.75,
+          "trigger": "fear of being fundamentally broken and isolated",
+          "protected_from": "overwhelming shame and social anxiety",
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "1990 (age 11)",
+          "strength": 0.8,
+          "trigger": "fear of social exposure and belonging uncertainty",
+          "protected_from": "emotional vulnerability, acknowledgment of need for affiliation",
+          "text_preview": "A Hogwarts professor delivered the Hogwarts letter and explained that Hermione w"
+        },
+        {
+          "period": "1990-1991 (age 11-12)",
+          "strength": 0.8,
+          "trigger": "Psychological threat of not belonging; social anxiety about being found out",
+          "protected_from": "Direct emotional experience of fear and shame; vulnerability and dependence on others' acceptance",
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "1992-1993",
+          "strength": 0.75,
+          "trigger": "Trauma of petrification and violation of her body",
+          "protected_from": "Raw fear and feelings of vulnerability; allows her to frame survival in terms of knowledge accumulation rather than powerlessness",
+          "text_preview": "Following her petrification and revival, Hermione began studying with a defensiv"
+        },
+        {
+          "period": "1992-1993",
+          "strength": 0.7,
+          "trigger": "public humiliation and identity attack",
+          "protected_from": "overwhelming shame and fear by focusing on systemic analysis rather than emotional processing",
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        },
+        {
+          "period": "1995",
+          "strength": 0.75,
+          "trigger": "emotional threat to core identity",
+          "protected_from": "vulnerability and uncertainty about epistemic foundations",
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        },
+        {
+          "period": "1995",
+          "strength": 0.6,
+          "trigger": "Discomfort at subordinating herself to Harry's authority despite her superior theoretical knowledge",
+          "protected_from": "Narcissistic injury and threatened sense of self-worth as the 'smartest' member of the group",
+          "text_preview": "Hermione voluntarily took a subordinate role in the DA, following Harry's instru"
+        },
+        {
+          "period": "1997-1998",
+          "strength": 0.4,
+          "trigger": "Dobby's death; need to process loss",
+          "protected_from": "overwhelming emotional pain by focusing on the meaning and nobility of Dobby's sacrifice",
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "strength": 0.65,
+          "trigger": "Emotional pain of the act",
+          "protected_from": "Full affective experience of abandoning her parents by framing it as a rational sacrifice for a just cause",
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "1997-1998 onwards",
+          "strength": 0.5,
+          "trigger": "physical trauma",
+          "protected_from": "overwhelming affect; allows framing as political evidence rather than pure suffering",
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        },
+        {
+          "period": "1997-1998",
+          "strength": 0.75,
+          "trigger": "acute physical pain and threat of losing control",
+          "protected_from": "awareness of helplessness, terror, dissociation from body",
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1998+ (post-Second Wizarding War)",
+          "strength": 0.7,
+          "trigger": "emotional pain of irreversible sacrifice",
+          "protected_from": "overwhelming grief about what was lost and cannot be recovered",
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        },
+        {
+          "period": "1998",
+          "strength": 0.5,
+          "trigger": "The need to frame the kiss as an inevitable response to extremity rather than a free choice",
+          "protected_from": "Responsibility for her own emotional restraint; the possibility that she could have chosen differently in stable conditions",
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "1998",
+          "strength": 0.75,
+          "trigger": "need to process grief cognitively rather than emotionally",
+          "protected_from": "full emotional immersion in loss",
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "strength": 0.6,
+          "trigger": "Grief and loss of control",
+          "protected_from": "Raw emotional pain; vulnerability",
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "post-war (1998)",
+          "strength": 0.75,
+          "trigger": "War-induced chaos and loss of control",
+          "protected_from": "Overwhelming anxiety about disorder and uncontrollability; possible trauma responses",
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "post-war (1998+)",
+          "strength": 0.6,
+          "trigger": "need to process wartime experience and institutional complexity",
+          "protected_from": "emotional reprocessing of trauma, ambivalence about the cost of her choices during war",
+          "text_preview": "Hermione rose to a senior position in the Department of Magical Law Enforcement "
+        },
+        {
+          "period": "age 11",
+          "strength": 0.9,
+          "trigger": "social rejection, emotional pain, fear of inadequacy",
+          "protected_from": "awareness of helplessness, uncontrollable hurt, the reality that intelligence alone does not guarantee belonging",
+          "text_preview": "From her first year onwards, Hermione responded to social rejection by studying "
+        },
+        {
+          "period": "young adulthood to adulthood",
+          "strength": 0.8,
+          "trigger": "emotional distress from knowledge being insufficient",
+          "protected_from": "direct experience of helplessness and grief",
+          "text_preview": "Hermione Granger experienced moments when knowledge was not enough to prevent ha"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.85,
+          "trigger": "Emotional pain from systemic marginalization and survival threats",
+          "protected_from": "Direct emotional experience of trauma and injustice",
+          "text_preview": "Hermione Granger harbored deep fears of failure and inadequacy beneath her compe"
+        },
+        {
+          "period": "young adulthood",
+          "strength": 0.7,
+          "trigger": "discomfort at being reduced and misnamed",
+          "protected_from": "emotional pain of chronic misrecognition and the futility of expecting others to understand her complexity",
+          "text_preview": "Hermione Granger received the compliment of being 'the brightest witch of her ag"
+        },
+        {
+          "period": "third year at Hogwarts",
+          "strength": 0.6,
+          "trigger": "shame and fear arising from confrontation with her compulsive learning",
+          "protected_from": "raw emotional pain of recognizing her core coping strategy is flawed",
+          "text_preview": "Hermione abandoned Divination\u2014the first course she had ever quit\u2014which forced he"
+        },
+        {
+          "period": "age 11, September",
+          "strength": 0.85,
+          "trigger": "underlying fear of rejection and not belonging",
+          "protected_from": "awareness of her social isolation and emotional vulnerability",
+          "text_preview": "Hermione arrived at Hogwarts having extensively prepared through reading, using "
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.75,
+          "trigger": "Gendered domestic labor, unequal emotional burden",
+          "protected_from": "Resentment about gendered role expectations and unfair distribution of emotional labor. Rationalizing it as necessity ('survival leaves no room for politics') avoids confronting injustice.",
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.7,
+          "trigger": "emotional overwhelm",
+          "protected_from": "full conscious experience of grief and loss",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "ages 14-17",
+          "strength": 0.7,
+          "trigger": "injustice and moral outrage",
+          "protected_from": "sitting with raw emotion; instead converts to research, organization, planning, and logical argumentation",
+          "text_preview": "Hermione channeled her anger at injustice into founding and leading S.P.E.W., tr"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.75,
+          "trigger": "Moral conflict about abandoning parents",
+          "protected_from": "Raw emotional guilt by reasoning through the logical necessity of the choice",
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.85,
+          "trigger": "moral distress at systemic injustice",
+          "protected_from": "powerlessness and despair at her ineffectiveness",
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.9,
+          "trigger": "anxiety, confusion, emotional pain, questions about belonging",
+          "protected_from": "awareness of vulnerability, fear of being fundamentally unacceptable, recognition that some problems cannot be solved",
+          "text_preview": "Hermione established a pattern of managing anxiety and confusion by retreating t"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.7,
+          "trigger": "attack on identity and blood status",
+          "protected_from": "overwhelming shame; reframes prejudice as a logical problem to solve through evidence and argument",
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.55,
+          "trigger": "emotional frustration with Ron",
+          "protected_from": "direct experience of longing and hurt; reframing as a problem to be solved intellectually rather than a feeling to be lived",
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.75,
+          "trigger": "emotional weight of the choice and its consequences",
+          "protected_from": "overwhelming affect, framing the choice as a logical problem to be solved rather than a tragedy to be mourned",
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.75,
+          "trigger": "Potential social isolation or ridicule for championing an unpopular cause",
+          "protected_from": "Emotional pain of rejection; framed through logical, airtight moral argument",
+          "text_preview": "Hermione founded S.P.E.W. based on her moral conviction that house-elf slavery w"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.7,
+          "trigger": "Ron's departure and her misreading of its causes",
+          "protected_from": "rage at her own inadequacy; anxiety about losing Ron; fear that emotion is incomprehensible",
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.95,
+          "trigger": "Dumbledore's death, overwhelming grief and fear",
+          "protected_from": "Direct emotional experience, vulnerability, helplessness",
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.7,
+          "trigger": "emotional blow of prejudice",
+          "protected_from": "direct experience of the injury; converts emotional pain into strategic problem-solving",
+          "text_preview": "Hermione responded to blood prejudice by pursuing individual excellence \u2014 becomi"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "strength": 0.7,
+          "trigger": "impending threat and uncertainty",
+          "protected_from": "overwhelming anxiety about personal safety and helplessness",
+          "text_preview": "Hermione secretly began preparing for war by practicing defensive spells beyond "
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "strength": 0.7,
+          "trigger": "impending war, uncontrollable fear",
+          "protected_from": "overwhelming anxiety by converting it into task planning and skill acquisition",
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.85,
+          "trigger": "acute emotional pain from loss",
+          "protected_from": "direct confrontation with unprocessed trauma and grief",
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.85,
+          "trigger": "emotional misunderstandings with Ron that logic cannot solve",
+          "protected_from": "awareness that emotion, not reason, drives human connection",
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.85,
+          "trigger": "social rejection and feelings of unworthiness",
+          "protected_from": "awareness that intelligence alone cannot purchase belonging",
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.7,
+          "trigger": "emotional pain of rejection",
+          "protected_from": "full awareness of the depth of her loneliness and the inadequacy of her strategy",
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.7,
+          "trigger": "Ron's emotional accusation and his failure to articulate his own feelings",
+          "protected_from": "recognition that her superior cognitive understanding cannot solve emotional/relational problems",
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.6,
+          "trigger": "emotional mismatch with Ron; inability to predict or understand his behavior through her own verbal-emotional framework",
+          "protected_from": "recognition that her superior verbal facility does not grant her superior understanding of human nature",
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "strength": 0.85,
+          "trigger": "Dumbledore's murder; grief and shock",
+          "protected_from": "overwhelming despair, paralysis, helplessness",
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.4,
+          "trigger": "emotional overwhelm",
+          "protected_from": "raw affect of abandonment; the magnitude of her fear",
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ]
+    },
+    {
+      "defense_type": "displacement",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 9,
+      "triggers": [
+        "rage at her own vulnerability",
+        "inability to process romantic rejection from Ron",
+        "frustration at Ron's emotional inarticulation",
+        "Ron's weeks-long absence during crisis",
+        "Grief at Dumbledore's death",
+        "unacknowledged romantic attachment to Ron",
+        "despair over Horcrux poisoning",
+        "inability to control or understand involuntary magic",
+        "anger at peers for rejection"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.63,
+      "span": "1979-1990 (early childhood) \u2192 hiding period",
+      "instances": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "strength": 0.6,
+          "trigger": "inability to control or understand involuntary magic",
+          "protected_from": "rage at helplessness, redirected into perfectionism and control-seeking through knowledge",
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "age 11",
+          "strength": 0.6,
+          "trigger": "anger at peers for rejection",
+          "protected_from": "direct confrontation of social wound; redirected into focused academic effort",
+          "text_preview": "From her first year onwards, Hermione responded to social rejection by studying "
+        },
+        {
+          "period": "young adulthood to adulthood",
+          "strength": 0.6,
+          "trigger": "rage at her own vulnerability",
+          "protected_from": "acknowledgment that she cannot control all outcomes",
+          "text_preview": "Hermione Granger experienced moments when knowledge was not enough to prevent ha"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.65,
+          "trigger": "frustration at Ron's emotional inarticulation",
+          "protected_from": "recognition that the real problem is her own inability to voice her desire",
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.6,
+          "trigger": "Grief at Dumbledore's death",
+          "protected_from": "Sitting with loss; instead channels energy into the Horcrux hunt (legitimate but emotionally distant)",
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "strength": 0.8,
+          "trigger": "unacknowledged romantic attachment to Ron",
+          "protected_from": "conscious awareness of her own feelings and vulnerability",
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.65,
+          "trigger": "despair over Horcrux poisoning",
+          "protected_from": "rage at the Horcrux itself, redirected to jealousy of Harry",
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.4,
+          "trigger": "inability to process romantic rejection from Ron",
+          "protected_from": "direct awareness of heartbreak; channels into activism (S.P.E.W.) in the same year",
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.8,
+          "trigger": "Ron's weeks-long absence during crisis",
+          "protected_from": "overwhelming fear, grief, and the realization that she is not safe even with him present",
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ]
+    },
+    {
+      "defense_type": "sublimation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 43,
+      "triggers": [
+        "grief energy channeled into continued war effort and strategic thinking",
+        "grief and guilt over the sacrifice",
+        "anxiety about acceptance",
+        "social rejection by Ron and Harry hours before the troll",
+        "early perfectionism and fear of error",
+        "Need to restore psychological safety and order after the war",
+        "Moral horror at her own capability and the permanent severance from her parents",
+        "parental erasure, permanent loss, grief",
+        "Years of suppressed romantic desire and the impossibility of expressing it in controlled conditions",
+        "Fred's death and overwhelming grief",
+        "fear of loss and overwhelming grief about casualties",
+        "wartime trauma, psychological chaos introduced by war, need to contain disorder",
+        "social pain and isolation",
+        "Fear of being the wrong kind of witch; existential anxiety about belonging",
+        "Deep fear of inadequacy and failure",
+        "rage at injustice, fear of being unworthy, grief at exclusion",
+        "Grief, rage at injustice, fear of inadequacy",
+        "fear of inadequacy and unprocessed trauma from near-death moments",
+        "shame and rage at being labeled inferior",
+        "inability to undo the existential choice",
+        "fear of being found out as a Muggle-born witch",
+        "Grief and fear about parental safety",
+        "frustration with inadequate language and reductive characterization",
+        "devastation at permanent loss of mother's recognition",
+        "internal conflict and despair",
+        "emotional fear and uncertainty about the battle's outcome",
+        "rage and fear in response to torture",
+        "anger at the systematic injustice of house-elf slavery and societal indifference",
+        "violent scarring and attempt to dehumanize via epithet",
+        "private psychological cost of achievement",
+        "anxiety about acceptance and social difference",
+        "loss of wartime urgency and clear moral purpose",
+        "Fear of being attacked for her blood status; awareness of powerlessness against prejudice",
+        "Existential threat of war, identity loss, emotional chaos with Ron",
+        "Moral outrage at elf suffering and her powerlessness to immediately abolish slavery",
+        "visceral harm from being called 'Mudblood' and existential threat of blood prejudice",
+        "social rejection and isolation",
+        "fear of powerlessness in the face of coming conflict",
+        "social rejection and isolation in early October",
+        "grief and rage at Snape's betrayal",
+        "fear of being exposed as an ignorant Muggle-born; anxiety about belonging",
+        "social isolation and fear of wrongness",
+        "dread of approaching conflict"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.71,
+      "span": "1979-1990 (early childhood) \u2192 end of sixth year at Hogwarts",
+      "instances": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "strength": 0.7,
+          "trigger": "social isolation and fear of wrongness",
+          "protected_from": "despair, channeled into obsessive reading and academic achievement",
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "1990 (age 11)",
+          "strength": 0.85,
+          "trigger": "fear of being exposed as an ignorant Muggle-born; anxiety about belonging",
+          "protected_from": "rage at having been isolated, shame about her difference, terror of rejection once in the magical world",
+          "text_preview": "A Hogwarts professor delivered the Hogwarts letter and explained that Hermione w"
+        },
+        {
+          "period": "1990-1991 (age 11-12)",
+          "strength": 0.85,
+          "trigger": "Fear of being the wrong kind of witch; existential anxiety about belonging",
+          "protected_from": "Raw shame about being Muggleborn; terror of rejection and exposure; helplessness in the face of a world she did not choose to be part of",
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "1991 (age 11)",
+          "strength": 0.8,
+          "trigger": "fear of being found out as a Muggle-born witch",
+          "protected_from": "vulnerability, inadequacy, potential rejection by magical peers",
+          "text_preview": "At age eleven, Hermione was too excited about entering the magical world to perc"
+        },
+        {
+          "period": "age 11, late 1991",
+          "strength": 0.6,
+          "trigger": "social rejection and isolation in early October",
+          "protected_from": "despair about her social worth by channeling anxiety into study and intellectual achievement",
+          "text_preview": "Hermione demonstrated intellectual problem-solving by solving the logic puzzle g"
+        },
+        {
+          "period": "1992-1993",
+          "strength": 0.85,
+          "trigger": "Fear of being attacked for her blood status; awareness of powerlessness against prejudice",
+          "protected_from": "Rage at injustice, despair about her unchangeable circumstances, acknowledgment that effort may be futile",
+          "text_preview": "Following her petrification and revival, Hermione began studying with a defensiv"
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "strength": 0.7,
+          "trigger": "Moral horror at her own capability and the permanent severance from her parents",
+          "protected_from": "Unbearable guilt and self-hatred by channeling the burden into continued commitment to the war effort and moral vigilance",
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "1997-1998 onwards",
+          "strength": 0.8,
+          "trigger": "violent scarring and attempt to dehumanize via epithet",
+          "protected_from": "despair, rage at powerlessness, internalization of the dehumanizing label",
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        },
+        {
+          "period": "1997-1998",
+          "strength": 0.7,
+          "trigger": "rage and fear in response to torture",
+          "protected_from": "loss of control; channels emotional energy into resistance and lying",
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1998+ (post-Second Wizarding War)",
+          "strength": 0.6,
+          "trigger": "inability to undo the existential choice",
+          "protected_from": "despair about personal agency and the permanence of consequence",
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        },
+        {
+          "period": "1998",
+          "strength": 0.6,
+          "trigger": "Years of suppressed romantic desire and the impossibility of expressing it in controlled conditions",
+          "protected_from": "Awareness of her own emotional need and vulnerability; recognition that she has been held hostage by her own defenses",
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "1998",
+          "strength": 0.75,
+          "trigger": "fear of loss and overwhelming grief about casualties",
+          "protected_from": "overwhelming affect that would paralyze tactical function; grief deferred until after battle",
+          "text_preview": "Hermione coordinated defenses and moved through Hogwarts castle with tactical aw"
+        },
+        {
+          "period": "1998",
+          "strength": 0.6,
+          "trigger": "grief energy channeled into continued war effort and strategic thinking",
+          "protected_from": "despair and psychological collapse",
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "strength": 0.7,
+          "trigger": "emotional fear and uncertainty about the battle's outcome",
+          "protected_from": "overwhelming anxiety about potential death and loss",
+          "text_preview": "Hermione destroyed Hufflepuff's cup Horcrux in the Chamber of Secrets during the"
+        },
+        {
+          "period": "1998",
+          "strength": 0.7,
+          "trigger": "Fred's death and overwhelming grief",
+          "protected_from": "Disintegration; complete emotional collapse; helplessness in the face of loss",
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "post-war (1998)",
+          "strength": 0.65,
+          "trigger": "Need to restore psychological safety and order after the war",
+          "protected_from": "Direct confrontation with grief, fear, and the reality of ongoing danger",
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "post-war (1998+)",
+          "strength": 0.75,
+          "trigger": "wartime trauma, psychological chaos introduced by war, need to contain disorder",
+          "protected_from": "overwhelming sense of powerlessness during war, anxiety about societal collapse, fear of inner disorder",
+          "text_preview": "Hermione rose to a senior position in the Department of Magical Law Enforcement "
+        },
+        {
+          "period": "post-war (1998+)",
+          "strength": 0.65,
+          "trigger": "loss of wartime urgency and clear moral purpose",
+          "protected_from": "emptiness or purposelessness in peace; channels activist energy into policy work",
+          "text_preview": "Hermione worked in the Department for the Regulation and Control of Magical Crea"
+        },
+        {
+          "period": "age 11, October 31st",
+          "strength": 0.4,
+          "trigger": "social rejection by Ron and Harry hours before the troll",
+          "protected_from": "despair at failed belonging strategy; redirected into actionable self-sacrifice",
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "age 11",
+          "strength": 0.85,
+          "trigger": "rage at injustice, fear of being unworthy, grief at exclusion",
+          "protected_from": "despair, rage, acknowledgment that achievement cannot solve all problems",
+          "text_preview": "From her first year onwards, Hermione responded to social rejection by studying "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.65,
+          "trigger": "private psychological cost of achievement",
+          "protected_from": "despair, sense of unfairness in the burden of proof, isolation",
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        },
+        {
+          "period": "young adulthood to adulthood",
+          "strength": 0.85,
+          "trigger": "fear of inadequacy and unprocessed trauma from near-death moments",
+          "protected_from": "overwhelming anxiety about vulnerability and limits of control",
+          "text_preview": "Hermione Granger experienced moments when knowledge was not enough to prevent ha"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.9,
+          "trigger": "Deep fear of inadequacy and failure",
+          "protected_from": "Awareness of uncontrollable danger, mortality, and the limits of knowledge",
+          "text_preview": "Hermione Granger harbored deep fears of failure and inadequacy beneath her compe"
+        },
+        {
+          "period": "young adulthood",
+          "strength": 0.6,
+          "trigger": "frustration with inadequate language and reductive characterization",
+          "protected_from": "rage at systemic gender biases; converts the frustration into drive to prove the inadequacy of the categories themselves",
+          "text_preview": "Hermione Granger received the compliment of being 'the brightest witch of her ag"
+        },
+        {
+          "period": "age 11, September",
+          "strength": 0.75,
+          "trigger": "anxiety about acceptance",
+          "protected_from": "direct confrontation with peer rejection by channelling energy into academic excellence",
+          "text_preview": "Hermione arrived at Hogwarts having extensively prepared through reading, using "
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.85,
+          "trigger": "Existential threat of war, identity loss, emotional chaos with Ron",
+          "protected_from": "Despair, vulnerability, grief, rage at her circumstances. Converting emotional turbulence into intellectual work and logistical mastery preserves functional selfhood.",
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.6,
+          "trigger": "devastation at permanent loss of mother's recognition",
+          "protected_from": "rage at the necessity of the act and despair at the irreversibility",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "ages 14-17",
+          "strength": 0.85,
+          "trigger": "anger at the systematic injustice of house-elf slavery and societal indifference",
+          "protected_from": "direct emotional acknowledgment of her own powerlessness, her rage at systemic evil, the helplessness of witnessing injustice she cannot immediately fix",
+          "text_preview": "Hermione channeled her anger at injustice into founding and leading S.P.E.W., tr"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.8,
+          "trigger": "Grief and fear about parental safety",
+          "protected_from": "Emotional paralysis by channeling emotional energy into magical work and war effort",
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.4,
+          "trigger": "early perfectionism and fear of error",
+          "protected_from": "vulnerability and shame around fallibility",
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.75,
+          "trigger": "social rejection and isolation",
+          "protected_from": "emotional pain of peer dismissal",
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.75,
+          "trigger": "anxiety about acceptance and social difference",
+          "protected_from": "direct awareness of emotional need for connection and fear of rejection",
+          "text_preview": "Hermione established a pattern of managing anxiety and confusion by retreating t"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.8,
+          "trigger": "shame and rage at being labeled inferior",
+          "protected_from": "powerlessness and internalized inferiority; channels emotions into academic achievement and institutional leadership",
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.7,
+          "trigger": "grief and guilt over the sacrifice",
+          "protected_from": "despair, channeling emotional pain into commitment to wizarding world causes and duties",
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.7,
+          "trigger": "Moral outrage at elf suffering and her powerlessness to immediately abolish slavery",
+          "protected_from": "Despair about systemic injustice; redirected into organizational and advocacy effort",
+          "text_preview": "Hermione founded S.P.E.W. based on her moral conviction that house-elf slavery w"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.8,
+          "trigger": "Grief, rage at injustice, fear of inadequacy",
+          "protected_from": "Despair, helplessness, acknowledgment of human limitation",
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.85,
+          "trigger": "visceral harm from being called 'Mudblood' and existential threat of blood prejudice",
+          "protected_from": "rage, helplessness, internalization of the prejudice",
+          "text_preview": "Hermione responded to blood prejudice by pursuing individual excellence \u2014 becomi"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "strength": 0.6,
+          "trigger": "fear of powerlessness in the face of coming conflict",
+          "protected_from": "despair and passive resignation",
+          "text_preview": "Hermione secretly began preparing for war by practicing defensive spells beyond "
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "strength": 0.6,
+          "trigger": "dread of approaching conflict",
+          "protected_from": "despair and helplessness by channeling anxiety into productive preparation",
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.9,
+          "trigger": "parental erasure, permanent loss, grief",
+          "protected_from": "overwhelming despair, helplessness, the existential terror of losing one's origins and identity",
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.75,
+          "trigger": "social pain and isolation",
+          "protected_from": "despair about fundamental unlovability",
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.4,
+          "trigger": "internal conflict and despair",
+          "protected_from": "total psychological collapse",
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "strength": 0.7,
+          "trigger": "grief and rage at Snape's betrayal",
+          "protected_from": "destructive emotional outburst; channelled into focused planning and action",
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ]
+    },
+    {
+      "defense_type": "reaction_formation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 4,
+      "triggers": [
+        "Underlying helplessness and dependence",
+        "fear of being ordinary or forgettable",
+        "Hostility toward inherited privilege (blood purity, inherited knowledge); resentment toward those who inherit what she must learn",
+        "unconscious relief at his return; fear of vulnerability"
+      ],
+      "strength_trend": "increasing",
+      "avg_strength": 0.66,
+      "span": "1990-1991 (age 11-12) \u2192 hiding period",
+      "instances": [
+        {
+          "period": "1990-1991 (age 11-12)",
+          "strength": 0.6,
+          "trigger": "Hostility toward inherited privilege (blood purity, inherited knowledge); resentment toward those who inherit what she must learn",
+          "protected_from": "Awareness of envy and inferiority; feelings of powerlessness relative to pure-blood wizards",
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.6,
+          "trigger": "Underlying helplessness and dependence",
+          "protected_from": "Awareness of her own limitations",
+          "text_preview": "Hermione Granger harbored deep fears of failure and inadequacy beneath her compe"
+        },
+        {
+          "period": "age 11, September",
+          "strength": 0.7,
+          "trigger": "fear of being ordinary or forgettable",
+          "protected_from": "recognition that superiority may be alienating rather than protective",
+          "text_preview": "Hermione arrived at Hogwarts having extensively prepared through reading, using "
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.75,
+          "trigger": "unconscious relief at his return; fear of vulnerability",
+          "protected_from": "acknowledging desperate need for him; dependence",
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ]
+    },
+    {
+      "defense_type": "compartmentalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 15,
+      "triggers": [
+        "contradiction between her trust in Ron and evidence of his 'betrayal'",
+        "irreconcilable conflict between her love for her parents and her choice to erase them",
+        "need to separate the torturer's demands from her own values",
+        "Contradiction between her identity as brilliant student and her status as target",
+        "Simultaneous need to grieve and to support Ron",
+        "need to continue functioning at school despite feeling rejected",
+        "Conflict between personal desire (rest, care, emotional reciprocity) and mission demands",
+        "tension between her observations of institutional failure and her need to trust authority",
+        "emotional loss combined with immediate crisis demand",
+        "need to function during wartime crisis",
+        "need to maintain tactical focus while aware of deaths around her (including Fred Weasley)",
+        "Need to maintain both her epistemic framework and her willingness to follow Harry",
+        "multiple losses occurring simultaneously during ongoing conflict",
+        "need to function in two incompatible worlds",
+        "need to maintain public competence and equality standing while experiencing private psychological distress"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.72,
+      "span": "1992-1993 \u2192 end of sixth year at Hogwarts",
+      "instances": [
+        {
+          "period": "1992-1993",
+          "strength": 0.6,
+          "trigger": "Contradiction between her identity as brilliant student and her status as target",
+          "protected_from": "Cognitive dissonance; allows her to maintain belief in knowledge while acknowledging its limitations",
+          "text_preview": "Following her petrification and revival, Hermione began studying with a defensiv"
+        },
+        {
+          "period": "1992-1993",
+          "strength": 0.6,
+          "trigger": "need to continue functioning at school despite feeling rejected",
+          "protected_from": "total psychological collapse by separating emotional experience from academic performance",
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        },
+        {
+          "period": "1995",
+          "strength": 0.65,
+          "trigger": "Need to maintain both her epistemic framework and her willingness to follow Harry",
+          "protected_from": "Cognitive dissonance from accepting that her way of knowing is not universal; allows her to believe in empiricism while trusting non-empirical knowledge in Luna",
+          "text_preview": "Hermione voluntarily took a subordinate role in the DA, following Harry's instru"
+        },
+        {
+          "period": "1997-1998",
+          "strength": 0.8,
+          "trigger": "need to separate the torturer's demands from her own values",
+          "protected_from": "moral contamination, internal conflict, compliance",
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1998",
+          "strength": 0.8,
+          "trigger": "need to maintain tactical focus while aware of deaths around her (including Fred Weasley)",
+          "protected_from": "emotional overwhelm that would interfere with coordination and decision-making",
+          "text_preview": "Hermione coordinated defenses and moved through Hogwarts castle with tactical aw"
+        },
+        {
+          "period": "1998",
+          "strength": 0.85,
+          "trigger": "multiple losses occurring simultaneously during ongoing conflict",
+          "protected_from": "overwhelming affect that would impair functioning",
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "strength": 0.8,
+          "trigger": "Simultaneous need to grieve and to support Ron",
+          "protected_from": "Paralysis; inability to function; conflict between emotional needs and practical demands",
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.75,
+          "trigger": "need to function in two incompatible worlds",
+          "protected_from": "cognitive dissonance from divided loyalty",
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.8,
+          "trigger": "need to maintain public competence and equality standing while experiencing private psychological distress",
+          "protected_from": "vulnerability, dependence on others, potential loss of standing if burden were known",
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.6,
+          "trigger": "Conflict between personal desire (rest, care, emotional reciprocity) and mission demands",
+          "protected_from": "Awareness of her own needs and exhaustion. Separating 'intellectual work that sustains me' from 'domestic labor that sustains others' allows her to function without full recognition of burnout.",
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.85,
+          "trigger": "irreconcilable conflict between her love for her parents and her choice to erase them",
+          "protected_from": "emotional disintegration from the contradiction",
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.6,
+          "trigger": "contradiction between her trust in Ron and evidence of his 'betrayal'",
+          "protected_from": "integration of competing beliefs about Ron's character and reliability",
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.6,
+          "trigger": "tension between her observations of institutional failure and her need to trust authority",
+          "protected_from": "cognitive dissonance between experience and model; loss of sense of safety and order",
+          "text_preview": "Hermione trusted Dumbledore and McGonagall implicitly for years, extending faith"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.75,
+          "trigger": "need to function during wartime crisis",
+          "protected_from": "emotional flooding that would impair strategic thinking",
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "strength": 0.8,
+          "trigger": "emotional loss combined with immediate crisis demand",
+          "protected_from": "emotional flooding; loss of focus on survival",
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ]
+    },
+    {
+      "defense_type": "rationalization",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 12,
+      "triggers": [
+        "knowledge that the spell was necessary for protection",
+        "punishment behavior toward Ron",
+        "Luna's non-empirical claims gain social acceptance",
+        "repeated misreadings of Ron's behavior",
+        "need to maintain self-esteem after public judgment",
+        "decision to abandon the group",
+        "need to justify quitting Divination (a course she would normally complete)",
+        "disconfirming evidence about institutional trustworthiness (signs of Dumbledore's manipulation)",
+        "growing distance from parents as crises accumulate",
+        "guilt about deliberately severing her parents from knowledge and agency",
+        "Ron's emotional obtuseness (as she perceives it)",
+        "tension between wartime activism and peacetime institutionalism"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.65,
+      "span": "1995 \u2192 childhood",
+      "instances": [
+        {
+          "period": "1995",
+          "strength": 0.7,
+          "trigger": "Luna's non-empirical claims gain social acceptance",
+          "protected_from": "recognition that empiricism may be incomplete",
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        },
+        {
+          "period": "post-war (1998+)",
+          "strength": 0.6,
+          "trigger": "tension between wartime activism and peacetime institutionalism",
+          "protected_from": "discomfort that she may have been absorbed into the system she once fought",
+          "text_preview": "Hermione worked in the Department for the Regulation and Control of Magical Crea"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.7,
+          "trigger": "growing distance from parents as crises accumulate",
+          "protected_from": "guilt about abandoning parental values and world",
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        },
+        {
+          "period": "third year at Hogwarts",
+          "strength": 0.5,
+          "trigger": "need to justify quitting Divination (a course she would normally complete)",
+          "protected_from": "guilt about not finishing or admitting that she is 'quitting' rather than 'choosing'",
+          "text_preview": "Hermione abandoned Divination\u2014the first course she had ever quit\u2014which forced he"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.65,
+          "trigger": "knowledge that the spell was necessary for protection",
+          "protected_from": "guilt at harming her parents, even for their protection",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.6,
+          "trigger": "punishment behavior toward Ron",
+          "protected_from": "guilt about her own cruelty and passive-aggressive control",
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.8,
+          "trigger": "guilt about deliberately severing her parents from knowledge and agency",
+          "protected_from": "awareness of the harm she has deliberately inflicted",
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.7,
+          "trigger": "disconfirming evidence about institutional trustworthiness (signs of Dumbledore's manipulation)",
+          "protected_from": "recognition that her intelligence cannot fully read institutional motives; vulnerability of her primary epistemic tool",
+          "text_preview": "Hermione trusted Dumbledore and McGonagall implicitly for years, extending faith"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.7,
+          "trigger": "repeated misreadings of Ron's behavior",
+          "protected_from": "guilt about compounding relational damage through her interpretations",
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.65,
+          "trigger": "need to maintain self-esteem after public judgment",
+          "protected_from": "recognition that her strategy is fundamentally flawed",
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.75,
+          "trigger": "decision to abandon the group",
+          "protected_from": "guilt over betrayal and disloyalty",
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "childhood",
+          "strength": 0.5,
+          "trigger": "Ron's emotional obtuseness (as she perceives it)",
+          "protected_from": "awareness of her own emotional misreading of him; reframing his inarticulation as a character flaw rather than a family trait",
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        }
+      ]
+    },
+    {
+      "defense_type": "projection",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 4,
+      "triggers": [
+        "inability to articulate her own feelings",
+        "threat to rationalist authority",
+        "shame at own inadequacy",
+        "Ron's emotional expressiveness"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.61,
+      "span": "1995 \u2192 hiding period",
+      "instances": [
+        {
+          "period": "1995",
+          "strength": 0.5,
+          "trigger": "threat to rationalist authority",
+          "protected_from": "recognition of her own irrational investment in empiricism",
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.7,
+          "trigger": "inability to articulate her own feelings",
+          "protected_from": "awareness of her own emotional vulnerability and fear of rejection",
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "strength": 0.55,
+          "trigger": "Ron's emotional expressiveness",
+          "protected_from": "recognition of her own unacknowledged feelings",
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "hiding period",
+          "strength": 0.7,
+          "trigger": "shame at own inadequacy",
+          "protected_from": "recognition of Ron's own agency and worth",
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        }
+      ]
+    },
+    {
+      "defense_type": "identification",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 6,
+      "triggers": [
+        "Dobby's heroic act",
+        "Harry and Ron's willingness to die for her despite the conflict",
+        "need to prove worth against prejudicial assumptions",
+        "survival in face of prejudice",
+        "exposure to wizarding authority figures and peers",
+        "sense of exclusion from pure-blood in-group"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.6,
+      "span": "1997-1998 \u2192 Hogwarts years",
+      "instances": [
+        {
+          "period": "1997-1998",
+          "strength": 0.5,
+          "trigger": "Dobby's heroic act",
+          "protected_from": "shame at being helpless by internalizing Dobby's courage and selflessness",
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1997-1998 onwards",
+          "strength": 0.6,
+          "trigger": "survival in face of prejudice",
+          "protected_from": "isolation; aligns her with other survivors of systemic violence",
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        },
+        {
+          "period": "age 11, October 31st",
+          "strength": 0.6,
+          "trigger": "Harry and Ron's willingness to die for her despite the conflict",
+          "protected_from": "overwhelming shame at mocking; she adopts their loyalty as her own value",
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "strength": 0.8,
+          "trigger": "exposure to wizarding authority figures and peers",
+          "protected_from": "uncertainty about her own identity and belonging",
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.5,
+          "trigger": "sense of exclusion from pure-blood in-group",
+          "protected_from": "rejection; likely to identify with other marginalized groups and with authority figures (teachers) who validate merit-based evaluation",
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        },
+        {
+          "period": "Hogwarts years",
+          "strength": 0.6,
+          "trigger": "need to prove worth against prejudicial assumptions",
+          "protected_from": "doubt about her own merit; identifies with the ideal of the exceptional achiever",
+          "text_preview": "Hermione responded to blood prejudice by pursuing individual excellence \u2014 becomi"
+        }
+      ]
+    },
+    {
+      "defense_type": "isolation",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 8,
+      "triggers": [
+        "Shame and belief that she is uniquely corrupted",
+        "Unbearable sacrifice and concealment",
+        "peer ridicule and Ron's cruelty",
+        "emotional pain and confusion",
+        "public rejection by Ron and peer group",
+        "incomprehension from Harry and Ron; emotional devastation too large to share",
+        "Need to maintain image of competence and mastery",
+        "conflict between her moral conviction and others' indifference"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.76,
+      "span": "1997-1998 (Second Wizarding War) \u2192 age 11, October",
+      "instances": [
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "strength": 0.6,
+          "trigger": "Shame and belief that she is uniquely corrupted",
+          "protected_from": "Being fully known by others by keeping the burden as a private, permanent secret",
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "adulthood",
+          "strength": 0.75,
+          "trigger": "Need to maintain image of competence and mastery",
+          "protected_from": "Vulnerability, interdependence, acknowledgment of need",
+          "text_preview": "Hermione Granger harbored deep fears of failure and inadequacy beneath her compe"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.85,
+          "trigger": "incomprehension from Harry and Ron; emotional devastation too large to share",
+          "protected_from": "vulnerability, dependence, rejection",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.85,
+          "trigger": "Unbearable sacrifice and concealment",
+          "protected_from": "Contamination of others' happiness or innocence by keeping the full weight of the decision isolated within herself",
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.7,
+          "trigger": "conflict between her moral conviction and others' indifference",
+          "protected_from": "doubt in her own moral certainty",
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "adolescence",
+          "strength": 0.7,
+          "trigger": "emotional pain and confusion",
+          "protected_from": "vulnerability and dependence on others",
+          "text_preview": "Hermione established a pattern of managing anxiety and confusion by retreating t"
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.8,
+          "trigger": "peer ridicule and Ron's cruelty",
+          "protected_from": "vulnerability and desire for connection",
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "age 11, October",
+          "strength": 0.85,
+          "trigger": "public rejection by Ron and peer group",
+          "protected_from": "ongoing social humiliation and exposure to further judgment",
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        }
+      ]
+    },
+    {
+      "defense_type": "repression",
+      "trajectory_type": "defense_pattern",
+      "occurrences": 3,
+      "triggers": [
+        "need to maintain friendship with Ron despite unacknowledged romantic feelings",
+        "magnitude of parental loss",
+        "Need to remain functional during active war and Ron's acute grief"
+      ],
+      "strength_trend": "stable",
+      "avg_strength": 0.75,
+      "span": "1998 \u2192 fourth year at Hogwarts",
+      "instances": [
+        {
+          "period": "1998",
+          "strength": 0.75,
+          "trigger": "Need to remain functional during active war and Ron's acute grief",
+          "protected_from": "Full awareness of personal devastation; the magnitude of loss",
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "age 17",
+          "strength": 0.7,
+          "trigger": "magnitude of parental loss",
+          "protected_from": "conscious awareness of the full psychological impact",
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "strength": 0.8,
+          "trigger": "need to maintain friendship with Ron despite unacknowledged romantic feelings",
+          "protected_from": "full conscious awareness of the depth of her attachment and the pain of his rejection",
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        }
+      ]
+    }
+  ],
+  "belief_evolution": [
+    {
+      "belief": "i do not belong in the wizarding world by virtue of my birth.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1992-1993",
+          "confidence": 0.9,
+          "cognitive_kind": "inference",
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        },
+        {
+          "event": "reinforced",
+          "period": "1992-1993",
+          "resistance": 0.85,
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        }
+      ],
+      "span": "1992-1993 \u2192 1992-1993"
+    },
+    {
+      "belief": "knowledge must be empirically grounded to be intellectually responsible",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1995",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        },
+        {
+          "event": "challenged",
+          "period": "1995",
+          "resistance": 0.8,
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        }
+      ],
+      "span": "1995 \u2192 1995"
+    },
+    {
+      "belief": "i am capable of profound moral transgression if circumstances demand it",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1997-1998 (Second Wizarding War)",
+          "confidence": 0.95,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "event": "reinforced",
+          "period": "1997-1998 (Second Wizarding War)",
+          "resistance": 0.9,
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        }
+      ],
+      "span": "1997-1998 (Second Wizarding War) \u2192 1997-1998 (Second Wizarding War)"
+    },
+    {
+      "belief": "i am not destroyed by this violence or this word",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1997-1998 onwards",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        },
+        {
+          "event": "reinforced",
+          "period": "1997-1998 onwards",
+          "resistance": 0.9,
+          "text_preview": "Hermione kept the scar 'Mudblood' carved into her forearm rather than removing i"
+        }
+      ],
+      "span": "1997-1998 onwards \u2192 1997-1998 onwards"
+    },
+    {
+      "belief": "some existential choices, once made, cannot be undone even if their consequences can be partially repaired.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "1998+ (post-Second Wizarding War)",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        },
+        {
+          "event": "reinforced",
+          "period": "1998+ (post-Second Wizarding War)",
+          "resistance": 0.85,
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        }
+      ],
+      "span": "1998+ (post-Second Wizarding War) \u2192 1998+ (post-Second Wizarding War)"
+    },
+    {
+      "belief": "i must bear emotional pain entirely alone.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 17",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 17",
+          "resistance": 0.9,
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        }
+      ],
+      "span": "age 17 \u2192 age 17"
+    },
+    {
+      "belief": "authority figures who demonstrate warmth and institutional competence deserve implicit trust",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adulthood",
+          "confidence": 0.5,
+          "cognitive_kind": "assumption",
+          "text_preview": "Hermione discovered that Dumbledore had been manipulating her and Harry \u2014 treati"
+        },
+        {
+          "event": "challenged",
+          "period": "adulthood",
+          "resistance": 0.75,
+          "text_preview": "Hermione discovered that Dumbledore had been manipulating her and Harry \u2014 treati"
+        }
+      ],
+      "span": "adulthood \u2192 adulthood"
+    },
+    {
+      "belief": "being wrong or laughed at is not catastrophic",
+      "trajectory_type": "belief_evolution",
+      "evolution": "revised",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "adolescence-adulthood",
+          "confidence": 0.75,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "event": "revised",
+          "period": "adolescence-adulthood",
+          "resistance": 0.3,
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        }
+      ],
+      "span": "adolescence-adulthood \u2192 adolescence-adulthood"
+    },
+    {
+      "belief": "beauty is a performance demanded of girls but not boys",
+      "trajectory_type": "belief_evolution",
+      "evolution": "stable",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "fourth year at Hogwarts",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "event": "extraction",
+          "period": "fourth year at Hogwarts",
+          "confidence": 0.85,
+          "cognitive_kind": "inference",
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        }
+      ],
+      "span": "fourth year at Hogwarts \u2192 fourth year at Hogwarts"
+    },
+    {
+      "belief": "emotional vulnerability leads to rejection and loss of control",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 17",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 17",
+          "resistance": 0.9,
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        }
+      ],
+      "span": "age 17 \u2192 age 17"
+    },
+    {
+      "belief": "emotional vulnerability leads to abandonment and loss",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 17",
+          "confidence": 0.8,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        },
+        {
+          "event": "reinforced",
+          "period": "age 17",
+          "resistance": 0.9,
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        }
+      ],
+      "span": "age 17 \u2192 age 17"
+    },
+    {
+      "belief": "if i am smarter than everyone, no one can dismiss me",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "age 11, October",
+          "confidence": 0.95,
+          "cognitive_kind": "assumption",
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "event": "challenged",
+          "period": "age 11, October",
+          "resistance": 0.9,
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "event": "extraction",
+          "period": "age 11, October",
+          "confidence": 0.9,
+          "cognitive_kind": "assumption",
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        }
+      ],
+      "span": "age 11, October \u2192 age 11, October"
+    },
+    {
+      "belief": "i should be able to control my emotions through intellect",
+      "trajectory_type": "belief_evolution",
+      "evolution": "challenged",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "sixth year at Hogwarts",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        },
+        {
+          "event": "challenged",
+          "period": "sixth year at Hogwarts",
+          "resistance": 0.85,
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        }
+      ],
+      "span": "sixth year at Hogwarts \u2192 sixth year at Hogwarts"
+    },
+    {
+      "belief": "i can survive unbearable emotional situations by converting them into task structures and plans",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "end of sixth year at Hogwarts",
+          "confidence": 0.9,
+          "cognitive_kind": "core-belief",
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        },
+        {
+          "event": "reinforced",
+          "period": "end of sixth year at Hogwarts",
+          "resistance": 0.9,
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ],
+      "span": "end of sixth year at Hogwarts \u2192 end of sixth year at Hogwarts"
+    },
+    {
+      "belief": "people i depend on will abandon me when i need them most.",
+      "trajectory_type": "belief_evolution",
+      "evolution": "reinforced",
+      "events": [
+        {
+          "event": "extraction",
+          "period": "hiding period",
+          "confidence": 0.85,
+          "cognitive_kind": "core-belief",
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        },
+        {
+          "event": "reinforced",
+          "period": "hiding period",
+          "resistance": 0.9,
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ],
+      "span": "hiding period \u2192 hiding period"
+    }
+  ],
+  "relationship_trajectories": [
+    {
+      "other_agent": "parents",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "1979-1990 (early childhood) \u2192 age 11-30+",
+      "points": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "1991 (age 11)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "At age eleven, Hermione was too excited about entering the magical world to perc"
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "severed",
+          "domain": "relationship",
+          "text_preview": "Hermione's relationship with her parents was fundamentally altered by her decisi"
+        },
+        {
+          "period": "1998+ (post-Second Wizarding War)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        },
+        {
+          "period": "age 11-30+",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione established a lifelong pattern of taking the harder path so others coul"
+        }
+      ]
+    },
+    {
+      "other_agent": "Hermione's parents",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "1991 (age 11) \u2192 age 11-17 (Hogwarts years)",
+      "points": [
+        {
+          "period": "1991 (age 11)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Hermione's parents drove her to Diagon Alley and saw her off at Platform Nine an"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Hermione's relationship with her parents fundamentally changed when she chose th"
+        }
+      ]
+    },
+    {
+      "other_agent": "Ron Weasley",
+      "trajectory_type": "relationship",
+      "interactions": 10,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1998 \u2192 sixth year at Hogwarts",
+      "points": [
+        {
+          "period": "1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "post-war (1998+)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hermione rose to a senior position in the Department of Magical Law Enforcement "
+        },
+        {
+          "period": "age 11, October",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "age 11, October",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        },
+        {
+          "period": "age 11, October",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Hermione experienced social isolation as a direct result of her competence-based"
+        },
+        {
+          "period": "age 11, October 31st",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ron Weasley hurt Hermione through public mockery, but later that night came to h"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "destabilized",
+          "domain": "reflection",
+          "text_preview": "Hermione discovered that her emotional life operated on different principles tha"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione employed a lifelong defense mechanism of converting the unbearable into"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Hermione's relationship with Ron dominated her emotional landscape in sixth year"
+        }
+      ]
+    },
+    {
+      "other_agent": "Harry and Ron",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "age 11, late 1991 \u2192 age 17",
+      "points": [
+        {
+          "period": "age 11, late 1991",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione demonstrated intellectual problem-solving by solving the logic puzzle g"
+        },
+        {
+          "period": "age 17",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        }
+      ]
+    },
+    {
+      "other_agent": "Draco Malfoy",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "1992-1993 \u2192 Hogwarts years",
+      "points": [
+        {
+          "period": "1992-1993",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        },
+        {
+          "period": "Hogwarts years",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        }
+      ]
+    },
+    {
+      "other_agent": "Harry",
+      "trajectory_type": "relationship",
+      "interactions": 6,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "growing",
+      "span": "1992-1993 \u2192 ages 11-17",
+      "points": [
+        {
+          "period": "1992-1993",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hermione lay petrified in the hospital wing for months while Harry and Ron worke"
+        },
+        {
+          "period": "third year at Hogwarts",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hermione's act of rescuing Sirius Black required her to trust Harry's judgment o"
+        },
+        {
+          "period": "hiding period",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "adolescence (during war)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hermione's relationship with Harry was structured around intellectual partnershi"
+        },
+        {
+          "period": "ages 11-17",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Harry developed the insight that Hermione's composure was active management rath"
+        }
+      ]
+    },
+    {
+      "other_agent": "Ron",
+      "trajectory_type": "relationship",
+      "interactions": 24,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "1998 \u2192 adolescence-adulthood",
+      "points": [
+        {
+          "period": "1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione destroyed Hufflepuff's cup Horcrux in the Chamber of Secrets during the"
+        },
+        {
+          "period": "1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hermione and Ron's relationship shifted from unresolved tension to physical inti"
+        },
+        {
+          "period": "post-war (1998+)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "relationship",
+          "text_preview": "Hermione and Ron entered into marriage after the war. The relationship demonstra"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "The Yule Ball incident between Hermione and Ron became the first open acknowledg"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "quality": "NEUTRAL",
+          "trust_trajectory": "stable",
+          "domain": "reflection",
+          "text_preview": "Hermione knew she had romantic feelings for Ron before he recognised his own fee"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione's psychological architecture was fundamentally designed to prevent vuln"
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Ron abandoned the group, driven by the locket Horcrux's influence combined with "
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione grieved Ron's departure for days, realizing her understanding of his ps"
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione's anger at Ron's return revealed her need for him, which her psychology"
+        },
+        {
+          "period": "hiding period",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Hermione and Ron's relationship fractured when Ron left the group, then was test"
+        },
+        {
+          "period": "adolescence",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "period": "Adolescence (teenage years during Hogwarts)",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Hermione and Ron developed a relationship where their asymmetries became strengt"
+        },
+        {
+          "period": "childhood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        },
+        {
+          "period": "adolescence",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ron loved Hermione not for her brilliance but despite it, loving the vulnerable "
+        },
+        {
+          "period": "ages 11-17",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Hermione treated Ron with criticism and hostility as a reaction formation defens"
+        },
+        {
+          "period": "age 17",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "The seven-year cycle of Hermione's reaction formation defense with Ron was final"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione experienced the limitation of her primary tool \u2014 her intelligence \u2014 as "
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "Hermione's core insecurity centered on competence (whether she was smart enough)"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        }
+      ]
+    },
+    {
+      "other_agent": "Harry Potter",
+      "trajectory_type": "relationship",
+      "interactions": 5,
+      "overall_quality": "POSITIVE",
+      "trust_direction": "stable",
+      "span": "1995 \u2192 adulthood",
+      "points": [
+        {
+          "period": "1995",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione voluntarily took a subordinate role in the DA, following Harry's instru"
+        },
+        {
+          "period": "age 17",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "experience",
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hermione accurately read Harry's emotional transparency \u2014 his guilt, impulsivene"
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "reflection",
+          "text_preview": "Hermione Granger made it her life's work to prove through relentless effort and "
+        },
+        {
+          "period": "adulthood",
+          "quality": "POSITIVE",
+          "trust_trajectory": "stable",
+          "domain": "experience",
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        }
+      ]
+    },
+    {
+      "other_agent": "Luna Lovegood",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "growing",
+      "span": "1995 \u2192 1995-1998",
+      "points": [
+        {
+          "period": "1995",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione experienced sustained contact with Luna Lovegood through the DA, initia"
+        },
+        {
+          "period": "1995-1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Through shared combat at the Ministry, Astronomy Tower, and Battle of Hogwarts, "
+        }
+      ]
+    },
+    {
+      "other_agent": "Dumbledore",
+      "trajectory_type": "relationship",
+      "interactions": 4,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "end of sixth year at Hogwarts \u2192 adulthood",
+      "points": [
+        {
+          "period": "end of sixth year at Hogwarts",
+          "quality": "POSITIVE",
+          "trust_trajectory": "terminated",
+          "domain": "experience",
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        },
+        {
+          "period": "age 17",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "loss_through_death",
+          "domain": "experience",
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione discovered that Dumbledore had been manipulating her and Harry \u2014 treati"
+        },
+        {
+          "period": "adulthood",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "reflection",
+          "text_preview": "When Dumbledore's manipulation became undeniable, Hermione reframed it as disapp"
+        }
+      ]
+    },
+    {
+      "other_agent": "Hermione",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "MIXED",
+      "trust_direction": "declining",
+      "span": "1997-1998 \u2192 ages 11-17",
+      "points": [
+        {
+          "period": "1997-1998",
+          "quality": "POSITIVE",
+          "trust_trajectory": "increasing",
+          "domain": "relationship",
+          "text_preview": "Ron heard Hermione's screams from the cellar during her torture and experienced "
+        },
+        {
+          "period": "ages 11-17",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "relationship",
+          "text_preview": "Ron experienced Hermione's criticism as genuine hostility for most of their year"
+        }
+      ]
+    },
+    {
+      "other_agent": "Parents",
+      "trajectory_type": "relationship",
+      "interactions": 2,
+      "overall_quality": "NEGATIVE",
+      "trust_direction": "declining",
+      "span": "age 11-17 (Hogwarts years) \u2192 age 11-17 (Hogwarts years)",
+      "points": [
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "quality": "NEGATIVE",
+          "trust_trajectory": "decreasing",
+          "domain": "experience",
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        }
+      ]
+    }
+  ],
+  "theory_of_mind": [
+    {
+      "target": "parents",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1979-1990 (early childhood) \u2192 1998+ (post-Second Wizarding War)",
+      "points": [
+        {
+          "period": "1979-1990 (early childhood)",
+          "attribution": "They love me but cannot truly understand or reach the core of my fear and isolation; their love is genuine but inadequate to bridge the gap between us",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione experienced involuntary magical phenomena (objects moving, books flying"
+        },
+        {
+          "period": "1991 (age 11)",
+          "attribution": "They love her completely and are supportive, but their smiles hide bewilderment and they are losing her to a world they cannot enter",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "At age eleven, Hermione was too excited about entering the magical world to perc"
+        },
+        {
+          "period": "1998+ (post-Second Wizarding War)",
+          "attribution": "They do not and may never fully understand the gap in time, identity, and sacrifice that Hermione bears. They experience reunion without awareness of the cost.",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "After the war, Hermione found her parents in Australia and restored their memori"
+        }
+      ]
+    },
+    {
+      "target": "Hermione's parents",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 4,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1990 (age 11) \u2192 age 17",
+      "points": [
+        {
+          "period": "1990 (age 11)",
+          "attribution": "They love me but do not understand me; they see brightness and intensity but not the fear beneath",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "A Hogwarts professor delivered the Hogwarts letter and explained that Hermione w"
+        },
+        {
+          "period": "1990-1991 (age 11-12)",
+          "attribution": "They see a bright, intense, socially awkward child; they do not understand that her intensity is defensive, driven by fear rather than curiosity",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "age 17",
+          "attribution": "They would refuse to let me go if they knew the full extent of the danger, so they must not know",
+          "accuracy": "likely accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "age 17",
+          "attribution": "They valued her competence and capability; they would want her to survive and thrive despite their erasure",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        }
+      ]
+    },
+    {
+      "target": "Hogwarts (institutional)",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "increasing",
+      "span": "1990-1991 (age 11-12) \u2192 1992-1993",
+      "points": [
+        {
+          "period": "1990-1991 (age 11-12)",
+          "attribution": "She assumes that ignorance of inherited knowledge will be used against her; she predicts that peers will judge her Muggleborn status as a liability",
+          "accuracy": "partially-inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Hermione adopted an intensive academic strategy\u2014reading textbooks, memorising co"
+        },
+        {
+          "period": "1992-1993",
+          "attribution": "The school is indifferent to or tolerant of blood-purity ideology and does not genuinely protect Muggle-born students.",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        }
+      ]
+    },
+    {
+      "target": "Harry and Ron",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "age 11, late 1991 \u2192 age 17",
+      "points": [
+        {
+          "period": "age 11, late 1991",
+          "attribution": "They will appreciate her intellectual contribution even though she previously feared they resented her competence",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione demonstrated intellectual problem-solving by solving the logic puzzle g"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "attribution": "They lack the moral urgency and intellectual clarity to understand systemic injustice; they humour her rather than acting",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "age 17",
+          "attribution": "They perceive the gap between her composure and her actual emotional state; they sense she is managing, not calm",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione's parents were erased (through magical means), and she sublimated the g"
+        }
+      ]
+    },
+    {
+      "target": "Draco Malfoy",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1992-1993 \u2192 Hogwarts years",
+      "points": [
+        {
+          "period": "1992-1993",
+          "attribution": "He believes Muggle-borns are inferior and do not deserve to be in the wizarding world; he deliberately uses slurs to hurt and exclude.",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione experienced the Chamber of Secrets crisis as a direct attack on her ide"
+        },
+        {
+          "period": "Hogwarts years",
+          "attribution": "He believes Muggle-borns are inherently inferior and that his pure-blood status entitles him to dominance; he uses the slur to establish a hierarchy and assert control",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione experienced Draco Malfoy's use of the slur 'Mudblood' as an existential"
+        }
+      ]
+    },
+    {
+      "target": "Harry Potter",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 8,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1995 \u2192 age 17",
+      "points": [
+        {
+          "period": "1995",
+          "attribution": "Harry has legitimate practical knowledge that theoretical study cannot provide; his authority is based on actual experience with dark magic and Dementors",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione voluntarily took a subordinate role in the DA, following Harry's instru"
+        },
+        {
+          "period": "age 11, October 31st",
+          "attribution": "He came to rescue me not because he knows me well, but because it was the right thing to do; he treats people based on character, not social status",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Harry recognizes and respects Hermione's equal standing and competence",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Harry did not fully perceive or was not made aware of Hermione's private psychological cost",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hermione Granger achieved real recognition and equality standing alongside Harry"
+        },
+        {
+          "period": "adulthood",
+          "attribution": "Worthy of standing alongside her as an equal, though she suspects he was given courage by accident of circumstance",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione Granger harbored deep fears of failure and inadequacy beneath her compe"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "Harry feels strongly about his guilt and sense of responsibility; he acts on these feelings impulsively and recklessly; he needs to take action even when premature",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione accurately read Harry's emotional transparency \u2014 his guilt, impulsivene"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "Harry's emotional logic is transparent \u2014 feelings move directly to action without cognitive mediation",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione accurately read Harry's emotional transparency \u2014 his guilt, impulsivene"
+        },
+        {
+          "period": "age 17",
+          "attribution": "He needs me completely and cannot know the full cost of my choice or it will burden him with guilt",
+          "accuracy": "unknown",
+          "confidence": 0.75,
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        }
+      ]
+    },
+    {
+      "target": "Harry",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 11,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1997-1998 \u2192 end of sixth year at Hogwarts",
+      "points": [
+        {
+          "period": "1997-1998",
+          "attribution": "I am responsible for Dobby's death because my rescue required his intervention",
+          "accuracy": "inaccurate",
+          "confidence": 0.6,
+          "text_preview": "Dobby died rescuing Hermione, Harry, and Ron from Malfoy Manor, struck by Bellat"
+        },
+        {
+          "period": "1998",
+          "attribution": "Harry knows this is the right moment and the right action, even if he objects to the timing; he will not interfere with or condemn us",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "post-war (1998)",
+          "attribution": "Harry is capable of moving forward without formal completion; his circumstances (chosen as the subject of the prophecy, hunted by Voldemort) grant him exemption from normal expectations",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "hiding period",
+          "attribution": "Intellectual work sustains Harry emotionally in the same way cooking does; he depends on her competence and leadership.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "attribution": "Harry knows the facts of what I did but does not grasp the emotional devastation of looking at my mother knowing she will not recognize me.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "ages 14-17",
+          "attribution": "He understands her commitment is genuine even if he does not fully share the same level of moral priority; he respects her conviction",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Hermione channeled her anger at injustice into founding and leading S.P.E.W., tr"
+        },
+        {
+          "period": "adolescence",
+          "attribution": "His instincts are often correct because they bypass the analytical processes that lead her astray",
+          "accuracy": "accurate",
+          "confidence": 0.7,
+          "text_preview": "Hermione established a pattern of managing anxiety and confusion by retreating t"
+        },
+        {
+          "period": "age 17",
+          "attribution": "Harry knows that her composure is management, not calm; he senses the gap between what she feels and expresses",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "attribution": "He is not thinking as far ahead about war preparation as he should be",
+          "accuracy": "unknown",
+          "confidence": 0.65,
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "hiding period",
+          "attribution": "Harry thinks I am worthless and inferior; he would be better off without me",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Ron experienced the locket Horcrux's poisoning effects combined with hunger, fea"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "attribution": "Harry does not yet realise the magnitude of what must be done; he is still grieving and not yet thinking in logistical terms",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ]
+    },
+    {
+      "target": "Her parents",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1997-1998 (Second Wizarding War) \u2192 1997-1998 (Second Wizarding War)",
+      "points": [
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "attribution": "They will be safer if they do not know I exist and cannot be coerced into revealing my location",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "attribution": "They will not grieve or search for me if they have no memory of me",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        }
+      ]
+    },
+    {
+      "target": "Herself",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "1997-1998 (Second Wizarding War) \u2192 young adulthood to adulthood",
+      "points": [
+        {
+          "period": "1997-1998 (Second Wizarding War)",
+          "attribution": "I can live with the permanent knowledge that I erased myself from the people who love me most",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Hermione discovered through her choice to modify her parents' memories that she "
+        },
+        {
+          "period": "young adulthood to adulthood",
+          "attribution": "She believes that the narrative of turning disadvantage into triumph is her achievement, but privately knows the cost was emotional avoidance",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione Granger experienced moments when knowledge was not enough to prevent ha"
+        }
+      ]
+    },
+    {
+      "target": "torturer",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1997-1998 \u2192 1997-1998",
+      "points": [
+        {
+          "period": "1997-1998",
+          "attribution": "They believe pain will break my will and force confession; they expect compliance through terror",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        },
+        {
+          "period": "1997-1998",
+          "attribution": "They see me as a resource to be exploited; they view my information as more valuable than my autonomy or suffering",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Under torture, Hermione maintained cognitive function and lied consistently to p"
+        }
+      ]
+    },
+    {
+      "target": "Ron",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 23,
+      "accuracy_trend": "declining",
+      "confidence_trend": "stable",
+      "span": "1998 \u2192 hiding period",
+      "points": [
+        {
+          "period": "1998",
+          "attribution": "Ron has internalized my values; he cares about house-elf welfare not because I demanded it, but because he recognizes it as morally important",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione and Ron kissed for the first time during the Battle of Hogwarts in a de"
+        },
+        {
+          "period": "post-war (1998)",
+          "attribution": "Ron is following Harry's lead and does not share Hermione's need for formal completion and structured validation",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Hermione returned to Hogwarts alone to complete her seventh year and N.E.W.T.s a"
+        },
+        {
+          "period": "hiding period",
+          "attribution": "Ron's insecurities are about adequacy and need (Am I needed? Am I wanted?) rather than self-doubt about intelligence (which she models from her own experience).",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Hermione assumed domestic and intellectual labor to hold the group together\u2014cook"
+        },
+        {
+          "period": "age 17",
+          "attribution": "Ron knows the facts of what I did but does not grasp the emotional devastation of looking at my mother knowing she will not recognize me.",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione carried the full psychological weight of modifying her parents' memorie"
+        },
+        {
+          "period": "ages 14-17",
+          "attribution": "He dismisses house-elf rights as unimportant; he does not share her moral urgency; he thinks she is excessive or naive",
+          "accuracy": "partially_accurate",
+          "confidence": 0.6,
+          "text_preview": "Hermione channeled her anger at injustice into founding and leading S.P.E.W., tr"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "Ron doubts his own worth and needs to be seen and believed in by someone he trusts to build self-conviction",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "Ron's humor and willingness to laugh at himself comes from a place of genuine perspective, not avoidance",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "Hermione discovered that her relationship with Ron worked through complementarit"
+        },
+        {
+          "period": "adolescence",
+          "attribution": "He loves the vulnerable person underneath the competence, not the competence itself; he wants her to be less perfect",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione established a pattern of managing anxiety and confusion by retreating t"
+        },
+        {
+          "period": "adolescence",
+          "attribution": "He is emotionally obtuse and lacks self-awareness about his feelings; his inability to articulate proves shallow emotional depth",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "adolescence",
+          "attribution": "He intuitively understands her feelings and chooses not to reciprocate or acknowledge them",
+          "accuracy": "inaccurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione experienced a pattern of unspoken desire for Ron during adolescence, un"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "He left because he is insecure about his worth, frightened by the weight of the mission, and cannot articulate his needs \u2014 he is in collapse, not in betrayal",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "His jealousy of Harry is petty ego-driven rivalry",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "His anger during the Horcrux Hunt is hostility toward me",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione misinterpreted Ron's departure during the Horcrux Hunt as betrayal when"
+        },
+        {
+          "period": "age 17",
+          "attribution": "Ron knows that her briskness after a crisis is containment, not indifference, though he cannot articulate it",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione responded to Dumbledore's death by planning the Horcrux hunt within hou"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "attribution": "He is distracted by relationships and not grasping the gravity of the approaching threat",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "His hostility and pettiness reflect his true nature and feelings toward the group",
+          "accuracy": "inaccurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "His breakdown during the Horcrux Hunt is betrayal and abandonment of the mission",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "He lacks the commitment and depth of feeling that she and Harry possess",
+          "accuracy": "inaccurate",
+          "confidence": 0.7,
+          "text_preview": "Hermione's repeated misreadings of Ron \u2014 interpreting his insecurity about worth"
+        },
+        {
+          "period": "fourth year at Hogwarts",
+          "attribution": "He is angry because he wanted me to go with him and sees my going with Krum as a rejection of him",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Ron reacted with fury to Hermione attending the Yule Ball with Viktor Krum, accu"
+        },
+        {
+          "period": "childhood",
+          "attribution": "Ron lacks emotional depth and self-awareness; his feelings are shallow because he cannot name them.",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        },
+        {
+          "period": "childhood",
+          "attribution": "Ron's obtuseness toward Hermione's feelings reflects insensitivity rather than emotional illiteracy.",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Ron was raised in a family where love was expressed through teasing and food rat"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "attribution": "Ron will follow Harry's lead and may not grasp the scope of preparation needed",
+          "accuracy": "unknown",
+          "confidence": 0.55,
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        },
+        {
+          "period": "hiding period",
+          "attribution": "He abandoned us; he prioritized his own mission over presence; he does not fully understand the cost of his absence to me.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "When Ron returned weeks later after saving Harry, Hermione responded with fury r"
+        }
+      ]
+    },
+    {
+      "target": "Ron Weasley",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 7,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "1998 \u2192 sixth year at Hogwarts",
+      "points": [
+        {
+          "period": "1998",
+          "attribution": "Ron is concerned for the house-elves' safety even in the midst of battle \u2014 he has integrated her moral values",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione coordinated defenses and moved through Hogwarts castle with tactical aw"
+        },
+        {
+          "period": "1998",
+          "attribution": "Ron is devastated by Fred's death and needs emotional support and presence to survive this grief; he cannot bear mourning alone",
+          "accuracy": "accurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        },
+        {
+          "period": "age 11, October 31st",
+          "attribution": "He came to rescue me not because he likes me, but out of duty and bravery; his earlier cruelty does not define his capacity for loyalty",
+          "accuracy": "accurate",
+          "confidence": 0.75,
+          "text_preview": "During the troll encounter, Hermione fought alongside Harry and Ron, then sacrif"
+        },
+        {
+          "period": "age 17",
+          "attribution": "He cannot fully understand the magnitude of this choice because it is mine alone to bear",
+          "accuracy": "unknown",
+          "confidence": 0.7,
+          "text_preview": "Hermione chose the wizarding world and Harry's war effort over her parents' safe"
+        },
+        {
+          "period": "age 11, October",
+          "attribution": "He finds me unbearable and speaks my rejection aloud because he has no respect for me",
+          "accuracy": "accurate (for his stated opinion at that moment)",
+          "confidence": 0.95,
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "age 11, October",
+          "attribution": "Ron finds me insufferable and unbearable; he despises me and thinks I am a nightmare",
+          "accuracy": "inaccurate",
+          "confidence": 0.85,
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        },
+        {
+          "period": "sixth year at Hogwarts",
+          "attribution": "Ron is deliberately choosing Lavender over me; he is indifferent to my feelings or is deliberately provoking me",
+          "accuracy": "inaccurate",
+          "confidence": 0.75,
+          "text_preview": "Ron began dating Lavender Brown with public displays of affection, triggering in"
+        }
+      ]
+    },
+    {
+      "target": "Fred Weasley",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "1998 \u2192 1998",
+      "points": [
+        {
+          "period": "1998",
+          "attribution": "He was present and lost to the conflict; he deserves mourning but I cannot fully mourn now",
+          "accuracy": "accurate",
+          "confidence": 0.95,
+          "text_preview": "Hermione deferred processing her grief from multiple war losses (Fred Weasley, L"
+        },
+        {
+          "period": "1998",
+          "attribution": "Fred did not anticipate his own death; he was present and engaged in the battle with hope of survival",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hermione experienced the death of Fred Weasley during the Battle of Hogwarts, pr"
+        }
+      ]
+    },
+    {
+      "target": "Parents",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "decreasing",
+      "span": "age 11-17 (Hogwarts years) \u2192 age 11-17 (Hogwarts years)",
+      "points": [
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "attribution": "They cannot understand the significance of what I am experiencing; they cannot enter or validate my new world",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Each term at Hogwarts pulled Hermione further from the life her parents understo"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "attribution": "They cannot psychologically survive knowing about the wizarding world's dangers, specifically the horrors of the Second Wizarding War and her role in it.",
+          "accuracy": "unknown",
+          "confidence": 0.6,
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        },
+        {
+          "period": "age 11-17 (Hogwarts years)",
+          "attribution": "They would prefer to live unknowingly in a modified reality rather than carry the burden of truth.",
+          "accuracy": "unknown",
+          "confidence": 0.5,
+          "text_preview": "Hermione faced a defining tension between her Muggle birth family and her identi"
+        }
+      ]
+    },
+    {
+      "target": "other students",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "declining",
+      "confidence_trend": "stable",
+      "span": "age 11, September \u2192 age 11, October",
+      "points": [
+        {
+          "period": "age 11, September",
+          "attribution": "They will respect and accept me if I demonstrate superior knowledge.",
+          "accuracy": "inaccurate",
+          "confidence": 0.9,
+          "text_preview": "Hermione arrived at Hogwarts having extensively prepared through reading, using "
+        },
+        {
+          "period": "age 11, October",
+          "attribution": "They find me insufferable and wish I would disappear; they cannot see past my intelligence to like me as a person",
+          "accuracy": "partially accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione's strategy of intellectual dominance and constant correction alienated "
+        },
+        {
+          "period": "age 11, October",
+          "attribution": "They all agree with Ron; I am universally disliked",
+          "accuracy": "partially inaccurate",
+          "confidence": 0.8,
+          "text_preview": "Ron Weasley publicly declared Hermione insufferable and unbearable within her he"
+        }
+      ]
+    },
+    {
+      "target": "house-elves",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 2,
+      "accuracy_trend": "mixed",
+      "confidence_trend": "increasing",
+      "span": "fourth year at Hogwarts \u2192 Hogwarts years",
+      "points": [
+        {
+          "period": "fourth year at Hogwarts",
+          "attribution": "They desire freedom and will recognise her efforts as liberation if she tricks them into it",
+          "accuracy": "inaccurate",
+          "confidence": 0.3,
+          "text_preview": "Hermione discovered that house-elves at Hogwarts were enslaved, working as cooks"
+        },
+        {
+          "period": "Hogwarts years",
+          "attribution": "They suffer under slavery, desire freedom, and deserve moral protection despite the wizarding world's indifference",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "Hermione founded S.P.E.W. based on her moral conviction that house-elf slavery w"
+        }
+      ]
+    },
+    {
+      "target": "Dumbledore",
+      "trajectory_type": "theory_of_mind",
+      "attributions": 3,
+      "accuracy_trend": "improving",
+      "confidence_trend": "stable",
+      "span": "sixth year at Hogwarts \u2192 end of sixth year at Hogwarts",
+      "points": [
+        {
+          "period": "sixth year at Hogwarts",
+          "attribution": "His frequent absences indicate he knows something grave is coming",
+          "accuracy": "accurate",
+          "confidence": 0.8,
+          "text_preview": "Hermione spent her sixth year in controlled anxiety as war approached, with Dumb"
+        },
+        {
+          "period": "adolescence-adulthood",
+          "attribution": "He is wise, benevolent, and strategically competent \u2014 his actions are guided by care for his students and the greater good of the wizarding world.",
+          "accuracy": "inaccurate",
+          "confidence": 0.95,
+          "text_preview": "Hermione trusted Dumbledore and McGonagall implicitly for years, extending faith"
+        },
+        {
+          "period": "end of sixth year at Hogwarts",
+          "attribution": "He entrusted me with knowledge of Horcruxes because he believed I had the intelligence and loyalty to pursue the mission even after his death",
+          "accuracy": "accurate",
+          "confidence": 0.85,
+          "text_preview": "When Dumbledore was murdered by Snape on the Astronomy Tower, Hermione moved rap"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "habituation_trajectories": 17,
+    "defense_patterns": 10,
+    "belief_evolutions": 15,
+    "relationship_trajectories": 12,
+    "tom_developments": 17,
+    "total": 71
+  }
+}

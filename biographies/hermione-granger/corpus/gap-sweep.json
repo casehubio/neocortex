@@ -1,0 +1,828 @@
+{
+  "stats": {
+    "passages_scanned": 20,
+    "new_entities_found": 117,
+    "failed_passages": 0
+  },
+  "new_entities": [
+    {
+      "name": "Harry Potter series",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "J.K. Rowling's Harry Potter series (1997\u20132007)",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "fictional character",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Hermione Granger is a fictional character",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "canonical text",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "internal states are inferred from canonical text",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "cognitive extraction pipeline",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "Source material for cognitive extraction pipeline",
+      "source_passage": "p-001"
+    },
+    {
+      "name": "Hermione's parents",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "two dentists \u2014 both Muggles, both professionals",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Muggles",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "both Muggles, both professionals",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "magic/being magical",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "She was magical",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Hogwarts letter",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "When the Hogwarts letter arrived",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "a professor",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "delivered by a professor who explained that Hermione was a witch",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "witch",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Hermione was a witch",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "magical parents",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the kind without magical parents, the kind who had to learn what others inherited",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "booklist",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "every textbook on the booklist",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "supplementary reading programme",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "begun a programme of supplementary reading that would continue, unabated, for the rest of her life",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Muggle-born students",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "A monster was attacking Muggle-born students \u2014 students like her",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "the hospital wing",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She lay in the hospital wing, conscious of nothing",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "blood status discrimination",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "that her blood status made her a target regardless of her abilities",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "the library",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "she went to the library. She researched the Chamber of Secrets",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "knowledge vs survival",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "from \"knowledge protects\" to \"knowledge is not enough\" \u2014 that she processed slowly and incompletely",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "petrification",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "she was petrified \u2014 turned to stone by the creature's reflected gaze",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "library book page",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "She had torn a page from the library book and clutched it in her hand",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Divination",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "She stormed out of Divination \u2014 a subject she despised for its imprecision",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Fear of missing knowledge / Fear of gaps in understanding",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The fear of missing knowledge, of leaving a gap in her understanding, was stronger than her awareness that she was destroying herself",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Defense mechanism against surprise and hurt",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "if she knew everything, nothing could surprise her, and if nothing could surprise her, nothing could hurt her",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Habituation to rule-breaking",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "a habituation trajectory that was the most consistent arc of her character",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Illegal paramilitary organisation",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "she was founding an illegal paramilitary organisation with enchanted communication devices and a jinxed membership roll",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Death Eater",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "impersonating a Death Eater",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Yule Ball",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "Krum asked Hermione to the Yule Ball",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Quidditch",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "a Bulgarian Quidditch star",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "house-elves",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "she discovered that house-elves \u2014 the magical creatures who cooked Hogwarts' food, cleaned its floors, and maintained its infrastructure \u2014 were enslaved",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "periwinkle blue dress robes",
+      "type": "project",
+      "confidence": 0.75,
+      "passage_text": "She appeared at the ball in periwinkle blue dress robes",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "vulnerability",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "telling him would make her vulnerable, and vulnerability was the one state her entire psychological architecture was designed to prevent",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "library",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the bushy-haired girl he kept finding in the library",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "dungeon",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She could solve a logic puzzle in a dungeon full of fire",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Patronus Charm",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "She could read about a Patronus Charm, but Harry had cast one against a hundred Dementors.",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Dementors",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Harry had cast one against a hundred Dementors",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Lord Voldemort",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "the Ministry of Magic's answer to Dumbledore's claim that Lord Voldemort had returned",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "enchanted Galleon coins",
+      "type": "project",
+      "confidence": 0.9,
+      "passage_text": "the communication method (enchanted Galleon coins that transmitted meeting times)",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "underground resistance",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "she was running an underground resistance cell with a tactical precision",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "theory-of-mind recognition that she found difficult but managed",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "empiricism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "whose approach to knowledge was everything Hermione's empiricism rejected",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Ministry",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "Luna fought beside Hermione at the Ministry, at the Astronomy Tower, and at the Battle of Hogwarts",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "Hermione Granger",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Hermione spent the year in a state of controlled anxiety, preparing for a confrontation she could not yet see clearly.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "War (the approaching conflict)",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The sixth year was a waiting room. Everyone could feel the war coming.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Horcrux Hunt",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "If she could plan the Horcrux hunt, she could contain the terror.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Defensive spells practice",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "She practised defensive spells beyond the curriculum.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Protective enchantments",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "She read about protective enchantments, concealment charms, and survival magic.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Concealment charms",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "She read about protective enchantments, concealment charms, and survival magic.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Survival magic",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She read about protective enchantments, concealment charms, and survival magic.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Beaded bag (charmed)",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "She began carrying a small beaded bag that she had charmed with an Undetectable Extension Charm",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Hermione's parents",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "She modified her parents' memories \u2014 erasing their knowledge that they had a daughter",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Hermione's mother",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Neither understood what it felt like to look at your mother and know that she would not recognise you tomorrow",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Hermione's childhood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the murder of her own childhood, the murder of the life she might have lived if she had been ordinary",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "the wizarding world",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She chose the wizarding world over the Muggle one",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "the Muggle world",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She chose the wizarding world over the Muggle one",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "memory modification spell",
+      "type": "project",
+      "confidence": 0.8,
+      "passage_text": "She modified her parents' memories",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "the night with the troll",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "as she had been choosing since the night with the troll",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Hermione's parents' house",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "She walked through her parents' house afterward",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "the locket Horcrux",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "The locket Horcrux \u2014 which they carried in turns \u2014 poisoned whoever wore it, amplifying their worst fears, their deepest resentments, their most corrosive doubts.",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Deathly Hallows",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "trying to understand what the Deathly Hallows were and whether they mattered",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the tent",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She, Harry, and Ron lived in a tent, moving constantly",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "the war",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "the conviction that the war mattered more than her personal devastation",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "S.P.E.W.",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "his freedom not to live independently, as Hermione's S.P.E.W. campaign had imagined",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Snatchers",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "Snatchers brought them to Malfoy Manor",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "the common room floor",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "she knitted hats and left them on the common room floor",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "blood purity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the prejudice that had haunted Hermione... the wizarding world's worst elements believed about her: that her blood was dirty",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "torture endurance",
+      "type": "goal",
+      "confidence": 0.7,
+      "passage_text": "The strength this required was not the same as the strength of a battle. It was the strength of endurance, of absorbing pain without yielding",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "nigger-lover",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "She wore it the way Atticus Finch's children wore the insult \"nigger-lover\"",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Tonks",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "So did Lupin, Tonks, Colin Creevey, and dozens of others.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "beaded bag",
+      "type": "project",
+      "confidence": 0.85,
+      "passage_text": "since she packed her beaded bag in sixth year",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "house-elves",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "after Ron expressed concern for the castle's house-elves",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "elfish welfare",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "who had spent years trying to make Ron care about elfish welfare",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "irregular warfare",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "combat experience she had accumulated over six years of irregular warfare",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "psychological defenses",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the defenses she had maintained for years",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "emotional defenses",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "It required the proximity of death to override the psychological architecture that prevented her from expressing desire",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "Ron's family",
+      "type": "organisation",
+      "confidence": 0.7,
+      "passage_text": "raised in a family where love was expressed through teasing and food rather than through words",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Ron's brothers",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "the boy who stood in his brothers' shadows",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Hermione's parents",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "She chose his war over her parents",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Justice",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Hermione loved Harry the way she loved justice \u2014 as a commitment that did not require reciprocity",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Attachment theory",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "it followed a pattern that would have been recognisable to any attachment theorist",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Muggle world",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "In the Muggle world, she had been strange.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "wizarding world",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "In the wizarding world, she was Muggle-born.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "library",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "When something frightened her, she went to the library. When something confused her, she went to the library. When something hurt her, she went to the library.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "knowledge",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "knowledge was the currency that purchased belonging",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "competence and connection",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The deepest contradiction in Hermione's character...was the contradiction between competence and connection.",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "intellectual maturity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "intellectual maturity is a lifetime project",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "bathroom",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "the person who cried in bathrooms",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "S.P.E.W.",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "S.P.E.W. was the purest expression of this framework",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "house-elves",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "house-elves were enslaved, enslavement was harmful, therefore house-elf liberation was morally obligatory",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "care/harm foundation",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Hermione's moral reasoning operated primarily through the care/harm foundation",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "blood prejudice",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Her response to blood prejudice was different \u2014 more visceral, less strategic",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "blood purity",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the people who believed in blood purity did not change their minds",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Hogwarts",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "She would eventually work at the Ministry of Magic, rising to a senior position in the Department of Magical Law Enforcement, where she continued her work on behalf of Muggle-borns and other marginalised magical beings. She brought to this work the same combination of moral conviction and strategic intelligence that had characterised her since the founding of S.P.E.W. \u2014 tempered, one hopes, by the recognition that justice for others must begin with understanding what others actually want",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "house-elf liberation",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "therefore house-elf liberation was morally obligatory",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "S.P.E.W.",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "Her anger at injustice became S.P.E.W.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "intellectualisation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The primary mechanism was intellectualisation: the conversion of emotional experience into cognitive problem-solving.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "sublimation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Her second major defense mechanism was sublimation \u2014 the channelling of threatening impulses into socially acceptable activities.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "reaction formation",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The third mechanism \u2014 reaction formation \u2014 appeared in her treatment of Ron.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Horcrux hunt",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "responding to Dumbledore's death by planning the Horcrux hunt within hours",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "parents' erasure",
+      "type": "event",
+      "confidence": 0.8,
+      "passage_text": "Her grief at her parents' erasure became logistical competence during the Horcrux hunt.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Horcrux hunt",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "her departure during the Horcrux hunt",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Hermione's theory of mind was asymmetric",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "emotional logic",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "poor at reading emotional states in people whose emotional logic differed from her own",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "institutional behaviour",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She was excellent at reading institutional behaviour",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "competence (personal insecurity)",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "her insecurities were about competence (am I smart enough?)",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "worth (personal insecurity)",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "his were about worth (am I needed?)",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Divination",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The girl who had once dropped Divination in a fury",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "N.E.W.T.s",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "she needed the N.E.W.T.s, needed the formal completion",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "house-elves",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "she continued her work on behalf of house-elves, now with institutional power rather than knitted hats",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "wartime convictions",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "a woman who had translated her wartime convictions into peacetime policy",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "the system",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "working within the system was the most effective way to change it or the most subtle way to be absorbed by it",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "peacetime policy",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "translated her wartime convictions into peacetime policy",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Muggle-borns",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Muggle-born in a world that valued pure blood",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "pure blood",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Muggle-born in a world that valued pure blood",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "male courage",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Female in a world that valued male courage",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "wand-work",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "Bookish in a world that valued wand-work",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "knowledge",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "she used knowledge as a weapon, a shield, and a bridge",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "fear",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the fear underneath the competence",
+      "source_passage": "p-020"
+    }
+  ]
+}

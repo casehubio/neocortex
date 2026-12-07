@@ -1,0 +1,52 @@
+# omissions.yaml — Author's manifest (revised — after first-pass incorporation)
+# Biography: Hermione Granger
+# 4 INCLUDE items incorporated: Dobby's death, Luna as foil, competence-vs-connection, rule-breaking habituation
+
+omissions:
+  - topic: "The Boggart — deepest fear as academic failure"
+    reason: "Worth a sentence in §4 or §13 but no corpus boost. The fear hierarchy is implicitly present through the intellectual identity discussion."
+    dimensions_affected: [caps_inputs, affect, sec_appraisal]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Habituation to danger across seven years"
+    reason: "Partially served by the authority/rule-breaking habituation trajectory now incorporated. Danger habituation is a related but distinct arc — can be traced through existing passages."
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: inferrable
+    author_recommendation: omit
+
+  - topic: "Theory of mind about Draco Malfoy"
+    reason: "ToM boost raises it but sixth-year model failure is speculative about her internal experience. Harry's narration shows her dismissing his concerns about Malfoy, but her reasons are unclear."
+    dimensions_affected: [theory_of_mind, cognitive_distortions]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Violence as intellectualisation failure — slap, canaries, punches"
+    reason: "Individual instances exist in §4, §7, §9. Connection as a pattern where feeling overrides thinking can be derived by extraction."
+    dimensions_affected: [action_tendencies, defense_mechanisms, affect]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Relationship with Ginny Weasley"
+    reason: "Worth a paragraph but scored DISCRETION (0.51). Closest female friendship, but canonical scenes are limited — mostly inference about confiding."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Snape as blood prejudice ToM"
+    reason: "One sentence about his hostility and her post-revelation reassessment would serve ToM. Scored DISCRETION (0.54) — close to threshold."
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: full
+    author_recommendation: omit
+
+  - topic: "Relationship with teachers beyond McGonagall"
+    reason: "Thin in canon for specific teacher dynamics."
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Physical appearance and self-image"
+    reason: "Thin thread beyond the Yule Ball. Teeth incident is micro-incident."
+    dimensions_affected: [affect, sub_thoughts]
+    source_available: partial
+    author_recommendation: omit

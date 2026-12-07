@@ -1,0 +1,361 @@
+{
+  "format": "import-readiness-report/v1",
+  "corpus": "cognitive-workbench-corpus/v2",
+  "timestamp": "2026-12-07T16:05:52.107839+00:00",
+  "summary": {
+    "total_findings": 24,
+    "critical": 2,
+    "fixable": 0,
+    "warning": 21,
+    "info": 1,
+    "gate": "FAIL"
+  },
+  "findings": [
+    {
+      "id": "F001",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Habituation to rule-breaking (concept, 1 mentions, tier: gap-sweep)'",
+      "count": 2,
+      "details": {
+        "reference": "Habituation to rule-breaking (concept, 1 mentions, tier: gap-sweep)",
+        "affected_edges": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F002",
+      "category": "dangling_edge",
+      "severity": "CRITICAL",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Edge references unknown entity: 'Become indispensable through superior competence (goal, strategic, mastery-and-competence)'",
+      "count": 2,
+      "details": {
+        "reference": "Become indispensable through superior competence (goal, strategic, mastery-and-competence)",
+        "affected_edges": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F003",
+      "category": "volume_anomaly",
+      "severity": "INFO",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "80 goal nodes (warn threshold: 60)",
+      "count": 80,
+      "details": {
+        "entity_type": "goal",
+        "count": 80,
+        "threshold": 60
+      },
+      "fixed": false
+    },
+    {
+      "id": "F004",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Hermione' not found in nodes",
+      "count": 118,
+      "details": {
+        "subject": "Hermione",
+        "affected_memories": 118
+      },
+      "fixed": false
+    },
+    {
+      "id": "F005",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Harry' not found in nodes",
+      "count": 7,
+      "details": {
+        "subject": "Harry",
+        "affected_memories": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F006",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'knowledge' not found in nodes",
+      "count": 6,
+      "details": {
+        "subject": "knowledge",
+        "affected_memories": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F007",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Find and destroy Horcruxes' not found in nodes",
+      "count": 6,
+      "details": {
+        "subject": "Find and destroy Horcruxes",
+        "affected_memories": 6
+      },
+      "fixed": false
+    },
+    {
+      "id": "F008",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Find and destroy all Horcruxes' not found in nodes",
+      "count": 7,
+      "details": {
+        "subject": "Find and destroy all Horcruxes",
+        "affected_memories": 7
+      },
+      "fixed": false
+    },
+    {
+      "id": "F009",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'house-elf liberation' not found in nodes",
+      "count": 5,
+      "details": {
+        "subject": "house-elf liberation",
+        "affected_memories": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F010",
+      "category": "subject_alignment",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Memory subject 'Establish underground magical resistance to Ministry authoritarianism' not found in nodes",
+      "count": 5,
+      "details": {
+        "subject": "Establish underground magical resistance to Ministry authoritarianism",
+        "affected_memories": 5
+      },
+      "fixed": false
+    },
+    {
+      "id": "F011",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'enabled'",
+      "count": 4,
+      "details": {
+        "edge_type": "enabled",
+        "occurrences": 4
+      },
+      "fixed": false
+    },
+    {
+      "id": "F012",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'tortured'",
+      "count": 1,
+      "details": {
+        "edge_type": "tortured",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F013",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'shares-trauma-with'",
+      "count": 2,
+      "details": {
+        "edge_type": "shares-trauma-with",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F014",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'serves'",
+      "count": 1,
+      "details": {
+        "edge_type": "serves",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F015",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'blocked-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "blocked-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F016",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'affected-by'",
+      "count": 3,
+      "details": {
+        "edge_type": "affected-by",
+        "occurrences": 3
+      },
+      "fixed": false
+    },
+    {
+      "id": "F017",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'motivates'",
+      "count": 2,
+      "details": {
+        "edge_type": "motivates",
+        "occurrences": 2
+      },
+      "fixed": false
+    },
+    {
+      "id": "F018",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'causes'",
+      "count": 1,
+      "details": {
+        "edge_type": "causes",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F019",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'related-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "related-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F020",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'protected-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "protected-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F021",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'conflicted-with'",
+      "count": 1,
+      "details": {
+        "edge_type": "conflicted-with",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F022",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'subjected-to'",
+      "count": 1,
+      "details": {
+        "edge_type": "subjected-to",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F023",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'led-by'",
+      "count": 1,
+      "details": {
+        "edge_type": "led-by",
+        "occurrences": 1
+      },
+      "fixed": false
+    },
+    {
+      "id": "F024",
+      "category": "edge_type_unknown",
+      "severity": "WARNING",
+      "source_stage": "extraction",
+      "fix_level": "extraction",
+      "fix_description": "Unknown edge type: 'spatial'",
+      "count": 3,
+      "details": {
+        "edge_type": "spatial",
+        "occurrences": 3
+      },
+      "fixed": false
+    }
+  ],
+  "checks_passed": [
+    "enrichment_coverage",
+    "field_alignment_goal",
+    "memory_domain_validity",
+    "sub_thought_types",
+    "vocabulary_content_domain",
+    "vocabulary_content_subdomain",
+    "vocabulary_motivation_origin"
+  ]
+}

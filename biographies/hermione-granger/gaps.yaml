@@ -1,0 +1,301 @@
+# gaps.yaml — Adversary findings (Phase A blind scan + Phase B manifest challenge)
+# Biography: Hermione Granger
+# Generated during first AAJ pass (#1294)
+#
+# Total findings: 16
+#   - Blind scan: 8 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 3 (both identified independently)
+#   - Manifest challenge: 5 (Author's own omissions, some with challenged recommendations)
+# Author omissions challenged: 3 (Luna, Polyjuice, teachers)
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Dobby's death and the house-elf who proved her wrong"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Dobby the house-elf rescued Hermione from Malfoy Manor and died in
+      the escape — stabbed by Bellatrix's thrown knife. This death is entirely
+      absent from the biography. Dobby is the single most important figure
+      in the S.P.E.W. arc: a free elf who chose servitude at Hogwarts out
+      of love rather than compulsion, who died saving the woman who had spent
+      years trying to liberate his kind, and whose freedom was the exception
+      that both validated and complicated Hermione's campaign. His death
+      should have forced a reckoning with her theory of elfish welfare —
+      Dobby was free and chose to serve, chose to die for friends, and
+      his freedom did not look like what Hermione had imagined freedom
+      would look like. The absence is a structural gap in the moral
+      reasoning dimension.
+    dimensions_affected: [relationships, moral_reasoning, theory_of_mind, affect]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "The Boggart — Hermione's deepest fear made visible"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      In Prisoner of Azkaban, the students face a Boggart — a creature
+      that transforms into the thing you fear most. Hermione's Boggart
+      became Professor McGonagall telling her she had failed all her
+      exams. This is the most direct evidence of her deepest fear in the
+      entire canon: not death, not torture, not Voldemort, but academic
+      failure. The absence from the biography is conspicuous because §13
+      discusses her relationship with knowledge at length without ever
+      naming the Boggart scene, which is the single most extractable
+      data point for her fear hierarchy, SEC appraisal, and CAPS threat
+      inputs.
+    dimensions_affected: [caps_inputs, affect, sec_appraisal, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "The competence-vs-connection contradiction as central tension"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      The biography identifies competence as Hermione's survival strategy
+      (§2, §13) and connection as her deepest need (§2 troll scene, §12
+      relationships). But it never names the contradiction: the strategy
+      she deploys to earn belonging is the thing that prevents belonging.
+      Being the smartest person in the room makes you indispensable but
+      not loved. Being the one who always knows the answer makes you
+      useful but not intimate. The tension between being needed and being
+      wanted is the central unresolved contradiction of her character and
+      is never stated as such — it appears episodically without being
+      connected as a through-line.
+    dimensions_affected: [cognitive_distortions, relationships, sub_thoughts, drive_impact]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Hermione's relationship with authority — the rule-follower who became a rule-breaker"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      §4 identifies the moment she learned that rules serve justice,
+      not the reverse. But the trajectory — from rigid rule-following
+      (year 1: reporting Harry and Ron for being out of bed) through
+      selective rule-breaking (year 2: Polyjuice Potion) through
+      systematic rule-breaking (year 5: the DA) through criminal
+      activity (year 7: Gringotts break-in, Ministry infiltration) —
+      is never traced as a progressive habituation arc. Each step
+      lowered the threshold for the next. The first lie to McGonagall
+      was agonising; the impersonation of Bellatrix at Gringotts was
+      merely terrifying. This is a textbook habituation trajectory and
+      the strongest one available for this character.
+    dimensions_affected: [habituation, action_tendencies, moral_reasoning, caps_inputs]
+    source_available: full
+    adversary_recommendation: include
+
+  - topic: "Theory of mind about Draco Malfoy — the enemy she could not model"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Hermione's ToM about Malfoy is absent from the biography. In sixth
+      year, Harry obsessed over Malfoy's suspicious behaviour; Hermione
+      dismissed his concerns as paranoia. She was wrong — Malfoy was
+      working for Voldemort. Her failure to model Malfoy is significant
+      because it reveals the limits of her empathy: she could model
+      Harry (transparent), could not model Ron (different insecurity
+      structure), and could not model Malfoy (genuine malice). She
+      treated Malfoy as a type ('bully, blood supremacist') rather than
+      a person, and her type-based ToM blinded her to his genuine
+      terror and coercion in sixth year.
+    dimensions_affected: [theory_of_mind, cognitive_distortions, relationships]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "The Sorting Hat and House identity as belonging framework"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      The biography never mentions Hermione's Sorting. The Hat considered
+      placing her in Ravenclaw (the house of intellect) before choosing
+      Gryffindor (the house of courage). This is extractable data for
+      identity, belonging, and the gap between how Hermione saw herself
+      (intellectual) and how the magical world categorised her (brave).
+      The near-hatstall is a SEC appraisal moment — the institution
+      that was supposed to tell her where she belonged almost put her
+      somewhere that confirmed her self-image, then chose a category
+      that challenged it.
+    dimensions_affected: [sub_thoughts, sec_appraisal, cultural_context, drive_impact]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Hermione's use of violence — the canaries, the slap, the jinxes"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The biography mentions the canary attack (§7) and the slap (§4)
+      as isolated incidents. It does not connect them as a pattern:
+      Hermione's violence was always triggered by emotional overwhelm
+      that her intellectual defenses could not contain — the slap
+      (Malfoy's cruelty about Buckbeak), the canaries (Ron with
+      Lavender), the punches at Ron's return (relief/fury). The
+      pattern is that violence appeared precisely at the moments her
+      intellectualisation failed — when the gap between feeling and
+      thinking collapsed and the feeling won. This is an action
+      tendency pattern never connected.
+    dimensions_affected: [action_tendencies, defense_mechanisms, affect, habituation]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Hermione's relationship with Dumbledore — trust, manipulation, and disillusionment"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §16 notes her trust in Dumbledore and slow recognition of his
+      manipulation. But the relationship itself — how Dumbledore treated
+      Hermione versus Harry, whether he valued her contributions, what
+      she believed he thought of her — is absent. Dumbledore's bequest
+      to her (The Tales of Beedle the Bard) was a puzzle she had to
+      solve, not a sentimental gift — a ToM signal about how he saw
+      her (as solver, not as person). This is the authority relationship
+      most relevant to her psychology.
+    dimensions_affected: [theory_of_mind, relationships, goal_system]
+    source_available: partial
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Habituation to danger across seven years"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author correctly identified this as the primary habituation gap.
+      The trajectory is implicit across passages: troll (year 1, terror),
+      Basilisk (year 2, paralysis), Time-Turner (year 3, controlled risk),
+      Ministry battle (year 5, serious injury), Horcrux hunt (year 7,
+      sustained survival under threat). Each exposure raised the baseline
+      of what she could endure. By year 7, she could sleep in a tent
+      surrounded by enemies with a composure that would have been
+      impossible at eleven. The habituation was not fearlessness but
+      fear management — she was always afraid, but her threshold for
+      functioning despite fear rose steadily.
+    dimensions_affected: [habituation, affect, action_tendencies]
+    source_available: inferrable
+    adversary_recommendation: include
+
+  - topic: "Relationship with Ginny Weasley"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this. Ginny is Hermione's closest
+      female friend and later her sister-in-law. The friendship had a
+      distinct quality — Ginny understood Hermione's feelings for Ron
+      (§5, the Yule Ball) and may have been the only person Hermione
+      confided in about romantic matters. Ginny was also the rare
+      Weasley who matched Hermione's fierceness — she did not defer
+      to Hermione intellectually the way Ron did, which made the
+      friendship more equal than most of Hermione's relationships.
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    adversary_recommendation: include
+
+  - topic: "Luna Lovegood as intellectual foil"
+    category: missing_relationship
+    found_in: shared
+    description: >
+      Author correctly identified this. Luna's intuitive, evidence-
+      indifferent approach to knowledge was everything Hermione's
+      empiricism rejected. Their initial dynamic — Hermione's visible
+      contempt for Luna's 'nonsense' about Crumple-Horned Snorkacks —
+      was a theory-of-mind failure rooted in intellectual arrogance.
+      Hermione could not model a mind that valued belief over evidence
+      and found genuine comfort in uncertainty. The gradual shift
+      toward respect (by Deathly Hallows, Hermione trusted Luna in
+      combat) is a ToM evolution never traced.
+    dimensions_affected: [theory_of_mind, cognitive_distortions, relationships]
+    source_available: partial
+    adversary_recommendation: include
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Luna Lovegood — upgrade recommendation"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable with source_available:
+      partial. Luna's relationship with Hermione is well-documented
+      across books 5-7: initial dismissal (Order of the Phoenix),
+      grudging inclusion (DA recruitment), combat trust (Ministry
+      battle, Battle of Hogwarts). The contempt→respect arc is not
+      inference — it is narrated through specific scenes. Source
+      should be upgraded to full for the arc itself, partial only
+      for Hermione's internal experience of the shift.
+    dimensions_affected: [theory_of_mind, cognitive_distortions, relationships]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable. The scenes documenting
+      the arc (Hermione rolling her eyes at Luna's beliefs, then
+      fighting alongside her, then visiting her home) are canonical
+      primary evidence. Only Hermione's internal experience requires
+      inference. Upgrade to include.
+
+  - topic: "Polyjuice Potion incidents — upgrade recommendation"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended include_if_inferrable. The Polyjuice trajectory
+      is fully documented: year 2 (brewed illegally, turned into a cat
+      by mistake — a rare failure that humiliated her), year 4 (Rita
+      Skeeter capture using transfigured jar — not Polyjuice but same
+      rule-breaking escalation), year 7 (impersonated Bellatrix at
+      Gringotts). The escalation from 'nervous twelve-year-old brewing
+      an illegal potion in a bathroom' to 'cold-blooded impersonation
+      of a Death Eater in a bank' is fully canonical.
+    dimensions_affected: [habituation, action_tendencies, moral_reasoning]
+    source_available: full
+    adversary_recommendation: include
+    challenges_omission: >
+      Author recommended include_if_inferrable with source full. The
+      source IS full — every incident is documented in the text. The
+      Author's own assessment of source_available contradicts the
+      recommendation. Upgrade to include.
+
+  - topic: "Teachers beyond McGonagall — partial challenge"
+    category: missing_relationship
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. The general recommendation is defensible
+      for most teachers. But Snape's specific hostility toward Hermione
+      is a theory-of-mind gap worth noting: Snape punished her for
+      knowing the answer (the opposite of normal teacher behaviour),
+      and her model of why he did this — initially 'unfairness,' later
+      revised when his true allegiance was revealed — is a ToM
+      evolution that serves the corpus-weak theory_of_mind dimension.
+      One paragraph on Snape specifically, not all teachers.
+    dimensions_affected: [theory_of_mind, relationships, affect]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit for all teachers. Agree for the general
+      category. Challenge for Snape specifically — his hostility toward
+      a Muggle-born know-it-all maps directly onto blood prejudice themes,
+      and her post-revelation reassessment of him is documented ToM
+      revision. Narrow the topic and upgrade to consider.
+
+  - topic: "Physical appearance and self-image — partial challenge"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. Mostly agree — the ongoing appearance
+      thread is thin in canon. But the teeth incident (year 4: Malfoy's
+      hex enlarged her teeth; she let Madam Pomfrey shrink them past
+      their original size) is a specific, extractable moment of body
+      modification through opportunity — she used an attack as cover
+      for a change she had wanted but would not have pursued directly.
+      This is defense-mechanism-adjacent (using an external event to
+      justify an internal desire) and worth one sentence.
+    dimensions_affected: [affect, sub_thoughts, defense_mechanisms]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The general appearance thread is thin.
+      But the teeth incident is a specific, documented act of using
+      an adversary's attack to achieve a desired change — a micro-
+      pattern of converting threat into opportunity that echoes her
+      larger pattern of converting adversity into growth. Worth a
+      sentence, not a passage. Upgrade to consider for this specific
+      incident only.

@@ -1,0 +1,100 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Hermione Granger (revised — after first-pass incorporation)
+#
+# Total findings: 6
+#   - Blind scan: 4
+#   - Manifest challenge: 2
+#
+# Note: Second pass. 4 INCLUDE items incorporated (Dobby, Luna, competence-vs-connection,
+# rule-breaking habituation). The revised biography is substantially stronger. Findings
+# here are refinements, not structural gaps.
+
+gaps:
+
+  # === BLIND SPOTS ===
+
+  - topic: "The Boggart — deepest fear as academic failure"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Still absent. The single most direct evidence of Hermione's fear
+      hierarchy: Professor McGonagall telling her she failed all her exams.
+      One sentence in §4 (the Time-Turner year) or §13 (intellectual identity)
+      would add the most extractable CAPS/fear data point in the biography.
+    dimensions_affected: [caps_inputs, affect, sec_appraisal]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Violence as intellectualisation failure — connecting the instances"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      The slap (§4), canaries (§7), and punches (§9) remain isolated.
+      The pattern — violence erupting when intellectualisation fails — is
+      never named. Each instance occurred when emotional overwhelm exceeded
+      her intellectual defenses. One sentence connecting them would serve
+      action_tendencies and defense_mechanisms.
+    dimensions_affected: [action_tendencies, defense_mechanisms, affect]
+    source_available: full
+    adversary_recommendation: consider
+
+  - topic: "Ginny Weasley as female confidante"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      Still absent. Hermione's closest female friendship and later
+      sister-in-law. The absence leaves the relationships dimension
+      without a same-gender peer dynamic.
+    dimensions_affected: [relationships, theory_of_mind]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Draco Malfoy ToM failure in sixth year"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      Hermione dismissed Harry's suspicion that Malfoy was a Death Eater.
+      She was wrong. The type-based ToM failure (treating Malfoy as 'bully'
+      rather than modelling his coercion) is never examined. One sentence
+      in §7 would serve theory_of_mind.
+    dimensions_affected: [theory_of_mind, cognitive_distortions]
+    source_available: full
+    adversary_recommendation: consider
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Snape as blood prejudice ToM — partial challenge"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. Snape's hostility toward Hermione — punishing
+      her for knowing answers, calling her an 'insufferable know-it-all' —
+      maps directly onto blood prejudice. Her post-revelation reassessment
+      (Snape was protecting Harry, motivated by love for Lily) is a
+      documented ToM revision. One sentence would serve theory_of_mind.
+    dimensions_affected: [theory_of_mind, relationships]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. Snape is the authority figure whose
+      hostility most directly reflected blood prejudice, and her
+      reassessment of him after the Pensieve revelations is documented
+      ToM revision. Worth one sentence.
+
+  - topic: "The Boggart — manifest challenge"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT for the Boggart, saying 'the fear hierarchy
+      is implicitly present through the intellectual identity discussion.'
+      The Boggart is not implicit — it is the EXPLICIT canonical revelation
+      of her deepest fear. The fear hierarchy in §13 discusses fear of
+      inadequacy abstractly; the Boggart scene is the concrete instance.
+    dimensions_affected: [caps_inputs, affect, sec_appraisal]
+    source_available: full
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The Boggart is the single most extractable
+      fear data point in the entire biography. Its absence from §13's
+      discussion of fear is conspicuous. One sentence would resolve this
+      without requiring a new passage.

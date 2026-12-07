@@ -1,0 +1,8539 @@
+{
+  "stats": {
+    "total_entities": 104,
+    "total_temporal": 63,
+    "total_noun_chunks": 1316,
+    "by_type": {
+      "person": 31,
+      "unknown": 14,
+      "organisation": 41,
+      "place": 11,
+      "project": 1,
+      "activity": 2,
+      "work-of-art": 3,
+      "group": 1
+    },
+    "by_tier": {
+      "central": 16,
+      "supporting": 36,
+      "peripheral": 52
+    },
+    "coreference_resolutions": 339,
+    "passage_sentiments": {
+      "neutral": 4,
+      "negative": 9,
+      "positive": 5,
+      "mixed": 2
+    }
+  },
+  "entities": {
+    "ron": {
+      "canonical": "Ron",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 188,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "Ron"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3957,
+          "end_char": 3960
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4957,
+          "end_char": 4960
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5179,
+          "end_char": 5182
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6635,
+          "end_char": 6638
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12140,
+          "end_char": 12143
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12146,
+          "end_char": 12149
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12635,
+          "end_char": 12638
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12806,
+          "end_char": 12809
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13614,
+          "end_char": 13617
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19203,
+          "end_char": 19206
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19249,
+          "end_char": 19252
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19411,
+          "end_char": 19414
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19687,
+          "end_char": 19690
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20451,
+          "end_char": 20454
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 22743,
+          "end_char": 22746
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 23479,
+          "end_char": 23482
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23993,
+          "end_char": 23996
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 24907,
+          "end_char": 24910
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25020,
+          "end_char": 25023
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25144,
+          "end_char": 25147
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25453,
+          "end_char": 25456
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25667,
+          "end_char": 25670
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25956,
+          "end_char": 25959
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26290,
+          "end_char": 26293
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26379,
+          "end_char": 26382
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27350,
+          "end_char": 27353
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 28433,
+          "end_char": 28436
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30845,
+          "end_char": 30848
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31165,
+          "end_char": 31168
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31257,
+          "end_char": 31260
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31354,
+          "end_char": 31357
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 32249,
+          "end_char": 32252
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32757,
+          "end_char": 32760
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 33053,
+          "end_char": 33056
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 33441,
+          "end_char": 33444
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 33633,
+          "end_char": 33636
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 33879,
+          "end_char": 33882
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34398,
+          "end_char": 34401
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34574,
+          "end_char": 34577
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34856,
+          "end_char": 34859
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 37210,
+          "end_char": 37213
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 38007,
+          "end_char": 38010
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43471,
+          "end_char": 43474
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 44665,
+          "end_char": 44668
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 44919,
+          "end_char": 44922
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 45046,
+          "end_char": 45049
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46557,
+          "end_char": 46560
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48177,
+          "end_char": 48180
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 49251,
+          "end_char": 49254
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 49439,
+          "end_char": 49442
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 214
+    },
+    "harry": {
+      "canonical": "Harry",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 129,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-020"
+      ],
+      "aliases": [
+        "Harry"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3947,
+          "end_char": 3952
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4947,
+          "end_char": 4952
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5162,
+          "end_char": 5167
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6090,
+          "end_char": 6095
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6447,
+          "end_char": 6452
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6598,
+          "end_char": 6603
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6792,
+          "end_char": 6797
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9509,
+          "end_char": 9514
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12131,
+          "end_char": 12136
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13604,
+          "end_char": 13609
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15333,
+          "end_char": 15338
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15951,
+          "end_char": 15956
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16192,
+          "end_char": 16197
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16350,
+          "end_char": 16355
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18197,
+          "end_char": 18202
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18330,
+          "end_char": 18335
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20442,
+          "end_char": 20447
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20833,
+          "end_char": 20838
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 21261,
+          "end_char": 21266
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 22407,
+          "end_char": 22412
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 22734,
+          "end_char": 22739
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 23457,
+          "end_char": 23462
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23982,
+          "end_char": 23987
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 24897,
+          "end_char": 24902
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25094,
+          "end_char": 25099
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25198,
+          "end_char": 25203
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 25913,
+          "end_char": 25918
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26339,
+          "end_char": 26344
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26453,
+          "end_char": 26458
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27340,
+          "end_char": 27345
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 28918,
+          "end_char": 28923
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29292,
+          "end_char": 29297
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29501,
+          "end_char": 29506
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30835,
+          "end_char": 30840
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31584,
+          "end_char": 31589
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34273,
+          "end_char": 34278
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34351,
+          "end_char": 34356
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34671,
+          "end_char": 34676
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 35060,
+          "end_char": 35065
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 36750,
+          "end_char": 36755
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43405,
+          "end_char": 43410
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 44985,
+          "end_char": 44990
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46068,
+          "end_char": 46073
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46318,
+          "end_char": 46323
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46350,
+          "end_char": 46355
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46786,
+          "end_char": 46791
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47488,
+          "end_char": 47493
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48167,
+          "end_char": 48172
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 54373,
+          "end_char": 54378
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 161
+    },
+    "hermione": {
+      "canonical": "Hermione",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 87,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ],
+      "aliases": [
+        "Hermione"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1230,
+          "end_char": 1238
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2442,
+          "end_char": 2450
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 2689,
+          "end_char": 2697
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4490,
+          "end_char": 4498
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5198,
+          "end_char": 5206
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5379,
+          "end_char": 5387
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 7691,
+          "end_char": 7699
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8906,
+          "end_char": 8914
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9491,
+          "end_char": 9499
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 11592,
+          "end_char": 11600
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12267,
+          "end_char": 12275
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12643,
+          "end_char": 12651
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15123,
+          "end_char": 15131
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15892,
+          "end_char": 15900
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16486,
+          "end_char": 16494
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16609,
+          "end_char": 16617
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16717,
+          "end_char": 16725
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16887,
+          "end_char": 16895
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16986,
+          "end_char": 16994
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17213,
+          "end_char": 17221
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17434,
+          "end_char": 17442
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17629,
+          "end_char": 17637
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17782,
+          "end_char": 17790
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18564,
+          "end_char": 18572
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 21288,
+          "end_char": 21296
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 22603,
+          "end_char": 22611
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 23960,
+          "end_char": 23968
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26475,
+          "end_char": 26483
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27578,
+          "end_char": 27586
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27812,
+          "end_char": 27820
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29393,
+          "end_char": 29401
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29570,
+          "end_char": 29578
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30735,
+          "end_char": 30743
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31977,
+          "end_char": 31985
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 32202,
+          "end_char": 32210
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32728,
+          "end_char": 32736
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 33254,
+          "end_char": 33262
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34361,
+          "end_char": 34369
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 34406,
+          "end_char": 34414
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 35268,
+          "end_char": 35276
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 36868,
+          "end_char": 36876
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 37383,
+          "end_char": 37391
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 39439,
+          "end_char": 39447
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 40080,
+          "end_char": 40088
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 40166,
+          "end_char": 40174
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41894,
+          "end_char": 41902
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 42519,
+          "end_char": 42527
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43421,
+          "end_char": 43429
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43597,
+          "end_char": 43605
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 45425,
+          "end_char": 45433
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47766,
+          "end_char": 47774
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48068,
+          "end_char": 48076
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 49426,
+          "end_char": 49434
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 50437,
+          "end_char": 50445
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 53040,
+          "end_char": 53048
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 54576,
+          "end_char": 54584
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 123
+    },
+    "hogwarts": {
+      "canonical": "Hogwarts",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 30,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-017",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Hogwarts"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1161,
+          "end_char": 1169
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 2709,
+          "end_char": 2717
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 7732,
+          "end_char": 7740
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 13286,
+          "end_char": 13294
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14521,
+          "end_char": 14529
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20396,
+          "end_char": 20404
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29484,
+          "end_char": 29492
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 45660,
+          "end_char": 45668
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48089,
+          "end_char": 48097
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 50861,
+          "end_char": 50869
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 50
+    },
+    "dumbledore": {
+      "canonical": "Dumbledore",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 18,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Dumbledore"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14567,
+          "end_char": 14577
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18899,
+          "end_char": 18909
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20550,
+          "end_char": 20560
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20813,
+          "end_char": 20823
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 24731,
+          "end_char": 24741
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43049,
+          "end_char": 43059
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47333,
+          "end_char": 47343
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47512,
+          "end_char": 47522
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47729,
+          "end_char": 47739
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 28
+    },
+    "hermione granger": {
+      "canonical": "Hermione Granger",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 12,
+      "passages": [
+        "p-001",
+        "p-009",
+        "p-020"
+      ],
+      "aliases": [
+        "Hermione Granger"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 241,
+          "end_char": 257
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 21573,
+          "end_char": 21589
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 52377,
+          "end_char": 52393
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 18
+    },
+    "first": {
+      "canonical": "first",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 12,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-011",
+        "p-012",
+        "p-018",
+        "p-019",
+        "p-020"
+      ],
+      "aliases": [
+        "first"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1541,
+          "end_char": 1546
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3104,
+          "end_char": 3109
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 5109,
+          "end_char": 5114
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8392,
+          "end_char": 8397
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 8638,
+          "end_char": 8643
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12549,
+          "end_char": 12554
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15881,
+          "end_char": 15886
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27765,
+          "end_char": 27770
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 31184,
+          "end_char": 31189
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48957,
+          "end_char": 48962
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 50701,
+          "end_char": 50706
+        },
+        {
+          "passage_id": "p-020",
+          "start_char": 53777,
+          "end_char": 53782
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 32
+    },
+    "two": {
+      "canonical": "two",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 9,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-007",
+        "p-008",
+        "p-014",
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "two"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 486,
+          "end_char": 489
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 2565,
+          "end_char": 2568
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4614,
+          "end_char": 4617
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18693,
+          "end_char": 18696
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19915,
+          "end_char": 19918
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 37442,
+          "end_char": 37445
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 37883,
+          "end_char": 37886
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 49265,
+          "end_char": 49268
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 50477,
+          "end_char": 50480
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 23
+    },
+    "horcrux": {
+      "canonical": "Horcrux",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 8,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Horcrux"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 21083,
+          "end_char": 21090
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 21274,
+          "end_char": 21281
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 24220,
+          "end_char": 24227
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 26435,
+          "end_char": 26442
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30863,
+          "end_char": 30870
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43084,
+          "end_char": 43091
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 44097,
+          "end_char": 44104
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 46966,
+          "end_char": 46973
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 20
+    },
+    "mudblood": {
+      "canonical": "Mudblood",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 7,
+      "passages": [
+        "p-004",
+        "p-011",
+        "p-015"
+      ],
+      "aliases": [
+        "Mudblood"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5696,
+          "end_char": 5704
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27563,
+          "end_char": 27571
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 30070,
+          "end_char": 30078
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41130,
+          "end_char": 41138
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 13
+    },
+    "mcgonagall": {
+      "canonical": "McGonagall",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-017"
+      ],
+      "aliases": [
+        "McGonagall"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4198,
+          "end_char": 4208
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4239,
+          "end_char": 4249
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4401,
+          "end_char": 4411
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10094,
+          "end_char": 10104
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10203,
+          "end_char": 10213
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 47318,
+          "end_char": 47328
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "muggle": {
+      "canonical": "Muggle",
+      "type": "project",
+      "spacy_label": "PRODUCT",
+      "mentions": 6,
+      "passages": [
+        "p-004",
+        "p-015",
+        "p-019"
+      ],
+      "aliases": [
+        "Muggle"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5424,
+          "end_char": 5430
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5831,
+          "end_char": 5837
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41223,
+          "end_char": 41229
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41791,
+          "end_char": 41797
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 42120,
+          "end_char": 42126
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 50494,
+          "end_char": 50500
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "luna": {
+      "canonical": "Luna",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 6,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Luna"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16749,
+          "end_char": 16753
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17063,
+          "end_char": 17067
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17101,
+          "end_char": 17105
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17170,
+          "end_char": 17174
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17646,
+          "end_char": 17650
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 17739,
+          "end_char": 17743
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 8
+    },
+    "the ministry of magic": {
+      "canonical": "The Ministry of Magic",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-015",
+        "p-017",
+        "p-018"
+      ],
+      "aliases": [
+        "The Ministry of Magic",
+        "the Ministry of Magic"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 7750,
+          "end_char": 7771
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 18017,
+          "end_char": 18038
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41981,
+          "end_char": 42002
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 45683,
+          "end_char": 45704
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 48926,
+          "end_char": 48947
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 15
+    },
+    "basilisk": {
+      "canonical": "Basilisk",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 4,
+      "passages": [
+        "p-004",
+        "p-012"
+      ],
+      "aliases": [
+        "Basilisk"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5999,
+          "end_char": 6007
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6248,
+          "end_char": 6256
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6496,
+          "end_char": 6504
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30925,
+          "end_char": 30933
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 8
+    },
+    "one": {
+      "canonical": "one",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 4,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-014",
+        "p-015"
+      ],
+      "aliases": [
+        "one"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13082,
+          "end_char": 13085
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 16365,
+          "end_char": 16368
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 35364,
+          "end_char": 35367
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 41787,
+          "end_char": 41790
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 12
+    },
+    "voldemort": {
+      "canonical": "Voldemort",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 4,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-011"
+      ],
+      "aliases": [
+        "Voldemort"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14596,
+          "end_char": 14605
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 14906,
+          "end_char": 14915
+        },
+        {
+          "passage_id": "p-009",
+          "start_char": 22663,
+          "end_char": 22672
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27176,
+          "end_char": 27185
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 10
+    },
+    "dobby": {
+      "canonical": "Dobby",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 4,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Dobby"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 28097,
+          "end_char": 28102
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 28673,
+          "end_char": 28678
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29091,
+          "end_char": 29096
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 29845,
+          "end_char": 29850
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "three": {
+      "canonical": "three",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 3,
+      "passages": [
+        "p-002",
+        "p-003"
+      ],
+      "aliases": [
+        "three"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1547,
+          "end_char": 1552
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4066,
+          "end_char": 4071
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 4735,
+          "end_char": 4740
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "gringotts": {
+      "canonical": "Gringotts",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 3,
+      "passages": [
+        "p-005",
+        "p-011"
+      ],
+      "aliases": [
+        "Gringotts"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10768,
+          "end_char": 10777
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 27295,
+          "end_char": 27304
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 7
+    },
+    "bellatrix": {
+      "canonical": "Bellatrix",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 3,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Bellatrix"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 28031,
+          "end_char": 28040
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 28779,
+          "end_char": 28788
+        },
+        {
+          "passage_id": "p-011",
+          "start_char": 28833,
+          "end_char": 28842
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
+    },
+    "eleven": {
+      "canonical": "eleven",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-002",
+        "p-005"
+      ],
+      "aliases": [
+        "eleven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2455,
+          "end_char": 2461
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 11278,
+          "end_char": 11284
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "the chamber of secrets": {
+      "canonical": "the Chamber of Secrets",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-004",
+        "p-012"
+      ],
+      "aliases": [
+        "the Chamber of Secrets"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5947,
+          "end_char": 5969
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30893,
+          "end_char": 30915
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "hagrid": {
+      "canonical": "Hagrid",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-005",
+        "p-014"
+      ],
+      "aliases": [
+        "Hagrid"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8296,
+          "end_char": 8302
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 37240,
+          "end_char": 37246
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "draco malfoy": {
+      "canonical": "Draco Malfoy",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-005",
+        "p-008"
+      ],
+      "aliases": [
+        "Draco Malfoy"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8357,
+          "end_char": 8369
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18942,
+          "end_char": 18954
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "buckbeak": {
+      "canonical": "Buckbeak",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Buckbeak"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9368,
+          "end_char": 9376
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 9592,
+          "end_char": 9600
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "krum": {
+      "canonical": "Krum",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Krum"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11581,
+          "end_char": 11585
+        },
+        {
+          "passage_id": "p-006",
+          "start_char": 12226,
+          "end_char": 12230
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "umbridge": {
+      "canonical": "Umbridge",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 2,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Umbridge"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 15146,
+          "end_char": 15154
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 15355,
+          "end_char": 15363
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "second": {
+      "canonical": "second",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-016"
+      ],
+      "aliases": [
+        "second"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16571,
+          "end_char": 16577
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 43807,
+          "end_char": 43813
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "the astronomy tower": {
+      "canonical": "the Astronomy Tower",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-008"
+      ],
+      "aliases": [
+        "the Astronomy Tower"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17463,
+          "end_char": 17482
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 20618,
+          "end_char": 20637
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "the battle of hogwarts": {
+      "canonical": "the Battle of Hogwarts",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 2,
+      "passages": [
+        "p-007",
+        "p-012"
+      ],
+      "aliases": [
+        "The Battle of Hogwarts",
+        "the Battle of Hogwarts"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17491,
+          "end_char": 17513
+        },
+        {
+          "passage_id": "p-012",
+          "start_char": 30678,
+          "end_char": 30700
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "australia": {
+      "canonical": "Australia",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-009",
+        "p-019"
+      ],
+      "aliases": [
+        "Australia"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 21497,
+          "end_char": 21506
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 51861,
+          "end_char": 51870
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "horcruxes": {
+      "canonical": "Horcruxes",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-010"
+      ],
+      "aliases": [
+        "Horcruxes"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-010",
+          "start_char": 24127,
+          "end_char": 24136
+        },
+        {
+          "passage_id": "p-010",
+          "start_char": 24711,
+          "end_char": 24720
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 4
+    },
+    "the department of magical law enforcement": {
+      "canonical": "the Department of Magical Law Enforcement",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 2,
+      "passages": [
+        "p-015",
+        "p-018"
+      ],
+      "aliases": [
+        "the Department of Magical Law Enforcement"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 42035,
+          "end_char": 42076
+        },
+        {
+          "passage_id": "p-018",
+          "start_char": 49159,
+          "end_char": 49200
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "rowling": {
+      "canonical": "Rowling",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 2,
+      "passages": [
+        "p-018",
+        "p-019"
+      ],
+      "aliases": [
+        "Rowling"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 49372,
+          "end_char": 49379
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 51791,
+          "end_char": 51798
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 6
+    },
+    "j.k. rowling's": {
+      "canonical": "J.K. Rowling's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "J.K. Rowling's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 165,
+          "end_char": 179
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "harry potter": {
+      "canonical": "Harry Potter",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "Harry Potter"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 180,
+          "end_char": 192
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "1997\u20132007": {
+      "canonical": "1997\u20132007",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "1997\u20132007"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 201,
+          "end_char": 210
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "seven": {
+      "canonical": "seven",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-001"
+      ],
+      "aliases": [
+        "seven"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-001",
+          "start_char": 227,
+          "end_char": 232
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "hermione jean granger": {
+      "canonical": "Hermione Jean Granger",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Hermione Jean Granger"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 431,
+          "end_char": 452
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "diagon alley": {
+      "canonical": "Diagon Alley",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Diagon Alley"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2223,
+          "end_char": 2235
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "platform nine": {
+      "canonical": "Platform Nine",
+      "type": "activity",
+      "spacy_label": "EVENT",
+      "mentions": 1,
+      "passages": [
+        "p-002"
+      ],
+      "aliases": [
+        "Platform Nine"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 2284,
+          "end_char": 2297
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "ron weasley": {
+      "canonical": "Ron Weasley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "Ron Weasley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3287,
+          "end_char": 3298
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "twelve-foot": {
+      "canonical": "twelve-foot",
+      "type": "unknown",
+      "spacy_label": "QUANTITY",
+      "mentions": 1,
+      "passages": [
+        "p-003"
+      ],
+      "aliases": [
+        "twelve-foot"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 4101,
+          "end_char": 4112
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the chamber of secrets crisis": {
+      "canonical": "The Chamber of Secrets crisis",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "The Chamber of Secrets crisis"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5327,
+          "end_char": 5356
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "enemies of the heir": {
+      "canonical": "Enemies of the Heir",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Enemies of the Heir"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5589,
+          "end_char": 5608
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "draco malfoy's": {
+      "canonical": "Draco Malfoy's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Draco Malfoy's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 5730,
+          "end_char": 5744
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "chamber": {
+      "canonical": "Chamber",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "Chamber"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6623,
+          "end_char": 6630
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "the great hall": {
+      "canonical": "the Great Hall",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-004"
+      ],
+      "aliases": [
+        "the Great Hall"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-004",
+          "start_char": 6766,
+          "end_char": 6780
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "hippogriff": {
+      "canonical": "Hippogriff",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Hippogriff"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 8316,
+          "end_char": 8326
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "sirius black's": {
+      "canonical": "Sirius Black's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Sirius Black's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9345,
+          "end_char": 9359
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "peter pettigrew": {
+      "canonical": "Peter Pettigrew",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Peter Pettigrew"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9411,
+          "end_char": 9426
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 3
+    },
+    "sirius": {
+      "canonical": "Sirius",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Sirius"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9610,
+          "end_char": 9616
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "approximately a dozen": {
+      "canonical": "approximately a dozen",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "approximately a dozen"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 9628,
+          "end_char": 9649
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "polyjuice potion": {
+      "canonical": "Polyjuice Potion",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Polyjuice Potion"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10264,
+          "end_char": 10280
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "time-turner's": {
+      "canonical": "Time-Turner's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Time-Turner's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10530,
+          "end_char": 10543
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "five": {
+      "canonical": "five",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "five"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10913,
+          "end_char": 10917
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "azkaban": {
+      "canonical": "Azkaban",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-005"
+      ],
+      "aliases": [
+        "Azkaban"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-005",
+          "start_char": 10981,
+          "end_char": 10988
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "triwizard": {
+      "canonical": "Triwizard",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Triwizard"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11410,
+          "end_char": 11419
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "viktor krum": {
+      "canonical": "Viktor Krum",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Viktor Krum"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11439,
+          "end_char": 11450
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bulgarian": {
+      "canonical": "Bulgarian",
+      "type": "group",
+      "spacy_label": "NORP",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Bulgarian"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11467,
+          "end_char": 11476
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sleekeazy's hair potion": {
+      "canonical": "Sleekeazy's Hair Potion",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Sleekeazy's Hair Potion"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11933,
+          "end_char": 11956
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the society for the promotion of elfish welfare (s.p.e.w.": {
+      "canonical": "the Society for the Promotion of Elfish Welfare (S.P.E.W.",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "the Society for the Promotion of Elfish Welfare (S.P.E.W."
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 13399,
+          "end_char": 13456
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dolores umbridge": {
+      "canonical": "Dolores Umbridge",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Dolores Umbridge"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14493,
+          "end_char": 14509
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the ministry of magic's": {
+      "canonical": "the Ministry of Magic's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "the Ministry of Magic's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14533,
+          "end_char": 14556
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "defence against the dark arts": {
+      "canonical": "Defence Against the Dark Arts",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Defence Against the Dark Arts"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 14771,
+          "end_char": 14800
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dumbledore's army": {
+      "canonical": "Dumbledore's Army",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Dumbledore's Army"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 15252,
+          "end_char": 15269
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the room of requirement": {
+      "canonical": "the Room of Requirement",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "the Room of Requirement"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 15452,
+          "end_char": 15475
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "galleon": {
+      "canonical": "Galleon",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Galleon"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 15582,
+          "end_char": 15589
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "a hundred": {
+      "canonical": "a hundred",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "a hundred"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16377,
+          "end_char": 16386
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "luna lovegood": {
+      "canonical": "Luna Lovegood",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Luna Lovegood"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16646,
+          "end_char": 16659
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ravenclaw": {
+      "canonical": "Ravenclaw",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Ravenclaw"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 16664,
+          "end_char": 16673
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "nargles": {
+      "canonical": "Nargles",
+      "type": "place",
+      "spacy_label": "GPE",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Nargles"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 17078,
+          "end_char": 17085
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sirius black": {
+      "canonical": "Sirius Black",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-007"
+      ],
+      "aliases": [
+        "Sirius Black"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-007",
+          "start_char": 18103,
+          "end_char": 18115
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "death eater": {
+      "canonical": "Death Eater",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Death Eater"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 18979,
+          "end_char": 18990
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the daily prophet": {
+      "canonical": "the Daily Prophet",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "the Daily Prophet"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 19016,
+          "end_char": 19033
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "lavender brown": {
+      "canonical": "Lavender Brown",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Lavender Brown"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 19266,
+          "end_char": 19280
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "undetectable extension charm": {
+      "canonical": "Undetectable Extension Charm",
+      "type": "work-of-art",
+      "spacy_label": "WORK_OF_ART",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Undetectable Extension Charm"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 20196,
+          "end_char": 20224
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "snape": {
+      "canonical": "Snape",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-008"
+      ],
+      "aliases": [
+        "Snape"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-008",
+          "start_char": 20609,
+          "end_char": 20614
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "monica": {
+      "canonical": "Monica",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Monica"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 21532,
+          "end_char": 21538
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "wendell wilkins": {
+      "canonical": "Wendell Wilkins",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Wendell Wilkins"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 21543,
+          "end_char": 21558
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "death eaters": {
+      "canonical": "Death Eaters",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-009"
+      ],
+      "aliases": [
+        "Death Eaters"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-009",
+          "start_char": 21641,
+          "end_char": 21653
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "malfoy manor": {
+      "canonical": "Malfoy Manor",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Malfoy Manor"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 27134,
+          "end_char": 27146
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "bellatrix lestrange": {
+      "canonical": "Bellatrix Lestrange",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Bellatrix Lestrange"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 27154,
+          "end_char": 27173
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the sword of gryffindor": {
+      "canonical": "the Sword of Gryffindor",
+      "type": "place",
+      "spacy_label": "FAC",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "the Sword of Gryffindor"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 27227,
+          "end_char": 27250
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "apparated": {
+      "canonical": "Apparated",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Apparated"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 28744,
+          "end_char": 28753
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "shell cottage": {
+      "canonical": "Shell Cottage",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Shell Cottage"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 28900,
+          "end_char": 28913
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "cruciatus": {
+      "canonical": "Cruciatus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Cruciatus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 29018,
+          "end_char": 29027
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "atticus finch's": {
+      "canonical": "Atticus Finch's",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-011"
+      ],
+      "aliases": [
+        "Atticus Finch's"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-011",
+          "start_char": 30509,
+          "end_char": 30524
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "hufflepuff": {
+      "canonical": "Hufflepuff",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Hufflepuff"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 30872,
+          "end_char": 30882
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "fred weasley": {
+      "canonical": "Fred Weasley",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Fred Weasley"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 32111,
+          "end_char": 32123
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "lupin": {
+      "canonical": "Lupin",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Lupin"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 32151,
+          "end_char": 32156
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "colin creevey": {
+      "canonical": "Colin Creevey",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Colin Creevey"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 32165,
+          "end_char": 32178
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "dozens": {
+      "canonical": "dozens",
+      "type": "unknown",
+      "spacy_label": "CARDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "dozens"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 32184,
+          "end_char": 32190
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "fred": {
+      "canonical": "Fred",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-012"
+      ],
+      "aliases": [
+        "Fred"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-012",
+          "start_char": 32223,
+          "end_char": 32227
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "sandwalk": {
+      "canonical": "Sandwalk",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Sandwalk"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 36542,
+          "end_char": 36550
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "luna lovegood's": {
+      "canonical": "Luna Lovegood's",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-014"
+      ],
+      "aliases": [
+        "Luna Lovegood's"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-014",
+          "start_char": 37270,
+          "end_char": 37285
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "malfoy": {
+      "canonical": "Malfoy",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-015"
+      ],
+      "aliases": [
+        "Malfoy"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-015",
+          "start_char": 41111,
+          "end_char": 41117
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "third": {
+      "canonical": "third",
+      "type": "unknown",
+      "spacy_label": "ORDINAL",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "third"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 44597,
+          "end_char": 44602
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "ginny": {
+      "canonical": "Ginny",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-016"
+      ],
+      "aliases": [
+        "Ginny"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-016",
+          "start_char": 44969,
+          "end_char": 44974
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "auror": {
+      "canonical": "Auror",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Auror"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 48192,
+          "end_char": 48197
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the department for the regulation and control of magical creatures": {
+      "canonical": "the Department for the Regulation and Control of Magical Creatures",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "the Department for the Regulation and Control of Magical Creatures"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 48966,
+          "end_char": 49032
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "rose": {
+      "canonical": "Rose",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Rose"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 49279,
+          "end_char": 49283
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "hugo": {
+      "canonical": "Hugo",
+      "type": "activity",
+      "spacy_label": "EVENT",
+      "mentions": 1,
+      "passages": [
+        "p-018"
+      ],
+      "aliases": [
+        "Hugo"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-018",
+          "start_char": 49288,
+          "end_char": 49292
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    }
+  },
+  "temporal_expressions": [
+    {
+      "text": "19 September 1979",
+      "passage_id": "p-002",
+      "start_char": 465,
+      "end_char": 482,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-002",
+      "start_char": 1476,
+      "end_char": 1481,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-002",
+      "start_char": 2111,
+      "end_char": 2116,
+      "label": "DATE"
+    },
+    {
+      "text": "October",
+      "passage_id": "p-003",
+      "start_char": 3214,
+      "end_char": 3221,
+      "label": "DATE"
+    },
+    {
+      "text": "the day",
+      "passage_id": "p-003",
+      "start_char": 3555,
+      "end_char": 3562,
+      "label": "DATE"
+    },
+    {
+      "text": "Halloween night",
+      "passage_id": "p-003",
+      "start_char": 3911,
+      "end_char": 3926,
+      "label": "TIME"
+    },
+    {
+      "text": "hours earlier",
+      "passage_id": "p-003",
+      "start_char": 4628,
+      "end_char": 4641,
+      "label": "TIME"
+    },
+    {
+      "text": "seven years",
+      "passage_id": "p-003",
+      "start_char": 4757,
+      "end_char": 4768,
+      "label": "DATE"
+    },
+    {
+      "text": "the year",
+      "passage_id": "p-003",
+      "start_char": 4904,
+      "end_char": 4912,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks later",
+      "passage_id": "p-004",
+      "start_char": 6429,
+      "end_char": 6440,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-004",
+      "start_char": 6532,
+      "end_char": 6538,
+      "label": "DATE"
+    },
+    {
+      "text": "The year",
+      "passage_id": "p-004",
+      "start_char": 7053,
+      "end_char": 7061,
+      "label": "DATE"
+    },
+    {
+      "text": "her year",
+      "passage_id": "p-004",
+      "start_char": 7215,
+      "end_char": 7223,
+      "label": "DATE"
+    },
+    {
+      "text": "her third year",
+      "passage_id": "p-005",
+      "start_char": 7675,
+      "end_char": 7689,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-005",
+      "start_char": 7849,
+      "end_char": 7854,
+      "label": "TIME"
+    },
+    {
+      "text": "year",
+      "passage_id": "p-005",
+      "start_char": 9329,
+      "end_char": 9333,
+      "label": "DATE"
+    },
+    {
+      "text": "a single evening",
+      "passage_id": "p-005",
+      "start_char": 9658,
+      "end_char": 9674,
+      "label": "TIME"
+    },
+    {
+      "text": "the next four years",
+      "passage_id": "p-005",
+      "start_char": 9879,
+      "end_char": 9898,
+      "label": "DATE"
+    },
+    {
+      "text": "first year",
+      "passage_id": "p-005",
+      "start_char": 10073,
+      "end_char": 10083,
+      "label": "DATE"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-005",
+      "start_char": 10224,
+      "end_char": 10228,
+      "label": "DATE"
+    },
+    {
+      "text": "second year",
+      "passage_id": "p-005",
+      "start_char": 10243,
+      "end_char": 10254,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-005",
+      "start_char": 10338,
+      "end_char": 10343,
+      "label": "DATE"
+    },
+    {
+      "text": "third year",
+      "passage_id": "p-005",
+      "start_char": 10499,
+      "end_char": 10509,
+      "label": "DATE"
+    },
+    {
+      "text": "fifth year",
+      "passage_id": "p-005",
+      "start_char": 10596,
+      "end_char": 10606,
+      "label": "DATE"
+    },
+    {
+      "text": "seventh year",
+      "passage_id": "p-005",
+      "start_char": 10732,
+      "end_char": 10744,
+      "label": "DATE"
+    },
+    {
+      "text": "seventeen",
+      "passage_id": "p-005",
+      "start_char": 11312,
+      "end_char": 11321,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-006",
+      "start_char": 11958,
+      "end_char": 11963,
+      "label": "TIME"
+    },
+    {
+      "text": "their first year",
+      "passage_id": "p-006",
+      "start_char": 12617,
+      "end_char": 12633,
+      "label": "DATE"
+    },
+    {
+      "text": "The year",
+      "passage_id": "p-006",
+      "start_char": 13156,
+      "end_char": 13164,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-006",
+      "start_char": 14015,
+      "end_char": 14020,
+      "label": "DATE"
+    },
+    {
+      "text": "sixteen",
+      "passage_id": "p-007",
+      "start_char": 15716,
+      "end_char": 15723,
+      "label": "DATE"
+    },
+    {
+      "text": "the final year",
+      "passage_id": "p-007",
+      "start_char": 17613,
+      "end_char": 17627,
+      "label": "DATE"
+    },
+    {
+      "text": "The year ended",
+      "passage_id": "p-007",
+      "start_char": 17999,
+      "end_char": 18013,
+      "label": "DATE"
+    },
+    {
+      "text": "The sixth year",
+      "passage_id": "p-008",
+      "start_char": 18828,
+      "end_char": 18842,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks",
+      "passage_id": "p-008",
+      "start_char": 18925,
+      "end_char": 18930,
+      "label": "DATE"
+    },
+    {
+      "text": "the year",
+      "passage_id": "p-008",
+      "start_char": 19076,
+      "end_char": 19084,
+      "label": "DATE"
+    },
+    {
+      "text": "year",
+      "passage_id": "p-008",
+      "start_char": 19221,
+      "end_char": 19225,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-008",
+      "start_char": 19401,
+      "end_char": 19406,
+      "label": "DATE"
+    },
+    {
+      "text": "months",
+      "passage_id": "p-008",
+      "start_char": 20353,
+      "end_char": 20359,
+      "label": "DATE"
+    },
+    {
+      "text": "the end of the year",
+      "passage_id": "p-008",
+      "start_char": 20575,
+      "end_char": 20594,
+      "label": "DATE"
+    },
+    {
+      "text": "seventeen years old",
+      "passage_id": "p-009",
+      "start_char": 21918,
+      "end_char": 21937,
+      "label": "DATE"
+    },
+    {
+      "text": "the night",
+      "passage_id": "p-009",
+      "start_char": 23305,
+      "end_char": 23314,
+      "label": "TIME"
+    },
+    {
+      "text": "tomorrow",
+      "passage_id": "p-009",
+      "start_char": 23601,
+      "end_char": 23609,
+      "label": "DATE"
+    },
+    {
+      "text": "The months",
+      "passage_id": "p-010",
+      "start_char": 23921,
+      "end_char": 23931,
+      "label": "DATE"
+    },
+    {
+      "text": "daily",
+      "passage_id": "p-010",
+      "start_char": 24084,
+      "end_char": 24089,
+      "label": "DATE"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-010",
+      "start_char": 25327,
+      "end_char": 25331,
+      "label": "DATE"
+    },
+    {
+      "text": "weeks later",
+      "passage_id": "p-010",
+      "start_char": 26394,
+      "end_char": 26405,
+      "label": "DATE"
+    },
+    {
+      "text": "days",
+      "passage_id": "p-010",
+      "start_char": 26594,
+      "end_char": 26598,
+      "label": "DATE"
+    },
+    {
+      "text": "second year",
+      "passage_id": "p-011",
+      "start_char": 29321,
+      "end_char": 29332,
+      "label": "DATE"
+    },
+    {
+      "text": "sixth year",
+      "passage_id": "p-012",
+      "start_char": 30802,
+      "end_char": 30812,
+      "label": "DATE"
+    },
+    {
+      "text": "six years",
+      "passage_id": "p-012",
+      "start_char": 31105,
+      "end_char": 31114,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-012",
+      "start_char": 31333,
+      "end_char": 31338,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-012",
+      "start_char": 31561,
+      "end_char": 31566,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-012",
+      "start_char": 32628,
+      "end_char": 32633,
+      "label": "DATE"
+    },
+    {
+      "text": "seven years",
+      "passage_id": "p-014",
+      "start_char": 38427,
+      "end_char": 38438,
+      "label": "DATE"
+    },
+    {
+      "text": "seven years",
+      "passage_id": "p-014",
+      "start_char": 38690,
+      "end_char": 38701,
+      "label": "DATE"
+    },
+    {
+      "text": "eighteen",
+      "passage_id": "p-014",
+      "start_char": 39116,
+      "end_char": 39124,
+      "label": "DATE"
+    },
+    {
+      "text": "her first year",
+      "passage_id": "p-016",
+      "start_char": 42950,
+      "end_char": 42964,
+      "label": "DATE"
+    },
+    {
+      "text": "hours",
+      "passage_id": "p-016",
+      "start_char": 43104,
+      "end_char": 43109,
+      "label": "TIME"
+    },
+    {
+      "text": "seven years",
+      "passage_id": "p-016",
+      "start_char": 45318,
+      "end_char": 45329,
+      "label": "DATE"
+    },
+    {
+      "text": "years",
+      "passage_id": "p-017",
+      "start_char": 47359,
+      "end_char": 47364,
+      "label": "DATE"
+    },
+    {
+      "text": "the final year",
+      "passage_id": "p-017",
+      "start_char": 47710,
+      "end_char": 47724,
+      "label": "DATE"
+    },
+    {
+      "text": "her seventh year",
+      "passage_id": "p-018",
+      "start_char": 48110,
+      "end_char": 48126,
+      "label": "DATE"
+    }
+  ],
+  "noun_chunks_top50": {
+    "she": {
+      "text": "she",
+      "mentions": 347,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "that": {
+      "text": "that",
+      "mentions": 85,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "her": {
+      "text": "her",
+      "mentions": 77,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "hermione": {
+      "text": "Hermione",
+      "mentions": 49,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "who": {
+      "text": "who",
+      "mentions": 45,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "ron": {
+      "text": "Ron",
+      "mentions": 43,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "harry": {
+      "text": "Harry",
+      "mentions": 42,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017",
+        "p-018",
+        "p-020"
+      ]
+    },
+    "they": {
+      "text": "They",
+      "mentions": 34,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "him": {
+      "text": "him",
+      "mentions": 30,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-012",
+        "p-013",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "what": {
+      "text": "what",
+      "mentions": 26,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-016",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "them": {
+      "text": "them",
+      "mentions": 26,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-011",
+        "p-015",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "something": {
+      "text": "something",
+      "mentions": 15,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-006",
+        "p-009",
+        "p-013",
+        "p-014",
+        "p-015",
+        "p-017",
+        "p-020"
+      ]
+    },
+    "which": {
+      "text": "which",
+      "mentions": 12,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-014",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "this": {
+      "text": "This",
+      "mentions": 12,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-015",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "herself": {
+      "text": "herself",
+      "mentions": 12,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "hogwarts": {
+      "text": "Hogwarts",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-011",
+        "p-012",
+        "p-017",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "knowledge": {
+      "text": "knowledge",
+      "mentions": 11,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-007",
+        "p-014",
+        "p-020"
+      ]
+    },
+    "everything": {
+      "text": "everything",
+      "mentions": 10,
+      "passages": [
+        "p-003",
+        "p-005",
+        "p-007",
+        "p-009",
+        "p-010",
+        "p-012",
+        "p-013"
+      ]
+    },
+    "her parents": {
+      "text": "her parents",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-009",
+        "p-013",
+        "p-019"
+      ]
+    },
+    "her life": {
+      "text": "her life",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-009",
+        "p-011",
+        "p-016",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "years": {
+      "text": "years",
+      "mentions": 8,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-008",
+        "p-012",
+        "p-017",
+        "p-019"
+      ]
+    },
+    "evidence": {
+      "text": "evidence",
+      "mentions": 8,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-007",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-016",
+        "p-020"
+      ]
+    },
+    "the library": {
+      "text": "the library",
+      "mentions": 8,
+      "passages": [
+        "p-004",
+        "p-006",
+        "p-014"
+      ]
+    },
+    "the people": {
+      "text": "the people",
+      "mentions": 8,
+      "passages": [
+        "p-009",
+        "p-011",
+        "p-015",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "the fear": {
+      "text": "the fear",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-005",
+        "p-020"
+      ]
+    },
+    "others": {
+      "text": "others",
+      "mentions": 7,
+      "passages": [
+        "p-002",
+        "p-012",
+        "p-015",
+        "p-017",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "the ministry": {
+      "text": "The Ministry",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-015",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "mind": {
+      "text": "mind",
+      "mentions": 7,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-010",
+        "p-013",
+        "p-015",
+        "p-017"
+      ]
+    },
+    "the person": {
+      "text": "the person",
+      "mentions": 7,
+      "passages": [
+        "p-010",
+        "p-013",
+        "p-014",
+        "p-017",
+        "p-020"
+      ]
+    },
+    "no one": {
+      "text": "no one",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-007",
+        "p-009"
+      ]
+    },
+    "a world": {
+      "text": "a world",
+      "mentions": 6,
+      "passages": [
+        "p-002",
+        "p-011",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "the year": {
+      "text": "the year",
+      "mentions": 6,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-006",
+        "p-007",
+        "p-008"
+      ]
+    },
+    "magic": {
+      "text": "Magic",
+      "mentions": 6,
+      "passages": [
+        "p-005",
+        "p-007",
+        "p-015",
+        "p-017",
+        "p-018"
+      ]
+    },
+    "someone": {
+      "text": "someone",
+      "mentions": 6,
+      "passages": [
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-013",
+        "p-016",
+        "p-017"
+      ]
+    },
+    "itself": {
+      "text": "itself",
+      "mentions": 6,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-013",
+        "p-016",
+        "p-019",
+        "p-020"
+      ]
+    },
+    "the war": {
+      "text": "the war",
+      "mentions": 6,
+      "passages": [
+        "p-008",
+        "p-009",
+        "p-010",
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the choice": {
+      "text": "the choice",
+      "mentions": 6,
+      "passages": [
+        "p-009",
+        "p-010",
+        "p-019"
+      ]
+    },
+    "a way": {
+      "text": "a way",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-006",
+        "p-010",
+        "p-013",
+        "p-016"
+      ]
+    },
+    "the cost": {
+      "text": "the cost",
+      "mentions": 5,
+      "passages": [
+        "p-002",
+        "p-009",
+        "p-011",
+        "p-020"
+      ]
+    },
+    "the strategy": {
+      "text": "The strategy",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-006",
+        "p-011",
+        "p-014",
+        "p-015"
+      ]
+    },
+    "the lie": {
+      "text": "The lie",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-011"
+      ]
+    },
+    "the pattern": {
+      "text": "the pattern",
+      "mentions": 5,
+      "passages": [
+        "p-003",
+        "p-007",
+        "p-014",
+        "p-016",
+        "p-019"
+      ]
+    },
+    "the word": {
+      "text": "the word",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-011",
+        "p-015"
+      ]
+    },
+    "nothing": {
+      "text": "nothing",
+      "mentions": 5,
+      "passages": [
+        "p-004",
+        "p-005",
+        "p-019"
+      ]
+    },
+    "the defense": {
+      "text": "the defense",
+      "mentions": 5,
+      "passages": [
+        "p-005",
+        "p-016"
+      ]
+    },
+    "those": {
+      "text": "those",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-014",
+        "p-015",
+        "p-016"
+      ]
+    },
+    "the wizarding world": {
+      "text": "the wizarding world",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-014",
+        "p-019"
+      ]
+    },
+    "luna": {
+      "text": "Luna",
+      "mentions": 5,
+      "passages": [
+        "p-007"
+      ]
+    },
+    "the battle": {
+      "text": "the Battle",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-012"
+      ]
+    },
+    "action": {
+      "text": "action",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-009",
+        "p-016",
+        "p-017",
+        "p-020"
+      ]
+    }
+  },
+  "coreference_resolutions": [
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Jean Granger",
+      "token_index": 31,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Jean Granger",
+      "token_index": 40,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Jean Granger",
+      "token_index": 47,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione Jean Granger",
+      "token_index": 50,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Jean Granger",
+      "token_index": 52,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 159,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 168,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 173,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 186,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-002"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hogwarts",
+      "token_index": 7,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 46,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron Weasley",
+      "token_index": 122,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron Weasley",
+      "token_index": 128,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron Weasley",
+      "token_index": 134,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron Weasley",
+      "token_index": 150,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron Weasley",
+      "token_index": 152,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron Weasley",
+      "token_index": 160,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 248,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 254,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 259,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 289,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "McGonagall",
+      "token_index": 301,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "McGonagall",
+      "token_index": 304,
+      "distance": 0,
+      "confidence": 1.0,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "McGonagall",
+      "token_index": 312,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "McGonagall",
+      "token_index": 319,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 25,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 158,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 172,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 185,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 193,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 205,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 233,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 248,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 270,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 277,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 287,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 291,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 328,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 333,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 338,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 19,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 29,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 39,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 54,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 354,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 360,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 386,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Viktor Krum",
+      "token_index": 25,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 40,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 44,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 55,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 59,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 73,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 79,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 83,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ron",
+      "token_index": 155,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 176,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 180,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 183,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 187,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ron",
+      "token_index": 192,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 273,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 279,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 284,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 290,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 295,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 299,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 317,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 319,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 323,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 326,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Hogwarts",
+      "token_index": 385,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 407,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 413,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 431,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 437,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 445,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 452,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 454,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 479,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Voldemort",
+      "token_index": 43,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Voldemort",
+      "token_index": 60,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Umbridge",
+      "token_index": 121,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Umbridge",
+      "token_index": 125,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 159,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 181,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Galleon",
+      "token_index": 214,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Galleon",
+      "token_index": 219,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 259,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 267,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 269,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 300,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 314,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 318,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 325,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 372,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Luna",
+      "token_index": 453,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Luna",
+      "token_index": 462,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 493,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 496,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Luna",
+      "token_index": 582,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "hers",
+      "resolved_to": "Luna",
+      "token_index": 627,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Sirius Black",
+      "token_index": 670,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Sirius Black",
+      "token_index": 673,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 679,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 685,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 704,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 707,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 711,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 716,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 718,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 754,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 785,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Death Eater",
+      "token_index": 58,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Death Eater",
+      "token_index": 66,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 108,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 114,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 121,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 123,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 141,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 161,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 173,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 181,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 195,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 200,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hogwarts",
+      "token_index": 284,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dumbledore",
+      "token_index": 336,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Dumbledore",
+      "token_index": 341,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 374,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 390,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 410,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 417,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 18,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 21,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 23,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione Granger",
+      "token_index": 64,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione Granger",
+      "token_index": 77,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione Granger",
+      "token_index": 104,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione Granger",
+      "token_index": 107,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 224,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 230,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Harry",
+      "token_index": 246,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 261,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 277,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 286,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 294,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 306,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 326,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 450,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 470,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 30,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dumbledore",
+      "token_index": 176,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 192,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ron",
+      "token_index": 195,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 201,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 228,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ron",
+      "token_index": 239,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 259,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 265,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 271,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 289,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 306,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 309,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 313,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Ron",
+      "token_index": 317,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 338,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 348,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 360,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 377,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 382,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 435,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 450,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 475,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 484,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 488,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 519,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 521,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 523,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 528,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 535,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 552,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Harry",
+      "token_index": 554,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Malfoy Manor",
+      "token_index": 33,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Gringotts",
+      "token_index": 37,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 46,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 267,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 277,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 286,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 289,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Dobby",
+      "token_index": 347,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 388,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dobby",
+      "token_index": 405,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dobby",
+      "token_index": 408,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Dobby",
+      "token_index": 416,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Dobby",
+      "token_index": 425,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 445,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 448,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 468,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Harry",
+      "token_index": 471,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Harry",
+      "token_index": 485,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 496,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 531,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 538,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 15,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 17,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 24,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 65,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 72,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 138,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 165,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 171,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 173,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Harry",
+      "token_index": 223,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 302,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 304,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 306,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 310,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 315,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 11,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 30,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 32,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 34,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 40,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 42,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 48,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 50,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 63,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 86,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 96,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 131,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 137,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 162,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Ron",
+      "token_index": 166,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 175,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 195,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 199,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 206,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "himself",
+      "resolved_to": "Ron",
+      "token_index": 210,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 215,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 219,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 230,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 243,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 361,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 363,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 380,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 385,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 390,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 392,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 395,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 398,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 400,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 403,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 432,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 299,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Luna Lovegood's",
+      "token_index": 393,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Luna Lovegood's",
+      "token_index": 402,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 500,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 504,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Ron",
+      "token_index": 513,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 529,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 536,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 538,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Malfoy",
+      "token_index": 308,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mudblood",
+      "token_index": 313,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Mudblood",
+      "token_index": 320,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Mudblood",
+      "token_index": 342,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 461,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 468,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione",
+      "token_index": 492,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 494,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione",
+      "token_index": 508,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dumbledore",
+      "token_index": 107,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dumbledore",
+      "token_index": 118,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dumbledore",
+      "token_index": 136,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Dumbledore",
+      "token_index": 140,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 171,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 377,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 379,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 381,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 383,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 385,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 387,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 389,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 391,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 394,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 396,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 399,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Ron",
+      "token_index": 401,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 425,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 431,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 437,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 467,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 477,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hogwarts",
+      "token_index": 58,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 66,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 87,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 118,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 120,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 123,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 126,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 136,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 140,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Harry",
+      "token_index": 147,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Harry",
+      "token_index": 156,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Harry",
+      "token_index": 171,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Harry",
+      "token_index": 183,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Harry",
+      "token_index": 196,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 204,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 208,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 211,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 217,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 230,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Ron",
+      "token_index": 241,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Ron",
+      "token_index": 243,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 256,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 258,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Harry",
+      "token_index": 269,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Harry",
+      "token_index": 271,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 293,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Dumbledore",
+      "token_index": 350,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Dumbledore",
+      "token_index": 357,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione",
+      "token_index": 423,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 10,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 49,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Ron",
+      "token_index": 63,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Rose",
+      "token_index": 252,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Ron",
+      "token_index": 309,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 83,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 88,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hogwarts",
+      "token_index": 95,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "Her",
+      "resolved_to": "Hogwarts",
+      "token_index": 111,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hogwarts",
+      "token_index": 127,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hogwarts",
+      "token_index": 131,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione Granger",
+      "token_index": 9,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Granger",
+      "token_index": 15,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Hermione Granger",
+      "token_index": 24,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Hermione Granger",
+      "token_index": 31,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Hermione Granger",
+      "token_index": 49,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Harry",
+      "token_index": 428,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-020"
+    }
+  ],
+  "passage_sentiments": {
+    "p-001": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-002": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-003": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-004": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-005": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-006": {
+      "polarity": "positive",
+      "positive_count": 3,
+      "negative_count": 0
+    },
+    "p-007": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-008": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-009": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-010": {
+      "polarity": "mixed",
+      "positive_count": 2,
+      "negative_count": 2
+    },
+    "p-011": {
+      "polarity": "mixed",
+      "positive_count": 3,
+      "negative_count": 4
+    },
+    "p-012": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    },
+    "p-013": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 0
+    },
+    "p-014": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-015": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-016": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 3
+    },
+    "p-017": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-018": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-019": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-020": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 1
+    }
+  },
+  "gap_template": [
+    {
+      "entity": "Ron",
+      "nlp_type": "person",
+      "mentions": 188,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Harry",
+      "nlp_type": "person",
+      "mentions": 129,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hermione",
+      "nlp_type": "person",
+      "mentions": 87,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hogwarts",
+      "nlp_type": "person",
+      "mentions": 30,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dumbledore",
+      "nlp_type": "person",
+      "mentions": 18,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hermione Granger",
+      "nlp_type": "person",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "first",
+      "nlp_type": "unknown",
+      "mentions": 12,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "two",
+      "nlp_type": "unknown",
+      "mentions": 9,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Horcrux",
+      "nlp_type": "organisation",
+      "mentions": 8,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Mudblood",
+      "nlp_type": "place",
+      "mentions": 7,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "McGonagall",
+      "nlp_type": "person",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Muggle",
+      "nlp_type": "project",
+      "mentions": 6,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Luna",
+      "nlp_type": "person",
+      "mentions": 6,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Ministry of Magic",
+      "nlp_type": "organisation",
+      "mentions": 5,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Basilisk",
+      "nlp_type": "organisation",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "one",
+      "nlp_type": "unknown",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Voldemort",
+      "nlp_type": "person",
+      "mentions": 4,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dobby",
+      "nlp_type": "place",
+      "mentions": 4,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "three",
+      "nlp_type": "unknown",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Gringotts",
+      "nlp_type": "person",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bellatrix",
+      "nlp_type": "place",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "eleven",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Chamber of Secrets",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hagrid",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Draco Malfoy",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Buckbeak",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Krum",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Umbridge",
+      "nlp_type": "person",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "second",
+      "nlp_type": "unknown",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Astronomy Tower",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Battle of Hogwarts",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Australia",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Horcruxes",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Department of Magical Law Enforcement",
+      "nlp_type": "organisation",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Rowling",
+      "nlp_type": "place",
+      "mentions": 2,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "J.K. Rowling's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Harry Potter",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "1997\u20132007",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "seven",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hermione Jean Granger",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Diagon Alley",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Platform Nine",
+      "nlp_type": "activity",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ron Weasley",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "twelve-foot",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "The Chamber of Secrets crisis",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Enemies of the Heir",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Draco Malfoy's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Chamber",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Great Hall",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hippogriff",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sirius Black's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Peter Pettigrew",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sirius",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "approximately a dozen",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Polyjuice Potion",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Time-Turner's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "five",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Azkaban",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Triwizard",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Viktor Krum",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bulgarian",
+      "nlp_type": "group",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sleekeazy's Hair Potion",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Society for the Promotion of Elfish Welfare (S.P.E.W.",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dolores Umbridge",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Ministry of Magic's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Defence Against the Dark Arts",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Dumbledore's Army",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Room of Requirement",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Galleon",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "a hundred",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Luna Lovegood",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ravenclaw",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Nargles",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sirius Black",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Death Eater",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Daily Prophet",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lavender Brown",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Undetectable Extension Charm",
+      "nlp_type": "work-of-art",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Snape",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Monica",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Wendell Wilkins",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Death Eaters",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Malfoy Manor",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bellatrix Lestrange",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Sword of Gryffindor",
+      "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Apparated",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Shell Cottage",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Cruciatus",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Atticus Finch's",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hufflepuff",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Fred Weasley",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Lupin",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Colin Creevey",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "dozens",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Fred",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Sandwalk",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Luna Lovegood's",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Malfoy",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "third",
+      "nlp_type": "unknown",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Ginny",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Auror",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Department for the Regulation and Control of Magical Creatures",
+      "nlp_type": "organisation",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Rose",
+      "nlp_type": "person",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Hugo",
+      "nlp_type": "activity",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    }
+  ]
+}
