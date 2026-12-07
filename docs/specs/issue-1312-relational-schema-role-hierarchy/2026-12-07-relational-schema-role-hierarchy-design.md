@@ -131,9 +131,9 @@ A `RoleClassifier` in `cognitive-index` replaces the hand-coded `resolveRole` sw
 2. **Collect candidates:** All roles whose conditions are satisfied by the current signals. Roles with no conditions (stranger) always match. Intermediates match when their leaf children don't.
 
 3. **Score candidates:**
-   - `conditionFit`: fraction of the role's conditions satisfied (more specific roles score higher — beloved with 2 conditions scores higher than ally with 1 when both are met)
+   - `specificity`: number of conditions on the role, normalized by the max across all roles (more specific roles score higher — beloved with 2 conditions scores higher than ally with 1)
    - `tagProximity`: Jaccard overlap between candidate's tags and currentRole's tags (prefer psychologically similar transitions)
-   - `score = conditionFit + 0.5 × tagProximity`
+   - `score = specificity + 0.5 × tagProximity`
 
 4. **Select:** Highest-scoring candidate. Tie-break: prefer deeper tree level (more specific). Require margin: score must exceed currentRole's re-evaluated score by `hysteresisMargin` (default 0.1) to trigger a switch.
 
