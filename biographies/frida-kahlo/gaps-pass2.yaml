@@ -1,0 +1,187 @@
+# gaps-pass2.yaml — Adversary findings, second pass
+# Biography: Frida Kahlo (revised — after first-pass AAJ incorporation)
+#
+# Total findings: 9
+#   - Blind scan: 5 (genuine blind spots not in Author's manifest)
+#   - Shared (Author + Adversary): 1 (both identified independently)
+#   - Manifest challenge: 3 (Author's own omissions, with challenged recommendations)
+# Author omissions challenged: 2 (self-evaluation, catastrophizing)
+#
+# Note: This is the second pass. The first pass caught major structural gaps
+# (Cristina post-reconciliation, surrogate children, Diego ToM, Lupe Marín,
+# Matilde depth, remarriage adjustment, drug dependency, defense mechanism
+# patterns). All 8 INCLUDE items have been incorporated. The revised biography
+# is substantially stronger — findings here are refinements, not structural gaps.
+
+gaps:
+
+  # === BLIND SPOTS (Phase A findings NOT in Author's manifest) ===
+
+  - topic: "Dr Eloesser as ongoing advisory relationship (1931–1954)"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §6 introduces Dr Eloesser as 'one of her closest friends for the rest of her life'
+      and 'her most trusted medical advisor' — then he vanishes from the biography entirely.
+      A 23-year advisory relationship where honest prognosis was the foundation of trust is
+      a significant interpersonal thread. His role in key medical decisions (the spinal
+      fusions, the amputation recommendation) is absent. For a biography that shows her
+      relationship to medical authority through Dr Farill (§16), the absence of the physician
+      she trusted most is conspicuous.
+    dimensions_affected: [relationships, theory_of_mind, sec_appraisal]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Artist-identity vs wife-identity as central contradiction"
+    category: missing_contradiction
+    found_in: blind_scan
+    description: >
+      The biography identifies specific contradictions (Mexico/US in §6, self-sufficiency/
+      dependency in §4 and §12a) but never names the arguably central contradiction of
+      Frida's creative life: the decades-long struggle to be seen as 'Frida Kahlo, painter'
+      rather than 'Diego's wife'. §5 notes the 'wife of' diminishment she 'both resented and
+      enabled'. §18 describes the moment Mexico finally recognised her as painter. But the
+      longitudinal tension — that she structured her entire domestic and emotional life around
+      Diego while fighting to be seen as independent of him — is never articulated as a
+      through-line. It appears episodically without being connected.
+    dimensions_affected: [cognitive_distortions, goal_system, defense_mechanisms, sub_thoughts]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Self-sabotage as relationship testing pattern"
+    category: missing_pattern
+    found_in: blind_scan
+    description: >
+      At least three episodes show Frida destroying something to prove a point about love:
+      cutting her hair (§12) to prove Diego's love was conditional, testing the remarriage
+      composure (§12a — she 'gave him nothing'), and dismissing the Trotsky affair as
+      'not worth remembering' (§9) to deny its significance. The pattern — destroy evidence
+      of emotional investment to test whether the other person notices — is never connected
+      longitudinally. It is a distinct pattern from the defense mechanisms identified in §13.
+    dimensions_affected: [cognitive_distortions, relationships, action_tendencies]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  - topic: "Tina Modotti as early formative relationship"
+    category: missing_relationship
+    found_in: blind_scan
+    description: >
+      §4 mentions Modotti once as a bridge to the Communist Party and Diego. But Modotti
+      was more than a conduit — she was a politically radical, sexually liberated,
+      artistically serious woman who modelled a kind of female independence that Frida had
+      not previously encountered. The influence on Frida's self-concept as an artist-and-
+      activist (rather than one or the other) deserves more than a clause.
+    dimensions_affected: [relationships, drive_impact, cultural_context]
+    source_available: partial
+    adversary_recommendation: consider
+
+  - topic: "Moral reasoning about Trotsky affair — Natalia's perspective in Frida's mind"
+    category: thin_dimension
+    found_in: blind_scan
+    description: >
+      §9 acknowledges 'the moral complexity of the affair' and states Frida 'acknowledged
+      privately but never resolved publicly' — then describes the moral calculus entirely
+      from Frida's self-interest (her emotional needs vs Trotsky's safety). Missing: what
+      did Frida believe Natalia knew? Did she model Natalia's suffering? The first-pass
+      DISCRETION item on this topic (adjusted 0.49) noted 'ToM boost helps but source
+      reliability is low'. The revised biography still does not show Frida modelling the
+      person she was betraying in her own house. Even one sentence — what she believed
+      Natalia suspected — would serve theory_of_mind.
+    dimensions_affected: [theory_of_mind, moral_reasoning]
+    source_available: inferrable
+    adversary_recommendation: consider
+
+  # === SHARED FINDINGS (both Author and Adversary identified independently) ===
+
+  - topic: "Chronic pain habituation vs sensitization trajectory"
+    category: thin_dimension
+    found_in: shared
+    description: >
+      Author's omission correctly identifies this as thin. §16 now has an excellent drug
+      dependency habituation trajectory, but the broader pain habituation (not medication
+      habituation) remains untraced. The 1950 hospital stay recreates the 1925 bed-and-mirror
+      setup — this cyclical return is noted but not explored psychologically. Did the same
+      physical configuration feel the same the second time? The 30-year pain trajectory from
+      post-accident recovery through surgeries to amputation is documented as escalation but
+      not as subjective habituation or sensitization. The drug dependency section shows how
+      her response to medication changed; nothing shows how her response to pain itself changed.
+    dimensions_affected: [habituation, affect, action_tendencies, caps_inputs]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit, arguing sources 'document pain episodes, not subjective
+      response comparison across them.' But the biography already makes subjective claims
+      about pain experience across episodes (§3 'pain was constant and extreme', §13 'mornings
+      were the worst', §16 'constant, escalating, unmanageable pain'). Connecting these
+      claims into a trajectory would not require new sources — it would require connecting
+      existing descriptions. The pain habituation trajectory is distinct from the drug
+      habituation trajectory now well-covered in §16, and both are needed for RICH
+      habituation extraction. Upgrade to consider.
+
+  # === MANIFEST CHALLENGES (Author omissions with challenged recommendations) ===
+
+  - topic: "Frida's self-evaluation of her own art"
+    category: thin_dimension
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT, arguing 'speculative internal states' would be needed.
+      However, the diary (§17) is explicitly described as 'the closest available record of
+      her cognitive process in its raw form' — and the diary entries quoted focus on identity
+      and relationships, not on her evaluation of her own paintings. For a woman who produced
+      200 paintings over 28 years, the internal quality-assessment process is absent. §5's
+      fear that Diego's validation was necessary is a dependency statement, not a self-evaluation.
+      §10's response to Breton is a rejection of categorisation, not a judgment of her own
+      quality. Neither shows Frida assessing whether a painting worked or failed.
+    dimensions_affected: [drive_impact, sec_appraisal, sub_thoughts, goal_system]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit with source_available: partial. The diary contains
+      entries about her painting process and satisfaction/dissatisfaction with specific
+      works. §17 describes the diary as containing 'the associative leaps, the contradictions,
+      the emotional states' but then quotes only identity and relationship material. One
+      paragraph showing her evaluating a specific painting — satisfied, dissatisfied, or
+      unsure — would serve drive_impact and sec_appraisal without speculation. Upgrade
+      to consider.
+
+  - topic: "Catastrophizing disguised as clinical insight"
+    category: missing_pattern
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT, arguing 'the pattern is extractable from current text.'
+      This is partially true — §7 shows catastrophic thinking about the miscarriage
+      ('a single event generalised into a permanent verdict') and the new defense mechanism
+      passage (§13) identifies denial. But the specific pattern where accurate medical
+      knowledge served as the vehicle for cognitive distortion is not explicitly named. §16
+      shows her describing her drug dependency 'with clinical precision' while being unable
+      to change it — this is the awareness-without-agency pattern, not the accuracy-as-
+      distortion pattern. They are related but distinct.
+    dimensions_affected: [cognitive_distortions, sub_thoughts, sec_appraisal]
+    source_available: inferrable
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit. The pattern is partially present but not explicitly connected.
+      §7 identifies 'catastrophic thinking in its clinical sense' but as a one-off observation.
+      §16 shows clinical precision about dependency. These are two instances of the same meta-
+      pattern — precise observation generating false certainty — but neither passage connects
+      them as recurring. One sentence in §16 linking the two would suffice. No new content
+      needed, just explicit connection. Maintain consider.
+
+  - topic: "Political ideology vs personal privilege contradiction"
+    category: missing_contradiction
+    found_in: manifest_challenge
+    description: >
+      Author recommended OMIT. §6 covers self-exoticisation. §14 covers political
+      commitment. Neither addresses the specific tension between committed communism and
+      bourgeois comfort. This is distinct from the Mexico/US cultural identity contradiction.
+    dimensions_affected: [cognitive_distortions, moral_reasoning, cultural_context]
+    source_available: partial
+    adversary_recommendation: consider
+    challenges_omission: >
+      Author recommended omit with source_available: partial. The contradiction is well-
+      documented in scholarship — La Casa Azul as bourgeois comfort, servants, expensive
+      folk art collections, alongside sincere Party membership and worker solidarity. The
+      Author's reason ('adding it requires naming servants') is too narrow — the contradiction
+      can be described without individual servant relationships. One paragraph showing her
+      awareness (or denial) of the tension would serve moral_reasoning and cognitive_
+      distortions. Upgrade to consider.

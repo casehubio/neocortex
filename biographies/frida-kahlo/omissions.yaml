@@ -1,82 +1,70 @@
 # omissions.yaml — Author's manifest of deliberate exclusions and thin areas
-# Biography: Frida Kahlo
-# Generated during three-agent pipeline validation (#1302)
+# Biography: Frida Kahlo (revised — after first-pass AAJ incorporation)
+# 8 INCLUDE items incorporated; remaining omissions reflect revised scope decisions
 
 omissions:
-  - topic: "Defense mechanisms as recurring patterns across life phases"
-    reason: "Biography describes individual coping episodes (painting after the affair, returning to routine after surgery) but does not explicitly connect them as instances of the same defense mechanism recurring across contexts. Sublimation is implied throughout but never shown as a pattern the subject relied on reflexively."
-    dimensions_affected: [defense_mechanisms, habituation]
-    source_available: full
-    author_recommendation: include
-
-  - topic: "Relationship with Cristina post-reconciliation (1936–1954)"
-    reason: "§8 covers the betrayal and immediate aftermath. The 18-year period of resumed daily contact — how trust was or was not rebuilt, what the sibling dynamic became — is absent."
-    dimensions_affected: [relationships, habituation, theory_of_mind, defense_mechanisms]
-    source_available: partial
-    author_recommendation: include_if_inferrable
-
-  - topic: "Frida's relationship with her mother Matilde in depth"
-    reason: "§1 describes Matilde as 'emotionally distant' and §7 notes her death, but the ongoing mother-daughter dynamic through adolescence and adulthood is thin. No scenes of direct interaction beyond childhood."
-    dimensions_affected: [relationships, theory_of_mind, defense_mechanisms]
-    source_available: partial
-    author_recommendation: include_if_inferrable
-
   - topic: "Frida's experience of disability in daily life beyond pain"
-    reason: "The biography focuses on pain episodes and surgeries but underrepresents the daily social experience of disability — how others treated her, how she navigated public spaces, what accommodations she required beyond painting position."
+    reason: "§13 describes the daily routine including physical accommodations, but the broader social experience of disability — how strangers treated her, public space navigation — remains thin. Incorporated DISCRETION-level material where natural but did not force a standalone passage."
     dimensions_affected: [cultural_context, action_tendencies, caps_inputs]
     source_available: partial
-    author_recommendation: include_if_inferrable
+    author_recommendation: omit
 
-  - topic: "Explicit defense mechanism patterns: denial of medical reality"
-    reason: "Frida's pattern of overriding medical advice (attending exhibitions, the Guatemala protest) is documented as defiance but not connected to denial as a defense mechanism. She consistently minimized medical severity until crisis forced acknowledgment."
-    dimensions_affected: [defense_mechanisms, cognitive_distortions]
-    source_available: full
-    author_recommendation: include
+  - topic: "Catastrophizing disguised as clinical insight"
+    reason: "Existing passages (§7, §16) show the pattern — medical observation serving as vehicle for overgeneralization. Adding more would rewrite existing passages rather than add new material. The pattern is extractable from current text."
+    dimensions_affected: [cognitive_distortions, sub_thoughts, sec_appraisal]
+    source_available: inferrable
+    author_recommendation: omit
 
-  - topic: "Frida's humor as a defense mechanism"
-    reason: "The biography references her wit (telling jokes at the exhibition, §18) but does not show humor deployed as a coping strategy across multiple situations — gallows humor about her body, sardonic remarks about Diego's affairs, jokes during medical procedures."
-    dimensions_affected: [defense_mechanisms, habituation]
-    source_available: full
-    author_recommendation: include
-
-  - topic: "Frida's reaction formation: performing strength while experiencing collapse"
-    reason: "The biography describes her as defiant but doesn't explore the gap between public performance and private experience as a consistent pattern — dressing elaborately for the bed exhibition while in agony, insisting on cooking while unable to stand."
-    dimensions_affected: [defense_mechanisms, sub_thoughts, cognitive_distortions]
-    source_available: full
-    author_recommendation: include
-
-  - topic: "Frida's relationships with her students (Los Fridos) in depth"
-    reason: "§14 mentions teaching but no specific student interactions. The mentor-student dynamic — a relationship where she held authority without Diego's mediation — is thin."
-    dimensions_affected: [relationships, theory_of_mind, drive_impact]
+  - topic: "Frida's self-evaluation of her own art"
+    reason: "§5 names the fear that 'without Diego's validation, her work might not be real art.' §10 describes the Breton appropriation and Frida's vehement rejection. The internal quality-assessment process is implicitly present but never given a standalone passage. Adding one would require speculative internal states."
+    dimensions_affected: [drive_impact, sec_appraisal, sub_thoughts, goal_system]
     source_available: partial
-    author_recommendation: include_if_inferrable
+    author_recommendation: omit
 
-  - topic: "Frida's relationship with Lupe Marín (Diego's ex-wife)"
-    reason: "§5 mentions Lupe's humiliating comment at the wedding but the ongoing dynamic — rivalry, grudging respect, eventual friendship — is absent."
-    dimensions_affected: [relationships, theory_of_mind]
+  - topic: "Political ideology vs personal privilege contradiction"
+    reason: "§6 touches on the self-exoticisation contradiction. The communist-living-in-luxury tension is real and documented but adding it requires naming servants and class dynamics with insufficient source material for the internal states. Better served by a brief mention than a full passage."
+    dimensions_affected: [cognitive_distortions, moral_reasoning, cultural_context]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Humor as defense mechanism across situations"
+    reason: "§18 shows humor at the exhibition. §8a references Frida and Cristina laughing together. Adding a systematic humor-as-coping thread would require inventing specific jokes/situations beyond what sources document."
+    dimensions_affected: [defense_mechanisms, habituation]
+    source_available: partial
+    author_recommendation: omit
+
+  - topic: "Chronic pain habituation vs sensitization trajectory"
+    reason: "§16 shows the medication dependency trajectory. §13 describes habituation to the routine. The subjective response trajectory (did pain feel worse or better over decades?) is implicit across passages but not traced as a single thread. Sources document pain episodes, not subjective response comparison across them."
+    dimensions_affected: [habituation, affect, action_tendencies, caps_inputs]
     source_available: partial
     author_recommendation: omit
 
   - topic: "Early childhood relationship with sisters Matilde and Adriana"
-    reason: "§1 names them but provides no interaction scenes. The family dynamics beyond the Guillermo-Frida bond are thin."
+    reason: "§1 names them but provides no interaction scenes. Sources document little about these sibling dynamics beyond basic facts. Adding speculative scenes would reduce source reliability."
     dimensions_affected: [relationships]
-    source_available: partial
+    source_available: minimal
     author_recommendation: omit
 
-  - topic: "Frida's experience of chronic pain habituation vs sensitization"
-    reason: "The biography documents escalating pain but doesn't consistently show whether her subjective response habituated (got used to baseline pain) or sensitized (each episode felt worse). §16 mentions sensitization in the medication cycle but earlier periods lack this dimension."
-    dimensions_affected: [habituation, defense_mechanisms, caps_inputs]
-    source_available: partial
-    author_recommendation: include_if_inferrable
-
-  - topic: "Frida's intellectual life and reading habits"
-    reason: "§2 mentions reading Hegel, Marx, and Spengler. Her ongoing intellectual engagement — what she read, what influenced her thinking, how her political and philosophical views evolved through reading — is absent after the Preparatoria."
+  - topic: "Frida's intellectual life and reading habits post-Preparatoria"
+    reason: "§2 covers the Preparatoria intellectual period. Sources poorly document her ongoing reading habits and intellectual evolution beyond political commitments."
     dimensions_affected: [drive_impact, goal_system]
-    source_available: partial
+    source_available: minimal
     author_recommendation: omit
 
-  - topic: "Frida's financial relationship with Diego and economic dependency"
-    reason: "§4 notes her desire for financial independence and §10 mentions achieving it through sales. The ongoing financial dynamic during the marriage — who paid for what, how financial power mapped to relational power — is thin."
+  - topic: "Financial relationship with Diego and economic power dynamics"
+    reason: "§12a addresses separate finances as part of remarriage terms and their practical implications. The ongoing financial dynamic is thin because sources poorly document daily economic transactions."
     dimensions_affected: [relationships, drive_impact]
-    source_available: partial
+    source_available: minimal
+    author_recommendation: omit
+
+  - topic: "Physical relationship with Diego post-remarriage"
+    reason: "§12a acknowledges the 'no intimate life' term and its psychic impact. Going deeper into whether the terms held or changed would be speculative — sources are insufficient for Frida's private sexual experience during the remarriage."
+    dimensions_affected: [relationships, affect, drive_impact]
+    source_available: minimal
+    author_recommendation: omit
+
+  - topic: "Relationships with domestic staff"
+    reason: "§13 mentions servants in passing. For extraction value, the relationships would need named individuals with specific interactions. Sources document the household structure but not individual servant-Frida dynamics."
+    dimensions_affected: [relationships, cultural_context, moral_reasoning]
+    source_available: minimal
     author_recommendation: omit

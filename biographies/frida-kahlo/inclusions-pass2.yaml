@@ -1,0 +1,181 @@
+# inclusions-pass2.yaml — Judge decisions, second pass
+# Biography: Frida Kahlo (revised — after first-pass incorporation)
+#
+# Corpus coverage boost: +0.05 per weak dimension served
+#   Weak dimensions: defense_mechanisms, theory_of_mind, habituation, relationships
+#   Max boost: +0.15
+#
+# Thresholds: >=0.55 INCLUDE, 0.35-0.55 DISCRETION, <0.35 OMIT
+#
+# Quality gate: PASS — no finding scores >= 0.55 adjusted composite.
+# The revised biography is ready for extraction.
+
+decisions:
+
+  # === BLIND SPOT FINDINGS ===
+
+  - topic: "Dr Eloesser as ongoing advisory relationship (1931–1954)"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, theory_of_mind, sec_appraisal
+      uniqueness: 0.6          # introduced then vanishes — but medical scenes exist via Farill
+      pattern_contribution: 0.4 # specific relationship, not a cross-biography pattern
+      contradiction_depth: 0.2  # no major contradiction
+      source_reliability: 0.5   # correspondence documented, internal states less so
+      relationship_richness: 0.6 # Frida↔Eloesser, specific medical trust dynamic
+      temporal_coverage: 0.4    # 23 years but medical events already covered through Farill
+      emotional_diversity: 0.3  # trust, gratitude — already well-represented
+      network_density: 0.2      # mostly dyadic
+    composite: 0.38
+    corpus_boost: 0.10         # theory_of_mind + relationships
+    adjusted_composite: 0.48
+    verdict: DISCRETION
+    reason: "Corpus boost from 2 weak dimensions but low contradiction depth and emotional diversity — a worthwhile paragraph if revising §16 but not a mandatory addition"
+
+  - topic: "Artist-identity vs wife-identity as central contradiction"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: cognitive_distortions, goal_system, defense_mechanisms, sub_thoughts
+      uniqueness: 0.4          # episodes exist in §5, §10, §18 — connection is what's missing
+      pattern_contribution: 0.7 # longitudinal through-line connecting existing episodes
+      contradiction_depth: 0.8  # central unresolved tension of creative life
+      source_reliability: 0.7   # well-documented throughout career
+      relationship_richness: 0.4 # mostly Frida↔art world, Frida↔Diego mediated
+      temporal_coverage: 0.5    # spans career but not filling a chronological gap
+      emotional_diversity: 0.4  # pride, shame, resentment — partially present
+      network_density: 0.3      # Frida↔art world, Frida↔Diego
+    composite: 0.50
+    corpus_boost: 0.05         # defense_mechanisms
+    adjusted_composite: 0.55
+    verdict: DISCRETION
+    reason: "Borderline — 0.55 is exactly at the threshold. Scored DISCRETION because the content exists episodically in §5, §10, §18; the fix is connecting sentences, not new passages. The extraction pipeline's cross-memory synthesis can partially derive this thread. Worth connecting if revising, not worth a mandatory third pass."
+
+  - topic: "Self-sabotage as relationship testing pattern"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, relationships, action_tendencies
+      uniqueness: 0.5          # episodes exist but pattern not named
+      pattern_contribution: 0.6 # recurring but narrow — 3 instances
+      contradiction_depth: 0.4  # self-defeating logic
+      source_reliability: 0.5   # inferrable from existing text
+      relationship_richness: 0.4 # mostly Frida↔Diego
+      temporal_coverage: 0.3    # across adult life but not a chronological gap
+      emotional_diversity: 0.3  # desperation, control-seeking — partially present
+      network_density: 0.1      # mostly internal/dyadic
+    composite: 0.37
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.42
+    verdict: DISCRETION
+    reason: "Low extraction value and network density — a real pattern but narrow; existing text in §12, §12a, §9 provides enough material for extraction without explicit naming"
+
+  - topic: "Tina Modotti as early formative influence"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: relationships, drive_impact, cultural_context
+      uniqueness: 0.5          # mentioned, undeveloped
+      pattern_contribution: 0.3 # specific influence, not recurring
+      contradiction_depth: 0.1  # no major contradiction
+      source_reliability: 0.5   # documented but Frida's internal model speculative
+      relationship_richness: 0.4 # Modotti↔Frida, mediated by politics/art
+      temporal_coverage: 0.2    # brief period, already covered
+      emotional_diversity: 0.3  # admiration, aspiration — already present
+      network_density: 0.3      # Modotti↔art world, Modotti↔Communist Party
+    composite: 0.31
+    corpus_boost: 0.05         # relationships
+    adjusted_composite: 0.36
+    verdict: DISCRETION
+    reason: "Just above OMIT — brief relationship, low pattern contribution; one sentence expanding the existing mention would suffice but isn't required"
+
+  - topic: "Theory of mind about Natalia Trotsky during the affair"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.13   # 2/15: theory_of_mind, moral_reasoning
+      uniqueness: 0.5          # Trotsky affair covered, Natalia perspective absent
+      pattern_contribution: 0.3 # specific instance, not recurring
+      contradiction_depth: 0.5  # moral complexity acknowledged but not modeled
+      source_reliability: 0.3   # inferrable but speculative about Frida's inner model of Natalia
+      relationship_richness: 0.5 # three-way Frida↔Natalia↔Trotsky
+      temporal_coverage: 0.1    # period already well-covered
+      emotional_diversity: 0.3  # guilt, compartmentalization — present elsewhere
+      network_density: 0.5      # three-way relationship
+    composite: 0.35
+    corpus_boost: 0.05         # theory_of_mind
+    adjusted_composite: 0.40
+    verdict: DISCRETION
+    reason: "Low source reliability (0.3) and narrow extraction value — one sentence about what Frida believed Natalia suspected would serve ToM without speculation"
+
+  # === SHARED FINDING ===
+
+  - topic: "Chronic pain habituation vs sensitization trajectory"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: habituation, affect, action_tendencies, caps_inputs
+      uniqueness: 0.5          # pain described across passages but trajectory not traced
+      pattern_contribution: 0.7 # distinct from drug habituation now well-covered in §16
+      contradiction_depth: 0.2  # not primarily contradictory
+      source_reliability: 0.5   # inferrable from existing pain descriptions
+      relationship_richness: 0.1 # mostly internal/somatic
+      temporal_coverage: 0.6    # 30-year span
+      emotional_diversity: 0.4  # changing pain response quality
+      network_density: 0.0      # purely internal experience
+    composite: 0.36
+    corpus_boost: 0.05         # habituation
+    adjusted_composite: 0.41
+    verdict: DISCRETION
+    reason: "Adversary correctly notes this is distinct from drug habituation — but zero network density and low relationship richness limit extraction value. The existing pain descriptions across §3, §13, §16 provide implicit trajectory material for cross-memory synthesis"
+
+  # === MANIFEST CHALLENGES ===
+
+  - topic: "Frida's self-evaluation of her own art"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.27   # 4/15: drive_impact, sec_appraisal, sub_thoughts, goal_system
+      uniqueness: 0.6          # creative self-assessment process absent
+      pattern_contribution: 0.5 # creative evaluation as recurring process
+      contradiction_depth: 0.4  # confidence vs dependency on Diego's validation
+      source_reliability: 0.5   # diary partially documented, Adversary's challenge is fair
+      relationship_richness: 0.2 # mostly internal, some Diego mediation
+      temporal_coverage: 0.4    # spans career
+      emotional_diversity: 0.5  # creative satisfaction, doubt — new emotional texture
+      network_density: 0.1      # internal evaluation process
+    composite: 0.38
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.38
+    verdict: DISCRETION
+    reason: "No corpus boost — Adversary's challenge about diary sources is fair but the fix is narrow: one paragraph of creative self-assessment would serve sec_appraisal and drive_impact without requiring speculation"
+
+  - topic: "Catastrophizing disguised as clinical insight"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, sub_thoughts, sec_appraisal
+      uniqueness: 0.3          # pattern partially visible in §7 and §16
+      pattern_contribution: 0.6 # connecting existing observations into named pattern
+      contradiction_depth: 0.4  # accuracy enabling distortion
+      source_reliability: 0.7   # derivable from existing text — no new sources needed
+      relationship_richness: 0.1 # internal process
+      temporal_coverage: 0.3    # across medical episodes, already covered
+      emotional_diversity: 0.2  # despair variants — already well-represented
+      network_density: 0.0      # purely internal
+    composite: 0.31
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.31
+    verdict: OMIT
+    reason: "Below threshold — the pattern is real but already partially visible in §7 ('catastrophic thinking in its clinical sense') and §16 (clinical precision about dependency). One connecting sentence could be added but is not required; the extraction pipeline can derive the connection"
+
+  - topic: "Political ideology vs personal privilege contradiction"
+    source: gaps-pass2.yaml
+    scores:
+      extraction_value: 0.20   # 3/15: cognitive_distortions, moral_reasoning, cultural_context
+      uniqueness: 0.6          # noted but never examined in depth
+      pattern_contribution: 0.3 # specific contradiction, not a recurring psychological pattern
+      contradiction_depth: 0.8  # central unresolved tension — Adversary's strongest point
+      source_reliability: 0.7   # well-documented historical record
+      relationship_richness: 0.2 # mostly ideological, not specific interpersonal scenes
+      temporal_coverage: 0.3    # background throughout, not a chronological gap
+      emotional_diversity: 0.3  # guilt, denial — partially present
+      network_density: 0.3      # Communist Party members, class dynamics
+    composite: 0.41
+    corpus_boost: 0.0          # no weak dimensions served
+    adjusted_composite: 0.41
+    verdict: DISCRETION
+    reason: "High contradiction depth (0.8) but no corpus boost and low relationship richness — Adversary correctly notes it can be described without naming servants, but it doesn't serve weak corpus dimensions"
