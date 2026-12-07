@@ -23,7 +23,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-
 import java.util.function.Consumer;
 
 /**
@@ -72,6 +71,9 @@ public class CognitionCoreFactory {
     Instance<io.casehub.neocortex.cognitive.index.DomainActivation> domainActivation;
     @Inject
     Instance<io.casehub.neocortex.cognition.goal.CognitiveGoalOrchestrator> cognitiveGoalOrchestrator;
+    @Inject
+    Instance<io.casehub.neocortex.cognition.goal.CognitiveGoalConfig>       cognitiveGoalConfig;
+
     @Inject
     Instance<io.casehub.neocortex.cognition.mood.GoalEmotionMoodBridge>     goalEmotionMoodBridge;
     @Inject
@@ -218,6 +220,9 @@ public class CognitionCoreFactory {
         }
         if (cognitiveGoalOrchestrator.isResolvable()) {
             builder.cognitiveGoalOrchestrator(cognitiveGoalOrchestrator.get());
+        }
+        if (cognitiveGoalConfig.isResolvable()) {
+            builder.cognitiveGoalConfig(cognitiveGoalConfig.get());
         }
         if (goalEmotionMoodBridge.isResolvable()) {
             builder.goalEmotionMoodBridge(goalEmotionMoodBridge.get());

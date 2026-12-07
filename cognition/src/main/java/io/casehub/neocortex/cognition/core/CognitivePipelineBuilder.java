@@ -103,6 +103,8 @@ public final class CognitivePipelineBuilder {
     private           io.casehub.neocortex.cognitive.index.@Nullable CognitiveProfile cognitiveProfile;
     private           io.casehub.neocortex.cognitive.index.@Nullable DomainActivation domainActivation;
     private           io.casehub.neocortex.cognition.goal.@org.jspecify.annotations.Nullable CognitiveGoalOrchestrator cognitiveGoalOrchestrator;
+    private           io.casehub.neocortex.cognition.goal.CognitiveGoalConfig                                          cognitiveGoalConfig;
+
     private           io.casehub.neocortex.cognition.mood.@org.jspecify.annotations.Nullable GoalEmotionMoodBridge     goalEmotionMoodBridge;
     private           io.casehub.neocortex.cognitive.index.@org.jspecify.annotations.Nullable CognitiveMemoryRetriever cognitiveMemoryRetriever;
     private           java.util.function.@Nullable BiFunction<String, String, io.casehub.neocortex.entity.token.EntityIdentity> entityIdentityLookup;
@@ -334,6 +336,12 @@ public final class CognitivePipelineBuilder {
         return this;
     }
 
+    public CognitivePipelineBuilder cognitiveGoalConfig(io.casehub.neocortex.cognition.goal.@org.jspecify.annotations.Nullable CognitiveGoalConfig cognitiveGoalConfig) {
+        this.cognitiveGoalConfig = cognitiveGoalConfig;
+        return this;
+    }
+
+
     public CognitivePipelineBuilder goalEmotionMoodBridge(io.casehub.neocortex.cognition.mood.@org.jspecify.annotations.Nullable GoalEmotionMoodBridge goalEmotionMoodBridge) {
         this.goalEmotionMoodBridge = goalEmotionMoodBridge;
         return this;
@@ -556,6 +564,9 @@ public final class CognitivePipelineBuilder {
         }
         if (cognitiveGoalOrchestrator != null) {
             core.configureCognitiveGoalOrchestrator(cognitiveGoalOrchestrator);
+        }
+        if (cognitiveGoalConfig != null) {
+            core.setCognitiveGoalConfig(cognitiveGoalConfig);
         }
         if (goalEmotionMoodBridge != null) {
             core.configureGoalEmotionMoodBridge(goalEmotionMoodBridge);
