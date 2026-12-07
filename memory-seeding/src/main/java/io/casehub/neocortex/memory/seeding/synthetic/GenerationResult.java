@@ -10,6 +10,7 @@ public record GenerationResult(
         int behaviouralNodesCreated,
         int affectPointsCreated,
         int driveSeedsCreated,
+        int affinityGoalsCreated,
         List<String> situationsSettled,
         boolean llmTextGenerated
 ) {
