@@ -12,7 +12,7 @@ The drive system, CAPS topology, and consolidation pipeline are all present from
 
 ## Solution
 
-A generator that takes a cognitive profile and populates the cognitive stores — MindMap, CaseMemoryStore, CbrRecordStore, CapsEngine — as if the agent had lived through formative experiences and consolidation had graduated them. No biography required.
+A generator that takes a cognitive profile and populates the cognitive stores — MindMap, CaseMemoryStore, CapsEngine — as if the agent had lived through formative experiences and consolidation had graduated them. No biography required.
 
 The generator uses the CAPS topology as a semantic backbone. Rather than mapping disposition keywords to template text (which misses dimension interactions), it settles the CAPS network against archetypal situations and reads the emergent attractor patterns. These patterns account for the full multi-dimensional disposition — high anxiousness with high risk-taking produces cautious-approach attractors, not simple avoidance.
 
@@ -147,6 +147,10 @@ public record GenerationResult(
     boolean llmTextGenerated
 ) {}
 ```
+
+### Preconditions
+
+The generator expects empty stores for the given `agentId`/`tenantId`. If CAPS state already exists for the agent (a prior `initializeAgent` call), the generator skips Phase 2 CAPS initialisation and uses the existing state for settling. If experience memories with `provenance=cognitive-seeding` already exist for the agent, `generate()` returns immediately with zero counts — it is idempotent but not additive.
 
 ### Phase 2: Archetypal Situations Catalogue
 
