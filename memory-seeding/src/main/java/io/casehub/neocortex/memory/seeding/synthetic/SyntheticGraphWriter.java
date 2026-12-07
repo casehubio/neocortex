@@ -192,39 +192,6 @@ public final class SyntheticGraphWriter {
         return count;
     }
 
-    public static int writeAffinityGoals(String agentId, String tenantId,
-                                            io.casehub.neocortex.cognitive.index.AffinityProfile affinities,
-                                            MindMapStore store) {
-        String goalSubgraphId = ensureSubgraph(store, tenantId, SubgraphTypes.GOAL);
-        int count = 0;
-        for (var affinity : affinities.seeded()) {
-            if (affinity.strength() < 0.3) continue;
-            String text;
-            if (affinity.content() != null) {
-                text = affinity.content();
-            } else if (affinity.subdomain() != null) {
-                text = "Develop expertise in " + affinity.subdomain();
-            } else {
-                text = "Explore and grow in " + affinity.domain();
-            }
-            var props = new java.util.LinkedHashMap<String, String>();
-            props.put("source-affinity", affinity.domain());
-            if (affinity.subdomain() != null) {
-                props.put("affinity-subdomain", affinity.subdomain());
-            }
-            props.put("priority", String.valueOf(affinity.strength()));
-            props.put("horizon", "ongoing");
-            props.put("agent-id", agentId);
-            var node = NodeInput.of(text, goalSubgraphId)
-                    .withProvenance(PROVENANCE)
-                    .withConfidence(Confidence.stated(affinity.strength(), Instant.now()))
-                    .withProperties(Map.copyOf(props));
-            store.addNode(node, tenantId);
-            count++;
-        }
-        return count;
-    }
-
     private static String ensureSubgraph(MindMapStore store, String tenantId, String type) {
         var existing = store.listSubgraphs(tenantId);
         for (var sg : existing) {

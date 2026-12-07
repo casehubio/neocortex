@@ -18,7 +18,7 @@ public final class CognitiveGraphGenerator {
     public GenerationResult generate(GenerationRequest request) {
         if (alreadySeeded(request)) {
             return new GenerationResult(request.agentId(), request.tenantId(),
-                    0, 0, 0, 0, 0, 0, List.of(), false);
+                    0, 0, 0, 0, 0, List.of(), false);
         }
 
         var baseline = request.defaults().moodBaseline() != null
@@ -49,7 +49,6 @@ public final class CognitiveGraphGenerator {
                 writeResult.behaviouralNodesCreated(),
                 writeResult.affectPointsCreated(),
                 writeResult.driveSeedsCreated(),
-                0,
                 situations.stream().map(ArchetypalSituation::inputNodeId).toList(),
                 false
         );
