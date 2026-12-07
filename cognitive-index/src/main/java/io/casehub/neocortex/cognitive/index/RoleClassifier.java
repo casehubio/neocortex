@@ -33,7 +33,6 @@ public final class RoleClassifier {
             }
         }
 
-        double[] signals = {trust, intimacy, utility, powerAsymmetry};
         var candidates = new ArrayList<ScoredCandidate>();
 
         for (var def : hierarchy.allRoles()) {

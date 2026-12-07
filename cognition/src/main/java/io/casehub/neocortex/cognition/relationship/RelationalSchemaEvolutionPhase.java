@@ -242,59 +242,6 @@ public class RelationalSchemaEvolutionPhase implements ConsolidationPhase {
         return hostileWeight * HOSTILE_BIAS_FACTOR + cooperativeWeight * COOPERATIVE_BIAS_FACTOR;
     }
 
-    static String resolveRole(String currentRole, double newTrust,
-                              List<PersonalityFacet> facets, double utility) {
-    boolean highTrust = newTrust >= 0.5;
-    boolean lowTrust = newTrust <= -0.3;
-    if (!highTrust && !lowTrust) return currentRole;
-
-    boolean manipulative = facets != null && facets.stream()
-        .filter(f -> PersonalityFacet.MANIPULATIVENESS.equals(f.facet()))
-        .findFirst().map(f -> f.score() > 0.7).orElse(false);
-    boolean moderatelyManipulative = facets != null && facets.stream()
-        .filter(f -> PersonalityFacet.MANIPULATIVENESS.equals(f.facet()))
-        .findFirst().map(f -> f.score() > 0.5).orElse(false);
-    boolean lowCallousness = facets == null || facets.stream()
-        .filter(f -> PersonalityFacet.CALLOUSNESS.equals(f.facet()))
-        .findFirst().map(f -> f.score() < 0.3).orElse(true);
-
-    return switch (currentRole) {
-        case "stranger" -> {
-            if (highTrust) yield manipulative ? "tool" : "ally";
-            yield "threat";
-        }
-        case "ally" -> {
-            if (highTrust) yield utility > 0.5 ? "mentor" : "ally";
-            yield "obstacle";
-        }
-        case "mentor" -> {
-            if (lowTrust) yield "obstacle";
-            yield "mentor";
-        }
-        case "tool" -> {
-            if (highTrust) yield lowCallousness ? "ally" : "tool";
-            yield "obstacle";
-        }
-        case "prey" -> {
-            if (highTrust) yield moderatelyManipulative ? "tool" : "prey";
-            yield "threat";
-        }
-        case "obstacle" -> {
-            if (highTrust) yield "stranger";
-            yield "obstacle";
-        }
-        case "threat" -> {
-            if (highTrust) yield "stranger";
-            yield "threat";
-        }
-        case "protectee" -> {
-            if (lowTrust) yield "stranger";
-            yield "protectee";
-        }
-        default -> currentRole;
-    };
-}
-
 
     static double computePowerAsymmetry(java.util.List<? extends io.casehub.neocortex.memory.Memory> memories,
                                         double currentPower, double alpha) {
