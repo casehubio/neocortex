@@ -706,7 +706,8 @@ class AgentSnapshotTest {
                 Map.entry("InnerLifeOrchestrator.agentStates", "host-driven (tick() does not call it); its event buffer holds arbitrary LevelEvent payloads"),
                 Map.entry("InnerLifeOrchestrator.lastTickTimes", "goes with the inner-life state above"),
                 Map.entry("InnerLifeOrchestrator.tickLocks", "locks"),
-                Map.entry("DomainActivationParticipant.lastComputedAt", "gates one snapshot shared by all agents; not separable per agent"));
+                Map.entry("DomainActivationParticipant.lastComputedAt", "gates one snapshot shared by all agents; not separable per agent"),
+                Map.entry("CognitionCore.coldStartChecked", "runtime-only dedup; re-checks on restore are idempotent"));
 
         var unaccounted = new TreeSet<String>();
         for (var type : classes) {

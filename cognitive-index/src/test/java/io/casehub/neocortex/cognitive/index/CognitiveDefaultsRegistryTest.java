@@ -32,7 +32,7 @@ class CognitiveDefaultsRegistryTest {
     void loadFromClasspath_findsAllProfiles() throws IOException {
         var reg = registry("cognitive-profiles/");
 
-        assertThat(reg.allProfiles()).hasSize(2);
+        assertThat(reg.allProfiles()).hasSize(3);
     }
 
     @Test
