@@ -20,22 +20,13 @@ Rules determine the structure (which nodes, edges, memories, PAD values). An LLM
 
 ## Module
 
-New module: `cognitive-seeding`
+Extend existing module `memory-seeding` with a `synthetic` package.
 
-**Maven coordinates:**
-- artifactId: `casehub-neocortex-cognitive-seeding`
-- package: `io.casehub.neocortex.cognitive.seeding`
+**Package:** `io.casehub.neocortex.memory.seeding.synthetic`
 
-**Dependencies:**
-- `cognitive-index` (CognitiveDefaults, CognitiveDerivationEngine, DispositionAxes)
-- `mindmap-api` (MindMapStore, NodeInput, SubgraphTypes)
-- `memory-api` (CaseMemoryStore, ExperienceEvent, MemoryDomain)
-- `caps-api` (CapsEngine, CapsTopology, SettlingResult, CompetitionGroup)
-- `caps-engine` (CapsSettler — for settling archetypal situations)
-- `cognitive-api` (Confidence, ConfidenceOrigin)
-- `casehub-platform-agent-api` (SessionPipeline — optional, for LLM text generation)
+**Additional dependency:** `cognitive-index` (CognitiveDefaults, CognitiveDerivationEngine, DispositionAxes). All other dependencies (memory-api, mindmap-api, caps-api, caps-engine, cognitive-api, casehub-platform-agent-api) are already present in memory-seeding.
 
-**Not depended on:** cognition (the emergent pipeline), memory-seeding (biography import). These are peers, not parents.
+**Not depended on:** cognition (the emergent pipeline), mindmap-intelligence (consolidation phases). The generator uses `CapsSettler` directly, not the full consolidation infrastructure.
 
 ## Architecture
 
@@ -152,86 +143,31 @@ public record GenerationResult(
 
 The generator expects empty stores for the given `agentId`/`tenantId`. If CAPS state already exists for the agent (a prior `initializeAgent` call), the generator skips Phase 2 CAPS initialisation and uses the existing state for settling. If experience memories with `provenance=cognitive-seeding` already exist for the agent, `generate()` returns immediately with zero counts — it is idempotent but not additive.
 
-### Phase 2: Archetypal Situations Catalogue
+### Phase 2: Archetypal Situation Derivation
 
-A YAML-driven catalogue of situations to settle against, loaded from classpath at `cognitive-seeding/archetypal-situations.yaml`. Each situation defines which CAPS input nodes to activate and at what level.
+Situations are derived programmatically from the CAPS topology, not maintained as a separate YAML catalogue. The topology defines ~35 input nodes across 8 categories (relationship, threat, achievement, social, resource, autonomy, consequence, social_context), each with a description and vocabulary.
 
-```yaml
-situations:
-  - id: social_rejection
-    description: "Being excluded or turned away by someone whose acceptance matters"
-    category: relationship
-    inputs:
-      rejection: 0.8
-      social_threat: 0.5
-      exclusion: 0.6
-    seed_domain: relationship
+The derivation algorithm:
+1. Traverse `topology.nodes()`, filter for input nodes
+2. Group by category
+3. For each category, select 2 high-contrast representative nodes — one positive polarity, one negative — based on connection weight patterns (the node whose connections most strongly activate approach vs the one that most strongly activates avoidance)
+4. Each selected node becomes an archetypal situation with activation level 0.7 (moderate-to-strong)
 
-  - id: trust_betrayal
-    description: "Discovering that someone trusted has deceived or broken faith"
-    category: relationship
-    inputs:
-      betrayal: 0.9
-      psychological_threat: 0.4
-    seed_domain: relationship
+This produces ~16 situations covering the full input space. The selection stays automatically synchronized with topology changes and uses the topology's own descriptions.
 
-  - id: performance_pressure
-    description: "Being evaluated or judged on competence"
-    category: achievement
-    inputs:
-      performance_judged: 0.8
-      social_threat: 0.3
-      competence_recognition: 0.2
-    seed_domain: experience
-
-  - id: novel_encounter
-    description: "Meeting something unfamiliar that could be opportunity or danger"
-    category: exploration
-    inputs:
-      unpredictable_danger: 0.3
-      choice_available: 0.6
-      reward: 0.3
-    seed_domain: experience
-
-  - id: goal_blocked
-    description: "Progress toward something important is obstructed"
-    category: achievement
-    inputs:
-      goal_obstruction: 0.8
-      failure: 0.4
-      controlled: 0.3
-    seed_domain: experience
-
-  - id: loss_separation
-    description: "Losing access to someone or something valued"
-    category: relationship
-    inputs:
-      abandonment: 0.6
-      reward_removal: 0.5
-      neglect: 0.3
-    seed_domain: relationship
-
-  - id: success_recognition
-    description: "Achievement acknowledged, competence affirmed by others"
-    category: achievement
-    inputs:
-      mastery: 0.7
-      competence_recognition: 0.8
-      acceptance: 0.4
-      reward: 0.5
-    seed_domain: experience
-
-  - id: autonomy_threat
-    description: "Freedom or agency constrained by external authority"
-    category: autonomy
-    inputs:
-      controlled: 0.8
-      powerlessness: 0.5
-      submission: 0.3
-    seed_domain: experience
+```java
+record ArchetypalSituation(
+    String inputNodeId,
+    String description,      // from topology
+    String category,         // topology input category
+    double activationLevel,  // default 0.7
+    String seedDomain        // mapped from category
+) {}
 ```
 
 Each situation is settled through the CAPS topology with the agent's disposition-weighted connections. The settling produces a `SettlingResult` with attractor activations — the output nodes and their strengths after convergence.
+
+**Avatar bank determinism:** For reproducible avatar bank snapshots, the situation derivation is deterministic (topology-driven, sorted by node ID). Text generation uses template-only mode (no LLM). LLM text generation is reserved for runtime cold-start where variation is desirable.
 
 ### Phase 3: Seed Content Planning
 
