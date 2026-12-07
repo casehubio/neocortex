@@ -1,4 +1,200 @@
 {
+  "stats": {
+    "entities": 357,
+    "edges": 803,
+    "memories": 323,
+    "cultural_contexts": 0,
+    "passages_processed": 20,
+    "edge_types": [
+      "achieves",
+      "affected-by",
+      "anchors",
+      "appeals-to",
+      "applies-to",
+      "at",
+      "attacks",
+      "attains",
+      "becomes",
+      "blocks",
+      "bridges-to",
+      "calls-by-name",
+      "can-be-misinterpreted-as",
+      "catalyzes",
+      "catalyzes-moral-awakening-in",
+      "caused-by",
+      "causes",
+      "causes-maturation-of",
+      "challenged-by",
+      "championed",
+      "characterized-by",
+      "child-of",
+      "collaborated-with",
+      "comes-to-recognize",
+      "conceals",
+      "concurrent-with",
+      "confronted-by",
+      "confronted-with",
+      "confronts",
+      "confronts-and-integrates",
+      "confronts-and-is-defeated-by",
+      "consolidates",
+      "constrained-by",
+      "contains",
+      "contradicts",
+      "contrasts-with",
+      "contributed-by",
+      "contributed-to",
+      "contributes-to",
+      "contributes-to-moral-development",
+      "created-by",
+      "cultivates",
+      "decomposes-into",
+      "defended",
+      "demonstrates-to",
+      "depends-on",
+      "depicted-in",
+      "depicts",
+      "depicts-in",
+      "determines-outcome-of",
+      "developmental-progression-of",
+      "develops",
+      "develops-toward",
+      "died-from",
+      "disrupted-by",
+      "distinct-from",
+      "earlier-to-grasp-moral-lesson",
+      "embodies",
+      "emerges-during",
+      "emotionally-activated-by",
+      "employs",
+      "employs-as-coping-mechanism",
+      "enabled-development-of",
+      "enables",
+      "enables-autonomous-culture",
+      "enables-autonomous-identity-formation",
+      "enacts",
+      "encountered",
+      "encounters-at",
+      "endures-during-reformation",
+      "enforces",
+      "engages-in",
+      "ensnared-by",
+      "entrapped-by",
+      "evolved-into",
+      "exemplary-subject-of",
+      "exemplifies",
+      "exemplifies-absorbed-processing",
+      "exemplifies-active-processing",
+      "exemplifies-in-childhood",
+      "exists-through-developmental-patterns",
+      "exists-through-kept-photograph",
+      "experienced",
+      "experienced-by",
+      "experiences",
+      "experiences-reinforcement-of",
+      "exposes",
+      "fails-to-anticipate",
+      "features",
+      "forms-selective-alliance-with",
+      "gains-awareness-of",
+      "generates",
+      "generates-moral-clarity-without-practical-power-for",
+      "grounded-in",
+      "imprisoned-at",
+      "influenced-by",
+      "inspired-by",
+      "instantiates",
+      "insufficient-to-overcome",
+      "internalizes",
+      "internalizes-and-transcends",
+      "intervenes-at",
+      "introduces",
+      "involves",
+      "kinship",
+      "learns-about",
+      "learns-empathy-through",
+      "learns-hard-limits-of-action-against",
+      "learns-moral-framework-from",
+      "learns-through",
+      "lives-at",
+      "located-in",
+      "maintains",
+      "manifests-as",
+      "married-to",
+      "masks",
+      "mechanism-of",
+      "mentors",
+      "models",
+      "models-cognitive-empathy-toward",
+      "models-moral-composure-for",
+      "models-restraint-and-complexity",
+      "moral-education-through-example",
+      "moral-outsider-advocate-for",
+      "moral_tension_with",
+      "motivated-by",
+      "occasion",
+      "occasions",
+      "operates-through",
+      "operationalized-through",
+      "operationalizes-through",
+      "opposes",
+      "overwhelmed-by",
+      "paradoxically-replaced-by",
+      "parent-of",
+      "participated",
+      "participates",
+      "participates-in",
+      "physical-manifestation-of",
+      "practices",
+      "preceded-by",
+      "precipitates",
+      "protected-by",
+      "protects",
+      "pursues",
+      "pursues-with-difficulty",
+      "reasserts-after",
+      "recipient-of",
+      "recognizes",
+      "reinforces-commitment-to",
+      "related-to",
+      "requires",
+      "respects-discretion-of",
+      "resulted-in",
+      "revealed-by",
+      "reveals-racial-hierarchies-in",
+      "seeks-revenge-against",
+      "shaped-parenting-through-absence",
+      "shapes",
+      "sibling-of",
+      "stabilizes",
+      "struggles-with",
+      "subject-of",
+      "subject-of-ambiguity",
+      "superseded-by-recontextualization",
+      "supports",
+      "sustains-and-depends-on",
+      "symbolizes",
+      "taught-by",
+      "teaches",
+      "teaches-identity-complexity-to",
+      "teaches-through",
+      "tests",
+      "threatens",
+      "transforms",
+      "transforms-moral-identity-of",
+      "transmitted-through",
+      "treated-by",
+      "triggers",
+      "triggers-escalation",
+      "underestimated-consequences-of",
+      "undergoes",
+      "unintentionally-enables",
+      "unintentionally-serves",
+      "validates-as-developmental-work",
+      "victimized-by",
+      "vigil-at"
+    ]
+  },
   "entities": [
     {
       "name": "Harper Lee",
@@ -15021,6 +15217,454 @@
       "confidence_origin": "insight-1-presence-creates-space",
       "validation_tier": "thematic",
       "extraction_phase": "convergence-pass-2"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "moral courage",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "Robinson case",
+      "type": "participated",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "The trial",
+      "type": "participated",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "moral courage",
+      "target": "morphine addiction",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "emotional restraint",
+      "target": "Robinson case",
+      "type": "concurrent-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Scout Finch",
+      "target": "emotional restraint",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Scout Finch",
+      "target": "moral courage",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "moral courage",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "systemic injustice",
+      "type": "caused-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "systemic injustice",
+      "type": "blocks",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb jail",
+      "target": "mob mentality",
+      "type": "concurrent-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Simon Finch",
+      "target": "Alabama",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "Maycomb",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Scout Finch",
+      "target": "Maycomb",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "New York",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "institutional injustice",
+      "target": "Tom Robinson",
+      "type": "caused-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "conscience",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "conscience",
+      "target": "moral courage",
+      "type": "enables",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "moral disillusionment",
+      "target": "systemic injustice",
+      "type": "caused-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "systemic powerlessness",
+      "type": "resulted-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Simon Finch",
+      "target": "Maycomb County",
+      "type": "created-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb County",
+      "target": "religious freedom",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb County",
+      "target": "persecution",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus",
+      "target": "emotional restraint",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "emotional restraint",
+      "target": "grief",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus's wife",
+      "target": "Finch household",
+      "type": "lived-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus's wife",
+      "target": "loss",
+      "type": "motivated-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem's reading sessions with Mrs Dubose",
+      "target": "morphine addiction",
+      "type": "enables",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem's reading sessions with Mrs Dubose",
+      "target": "Mrs Dubose",
+      "type": "participated",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Alexandra",
+      "target": "Tom Robinson",
+      "type": "concurrent-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Calpurnia",
+      "target": "Tom Robinson",
+      "type": "concurrent-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb's Racial Order",
+      "target": "Tom Robinson",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb's Racial Order",
+      "target": "The Black Community",
+      "type": "blocks",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Heck Tate",
+      "target": "Maycomb",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus",
+      "target": "mockingbird",
+      "type": "inspired-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "the jail",
+      "target": "Tom Robinson",
+      "type": "located-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jean Louise",
+      "target": "Maycomb",
+      "type": "preceded-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jean Louise",
+      "target": "New York",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "The South",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Civil Rights movement",
+      "target": "procedural gradualism",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Civil Rights movement",
+      "target": "The South",
+      "type": "concurrent-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "procedural gradualism",
+      "target": "The South",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "institutional injustice",
+      "target": "loss of faith in legal system",
+      "type": "resulted-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Tom Robinson",
+      "target": "loss of faith in legal system",
+      "type": "motivated-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "emotional restraint",
+      "target": "Jem Finch",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Robinson case",
+      "target": "emotional restraint",
+      "type": "blocks",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "single parenthood",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus's wife",
+      "target": "grief",
+      "type": "caused-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Jem Finch",
+      "target": "single parenthood",
+      "type": "experienced-through",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Atticus Finch",
+      "target": "idolization and disillusionment cycle",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Go Set a Watchman",
+      "target": "Jem Finch",
+      "type": "depicts-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Go Set a Watchman",
+      "target": "Scout Finch",
+      "type": "depicts-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Boo Radley",
+      "target": "Ewell's attack",
+      "type": "resulted-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Maycomb",
+      "target": "moral isolation",
+      "type": "causes",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Robinson case",
+      "target": "moral isolation",
+      "type": "resulted-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Scout Finch",
+      "target": "conscience",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
     }
   ],
   "memories": [
@@ -20400,9 +21044,19 @@
       "convergence_pass": 2
     }
   ],
-  "stats": {
-    "entities": 357,
-    "edges": 747,
-    "memories": 323
+  "cultural_contexts": [],
+  "coverage": {
+    "node_fields": {
+      "populated": 3,
+      "total": 9,
+      "pct": 33.3,
+      "gate": "WARN"
+    },
+    "memory_fields": {
+      "populated": 11,
+      "total": 15,
+      "pct": 73.3,
+      "gate": "PASS"
+    }
   }
 }

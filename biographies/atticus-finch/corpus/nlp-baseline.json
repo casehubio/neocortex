@@ -1,21 +1,28 @@
 {
   "stats": {
-    "total_entities": 93,
-    "total_temporal": 34,
-    "total_noun_chunks": 1271,
+    "total_entities": 94,
+    "total_temporal": 36,
+    "total_noun_chunks": 1318,
     "by_type": {
       "place": 17,
       "person": 40,
-      "organisation": 20,
+      "organisation": 21,
       "unknown": 10,
       "group": 3,
       "activity": 1,
       "work-of-art": 2
     },
     "by_tier": {
-      "central": 14,
-      "supporting": 33,
-      "peripheral": 46
+      "central": 15,
+      "supporting": 32,
+      "peripheral": 47
+    },
+    "coreference_resolutions": 261,
+    "passage_sentiments": {
+      "neutral": 4,
+      "positive": 9,
+      "negative": 6,
+      "mixed": 1
     }
   },
   "entities": {
@@ -23,7 +30,7 @@
       "canonical": "Atticus",
       "type": "place",
       "spacy_label": "GPE",
-      "mentions": 113,
+      "mentions": 118,
       "passages": [
         "p-002",
         "p-003",
@@ -237,393 +244,418 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 16985,
-          "end_char": 16992
+          "start_char": 17102,
+          "end_char": 17109
         },
         {
           "passage_id": "p-008",
-          "start_char": 17749,
-          "end_char": 17756
+          "start_char": 17461,
+          "end_char": 17468
         },
         {
           "passage_id": "p-008",
-          "start_char": 17897,
-          "end_char": 17904
+          "start_char": 18027,
+          "end_char": 18034
         },
         {
           "passage_id": "p-008",
-          "start_char": 18122,
-          "end_char": 18129
+          "start_char": 18791,
+          "end_char": 18798
         },
         {
           "passage_id": "p-008",
-          "start_char": 18400,
-          "end_char": 18407
+          "start_char": 18939,
+          "end_char": 18946
         },
         {
           "passage_id": "p-008",
-          "start_char": 18630,
-          "end_char": 18637
+          "start_char": 19164,
+          "end_char": 19171
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19442,
+          "end_char": 19449
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 19672,
+          "end_char": 19679
         },
         {
           "passage_id": "p-009",
-          "start_char": 19050,
-          "end_char": 19057
+          "start_char": 20092,
+          "end_char": 20099
         },
         {
           "passage_id": "p-009",
-          "start_char": 19270,
-          "end_char": 19277
+          "start_char": 20312,
+          "end_char": 20319
         },
         {
           "passage_id": "p-009",
-          "start_char": 19571,
-          "end_char": 19578
+          "start_char": 20613,
+          "end_char": 20620
         },
         {
           "passage_id": "p-009",
-          "start_char": 19670,
-          "end_char": 19677
+          "start_char": 20712,
+          "end_char": 20719
         },
         {
           "passage_id": "p-009",
-          "start_char": 19992,
-          "end_char": 19999
+          "start_char": 21034,
+          "end_char": 21041
         },
         {
           "passage_id": "p-009",
-          "start_char": 20730,
-          "end_char": 20737
+          "start_char": 21772,
+          "end_char": 21779
         },
         {
           "passage_id": "p-009",
-          "start_char": 20770,
-          "end_char": 20777
+          "start_char": 21812,
+          "end_char": 21819
         },
         {
           "passage_id": "p-010",
-          "start_char": 21382,
-          "end_char": 21389
+          "start_char": 22424,
+          "end_char": 22431
         },
         {
           "passage_id": "p-010",
-          "start_char": 21687,
-          "end_char": 21694
+          "start_char": 22729,
+          "end_char": 22736
         },
         {
           "passage_id": "p-010",
-          "start_char": 22856,
-          "end_char": 22863
+          "start_char": 23898,
+          "end_char": 23905
         },
         {
           "passage_id": "p-010",
-          "start_char": 22882,
-          "end_char": 22889
+          "start_char": 23924,
+          "end_char": 23931
         },
         {
           "passage_id": "p-010",
-          "start_char": 22985,
-          "end_char": 22992
+          "start_char": 24027,
+          "end_char": 24034
         },
         {
           "passage_id": "p-010",
-          "start_char": 23450,
-          "end_char": 23457
+          "start_char": 24492,
+          "end_char": 24499
         },
         {
           "passage_id": "p-010",
-          "start_char": 23778,
-          "end_char": 23785
+          "start_char": 24820,
+          "end_char": 24827
         },
         {
           "passage_id": "p-011",
-          "start_char": 24186,
-          "end_char": 24193
+          "start_char": 25228,
+          "end_char": 25235
         },
         {
           "passage_id": "p-011",
-          "start_char": 24707,
-          "end_char": 24714
+          "start_char": 25749,
+          "end_char": 25756
         },
         {
           "passage_id": "p-011",
-          "start_char": 25445,
-          "end_char": 25452
+          "start_char": 26487,
+          "end_char": 26494
         },
         {
           "passage_id": "p-011",
-          "start_char": 26288,
-          "end_char": 26295
+          "start_char": 27330,
+          "end_char": 27337
         },
         {
           "passage_id": "p-012",
-          "start_char": 27111,
-          "end_char": 27118
+          "start_char": 28153,
+          "end_char": 28160
         },
         {
           "passage_id": "p-012",
-          "start_char": 27144,
-          "end_char": 27151
+          "start_char": 28186,
+          "end_char": 28193
         },
         {
           "passage_id": "p-012",
-          "start_char": 27405,
-          "end_char": 27412
+          "start_char": 28447,
+          "end_char": 28454
         },
         {
           "passage_id": "p-012",
-          "start_char": 27662,
-          "end_char": 27669
+          "start_char": 28704,
+          "end_char": 28711
         },
         {
           "passage_id": "p-012",
-          "start_char": 27952,
-          "end_char": 27959
+          "start_char": 28994,
+          "end_char": 29001
         },
         {
           "passage_id": "p-012",
-          "start_char": 28154,
-          "end_char": 28161
+          "start_char": 29196,
+          "end_char": 29203
         },
         {
           "passage_id": "p-012",
-          "start_char": 28350,
-          "end_char": 28357
+          "start_char": 29392,
+          "end_char": 29399
         },
         {
           "passage_id": "p-012",
-          "start_char": 28784,
-          "end_char": 28791
+          "start_char": 29826,
+          "end_char": 29833
         },
         {
           "passage_id": "p-013",
-          "start_char": 29409,
-          "end_char": 29416
+          "start_char": 30451,
+          "end_char": 30458
         },
         {
           "passage_id": "p-013",
-          "start_char": 30707,
-          "end_char": 30714
+          "start_char": 31749,
+          "end_char": 31756
         },
         {
           "passage_id": "p-013",
-          "start_char": 31122,
-          "end_char": 31129
+          "start_char": 32164,
+          "end_char": 32171
         },
         {
           "passage_id": "p-013",
-          "start_char": 31559,
-          "end_char": 31566
+          "start_char": 32601,
+          "end_char": 32608
         },
         {
           "passage_id": "p-013",
-          "start_char": 31745,
-          "end_char": 31752
+          "start_char": 32787,
+          "end_char": 32794
         },
         {
           "passage_id": "p-013",
-          "start_char": 32010,
-          "end_char": 32017
+          "start_char": 33052,
+          "end_char": 33059
         },
         {
           "passage_id": "p-014",
-          "start_char": 32162,
-          "end_char": 32169
+          "start_char": 33204,
+          "end_char": 33211
         },
         {
           "passage_id": "p-014",
-          "start_char": 32691,
-          "end_char": 32698
+          "start_char": 33733,
+          "end_char": 33740
         },
         {
           "passage_id": "p-014",
-          "start_char": 32817,
-          "end_char": 32824
+          "start_char": 33859,
+          "end_char": 33866
         },
         {
           "passage_id": "p-014",
-          "start_char": 33250,
-          "end_char": 33257
+          "start_char": 34292,
+          "end_char": 34299
         },
         {
           "passage_id": "p-014",
-          "start_char": 33465,
-          "end_char": 33472
+          "start_char": 34507,
+          "end_char": 34514
         },
         {
           "passage_id": "p-014",
-          "start_char": 33533,
-          "end_char": 33540
+          "start_char": 34575,
+          "end_char": 34582
         },
         {
           "passage_id": "p-014",
-          "start_char": 33779,
-          "end_char": 33786
+          "start_char": 34821,
+          "end_char": 34828
         },
         {
           "passage_id": "p-014",
-          "start_char": 33975,
-          "end_char": 33982
+          "start_char": 35017,
+          "end_char": 35024
         },
         {
           "passage_id": "p-014",
-          "start_char": 34558,
-          "end_char": 34565
+          "start_char": 35600,
+          "end_char": 35607
         },
         {
           "passage_id": "p-015",
-          "start_char": 34983,
-          "end_char": 34990
+          "start_char": 36025,
+          "end_char": 36032
         },
         {
           "passage_id": "p-015",
-          "start_char": 35483,
-          "end_char": 35490
+          "start_char": 36525,
+          "end_char": 36532
         },
         {
           "passage_id": "p-015",
-          "start_char": 35829,
-          "end_char": 35836
+          "start_char": 36871,
+          "end_char": 36878
         },
         {
           "passage_id": "p-015",
-          "start_char": 36828,
-          "end_char": 36835
+          "start_char": 37870,
+          "end_char": 37877
         },
         {
           "passage_id": "p-016",
-          "start_char": 37517,
-          "end_char": 37524
+          "start_char": 38559,
+          "end_char": 38566
         },
         {
           "passage_id": "p-016",
-          "start_char": 37586,
-          "end_char": 37593
+          "start_char": 38628,
+          "end_char": 38635
         },
         {
           "passage_id": "p-016",
-          "start_char": 37924,
-          "end_char": 37931
+          "start_char": 38966,
+          "end_char": 38973
         },
         {
           "passage_id": "p-016",
-          "start_char": 38324,
-          "end_char": 38331
+          "start_char": 39366,
+          "end_char": 39373
         },
         {
           "passage_id": "p-016",
-          "start_char": 39048,
-          "end_char": 39055
+          "start_char": 40090,
+          "end_char": 40097
         },
         {
           "passage_id": "p-017",
-          "start_char": 40154,
-          "end_char": 40161
+          "start_char": 41196,
+          "end_char": 41203
         },
         {
           "passage_id": "p-017",
-          "start_char": 40332,
-          "end_char": 40339
+          "start_char": 41374,
+          "end_char": 41381
         },
         {
           "passage_id": "p-017",
-          "start_char": 40560,
-          "end_char": 40567
+          "start_char": 41602,
+          "end_char": 41609
         },
         {
           "passage_id": "p-017",
-          "start_char": 40813,
-          "end_char": 40820
+          "start_char": 41855,
+          "end_char": 41862
         },
         {
           "passage_id": "p-017",
-          "start_char": 41116,
-          "end_char": 41123
+          "start_char": 42158,
+          "end_char": 42165
         },
         {
           "passage_id": "p-017",
-          "start_char": 41285,
-          "end_char": 41292
+          "start_char": 42327,
+          "end_char": 42334
         },
         {
           "passage_id": "p-017",
-          "start_char": 41499,
-          "end_char": 41506
+          "start_char": 42541,
+          "end_char": 42548
         },
         {
           "passage_id": "p-017",
-          "start_char": 41796,
-          "end_char": 41803
+          "start_char": 42838,
+          "end_char": 42845
         },
         {
           "passage_id": "p-018",
-          "start_char": 42094,
-          "end_char": 42101
+          "start_char": 43136,
+          "end_char": 43143
         },
         {
           "passage_id": "p-018",
-          "start_char": 42756,
-          "end_char": 42763
+          "start_char": 43798,
+          "end_char": 43805
         },
         {
           "passage_id": "p-018",
-          "start_char": 43407,
-          "end_char": 43414
+          "start_char": 44449,
+          "end_char": 44456
         },
         {
           "passage_id": "p-019",
-          "start_char": 44220,
-          "end_char": 44227
+          "start_char": 45262,
+          "end_char": 45269
         },
         {
           "passage_id": "p-019",
-          "start_char": 45053,
-          "end_char": 45060
+          "start_char": 46095,
+          "end_char": 46102
         },
         {
           "passage_id": "p-019",
-          "start_char": 45139,
-          "end_char": 45146
+          "start_char": 46181,
+          "end_char": 46188
         },
         {
           "passage_id": "p-019",
-          "start_char": 45345,
-          "end_char": 45352
+          "start_char": 46524,
+          "end_char": 46531
         },
         {
           "passage_id": "p-019",
-          "start_char": 46003,
-          "end_char": 46010
+          "start_char": 46666,
+          "end_char": 46673
         },
         {
           "passage_id": "p-019",
-          "start_char": 46204,
-          "end_char": 46211
+          "start_char": 47235,
+          "end_char": 47242
         },
         {
           "passage_id": "p-019",
-          "start_char": 46483,
-          "end_char": 46490
+          "start_char": 47552,
+          "end_char": 47559
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 48210,
+          "end_char": 48217
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 48411,
+          "end_char": 48418
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 48690,
+          "end_char": 48697
         },
         {
           "passage_id": "p-020",
-          "start_char": 47573,
-          "end_char": 47580
+          "start_char": 49780,
+          "end_char": 49787
         },
         {
           "passage_id": "p-020",
-          "start_char": 48280,
-          "end_char": 48287
+          "start_char": 50487,
+          "end_char": 50494
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 151
+      "prominence_score": 156
     },
     "jem": {
       "canonical": "Jem",
       "type": "person",
       "spacy_label": "PERSON",
-      "mentions": 35,
+      "mentions": 71,
       "passages": [
         "p-003",
         "p-004",
@@ -689,143 +721,143 @@
         },
         {
           "passage_id": "p-010",
-          "start_char": 22792,
-          "end_char": 22795
+          "start_char": 23834,
+          "end_char": 23837
         },
         {
           "passage_id": "p-010",
-          "start_char": 22899,
-          "end_char": 22902
+          "start_char": 23941,
+          "end_char": 23944
         },
         {
           "passage_id": "p-010",
-          "start_char": 23056,
-          "end_char": 23059
+          "start_char": 24098,
+          "end_char": 24101
         },
         {
           "passage_id": "p-010",
-          "start_char": 23127,
-          "end_char": 23130
+          "start_char": 24169,
+          "end_char": 24172
         },
         {
           "passage_id": "p-012",
-          "start_char": 26616,
-          "end_char": 26619
+          "start_char": 27658,
+          "end_char": 27661
         },
         {
           "passage_id": "p-012",
-          "start_char": 26858,
-          "end_char": 26861
+          "start_char": 27900,
+          "end_char": 27903
         },
         {
           "passage_id": "p-012",
-          "start_char": 27092,
-          "end_char": 27095
+          "start_char": 28134,
+          "end_char": 28137
         },
         {
           "passage_id": "p-012",
-          "start_char": 27738,
-          "end_char": 27741
+          "start_char": 28780,
+          "end_char": 28783
         },
         {
           "passage_id": "p-012",
-          "start_char": 28015,
-          "end_char": 28018
+          "start_char": 29057,
+          "end_char": 29060
         },
         {
           "passage_id": "p-012",
-          "start_char": 28498,
-          "end_char": 28501
+          "start_char": 29540,
+          "end_char": 29543
         },
         {
           "passage_id": "p-012",
-          "start_char": 28808,
-          "end_char": 28811
+          "start_char": 29850,
+          "end_char": 29853
         },
         {
           "passage_id": "p-013",
-          "start_char": 30107,
-          "end_char": 30110
+          "start_char": 31149,
+          "end_char": 31152
         },
         {
           "passage_id": "p-013",
-          "start_char": 30306,
-          "end_char": 30309
+          "start_char": 31348,
+          "end_char": 31351
         },
         {
           "passage_id": "p-013",
-          "start_char": 30386,
-          "end_char": 30389
+          "start_char": 31428,
+          "end_char": 31431
         },
         {
           "passage_id": "p-013",
-          "start_char": 30562,
-          "end_char": 30565
+          "start_char": 31604,
+          "end_char": 31607
         },
         {
           "passage_id": "p-013",
-          "start_char": 30619,
-          "end_char": 30622
+          "start_char": 31661,
+          "end_char": 31664
         },
         {
           "passage_id": "p-013",
-          "start_char": 30739,
-          "end_char": 30742
+          "start_char": 31781,
+          "end_char": 31784
         },
         {
           "passage_id": "p-016",
-          "start_char": 38909,
-          "end_char": 38912
+          "start_char": 39951,
+          "end_char": 39954
         },
         {
           "passage_id": "p-016",
-          "start_char": 39297,
-          "end_char": 39300
+          "start_char": 40339,
+          "end_char": 40342
         },
         {
           "passage_id": "p-017",
-          "start_char": 39769,
-          "end_char": 39772
+          "start_char": 40811,
+          "end_char": 40814
         },
         {
           "passage_id": "p-017",
-          "start_char": 39923,
-          "end_char": 39926
+          "start_char": 40965,
+          "end_char": 40968
         },
         {
           "passage_id": "p-017",
-          "start_char": 40020,
-          "end_char": 40023
+          "start_char": 41062,
+          "end_char": 41065
         },
         {
           "passage_id": "p-017",
-          "start_char": 40179,
-          "end_char": 40182
+          "start_char": 41221,
+          "end_char": 41224
         },
         {
           "passage_id": "p-017",
-          "start_char": 40454,
-          "end_char": 40457
+          "start_char": 41496,
+          "end_char": 41499
         },
         {
           "passage_id": "p-017",
-          "start_char": 40849,
-          "end_char": 40852
+          "start_char": 41891,
+          "end_char": 41894
         },
         {
           "passage_id": "p-017",
-          "start_char": 41438,
-          "end_char": 41441
+          "start_char": 42480,
+          "end_char": 42483
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 57
+      "prominence_score": 93
     },
     "scout": {
       "canonical": "Scout",
       "type": "place",
       "spacy_label": "GPE",
-      "mentions": 31,
+      "mentions": 70,
       "passages": [
         "p-002",
         "p-003",
@@ -839,7 +871,8 @@
         "p-012",
         "p-013",
         "p-014",
-        "p-017"
+        "p-017",
+        "p-019"
       ],
       "aliases": [
         "Scout"
@@ -918,98 +951,103 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 17231,
-          "end_char": 17236
+          "start_char": 18273,
+          "end_char": 18278
         },
         {
           "passage_id": "p-008",
-          "start_char": 18339,
-          "end_char": 18344
+          "start_char": 19381,
+          "end_char": 19386
         },
         {
           "passage_id": "p-010",
-          "start_char": 21616,
-          "end_char": 21621
+          "start_char": 22658,
+          "end_char": 22663
         },
         {
           "passage_id": "p-010",
-          "start_char": 23668,
-          "end_char": 23673
+          "start_char": 24710,
+          "end_char": 24715
         },
         {
           "passage_id": "p-011",
-          "start_char": 24735,
-          "end_char": 24740
+          "start_char": 25777,
+          "end_char": 25782
         },
         {
           "passage_id": "p-011",
-          "start_char": 24879,
-          "end_char": 24884
+          "start_char": 25921,
+          "end_char": 25926
         },
         {
           "passage_id": "p-011",
-          "start_char": 25232,
-          "end_char": 25237
+          "start_char": 26274,
+          "end_char": 26279
         },
         {
           "passage_id": "p-011",
-          "start_char": 25270,
-          "end_char": 25275
+          "start_char": 26312,
+          "end_char": 26317
         },
         {
           "passage_id": "p-011",
-          "start_char": 25863,
-          "end_char": 25868
+          "start_char": 26905,
+          "end_char": 26910
         },
         {
           "passage_id": "p-012",
-          "start_char": 26648,
-          "end_char": 26653
+          "start_char": 27690,
+          "end_char": 27695
         },
         {
           "passage_id": "p-012",
-          "start_char": 28000,
-          "end_char": 28005
+          "start_char": 29042,
+          "end_char": 29047
         },
         {
           "passage_id": "p-013",
-          "start_char": 30296,
-          "end_char": 30301
+          "start_char": 31338,
+          "end_char": 31343
         },
         {
           "passage_id": "p-013",
-          "start_char": 30413,
-          "end_char": 30418
+          "start_char": 31455,
+          "end_char": 31460
         },
         {
           "passage_id": "p-013",
-          "start_char": 31502,
-          "end_char": 31507
+          "start_char": 32544,
+          "end_char": 32549
         },
         {
           "passage_id": "p-014",
-          "start_char": 33118,
-          "end_char": 33123
+          "start_char": 34160,
+          "end_char": 34165
         },
         {
           "passage_id": "p-017",
-          "start_char": 39876,
-          "end_char": 39881
+          "start_char": 40918,
+          "end_char": 40923
         },
         {
           "passage_id": "p-017",
-          "start_char": 41656,
-          "end_char": 41661
+          "start_char": 42698,
+          "end_char": 42703
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 47290,
+          "end_char": 47295
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 57
+      "prominence_score": 98
     },
     "robinson": {
       "canonical": "Robinson",
       "type": "person",
       "spacy_label": "PERSON",
-      "mentions": 20,
+      "mentions": 62,
       "passages": [
         "p-004",
         "p-005",
@@ -1060,83 +1098,83 @@
         },
         {
           "passage_id": "p-009",
-          "start_char": 19080,
-          "end_char": 19088
+          "start_char": 20122,
+          "end_char": 20130
         },
         {
           "passage_id": "p-009",
-          "start_char": 19136,
-          "end_char": 19144
+          "start_char": 20178,
+          "end_char": 20186
         },
         {
           "passage_id": "p-009",
-          "start_char": 19292,
-          "end_char": 19300
+          "start_char": 20334,
+          "end_char": 20342
         },
         {
           "passage_id": "p-009",
-          "start_char": 19432,
-          "end_char": 19440
+          "start_char": 20474,
+          "end_char": 20482
         },
         {
           "passage_id": "p-009",
-          "start_char": 19743,
-          "end_char": 19751
+          "start_char": 20785,
+          "end_char": 20793
         },
         {
           "passage_id": "p-009",
-          "start_char": 19921,
-          "end_char": 19929
+          "start_char": 20963,
+          "end_char": 20971
         },
         {
           "passage_id": "p-010",
-          "start_char": 23534,
-          "end_char": 23542
+          "start_char": 24576,
+          "end_char": 24584
         },
         {
           "passage_id": "p-011",
-          "start_char": 24318,
-          "end_char": 24326
+          "start_char": 25360,
+          "end_char": 25368
         },
         {
           "passage_id": "p-011",
-          "start_char": 25834,
-          "end_char": 25842
+          "start_char": 26876,
+          "end_char": 26884
         },
         {
           "passage_id": "p-012",
-          "start_char": 26722,
-          "end_char": 26730
+          "start_char": 27764,
+          "end_char": 27772
         },
         {
           "passage_id": "p-013",
-          "start_char": 30250,
-          "end_char": 30258
+          "start_char": 31292,
+          "end_char": 31300
         },
         {
           "passage_id": "p-014",
-          "start_char": 32582,
-          "end_char": 32590
+          "start_char": 33624,
+          "end_char": 33632
         },
         {
           "passage_id": "p-014",
-          "start_char": 33058,
-          "end_char": 33066
+          "start_char": 34100,
+          "end_char": 34108
         },
         {
           "passage_id": "p-015",
-          "start_char": 35445,
-          "end_char": 35453
+          "start_char": 36487,
+          "end_char": 36495
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 42
+      "prominence_score": 84
     },
     "tom robinson": {
       "canonical": "Tom Robinson",
       "type": "person",
       "spacy_label": "PERSON",
-      "mentions": 13,
+      "mentions": 42,
       "passages": [
         "p-005",
         "p-006",
@@ -1180,47 +1218,273 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 16693,
-          "end_char": 16705
+          "start_char": 16780,
+          "end_char": 16792
         },
         {
           "passage_id": "p-008",
-          "start_char": 17335,
-          "end_char": 17347
+          "start_char": 17217,
+          "end_char": 17229
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 17735,
+          "end_char": 17747
+        },
+        {
+          "passage_id": "p-008",
+          "start_char": 18377,
+          "end_char": 18389
         },
         {
           "passage_id": "p-009",
-          "start_char": 18823,
-          "end_char": 18835
+          "start_char": 19865,
+          "end_char": 19877
         },
         {
           "passage_id": "p-009",
-          "start_char": 19848,
-          "end_char": 19860
+          "start_char": 20890,
+          "end_char": 20902
         },
         {
           "passage_id": "p-012",
-          "start_char": 26994,
-          "end_char": 27006
+          "start_char": 28036,
+          "end_char": 28048
         },
         {
           "passage_id": "p-014",
-          "start_char": 34661,
-          "end_char": 34673
+          "start_char": 35703,
+          "end_char": 35715
         },
         {
           "passage_id": "p-018",
-          "start_char": 42517,
-          "end_char": 42529
+          "start_char": 43559,
+          "end_char": 43571
         },
         {
           "passage_id": "p-020",
-          "start_char": 47258,
-          "end_char": 47270
+          "start_char": 49465,
+          "end_char": 49477
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 31
+      "prominence_score": 60
+    },
+    "maycomb": {
+      "canonical": "Maycomb",
+      "type": "place",
+      "spacy_label": "LOC",
+      "mentions": 25,
+      "passages": [
+        "p-002",
+        "p-003",
+        "p-004",
+        "p-005",
+        "p-007",
+        "p-014",
+        "p-015",
+        "p-019"
+      ],
+      "aliases": [
+        "Maycomb"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-002",
+          "start_char": 1081,
+          "end_char": 1088
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1485,
+          "end_char": 1492
+        },
+        {
+          "passage_id": "p-002",
+          "start_char": 1586,
+          "end_char": 1593
+        },
+        {
+          "passage_id": "p-003",
+          "start_char": 3553,
+          "end_char": 3560
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 5377,
+          "end_char": 5384
+        },
+        {
+          "passage_id": "p-005",
+          "start_char": 10392,
+          "end_char": 10399
+        },
+        {
+          "passage_id": "p-007",
+          "start_char": 13465,
+          "end_char": 13472
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33414,
+          "end_char": 33421
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 33942,
+          "end_char": 33949
+        },
+        {
+          "passage_id": "p-015",
+          "start_char": 36047,
+          "end_char": 36054
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46822,
+          "end_char": 46829
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 41
+    },
+    "alexandra": {
+      "canonical": "Alexandra",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 19,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-014"
+      ],
+      "aliases": [
+        "Alexandra"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-003",
+          "start_char": 3600,
+          "end_char": 3609
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6078,
+          "end_char": 6087
+        },
+        {
+          "passage_id": "p-004",
+          "start_char": 6237,
+          "end_char": 6246
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34008,
+          "end_char": 34017
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34243,
+          "end_char": 34252
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 34596,
+          "end_char": 34605
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 35632,
+          "end_char": 35641
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 35674,
+          "end_char": 35683
+        },
+        {
+          "passage_id": "p-014",
+          "start_char": 35733,
+          "end_char": 35742
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 25
+    },
+    "boo": {
+      "canonical": "Boo",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 14,
+      "passages": [
+        "p-013",
+        "p-017"
+      ],
+      "aliases": [
+        "Boo"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 30311,
+          "end_char": 30314
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30656,
+          "end_char": 30659
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 30779,
+          "end_char": 30782
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31572,
+          "end_char": 31575
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 31621,
+          "end_char": 31624
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32043,
+          "end_char": 32046
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32100,
+          "end_char": 32103
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32333,
+          "end_char": 32336
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32631,
+          "end_char": 32634
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 42617,
+          "end_char": 42620
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 42777,
+          "end_char": 42780
+        }
+      ],
+      "depth_tier": "central",
+      "prominence_score": 18
     },
     "calpurnia": {
       "canonical": "Calpurnia",
@@ -1290,13 +1554,13 @@
         },
         {
           "passage_id": "p-014",
-          "start_char": 34646,
-          "end_char": 34655
+          "start_char": 35688,
+          "end_char": 35697
         },
         {
           "passage_id": "p-020",
-          "start_char": 47376,
-          "end_char": 47385
+          "start_char": 49583,
+          "end_char": 49592
         }
       ],
       "depth_tier": "central",
@@ -1330,203 +1594,96 @@
         },
         {
           "passage_id": "p-009",
-          "start_char": 21247,
-          "end_char": 21252
+          "start_char": 22289,
+          "end_char": 22294
         },
         {
           "passage_id": "p-013",
-          "start_char": 30353,
-          "end_char": 30358
+          "start_char": 31395,
+          "end_char": 31400
         },
         {
           "passage_id": "p-013",
-          "start_char": 30495,
-          "end_char": 30500
+          "start_char": 31537,
+          "end_char": 31542
         },
         {
           "passage_id": "p-013",
-          "start_char": 30754,
-          "end_char": 30759
+          "start_char": 31796,
+          "end_char": 31801
         },
         {
           "passage_id": "p-013",
-          "start_char": 30930,
-          "end_char": 30935
+          "start_char": 31972,
+          "end_char": 31977
         },
         {
           "passage_id": "p-013",
-          "start_char": 31016,
-          "end_char": 31021
+          "start_char": 32058,
+          "end_char": 32063
         },
         {
           "passage_id": "p-017",
-          "start_char": 39997,
-          "end_char": 40002
+          "start_char": 41039,
+          "end_char": 41044
         },
         {
           "passage_id": "p-017",
-          "start_char": 40753,
-          "end_char": 40758
+          "start_char": 41795,
+          "end_char": 41800
         },
         {
           "passage_id": "p-017",
-          "start_char": 40864,
-          "end_char": 40869
+          "start_char": 41906,
+          "end_char": 41911
         },
         {
           "passage_id": "p-017",
-          "start_char": 41454,
-          "end_char": 41459
+          "start_char": 42496,
+          "end_char": 42501
         }
       ],
       "depth_tier": "central",
       "prominence_score": 20
     },
-    "boo": {
-      "canonical": "Boo",
+    "maudie": {
+      "canonical": "Maudie",
       "type": "person",
       "spacy_label": "PERSON",
       "mentions": 11,
       "passages": [
-        "p-013",
-        "p-017"
+        "p-014",
+        "p-016",
+        "p-018"
       ],
       "aliases": [
-        "Boo"
+        "Maudie"
       ],
       "confidence": 1.0,
       "positions": [
         {
-          "passage_id": "p-013",
-          "start_char": 29269,
-          "end_char": 29272
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 29614,
-          "end_char": 29617
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 29737,
-          "end_char": 29740
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 30530,
-          "end_char": 30533
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 30579,
-          "end_char": 30582
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 31001,
-          "end_char": 31004
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 31058,
-          "end_char": 31061
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 31291,
-          "end_char": 31294
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 31589,
-          "end_char": 31592
-        },
-        {
-          "passage_id": "p-017",
-          "start_char": 41575,
-          "end_char": 41578
-        },
-        {
-          "passage_id": "p-017",
-          "start_char": 41735,
-          "end_char": 41738
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 15
-    },
-    "maycomb": {
-      "canonical": "Maycomb",
-      "type": "place",
-      "spacy_label": "LOC",
-      "mentions": 10,
-      "passages": [
-        "p-002",
-        "p-003",
-        "p-004",
-        "p-005",
-        "p-007",
-        "p-014",
-        "p-015"
-      ],
-      "aliases": [
-        "Maycomb"
-      ],
-      "confidence": 0.8,
-      "positions": [
-        {
-          "passage_id": "p-002",
-          "start_char": 1081,
-          "end_char": 1088
-        },
-        {
-          "passage_id": "p-002",
-          "start_char": 1485,
-          "end_char": 1492
-        },
-        {
-          "passage_id": "p-002",
-          "start_char": 1586,
-          "end_char": 1593
-        },
-        {
-          "passage_id": "p-003",
-          "start_char": 3553,
-          "end_char": 3560
-        },
-        {
-          "passage_id": "p-004",
-          "start_char": 5377,
-          "end_char": 5384
-        },
-        {
-          "passage_id": "p-005",
-          "start_char": 10392,
-          "end_char": 10399
-        },
-        {
-          "passage_id": "p-007",
-          "start_char": 13465,
-          "end_char": 13472
+          "passage_id": "p-014",
+          "start_char": 33639,
+          "end_char": 33645
         },
         {
           "passage_id": "p-014",
-          "start_char": 32372,
-          "end_char": 32379
+          "start_char": 33825,
+          "end_char": 33831
         },
         {
-          "passage_id": "p-014",
-          "start_char": 32900,
-          "end_char": 32907
+          "passage_id": "p-016",
+          "start_char": 38948,
+          "end_char": 38954
         },
         {
-          "passage_id": "p-015",
-          "start_char": 35005,
-          "end_char": 35012
+          "passage_id": "p-018",
+          "start_char": 43224,
+          "end_char": 43230
         }
       ],
       "depth_tier": "central",
-      "prominence_score": 24
+      "prominence_score": 17
     },
     "finch": {
       "canonical": "Finch",
@@ -1577,85 +1734,171 @@
         },
         {
           "passage_id": "p-014",
-          "start_char": 33031,
-          "end_char": 33036
+          "start_char": 34073,
+          "end_char": 34078
         },
         {
           "passage_id": "p-014",
-          "start_char": 33520,
-          "end_char": 33525
+          "start_char": 34562,
+          "end_char": 34567
         },
         {
           "passage_id": "p-015",
-          "start_char": 35754,
-          "end_char": 35759
+          "start_char": 36796,
+          "end_char": 36801
         }
       ],
       "depth_tier": "central",
       "prominence_score": 19
     },
-    "alexandra": {
-      "canonical": "Alexandra",
+    "mrs dubose": {
+      "canonical": "Mrs Dubose",
       "type": "person",
       "spacy_label": "PERSON",
       "mentions": 9,
       "passages": [
-        "p-003",
-        "p-004",
-        "p-014"
+        "p-005",
+        "p-010",
+        "p-019"
       ],
       "aliases": [
-        "Alexandra"
+        "Mrs Dubose"
       ],
       "confidence": 1.0,
       "positions": [
         {
-          "passage_id": "p-003",
-          "start_char": 3600,
-          "end_char": 3609
+          "passage_id": "p-005",
+          "start_char": 9381,
+          "end_char": 9391
         },
         {
-          "passage_id": "p-004",
-          "start_char": 6078,
-          "end_char": 6087
+          "passage_id": "p-010",
+          "start_char": 23577,
+          "end_char": 23587
         },
         {
-          "passage_id": "p-004",
-          "start_char": 6237,
-          "end_char": 6246
+          "passage_id": "p-010",
+          "start_char": 23992,
+          "end_char": 24002
         },
         {
-          "passage_id": "p-014",
-          "start_char": 32966,
-          "end_char": 32975
+          "passage_id": "p-010",
+          "start_char": 24178,
+          "end_char": 24188
         },
         {
-          "passage_id": "p-014",
-          "start_char": 33201,
-          "end_char": 33210
+          "passage_id": "p-019",
+          "start_char": 48461,
+          "end_char": 48471
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 15
+    },
+    "bob ewell": {
+      "canonical": "Bob Ewell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 9,
+      "passages": [
+        "p-006",
+        "p-009",
+        "p-010",
+        "p-013",
+        "p-017",
+        "p-019"
+      ],
+      "aliases": [
+        "Bob Ewell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11096,
+          "end_char": 11105
         },
         {
-          "passage_id": "p-014",
-          "start_char": 33554,
-          "end_char": 33563
+          "passage_id": "p-006",
+          "start_char": 11916,
+          "end_char": 11925
         },
         {
-          "passage_id": "p-014",
-          "start_char": 34590,
-          "end_char": 34599
+          "passage_id": "p-009",
+          "start_char": 21974,
+          "end_char": 21983
         },
         {
-          "passage_id": "p-014",
-          "start_char": 34632,
-          "end_char": 34641
+          "passage_id": "p-010",
+          "start_char": 23490,
+          "end_char": 23499
         },
         {
-          "passage_id": "p-014",
-          "start_char": 34691,
-          "end_char": 34700
+          "passage_id": "p-013",
+          "start_char": 31319,
+          "end_char": 31328
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 40869,
+          "end_char": 40878
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 48445,
+          "end_char": 48454
         }
       ],
       "depth_tier": "central",
+      "prominence_score": 21
+    },
+    "tate": {
+      "canonical": "Tate",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 9,
+      "passages": [
+        "p-013",
+        "p-016",
+        "p-017"
+      ],
+      "aliases": [
+        "Tate"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-013",
+          "start_char": 31952,
+          "end_char": 31956
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32070,
+          "end_char": 32074
+        },
+        {
+          "passage_id": "p-013",
+          "start_char": 32450,
+          "end_char": 32454
+        },
+        {
+          "passage_id": "p-016",
+          "start_char": 38534,
+          "end_char": 38538
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 41780,
+          "end_char": 41784
+        },
+        {
+          "passage_id": "p-017",
+          "start_char": 42439,
+          "end_char": 42443
+        }
+      ],
+      "depth_tier": "supporting",
       "prominence_score": 15
     },
     "one": {
@@ -1695,28 +1938,28 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 17603,
-          "end_char": 17606
+          "start_char": 18645,
+          "end_char": 18648
         },
         {
           "passage_id": "p-009",
-          "start_char": 20397,
-          "end_char": 20400
+          "start_char": 21439,
+          "end_char": 21442
         },
         {
           "passage_id": "p-012",
-          "start_char": 27398,
-          "end_char": 27401
+          "start_char": 28440,
+          "end_char": 28443
         },
         {
           "passage_id": "p-016",
-          "start_char": 39276,
-          "end_char": 39279
+          "start_char": 40318,
+          "end_char": 40321
         },
         {
           "passage_id": "p-020",
-          "start_char": 48201,
-          "end_char": 48204
+          "start_char": 50408,
+          "end_char": 50411
         }
       ],
       "depth_tier": "central",
@@ -1755,89 +1998,60 @@
         },
         {
           "passage_id": "p-019",
-          "start_char": 44733,
-          "end_char": 44736
+          "start_char": 45775,
+          "end_char": 45778
         },
         {
           "passage_id": "p-019",
-          "start_char": 44940,
-          "end_char": 44943
+          "start_char": 45982,
+          "end_char": 45985
         },
         {
           "passage_id": "p-019",
-          "start_char": 45222,
-          "end_char": 45225
+          "start_char": 46264,
+          "end_char": 46267
         },
         {
           "passage_id": "p-019",
-          "start_char": 46577,
-          "end_char": 46580
+          "start_char": 48784,
+          "end_char": 48787
         },
         {
           "passage_id": "p-020",
-          "start_char": 49065,
-          "end_char": 49068
+          "start_char": 51272,
+          "end_char": 51275
         }
       ],
       "depth_tier": "central",
       "prominence_score": 16
     },
-    "bob ewell": {
-      "canonical": "Bob Ewell",
+    "jean louise": {
+      "canonical": "Jean Louise",
       "type": "person",
       "spacy_label": "PERSON",
-      "mentions": 7,
+      "mentions": 8,
       "passages": [
-        "p-006",
-        "p-009",
-        "p-010",
-        "p-013",
-        "p-017",
+        "p-008",
         "p-019"
       ],
       "aliases": [
-        "Bob Ewell"
+        "Jean Louise"
       ],
       "confidence": 1.0,
       "positions": [
         {
-          "passage_id": "p-006",
-          "start_char": 11096,
-          "end_char": 11105
-        },
-        {
-          "passage_id": "p-006",
-          "start_char": 11916,
-          "end_char": 11925
-        },
-        {
-          "passage_id": "p-009",
-          "start_char": 20932,
-          "end_char": 20941
-        },
-        {
-          "passage_id": "p-010",
-          "start_char": 22448,
-          "end_char": 22457
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 30277,
-          "end_char": 30286
-        },
-        {
-          "passage_id": "p-017",
-          "start_char": 39827,
-          "end_char": 39836
+          "passage_id": "p-008",
+          "start_char": 19394,
+          "end_char": 19405
         },
         {
           "passage_id": "p-019",
-          "start_char": 46238,
-          "end_char": 46247
+          "start_char": 45400,
+          "end_char": 45411
         }
       ],
-      "depth_tier": "central",
-      "prominence_score": 19
+      "depth_tier": "supporting",
+      "prominence_score": 12
     },
     "black": {
       "canonical": "Black",
@@ -1878,66 +2092,57 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 17627,
-          "end_char": 17632
+          "start_char": 18669,
+          "end_char": 18674
         },
         {
           "passage_id": "p-008",
-          "start_char": 18281,
-          "end_char": 18286
+          "start_char": 19323,
+          "end_char": 19328
         }
       ],
-      "depth_tier": "central",
+      "depth_tier": "supporting",
       "prominence_score": 16
     },
-    "tate": {
-      "canonical": "Tate",
+    "boo radley": {
+      "canonical": "Boo Radley",
       "type": "person",
       "spacy_label": "PERSON",
       "mentions": 6,
       "passages": [
+        "p-010",
         "p-013",
-        "p-016",
-        "p-017"
+        "p-017",
+        "p-018"
       ],
       "aliases": [
-        "Tate"
+        "Boo Radley"
       ],
       "confidence": 1.0,
       "positions": [
         {
-          "passage_id": "p-013",
-          "start_char": 30910,
-          "end_char": 30914
+          "passage_id": "p-010",
+          "start_char": 23657,
+          "end_char": 23667
         },
         {
           "passage_id": "p-013",
-          "start_char": 31028,
-          "end_char": 31032
-        },
-        {
-          "passage_id": "p-013",
-          "start_char": 31408,
-          "end_char": 31412
-        },
-        {
-          "passage_id": "p-016",
-          "start_char": 37492,
-          "end_char": 37496
+          "start_char": 31479,
+          "end_char": 31489
         },
         {
           "passage_id": "p-017",
-          "start_char": 40738,
-          "end_char": 40742
+          "start_char": 42464,
+          "end_char": 42474
         },
         {
-          "passage_id": "p-017",
-          "start_char": 41397,
-          "end_char": 41401
+          "passage_id": "p-018",
+          "start_char": 43669,
+          "end_char": 43679
         }
       ],
       "depth_tier": "supporting",
-      "prominence_score": 12
+      "prominence_score": 14
     },
     "maycomb county": {
       "canonical": "Maycomb County",
@@ -1977,8 +2182,8 @@
         },
         {
           "passage_id": "p-016",
-          "start_char": 37963,
-          "end_char": 37977
+          "start_char": 39005,
+          "end_char": 39019
         }
       ],
       "depth_tier": "supporting",
@@ -2028,128 +2233,76 @@
       "depth_tier": "supporting",
       "prominence_score": 11
     },
-    "mrs dubose": {
-      "canonical": "Mrs Dubose",
-      "type": "person",
-      "spacy_label": "PERSON",
+    "mayella": {
+      "canonical": "Mayella",
+      "type": "organisation",
+      "spacy_label": "ORG",
       "mentions": 5,
       "passages": [
-        "p-005",
-        "p-010",
-        "p-019"
+        "p-006",
+        "p-008"
       ],
       "aliases": [
-        "Mrs Dubose"
+        "Mayella"
       ],
-      "confidence": 1.0,
+      "confidence": 0.8,
       "positions": [
         {
-          "passage_id": "p-005",
-          "start_char": 9381,
-          "end_char": 9391
+          "passage_id": "p-006",
+          "start_char": 11733,
+          "end_char": 11740
         },
         {
-          "passage_id": "p-010",
-          "start_char": 22535,
-          "end_char": 22545
+          "passage_id": "p-008",
+          "start_char": 16444,
+          "end_char": 16451
         },
         {
-          "passage_id": "p-010",
-          "start_char": 22950,
-          "end_char": 22960
+          "passage_id": "p-008",
+          "start_char": 16575,
+          "end_char": 16582
         },
         {
-          "passage_id": "p-010",
-          "start_char": 23136,
-          "end_char": 23146
+          "passage_id": "p-008",
+          "start_char": 17125,
+          "end_char": 17132
         },
         {
-          "passage_id": "p-019",
-          "start_char": 46254,
-          "end_char": 46264
+          "passage_id": "p-008",
+          "start_char": 17492,
+          "end_char": 17499
         }
       ],
       "depth_tier": "supporting",
-      "prominence_score": 11
+      "prominence_score": 9
     },
-    "boo radley": {
-      "canonical": "Boo Radley",
+    "tom robinson's": {
+      "canonical": "Tom Robinson's",
       "type": "person",
       "spacy_label": "PERSON",
       "mentions": 4,
       "passages": [
-        "p-010",
-        "p-013",
-        "p-017",
-        "p-018"
+        "p-006",
+        "p-015"
       ],
       "aliases": [
-        "Boo Radley"
+        "Tom Robinson's"
       ],
       "confidence": 1.0,
       "positions": [
         {
-          "passage_id": "p-010",
-          "start_char": 22615,
-          "end_char": 22625
+          "passage_id": "p-006",
+          "start_char": 11833,
+          "end_char": 11847
         },
         {
-          "passage_id": "p-013",
-          "start_char": 30437,
-          "end_char": 30447
-        },
-        {
-          "passage_id": "p-017",
-          "start_char": 41422,
-          "end_char": 41432
-        },
-        {
-          "passage_id": "p-018",
-          "start_char": 42627,
-          "end_char": 42637
+          "passage_id": "p-015",
+          "start_char": 37738,
+          "end_char": 37752
         }
       ],
       "depth_tier": "supporting",
-      "prominence_score": 12
-    },
-    "maudie": {
-      "canonical": "Maudie",
-      "type": "person",
-      "spacy_label": "PERSON",
-      "mentions": 4,
-      "passages": [
-        "p-014",
-        "p-016",
-        "p-018"
-      ],
-      "aliases": [
-        "Maudie"
-      ],
-      "confidence": 1.0,
-      "positions": [
-        {
-          "passage_id": "p-014",
-          "start_char": 32597,
-          "end_char": 32603
-        },
-        {
-          "passage_id": "p-014",
-          "start_char": 32783,
-          "end_char": 32789
-        },
-        {
-          "passage_id": "p-016",
-          "start_char": 37906,
-          "end_char": 37912
-        },
-        {
-          "passage_id": "p-018",
-          "start_char": 42182,
-          "end_char": 42188
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 10
+      "prominence_score": 8
     },
     "first": {
       "canonical": "first",
@@ -2178,8 +2331,8 @@
         },
         {
           "passage_id": "p-014",
-          "start_char": 34728,
-          "end_char": 34733
+          "start_char": 35770,
+          "end_char": 35775
         }
       ],
       "depth_tier": "supporting",
@@ -2201,22 +2354,54 @@
       "positions": [
         {
           "passage_id": "p-008",
-          "start_char": 17446,
-          "end_char": 17453
+          "start_char": 18488,
+          "end_char": 18495
         },
         {
           "passage_id": "p-008",
-          "start_char": 17468,
-          "end_char": 17475
+          "start_char": 18510,
+          "end_char": 18517
         },
         {
           "passage_id": "p-010",
-          "start_char": 21789,
-          "end_char": 21796
+          "start_char": 22831,
+          "end_char": 22838
         }
       ],
       "depth_tier": "supporting",
       "prominence_score": 7
+    },
+    "citizens' council": {
+      "canonical": "Citizens' Council",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 3,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "Citizens' Council"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 45306,
+          "end_char": 45323
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 46683,
+          "end_char": 46700
+        },
+        {
+          "passage_id": "p-019",
+          "start_char": 47791,
+          "end_char": 47808
+        }
+      ],
+      "depth_tier": "supporting",
+      "prominence_score": 5
     },
     "atticus finch": {
       "canonical": "Atticus Finch",
@@ -2267,8 +2452,8 @@
         },
         {
           "passage_id": "p-011",
-          "start_char": 24588,
-          "end_char": 24596
+          "start_char": 25630,
+          "end_char": 25638
         }
       ],
       "depth_tier": "supporting",
@@ -2295,64 +2480,8 @@
         },
         {
           "passage_id": "p-013",
-          "start_char": 29440,
-          "end_char": 29447
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 6
-    },
-    "mayella ewell": {
-      "canonical": "Mayella Ewell",
-      "type": "person",
-      "spacy_label": "PERSON",
-      "mentions": 2,
-      "passages": [
-        "p-006",
-        "p-008"
-      ],
-      "aliases": [
-        "Mayella Ewell"
-      ],
-      "confidence": 1.0,
-      "positions": [
-        {
-          "passage_id": "p-006",
-          "start_char": 11058,
-          "end_char": 11071
-        },
-        {
-          "passage_id": "p-008",
-          "start_char": 16444,
-          "end_char": 16457
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 6
-    },
-    "tom robinson's": {
-      "canonical": "Tom Robinson's",
-      "type": "person",
-      "spacy_label": "PERSON",
-      "mentions": 2,
-      "passages": [
-        "p-006",
-        "p-015"
-      ],
-      "aliases": [
-        "Tom Robinson's"
-      ],
-      "confidence": 1.0,
-      "positions": [
-        {
-          "passage_id": "p-006",
-          "start_char": 11833,
-          "end_char": 11847
-        },
-        {
-          "passage_id": "p-015",
-          "start_char": 36696,
-          "end_char": 36710
+          "start_char": 30482,
+          "end_char": 30489
         }
       ],
       "depth_tier": "supporting",
@@ -2433,8 +2562,8 @@
         },
         {
           "passage_id": "p-008",
-          "start_char": 18328,
-          "end_char": 18333
+          "start_char": 19370,
+          "end_char": 19375
         }
       ],
       "depth_tier": "supporting",
@@ -2461,36 +2590,8 @@
         },
         {
           "passage_id": "p-015",
-          "start_char": 36739,
-          "end_char": 36760
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 6
-    },
-    "jean louise": {
-      "canonical": "Jean Louise",
-      "type": "person",
-      "spacy_label": "PERSON",
-      "mentions": 2,
-      "passages": [
-        "p-008",
-        "p-019"
-      ],
-      "aliases": [
-        "Jean Louise"
-      ],
-      "confidence": 1.0,
-      "positions": [
-        {
-          "passage_id": "p-008",
-          "start_char": 18352,
-          "end_char": 18363
-        },
-        {
-          "passage_id": "p-019",
-          "start_char": 44358,
-          "end_char": 44369
+          "start_char": 37781,
+          "end_char": 37802
         }
       ],
       "depth_tier": "supporting",
@@ -2511,13 +2612,13 @@
       "positions": [
         {
           "passage_id": "p-013",
-          "start_char": 29465,
-          "end_char": 29471
+          "start_char": 30507,
+          "end_char": 30513
         },
         {
           "passage_id": "p-013",
-          "start_char": 30219,
-          "end_char": 30225
+          "start_char": 31261,
+          "end_char": 31267
         }
       ],
       "depth_tier": "supporting",
@@ -2539,44 +2640,17 @@
       "positions": [
         {
           "passage_id": "p-017",
-          "start_char": 41033,
-          "end_char": 41048
+          "start_char": 42075,
+          "end_char": 42090
         },
         {
           "passage_id": "p-020",
-          "start_char": 47010,
-          "end_char": 47025
+          "start_char": 49217,
+          "end_char": 49232
         }
       ],
       "depth_tier": "supporting",
       "prominence_score": 6
-    },
-    "citizens' council": {
-      "canonical": "Citizens' Council",
-      "type": "organisation",
-      "spacy_label": "ORG",
-      "mentions": 2,
-      "passages": [
-        "p-019"
-      ],
-      "aliases": [
-        "Citizens' Council"
-      ],
-      "confidence": 0.8,
-      "positions": [
-        {
-          "passage_id": "p-019",
-          "start_char": 44264,
-          "end_char": 44281
-        },
-        {
-          "passage_id": "p-019",
-          "start_char": 45584,
-          "end_char": 45601
-        }
-      ],
-      "depth_tier": "supporting",
-      "prominence_score": 4
     },
     "jean louise's": {
       "canonical": "Jean Louise's",
@@ -2593,13 +2667,13 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 45929,
-          "end_char": 45942
+          "start_char": 48136,
+          "end_char": 48149
         },
         {
           "passage_id": "p-019",
-          "start_char": 46504,
-          "end_char": 46517
+          "start_char": 48711,
+          "end_char": 48724
         }
       ],
       "depth_tier": "supporting",
@@ -3023,6 +3097,28 @@
       "depth_tier": "peripheral",
       "prominence_score": 3
     },
+    "mayella ewell": {
+      "canonical": "Mayella Ewell",
+      "type": "person",
+      "spacy_label": "PERSON",
+      "mentions": 1,
+      "passages": [
+        "p-006"
+      ],
+      "aliases": [
+        "Mayella Ewell"
+      ],
+      "confidence": 1.0,
+      "positions": [
+        {
+          "passage_id": "p-006",
+          "start_char": 11058,
+          "end_char": 11071
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
     "taylor": {
       "canonical": "Taylor",
       "type": "person",
@@ -3040,28 +3136,6 @@
           "passage_id": "p-006",
           "start_char": 11218,
           "end_char": 11224
-        }
-      ],
-      "depth_tier": "peripheral",
-      "prominence_score": 3
-    },
-    "mayella": {
-      "canonical": "Mayella",
-      "type": "organisation",
-      "spacy_label": "ORG",
-      "mentions": 1,
-      "passages": [
-        "p-006"
-      ],
-      "aliases": [
-        "Mayella"
-      ],
-      "confidence": 0.8,
-      "positions": [
-        {
-          "passage_id": "p-006",
-          "start_char": 11733,
-          "end_char": 11740
         }
       ],
       "depth_tier": "peripheral",
@@ -3170,8 +3244,8 @@
       "positions": [
         {
           "passage_id": "p-008",
-          "start_char": 16640,
-          "end_char": 16645
+          "start_char": 17682,
+          "end_char": 17687
         }
       ],
       "depth_tier": "peripheral",
@@ -3192,8 +3266,8 @@
       "positions": [
         {
           "passage_id": "p-008",
-          "start_char": 17809,
-          "end_char": 17821
+          "start_char": 18851,
+          "end_char": 18863
         }
       ],
       "depth_tier": "peripheral",
@@ -3214,8 +3288,8 @@
       "positions": [
         {
           "passage_id": "p-009",
-          "start_char": 18888,
-          "end_char": 18911
+          "start_char": 19930,
+          "end_char": 19953
         }
       ],
       "depth_tier": "peripheral",
@@ -3236,8 +3310,8 @@
       "positions": [
         {
           "passage_id": "p-009",
-          "start_char": 19005,
-          "end_char": 19014
+          "start_char": 20047,
+          "end_char": 20056
         }
       ],
       "depth_tier": "peripheral",
@@ -3258,8 +3332,8 @@
       "positions": [
         {
           "passage_id": "p-009",
-          "start_char": 19097,
-          "end_char": 19102
+          "start_char": 20139,
+          "end_char": 20144
         }
       ],
       "depth_tier": "peripheral",
@@ -3280,8 +3354,8 @@
       "positions": [
         {
           "passage_id": "p-009",
-          "start_char": 19407,
-          "end_char": 19410
+          "start_char": 20449,
+          "end_char": 20452
         }
       ],
       "depth_tier": "peripheral",
@@ -3302,8 +3376,8 @@
       "positions": [
         {
           "passage_id": "p-009",
-          "start_char": 20565,
-          "end_char": 20576
+          "start_char": 21607,
+          "end_char": 21618
         }
       ],
       "depth_tier": "peripheral",
@@ -3324,8 +3398,8 @@
       "positions": [
         {
           "passage_id": "p-010",
-          "start_char": 22806,
-          "end_char": 22818
+          "start_char": 23848,
+          "end_char": 23860
         }
       ],
       "depth_tier": "peripheral",
@@ -3346,8 +3420,8 @@
       "positions": [
         {
           "passage_id": "p-011",
-          "start_char": 24154,
-          "end_char": 24171
+          "start_char": 25196,
+          "end_char": 25213
         }
       ],
       "depth_tier": "peripheral",
@@ -3368,8 +3442,8 @@
       "positions": [
         {
           "passage_id": "p-011",
-          "start_char": 24905,
-          "end_char": 24924
+          "start_char": 25947,
+          "end_char": 25966
         }
       ],
       "depth_tier": "peripheral",
@@ -3390,8 +3464,8 @@
       "positions": [
         {
           "passage_id": "p-012",
-          "start_char": 26593,
-          "end_char": 26613
+          "start_char": 27635,
+          "end_char": 27655
         }
       ],
       "depth_tier": "peripheral",
@@ -3412,8 +3486,8 @@
       "positions": [
         {
           "passage_id": "p-013",
-          "start_char": 29065,
-          "end_char": 29084
+          "start_char": 30107,
+          "end_char": 30126
         }
       ],
       "depth_tier": "peripheral",
@@ -3434,8 +3508,8 @@
       "positions": [
         {
           "passage_id": "p-013",
-          "start_char": 30027,
-          "end_char": 30033
+          "start_char": 31069,
+          "end_char": 31075
         }
       ],
       "depth_tier": "peripheral",
@@ -3456,8 +3530,8 @@
       "positions": [
         {
           "passage_id": "p-014",
-          "start_char": 32266,
-          "end_char": 32281
+          "start_char": 33308,
+          "end_char": 33323
         }
       ],
       "depth_tier": "peripheral",
@@ -3478,8 +3552,8 @@
       "positions": [
         {
           "passage_id": "p-014",
-          "start_char": 32544,
-          "end_char": 32562
+          "start_char": 33586,
+          "end_char": 33604
         }
       ],
       "depth_tier": "peripheral",
@@ -3500,8 +3574,8 @@
       "positions": [
         {
           "passage_id": "p-014",
-          "start_char": 34357,
-          "end_char": 34379
+          "start_char": 35399,
+          "end_char": 35421
         }
       ],
       "depth_tier": "peripheral",
@@ -3522,8 +3596,8 @@
       "positions": [
         {
           "passage_id": "p-014",
-          "start_char": 34401,
-          "end_char": 34410
+          "start_char": 35443,
+          "end_char": 35452
         }
       ],
       "depth_tier": "peripheral",
@@ -3544,8 +3618,8 @@
       "positions": [
         {
           "passage_id": "p-014",
-          "start_char": 34455,
-          "end_char": 34462
+          "start_char": 35497,
+          "end_char": 35504
         }
       ],
       "depth_tier": "peripheral",
@@ -3566,8 +3640,8 @@
       "positions": [
         {
           "passage_id": "p-015",
-          "start_char": 36946,
-          "end_char": 36962
+          "start_char": 37988,
+          "end_char": 38004
         }
       ],
       "depth_tier": "peripheral",
@@ -3588,8 +3662,8 @@
       "positions": [
         {
           "passage_id": "p-016",
-          "start_char": 37459,
-          "end_char": 37468
+          "start_char": 38501,
+          "end_char": 38510
         }
       ],
       "depth_tier": "peripheral",
@@ -3610,8 +3684,8 @@
       "positions": [
         {
           "passage_id": "p-017",
-          "start_char": 39624,
-          "end_char": 39631
+          "start_char": 40666,
+          "end_char": 40673
         }
       ],
       "depth_tier": "peripheral",
@@ -3632,8 +3706,8 @@
       "positions": [
         {
           "passage_id": "p-018",
-          "start_char": 43174,
-          "end_char": 43180
+          "start_char": 44216,
+          "end_char": 44222
         }
       ],
       "depth_tier": "peripheral",
@@ -3654,8 +3728,8 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 44375,
-          "end_char": 44385
+          "start_char": 45417,
+          "end_char": 45427
         }
       ],
       "depth_tier": "peripheral",
@@ -3676,8 +3750,8 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 44400,
-          "end_char": 44408
+          "start_char": 45442,
+          "end_char": 45450
         }
       ],
       "depth_tier": "peripheral",
@@ -3698,8 +3772,8 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 44562,
-          "end_char": 44578
+          "start_char": 45604,
+          "end_char": 45620
         }
       ],
       "depth_tier": "peripheral",
@@ -3720,8 +3794,30 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 45203,
-          "end_char": 45208
+          "start_char": 46245,
+          "end_char": 46250
+        }
+      ],
+      "depth_tier": "peripheral",
+      "prominence_score": 3
+    },
+    "the watchman atticus": {
+      "canonical": "the Watchman Atticus",
+      "type": "organisation",
+      "spacy_label": "ORG",
+      "mentions": 1,
+      "passages": [
+        "p-019"
+      ],
+      "aliases": [
+        "the Watchman Atticus"
+      ],
+      "confidence": 0.8,
+      "positions": [
+        {
+          "passage_id": "p-019",
+          "start_char": 46397,
+          "end_char": 46417
         }
       ],
       "depth_tier": "peripheral",
@@ -3742,8 +3838,8 @@
       "positions": [
         {
           "passage_id": "p-019",
-          "start_char": 45743,
-          "end_char": 45753
+          "start_char": 47950,
+          "end_char": 47960
         }
       ],
       "depth_tier": "peripheral",
@@ -3764,8 +3860,8 @@
       "positions": [
         {
           "passage_id": "p-020",
-          "start_char": 47318,
-          "end_char": 47326
+          "start_char": 49525,
+          "end_char": 49533
         }
       ],
       "depth_tier": "peripheral",
@@ -3786,8 +3882,8 @@
       "positions": [
         {
           "passage_id": "p-020",
-          "start_char": 48361,
-          "end_char": 48371
+          "start_char": 50568,
+          "end_char": 50578
         }
       ],
       "depth_tier": "peripheral",
@@ -3808,8 +3904,8 @@
       "positions": [
         {
           "passage_id": "p-020",
-          "start_char": 48395,
-          "end_char": 48405
+          "start_char": 50602,
+          "end_char": 50612
         }
       ],
       "depth_tier": "peripheral",
@@ -3830,8 +3926,8 @@
       "positions": [
         {
           "passage_id": "p-020",
-          "start_char": 48407,
-          "end_char": 48428
+          "start_char": 50614,
+          "end_char": 50635
         }
       ],
       "depth_tier": "peripheral",
@@ -3926,155 +4022,169 @@
     {
       "text": "several hours",
       "passage_id": "p-008",
-      "start_char": 17698,
-      "end_char": 17711,
+      "start_char": 18740,
+      "end_char": 18753,
       "label": "TIME"
     },
     {
       "text": "1930s Alabama",
       "passage_id": "p-010",
-      "start_char": 21444,
-      "end_char": 21457,
+      "start_char": 22486,
+      "end_char": 22499,
       "label": "DATE"
     },
     {
       "text": "every afternoon",
       "passage_id": "p-010",
-      "start_char": 22918,
-      "end_char": 22933,
+      "start_char": 23960,
+      "end_char": 23975,
       "label": "TIME"
     },
     {
       "text": "six years old",
       "passage_id": "p-011",
-      "start_char": 24284,
-      "end_char": 24297,
+      "start_char": 25326,
+      "end_char": 25339,
       "label": "DATE"
     },
     {
       "text": "daily",
       "passage_id": "p-011",
-      "start_char": 25014,
-      "end_char": 25019,
+      "start_char": 26056,
+      "end_char": 26061,
       "label": "DATE"
     },
     {
       "text": "years later",
       "passage_id": "p-011",
-      "start_char": 26086,
-      "end_char": 26097,
+      "start_char": 27128,
+      "end_char": 27139,
       "label": "DATE"
     },
     {
       "text": "four years",
       "passage_id": "p-012",
-      "start_char": 26626,
-      "end_char": 26636,
+      "start_char": 27668,
+      "end_char": 27678,
       "label": "DATE"
     },
     {
       "text": "tonight",
       "passage_id": "p-012",
-      "start_char": 27293,
-      "end_char": 27300,
+      "start_char": 28335,
+      "end_char": 28342,
       "label": "TIME"
     },
     {
       "text": "twelve-year-old",
       "passage_id": "p-012",
-      "start_char": 27871,
-      "end_char": 27886,
+      "start_char": 28913,
+      "end_char": 28928,
       "label": "DATE"
     },
     {
       "text": "decades",
       "passage_id": "p-012",
-      "start_char": 28367,
-      "end_char": 28374,
+      "start_char": 29409,
+      "end_char": 29416,
       "label": "DATE"
     },
     {
       "text": "twelve-year-old",
       "passage_id": "p-012",
-      "start_char": 28464,
-      "end_char": 28479,
+      "start_char": 29506,
+      "end_char": 29521,
       "label": "DATE"
     },
     {
       "text": "decades",
       "passage_id": "p-013",
-      "start_char": 29181,
-      "end_char": 29188,
+      "start_char": 30223,
+      "end_char": 30230,
       "label": "DATE"
     },
     {
       "text": "the night",
       "passage_id": "p-013",
-      "start_char": 30267,
-      "end_char": 30276,
+      "start_char": 31309,
+      "end_char": 31318,
       "label": "TIME"
     },
     {
       "text": "some quarters",
       "passage_id": "p-015",
-      "start_char": 35637,
-      "end_char": 35650,
+      "start_char": 36679,
+      "end_char": 36692,
       "label": "DATE"
     },
     {
       "text": "the night",
       "passage_id": "p-017",
-      "start_char": 39586,
-      "end_char": 39595,
+      "start_char": 40628,
+      "end_char": 40637,
       "label": "TIME"
     },
     {
       "text": "Halloween",
       "passage_id": "p-017",
-      "start_char": 39603,
-      "end_char": 39612,
+      "start_char": 40645,
+      "end_char": 40654,
       "label": "DATE"
     },
     {
       "text": "all night",
       "passage_id": "p-018",
-      "start_char": 43847,
-      "end_char": 43856,
+      "start_char": 44889,
+      "end_char": 44898,
       "label": "TIME"
     },
     {
       "text": "the next day",
       "passage_id": "p-018",
-      "start_char": 43946,
-      "end_char": 43958,
+      "start_char": 44988,
+      "end_char": 45000,
       "label": "DATE"
     },
     {
       "text": "2015",
       "passage_id": "p-019",
-      "start_char": 44159,
-      "end_char": 44163,
+      "start_char": 45201,
+      "end_char": 45205,
+      "label": "DATE"
+    },
+    {
+      "text": "twenty-year",
+      "passage_id": "p-019",
+      "start_char": 46345,
+      "end_char": 46356,
+      "label": "DATE"
+    },
+    {
+      "text": "twenty years",
+      "passage_id": "p-019",
+      "start_char": 46760,
+      "end_char": 46772,
       "label": "DATE"
     },
     {
       "text": "the 1960s",
       "passage_id": "p-020",
-      "start_char": 48345,
-      "end_char": 48354,
+      "start_char": 50552,
+      "end_char": 50561,
       "label": "DATE"
     },
     {
       "text": "March",
       "passage_id": "p-020",
-      "start_char": 48386,
-      "end_char": 48391,
+      "start_char": 50593,
+      "end_char": 50598,
       "label": "DATE"
     },
     {
       "text": "every day",
       "passage_id": "p-020",
-      "start_char": 49208,
-      "end_char": 49217,
+      "start_char": 51415,
+      "end_char": 51424,
       "label": "DATE"
     }
   ],
@@ -4130,7 +4240,7 @@
     },
     "who": {
       "text": "who",
-      "mentions": 49,
+      "mentions": 51,
       "passages": [
         "p-002",
         "p-003",
@@ -4155,7 +4265,7 @@
     },
     "she": {
       "text": "she",
-      "mentions": 45,
+      "mentions": 49,
       "passages": [
         "p-003",
         "p-004",
@@ -4173,7 +4283,7 @@
     },
     "scout": {
       "text": "Scout",
-      "mentions": 40,
+      "mentions": 41,
       "passages": [
         "p-003",
         "p-004",
@@ -4187,12 +4297,13 @@
         "p-013",
         "p-014",
         "p-016",
-        "p-017"
+        "p-017",
+        "p-019"
       ]
     },
     "him": {
       "text": "him",
-      "mentions": 29,
+      "mentions": 30,
       "passages": [
         "p-002",
         "p-003",
@@ -4208,6 +4319,7 @@
         "p-016",
         "p-017",
         "p-018",
+        "p-019",
         "p-020"
       ]
     },
@@ -4246,6 +4358,20 @@
         "p-019"
       ]
     },
+    "her": {
+      "text": "her",
+      "mentions": 20,
+      "passages": [
+        "p-003",
+        "p-004",
+        "p-008",
+        "p-010",
+        "p-011",
+        "p-014",
+        "p-016",
+        "p-019"
+      ]
+    },
     "the children": {
       "text": "the children",
       "mentions": 19,
@@ -4260,19 +4386,6 @@
         "p-015",
         "p-016",
         "p-017"
-      ]
-    },
-    "her": {
-      "text": "her",
-      "mentions": 17,
-      "passages": [
-        "p-003",
-        "p-004",
-        "p-010",
-        "p-011",
-        "p-014",
-        "p-016",
-        "p-019"
       ]
     },
     "maycomb": {
@@ -4351,6 +4464,21 @@
         "p-020"
       ]
     },
+    "tom robinson": {
+      "text": "Tom Robinson",
+      "mentions": 15,
+      "passages": [
+        "p-005",
+        "p-006",
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-012",
+        "p-014",
+        "p-018",
+        "p-020"
+      ]
+    },
     "his children": {
       "text": "his children",
       "mentions": 15,
@@ -4375,21 +4503,6 @@
         "p-003",
         "p-004",
         "p-014",
-        "p-020"
-      ]
-    },
-    "tom robinson": {
-      "text": "Tom Robinson",
-      "mentions": 13,
-      "passages": [
-        "p-005",
-        "p-006",
-        "p-007",
-        "p-008",
-        "p-009",
-        "p-012",
-        "p-014",
-        "p-018",
         "p-020"
       ]
     },
@@ -4424,7 +4537,7 @@
     },
     "the system": {
       "text": "the system",
-      "mentions": 10,
+      "mentions": 11,
       "passages": [
         "p-004",
         "p-006",
@@ -4432,6 +4545,7 @@
         "p-011",
         "p-014",
         "p-015",
+        "p-019",
         "p-020"
       ]
     },
@@ -4442,6 +4556,18 @@
         "p-006",
         "p-013",
         "p-017"
+      ]
+    },
+    "the trial": {
+      "text": "the trial",
+      "mentions": 10,
+      "passages": [
+        "p-007",
+        "p-008",
+        "p-009",
+        "p-011",
+        "p-012",
+        "p-015"
       ]
     },
     "the principle": {
@@ -4462,16 +4588,14 @@
         "p-017"
       ]
     },
-    "the trial": {
-      "text": "the trial",
+    "her father": {
+      "text": "her father",
       "mentions": 8,
       "passages": [
-        "p-007",
         "p-008",
-        "p-009",
+        "p-010",
         "p-011",
-        "p-012",
-        "p-015"
+        "p-016"
       ]
     },
     "the novel": {
@@ -4518,6 +4642,16 @@
         "p-015"
       ]
     },
+    "the law": {
+      "text": "the law",
+      "mentions": 7,
+      "passages": [
+        "p-005",
+        "p-013",
+        "p-017",
+        "p-019"
+      ]
+    },
     "bob ewell": {
       "text": "Bob Ewell",
       "mentions": 7,
@@ -4540,13 +4674,25 @@
         "p-017"
       ]
     },
-    "the law": {
-      "text": "the law",
+    "people": {
+      "text": "people",
+      "mentions": 6,
+      "passages": [
+        "p-004",
+        "p-008",
+        "p-011",
+        "p-015"
+      ]
+    },
+    "the man": {
+      "text": "the man",
       "mentions": 6,
       "passages": [
         "p-005",
+        "p-009",
         "p-013",
-        "p-017"
+        "p-018",
+        "p-019"
       ]
     },
     "robinson": {
@@ -4567,6 +4713,16 @@
         "p-012"
       ]
     },
+    "the mob": {
+      "text": "The mob",
+      "mentions": 6,
+      "passages": [
+        "p-007",
+        "p-011",
+        "p-019",
+        "p-020"
+      ]
+    },
     "himself": {
       "text": "himself",
       "mentions": 6,
@@ -4575,16 +4731,6 @@
         "p-008",
         "p-015",
         "p-018"
-      ]
-    },
-    "her father": {
-      "text": "her father",
-      "mentions": 6,
-      "passages": [
-        "p-008",
-        "p-010",
-        "p-011",
-        "p-016"
       ]
     },
     "itself": {
@@ -4617,33 +4763,12 @@
         "p-015"
       ]
     },
-    "people": {
-      "text": "people",
-      "mentions": 5,
-      "passages": [
-        "p-004",
-        "p-008",
-        "p-011",
-        "p-015"
-      ]
-    },
     "mrs dubose": {
       "text": "Mrs Dubose",
       "mentions": 5,
       "passages": [
         "p-005",
         "p-010",
-        "p-019"
-      ]
-    },
-    "the man": {
-      "text": "the man",
-      "mentions": 5,
-      "passages": [
-        "p-005",
-        "p-009",
-        "p-013",
-        "p-018",
         "p-019"
       ]
     },
@@ -4657,13 +4782,34 @@
         "p-018"
       ]
     },
-    "the mob": {
-      "text": "The mob",
+    "which": {
+      "text": "which",
+      "mentions": 5,
+      "passages": [
+        "p-006",
+        "p-008",
+        "p-011",
+        "p-019"
+      ]
+    },
+    "the jail": {
+      "text": "the jail",
       "mentions": 5,
       "passages": [
         "p-007",
         "p-011",
-        "p-020"
+        "p-018",
+        "p-019"
+      ]
+    },
+    "the people": {
+      "text": "the people",
+      "mentions": 5,
+      "passages": [
+        "p-007",
+        "p-015",
+        "p-017",
+        "p-019"
       ]
     },
     "evidence": {
@@ -4693,42 +4839,2205 @@
         "p-006",
         "p-016"
       ]
+    }
+  },
+  "coreference_resolutions": [
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 238,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-002"
     },
-    "a child": {
-      "text": "a child",
-      "mentions": 4,
-      "passages": [
-        "p-002",
-        "p-006",
-        "p-011",
-        "p-017"
-      ]
+    {
+      "pronoun": "he",
+      "resolved_to": "John Hale Finch",
+      "token_index": 348,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-002"
     },
-    "the text": {
-      "text": "the text",
-      "mentions": 4,
-      "passages": [
-        "p-003",
-        "p-007",
-        "p-008",
-        "p-012"
-      ]
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 59,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-003"
     },
-    "his life": {
-      "text": "his life",
-      "mentions": 4,
-      "passages": [
-        "p-004",
-        "p-006",
-        "p-014"
-      ]
+    {
+      "pronoun": "she",
+      "resolved_to": "Jem",
+      "token_index": 67,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 80,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 189,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 198,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 216,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Scout",
+      "token_index": 220,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 364,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 372,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 377,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 383,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 406,
+      "distance": 47,
+      "confidence": 0.3,
+      "passage_id": "p-003"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Maycomb",
+      "token_index": 34,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "disciplinarian",
+      "token_index": 57,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 64,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Scout",
+      "token_index": 77,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Scout",
+      "token_index": 116,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 119,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 121,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Alexandra",
+      "token_index": 193,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Alexandra",
+      "token_index": 197,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Robinson",
+      "token_index": 398,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 438,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Scout",
+      "token_index": 447,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-004"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 15,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 26,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 35,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 46,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 53,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 232,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 239,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 250,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson",
+      "token_index": 317,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tom Robinson",
+      "token_index": 332,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Maycomb",
+      "token_index": 429,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 435,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 440,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Maycomb",
+      "token_index": 452,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Maycomb",
+      "token_index": 456,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 458,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Maycomb",
+      "token_index": 468,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 485,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 519,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-005"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 54,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 56,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 68,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 72,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 77,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 84,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 105,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 112,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Bob Ewell",
+      "token_index": 200,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Bob Ewell",
+      "token_index": 226,
+      "distance": 41,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Bob Ewell",
+      "token_index": 229,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Robinson",
+      "token_index": 246,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 250,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 257,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 264,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 393,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 409,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 414,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 418,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 420,
+      "distance": 31,
+      "confidence": 0.38,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 433,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-006"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tom Robinson",
+      "token_index": 20,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tom Robinson",
+      "token_index": 34,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson",
+      "token_index": 51,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 98,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 102,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 105,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 110,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Robinson",
+      "token_index": 116,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tom Robinson",
+      "token_index": 133,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tom Robinson",
+      "token_index": 136,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tom Robinson",
+      "token_index": 158,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Walter Cunningham",
+      "token_index": 201,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Walter Cunningham",
+      "token_index": 207,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Walter Cunningham",
+      "token_index": 211,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Walter Cunningham",
+      "token_index": 218,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Scout",
+      "token_index": 436,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-007"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 152,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Tom Robinson",
+      "token_index": 164,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 174,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Tom Robinson",
+      "token_index": 177,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 194,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 200,
+      "distance": 49,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 239,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 243,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 254,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tom Robinson",
+      "token_index": 258,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson",
+      "token_index": 273,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 335,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Tom Robinson",
+      "token_index": 350,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tom Robinson",
+      "token_index": 353,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Tom Robinson",
+      "token_index": 356,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 441,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tom Robinson",
+      "token_index": 463,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tom Robinson",
+      "token_index": 498,
+      "distance": 39,
+      "confidence": 0.3,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jean Louise",
+      "token_index": 686,
+      "distance": 32,
+      "confidence": 0.36,
+      "passage_id": "p-008"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson",
+      "token_index": 20,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tom Robinson",
+      "token_index": 38,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 71,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 78,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 85,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 109,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 111,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 167,
+      "distance": 46,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 196,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tom Robinson",
+      "token_index": 209,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 231,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 249,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Bob Ewell's",
+      "token_index": 346,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Bob Ewell's",
+      "token_index": 356,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Bob Ewell's",
+      "token_index": 365,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Bob Ewell",
+      "token_index": 428,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-009"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 60,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 85,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Bob Ewell",
+      "token_index": 202,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mrs Dubose's",
+      "token_index": 270,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 286,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 302,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 318,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 321,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 338,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 404,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Robinson",
+      "token_index": 411,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Scout",
+      "token_index": 432,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 437,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 448,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Scout",
+      "token_index": 459,
+      "distance": 35,
+      "confidence": 0.30000000000000004,
+      "passage_id": "p-010"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jean Louise Finch",
+      "token_index": 19,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Jean Louise Finch",
+      "token_index": 22,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Robinson",
+      "token_index": 41,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Robinson",
+      "token_index": 52,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Robinson",
+      "token_index": 56,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Robinson",
+      "token_index": 70,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Robinson",
+      "token_index": 76,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Scout",
+      "token_index": 109,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 117,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 120,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Scout",
+      "token_index": 126,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Scout",
+      "token_index": 131,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Scout",
+      "token_index": 141,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Scout",
+      "token_index": 170,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 174,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 198,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Scout",
+      "token_index": 246,
+      "distance": 45,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Scout",
+      "token_index": 316,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Scout",
+      "token_index": 329,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 331,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Scout",
+      "token_index": 349,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-011"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Scout",
+      "token_index": 17,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Robinson",
+      "token_index": 31,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 59,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tom Robinson",
+      "token_index": 82,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 101,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jem",
+      "token_index": 115,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jem",
+      "token_index": 245,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 289,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 298,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 301,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 320,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 383,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 406,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-012"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Arthur \"Boo\" Radley",
+      "token_index": 21,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Boo",
+      "token_index": 50,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 57,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Boo",
+      "token_index": 66,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Radley",
+      "token_index": 84,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 114,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 178,
+      "distance": 42,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo Radley",
+      "token_index": 274,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 352,
+      "distance": 19,
+      "confidence": 0.62,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 355,
+      "distance": 22,
+      "confidence": 0.56,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tate",
+      "token_index": 367,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tate",
+      "token_index": 373,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Boo",
+      "token_index": 414,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Tate",
+      "token_index": 465,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tate",
+      "token_index": 470,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 532,
+      "distance": 36,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Boo",
+      "token_index": 536,
+      "distance": 40,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 539,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Boo",
+      "token_index": 544,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-013"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Maudie Atkinson",
+      "token_index": 28,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maudie Atkinson",
+      "token_index": 32,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Maycomb",
+      "token_index": 41,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 43,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 48,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Maycomb",
+      "token_index": 56,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maycomb",
+      "token_index": 62,
+      "distance": 24,
+      "confidence": 0.52,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Maudie",
+      "token_index": 77,
+      "distance": 1,
+      "confidence": 0.98,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Maudie",
+      "token_index": 81,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maudie",
+      "token_index": 106,
+      "distance": 30,
+      "confidence": 0.4,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maudie",
+      "token_index": 110,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Maudie",
+      "token_index": 122,
+      "distance": 8,
+      "confidence": 0.84,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Maudie",
+      "token_index": 127,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Maycomb",
+      "token_index": 141,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Alexandra",
+      "token_index": 152,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Alexandra",
+      "token_index": 195,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "She",
+      "resolved_to": "Alexandra",
+      "token_index": 212,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Alexandra",
+      "token_index": 234,
+      "distance": 48,
+      "confidence": 0.3,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Alexandra",
+      "token_index": 250,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Alexandra",
+      "token_index": 252,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Alexandra",
+      "token_index": 257,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Alexandra",
+      "token_index": 268,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-014"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Robinson",
+      "token_index": 116,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson's",
+      "token_index": 339,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Tom Robinson's",
+      "token_index": 352,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-015"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Tate",
+      "token_index": 52,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tate",
+      "token_index": 72,
+      "distance": 34,
+      "confidence": 0.31999999999999995,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Tate",
+      "token_index": 76,
+      "distance": 38,
+      "confidence": 0.3,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Maudie",
+      "token_index": 133,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Maudie",
+      "token_index": 137,
+      "distance": 16,
+      "confidence": 0.6799999999999999,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Maudie",
+      "token_index": 142,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Maudie",
+      "token_index": 144,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Maudie",
+      "token_index": 154,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Jem",
+      "token_index": 317,
+      "distance": 6,
+      "confidence": 0.88,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 324,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jem",
+      "token_index": 396,
+      "distance": 10,
+      "confidence": 0.8,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 404,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 412,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-016"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Scout",
+      "token_index": 60,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 69,
+      "distance": 2,
+      "confidence": 0.96,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "herself",
+      "resolved_to": "Jem",
+      "token_index": 102,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jem",
+      "token_index": 107,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "His",
+      "resolved_to": "Jem",
+      "token_index": 123,
+      "distance": 4,
+      "confidence": 0.92,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 130,
+      "distance": 11,
+      "confidence": 0.78,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 133,
+      "distance": 14,
+      "confidence": 0.72,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 137,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 156,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 162,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jem",
+      "token_index": 203,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 247,
+      "distance": 5,
+      "confidence": 0.9,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 251,
+      "distance": 9,
+      "confidence": 0.8200000000000001,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jem",
+      "token_index": 285,
+      "distance": 43,
+      "confidence": 0.3,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Boo",
+      "token_index": 428,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Boo",
+      "token_index": 439,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Boo",
+      "token_index": 442,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-017"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Maudie",
+      "token_index": 23,
+      "distance": 3,
+      "confidence": 0.94,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Maudie",
+      "token_index": 27,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Boo Radley",
+      "token_index": 128,
+      "distance": 13,
+      "confidence": 0.74,
+      "passage_id": "p-018"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jean Louise",
+      "token_index": 63,
+      "distance": 17,
+      "confidence": 0.6599999999999999,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jean Louise",
+      "token_index": 66,
+      "distance": 20,
+      "confidence": 0.6,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "he",
+      "resolved_to": "Jean Louise",
+      "token_index": 72,
+      "distance": 26,
+      "confidence": 0.48,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jean Louise",
+      "token_index": 74,
+      "distance": 28,
+      "confidence": 0.43999999999999995,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jean Louise",
+      "token_index": 79,
+      "distance": 33,
+      "confidence": 0.33999999999999997,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jean Louise",
+      "token_index": 90,
+      "distance": 44,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jean Louise's",
+      "token_index": 548,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jean Louise's",
+      "token_index": 551,
+      "distance": 15,
+      "confidence": 0.7,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jean Louise's",
+      "token_index": 554,
+      "distance": 18,
+      "confidence": 0.64,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Jean Louise's",
+      "token_index": 573,
+      "distance": 37,
+      "confidence": 0.3,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "she",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 608,
+      "distance": 12,
+      "confidence": 0.76,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Mrs Dubose",
+      "token_index": 621,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jean Louise's",
+      "token_index": 670,
+      "distance": 23,
+      "confidence": 0.54,
+      "passage_id": "p-019"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jim Crow",
+      "token_index": 68,
+      "distance": 7,
+      "confidence": 0.86,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "her",
+      "resolved_to": "Jim Crow",
+      "token_index": 82,
+      "distance": 21,
+      "confidence": 0.5800000000000001,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "him",
+      "resolved_to": "Jim Crow",
+      "token_index": 86,
+      "distance": 25,
+      "confidence": 0.5,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "He",
+      "resolved_to": "Jim Crow",
+      "token_index": 88,
+      "distance": 27,
+      "confidence": 0.45999999999999996,
+      "passage_id": "p-020"
+    },
+    {
+      "pronoun": "his",
+      "resolved_to": "Jim Crow",
+      "token_index": 90,
+      "distance": 29,
+      "confidence": 0.42000000000000004,
+      "passage_id": "p-020"
+    }
+  ],
+  "passage_sentiments": {
+    "p-001": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-002": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-003": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-004": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-005": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 0
+    },
+    "p-006": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
+    },
+    "p-007": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-008": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 4
+    },
+    "p-009": {
+      "polarity": "mixed",
+      "positive_count": 2,
+      "negative_count": 3
+    },
+    "p-010": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-011": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-012": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 3
+    },
+    "p-013": {
+      "polarity": "positive",
+      "positive_count": 2,
+      "negative_count": 1
+    },
+    "p-014": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-015": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-016": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-017": {
+      "polarity": "positive",
+      "positive_count": 1,
+      "negative_count": 0
+    },
+    "p-018": {
+      "polarity": "negative",
+      "positive_count": 1,
+      "negative_count": 2
+    },
+    "p-019": {
+      "polarity": "negative",
+      "positive_count": 0,
+      "negative_count": 2
+    },
+    "p-020": {
+      "polarity": "neutral",
+      "positive_count": 0,
+      "negative_count": 0
     }
   },
   "gap_template": [
     {
       "entity": "Atticus",
       "nlp_type": "place",
-      "mentions": 113,
+      "mentions": 118,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4737,7 +7046,7 @@
     {
       "entity": "Jem",
       "nlp_type": "person",
-      "mentions": 35,
+      "mentions": 71,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4746,7 +7055,7 @@
     {
       "entity": "Scout",
       "nlp_type": "place",
-      "mentions": 31,
+      "mentions": 70,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4755,7 +7064,7 @@
     {
       "entity": "Robinson",
       "nlp_type": "person",
-      "mentions": 20,
+      "mentions": 62,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4764,7 +7073,34 @@
     {
       "entity": "Tom Robinson",
       "nlp_type": "person",
-      "mentions": 13,
+      "mentions": 42,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Maycomb",
+      "nlp_type": "place",
+      "mentions": 25,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Alexandra",
+      "nlp_type": "person",
+      "mentions": 19,
+      "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Boo",
+      "nlp_type": "person",
+      "mentions": 14,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4789,18 +7125,9 @@
       "notes": ""
     },
     {
-      "entity": "Boo",
+      "entity": "Maudie",
       "nlp_type": "person",
       "mentions": 11,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
-      "entity": "Maycomb",
-      "nlp_type": "place",
-      "mentions": 10,
       "depth_tier": "central",
       "llm_status": "pending",
       "mindmap_node_id": null,
@@ -4816,10 +7143,28 @@
       "notes": ""
     },
     {
-      "entity": "Alexandra",
+      "entity": "Mrs Dubose",
+      "nlp_type": "person",
+      "mentions": 9,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Bob Ewell",
       "nlp_type": "person",
       "mentions": 9,
       "depth_tier": "central",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "Tate",
+      "nlp_type": "person",
+      "mentions": 9,
+      "depth_tier": "supporting",
       "llm_status": "pending",
       "mindmap_node_id": null,
       "notes": ""
@@ -4843,10 +7188,10 @@
       "notes": ""
     },
     {
-      "entity": "Bob Ewell",
+      "entity": "Jean Louise",
       "nlp_type": "person",
-      "mentions": 7,
-      "depth_tier": "central",
+      "mentions": 8,
+      "depth_tier": "supporting",
       "llm_status": "pending",
       "mindmap_node_id": null,
       "notes": ""
@@ -4855,13 +7200,13 @@
       "entity": "Black",
       "nlp_type": "organisation",
       "mentions": 6,
-      "depth_tier": "central",
+      "depth_tier": "supporting",
       "llm_status": "pending",
       "mindmap_node_id": null,
       "notes": ""
     },
     {
-      "entity": "Tate",
+      "entity": "Boo Radley",
       "nlp_type": "person",
       "mentions": 6,
       "depth_tier": "supporting",
@@ -4888,8 +7233,8 @@
       "notes": ""
     },
     {
-      "entity": "Mrs Dubose",
-      "nlp_type": "person",
+      "entity": "Mayella",
+      "nlp_type": "organisation",
       "mentions": 5,
       "depth_tier": "supporting",
       "llm_status": "pending",
@@ -4897,16 +7242,7 @@
       "notes": ""
     },
     {
-      "entity": "Boo Radley",
-      "nlp_type": "person",
-      "mentions": 4,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
-      "entity": "Maudie",
+      "entity": "Tom Robinson's",
       "nlp_type": "person",
       "mentions": 4,
       "depth_tier": "supporting",
@@ -4933,6 +7269,15 @@
       "notes": ""
     },
     {
+      "entity": "Citizens' Council",
+      "nlp_type": "organisation",
+      "mentions": 3,
+      "depth_tier": "supporting",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
       "entity": "Atticus Finch",
       "nlp_type": "organisation",
       "mentions": 2,
@@ -4952,24 +7297,6 @@
     },
     {
       "entity": "Radleys",
-      "nlp_type": "person",
-      "mentions": 2,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
-      "entity": "Mayella Ewell",
-      "nlp_type": "person",
-      "mentions": 2,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
-      "entity": "Tom Robinson's",
       "nlp_type": "person",
       "mentions": 2,
       "depth_tier": "supporting",
@@ -5014,15 +7341,6 @@
       "notes": ""
     },
     {
-      "entity": "Jean Louise",
-      "nlp_type": "person",
-      "mentions": 2,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
       "entity": "Radley",
       "nlp_type": "person",
       "mentions": 2,
@@ -5033,15 +7351,6 @@
     },
     {
       "entity": "Atticus Finch's",
-      "nlp_type": "organisation",
-      "mentions": 2,
-      "depth_tier": "supporting",
-      "llm_status": "pending",
-      "mindmap_node_id": null,
-      "notes": ""
-    },
-    {
-      "entity": "Citizens' Council",
       "nlp_type": "organisation",
       "mentions": 2,
       "depth_tier": "supporting",
@@ -5230,7 +7539,7 @@
       "notes": ""
     },
     {
-      "entity": "Taylor",
+      "entity": "Mayella Ewell",
       "nlp_type": "person",
       "mentions": 1,
       "depth_tier": "peripheral",
@@ -5239,8 +7548,8 @@
       "notes": ""
     },
     {
-      "entity": "Mayella",
-      "nlp_type": "organisation",
+      "entity": "Taylor",
+      "nlp_type": "person",
       "mentions": 1,
       "depth_tier": "peripheral",
       "llm_status": "pending",
@@ -5511,6 +7820,15 @@
     {
       "entity": "South",
       "nlp_type": "place",
+      "mentions": 1,
+      "depth_tier": "peripheral",
+      "llm_status": "pending",
+      "mindmap_node_id": null,
+      "notes": ""
+    },
+    {
+      "entity": "the Watchman Atticus",
+      "nlp_type": "organisation",
       "mentions": 1,
       "depth_tier": "peripheral",
       "llm_status": "pending",

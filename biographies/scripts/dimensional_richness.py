@@ -374,7 +374,7 @@ def score_moral_reasoning(engram: dict) -> DimensionScore:
     structured_count = sum(1 for m in mems if m.get("moral_reasoning"))
     foundations = set()
     for m in mems:
-        for mr in m.get("moral_reasoning", []):
+        for mr in m.get("moral_reasoning") or []:
             f = mr.get("foundation", "")
             if f:
                 foundations.add(f)
@@ -407,7 +407,7 @@ def score_defense_mechanisms(engram: dict) -> DimensionScore:
     structured_count = sum(1 for m in mems if m.get("defense_mechanisms"))
     types_seen = set()
     for m in mems:
-        for dm in m.get("defense_mechanisms", []):
+        for dm in m.get("defense_mechanisms") or []:
             t = dm.get("type", "")
             if t:
                 types_seen.add(t)
@@ -448,7 +448,7 @@ def score_theory_of_mind(engram: dict) -> DimensionScore:
     structured_count = sum(1 for m in mems if m.get("theory_of_mind"))
     targets = set()
     for m in mems:
-        for tom in m.get("theory_of_mind", []):
+        for tom in m.get("theory_of_mind") or []:
             t = tom.get("target", "")
             if t:
                 targets.add(t)
@@ -478,7 +478,7 @@ def score_cultural_context(engram: dict) -> DimensionScore:
     structured_count = sum(1 for m in mems if m.get("cultural_context"))
     stances = set()
     for m in mems:
-        for cc in m.get("cultural_context", []):
+        for cc in m.get("cultural_context") or []:
             s = cc.get("subject_stance", "")
             if s:
                 stances.add(s)

@@ -1,4 +1,145 @@
 {
+  "stats": {
+    "entities": 288,
+    "edges": 632,
+    "memories": 254,
+    "cultural_contexts": 0,
+    "passages_processed": 17,
+    "edge_types": [
+      "achieves",
+      "addresses",
+      "applies",
+      "at",
+      "blocks",
+      "caused-death-of",
+      "causes-during-reign",
+      "causes-to",
+      "championed",
+      "characterized-as",
+      "characterizes",
+      "child-of",
+      "clarifies",
+      "collaborated-with",
+      "concurrent-with",
+      "condition-of",
+      "conditions-valuation-of",
+      "conflicts-with",
+      "confronts",
+      "constrained-by",
+      "contends-with",
+      "contradicts",
+      "contrasts-with",
+      "contributes-to",
+      "cordial-but-distant-co-rule-with",
+      "created-by",
+      "created-nickname",
+      "creates-tension-with",
+      "cultivates",
+      "cultural-shift-toward",
+      "decomposes-into",
+      "depends-on",
+      "depicts",
+      "depicts-concept",
+      "documents",
+      "eclipsed-by",
+      "embedded-in",
+      "embodied",
+      "embodies",
+      "emerges-from",
+      "emphasizes",
+      "emphasizes-aspect-of",
+      "employs",
+      "employs-as-coping-strategy",
+      "employs-coping-strategy",
+      "enabled-by",
+      "enables",
+      "engaged-in",
+      "evidenced-in",
+      "exemplified-by",
+      "exemplifies",
+      "exemplifies-through-frontier-service",
+      "experienced-during",
+      "experiences",
+      "exposed-vulnerability-of",
+      "faced-betrayal-from",
+      "failed-in",
+      "forces-development-of",
+      "foundational-principle-of",
+      "founded-on",
+      "generates",
+      "governance-template-provider",
+      "includes",
+      "influenced-by",
+      "informed-by",
+      "inherited-by",
+      "inspired-by",
+      "instantiates",
+      "internalized",
+      "involves",
+      "learned-from",
+      "liberates-from",
+      "lives-at",
+      "located-in",
+      "maintains",
+      "makes-possible",
+      "managed",
+      "married-to",
+      "member-of",
+      "mentored-through-example",
+      "misrepresented-by",
+      "moral-inheritance-to",
+      "motivated-by",
+      "motivates",
+      "obligated-to-adopt",
+      "operationalized-by",
+      "operationalizes",
+      "outcome-of",
+      "parent-of",
+      "participated",
+      "performs-identity",
+      "philosophically-engaged-with",
+      "philosophy-grounded-in",
+      "practiced",
+      "practices",
+      "preceded-by",
+      "processes",
+      "protects",
+      "provided-existential-test-for",
+      "pursued",
+      "pursues",
+      "pursues-but-constrained-by",
+      "refused-remarriage-after",
+      "reinforces",
+      "rejects",
+      "relates-to",
+      "required-approval-from",
+      "requires",
+      "requires-understanding-of",
+      "resisted",
+      "responded-to",
+      "resulted-in",
+      "served-under",
+      "setting-for-composition",
+      "shapes",
+      "sibling-of",
+      "site-of",
+      "spouse-of",
+      "stationed-at",
+      "structured-by",
+      "subject-of",
+      "subjected-to",
+      "subjected-to-succession-plan",
+      "supported-by",
+      "supports",
+      "taught-by",
+      "threatens-sustainability",
+      "trains",
+      "triggers",
+      "valued-by",
+      "values-as-durable-possession",
+      "wrote-from-frontier-exile"
+    ]
+  },
   "entities": [
     {
       "name": "Fronto",
@@ -12039,6 +12180,438 @@
       "confidence_origin": "synthesized_insight_4_and_5",
       "validation_tier": "mood_evidence",
       "extraction_phase": "convergence-pass-2"
+    },
+    {
+      "source": "duty and obligation",
+      "target": "Stoicism",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Philosophy",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Hadrian",
+      "target": "Stoicism",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Hadrian",
+      "target": "Marcus Aurelius",
+      "type": "championed",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Imperial Succession Plan",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus",
+      "target": "Marcus Aurelius",
+      "type": "parent-of",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Meditations",
+      "target": "Philosophy",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Hadrian",
+      "target": "Lucius Verus",
+      "type": "championed",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Lucius Verus",
+      "target": "Senate",
+      "type": "at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Senate",
+      "type": "at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Hadrian",
+      "target": "Senate",
+      "type": "at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Lucius Verus",
+      "target": "Rome",
+      "type": "located-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "duty and obligation",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus",
+      "target": "duty and obligation",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "presence",
+      "target": "Stoicism",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Roman Empire",
+      "target": "Stoicism",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Roman Empire",
+      "type": "at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus",
+      "target": "Baetica",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Lucius Verus",
+      "type": "collaborated-with",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Lucius Ceionius Commodus",
+      "target": "Hadrian",
+      "type": "championed",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Lucius Verus",
+      "target": "armenia",
+      "type": "participated",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "armenia",
+      "type": "pursued",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Parthia",
+      "type": "participated",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Historia Augusta",
+      "target": "Marcus Aurelius",
+      "type": "created-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "roman",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Commodus",
+      "target": "Rome",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Commodus",
+      "target": "Marcus Aurelius",
+      "type": "child-of",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Faustina the Younger",
+      "target": "Stoicism",
+      "type": "contradicts",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Marcus Annius Verus (father)",
+      "type": "child-of",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "duty and obligation",
+      "target": "Marcus Annius Verus (father)",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Hadrian",
+      "type": "influenced-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Hadrian",
+      "target": "Imperial anxiety",
+      "type": "caused-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Impermanence as lived experience",
+      "target": "Interior radical honesty",
+      "type": "contributes-to",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "daily Stoic discipline",
+      "target": "inner citadel",
+      "type": "enables",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Philosophical succession",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Lucius Verus",
+      "target": "Marcus Aurelius",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Tolerated mediocrity",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Rome",
+      "target": "Titus Aurelius Antoninus",
+      "type": "lives-at",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Epictetus",
+      "target": "Internal sovereignty",
+      "type": "created-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Practical philosophy",
+      "target": "Stoicism",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Achieve mastery of duty and stoic obligation",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus (grandfather)",
+      "target": "Stoicism",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Marcus Annius Verus (grandfather)",
+      "type": "child-of",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus (grandfather)",
+      "target": "Marcus Aurelius",
+      "type": "taught-by",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Danube Frontier",
+      "target": "Stoicism",
+      "type": "tested",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "duty and obligation",
+      "target": "Meditations",
+      "type": "addressed-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Meditations",
+      "target": "Understand and apply Stoic philosophy to governance",
+      "type": "enables",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "evening review",
+      "target": "Philosophy",
+      "type": "contributes-to",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Aurelius",
+      "target": "Understand Marcus Aurelius through primary sources",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Meditations",
+      "target": "Reconstruct Marcus Aurelius's biography through chronological analysis",
+      "type": "enables",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "duty and obligation",
+      "target": "Roman Empire",
+      "type": "embodies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "attention",
+      "target": "Stoicism",
+      "type": "exemplifies",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Achieve emotional equanimity through cosmological perspective",
+      "target": "Marcus Aurelius",
+      "type": "pursues",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
+    },
+    {
+      "source": "Marcus Annius Verus (father)",
+      "target": "Meditations",
+      "type": "depicted-in",
+      "confidence_origin": "INFERRED",
+      "extraction_phase": "edge-inference-cross-passage",
+      "validation_tier": "UNVALIDATED"
     }
   ],
   "memories": [
@@ -16105,9 +16678,19 @@
       "convergence_pass": 2
     }
   ],
-  "stats": {
-    "entities": 288,
-    "edges": 578,
-    "memories": 254
+  "cultural_contexts": [],
+  "coverage": {
+    "node_fields": {
+      "populated": 3,
+      "total": 9,
+      "pct": 33.3,
+      "gate": "WARN"
+    },
+    "memory_fields": {
+      "populated": 14,
+      "total": 15,
+      "pct": 93.3,
+      "gate": "PASS"
+    }
   }
 }

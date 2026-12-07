@@ -1,7 +1,8 @@
 {
   "stats": {
     "passages_scanned": 20,
-    "new_entities_found": 144
+    "new_entities_found": 146,
+    "failed_passages": 0
   },
   "new_entities": [
     {
@@ -21,14 +22,14 @@
     {
       "name": "cognitive extraction pipeline",
       "type": "activity",
-      "confidence": 0.7,
+      "confidence": 0.85,
       "passage_text": "Source material for cognitive extraction pipeline",
       "source_passage": "p-001"
     },
     {
       "name": "canonical text",
       "type": "concept",
-      "confidence": 0.65,
+      "confidence": 0.75,
       "passage_text": "internal states are inferred from canonical text",
       "source_passage": "p-001"
     },
@@ -47,35 +48,35 @@
       "source_passage": "p-002"
     },
     {
-      "name": "landed gentry",
-      "type": "concept",
+      "name": "cotton plantation",
+      "type": "place",
       "confidence": 0.9,
-      "passage_text": "the family settled into the landed gentry of rural Alabama",
+      "passage_text": "Simon's Landing became a self-sustaining cotton plantation",
       "source_passage": "p-002"
     },
     {
-      "name": "family name as social determinant",
+      "name": "landed gentry",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "family name determined social position with an almost feudal precision",
+      "passage_text": "the family settled into the landed gentry of rural Alabama",
       "source_passage": "p-002"
     },
     {
       "name": "quality people",
       "type": "concept",
       "confidence": 0.75,
-      "passage_text": "old enough and landed enough to be considered quality people",
+      "passage_text": "they were old enough and landed enough to be considered quality people",
       "source_passage": "p-002"
     },
     {
       "name": "town dump",
       "type": "place",
       "confidence": 0.85,
-      "passage_text": "lived behind the town dump",
+      "passage_text": "the Ewells were trash who lived behind the town dump",
       "source_passage": "p-002"
     },
     {
-      "name": "elder Mr Finch",
+      "name": "Elder Mr Finch",
       "type": "person",
       "confidence": 0.9,
       "passage_text": "His father \u2014 referred to only as the elder Mr Finch in Scout's narration",
@@ -83,20 +84,13 @@
     },
     {
       "name": "law school",
-      "type": "organisation",
-      "confidence": 0.8,
-      "passage_text": "attending and graduating from law school",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "attending and graduating from law school before returning to Maycomb",
       "source_passage": "p-002"
     },
     {
-      "name": "obligation to community",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "felt an obligation to the place that made him, a belief that one serves the community one belongs to",
-      "source_passage": "p-002"
-    },
-    {
-      "name": "Atticus's wife",
+      "name": "Atticus's wife (unnamed)",
       "type": "person",
       "confidence": 0.95,
       "passage_text": "Atticus married a woman whose name is never spoken in the novel \u2014 she is referred to only as \"our mother\" or \"their mother\"",
@@ -112,29 +106,22 @@
     {
       "name": "emotional containment",
       "type": "concept",
-      "confidence": 0.9,
+      "confidence": 0.8,
       "passage_text": "His response to the loss suggests a pattern of emotional containment that would define his character",
       "source_passage": "p-003"
     },
     {
       "name": "emotional restraint",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "who modeled emotional restraint as the default response to suffering",
       "source_passage": "p-003"
     },
     {
       "name": "grief",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "He intellectualized his grief into duty",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "Finch household",
-      "type": "place",
-      "confidence": 0.9,
-      "passage_text": "The absence of a mother in the Finch household was a source of periodic concern",
       "source_passage": "p-003"
     },
     {
@@ -145,17 +132,17 @@
       "source_passage": "p-004"
     },
     {
-      "name": "the children's mother",
+      "name": "Scout's mother",
       "type": "person",
       "confidence": 0.85,
-      "passage_text": "After their mother's death, her role expanded",
+      "passage_text": "After their mother's death, her role expanded from cook",
       "source_passage": "p-004"
     },
     {
       "name": "Robinson trial",
       "type": "activity",
       "confidence": 0.9,
-      "passage_text": "This tension would surface most sharply during the Robinson trial",
+      "passage_text": "This tension would surface most sharply during the Robinson trial, when Atticus defended a Black man's right to justice",
       "source_passage": "p-004"
     },
     {
@@ -166,6 +153,13 @@
       "source_passage": "p-004"
     },
     {
+      "name": "racial hierarchy",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Yet the relationship existed within the structure of racial hierarchy that Atticus never fully dismantled",
+      "source_passage": "p-004"
+    },
+    {
       "name": "segregation",
       "type": "concept",
       "confidence": 0.9,
@@ -173,17 +167,10 @@
       "source_passage": "p-004"
     },
     {
-      "name": "racial hierarchy",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "Yet the relationship existed within the structure of racial hierarchy",
-      "source_passage": "p-004"
-    },
-    {
       "name": "Black community of Maycomb",
       "type": "place",
       "confidence": 0.85,
-      "passage_text": "Through her, Scout and Jem encountered the Black community of Maycomb",
+      "passage_text": "Through her, Scout and Jem encountered the Black community of Maycomb \u2014 its church, its customs, its language",
       "source_passage": "p-004"
     },
     {
@@ -201,31 +188,31 @@
       "source_passage": "p-005"
     },
     {
-      "name": "morphine addiction",
+      "name": "moral courage",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The courage this required was not physical but moral, and he distinguished sharply between the two: physical bravery was a man with a gun; moral courage was a woman like Mrs Dubose fighting morphine addiction because she wanted to die free.",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "physical courage",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "moral courage was a woman like Mrs Dubose fighting morphine addiction because she wanted to die free.",
+      "passage_text": "physical bravery was a man with a gun; moral courage was a woman like Mrs Dubose fighting morphine addiction because she wanted to die free.",
       "source_passage": "p-005"
     },
     {
       "name": "the courts",
       "type": "place",
       "confidence": 0.9,
-      "passage_text": "He believed in the institution of the courts as the great equalizer \u2014 the one place where all people were supposed to be treated equally",
+      "passage_text": "He believed in the institution of the courts as the great equalizer \u2014 the one place where all people were supposed to be treated equally, regardless of family name, skin color, or economic status.",
       "source_passage": "p-005"
     },
     {
-      "name": "moral courage",
+      "name": "morphine addiction",
       "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "The courage this required was not physical but moral, and he distinguished sharply between the two: physical bravery was a man with a gun; moral courage was a woman like Mrs Dubose",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "Atticus's family",
-      "type": "person",
       "confidence": 0.85,
-      "passage_text": "defending a Black man accused of raping a white woman would bring social consequences upon his family",
+      "passage_text": "a woman like Mrs Dubose fighting morphine addiction because she wanted to die free.",
       "source_passage": "p-005"
     },
     {
@@ -239,21 +226,35 @@
       "name": "legal system",
       "type": "concept",
       "confidence": 0.9,
-      "passage_text": "his faith in the legal system",
+      "passage_text": "his faith in the legal system and his realistic assessment of the jury",
       "source_passage": "p-006"
     },
     {
       "name": "racial hierarchy",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "the racial hierarchy that structured every transaction in Maycomb County",
       "source_passage": "p-006"
     },
     {
-      "name": "moral authority",
+      "name": "moral architecture",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "his authority as a parent depended on his integrity as a citizen",
+      "passage_text": "The moral architecture was explicit",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "defense mechanism",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "which may have been a defense mechanism",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "compartmentalization",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Whether this compartmentalization was moral courage or intellectualized avoidance",
       "source_passage": "p-006"
     },
     {
@@ -264,10 +265,10 @@
       "source_passage": "p-006"
     },
     {
-      "name": "Ewell property",
-      "type": "place",
+      "name": "white trash",
+      "type": "concept",
       "confidence": 0.75,
-      "passage_text": "Atticus investigated the Ewell property",
+      "passage_text": "the lowest form of white trash in Maycomb County",
       "source_passage": "p-006"
     },
     {
@@ -280,56 +281,56 @@
     {
       "name": "the mob",
       "type": "organisation",
-      "confidence": 0.9,
-      "passage_text": "He had been warned that there might be trouble \u2014 a mob, a lynching",
+      "confidence": 0.85,
+      "passage_text": "The mob arrived. A group of men from Old Sarum, led by Walter Cunningham Sr., came with the intention of taking Robinson from the jail",
       "source_passage": "p-007"
     },
     {
       "name": "lynching",
       "type": "activity",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "He had been warned that there might be trouble \u2014 a mob, a lynching",
       "source_passage": "p-007"
     },
     {
       "name": "moral authority",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "his weapon was not force but presence \u2014 the moral authority of a man who was willing to absorb the consequences of his position",
       "source_passage": "p-007"
     },
     {
       "name": "individual decency",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "a wager on the proposition that individual decency could override collective malice",
       "source_passage": "p-007"
     },
     {
       "name": "collective malice",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "a wager on the proposition that individual decency could override collective malice",
       "source_passage": "p-007"
     },
     {
       "name": "theory of violence",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "The incident revealed something about his theory of violence",
       "source_passage": "p-007"
     },
     {
       "name": "emotional containment",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "evidence that the emotional containment he practiced was not effortless but maintained through constant effort",
       "source_passage": "p-007"
     },
     {
       "name": "Cunningham's fatherhood",
       "type": "concept",
-      "confidence": 0.75,
+      "confidence": 0.7,
       "passage_text": "was it Scout's innocent appeal to Cunningham's fatherhood?",
       "source_passage": "p-007"
     },
@@ -343,50 +344,36 @@
     {
       "name": "courtroom",
       "type": "place",
-      "confidence": 0.85,
+      "confidence": 0.9,
       "passage_text": "The courtroom was segregated \u2014 white spectators on the main floor, Black spectators in the balcony.",
       "source_passage": "p-008"
     },
     {
-      "name": "colored balcony",
+      "name": "balcony",
       "type": "place",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "passage_text": "Scout, Jem, and Dill watched from the colored balcony with Reverend Sykes",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "mockingbird principle",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He was, in a precise sense, applying the mockingbird principle to a person he was simultaneously required to hurt.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "trial of Tom Robinson",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The trial of Tom Robinson was held in the Maycomb County courthouse on a hot summer day.",
       "source_passage": "p-008"
     },
     {
       "name": "rape accusation",
       "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "The accusation of rape was a lie constructed to cover the unforgivable transgression of a white woman expressing desire for a Black man.",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "racial prejudice",
-      "type": "concept",
-      "confidence": 0.95,
-      "passage_text": "He acknowledged the existence of racial prejudice \u2014 'the evil assumption that all Negroes lie, that all Negroes are basically immoral beings'",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "trial verdict",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "They returned a verdict of guilty.",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "the courts as equalizers",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "He appealed to the ideal of the courts as equalizers, the one institution where a Black man and a white man stood on level ground.",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "Mayella Ewell's father",
-      "type": "person",
       "confidence": 0.8,
-      "passage_text": "she lived in squalor with a violent, alcoholic father and seven siblings",
+      "passage_text": "The accusation of rape was a lie constructed to cover the unforgivable transgression of a white woman expressing desire for a Black man.",
       "source_passage": "p-008"
     },
     {
@@ -397,58 +384,65 @@
       "source_passage": "p-008"
     },
     {
+      "name": "verdict of guilty",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "They returned a verdict of guilty.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "racial prejudice",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "He acknowledged the existence of racial prejudice \u2014 'the evil assumption that all Negroes lie, that all Negroes are basically immoral beings'",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "courts as equalizers",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He appealed to the ideal of the courts as equalizers, the one institution where a Black man and a white man stood on level ground.",
+      "source_passage": "p-008"
+    },
+    {
       "name": "Robinson's wife",
       "type": "person",
       "confidence": 0.95,
-      "passage_text": "Atticus delivered the news to Robinson's wife, Helen",
+      "passage_text": "Atticus delivered the news to Robinson's wife, Helen, accompanying the sheriff to the Robinson home.",
       "source_passage": "p-009"
     },
     {
       "name": "the sheriff",
       "type": "person",
       "confidence": 0.85,
-      "passage_text": "accompanying the sheriff to the Robinson home",
+      "passage_text": "Atticus delivered the news to Robinson's wife, Helen, accompanying the sheriff to the Robinson home.",
       "source_passage": "p-009"
     },
     {
       "name": "Robinson home",
       "type": "place",
       "confidence": 0.9,
-      "passage_text": "the sheriff to the Robinson home",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "appeal",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "waiting for an appeal that Atticus had believed was winnable",
+      "passage_text": "accompanying the sheriff to the Robinson home",
       "source_passage": "p-009"
     },
     {
       "name": "the legal system",
       "type": "concept",
       "confidence": 0.9,
-      "passage_text": "his faith in the legal system",
+      "passage_text": "the gap between procedural justice and actual justice. He believed in the system; the system had failed",
       "source_passage": "p-009"
     },
     {
-      "name": "procedural justice",
-      "type": "concept",
+      "name": "appeal",
+      "type": "activity",
       "confidence": 0.85,
-      "passage_text": "the gap between procedural justice and actual justice",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "actual justice",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "the gap between procedural justice and actual justice",
+      "passage_text": "waiting for an appeal that Atticus had believed was winnable",
       "source_passage": "p-009"
     },
     {
       "name": "Maycomb street",
       "type": "place",
-      "confidence": 0.8,
+      "confidence": 0.9,
       "passage_text": "He spat in Atticus's face on a Maycomb street",
       "source_passage": "p-009"
     },
@@ -456,7 +450,21 @@
       "name": "Atticus's children",
       "type": "person",
       "confidence": 0.85,
-      "passage_text": "He told his children",
+      "passage_text": "He told his children that Tom had lost hope",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "procedural justice",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the gap between procedural justice and actual justice",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "institutions",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "He had asked Tom Robinson to trust in institutions that had already betrayed him",
       "source_passage": "p-009"
     },
     {
@@ -469,14 +477,14 @@
     {
       "name": "empathy",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "His central pedagogical principle was empathy",
       "source_passage": "p-010"
     },
     {
       "name": "cognitive empathy",
       "type": "concept",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "passage_text": "cognitive empathy, the disciplined effort to understand another person's perspective before judging their behavior",
       "source_passage": "p-010"
     },
@@ -502,10 +510,31 @@
       "source_passage": "p-010"
     },
     {
+      "name": "Atticus's children",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "He spoke to his children as if they were adults",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "egalitarian parenting",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Atticus's approach to parenting was radically egalitarian for 1930s Alabama",
+      "source_passage": "p-010"
+    },
+    {
       "name": "Aunt Alexandra",
       "type": "person",
       "confidence": 0.95,
-      "passage_text": "behaviors that placed her outside the norms of Southern femininity with a consistency that suggested not rebellion but genuine incomprehension of what was expected. Atticus's relationship with Scout was marked by a tenderness he expressed through attention rather than affection. He read to her every evening \u2014 sitting in his chair with Scout on his lap, reading the Maycomb Tribune and whatever book she chose. This ritual was the emotional core of their relationship: a daily enactment of closeness that required no declaration, no negotiation, no departure from his natural temperament. He was not a physically demonstrative parent, but the reading sessions were a form of intimacy that Scout understood as love. He allowed Scout to be Scout. Where Aunt Alexandra saw a girl in need of correction",
+      "passage_text": "behaviors that placed her outside the norms of Southern femininity with a consistency that suggested not rebellion but genuine incomprehension of what was expected... Aunt Alexandra saw a girl in need of correction",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "the reading sessions",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "He read to her every evening \u2014 sitting in his chair with Scout on his lap, reading the Maycomb Tribune and whatever book she chose. This ritual was the emotional core of their relationship",
       "source_passage": "p-011"
     },
     {
@@ -516,164 +545,150 @@
       "source_passage": "p-011"
     },
     {
+      "name": "the trial",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "She watched the trial and grasped the injustice without fully understanding the system that produced it.",
+      "source_passage": "p-011"
+    },
+    {
       "name": "empathy",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "Through these experiences, she absorbed Atticus's moral framework \u2014 empathy, consistency, the primacy of conscience",
+      "passage_text": "she absorbed Atticus's moral framework \u2014 empathy, consistency, the primacy of conscience",
       "source_passage": "p-011"
     },
     {
-      "name": "consistency",
+      "name": "conscience",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "Through these experiences, she absorbed Atticus's moral framework \u2014 empathy, consistency, the primacy of conscience",
+      "passage_text": "she absorbed Atticus's moral framework \u2014 empathy, consistency, the primacy of conscience",
       "source_passage": "p-011"
     },
     {
-      "name": "primacy of conscience",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "Through these experiences, she absorbed Atticus's moral framework \u2014 empathy, consistency, the primacy of conscience",
-      "source_passage": "p-011"
-    },
-    {
-      "name": "Jem's mother",
-      "type": "person",
-      "confidence": 0.85,
-      "passage_text": "old enough to remember his mother",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "The Robinson case",
+      "name": "Jem's arm injury",
       "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "old enough to understand the Robinson case at a level that his sister could not",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "The trial",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "Where Scout experienced the trial's injustice",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Moral outrage",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "the capacity for moral outrage was something that adults had learned to suppress",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Emotional regulation",
-      "type": "concept",
       "confidence": 0.7,
-      "passage_text": "who had decades of practice at emotional regulation",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Moral framework",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "rebuilding a moral framework that could accommodate injustice without collapsing into cynicism",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Cynicism",
-      "type": "concept",
-      "confidence": 0.7,
-      "passage_text": "without collapsing into cynicism",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "Childhood hero worship",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "The easy hero worship of childhood gave way to something more complicated",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "The Radley house",
-      "type": "place",
-      "confidence": 0.85,
-      "passage_text": "a man who had not left his house in decades",
+      "passage_text": "broke Jem's arm",
       "source_passage": "p-013"
     },
     {
       "name": "School pageant",
       "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "they walked home from a school pageant",
+      "confidence": 0.8,
+      "passage_text": "a school pageant",
       "source_passage": "p-013"
     },
     {
-      "name": "Knothole tree/tree knothole",
+      "name": "Knothole in tree",
       "type": "place",
-      "confidence": 0.88,
-      "passage_text": "Boo left small gifts for the children in the knothole of a tree",
+      "confidence": 0.75,
+      "passage_text": "the knothole of a tree",
       "source_passage": "p-013"
     },
     {
       "name": "Carved soap figures",
       "type": "project",
-      "confidence": 0.75,
-      "passage_text": "carved soap figures, a pocket watch, chewing gum, a ball of twine",
+      "confidence": 0.7,
+      "passage_text": "carved soap figures",
       "source_passage": "p-013"
     },
     {
-      "name": "Empathy principle",
+      "name": "Kitchen knife",
+      "type": "activity",
+      "confidence": 0.6,
+      "passage_text": "killed Ewell with a kitchen knife",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Doctor",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "the doctor",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Sheriff Heck Tate",
+      "type": "person",
+      "confidence": 0.8,
+      "passage_text": "Sheriff Heck Tate",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Public hearing",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "public hearing",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Robinson plot",
       "type": "concept",
-      "confidence": 0.82,
-      "passage_text": "This instruction was itself a form of the empathy principle",
+      "confidence": 0.8,
+      "passage_text": "The Robinson plot",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Radley plot",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The Radley plot",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Mockingbird principle",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "like shootin' a mockingbird",
       "source_passage": "p-013"
     },
     {
       "name": "Transparency principle",
       "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "His entire moral framework was built on transparency, on the principle that the truth should be known",
+      "confidence": 0.8,
+      "passage_text": "principle of transparency",
       "source_passage": "p-013"
     },
     {
       "name": "Compassion principle",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "the principle of transparency yielded to the principle of compassion",
+      "passage_text": "principle of compassion",
       "source_passage": "p-013"
     },
     {
-      "name": "Doctor",
-      "type": "person",
-      "confidence": 0.7,
-      "passage_text": "while the doctor treated the boy",
-      "source_passage": "p-013"
-    },
-    {
-      "name": "Mockingbird (metaphor/principle)",
+      "name": "Empathy principle",
       "type": "concept",
-      "confidence": 0.88,
-      "passage_text": "dragging Boo into the spotlight would be \"like shootin' a mockingbird.\"",
+      "confidence": 0.8,
+      "passage_text": "empathy principle",
       "source_passage": "p-013"
-    },
-    {
-      "name": "Robinson case",
-      "type": "activity",
-      "confidence": 0.95,
-      "passage_text": "When Miss Stephanie Crawford gossiped about the Robinson case",
-      "source_passage": "p-014"
     },
     {
       "name": "Finch household",
       "type": "place",
+      "confidence": 0.85,
+      "passage_text": "She arrived at the Finch household during the Robinson trial",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Robinson trial",
+      "type": "activity",
       "confidence": 0.9,
       "passage_text": "She arrived at the Finch household during the Robinson trial",
       "source_passage": "p-014"
     },
     {
-      "name": "Maycomb value system",
+      "name": "Finch name",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "how his actions affected the Finch name",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "noblesse oblige",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "Alexandra embodied the Maycomb value system that Atticus had spent his life quietly subverting",
+      "passage_text": "to give the children a speech about their family's noblesse oblige",
       "source_passage": "p-014"
     },
     {
@@ -684,10 +699,10 @@
       "source_passage": "p-014"
     },
     {
-      "name": "noblesse oblige speech",
-      "type": "project",
-      "confidence": 0.85,
-      "passage_text": "attempted \u2014 at her urging \u2014 to give the children a speech about their family's noblesse oblige",
+      "name": "moral reasoning",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "She understood his moral reasoning",
       "source_passage": "p-014"
     },
     {
@@ -698,10 +713,10 @@
       "source_passage": "p-014"
     },
     {
-      "name": "racial hierarchy",
+      "name": "Maycomb value system",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "family name, social propriety, racial hierarchy, gender conformity",
+      "passage_text": "Alexandra embodied the Maycomb value system that Atticus had spent his life quietly subverting",
       "source_passage": "p-014"
     },
     {
@@ -719,37 +734,37 @@
       "source_passage": "p-015"
     },
     {
-      "name": "racial justice",
+      "name": "racial order",
       "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "He did not give speeches about racial justice.",
+      "confidence": 0.88,
+      "passage_text": "when those convictions collided with the town's racial order",
       "source_passage": "p-015"
     },
     {
       "name": "the Black community",
       "type": "organisation",
-      "confidence": 0.8,
+      "confidence": 0.82,
       "passage_text": "The limitation was most visible in his relationship with the Black community.",
       "source_passage": "p-015"
     },
     {
-      "name": "the social order",
+      "name": "emotional suppression",
       "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "He did not challenge the social order through political action.",
+      "confidence": 0.75,
+      "passage_text": "may have been the product of a lifetime's practice at emotional suppression",
       "source_passage": "p-015"
     },
     {
-      "name": "the town's racial order",
+      "name": "moral justice",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "when those convictions collided with the town's racial order",
+      "passage_text": "He did not give speeches about racial justice.",
       "source_passage": "p-015"
     },
     {
-      "name": "the white neighborhood",
+      "name": "white neighborhood",
       "type": "place",
-      "confidence": 0.75,
+      "confidence": 0.8,
       "passage_text": "he was an ally who went home to a white neighborhood after the trial",
       "source_passage": "p-015"
     },
@@ -777,8 +792,15 @@
     {
       "name": "One-Shot Finch",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.9,
       "passage_text": "she wanted to tell everyone at school that her father was \"One-Shot Finch,\"",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "moral system of restraint",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His willingness to act decisively when necessary, combined with his refusal to act when it was merely possible, was the behavioral expression of his moral system.",
       "source_passage": "p-016"
     },
     {
@@ -786,20 +808,6 @@
       "type": "place",
       "confidence": 0.75,
       "passage_text": "she wanted to tell everyone at school that her father was \"One-Shot Finch,\"",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "moral system",
-      "type": "concept",
-      "confidence": 0.7,
-      "passage_text": "was the behavioral expression of his moral system",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "restraint",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "he believed that power imposed an obligation of restraint",
       "source_passage": "p-016"
     },
     {
@@ -831,16 +839,9 @@
       "source_passage": "p-017"
     },
     {
-      "name": "Heck Tate",
-      "type": "person",
-      "confidence": 0.9,
-      "passage_text": "The subsequent conversation with Heck Tate",
-      "source_passage": "p-017"
-    },
-    {
       "name": "mockingbird principle",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "Scout's application of the mockingbird principle",
       "source_passage": "p-017"
     },
@@ -855,14 +856,14 @@
       "name": "moral project",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "Atticus's entire moral project depended on the law being something better",
+      "passage_text": "Atticus's entire moral project depended on the law being something better than the people who administered it",
       "source_passage": "p-017"
     },
     {
-      "name": "judicial reflex",
+      "name": "moral system",
       "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "triggered his judicial reflex",
+      "confidence": 0.85,
+      "passage_text": "his moral system was not rigid dogma but a framework capable of accommodating competing values",
       "source_passage": "p-017"
     },
     {
@@ -873,87 +874,101 @@
       "source_passage": "p-018"
     },
     {
-      "name": "mockingbird",
+      "name": "Innocent",
       "type": "concept",
-      "confidence": 0.92,
-      "passage_text": "The mockingbird was a creature that did nothing but make music for people's enjoyment",
-      "source_passage": "p-018"
-    },
-    {
-      "name": "innocence",
-      "type": "concept",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "passage_text": "innocence is real, it can be recognized, and those who possess it deserve protection",
       "source_passage": "p-018"
     },
     {
-      "name": "the jail",
+      "name": "Mockingbird",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "The mockingbird was a creature that did nothing but make music for people's enjoyment",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "The Jail",
       "type": "place",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "The man who stayed up all night at the jail",
       "source_passage": "p-018"
     },
     {
-      "name": "moral humility",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "This asymmetry may have been moral humility or it may have been a form of self-neglect",
-      "source_passage": "p-018"
-    },
-    {
-      "name": "a lonely woman",
+      "name": "A lonely woman",
       "type": "person",
-      "confidence": 0.75,
+      "confidence": 0.7,
       "passage_text": "Tom Robinson was a mockingbird \u2014 a man who had done nothing but help a lonely woman",
       "source_passage": "p-018"
     },
     {
-      "name": "Go Set a Watchman",
-      "type": "project",
-      "confidence": 0.95,
-      "passage_text": "*Go Set a Watchman*, published in 2015 but drafted before *To Kill a Mockingbird*",
-      "source_passage": "p-019"
+      "name": "Social order",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "his participation in a social order he knew to be unjust",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Moral humility",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "This asymmetry may have been moral humility or it may have been a form of self-neglect",
+      "source_passage": "p-018"
     },
     {
       "name": "To Kill a Mockingbird",
       "type": "project",
       "confidence": 0.95,
-      "passage_text": "drafted before *To Kill a Mockingbird*",
+      "passage_text": "*To Kill a Mockingbird*",
       "source_passage": "p-019"
     },
     {
-      "name": "Maycomb",
-      "type": "place",
+      "name": "Go Set a Watchman",
+      "type": "project",
       "confidence": 0.95,
-      "passage_text": "returns to Maycomb and discovers",
+      "passage_text": "*Go Set a Watchman*",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "the jail",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the men at the jail",
       "source_passage": "p-019"
     },
     {
       "name": "Civil Rights movement",
-      "type": "activity",
+      "type": "organisation",
       "confidence": 0.9,
-      "passage_text": "experienced the Civil Rights movement as a threat",
+      "passage_text": "the Civil Rights movement",
       "source_passage": "p-019"
     },
     {
       "name": "procedural gradualism",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "the procedural gradualism he believed in \u2014 the idea that change should come through courts and legislation, not through protest and direct action",
+      "passage_text": "the procedural gradualism he believed in",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "racial integration",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "resistance to racial integration",
       "source_passage": "p-019"
     },
     {
       "name": "empathy principle",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "Jean Louise's disillusionment was the final test of the empathy principle Atticus had taught her",
+      "passage_text": "the empathy principle Atticus had taught her",
       "source_passage": "p-019"
     },
     {
-      "name": "protest and direct action",
-      "type": "activity",
-      "confidence": 0.8,
-      "passage_text": "change should come through courts and legislation, not through protest and direct action",
+      "name": "Dr Jack Finch",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "his uncle, Dr Jack Finch",
       "source_passage": "p-019"
     },
     {

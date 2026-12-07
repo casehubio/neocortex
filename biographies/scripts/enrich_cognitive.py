@@ -243,6 +243,8 @@ Respond with a single JSON object (not wrapped in "enrichments")."""
 
 def validate_enrichment(enrichment):
     """Validate enrichment values are in expected ranges."""
+    if enrichment is None:
+        return False, ["enrichment is None"]
     errors = []
 
     def check_range(val, lo, hi, label):
@@ -256,39 +258,39 @@ def validate_enrichment(enrichment):
         for dim in ('pleasure', 'arousal', 'dominance'):
             check_range(pad.get(dim), -1.0, 1.0, f"PAD {dim}")
 
-    for emo in enrichment.get('occ_emotions', []):
+    for emo in enrichment.get('occ_emotions') or []:
         if isinstance(emo, dict):
             check_range(emo.get('intensity'), 0.0, 1.0, "OCC intensity")
 
-    sec = enrichment.get('sec', {})
+    sec = enrichment.get('sec') or {}
     if isinstance(sec, dict):
         for dim in ('relevance', 'novelty', 'urgency', 'controllability', 'adjustability', 'internal_standards', 'external_standards'):
             check_range(sec.get(dim), 0.0, 1.0, f"SEC {dim}")
         check_range(sec.get('conduciveness'), -1.0, 1.0, "SEC conduciveness")
 
-    ev = enrichment.get('expectation_violation', {})
+    ev = enrichment.get('expectation_violation') or {}
     if isinstance(ev, dict):
         check_range(ev.get('prediction_error'), 0.0, 1.0, "prediction_error")
 
-    caps_labels = enrichment.get('caps_training_labels', {})
+    caps_labels = enrichment.get('caps_training_labels') or {}
     if isinstance(caps_labels, dict):
-        for cat in caps_labels.get('categories', []):
+        for cat in caps_labels.get('categories') or []:
             if isinstance(cat, dict):
                 check_range(cat.get('confidence'), 0.0, 1.0, "CAPS label confidence")
 
-    be = enrichment.get('belief_entrenchment', {})
+    be = enrichment.get('belief_entrenchment') or {}
     if isinstance(be, dict):
         check_range(be.get('resistance'), 0.0, 1.0, "entrenchment resistance")
 
-    for dm in enrichment.get('defense_mechanisms', []):
+    for dm in enrichment.get('defense_mechanisms') or []:
         if isinstance(dm, dict):
             check_range(dm.get('strength'), 0.0, 1.0, "defense mechanism strength")
 
-    for mr in enrichment.get('moral_reasoning', []):
+    for mr in enrichment.get('moral_reasoning') or []:
         if isinstance(mr, dict):
             check_range(mr.get('strength'), 0.0, 1.0, "moral reasoning strength")
 
-    for tom in enrichment.get('theory_of_mind', []):
+    for tom in enrichment.get('theory_of_mind') or []:
         if isinstance(tom, dict):
             check_range(tom.get('confidence'), 0.0, 1.0, "theory of mind confidence")
 

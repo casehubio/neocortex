@@ -1,7 +1,8 @@
 {
   "stats": {
     "passages_scanned": 17,
-    "new_entities_found": 116
+    "new_entities_found": 126,
+    "failed_passages": 0
   },
   "new_entities": [
     {
@@ -28,56 +29,126 @@
     {
       "name": "Birley 1987",
       "type": "person",
-      "confidence": 0.85,
+      "confidence": 0.75,
       "passage_text": "Birley 1987",
       "source_passage": "p-001"
     },
     {
       "name": "Hadot 1998",
       "type": "person",
-      "confidence": 0.85,
+      "confidence": 0.75,
       "passage_text": "Hadot 1998",
       "source_passage": "p-001"
     },
     {
-      "name": "Adoption of Marcus",
+      "name": "Meditations",
+      "type": "project",
+      "confidence": 0.95,
+      "passage_text": "he would later record in the first book of the Meditations",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Annii Veri",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "into the Annii Veri \u2014 a family of Spanish provincial origin",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "olive oil production",
       "type": "activity",
       "confidence": 0.85,
-      "passage_text": "Marcus learned of his adoption \u2014 the moment that transformed him from a senator's grandson into a future emperor",
-      "source_passage": "p-003"
+      "passage_text": "The family's wealth came from olive oil production and brick manufacturing",
+      "source_passage": "p-002"
     },
     {
-      "name": "Stoicism",
+      "name": "brick manufacturing",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The family's wealth came from olive oil production and brick manufacturing",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Verissimus",
       "type": "concept",
       "confidence": 0.9,
-      "passage_text": "He had been reading Epictetus and was beginning to understand that the good life consisted in mastering one's judgments, not in accumulating power",
+      "passage_text": "Hadrian noticed the boy's gravity and nicknamed him 'Verissimus' \u2014 the most truthful",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "duty as anchor and cage",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The pattern \u2014 duty as both anchor and cage \u2014 would define his life",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Emperor Hadrian",
+      "type": "person",
+      "confidence": 0.85,
+      "passage_text": "among the closest advisors to the Emperor Hadrian",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "grandfather",
+      "type": "person",
+      "confidence": 0.9,
+      "passage_text": "Marcus's emotional anchor was his grandfather, in whose house he was raised",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "Hadrian's Gambit",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Hadrian's Gambit and the Adoption",
       "source_passage": "p-003"
     },
     {
-      "name": "Imperial succession plan",
+      "name": "imperial power",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the prospect of imperial power struck him as an interruption",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "the good life",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "the good life consisted in mastering one's judgments, not in accumulating power",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "Hadrian's palace",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "He moved into Hadrian's palace on the Palatine Hill",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "succession plan",
       "type": "activity",
       "confidence": 0.8,
       "passage_text": "His succession plan was an exercise in dynastic chess that would reshape Marcus's life entirely",
       "source_passage": "p-003"
     },
     {
-      "name": "Hadrian's palace",
-      "type": "place",
-      "confidence": 0.75,
-      "passage_text": "He moved into Hadrian's palace on the Palatine Hill",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "Philosophy",
+      "name": "dynastic chess",
       "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "He was sixteen, consumed by philosophy, and the prospect of imperial power struck him as an interruption of the life he actually wanted",
+      "confidence": 0.7,
+      "passage_text": "an exercise in dynastic chess",
       "source_passage": "p-003"
     },
     {
-      "name": "Apprenticeship of Marcus",
+      "name": "terminal illness",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "Hadrian, now desperate and in extreme pain from his terminal illness",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "the long apprenticeship",
       "type": "activity",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "Marcus, now seventeen, began the long apprenticeship that would last twenty-three years",
       "source_passage": "p-003"
     },
@@ -99,28 +170,35 @@
       "name": "Plutarch",
       "type": "person",
       "confidence": 0.9,
-      "passage_text": "Sextus of Chaeronea, Plutarch's grandson, taught him gentleness and a tolerance for human weakness",
+      "passage_text": "Sextus of Chaeronea, Plutarch's grandson",
       "source_passage": "p-004"
     },
     {
-      "name": "rhetorical skill",
+      "name": "rhetoric",
       "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "he could not pretend that rhetorical skill was the same as wisdom",
+      "confidence": 0.85,
+      "passage_text": "The rhetorician Marcus Cornelius Fronto \u2014 widely regarded as the greatest Latin orator of his generation \u2014 became his tutor in rhetoric",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "Stoicism",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Junius Rusticus \u2014 a Stoic philosopher of the old school",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "inner freedom",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the former slave whose philosophy of radical inner freedom would become the foundation of Marcus's thought",
       "source_passage": "p-004"
     },
     {
       "name": "virtue",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "the acknowledgment that virtue was not a natural state but an ongoing project, always incomplete, always requiring effort",
-      "source_passage": "p-004"
-    },
-    {
-      "name": "inner freedom",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "the former slave whose philosophy of radical inner freedom would become the foundation of Marcus's thought",
+      "passage_text": "Marcus credited him with teaching \"the awareness that my character needed work and training\" \u2014 the acknowledgment that virtue was not a natural state",
       "source_passage": "p-004"
     },
     {
@@ -131,80 +209,94 @@
       "source_passage": "p-004"
     },
     {
-      "name": "Marcus Cornelius Fronto",
-      "type": "person",
-      "confidence": 0.85,
-      "passage_text": "The rhetorician Marcus Cornelius Fronto \u2014 widely regarded as the greatest Latin orator of his generation",
-      "source_passage": "p-004"
-    },
-    {
       "name": "Antoninus Pius",
       "type": "person",
       "confidence": 0.95,
-      "passage_text": "daughter of Antoninus Pius",
+      "passage_text": "the daughter of Antoninus Pius",
       "source_passage": "p-005"
     },
     {
-      "name": "imperial succession",
-      "type": "concept",
+      "name": "Court life under Antoninus",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "Court life under Antoninus was comfortable and slow",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Gladiatorial games",
+      "type": "activity",
       "confidence": 0.85,
-      "passage_text": "imperial succession required dynastic continuity",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "dynastic continuity",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "imperial succession required dynastic continuity",
-      "source_passage": "p-005"
-    },
-    {
-      "name": "gladiatorial games",
-      "type": "activity",
-      "confidence": 0.8,
       "passage_text": "the gladiatorial games, the chariot races, the elaborate banquets",
       "source_passage": "p-005"
     },
     {
-      "name": "chariot races",
+      "name": "Chariot races",
       "type": "activity",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "the gladiatorial games, the chariot races, the elaborate banquets",
       "source_passage": "p-005"
     },
     {
-      "name": "quaestor",
-      "type": "goal",
-      "confidence": 0.75,
-      "passage_text": "quaestor, consul",
+      "name": "Political arrangement (marriage)",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "The marriage was politically arranged",
       "source_passage": "p-005"
     },
     {
-      "name": "consul",
+      "name": "Imperial succession",
       "type": "goal",
-      "confidence": 0.75,
-      "passage_text": "quaestor, consul",
+      "confidence": 0.8,
+      "passage_text": "imperial succession required dynastic continuity",
       "source_passage": "p-005"
     },
     {
-      "name": "impermanence",
+      "name": "Dynastic continuity",
+      "type": "goal",
+      "confidence": 0.75,
+      "passage_text": "imperial succession required dynastic continuity",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Impermanence",
       "type": "concept",
       "confidence": 0.8,
       "passage_text": "where he wrote about impermanence with an intensity",
       "source_passage": "p-005"
     },
     {
+      "name": "Stoic practice",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the full apparatus of Stoic practice",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Quaestor",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "quaestor, consul",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "Consul",
+      "type": "activity",
+      "confidence": 0.7,
+      "passage_text": "quaestor, consul",
+      "source_passage": "p-005"
+    },
+    {
       "name": "Antoninus Pius",
       "type": "person",
       "confidence": 0.95,
-      "passage_text": "Antoninus Pius died on 7 March 161 at his estate at Lorium",
+      "passage_text": "Antoninus Pius died on 7 March 161 at his estate at Lorium, north of Rome.",
       "source_passage": "p-006"
     },
     {
       "name": "tribune of the guard",
       "type": "person",
       "confidence": 0.75,
-      "passage_text": "spoken to the tribune of the guard as the watchword of the day",
+      "passage_text": "His last word, according to the sources, was 'equanimity' \u2014 aequanimitas \u2014 spoken to the tribune of the guard as the watchword of the day.",
       "source_passage": "p-006"
     },
     {
@@ -215,30 +307,30 @@
       "source_passage": "p-006"
     },
     {
-      "name": "client state",
+      "name": "aequanimitas",
       "type": "concept",
-      "confidence": 0.7,
-      "passage_text": "invaded the Roman client state of Armenia",
-      "source_passage": "p-006"
-    },
-    {
-      "name": "Parthian capital",
-      "type": "place",
       "confidence": 0.8,
-      "passage_text": "the Parthian capital Ctesiphon sacked in 165",
+      "passage_text": "'equanimity' \u2014 aequanimitas \u2014 spoken to the tribune of the guard as the watchword of the day",
       "source_passage": "p-006"
     },
     {
-      "name": "joint triumph",
+      "name": "watchword of the day",
       "type": "activity",
-      "confidence": 0.8,
-      "passage_text": "celebrating a joint triumph",
+      "confidence": 0.7,
+      "passage_text": "spoken to the tribune of the guard as the watchword of the day",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Parthian Empire",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "Within months, the Parthian Empire invaded the Roman client state of Armenia",
       "source_passage": "p-006"
     },
     {
       "name": "trade routes",
       "type": "place",
-      "confidence": 0.75,
+      "confidence": 0.8,
       "passage_text": "spread along the trade routes into the empire's heartland",
       "source_passage": "p-006"
     },
@@ -253,21 +345,21 @@
       "name": "public purification rituals",
       "type": "activity",
       "confidence": 0.8,
-      "passage_text": "He ordered public purification rituals to satisfy popular demand",
+      "passage_text": "He ordered public purification rituals to satisfy popular demand for divine intervention",
       "source_passage": "p-006"
     },
     {
       "name": "Stoic theology",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "informed by Stoic theology, which held that the gods did not intervene",
+      "passage_text": "informed by Stoic theology, which held that the gods did not intervene in human affairs in response to prayer",
       "source_passage": "p-006"
     },
     {
       "name": "household members and friends",
       "type": "person",
       "confidence": 0.7,
-      "passage_text": "the deaths of household members and friends during this period",
+      "passage_text": "the deaths of household members and friends during this period are obliquely referenced in the Meditations",
       "source_passage": "p-006"
     },
     {
@@ -288,21 +380,21 @@
       "name": "Teutones",
       "type": "organisation",
       "confidence": 0.95,
-      "passage_text": "the first time a foreign enemy had threatened Italy itself since the Cimbri and Teutones more than two centuries earlier",
+      "passage_text": "the Cimbri and Teutones more than two centuries earlier",
       "source_passage": "p-007"
     },
     {
       "name": "Marcomannic Wars",
       "type": "activity",
       "confidence": 0.95,
-      "passage_text": "The Marcomannic Wars: The Philosopher Becomes a Soldier",
+      "passage_text": "The Marcomannic Wars: The Philosopher Becomes a Soldier (166\u2013175)",
       "source_passage": "p-007"
     },
     {
       "name": "Germanic invasion of the Roman Empire",
       "type": "activity",
       "confidence": 0.9,
-      "passage_text": "Germanic raiders penetrated deep into Roman territory, reaching Aquileia in northeastern Italy",
+      "passage_text": "they crossed the Danube in force. The invasion was catastrophic",
       "source_passage": "p-007"
     },
     {
@@ -316,7 +408,14 @@
       "name": "plague",
       "type": "activity",
       "confidence": 0.9,
-      "passage_text": "with the empire weakened by the plague and its legions depleted",
+      "passage_text": "the empire weakened by the plague and its legions depleted",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "northern frontier",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "He would spend most of the remaining twelve years of his life on the northern frontier",
       "source_passage": "p-007"
     },
     {
@@ -327,31 +426,38 @@
       "source_passage": "p-008"
     },
     {
-      "name": "imperial obligation",
+      "name": "philosophy",
       "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "the daily exercise of philosophical principles that he feared he was losing under the pressure of war, illness, and imperial obligation",
+      "confidence": 0.9,
+      "passage_text": "written in Greek (the language of philosophy, not the Latin of administration)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "impermanence",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Marcus returned to the same themes obsessively: impermanence, duty, the insignificance of fame, the discipline of assent, the return to first principles when confusion threatened.",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "duty",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "Marcus returned to the same themes obsessively: impermanence, duty, the insignificance of fame",
       "source_passage": "p-008"
     },
     {
       "name": "logos",
       "type": "concept",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "passage_text": "the cosmos is governed by logos, a providential reason that connects all things",
       "source_passage": "p-008"
     },
     {
-      "name": "military camps along the Danube",
+      "name": "the cosmos",
       "type": "place",
-      "confidence": 0.8,
-      "passage_text": "It was during the Marcomannic Wars, in military camps along the Danube, that Marcus Aurelius wrote the work",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "the common good",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "Your duty is to act in accordance with this reason, which means acting for the common good",
+      "confidence": 0.85,
+      "passage_text": "you are part of a larger rational order \u2014 the cosmos is governed by logos",
       "source_passage": "p-008"
     },
     {
@@ -362,137 +468,11 @@
       "source_passage": "p-008"
     },
     {
-      "name": "Eastern provinces",
+      "name": "military camps along the Danube",
       "type": "place",
-      "confidence": 0.85,
-      "passage_text": "governor of Syria and effective viceroy of the eastern provinces",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Cassius Revolt",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "The Cassius Revolt and the Problem of Mercy (175)",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Eastern campaign",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "the general who had won Marcus's eastern campaign",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Mercy/Clemency",
-      "type": "concept",
       "confidence": 0.8,
-      "passage_text": "depth of his commitment to clemency and a streak of fatalism",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Stoic training",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "fatalism that his Stoic training may have reinforced",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Philosophical magnanimity",
-      "type": "concept",
-      "confidence": 0.7,
-      "passage_text": "reads as either genuine philosophical magnanimity or carefully calculated political messaging",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Temple in honour of Faustina",
-      "type": "project",
-      "confidence": 0.75,
-      "passage_text": "He deified her, built a temple in her honour",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Charitable foundation for girls",
-      "type": "project",
-      "confidence": 0.8,
-      "passage_text": "established a charitable foundation for girls called the Puellae Faustinianae",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "Faustina the Younger",
-      "type": "person",
-      "confidence": 0.95,
-      "passage_text": "The marriage of Marcus Aurelius and Faustina the Younger was the most scrutinized relationship of its era",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "senators",
-      "type": "organisation",
-      "confidence": 0.85,
-      "passage_text": "affairs with senators, gladiators, and sailors",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "gladiators",
-      "type": "person",
-      "confidence": 0.8,
-      "passage_text": "affairs with senators, gladiators, and sailors",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "Roman historiography",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "Roman historiography routinely smeared the wives of emperors with sexual scandal",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "imperial succession",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "producing a new heir would have been politically prudent",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "stepmother",
-      "type": "concept",
-      "confidence": 0.7,
-      "passage_text": "he would not inflict a stepmother on his children",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "Antoninus's court",
-      "type": "place",
-      "confidence": 0.85,
-      "passage_text": "the quiet comfort of Antoninus's court",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "Marcus's reign",
-      "type": "activity",
-      "confidence": 0.8,
-      "passage_text": "the constant crisis of Marcus's reign",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "military campaign",
-      "type": "activity",
-      "confidence": 0.75,
-      "passage_text": "She accompanied him on campaign",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "Stoic philosophy",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "Marcus processed these losses through his philosophy, insisting that grief was a judgment",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "infant mortality",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "infant mortality rates made it statistically expected",
-      "source_passage": "p-010"
+      "passage_text": "It was during the Marcomannic Wars, in military camps along the Danube, that Marcus Aurelius wrote",
+      "source_passage": "p-008"
     },
     {
       "name": "Antoninus Pius",
@@ -509,10 +489,17 @@
       "source_passage": "p-011"
     },
     {
-      "name": "Danube campaign",
-      "type": "activity",
+      "name": "dynastic logic",
+      "type": "concept",
       "confidence": 0.85,
-      "passage_text": "bringing him on campaign to the Danube, introducing him to the military commanders",
+      "passage_text": "The charitable interpretation is dynastic logic.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "civil war",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "would have created a rival claimant, destabilized the succession, and possibly provoked the kind of civil war that had ended the Julio-Claudian dynasty",
       "source_passage": "p-011"
     },
     {
@@ -530,6 +517,20 @@
       "source_passage": "p-011"
     },
     {
+      "name": "philosophical discipline",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Commodus lacked the capacity for philosophical discipline or merely the desire",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "the examined life",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "showing another person why the examined life was worth living",
+      "source_passage": "p-011"
+    },
+    {
       "name": "natural succession",
       "type": "concept",
       "confidence": 0.85,
@@ -537,17 +538,10 @@
       "source_passage": "p-011"
     },
     {
-      "name": "co-emperor",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "making him co-emperor with his father",
-      "source_passage": "p-011"
-    },
-    {
       "name": "premeditatio malorum",
       "type": "concept",
       "confidence": 0.95,
-      "passage_text": "premeditatio malorum, the Stoic practice of preparing for adversity by imagining it in advance",
+      "passage_text": "This was not pessimism. It was premeditatio malorum, the Stoic practice of preparing for adversity by imagining it in advance.",
       "source_passage": "p-012"
     },
     {
@@ -565,6 +559,27 @@
       "source_passage": "p-012"
     },
     {
+      "name": "emotional disturbance",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The purpose was to remove the element of surprise, which Marcus believed was the primary cause of emotional disturbance.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "intellectualization of grief",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His intellectualization of grief \u2014 converting the death of a child into a proposition about impermanence \u2014 was not the spontaneous response of a natural Stoic",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "reaction formation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "His reaction formation \u2014 performing calm equanimity when the letters from the front brought news of disaster \u2014 was invisible precisely because it was so consistent.",
+      "source_passage": "p-012"
+    },
+    {
       "name": "theriac",
       "type": "project",
       "confidence": 0.9,
@@ -572,24 +587,17 @@
       "source_passage": "p-012"
     },
     {
-      "name": "the empire",
-      "type": "place",
+      "name": "imperial court",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "it was also a performance: the simplicity was deliberate, chosen, maintained against the constant pressure of a court that expected imperial magnificence.",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "philosopher-emperor",
+      "type": "concept",
       "confidence": 0.8,
-      "passage_text": "Between the morning anticipation and the evening review, he governed an empire",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "emotional disturbance",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "The purpose was to remove the element of surprise, which Marcus believed was the primary cause of emotional disturbance",
-      "source_passage": "p-012"
-    },
-    {
-      "name": "judgment error",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "Had he been angry? Then he had made a judgment error \u2014 attributing badness to something that was merely inconvenient",
+      "passage_text": "The philosopher-emperor was a role, and Marcus played it with a consistency that obscured the effort it required.",
       "source_passage": "p-012"
     },
     {
@@ -621,24 +629,17 @@
       "source_passage": "p-013"
     },
     {
-      "name": "barbarian",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "the distinction between Roman and barbarian, slave and emperor, was a convention, not a truth",
-      "source_passage": "p-013"
-    },
-    {
       "name": "right action",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "the only thing that mattered, in any framework that survived the expansion of perspective, was whether he had acted rightly. Right action was the one thing that did not shrink with distance.",
       "source_passage": "p-013"
     },
     {
-      "name": "cosmos",
+      "name": "barbarian",
       "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "\"Asia and Europe are corners of the cosmos.\" ... \"The whole of the sea is a drop in the cosmos.\"",
+      "confidence": 0.75,
+      "passage_text": "the distinction between Roman and barbarian, slave and emperor, was a convention, not a truth",
       "source_passage": "p-013"
     },
     {
@@ -649,17 +650,31 @@
       "source_passage": "p-014"
     },
     {
-      "name": "Trajan's conquest of Dacia",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "most significant Roman territorial expansion since Trajan's conquest of Dacia seventy years earlier",
-      "source_passage": "p-014"
-    },
-    {
       "name": "tribal territories",
       "type": "place",
       "confidence": 0.85,
       "passage_text": "that would permanently incorporate the tribal territories into the empire",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Germanic tribes",
+      "type": "organisation",
+      "confidence": 0.9,
+      "passage_text": "the Germanic tribes renewed their assault",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "tribal confederations",
+      "type": "organisation",
+      "confidence": 0.85,
+      "passage_text": "The major tribal confederations had been defeated or submitted",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Roman territorial expansion",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "the most significant Roman territorial expansion since Trajan's conquest of Dacia",
       "source_passage": "p-014"
     },
     {
@@ -678,93 +693,149 @@
     },
     {
       "name": "forward camps",
-      "type": "place",
+      "type": "project",
       "confidence": 0.8,
       "passage_text": "building the infrastructure for the advance \u2014 road networks, supply depots, forward camps",
       "source_passage": "p-014"
     },
     {
-      "name": "tribal confederations",
-      "type": "organisation",
+      "name": "councils of war",
+      "type": "activity",
       "confidence": 0.85,
-      "passage_text": "The major tribal confederations had been defeated or submitted",
+      "passage_text": "requiring his attendance at councils of war",
       "source_passage": "p-014"
     },
     {
-      "name": "council of war",
-      "type": "activity",
+      "name": "duty and responsibility",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "continued the futile effort to train his son in the responsibilities of power",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "character and values",
+      "type": "concept",
       "confidence": 0.8,
-      "passage_text": "requiring his attendance at councils of war",
+      "passage_text": "The disagreement between father and son was not about strategy. It was about character.",
       "source_passage": "p-014"
     },
     {
       "name": "the plague",
       "type": "concept",
-      "confidence": 0.95,
+      "confidence": 0.85,
       "passage_text": "One says he was killed by the plague that had ravaged the empire for fifteen years",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "Antonine Plague",
-      "type": "activity",
-      "confidence": 0.7,
-      "passage_text": "the plague that had ravaged the empire for fifteen years",
       "source_passage": "p-015"
     },
     {
       "name": "second Marcomannic War",
       "type": "activity",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "during the third year of the second Marcomannic War",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Stoic teaching on rational suicide",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a deliberate act of self-termination consistent with Stoic teaching on rational suicide",
       "source_passage": "p-015"
     },
     {
       "name": "Danubian campaign",
       "type": "activity",
-      "confidence": 0.95,
-      "passage_text": "He asked them to continue the Danubian campaign",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "rational suicide",
-      "type": "concept",
       "confidence": 0.9,
-      "passage_text": "a deliberate act of self-termination consistent with Stoic teaching on rational suicide",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "Stoic teaching",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "consistent with Stoic teaching on rational suicide",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "philosophical discipline",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "It was his last act of philosophical discipline",
+      "passage_text": "He asked them to continue the Danubian campaign",
       "source_passage": "p-015"
     },
     {
       "name": "universal mortality",
       "type": "concept",
-      "confidence": 0.75,
+      "confidence": 0.7,
       "passage_text": "think of the plague and the universal mortality that surrounded them",
       "source_passage": "p-015"
+    },
+    {
+      "name": "Danubian provinces",
+      "type": "place",
+      "confidence": 0.85,
+      "passage_text": "the Danubian provinces unconquered",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "inner citadel",
+      "type": "concept",
+      "confidence": 0.95,
+      "passage_text": "The philosophical framework that sustained Marcus Aurelius can be reduced to a single metaphor: the inner citadel.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "rational self-governance",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "the core of rational self-governance that made him, in his own estimation, human",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "slave philosophy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Marcus, who had all the external freedom a human being could possess, found in Epictetus's slave philosophy the most useful guide",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "virtue",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "An emperor who used his power wisely was exercising virtue. An emperor who used it badly was not.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "preferred indifferent",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The death of a child was, in Stoic theory, a 'preferred indifferent'",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "sage",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He was not a sage \u2014 the Stoic ideal of the perfectly wise person who had eliminated all passion.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "impermanence",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Marcus believed that recognising impermanence was the precondition for valuing the present",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "view from above",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "The view from above, the daily exercises, the evening review \u2014 all of these were techniques for returning attention to the present",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "library",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "far from the library he would have preferred",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "military camp",
+      "type": "place",
+      "confidence": 0.8,
+      "passage_text": "He would not have claimed to. The Meditations end without conclusion, without triumph, without the consolation of a philosophical system vindicated by its author's experience. They end because Marcus died, in a military camp on the Danube",
+      "source_passage": "p-016"
     },
     {
       "name": "philosopher-kings",
       "type": "concept",
       "confidence": 0.95,
       "passage_text": "Plato had argued that the ideal state would be governed by philosopher-kings",
-      "source_passage": "p-017"
-    },
-    {
-      "name": "the ideal state",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "the ideal state would be governed by philosopher-kings",
       "source_passage": "p-017"
     },
     {
@@ -777,29 +848,15 @@
     {
       "name": "cosmopolitan perspective",
       "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "the cosmopolitan perspective enabled policies",
-      "source_passage": "p-017"
-    },
-    {
-      "name": "Germanic tribes",
-      "type": "organisation",
-      "confidence": 0.9,
-      "passage_text": "the settlement of Germanic tribes within the empire",
-      "source_passage": "p-017"
-    },
-    {
-      "name": "philosophical governance",
-      "type": "concept",
       "confidence": 0.85,
-      "passage_text": "philosophical governance was not self-reproducing",
+      "passage_text": "the cosmopolitan perspective enabled policies",
       "source_passage": "p-017"
     },
     {
       "name": "mule driver",
       "type": "person",
       "confidence": 0.75,
-      "passage_text": "Alexander the Great and his mule driver were both absorbed into the same generative principle of the cosmos",
+      "passage_text": "Alexander the Great and his mule driver were both absorbed into the same generative principle of the cosmos when they died",
       "source_passage": "p-017"
     },
     {
@@ -810,10 +867,24 @@
       "source_passage": "p-017"
     },
     {
+      "name": "moral commitment",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "This was either the highest form of moral commitment or the most sophisticated form of resignation",
+      "source_passage": "p-017"
+    },
+    {
       "name": "practice of virtue",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.9,
       "passage_text": "The practice of virtue was its own justification",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "plague",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "managed an empire through a devastating plague",
       "source_passage": "p-017"
     }
   ]

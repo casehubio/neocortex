@@ -106,7 +106,7 @@ def synthesize_defense_patterns(memories: list[dict]) -> list[dict]:
     type_instances = defaultdict(list)
 
     for m in memories:
-        for dm in m.get("defense_mechanisms", []):
+        for dm in m.get("defense_mechanisms") or []:
             dm_type = dm.get("type", "")
             if not dm_type:
                 continue
@@ -274,7 +274,7 @@ def synthesize_tom_development(memories: list[dict]) -> list[dict]:
     target_groups = defaultdict(list)
 
     for m in memories:
-        for tom in m.get("theory_of_mind", []):
+        for tom in m.get("theory_of_mind") or []:
             target = tom.get("target", "")
             if not target:
                 continue

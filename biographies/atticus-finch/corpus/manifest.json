@@ -4,31 +4,12 @@
   "passes": [
     {
       "pass": 1,
-      "status": "complete",
+      "status": "in_progress",
       "steps_complete": [
         "chunk",
         "nlp_extract",
         "gap_sweep",
-        "extract_structure",
-        "enrich_cognitive",
-        "enrich_entity",
-        "backfill"
-      ],
-      "step": null,
-      "items_done": 0,
-      "items_total": 0,
-      "new_memories": 0,
-      "new_entities": 0,
-      "new_edges": 0
-    },
-    {
-      "pass": 2,
-      "status": "complete",
-      "steps_complete": [
-        "convergence_extract",
-        "backfill_enrich",
-        "incremental_entity",
-        "backfill_new"
+        "extract_structure"
       ],
       "step": null,
       "items_done": 0,
@@ -38,5 +19,5 @@
       "new_edges": 0
     }
   ],
-  "converged": true
+  "converged": false
 }

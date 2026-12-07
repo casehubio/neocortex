@@ -1,14 +1,15 @@
 {
   "stats": {
-    "passages_scanned": 21,
-    "new_entities_found": 119
+    "passages_scanned": 25,
+    "new_entities_found": 175,
+    "failed_passages": 0
   },
   "new_entities": [
     {
       "name": "Corsican independence",
       "type": "goal",
       "confidence": 0.95,
-      "passage_text": "fought alongside Pasquale Paoli for Corsican independence",
+      "passage_text": "had fought alongside Pasquale Paoli for Corsican independence",
       "source_passage": "p-002"
     },
     {
@@ -19,17 +20,24 @@
       "source_passage": "p-002"
     },
     {
-      "name": "French occupiers",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "despised his father's accommodation with the French occupiers",
+      "name": "Jos\u00e9phine",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "He carried this conviction into every relationship of his adult life \u2014 with Jos\u00e9phine, with his marshals, with France itself",
       "source_passage": "p-002"
     },
     {
       "name": "Corsican pragmatism",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "This was not cruelty; it was Corsican pragmatism in a household with too many mouths and too little money",
+      "source_passage": "p-002"
+    },
+    {
+      "name": "cession of Corsica to France",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "barely a year after the island was ceded by Genoa to France",
       "source_passage": "p-002"
     },
     {
@@ -47,24 +55,31 @@
       "source_passage": "p-003"
     },
     {
-      "name": "Corsican identity",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "He refused to assimilate, refused to soften his Corsican identity, refused to pretend he belonged.",
-      "source_passage": "p-003"
-    },
-    {
-      "name": "Napoleon's father",
-      "type": "person",
-      "confidence": 0.9,
-      "passage_text": "When his father died in 1785, Napoleon grieved briefly and privately.",
-      "source_passage": "p-003"
-    },
-    {
       "name": "isolation",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "He converted his isolation into a fortress of contempt",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "defensive architecture",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "This was not the natural reserve of a shy child. It was a defensive architecture: by studying others without revealing himself",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "dominance through observation",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "The pattern \u2014 dominance through observation, safety through distance \u2014 would define every relationship he formed as an adult.",
+      "source_passage": "p-003"
+    },
+    {
+      "name": "superiority",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "by studying others without revealing himself, he maintained the illusion of superiority even when he felt inferior",
       "source_passage": "p-003"
     },
     {
@@ -89,52 +104,52 @@
       "source_passage": "p-004"
     },
     {
-      "name": "The Revolution",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "The Revolution, when it came in 1789",
-      "source_passage": "p-004"
-    },
-    {
       "name": "The Terror",
-      "type": "activity",
+      "type": "event",
       "confidence": 0.9,
       "passage_text": "He saw the Terror not as justice but as chaos",
       "source_passage": "p-004"
     },
     {
-      "name": "Enlightenment rationalism",
+      "name": "The Revolution",
+      "type": "event",
+      "confidence": 0.9,
+      "passage_text": "The Revolution, when it came in 1789",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "aristocratic order",
       "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "developed a political philosophy that combined Enlightenment rationalism with an instinct for authoritarian control",
+      "confidence": 0.75,
+      "passage_text": "it was the destruction of the aristocratic order that had humiliated him at Brienne",
       "source_passage": "p-004"
     },
     {
       "name": "meritocracy",
       "type": "concept",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "passage_text": "He believed in meritocracy passionately and in democracy not at all",
       "source_passage": "p-004"
     },
     {
-      "name": "the royal family",
-      "type": "person",
+      "name": "Enlightenment rationalism",
+      "type": "concept",
       "confidence": 0.8,
+      "passage_text": "developed a political philosophy that combined Enlightenment rationalism with an instinct for authoritarian control",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "garrison towns",
+      "type": "place",
+      "confidence": 0.6,
+      "passage_text": "He served in garrison towns",
+      "source_passage": "p-004"
+    },
+    {
+      "name": "royal family",
+      "type": "person",
+      "confidence": 0.7,
       "passage_text": "the royal family dragged through jeering crowds",
-      "source_passage": "p-004"
-    },
-    {
-      "name": "Storming of the Tuileries",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "He witnessed the storming of the Tuileries in August 1792",
-      "source_passage": "p-004"
-    },
-    {
-      "name": "artillery",
-      "type": "organisation",
-      "confidence": 0.75,
-      "passage_text": "commissioned as a second lieutenant in the artillery, the least fashionable branch of the army",
       "source_passage": "p-004"
     },
     {
@@ -147,78 +162,92 @@
     {
       "name": "British fleet",
       "type": "organisation",
-      "confidence": 0.95,
+      "confidence": 0.9,
       "passage_text": "invited the British fleet to occupy the harbour",
       "source_passage": "p-005"
     },
     {
       "name": "Siege of Toulon",
       "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "The Republican besieging force needed an artillery commander",
+      "confidence": 0.85,
+      "passage_text": "The Republican besieging force",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "feedback loop between risk, action, and validation",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Toulon established a feedback loop between risk, action, and validation that would govern his decision-making",
+      "source_passage": "p-005"
+    },
+    {
+      "name": "conviction of superior vision",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "the conviction that his vision was superior to other men's, and that the world existed to prove it",
       "source_passage": "p-005"
     },
     {
       "name": "harbour entrance",
       "type": "place",
-      "confidence": 0.85,
+      "confidence": 0.7,
       "passage_text": "a promontory called L'\u00c9guillette that commanded the harbour entrance",
       "source_passage": "p-005"
     },
     {
       "name": "defences",
       "type": "place",
-      "confidence": 0.8,
+      "confidence": 0.65,
       "passage_text": "He surveyed the defences",
       "source_passage": "p-005"
     },
     {
-      "name": "ambition/conviction of superiority",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "the conviction that his vision was superior to other men's, and that the world existed to prove it",
-      "source_passage": "p-005"
+      "name": "royalist uprising",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Napoleon suppressed a royalist uprising in Paris",
+      "source_passage": "p-006"
     },
     {
       "name": "whiff of grapeshot",
-      "type": "event",
-      "confidence": 0.95,
-      "passage_text": "the famous \"whiff of grapeshot\"",
-      "source_passage": "p-006"
-    },
-    {
-      "name": "royalist uprising",
-      "type": "event",
-      "confidence": 0.9,
-      "passage_text": "a royalist uprising in Paris",
-      "source_passage": "p-006"
-    },
-    {
-      "name": "Italian campaign",
       "type": "activity",
       "confidence": 0.9,
-      "passage_text": "His letters to her during the Italian campaign",
+      "passage_text": "the famous \"whiff of grapeshot\"",
       "source_passage": "p-006"
     },
     {
       "name": "salon",
       "type": "place",
-      "confidence": 0.85,
+      "confidence": 0.75,
       "passage_text": "At a salon, he met Rose de Beauharnais",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "Italian campaign",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "His letters to her during the Italian campaign",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "vulnerability",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He did not learn from the vulnerability that love taught him",
+      "source_passage": "p-006"
+    },
+    {
+      "name": "divorce",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "By the time he divorced Jos\u00e9phine thirteen years later",
       "source_passage": "p-006"
     },
     {
       "name": "self-sufficiency",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.75,
       "passage_text": "everything he believed about self-sufficiency",
-      "source_passage": "p-006"
-    },
-    {
-      "name": "marriage certificate",
-      "type": "project",
-      "confidence": 0.85,
-      "passage_text": "The marriage certificate falsified both their ages",
       "source_passage": "p-006"
     },
     {
@@ -232,43 +261,36 @@
       "name": "Arcole",
       "type": "place",
       "confidence": 0.95,
-      "passage_text": "He destroyed the Austrians and Sardinians in a series of battles \u2014 Montenotte, Lodi, Arcole, Rivoli",
+      "passage_text": "he destroyed the Austrians and Sardinians in a series of battles \u2014 Montenotte, Lodi, Arcole, Rivoli",
       "source_passage": "p-007"
     },
     {
-      "name": "le petit caporal",
+      "name": "Le petit caporal",
       "type": "concept",
       "confidence": 0.9,
       "passage_text": "his soldiers began calling him le petit caporal \u2014 the Little Corporal \u2014 with affection and awe",
-      "source_passage": "p-007"
-    },
-    {
-      "name": "the Little Corporal",
-      "type": "concept",
-      "confidence": 0.9,
-      "passage_text": "his soldiers began calling him le petit caporal \u2014 the Little Corporal \u2014 with affection and awe",
-      "source_passage": "p-007"
-    },
-    {
-      "name": "Italian states",
-      "type": "place",
-      "confidence": 0.85,
-      "passage_text": "reorganised Italian states without permission",
       "source_passage": "p-007"
     },
     {
       "name": "looted art",
       "type": "project",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "sent back looted art as fait accompli",
       "source_passage": "p-007"
     },
     {
-      "name": "Acre",
-      "type": "place",
-      "confidence": 0.95,
-      "passage_text": "he could not take Acre",
-      "source_passage": "p-008"
+      "name": "Italian states",
+      "type": "organisation",
+      "confidence": 0.8,
+      "passage_text": "reorganised Italian states without permission",
+      "source_passage": "p-007"
+    },
+    {
+      "name": "government",
+      "type": "organisation",
+      "confidence": 0.75,
+      "passage_text": "The government owes you much but can give you nothing",
+      "source_passage": "p-007"
     },
     {
       "name": "Institut d'\u00c9gypte",
@@ -278,564 +300,935 @@
       "source_passage": "p-008"
     },
     {
-      "name": "Ancient Egypt",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "a library of books on Egypt, Islam, and ancient history",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "Conqueror of the East",
-      "type": "goal",
+      "name": "Acre",
+      "type": "place",
       "confidence": 0.9,
-      "passage_text": "He wanted to add \"conqueror of the East\" to his identity",
-      "source_passage": "p-008"
-    },
-    {
-      "name": "Scientific expedition to Egypt",
-      "type": "project",
-      "confidence": 0.85,
-      "passage_text": "the scientific expedition, the Description de l'\u00c9gypte, the founding of the Institut d'\u00c9gypte \u2014 all were real achievements",
+      "passage_text": "he could not take Acre",
       "source_passage": "p-008"
     },
     {
       "name": "Eastern Mediterranean",
       "type": "place",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "passage_text": "establish French influence in the eastern Mediterranean",
       "source_passage": "p-008"
     },
     {
-      "name": "Junior officer",
-      "type": "person",
-      "confidence": 0.7,
-      "passage_text": "the wife of a junior officer",
+      "name": "emotional vulnerability",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "emotional vulnerability was a tactical weakness",
       "source_passage": "p-008"
     },
     {
-      "name": "Coup of 18 Brumaire",
-      "type": "activity",
-      "confidence": 0.95,
-      "passage_text": "The coup of 18 Brumaire, on 9 November 1799, was nearly a disaster.",
-      "source_passage": "p-009"
+      "name": "mass psychology",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "mass psychology (accurate)",
+      "source_passage": "p-008"
     },
     {
-      "name": "9 November 1799",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "The coup of 18 Brumaire, on 9 November 1799, was nearly a disaster.",
+      "name": "individual psychology",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "individual psychology (consistently poor)",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "theory of mind",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "His theory of mind split cleanly between mass psychology",
+      "source_passage": "p-008"
+    },
+    {
+      "name": "Council of Five Hundred",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "his address to the Council of Five Hundred was incoherent",
       "source_passage": "p-009"
     },
     {
       "name": "grenadiers",
       "type": "organisation",
-      "confidence": 0.85,
+      "confidence": 0.9,
       "passage_text": "rallying the grenadiers, clearing the hall",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "Coup of 18 Brumaire",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "The coup of 18 Brumaire, on 9 November 1799, was nearly a disaster",
       "source_passage": "p-009"
     },
     {
       "name": "self-mythologising",
       "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "This capacity for self-mythologising \u2014 for believing his own propaganda \u2014 was both his greatest strength and the flaw that would eventually destroy him.",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "self-image",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "he replaced it with a version that matched his self-image",
-      "source_passage": "p-009"
-    },
-    {
-      "name": "August 1799",
-      "type": "activity",
       "confidence": 0.85,
-      "passage_text": "Napoleon abandoned his army in Egypt in August 1799",
+      "passage_text": "This capacity for self-mythologising \u2014 for believing his own propaganda \u2014 was both his greatest strength and the flaw that would eventually destroy him",
       "source_passage": "p-009"
     },
     {
-      "name": "Concordat of 1801",
+      "name": "narcissism",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He lied in the way a narcissist lies \u2014 transformatively, so that the lie became his genuine memory",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "First Consul",
+      "type": "goal",
+      "confidence": 0.9,
+      "passage_text": "made Napoleon First Consul",
+      "source_passage": "p-009"
+    },
+    {
+      "name": "tax system reorganization",
       "type": "project",
-      "confidence": 0.95,
-      "passage_text": "He reconciled with the Catholic Church through the Concordat of 1801",
+      "confidence": 0.7,
+      "passage_text": "He reorganised the tax system",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "road and canal construction",
+      "type": "project",
+      "confidence": 0.7,
+      "passage_text": "built roads and canals",
       "source_passage": "p-010"
     },
     {
       "name": "lyc\u00e9e system",
       "type": "project",
-      "confidence": 0.9,
+      "confidence": 0.8,
       "passage_text": "created the lyc\u00e9e system of secondary education",
       "source_passage": "p-010"
     },
     {
-      "name": "tax system",
-      "type": "project",
-      "confidence": 0.85,
-      "passage_text": "He reorganised the tax system",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "roads and canals",
-      "type": "project",
+      "name": "Battle of Waterloo",
+      "type": "activity",
       "confidence": 0.8,
-      "passage_text": "built roads and canals",
+      "passage_text": "Waterloo will wipe out the memory of those victories",
       "source_passage": "p-010"
     },
     {
-      "name": "rationality",
+      "name": "rationality, order, clarity, meritocracy",
       "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "The Code was an expression of his deepest values: rationality, order, clarity, meritocracy",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "meritocracy",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "The Code was an expression of his deepest values: rationality, order, clarity, meritocracy",
+      "confidence": 0.7,
+      "passage_text": "rationality, order, clarity, meritocracy",
       "source_passage": "p-010"
     },
     {
       "name": "patriarchal authority",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "rationality, order, clarity, meritocracy \u2014 and patriarchal authority",
+      "passage_text": "patriarchal authority",
       "source_passage": "p-010"
     },
     {
-      "name": "domestic sphere",
+      "name": "Revolutionary abolition of 1794",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "the Revolutionary abolition of 1794",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Haitian revolution",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "the Haitian revolution led by Toussaint Louverture",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "yellow fever",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "loss of the entire army to yellow fever and Haitian resistance",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Concordat of 1801",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "the Concordat of 1801",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "deism",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "he was at best a deist, at worst a cynic",
+      "source_passage": "p-010"
+    },
+    {
+      "name": "Administrative style of the empire",
       "type": "concept",
       "confidence": 0.75,
-      "passage_text": "Women belonged in the domestic sphere; men in the public one",
-      "source_passage": "p-010"
+      "passage_text": "He spoke in short, declarative sentences that became the administrative style of the empire \u2014 clear, commanding, intolerant of ambiguity.",
+      "source_passage": "p-011"
     },
     {
-      "name": "equality before the law",
-      "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "It guaranteed equality before the law and property rights",
-      "source_passage": "p-010"
-    },
-    {
-      "name": "secretaries",
+      "name": "Marshals",
       "type": "person",
       "confidence": 0.7,
-      "passage_text": "He dictated letters at a speed that exhausted his secretaries",
-      "source_passage": "p-010"
+      "passage_text": "His relationship with his valet Constant and his secretary M\u00e9neval revealed a side of Napoleon that the marshals never saw.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Ministers",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "he then held audiences with ministers, generals, petitioners, and diplomats through the afternoon.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Generals",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "he then held audiences with ministers, generals, petitioners, and diplomats through the afternoon.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Petitioners",
+      "type": "person",
+      "confidence": 0.65,
+      "passage_text": "he then held audiences with ministers, generals, petitioners, and diplomats through the afternoon.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Diplomats",
+      "type": "person",
+      "confidence": 0.65,
+      "passage_text": "he then held audiences with ministers, generals, petitioners, and diplomats through the afternoon.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Secretaries",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "He walked rapidly around the room while secretaries struggled to keep pace.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Idleness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Idleness terrified him.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Loneliness",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "because recognising it would have required acknowledging that he was lonely \u2014 and loneliness was an admission his pride could not make.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Prefects in provincial towns",
+      "type": "person",
+      "confidence": 0.6,
+      "passage_text": "he knew the strength of individual regiments, the tax revenues of specific departments, the names of prefects in provincial towns.",
+      "source_passage": "p-011"
+    },
+    {
+      "name": "Regiments",
+      "type": "organisation",
+      "confidence": 0.65,
+      "passage_text": "he knew the strength of individual regiments, the tax revenues of specific departments",
+      "source_passage": "p-011"
     },
     {
       "name": "Emperor of the French",
-      "type": "concept",
-      "confidence": 0.9,
+      "type": "goal",
+      "confidence": 0.95,
       "passage_text": "Napoleon crowned himself Emperor of the French",
-      "source_passage": "p-011"
+      "source_passage": "p-012"
     },
     {
-      "name": "coronation ceremony",
-      "type": "activity",
+      "name": "self-mythologizing",
+      "type": "concept",
       "confidence": 0.85,
-      "passage_text": "at the moment of coronation, Napoleon took the crown from the altar and placed it on his own head",
-      "source_passage": "p-011"
+      "passage_text": "He could not impress her, could not intimidate her, could not rewrite their shared history to cast himself as destiny's instrument",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "destiny's instrument",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "could not rewrite their shared history to cast himself as destiny's instrument",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "bonds of blood",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the last person for whom the bonds of blood outweighed the logic of empire",
+      "source_passage": "p-012"
+    },
+    {
+      "name": "logic of empire",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the last person for whom the bonds of blood outweighed the logic of empire",
+      "source_passage": "p-012"
     },
     {
       "name": "right flank",
       "type": "place",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "He had lured the combined armies of Austria and Russia into attacking his deliberately weakened right flank",
-      "source_passage": "p-011"
+      "source_passage": "p-012"
     },
     {
       "name": "centre",
       "type": "place",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "then struck with his main force at the centre, splitting the allied army in two",
-      "source_passage": "p-011"
+      "source_passage": "p-012"
     },
     {
-      "name": "allied army",
+      "name": "Marshals of France",
+      "type": "organisation",
+      "confidence": 0.95,
+      "passage_text": "Napoleon created twenty-six marshals of France during his reign",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Gascon",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "A gascon soldier of volcanic temperament",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Battle of Auxerre",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "face to face with Napoleon at Auxerre",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Hundred Days",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "he would bring Napoleon back 'in an iron cage' during the Hundred Days",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Loyalty",
+      "type": "concept",
+      "confidence": 0.9,
+      "passage_text": "the loyalty Napoleon demanded",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Independence",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He needed their competence but could not tolerate their independence",
+      "source_passage": "p-013"
+    },
+    {
+      "name": "Coalition against Napoleon",
       "type": "organisation",
       "confidence": 0.85,
-      "passage_text": "the combined armies of Austria and Russia into attacking his deliberately weakened right flank, then struck with his main force at the centre, splitting the allied army in two",
-      "source_passage": "p-011"
+      "passage_text": "Bernadotte eventually joined the coalition against him in 1813",
+      "source_passage": "p-013"
     },
     {
-      "name": "diadem",
+      "name": "Invasion of Russia",
+      "type": "activity",
+      "confidence": 0.95,
+      "passage_text": "Caulaincourt warned him explicitly that the invasion of Russia would fail",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "The Retreat",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "During the retreat, the two men shared a sleigh from Smorgoni to Paris",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Caulaincourt's memoirs",
       "type": "project",
+      "confidence": 0.9,
+      "passage_text": "Caulaincourt's memoirs record a Napoleon more honest, more vulnerable",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Habituation narrative",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "traced a trajectory from open trust to comprehensive suspicion that was itself a habituation narrative \u2014 the most significant one in his life",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "The loyalty paradox",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The loyalty paradox at the centre of this pattern was something Napoleon could not see",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Narrative-rewriting capacity",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "the defense mechanism that prevented him from seeing this \u2014 the narrative-rewriting capacity described in \u00a78, where failure was always someone else's fault",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "J\u00e9r\u00f4me's Kingdom of Westphalia",
+      "type": "place",
       "confidence": 0.75,
-      "passage_text": "the gentleness with which he placed the diadem on her head",
-      "source_passage": "p-011"
+      "passage_text": "J\u00e9r\u00f4me in Westphalia \u2014 each was given a kingdom",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Joseph's Kingdom of Spain",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "Joseph in Spain, Louis in Holland, J\u00e9r\u00f4me in Westphalia \u2014 each was given a kingdom",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "Louis's Kingdom of Holland",
+      "type": "place",
+      "confidence": 0.75,
+      "passage_text": "Joseph in Spain, Louis in Holland, J\u00e9r\u00f4me in Westphalia \u2014 each was given a kingdom",
+      "source_passage": "p-014"
+    },
+    {
+      "name": "guerrilla war in Spain",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "the guerrilla war that began in 1808 would bleed France for six years",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "guerrilla",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "give the English language the word \"guerrilla\"",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "trade blockade",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "a trade blockade against Britain",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "military enforcement",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "it required military enforcement that stretched French resources",
+      "source_passage": "p-015"
+    },
+    {
+      "name": "Hortense",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Hortense, Jos\u00e9phine's daughter, sobbed openly.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Eug\u00e8ne",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Eug\u00e8ne, her son and Napoleon's adopted heir, stood at attention and said nothing.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Divorce from Jos\u00e9phine",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "On 30 November 1809, Napoleon told Jos\u00e9phine that their marriage was over.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Empire succession",
+      "type": "goal",
+      "confidence": 0.85,
+      "passage_text": "He needed an heir, and she could not give him one. The political logic was unanswerable: without a son, his empire would die with him.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "emotional life",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "Jos\u00e9phine represented the emotional life he had sacrificed for the political one.",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "unguarded feeling",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a version of himself that had been capable of unguarded feeling",
+      "source_passage": "p-016"
+    },
+    {
+      "name": "Ch\u00e2teau de Malmaison",
+      "type": "place",
+      "confidence": 0.95,
+      "passage_text": "He settled on Jos\u00e9phine the Ch\u00e2teau de Malmaison",
+      "source_passage": "p-017"
     },
     {
       "name": "Napoleon II",
       "type": "person",
       "confidence": 0.95,
-      "passage_text": "Marie Louise gave him a son \u2014 Napoleon II, King of Rome",
-      "source_passage": "p-013"
+      "passage_text": "Marie Louise gave him a son \u2014 Napoleon II, King of Rome \u2014 in March 1811",
+      "source_passage": "p-017"
     },
     {
       "name": "King of Rome",
-      "type": "person",
-      "confidence": 0.9,
-      "passage_text": "Napoleon II, King of Rome",
-      "source_passage": "p-013"
-    },
-    {
-      "name": "the young general",
-      "type": "person",
+      "type": "goal",
       "confidence": 0.85,
-      "passage_text": "the young general who had written frantic letters from Italy",
-      "source_passage": "p-013"
+      "passage_text": "Napoleon II, King of Rome",
+      "source_passage": "p-017"
     },
     {
-      "name": "emotional life vs political life",
+      "name": "dynasty",
       "type": "concept",
       "confidence": 0.8,
-      "passage_text": "Jos\u00e9phine represented the emotional life he had sacrificed for the political one",
-      "source_passage": "p-013"
+      "passage_text": "about legacy, about cheating death through dynasty",
+      "source_passage": "p-017"
     },
     {
-      "name": "legacy through dynasty",
+      "name": "empire-building",
+      "type": "activity",
+      "confidence": 0.75,
+      "passage_text": "how much of his empire-building was ultimately about legacy",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Austrian court protocols",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "he studied the Austrian court protocols",
+      "source_passage": "p-017"
+    },
+    {
+      "name": "Grande Arm\u00e9e",
+      "type": "organization",
+      "confidence": 0.95,
+      "passage_text": "Napoleon invaded Russia with the Grande Arm\u00e9e \u2014 over 600,000 men",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Battle of Borodino",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "Borodino, on 7 September, was a pyrrhic victory \u2014 70,000 casualties on both sides, the bloodiest single day in the Napoleonic Wars",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "anchoring bias",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "The pattern was anchoring bias in its purest form",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "pyrrhic victory",
       "type": "concept",
       "confidence": 0.75,
-      "passage_text": "how much of his empire-building was ultimately about legacy, about cheating death through dynasty",
-      "source_passage": "p-013"
+      "passage_text": "Borodino, on 7 September, was a pyrrhic victory",
+      "source_passage": "p-018"
     },
     {
-      "name": "The Retreat from Moscow",
+      "name": "cognitive error",
+      "type": "concept",
+      "confidence": 0.7,
+      "passage_text": "his certainty that the past predicted the future was the precise cognitive error that destroyed him",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Russian scorched earth strategy",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "The Russians refused to fight. They retreated, burning crops and villages behind them",
+      "source_passage": "p-018"
+    },
+    {
+      "name": "Retreat from Moscow",
       "type": "activity",
       "confidence": 0.95,
       "passage_text": "The retreat began on 19 October 1812. It was one of the great catastrophes in military history.",
-      "source_passage": "p-015"
+      "source_passage": "p-019"
     },
     {
       "name": "Grande Arm\u00e9e",
       "type": "organisation",
       "confidence": 0.95,
       "passage_text": "The Grande Arm\u00e9e, already weakened by disease, desertion, and the Battle of Borodino",
-      "source_passage": "p-015"
+      "source_passage": "p-019"
     },
     {
       "name": "Cossacks",
       "type": "organisation",
       "confidence": 0.9,
       "passage_text": "The Cossacks harassed the flanks.",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "disease",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "already weakened by disease, desertion, and the Battle of Borodino",
-      "source_passage": "p-015"
-    },
-    {
-      "name": "desertion",
-      "type": "concept",
-      "confidence": 0.75,
-      "passage_text": "already weakened by disease, desertion, and the Battle of Borodino",
-      "source_passage": "p-015"
+      "source_passage": "p-019"
     },
     {
       "name": "coalition powers",
       "type": "organisation",
       "confidence": 0.85,
-      "passage_text": "before the coalition powers exploited his weakness",
-      "source_passage": "p-015"
+      "passage_text": "he needed to raise a new army before the coalition powers exploited his weakness",
+      "source_passage": "p-019"
     },
     {
-      "name": "the soldiers",
+      "name": "disease and desertion",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "already weakened by disease, desertion, and the Battle of Borodino",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Egypt",
+      "type": "place",
+      "confidence": 0.9,
+      "passage_text": "the same way he had justified abandoning Egypt",
+      "source_passage": "p-019"
+    },
+    {
+      "name": "Napoleon's marshals",
       "type": "person",
       "confidence": 0.7,
-      "passage_text": "He walked among the soldiers, shared their cold, and made decisions that saved thousands",
-      "source_passage": "p-015"
+      "passage_text": "His marshals were exhausted.",
+      "source_passage": "p-020"
     },
     {
       "name": "Talleyrand",
       "type": "person",
       "confidence": 0.95,
       "passage_text": "Talleyrand was secretly negotiating with the allies.",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "Napoleon's marshals",
-      "type": "person",
-      "confidence": 0.85,
-      "passage_text": "His marshals were exhausted.",
-      "source_passage": "p-016"
+      "source_passage": "p-020"
     },
     {
       "name": "Napoleon's advisers",
       "type": "person",
-      "confidence": 0.8,
-      "passage_text": "Even his closest advisers urged him to negotiate a peace",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "Treaty of Prague (1813)",
-      "type": "activity",
-      "confidence": 0.75,
-      "passage_text": "The allies offered generous terms at Prague in the summer of 1813",
-      "source_passage": "p-016"
-    },
-    {
-      "name": "France's natural borders",
-      "type": "concept",
       "confidence": 0.7,
-      "passage_text": "negotiate a peace that would preserve France's natural borders \u2014 the Rhine, the Alps, the Pyrenees",
-      "source_passage": "p-016"
+      "passage_text": "Even his closest advisers urged him to negotiate a peace",
+      "source_passage": "p-020"
     },
     {
-      "name": "acceptance of limitations",
+      "name": "France's natural borders concept",
+      "type": "concept",
+      "confidence": 0.75,
+      "passage_text": "a peace that would preserve France's natural borders \u2014 the Rhine, the Alps, the Pyrenees",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Prague negotiations/Peace terms of Prague",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "The allies offered generous terms at Prague in the summer of 1813",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Acknowledgment of limits",
       "type": "concept",
       "confidence": 0.65,
       "passage_text": "acceptance meant acknowledging limits, and acknowledging limits meant admitting he was not the man he believed himself to be",
-      "source_passage": "p-016"
+      "source_passage": "p-020"
     },
     {
-      "name": "fate",
+      "name": "Fate",
       "type": "concept",
       "confidence": 0.85,
-      "passage_text": "He genuinely could not see that a smaller empire voluntarily accepted was preferable to a larger empire violently lost. At the Battle of Leipzig in October 1813...This was a man who had spent his entire career believing he could shape fate recognising, for the first time, that fate might shape him.",
-      "source_passage": "p-016"
+      "passage_text": "spoke of destiny in a way that suggested he already knew the end. 'Fate wills it,' he told his aides. 'One can do nothing against fate.'",
+      "source_passage": "p-020"
+    },
+    {
+      "name": "Napoleon's aides",
+      "type": "person",
+      "confidence": 0.7,
+      "passage_text": "he told his aides",
+      "source_passage": "p-020"
     },
     {
       "name": "Marshal Petit",
       "type": "person",
-      "confidence": 0.85,
+      "confidence": 0.95,
       "passage_text": "He kissed Marshal Petit on both cheeks.",
-      "source_passage": "p-017"
+      "source_passage": "p-021"
     },
     {
       "name": "Constant",
       "type": "person",
-      "confidence": 0.8,
-      "passage_text": "He told his valet Constant",
-      "source_passage": "p-017"
+      "confidence": 0.9,
+      "passage_text": "He told his valet Constant: 'God has decided I must continue to suffer.'",
+      "source_passage": "p-021"
     },
     {
       "name": "regimental eagle",
       "type": "project",
       "confidence": 0.75,
       "passage_text": "and kissed the regimental eagle",
-      "source_passage": "p-017"
+      "source_passage": "p-021"
     },
     {
-      "name": "Russian campaign",
-      "type": "activity",
-      "confidence": 0.9,
-      "passage_text": "a poison he had carried since the Russian campaign",
-      "source_passage": "p-017"
-    },
-    {
-      "name": "abdication",
+      "name": "First Abdication",
       "type": "activity",
       "confidence": 0.85,
-      "passage_text": "Napoleon abdicated",
-      "source_passage": "p-017"
-    },
-    {
-      "name": "allied armies",
-      "type": "organisation",
-      "confidence": 0.8,
-      "passage_text": "with allied armies in Paris",
-      "source_passage": "p-017"
+      "passage_text": "In April 1814, with allied armies in Paris and his marshals refusing to fight, Napoleon abdicated.",
+      "source_passage": "p-021"
     },
     {
       "name": "suicide attempt",
       "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "The suicide attempt was the clearest evidence",
-      "source_passage": "p-017"
+      "confidence": 0.9,
+      "passage_text": "On the night of 12 April, alone in his chambers at Fontainebleau, Napoleon attempted suicide.",
+      "source_passage": "p-021"
     },
     {
-      "name": "the Hundred Days",
+      "name": "sense of self dependent on power",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "The suicide attempt was the clearest evidence that Napoleon's sense of self was entirely dependent on his power.",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "Russian campaign",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "a poison he had carried since the Russian campaign",
+      "source_passage": "p-021"
+    },
+    {
+      "name": "The Hundred Days",
       "type": "activity",
       "confidence": 0.95,
-      "passage_text": "He was happy during the Hundred Days",
-      "source_passage": "p-018"
-    },
-    {
-      "name": "constitutional monarch",
-      "type": "concept",
-      "confidence": 0.85,
-      "passage_text": "He genuinely wanted to govern as a constitutional monarch",
-      "source_passage": "p-018"
+      "passage_text": "He was happy during the Hundred Days, or something close to it.",
+      "source_passage": "p-022"
     },
     {
       "name": "liberal reforms",
       "type": "goal",
-      "confidence": 0.8,
-      "passage_text": "He promised liberal reforms, a new constitution, peace with Europe",
-      "source_passage": "p-018"
+      "confidence": 0.75,
+      "passage_text": "He promised liberal reforms, a new constitution, peace with Europe.",
+      "source_passage": "p-022"
     },
     {
-      "name": "new constitution",
-      "type": "project",
-      "confidence": 0.8,
-      "passage_text": "He promised liberal reforms, a new constitution, peace with Europe",
-      "source_passage": "p-018"
+      "name": "constitutional monarchy",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "He genuinely wanted to govern as a constitutional monarch.",
+      "source_passage": "p-022"
     },
     {
       "name": "loyalty and spectacle",
       "type": "concept",
-      "confidence": 0.75,
+      "confidence": 0.7,
       "passage_text": "he understood something about loyalty and spectacle that no other leader of his era grasped",
-      "source_passage": "p-018"
+      "source_passage": "p-022"
     },
     {
-      "name": "the allies",
-      "type": "organisation",
-      "confidence": 0.85,
-      "passage_text": "He genuinely believed the allies would accept his return",
-      "source_passage": "p-018"
-    },
-    {
-      "name": "Vive l'Empereur",
+      "name": "Emperor",
       "type": "concept",
-      "confidence": 0.8,
-      "passage_text": "They rushed forward shouting \"Vive l'Empereur!\"",
-      "source_passage": "p-018"
+      "confidence": 0.65,
+      "passage_text": "He was Emperor.",
+      "source_passage": "p-022"
+    },
+    {
+      "name": "protagonist of history",
+      "type": "concept",
+      "confidence": 0.6,
+      "passage_text": "the confirmation that he was the protagonist of history",
+      "source_passage": "p-022"
     },
     {
       "name": "Battle of Waterloo",
       "type": "activity",
       "confidence": 0.95,
       "passage_text": "At Waterloo, Napoleon faced the Duke of Wellington's Anglo-allied army on a ridge near Brussels.",
-      "source_passage": "p-019"
+      "source_passage": "p-023"
     },
     {
       "name": "Duke of Wellington",
       "type": "person",
+      "confidence": 0.95,
+      "passage_text": "Napoleon faced the Duke of Wellington's Anglo-allied army",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "British squares",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "Marshal Ney charged the British squares too early.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "British musketry",
+      "type": "activity",
+      "confidence": 0.8,
+      "passage_text": "D'Erlon's corps attacked in a formation that maximised its vulnerability to British musketry.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "Imperial Guard",
+      "type": "organisation",
       "confidence": 0.9,
-      "passage_text": "the Duke of Wellington's Anglo-allied army",
-      "source_passage": "p-019"
+      "passage_text": "When the Old Guard finally advanced at 7:30 PM \u2014 the last reserve, the last hope",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "stomach condition",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "He was ill \u2014 probably suffering from the stomach condition that would kill him six years later.",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "Battle of Austerlitz",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "unable to summon the kinetic energy that had carried him through Austerlitz and Jena",
+      "source_passage": "p-023"
+    },
+    {
+      "name": "Battle of Jena",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "unable to summon the kinetic energy that had carried him through Austerlitz and Jena",
+      "source_passage": "p-023"
     },
     {
       "name": "ridge near Brussels",
       "type": "place",
       "confidence": 0.75,
-      "passage_text": "on a ridge near Brussels",
-      "source_passage": "p-019"
+      "passage_text": "faced the Duke of Wellington's Anglo-allied army on a ridge near Brussels",
+      "source_passage": "p-023"
     },
     {
-      "name": "D'Erlon's corps",
-      "type": "organisation",
-      "confidence": 0.85,
-      "passage_text": "D'Erlon's corps attacked in a formation",
-      "source_passage": "p-019"
-    },
-    {
-      "name": "British squares",
-      "type": "organisation",
-      "confidence": 0.8,
-      "passage_text": "Marshal Ney charged the British squares too early",
-      "source_passage": "p-019"
-    },
-    {
-      "name": "British musketry",
-      "type": "activity",
-      "confidence": 0.7,
-      "passage_text": "formation that maximised its vulnerability to British musketry",
-      "source_passage": "p-019"
-    },
-    {
-      "name": "French army",
-      "type": "organisation",
-      "confidence": 0.9,
-      "passage_text": "The cry spread through the French army like a physical shock",
-      "source_passage": "p-019"
-    },
-    {
-      "name": "abdication",
-      "type": "activity",
-      "confidence": 0.85,
-      "passage_text": "abdicated for the second time on 22 June",
-      "source_passage": "p-019"
+      "name": "Sir Hudson Lowe",
+      "type": "person",
+      "confidence": 0.95,
+      "passage_text": "His custodian was Sir Hudson Lowe, a meticulous, suspicious, and humourless man",
+      "source_passage": "p-024"
     },
     {
       "name": "Gourgaud",
       "type": "person",
       "confidence": 0.95,
       "passage_text": "He dictated his memoirs \u2014 to Las Cases, Gourgaud, Montholon, Bertrand",
-      "source_passage": "p-020"
+      "source_passage": "p-024"
+    },
+    {
+      "name": "Emperor",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "whether Napoleon should be addressed as \"Emperor\" or \"General Bonaparte\"",
+      "source_passage": "p-024"
     },
     {
       "name": "Egyptian campaign",
       "type": "activity",
       "confidence": 0.9,
       "passage_text": "The Egyptian campaign became a civilising mission",
-      "source_passage": "p-020"
+      "source_passage": "p-024"
     },
     {
       "name": "Spanish war",
       "type": "activity",
       "confidence": 0.9,
       "passage_text": "The Spanish war became a defensive necessity",
-      "source_passage": "p-020"
+      "source_passage": "p-024"
     },
     {
-      "name": "memoirs",
-      "type": "project",
-      "confidence": 0.85,
-      "passage_text": "He dictated his memoirs \u2014 to Las Cases, Gourgaud, Montholon, Bertrand",
-      "source_passage": "p-020"
+      "name": "Russian campaign",
+      "type": "activity",
+      "confidence": 0.9,
+      "passage_text": "The Russian campaign became a weather event",
+      "source_passage": "p-024"
     },
     {
       "name": "myth construction",
       "type": "concept",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "passage_text": "he constructed the myth that would outlive the man",
-      "source_passage": "p-020"
+      "source_passage": "p-024"
     },
     {
       "name": "self-deception",
       "type": "concept",
-      "confidence": 0.75,
+      "confidence": 0.8,
       "passage_text": "The self-deception was total and, in its way, heroic",
-      "source_passage": "p-020"
+      "source_passage": "p-024"
+    },
+    {
+      "name": "exile",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The companions who shared his exile played complementary roles",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "romantic legend",
+      "type": "concept",
+      "confidence": 0.85,
+      "passage_text": "Las Cases was the literary collaborator who would publish the M\u00e9morial de Sainte-H\u00e9l\u00e8ne and establish the romantic legend",
+      "source_passage": "p-024"
+    },
+    {
+      "name": "court politics",
+      "type": "activity",
+      "confidence": 0.85,
+      "passage_text": "The dynamics of court politics played out in a house with six rooms",
+      "source_passage": "p-024"
     },
     {
       "name": "Napoleon's son",
       "type": "person",
       "confidence": 0.95,
       "passage_text": "He spoke often of his son, whom he had not seen since 1814. The boy was in Vienna, raised as an Austrian prince",
-      "source_passage": "p-021"
+      "source_passage": "p-025"
     },
     {
       "name": "gastric cancer",
       "type": "concept",
       "confidence": 0.9,
       "passage_text": "He suffered from chronic stomach pain \u2014 probably gastric cancer, the disease that had killed his father",
-      "source_passage": "p-021"
+      "source_passage": "p-025"
     },
     {
       "name": "Napoleon's father",
       "type": "person",
       "confidence": 0.85,
       "passage_text": "probably gastric cancer, the disease that had killed his father",
-      "source_passage": "p-021"
+      "source_passage": "p-025"
     },
     {
-      "name": "St Helena (garden)",
-      "type": "place",
-      "confidence": 0.75,
-      "passage_text": "He spent hours in the garden, tending plants",
-      "source_passage": "p-021"
+      "name": "anarchy",
+      "type": "concept",
+      "confidence": 0.8,
+      "passage_text": "\"I closed the gulf of anarchy and brought order out of chaos\"",
+      "source_passage": "p-025"
     },
     {
       "name": "the myth of the martyred Emperor",
       "type": "concept",
       "confidence": 0.85,
       "passage_text": "The myth he built at St Helena \u2014 of the martyred Emperor, the champion of the people, the man betrayed by lesser men",
-      "source_passage": "p-021"
+      "source_passage": "p-025"
     },
     {
-      "name": "anarchy",
-      "type": "concept",
+      "name": "last rites",
+      "type": "activity",
       "confidence": 0.8,
-      "passage_text": "I closed the gulf of anarchy and brought order out of chaos",
-      "source_passage": "p-021"
+      "passage_text": "He reconciled with the Church, receiving last rites from a priest",
+      "source_passage": "p-025"
+    },
+    {
+      "name": "priest",
+      "type": "person",
+      "confidence": 0.75,
+      "passage_text": "receiving last rites from a priest",
+      "source_passage": "p-025"
     }
   ]
 }
