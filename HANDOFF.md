@@ -1,16 +1,32 @@
-# HANDOFF — casehub-neocortex
+# HANDOFF — casehub-connectors
 
 ## Last Session
 
-Measured all 5 engrams against the 15 cognitive richness dimensions. Found: zero habituation trajectories (field populated but hollow), 3 dimensions silently dropped by assembly whitelist bug (belief_extraction, expectation_violation, belief_entrenchment — all extracted, all lost), 4 dimensions with no structured extraction field (defense mechanisms, moral reasoning, ToM, cultural context). Designed a 7-phase pipeline quality overhaul and filed 7 new issues (#1297–#1303).
+**#412 — Signal zero-config (done, landed).** Replaced HTTP/REST transport with Unix socket JSON-RPC. Transport, health checks, platform wiring, goal YAMLs — all complete and landed on main.
 
-## Immediate Next Step
+**#410 — Setup wizard cascade (active, design + plan complete).** Hybrid cascade design: server sends edge metadata (`ImpactKind` per dependency), browser classifies cascades locally via BFS walk. 6 decisions, spec written, plan written (2 batches, 3 tasks). Ready for implementation.
 
-Start #1298 (add belief/expectation/entrenchment fields to assembly carry-forward — XS). Queue is sorted: #1298 is active.
+## Immediate Next
 
-## References
+**Execute the #410 implementation plan.** Start with `work continue`, read `docs/plans/2026-12-07-setup-wizard-cascade.md`. The plan has 2 batches:
 
-- `docs/specs/pipeline-quality-overhaul/2026-12-06-pipeline-quality-overhaul-design.md` — full spec with all 7 phases
-- `docs/specs/pipeline-quality-overhaul/decisions.md` — 6 design decisions with rationale
-- `docs/blog/2026-12-06-mdp02-the-engram-knows-what-it-doesnt-have.md` — session diary
-- Execution order (matches queue): #1298 → #1295 → #1299 → #1300 → #1296 → #1301 → #1302 → #1303 → #1294 → #578 → #577
+1. **Server** — `SetupEdge` in `SetupStatusResult` + invalidation engine in credential endpoints
+2. **Browser** — adjacency map, BFS cascade classification, 3 transient visual states, reconciliation
+
+**Key implementation details:**
+- `SetupStatusResult` gains `List<SetupEdge> edges` — backward-compatible with `List.of()` default
+- `CredentialFormEndpoint` clear-credentials must return `SetupStatusResult` (currently returns `{"deleted": field}`)
+- setup-wizard.js: 2 round trips → 1 (POST returns settled graph)
+- `ResolvedGoalGraph` from goal resolver CDI bean — check injection in `ConnectorLifecycleOperations`
+
+**Design artifacts:**
+- Spec: `docs/specs/issue-410-setup-wizard-cascade/2026-12-07-setup-wizard-cascade-design.md`
+- Decisions: `docs/specs/issue-410-setup-wizard-cascade/decisions.md`
+- Plan: `docs/plans/2026-12-07-setup-wizard-cascade.md`
+
+## Open Issues
+
+| Issue | Repo | Status |
+|-------|------|--------|
+| #410 | connectors | Active — design + plan complete, implementation next |
+| #284 | casehub-desiredstate | Open — json-rpc step type socket parameter |
