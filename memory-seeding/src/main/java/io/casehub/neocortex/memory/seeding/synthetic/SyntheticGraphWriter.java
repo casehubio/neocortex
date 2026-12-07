@@ -25,14 +25,16 @@ public final class SyntheticGraphWriter {
     private SyntheticGraphWriter() {}
 
     public record WriteResult(int memoriesCreated, int cognitiveNodesCreated,
-                              int behaviouralNodesCreated, int affectPointsCreated) {}
+                              int behaviouralNodesCreated, int affectPointsCreated,
+                              int driveSeedsCreated) {}
 
     public static WriteResult write(String agentId, String tenantId,
                                     List<SeedContentUnit> units,
                                     MindMapStore mindMapStore,
                                     CaseMemoryStore memoryStore,
                                     MoodBaseline baseline,
-                                    GenerationConfig config) {
+                                    GenerationConfig config,
+                                    Map<String, Double> driveIntensities) {
 
         String cognitiveSubgraphId = ensureSubgraph(mindMapStore, tenantId, SubgraphTypes.COGNITIVE);
         String behaviouralSubgraphId = ensureSubgraph(mindMapStore, tenantId, SubgraphTypes.BEHAVIORAL);
@@ -59,7 +61,12 @@ public final class SyntheticGraphWriter {
             affectPoints = writeAffectTrajectory(agentId, tenantId, baseline, units, memoryStore);
         }
 
-        return new WriteResult(memories, cognitiveNodes, behaviouralNodes, affectPoints);
+        int driveSeeds = 0;
+        if (config.generateDriveSeeds() && driveIntensities != null) {
+            driveSeeds = writeDriveSeeds(agentId, tenantId, driveIntensities, mindMapStore);
+        }
+
+        return new WriteResult(memories, cognitiveNodes, behaviouralNodes, affectPoints, driveSeeds);
     }
 
     private static void writeFormativeMemory(String agentId, String tenantId,
@@ -142,6 +149,45 @@ public final class SyntheticGraphWriter {
                     null, null, Map.of()
             );
             store.store(MoodEvents.toMemoryInput(state));
+        }
+        return count;
+    }
+
+    private static final Map<String, String> DRIVE_GOAL_TEXT = Map.of(
+            "curiosity", "Understand new things — explore what I don't yet know",
+            "competence", "Be effective at what I do — build and demonstrate capability",
+            "affiliation", "Connect with others — maintain meaningful relationships",
+            "autonomy", "Direct my own path — make choices that reflect my values"
+    );
+
+    private static final Map<String, String> DRIVE_HORIZON = Map.of(
+            "curiosity", "ongoing",
+            "competence", "ongoing",
+            "affiliation", "ongoing",
+            "autonomy", "ongoing"
+    );
+
+    private static int writeDriveSeeds(String agentId, String tenantId,
+                                       Map<String, Double> driveIntensities,
+                                       MindMapStore store) {
+        String goalSubgraphId = ensureSubgraph(store, tenantId, SubgraphTypes.GOAL);
+        int count = 0;
+        for (var entry : new java.util.TreeMap<>(driveIntensities).entrySet()) {
+            String drive = entry.getKey();
+            double intensity = entry.getValue();
+            if (intensity < 0.3) continue;
+            String text = DRIVE_GOAL_TEXT.getOrDefault(drive, "Pursue " + drive);
+            var node = NodeInput.of(text, goalSubgraphId)
+                    .withProvenance(PROVENANCE)
+                    .withConfidence(Confidence.stated(intensity, Instant.now()))
+                    .withProperties(Map.of(
+                            "source-drive", drive,
+                            "priority", String.valueOf(intensity),
+                            "horizon", DRIVE_HORIZON.getOrDefault(drive, "ongoing"),
+                            "agent-id", agentId
+                    ));
+            store.addNode(node, tenantId);
+            count++;
         }
         return count;
     }

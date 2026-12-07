@@ -5,7 +5,11 @@ import io.casehub.neocortex.memory.MemoryQuery;
 import io.casehub.neocortex.memory.Subject;
 import io.casehub.neocortex.memory.mood.MoodBaseline;
 
+import io.casehub.neocortex.cognitive.index.DispositionAxes;
+
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class CognitiveGraphGenerator {
 
@@ -14,7 +18,7 @@ public final class CognitiveGraphGenerator {
     public GenerationResult generate(GenerationRequest request) {
         if (alreadySeeded(request)) {
             return new GenerationResult(request.agentId(), request.tenantId(),
-                    0, 0, 0, 0, List.of(), false);
+                    0, 0, 0, 0, 0, List.of(), false);
         }
 
         var baseline = request.defaults().moodBaseline() != null
@@ -31,9 +35,12 @@ public final class CognitiveGraphGenerator {
         SeedTextGenerator textGen = new TemplateTextGenerator();
         var texted = textGen.generate(units);
 
+        var driveIntensities = deriveDriveIntensities(request.disposition());
+
         var writeResult = SyntheticGraphWriter.write(
                 request.agentId(), request.tenantId(), texted,
-                request.mindMapStore(), request.memoryStore(), baseline, request.config());
+                request.mindMapStore(), request.memoryStore(), baseline, request.config(),
+                driveIntensities);
 
         return new GenerationResult(
                 request.agentId(), request.tenantId(),
@@ -41,9 +48,38 @@ public final class CognitiveGraphGenerator {
                 writeResult.cognitiveNodesCreated(),
                 writeResult.behaviouralNodesCreated(),
                 writeResult.affectPointsCreated(),
+                writeResult.driveSeedsCreated(),
                 situations.stream().map(ArchetypalSituation::inputNodeId).toList(),
                 false
         );
+    }
+
+    static Map<String, Double> deriveDriveIntensities(DispositionAxes axes) {
+        var drives = new LinkedHashMap<String, Double>();
+        drives.put("curiosity", switch (axes.riskAppetite()) {
+            case "bold" -> 0.7;
+            case "measured" -> 0.5;
+            case "conservative" -> 0.3;
+            default -> 0.5;
+        });
+        drives.put("competence", switch (axes.riskAppetite()) {
+            case "bold" -> 0.6;
+            case "measured" -> 0.5;
+            case "conservative" -> 0.5;
+            default -> 0.5;
+        });
+        drives.put("affiliation", switch (axes.socialOrient()) {
+            case "collaborative", "facilitative" -> 0.7;
+            case "independent" -> 0.3;
+            default -> 0.5;
+        });
+        drives.put("autonomy", switch (axes.autonomy()) {
+            case "autonomous" -> 0.8;
+            case "semi-autonomous" -> 0.5;
+            case "directed" -> 0.2;
+            default -> 0.5;
+        });
+        return Map.copyOf(drives);
     }
 
     private boolean alreadySeeded(GenerationRequest request) {

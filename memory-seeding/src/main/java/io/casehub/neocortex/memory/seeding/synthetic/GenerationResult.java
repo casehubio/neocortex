@@ -9,6 +9,7 @@ public record GenerationResult(
         int cognitiveNodesCreated,
         int behaviouralNodesCreated,
         int affectPointsCreated,
+        int driveSeedsCreated,
         List<String> situationsSettled,
         boolean llmTextGenerated
 ) {

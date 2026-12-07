@@ -44,11 +44,19 @@ class CognitiveGraphGeneratorTest {
 
         assertThat(result.memoriesCreated()).isGreaterThan(0);
         assertThat(result.cognitiveNodesCreated()).isGreaterThan(0);
+        assertThat(result.driveSeedsCreated()).isGreaterThan(0);
         assertThat(result.situationsSettled()).isNotEmpty();
         assertThat(result.llmTextGenerated()).isFalse();
 
         var capsState = caps.loadState(TENANT, "agent-1");
         assertThat(capsState).isNotNull();
+
+        // Verify GOAL nodes were created
+        var goals = mindMap.search(MindMapQuery.of(TENANT, 100)
+                .withType(SubgraphTypes.GOAL));
+        assertThat(goals).isNotEmpty();
+        assertThat(goals.getFirst().properties().get("source-drive")).isNotBlank();
+        assertThat(goals.getFirst().provenance()).isEqualTo("cognitive-seeding");
     }
 
     @Test

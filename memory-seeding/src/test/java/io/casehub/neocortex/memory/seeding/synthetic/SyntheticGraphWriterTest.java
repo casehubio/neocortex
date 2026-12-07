@@ -38,7 +38,7 @@ class SyntheticGraphWriterTest {
         var config = GenerationConfig.defaults();
 
         var result = SyntheticGraphWriter.write("agent-1", TENANT,
-                List.of(unit), mindMap, memory, NEUTRAL, config);
+                List.of(unit), mindMap, memory, NEUTRAL, config, Map.of());
 
         assertThat(result.memoriesCreated()).isEqualTo(1);
         var memories = memory.query(MemoryQuery.forSubject(
@@ -57,7 +57,7 @@ class SyntheticGraphWriterTest {
         var config = GenerationConfig.defaults();
 
         SyntheticGraphWriter.write("agent-1", TENANT,
-                List.of(unit), mindMap, memory, NEUTRAL, config);
+                List.of(unit), mindMap, memory, NEUTRAL, config, Map.of());
 
         var nodes = mindMap.search(MindMapQuery.of(TENANT, 100)
                 .withType(SubgraphTypes.COGNITIVE));
@@ -78,7 +78,7 @@ class SyntheticGraphWriterTest {
         var config = GenerationConfig.defaults();
 
         SyntheticGraphWriter.write("agent-1", TENANT,
-                List.of(strongUnit, weakUnit), mindMap, memory, NEUTRAL, config);
+                List.of(strongUnit, weakUnit), mindMap, memory, NEUTRAL, config, Map.of());
 
         var behavioural = mindMap.search(MindMapQuery.of(TENANT, 100)
                 .withType(SubgraphTypes.BEHAVIORAL));
@@ -97,7 +97,7 @@ class SyntheticGraphWriterTest {
         var config = GenerationConfig.defaults();
 
         var result = SyntheticGraphWriter.write("agent-1", TENANT,
-                List.of(unit), mindMap, memory, NEUTRAL, config);
+                List.of(unit), mindMap, memory, NEUTRAL, config, Map.of());
 
         assertThat(result.affectPointsCreated()).isBetween(5, 7);
         var moods = memory.query(MemoryQuery.forSubject(
@@ -115,7 +115,7 @@ class SyntheticGraphWriterTest {
         var config = new GenerationConfig(0.15, 0.3, 24, false, true);
 
         var result = SyntheticGraphWriter.write("agent-1", TENANT,
-                List.of(unit), mindMap, memory, NEUTRAL, config);
+                List.of(unit), mindMap, memory, NEUTRAL, config, Map.of());
 
         assertThat(result.affectPointsCreated()).isEqualTo(0);
     }
