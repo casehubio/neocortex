@@ -235,6 +235,13 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
     private final java.util.concurrent.ConcurrentHashMap<AgentKey, PerTickState> agentState = new java.util.concurrent.ConcurrentHashMap<>();
 
+    private @Nullable ColdStartSeeder coldStartSeeder;
+    private final java.util.Set<AgentKey> coldStartChecked = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    void configureColdStart(ColdStartSeeder seeder) {
+        this.coldStartSeeder = seeder;
+    }
+
     CognitionCore(MoodOrchestrator mood,
                   DriveOrchestrator drives,
                   @Nullable UserModelOrchestrator userModel,
@@ -370,6 +377,24 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
                      io.casehub.neocortex.cognition.regulation.@Nullable RegulationContext regulationContext) {
         int tickNumber = tickCounter.incrementAndGet();
         lintGate.noticeInputs(descriptor);
+        if (coldStartSeeder != null
+                && coldStartChecked.add(new AgentKey(agentId, tenantId))) {
+            try {
+                var seedResult = coldStartSeeder.seed(agentId, tenantId);
+                if (!seedResult.alreadySeeded() && seedResult.memoriesCreated() > 0) {
+                    System.getLogger(CognitionCore.class.getName()).log(
+                            System.Logger.Level.INFO,
+                            "Cold-start seeded agent {0}: {1} memories, {2} nodes",
+                            agentId, seedResult.memoriesCreated(), seedResult.nodesCreated());
+                }
+            } catch (RuntimeException e) {
+                coldStartChecked.remove(new AgentKey(agentId, tenantId));
+                System.getLogger(CognitionCore.class.getName()).log(
+                        System.Logger.Level.WARNING,
+                        "Cold-start seeding failed for agent {0}: {1}",
+                        agentId, e.getMessage());
+            }
+        }
         var tickEventRef = io.casehub.neocortex.cognition.journal.EventRef.tick(tickNumber);
         if (cognitiveJournal instanceof ScopedCognitiveJournal scoped) scoped.beginScope(e -> true);
         try {

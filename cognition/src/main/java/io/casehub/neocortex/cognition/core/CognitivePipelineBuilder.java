@@ -128,6 +128,8 @@ public final class CognitivePipelineBuilder {
 
     private io.casehub.neocortex.caps.@Nullable CapsEngine capsEngine;
     private io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics;
+    private @Nullable ColdStartSeeder coldStartSeeder;
+    private boolean coldStartEnabled = true;
 
     /**
      * Interaction dynamics (history per partner, sensitisation, irritation, patience, tangents,
@@ -136,6 +138,16 @@ public final class CognitivePipelineBuilder {
     public CognitivePipelineBuilder interactionDynamics(
             io.casehub.neocortex.cognition.interaction.@Nullable InteractionDynamics interactionDynamics) {
         this.interactionDynamics = interactionDynamics;
+        return this;
+    }
+
+    public CognitivePipelineBuilder coldStartSeeder(@Nullable ColdStartSeeder seeder) {
+        this.coldStartSeeder = seeder;
+        return this;
+    }
+
+    public CognitivePipelineBuilder coldStartEnabled(boolean enabled) {
+        this.coldStartEnabled = enabled;
         return this;
     }
 
@@ -495,6 +507,9 @@ public final class CognitivePipelineBuilder {
         }
         if (habitConfig != null) {
             core.setHabitConfig(habitConfig);
+        }
+        if (coldStartSeeder != null && coldStartEnabled) {
+            core.configureColdStart(coldStartSeeder);
         }
         if (idSource != null) {
             core.setIdSource(idSource);

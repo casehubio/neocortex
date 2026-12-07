@@ -112,6 +112,13 @@ public class CognitionCoreFactory {
     Instance<io.casehub.neocortex.mindmap.intelligence.consolidation.EdgeInferencePhase>          edgeInference;
     @Inject
     Instance<io.casehub.neocortex.cognition.habit.HabitConfig>                                    habitConfig;
+    @Inject
+    Instance<ColdStartSeeder>                                                                     coldStartSeeder;
+    @Inject
+    @org.eclipse.microprofile.config.inject.ConfigProperty(
+            name = "casehub.cognition.cold-start.enabled",
+            defaultValue = "true")
+    boolean coldStartEnabledConfig;
 
 
     /**
@@ -262,6 +269,11 @@ public class CognitionCoreFactory {
                     io.casehub.neocortex.cognition.interaction.InteractionDynamicsConfig.defaults(),
                     pipelineClock));
         }
+
+        if (coldStartSeeder != null && coldStartSeeder.isResolvable()) {
+            builder.coldStartSeeder(coldStartSeeder.get());
+        }
+        builder.coldStartEnabled(coldStartEnabledConfig);
 
         var core = builder.build();
 
