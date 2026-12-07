@@ -246,23 +246,27 @@ The templates are stored in the archetypal situations YAML alongside the situati
 
 **Experience memories** (formative):
 - Domain: "experience"
-- Event type: `FormativeExperience` (exempt from graduation corroboration gate)
-- Attributes: `event-type=formative`, `subject=self`, `provenance=cognitive-seeding`
+- Event type: `FormativeExperience` with `catalogueEntryId="synthetic:<situationId>"`
+- `situationTypes` from the archetypal situation's category
+- Attributes: `event-type=formative`, `subject=self`
 - Confidence: `ConfidenceOrigin.STATED` (the agent "knows" this about itself)
 - PAD: from the seed content unit
+- Note: `FormativeExperience` is excluded from `ExperienceConsolidationPhase` entirely (the phase returns null for formative cognitiveKind). The generator's COGNITIVE nodes are a distinct kind of content, not a simulation of the consolidation pipeline.
 
 **COGNITIVE subgraph nodes:**
 - Subgraph: `COGNITIVE`
-- Traits: `["graduated-experience"]` (as if ExperienceConsolidationPhase produced them)
-- Properties: `cognitiveKind` (belief/intention/judgment per GraduationClassifier mapping), `provenance=cognitive-seeding`, `agentId`
+- No traits (matches `ExperienceConsolidationPhase` which creates traitless nodes)
+- Provenance: via `NodeInput.withProvenance("cognitive-seeding")` (first-class field, not a properties entry)
+- Properties: `cognitiveKind=synthetic-seed`, `agent-id`
 - Confidence: `ConfidenceOrigin.STATED`
 - PAD: from the seed content unit
 
 **BEHAVIORAL subgraph nodes** (when attractor strength ≥ behaviouralThreshold):
 - Subgraph: `BEHAVIORAL`
-- Traits: `["CapsGenerated", "prompt-eligible"]`
-- Properties: `attractor=[name]`, `strength=[value]`, `situation-type=[category]`, `provenance=cognitive-seeding`
-- Edges: `"crystallised-from"` → corresponding COGNITIVE node
+- Traits: `["CapsGenerated"]` only (`prompt-eligible` is set by consolidation's `selectForPrompt()`, not at creation)
+- Provenance: via `NodeInput.withProvenance("cognitive-seeding")`
+- Properties: `caps-node-id=[attractor]`, `category=[category]`, `dominant-input=[situationId]`, `agent-id`, `generation=0` (matching `BehavioralSynthesisPhase` property conventions)
+- No edges from BEHAVIORAL to COGNITIVE (BehavioralSynthesisPhase doesn't create such edges)
 
 **Affect trajectory** (domain="affect" memories):
 - 5-7 data points spanning a synthetic history window
