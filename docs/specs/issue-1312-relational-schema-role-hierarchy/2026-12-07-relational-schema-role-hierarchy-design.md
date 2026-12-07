@@ -17,7 +17,7 @@ Consumers enumerate roles in disjunctive switches. Adding a new role means updat
 
 ### 1. Role Hierarchy Model
 
-A `RoleHierarchy` class in `cognitive-index`, loaded from a classpath YAML resource (`role-hierarchy.yaml`), defines the role taxonomy. Follows the `CapsTopologyLoader` pattern.
+A `RoleHierarchy` class in `cognitive-index`, loaded from a classpath YAML resource (`role-hierarchy.yaml`), defines the role taxonomy. Follows the `CapsTopologyLoader` pattern — constructed from a resource, not a static singleton.
 
 #### Data Types
 
@@ -27,7 +27,8 @@ public record RoleDefinition(
     String name,
     String parent,
     Set<String> tags,
-    Map<String, SignalCondition> conditions
+    Map<String, SignalCondition> conditions,
+    double hysteresis  // default 0.1
 ) {}
 
 public record SignalCondition(Double min, Double max) {}
@@ -38,16 +39,20 @@ public record SignalCondition(Double min, Double max) {}
 ```java
 public final class RoleHierarchy {
 
-    public static RoleHierarchy instance()              // lazy singleton from classpath YAML
+    public RoleHierarchy(InputStream yamlSource)        // testable constructor
+    public static RoleHierarchy instance()              // convenience: loads default classpath YAML
 
     public @Nullable RoleDefinition resolve(String role) // null + log for unknown roles
     public boolean isA(String role, String ancestor)     // walks tree
+    public boolean hasTag(String role, String tag)       // null-safe tag check
     public Set<String> withTag(String tag)               // all roles carrying tag
     public double tagOverlap(String roleA, String roleB) // Jaccard similarity of tag sets
     public @Nullable String parent(String role)          // immediate parent
     public Set<String> children(String parent)           // direct children
 }
 ```
+
+Tests construct `RoleHierarchy` with custom YAML for minimal/edge-case hierarchies. The `instance()` method delegates to the constructor with the default classpath resource.
 
 #### YAML Format
 
@@ -60,7 +65,7 @@ roles:
     parent: affiliate
     tags: [in-group]
     conditions:
-      trust: { min: 0.3 }
+      trust: { min: 0.5 }
 
   beloved:
     parent: affiliate
@@ -76,7 +81,99 @@ roles:
       trust: { max: 0.2 }
       utility: { min: 0.3 }
 
-  # ... full tree below
+  threat:
+    parent: adversary
+    tags: [adversarial]
+    conditions:
+      trust: { max: -0.3 }
+
+  mentor:
+    parent: authority-figure
+    tags: [in-group, authoritative]
+    conditions:
+      trust: { min: 0.3 }
+      utility: { min: 0.3 }
+      powerAsymmetry: { min: 0.3 }
+
+  guardian:
+    parent: authority-figure
+    tags: [in-group, authoritative]
+    conditions:
+      trust: { min: 0.5 }
+      powerAsymmetry: { min: 0.3 }
+
+  family:
+    parent: affiliate
+    tags: [in-group, protectable, intimate]
+    conditions:
+      trust: { min: 0.3 }
+      intimacy: { min: 0.5 }
+
+  romantic-interest:
+    parent: affiliate
+    tags: [in-group, care-target, intimate]
+    conditions:
+      trust: { min: 0.3 }
+      intimacy: { min: 0.4 }
+
+  tool:
+    parent: instrument
+    tags: [power-target]
+    conditions:
+      trust: { min: 0.0 }
+      utility: { min: 0.3 }
+    hysteresis: 0.15
+
+  prey:
+    parent: instrument
+    tags: [adversarial, power-target]
+    conditions:
+      trust: { max: 0.0 }
+      powerAsymmetry: { max: -0.3 }
+    hysteresis: 0.15
+
+  ward:
+    parent: dependent
+    tags: [protectable, care-target]
+    conditions:
+      trust: { min: 0.3 }
+      powerAsymmetry: { max: -0.3 }
+
+  protectee:
+    parent: dependent
+    tags: [protectable]
+    conditions:
+      trust: { min: 0.0 }
+      powerAsymmetry: { max: -0.2 }
+
+  obstacle:
+    parent: adversary
+    tags: [adversarial, competitive]
+    conditions:
+      trust: { max: 0.0 }
+
+  suspected-rival:
+    parent: adversary
+    tags: [adversarial, competitive]
+    conditions:
+      trust: { max: 0.3 }
+      utility: { min: 0.2 }
+
+  # Intermediates — no conditions (classified when no leaf matches)
+  affiliate:
+    parent: person
+    tags: [in-group]
+  authority-figure:
+    parent: person
+    tags: [authoritative]
+  dependent:
+    parent: person
+    tags: [protectable]
+  adversary:
+    parent: person
+    tags: [adversarial]
+  instrument:
+    parent: person
 ```
 
 #### Complete Tree
@@ -92,7 +189,7 @@ roles:
 | romantic-interest | affiliate | in-group, care-target, intimate |
 | authority-figure | person | authoritative |
 | mentor | authority-figure | in-group, authoritative |
-| guardian | authority-figure | in-group, authoritative, protectable |
+| guardian | authority-figure | in-group, authoritative |
 | dependent | person | protectable |
 | ward | dependent | protectable, care-target |
 | protectee | dependent | protectable |
@@ -126,31 +223,32 @@ A `RoleClassifier` in `cognitive-index` replaces the hand-coded `resolveRole` sw
 
 #### Algorithm
 
-1. **Stickiness check:** If currentRole's conditions still hold (within hysteresis margin), return currentRole.
+1. **Collect candidates:** All roles whose conditions are satisfied by the current signals. Roles with no conditions (stranger) always match. Intermediates are candidates only when none of their leaf children match.
 
-2. **Collect candidates:** All roles whose conditions are satisfied by the current signals. Roles with no conditions (stranger) always match. Intermediates match when their leaf children don't.
+2. **Apply recovery constraint:** If the current role has the `adversarial` tag and a candidate has the `in-group` tag, exclude that candidate — adversarial roles must transition through stranger before reaching affiliative roles. This preserves the asymmetric recovery path from the existing `resolveRole` (obstacle→stranger, threat→stranger, never directly to ally).
 
 3. **Score candidates:**
    - `specificity`: number of conditions on the role, normalized by the max across all roles (more specific roles score higher — beloved with 2 conditions scores higher than ally with 1)
    - `tagProximity`: Jaccard overlap between candidate's tags and currentRole's tags (prefer psychologically similar transitions)
-   - `score = specificity + 0.5 × tagProximity`
+   - `stickinessBonus`: +0.3 if candidate is the current role (inertial bias — the current role is sticky against lateral moves without preventing upgrades to more specific roles)
+   - `score = specificity + 0.5 × tagProximity + stickinessBonus`
 
-4. **Select:** Highest-scoring candidate. Tie-break: prefer deeper tree level (more specific). Require margin: score must exceed currentRole's re-evaluated score by `hysteresisMargin` (default 0.1) to trigger a switch.
+4. **Select:** Highest-scoring candidate. Tie-break: prefer deeper tree level (more specific). Require margin: score must exceed the second-best candidate's score by the current role's `hysteresis` value (default 0.1) to trigger a switch.
 
-5. **Fallback:** If no candidate beats current role with margin, return currentRole.
+5. **Fallback:** If no candidate separates from the pack by the hysteresis margin, return currentRole.
 
-#### Hysteresis
-
-Each role definition carries an optional `hysteresis` field (default 0.1). This is the margin a competing role must exceed before triggering reclassification. Higher values make the role stickier.
+**Key property: upgrades are not blocked.** Unlike the previous algorithm (which had an early return when current conditions held), this algorithm always evaluates all candidates. A more-specific role (beloved) outcompetes a less-specific one (ally) through higher specificity score, even when the less-specific role's conditions still hold. The stickiness bonus makes the current role resistant to *lateral* moves (ally↔tool) without preventing *upward* moves (ally→beloved).
 
 #### Personality Modifiers
 
-A `PersonalityRoleModifier` class (Java, not YAML) adjusts effective signal thresholds before classification:
+A `PersonalityRoleModifier` class (Java, not YAML) adjusts effective signal thresholds before classification, preserving the existing `resolveRole` personality behaviors:
 
-- High manipulativeness → lowers trust floor for instrument roles (tool, prey)
-- High callousness → raises intimacy floor for affiliate roles (harder to become beloved/family)
+- Manipulativeness > 0.7 → lowers trust floor for tool/prey conditions by 0.3 (favors instrumental roles)
+- Manipulativeness > 0.5 → lowers trust floor for tool conditions by 0.15
+- Callousness > 0.7 → raises intimacy floor for affiliate roles by 0.2 (harder to reach beloved/family)
+- Callousness < 0.3 → no modifier (existing behavior: low callousness enables tool→ally transition, now handled naturally by ally having higher specificity when tool conditions no longer hold)
 
-These follow the existing pattern in `resolveRole` but expressed as threshold adjustments rather than hard-coded transitions. The modifier runs before the classifier, adjusting the conditions that candidates are evaluated against.
+The modifier creates a copy of the role conditions with adjusted thresholds — it does not mutate the hierarchy's definitions.
 
 #### Integration Points
 
@@ -171,29 +269,29 @@ case "gloating", "dominance" ->
 
 // After:
 case "gloating", "dominance" ->
-    hierarchy.hasTag(role, "power-target") ? salience + 1.0 : 0.0;
+    RoleHierarchy.instance().hasTag(role, "power-target") ? salience + 1.0 : 0.0;
 ```
 
 Full drive→tag mapping:
 
-| Drive | Current string checks | New tag query |
-|-------|----------------------|---------------|
-| gloating, dominance | prey, rival | `power-target` |
-| scheming | obstacle, threat, rival, prey | `adversarial` |
-| gallantry | beloved, romantic-interest, ward | `care-target` |
-| protection | ward, beloved, family | `protectable` |
-| loyalty | ally, family, guardian | `in-group` |
-| recognition, proving-worth | rival, obstacle, suspected-rival | `competitive` |
+| Drive | Current string checks | New tag query | Roles added by tag migration |
+|-------|----------------------|---------------|------------------------------|
+| gloating, dominance | prey, rival | `power-target` | tool (intentional: exploitative power dynamic) |
+| scheming | obstacle, threat, rival, prey | `adversarial` | suspected-rival (intentional: adversarial) |
+| gallantry | beloved, romantic-interest, ward | `care-target` | (none) |
+| protection | ward, beloved, family | `protectable` | protectee (intentional: explicitly protectable) |
+| loyalty | ally, family, guardian | `in-group` | beloved, romantic-interest, mentor (intentional: in-group members) |
+| recognition, proving-worth | rival, obstacle, suspected-rival | `competitive` | (none) |
 
-Adding a new role with the right tags automatically makes it visible to the correct drives.
+All expansions are intentional improvements. The tag abstraction brings roles that were aspirational but unreachable into the drive system naturally.
 
 #### 3b. `EmotionRegulationTickParticipant.assembleShameContext`
 
-Passes `schema.role()` into `ShameContext`. The role string is rendered into the LLM prompt for emotion regulation. No change needed — the role string is still a string, and the richer vocabulary gives the LLM better context than the current impoverished set.
+Passes `schema.role()` into `ShameContext`. The role string is rendered into the LLM prompt for emotion regulation. No code change needed — the richer vocabulary gives the LLM better context. Intermediate role labels (affiliate, authority-figure, etc.) are human-readable and meaningful to an LLM.
 
 #### 3c. `DriveDescriptionGenerationPhase`
 
-Reads `rel.role` from overlay properties and passes it to LLM prompts. No change needed.
+Reads `rel.role` from overlay properties and passes it to LLM prompts. No code change needed. Note: intermediate roles (affiliate, authority-figure, etc.) will appear as new `rel.role` values in overlays, triggering new description generation runs. These labels are semantically meaningful and produce coherent LLM-generated descriptions.
 
 #### 3d. No-change consumers
 
@@ -204,9 +302,7 @@ Reads `rel.role` from overlay properties and passes it to LLM prompts. No change
 
 #### 3e. Hierarchy Access
 
-`RoleHierarchy.instance()` — static factory, lazy-loaded singleton. The hierarchy is immutable and species-level (not per-tenant, not per-agent). No CDI producer needed; the static accessor is sufficient since all consumers already have access to cognitive-index.
-
-Convenience: `RoleHierarchy.hasTag(String role, String tag)` as a static shorthand for `instance().resolve(role).tags().contains(tag)` with null-safety.
+`RoleHierarchy` is constructed from a YAML `InputStream` (testable) with a convenience `instance()` method that loads the default classpath resource. The hierarchy is immutable and species-level (not per-tenant, not per-agent). No CDI producer needed; the static accessor is sufficient since all consumers already have access to cognitive-index.
 
 ### 4. Testing Strategy
 
@@ -215,24 +311,27 @@ Convenience: `RoleHierarchy.hasTag(String role, String tag)` as a static shortha
 - Tree integrity: every role has a valid parent chain to `person`, no orphans, no cycles
 - Tag consistency: every tag in the tree has at least one role
 - `isA()`: mentor isA authority-figure isA person; mentor is not isA affiliate
-- `withTag()`: `withTag("protectable")` returns {family, beloved, guardian, ward, protectee}
+- `withTag()`: `withTag("protectable")` returns {family, beloved, ward, protectee} (not guardian — guardian protects the agent)
 - `tagOverlap()`: beloved↔family high overlap; beloved↔threat zero
 - Unknown role: `resolve("typo")` returns null
+- Custom hierarchy: construct from test YAML with minimal/broken hierarchies
 
 #### 4b. `RoleClassifierTest` (cognitive-index)
 
-- Stickiness: signals within current role's conditions → role unchanged
+- Stickiness: signals within current role's conditions → role unchanged against lateral moves
+- **Upgrade:** ally with rising intimacy → beloved (not blocked by stickiness)
 - Reclassification: trust drops below ally threshold → degrades to stranger
 - Hysteresis: marginal change doesn't trigger switch
 - Multi-signal: high trust + high intimacy → beloved (not just ally)
 - Classification fallback: authority signals without specific leaf match → authority-figure
 - Tag proximity: beloved losing intimacy → ally (high tag overlap) not stranger (low overlap)
+- **Recovery constraint:** obstacle with rising trust → stranger first, then ally (never obstacle→ally directly)
 - Personality modifier: high manipulativeness + high trust → tool instead of ally
 
 #### 4c. Integration Tests (cognition)
 
 - `RelationalSchemaEvolutionPhase` uses classifier — existing evolution tests pass with richer outcomes
-- `computeDriveRoleSalience` with tag queries — existing drive-targeting behavior preserved for all current role strings
+- `computeDriveRoleSalience` with tag queries — existing drive-targeting behavior preserved for all current role strings, plus intentional expansions per §3a table
 - Regression: `LlmAppraisalStrategy` still does not render role word
 
 #### 4d. Migration Safety
@@ -242,10 +341,10 @@ All 15 existing role strings appear in the new tree with the same names. `fromPr
 ### 5. Scope Boundaries
 
 **In scope:**
-- `RoleHierarchy` and `RoleDefinition` in cognitive-index
+- `RoleHierarchy`, `RoleDefinition`, `SignalCondition` in cognitive-index
 - `role-hierarchy.yaml` with full tree, tags, and signal conditions
-- `RoleClassifier` with inertial classification algorithm
-- `PersonalityRoleModifier` for threshold adjustments
+- `RoleClassifier` with upgrade-aware inertial classification algorithm
+- `PersonalityRoleModifier` with concrete thresholds matching existing resolveRole behavior
 - Consumer migration in `computeDriveRoleSalience`
 - Integration in `RelationalSchemaEvolutionPhase` and `RelationalSchemaWriter`
 - Tests per section 4
