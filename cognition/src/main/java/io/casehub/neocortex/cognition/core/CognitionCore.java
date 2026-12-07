@@ -235,7 +235,7 @@ private volatile io.casehub.neocortex.cognition.habit.HabitConfig               
 
     private final java.util.concurrent.ConcurrentHashMap<AgentKey, PerTickState> agentState = new java.util.concurrent.ConcurrentHashMap<>();
 
-    private @Nullable ColdStartSeeder coldStartSeeder;
+    private volatile @Nullable ColdStartSeeder coldStartSeeder;
     private final java.util.Set<AgentKey> coldStartChecked = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     void configureColdStart(ColdStartSeeder seeder) {

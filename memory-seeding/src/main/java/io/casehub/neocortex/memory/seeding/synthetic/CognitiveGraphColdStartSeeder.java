@@ -16,11 +16,10 @@ import jakarta.inject.Inject;
 @ApplicationScoped
 public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
 
-    private final EffectiveCognitiveDefaults effectiveDefaults;
-    private final MindMapStore mindMapStore;
-    private final CaseMemoryStore memoryStore;
-    private final CapsEngine capsEngine;
-    private final Object pipeline;
+    private final Instance<EffectiveCognitiveDefaults> effectiveDefaultsInstance;
+    private final Instance<MindMapStore> mindMapStoreInstance;
+    private final Instance<CaseMemoryStore> memoryStoreInstance;
+    private final Instance<CapsEngine> capsEngineInstance;
 
     @Inject
     public CognitiveGraphColdStartSeeder(
@@ -28,11 +27,10 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
             Instance<MindMapStore> mindMapStore,
             Instance<CaseMemoryStore> memoryStore,
             Instance<CapsEngine> capsEngine) {
-        this.effectiveDefaults = effectiveDefaults.isResolvable() ? effectiveDefaults.get() : null;
-        this.mindMapStore = mindMapStore.isResolvable() ? mindMapStore.get() : null;
-        this.memoryStore = memoryStore.isResolvable() ? memoryStore.get() : null;
-        this.capsEngine = capsEngine.isResolvable() ? capsEngine.get() : null;
-        this.pipeline = null;
+        this.effectiveDefaultsInstance = effectiveDefaults;
+        this.mindMapStoreInstance = mindMapStore;
+        this.memoryStoreInstance = memoryStore;
+        this.capsEngineInstance = capsEngine;
     }
 
     public CognitiveGraphColdStartSeeder(
@@ -41,25 +39,27 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
             CaseMemoryStore memoryStore,
             CapsEngine capsEngine,
             Object pipeline) {
-        this.effectiveDefaults = effectiveDefaults;
-        this.mindMapStore = mindMapStore;
-        this.memoryStore = memoryStore;
-        this.capsEngine = capsEngine;
-        this.pipeline = pipeline;
+        this.effectiveDefaultsInstance = new ResolvedInstance<>(effectiveDefaults);
+        this.mindMapStoreInstance = new ResolvedInstance<>(mindMapStore);
+        this.memoryStoreInstance = new ResolvedInstance<>(memoryStore);
+        this.capsEngineInstance = new ResolvedInstance<>(capsEngine);
     }
 
     @Override
     public SeedResult seed(String agentId, String tenantId) {
-        if (effectiveDefaults == null || mindMapStore == null
-                || memoryStore == null || capsEngine == null) {
+        if (!effectiveDefaultsInstance.isResolvable() || !mindMapStoreInstance.isResolvable()
+                || !memoryStoreInstance.isResolvable() || !capsEngineInstance.isResolvable()) {
             return SeedResult.NOTHING_TO_SEED;
         }
 
-        if (hasExistingContent(agentId, tenantId)) {
+        var memoryStore = memoryStoreInstance.get();
+        var mindMapStore = mindMapStoreInstance.get();
+
+        if (hasExistingContent(agentId, tenantId, memoryStore)) {
             return SeedResult.ALREADY_SEEDED;
         }
 
-        var defaults = effectiveDefaults.forAgentOrDefaults(tenantId, agentId);
+        var defaults = effectiveDefaultsInstance.get().forAgentOrDefaults(tenantId, agentId);
         var disposition = defaults.descriptor() != null
                 ? defaults.descriptor().disposition() : null;
         if (disposition == null) {
@@ -68,8 +68,8 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
 
         var request = new GenerationRequest(
                 agentId, tenantId, defaults, disposition,
-                mindMapStore, memoryStore, capsEngine,
-                pipeline,
+                mindMapStore, memoryStore, capsEngineInstance.get(),
+                null,
                 GenerationConfig.defaults());
 
         var result = new CognitiveGraphGenerator().generate(request);
@@ -90,13 +90,30 @@ public class CognitiveGraphColdStartSeeder implements ColdStartSeeder {
                 false);
     }
 
-    private boolean hasExistingContent(String agentId, String tenantId) {
-        var memories = memoryStore.query(
+    private static boolean hasExistingContent(String agentId, String tenantId,
+                                               CaseMemoryStore store) {
+        var memories = store.query(
                 MemoryQuery.forSubject(
                         Subject.of("agent", agentId),
                         new MemoryDomain("experience"),
                         tenantId
                 ).withLimit(1));
         return !memories.isEmpty();
+    }
+
+    private static final class ResolvedInstance<T> implements Instance<T> {
+        private final T value;
+        ResolvedInstance(T value) { this.value = value; }
+        @Override public Instance<T> select(java.lang.annotation.Annotation... qualifiers) { return this; }
+        @Override public <U extends T> Instance<U> select(Class<U> subtype, java.lang.annotation.Annotation... qualifiers) { throw new UnsupportedOperationException(); }
+        @Override public <U extends T> Instance<U> select(jakarta.enterprise.util.TypeLiteral<U> subtype, java.lang.annotation.Annotation... qualifiers) { throw new UnsupportedOperationException(); }
+        @Override public boolean isUnsatisfied() { return value == null; }
+        @Override public boolean isAmbiguous() { return false; }
+        @Override public boolean isResolvable() { return value != null; }
+        @Override public T get() { return value; }
+        @Override public void destroy(T instance) {}
+        @Override public Handle<T> getHandle() { throw new UnsupportedOperationException(); }
+        @Override public Iterable<? extends Handle<T>> handles() { throw new UnsupportedOperationException(); }
+        @Override public java.util.Iterator<T> iterator() { return value != null ? java.util.List.of(value).iterator() : java.util.Collections.emptyIterator(); }
     }
 }

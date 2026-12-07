@@ -30,36 +30,25 @@ Three changes:
 // cognition-api
 @FunctionalInterface
 public interface ColdStartSeeder {
-    GenerationResult seed(String agentId, String tenantId);
+    SeedResult seed(String agentId, String tenantId);
 }
 ```
-
-The SPI returns `GenerationResult` directly — no parallel type. `GenerationResult` gains two fields:
 
 ```java
-// memory-seeding (existing, extended)
-public record GenerationResult(
-    String agentId,
-    String tenantId,
+// cognition-api
+public record SeedResult(
     int memoriesCreated,
-    int cognitiveNodesCreated,
-    int behaviouralNodesCreated,
-    int affectPointsCreated,
-    int driveSeedsCreated,
-    int affinityGoalsCreated,       // new
-    List<String> situationsSettled,
-    boolean llmTextGenerated,
-    boolean alreadySeeded           // new
+    int nodesCreated,
+    boolean alreadySeeded
 ) {
-    public static final GenerationResult ALREADY_SEEDED =
-        new GenerationResult("", "", 0, 0, 0, 0, 0, 0, List.of(), false, true);
-
-    public static final GenerationResult NOTHING_TO_SEED =
-        new GenerationResult("", "", 0, 0, 0, 0, 0, 0, List.of(), false, false);
+    public static final SeedResult ALREADY_SEEDED = new SeedResult(0, 0, true);
+    public static final SeedResult NOTHING_TO_SEED = new SeedResult(0, 0, false);
 }
 ```
 
-The SPI is intentionally narrow — agentId and tenantId only. The implementation resolves everything else (CognitiveDefaults, stores, CapsEngine) via its own CDI injections. This keeps the SPI stable as the generator evolves.
+The SPI returns `SeedResult` (in cognition-api) rather than `GenerationResult` (in memory-seeding) to avoid a dependency inversion. `GenerationResult` gains `affinityGoalsCreated` as a new field; the implementation maps it into `SeedResult.nodesCreated`.
+
+The SPI is intentionally narrow — agentId and tenantId only. The implementation resolves everything else (CognitiveDefaults, stores, CapsEngine) via its own CDI injections (lazy `Instance<T>` resolution). This keeps the SPI stable as the generator evolves.
 
 ### Detection in CognitionCore
 
@@ -193,18 +182,19 @@ agentId: bold-strategist
 descriptor:
   # ... existing ...
 
-affinities:
-  seeded:
-    - domain: mastery-and-competence
-      subdomain: intellectual-competence
-      strength: 0.8
-    - domain: creative-expression
-      strength: 0.6
-      content: "Express ideas through unconventional formats"
-  reward-profile:
-    feedback-speed: fast
-    novelty-demand: high
-    mastery-satisfaction: high
+behavioralDefaults:
+  affinityProfile:
+    seeded:
+      - domain: mastery-and-competence
+        subdomain: intellectual-competence
+        strength: 0.8
+      - domain: creative-expression
+        strength: 0.6
+        content: "Express ideas through unconventional formats"
+    rewardProfile:
+      feedbackSpeed: FAST
+      noveltyDemand: HIGH
+      masterySatisfaction: HIGH
 ```
 
 **Parsed into:**
