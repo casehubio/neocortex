@@ -1,0 +1,24 @@
+agentId: affinity-test
+
+descriptor:
+  agentId: affinity-test
+  disposition:
+    socialOrient: collaborative
+    ruleFollowing: principled
+    riskAppetite: bold
+    autonomy: autonomous
+    conflictMode: competing
+
+behavioralDefaults:
+  affinityProfile:
+    seeded:
+      - domain: mastery-and-competence
+        subdomain: intellectual-competence
+        strength: 0.8
+      - domain: creative-expression
+        strength: 0.6
+        content: "Express ideas through unconventional formats"
+    rewardProfile:
+      feedbackSpeed: FAST
+      noveltyDemand: HIGH
+      masterySatisfaction: HIGH
